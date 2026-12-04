@@ -12,6 +12,17 @@ import { SessionState } from '../helpers/SessionState.js';
 import { PaymentsInfo, PointsCalc } from '../helpers/PointsCalc.js';
 
 export class RoundModel extends Model {
+  async findLastInSession(sessionId: number) {
+    return this.repo.em.findOne(
+      RoundEntity,
+      { session: sessionId },
+      {
+        orderBy: { id: 'desc' },
+        populate: ['hands'],
+      }
+    );
+  }
+
   async findBySessionIds(sessionIds: number[]) {
     return this.repo.em.findAll(RoundEntity, {
       where: { session: { id: { $in: sessionIds } } },

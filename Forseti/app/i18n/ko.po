@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 19:38+0100\n"
+"POT-Creation-Date: 2026-12-01 23:46+0100\n"
 "PO-Revision-Date: 2025-03-23 23:41+0300\n"
 "Last-Translator: Geunmo Kim <kimgeunmo@gmail.com>\n"
 "Language-Team: \n"
@@ -109,6 +109,11 @@ msgstr ""
 msgid "A reason for penalty is mandatory"
 msgstr "벌부 사유는 필수 입력 사항입니다"
 
+#: app/pages/Stream/ObservedTables.tsx:200:41
+#, fuzzy
+msgid "Abortive draw"
+msgstr "도중유국 허용"
+
 #: app/helpers/lastRound.ts:129:13
 msgid "Abortive draw, riichi: %1"
 msgstr "도중유국, 리치: %1"
@@ -128,6 +133,11 @@ msgstr "조치 필요"
 #: app/pages/OwnedEvents.tsx:397:26
 msgid "Actions"
 msgstr "동작"
+
+#: app/pages/Stream/ObservedTables.tsx:70:13
+#, fuzzy
+msgid "Active games"
+msgstr "대국 삭제"
 
 #: app/pages/Penalties/PenaltyForm.tsx:110:45
 msgid "Add a penalty"
@@ -172,7 +182,7 @@ msgid ""
 "All dates and time will be displayed according to the selected timezone."
 msgstr "모든 날짜 및 시간은 선택한 시간대에 맞춰 표시됨"
 
-#: app/components/MainMenu.tsx:244:17
+#: app/components/MainMenu.tsx:254:17
 msgid "All events"
 msgstr "모든 이벤트"
 
@@ -413,6 +423,11 @@ msgstr "청노두"
 msgid "Chips value"
 msgstr "칩 가치"
 
+#: app/pages/Stream/ObservedTables.tsx:201:42
+#, fuzzy
+msgid "Chombo"
+msgstr "촌보: %1"
+
 #: app/pages/OwnedEventsEdit/TournamentSettings.tsx:78:16
 msgid "Chombo after time is out counts as hand"
 msgstr "시간 종료 후 촌보를 한 국으로 계산"
@@ -449,7 +464,7 @@ msgstr "도시"
 msgid "Collect riichi bets by atamahane"
 msgstr "선오름에 따른 리치봉 지급"
 
-#: app/components/MainMenu.tsx:236:18
+#: app/components/MainMenu.tsx:246:18
 msgid "Common actions"
 msgstr "일반 동작"
 
@@ -501,7 +516,7 @@ msgstr "시리즈에 표시되는 대국 수. 시리즈를 비활성화하려면
 msgid "Country"
 msgstr "국가"
 
-#: app/components/MainMenu.tsx:261:19
+#: app/components/MainMenu.tsx:280:19
 msgid "Create new event"
 msgstr "신규 이벤트 생성"
 
@@ -530,7 +545,7 @@ msgstr "대삼원"
 msgid "Daisuushii"
 msgstr "대사희"
 
-#: app/components/MainMenu.tsx:166:24 app/pages/OwnedEvents.tsx:461:44
+#: app/components/MainMenu.tsx:176:24 app/pages/OwnedEvents.tsx:461:44
 #: app/pages/ProfileManage.tsx:317:29
 msgid "Danger zone"
 msgstr "위험 지역"
@@ -538,6 +553,10 @@ msgstr "위험 지역"
 #: app/pages/SystemStats.tsx:175:18
 msgid "Data slice"
 msgstr "데이터 슬라이스"
+
+#: app/pages/Stream/ObservedTables.tsx:232:52
+msgid "Dealer"
+msgstr ""
 
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:123:16
 msgid "Disable renchans"
@@ -587,7 +606,7 @@ msgstr "이벤트 수정 :: %1"
 msgid "Edit event settings"
 msgstr "이벤트 설정 수정"
 
-#: app/components/MainMenu.tsx:306:19
+#: app/components/MainMenu.tsx:325:19
 msgid "Edit profile"
 msgstr "내 프로필 수정"
 
@@ -653,11 +672,12 @@ msgstr "동점 동일 우마"
 #: app/pages/PlayersManage/LocalIdsTab.tsx:74:18
 #: app/pages/PlayersManage/ManagementTab.tsx:86:18
 #: app/pages/PlayersManage/TeamNamesTab.tsx:74:18
-#: app/pages/PrivilegesManage/index.tsx:60:18
+#: app/pages/PrivilegesManage/index.tsx:71:18
 #: app/pages/PrivilegesManage/ManagementTab.tsx:65:18
 #: app/pages/PrivilegesManage/ManagementTab.tsx:82:18
 #: app/pages/PrivilegesManage/ManagementTab.tsx:120:28
 #: app/pages/PrivilegesManage/ManagementTab.tsx:196:28
+#: app/pages/PrivilegesManage/ObserverManagement.tsx:46:37
 #: app/pages/SystemStats.tsx:128:18
 msgid "Error has occurred"
 msgstr "오류가 발생했습니다"
@@ -673,6 +693,10 @@ msgstr "이벤트 종료됨"
 #: app/pages/OwnedEvents.tsx:401:36
 msgid "Event management"
 msgstr "이벤트 관리"
+
+#: app/pages/PrivilegesManage/ObserverManagement.tsx:45:25
+msgid "Event observers"
+msgstr ""
 
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:53:18
 msgid "Event platform"
@@ -705,6 +729,10 @@ msgstr ""
 #: app/components/MainMenu.tsx:83:22
 msgid "Event: %1"
 msgstr "이벤트: %1"
+
+#: app/pages/Stream/ObservedTables.tsx:199:40
+msgid "Exhaustive draw"
+msgstr ""
 
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:54:24
 msgid "External gaming platform for the tournament"
@@ -857,6 +885,11 @@ msgstr "파일 크기가 너무 큽니다"
 msgid "Find and add administrator by name..."
 msgstr "이름으로 관리자를 검색하여 추가..."
 
+#: app/pages/PrivilegesManage/ObserverManagement.tsx:53:26
+#, fuzzy
+msgid "Find and add observer by name..."
+msgstr "이름으로 심판을 검색하여 추가..."
+
 #: app/pages/PlayersManage/ManagementTab.tsx:172:30
 msgid "Find and add player by name or ID..."
 msgstr "이름 또는 ID로 플레이어를 검색하고 추가..."
@@ -869,7 +902,7 @@ msgstr "이름으로 심판을 검색하여 추가..."
 msgid "Find replacement player by name or ID..."
 msgstr "이름 또는 ID로 교체 플레이어 검색..."
 
-#: app/components/MainMenu.tsx:217:24 app/pages/OwnedEvents.tsx:476:40
+#: app/components/MainMenu.tsx:227:24 app/pages/OwnedEvents.tsx:476:40
 #: app/pages/OwnedEvents.tsx:484:34
 msgid "Finish event"
 msgstr "이벤트 종료"
@@ -920,7 +953,11 @@ msgid "Found %1 error"
 msgid_plural "Found %1 errors"
 msgstr[0] "%1 개의 오류를 발견했습니다"
 
-#: app/Layout.tsx:380:25
+#: app/pages/Stream/ObservedTables.tsx:73:76
+msgid "Game"
+msgstr ""
+
+#: app/Layout.tsx:397:25
 msgid "Game & profile management - Forseti"
 msgstr "대국 및 프로필 관리 - Forseti"
 
@@ -931,6 +968,10 @@ msgstr "대국 시간"
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:106:16
 msgid "Game expiration time (in hours)"
 msgstr "대국 만료 기간 (시간)"
+
+#: app/pages/Stream/ObservedTables.tsx:239:25
+msgid "Game log"
+msgstr ""
 
 #: app/pages/GamesControl/index.tsx:68:16
 msgid "Games management"
@@ -988,6 +1029,11 @@ msgstr "결과표를 숨김"
 #: app/pages/GamesControl/TournamentControls.tsx:134:19
 msgid "Hide results table and achievements"
 msgstr "결과표와 업적을 숨김"
+
+#: app/pages/Stream/ObservedTables.tsx:215:12
+#, fuzzy
+msgid "Honba"
+msgstr "판수"
 
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:215:16
 msgid "Honba Value"
@@ -1204,7 +1250,7 @@ msgstr "국사무쌍"
 msgid "Kuitan"
 msgstr "쿠이탕"
 
-#: app/components/MainMenu.tsx:342:18 app/services/i18n.be.test.ts:35:12
+#: app/components/MainMenu.tsx:361:18 app/services/i18n.be.test.ts:35:12
 #: app/services/i18n.selection.test.ts:23:10
 msgid "Language"
 msgstr "언어"
@@ -1279,7 +1325,7 @@ msgstr "현재 대국 관리"
 msgid "Manage event settings: rename event, change yaku settings, etc."
 msgstr "이벤트 이름 및 역 설정 변경 등 이벤트 설정을 관리합니다."
 
-#: app/components/MainMenu.tsx:145:29 app/pages/OwnedEvents.tsx:447:35
+#: app/components/MainMenu.tsx:155:29 app/pages/OwnedEvents.tsx:447:35
 msgid "Manage games"
 msgstr "대국 관리"
 
@@ -1297,7 +1343,7 @@ msgstr "내 이벤트 관리"
 msgid "Manage penalties"
 msgstr "벌부 관리"
 
-#: app/components/MainMenu.tsx:128:27 app/pages/OwnedEvents.tsx:431:36
+#: app/components/MainMenu.tsx:138:27 app/pages/OwnedEvents.tsx:431:36
 #: app/pages/OwnedEvents.tsx:433:35
 msgid "Manage players"
 msgstr "작사 관리"
@@ -1318,7 +1364,7 @@ msgstr "사전 정의된 좌석 관리"
 msgid "Manage privileges"
 msgstr "권한 관리"
 
-#: app/pages/PrivilegesManage/index.tsx:43:16
+#: app/pages/PrivilegesManage/index.tsx:46:16
 msgid "Manage privileges in event"
 msgstr "이벤트 권한 관리"
 
@@ -1361,15 +1407,21 @@ msgstr "최소 대국 수"
 msgid "Multiline. Markdown syntax supported."
 msgstr "여러 줄 입력 가능. 마크다운 문법 지원됨"
 
+#: app/pages/Stream/ObservedTables.tsx:197:44
+#, fuzzy
+msgid "Multiple ron"
+msgstr "역만 중첩"
+
 #: app/pages/OwnedEventsEdit/YakuSettings.tsx:50:16
 msgid "Multiple yakumans"
 msgstr "역만 중첩"
 
-#: app/components/MainMenu.tsx:252:19
+#: app/components/MainMenu.tsx:262:19
 msgid "My events"
 msgstr "내 이벤트"
 
 #: app/pages/OwnedEventsEdit/RoundOutcomeSettings.tsx:50:16
+#: app/pages/Stream/ObservedTables.tsx:202:43
 msgid "Nagashi mangan"
 msgstr "유국만관"
 
@@ -1397,6 +1449,11 @@ msgstr "아직 부과된 촌보 벌부가 없습니다"
 msgid "No errors found"
 msgstr "오류가 발견되지 않았습니다"
 
+#: app/pages/Stream/ObservedTables.tsx:106:16
+#, fuzzy
+msgid "No events assigned for observation"
+msgstr "아직 부과된 벌부가 없습니다"
+
 #: app/pages/GamesControl/TournamentControls.tsx:230:18
 msgid "No more prescripted sessions available"
 msgstr "더 이상 예정된 세션이 없습니다"
@@ -1412,6 +1469,16 @@ msgstr ""
 #: app/components/RefereeNotes.tsx:151:15
 msgid "No referee notes yet"
 msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:241:16
+#, fuzzy
+msgid "No rounds yet"
+msgstr "장풍: 북"
+
+#: app/pages/Stream/ObservedTables.tsx:71:12
+#, fuzzy
+msgid "No tables available"
+msgstr "순위표 표시"
 
 #: app/pages/GamesControl/SeatingCorrection.tsx:97:72
 msgid "North"
@@ -1458,7 +1525,7 @@ msgstr "검색 결과 없음"
 msgid "Notice"
 msgstr "주의"
 
-#: app/components/MainMenu.tsx:315:19
+#: app/components/MainMenu.tsx:334:19
 msgid "Notifications"
 msgstr "알림 설정"
 
@@ -1532,6 +1599,16 @@ msgstr "심판 호출을 받을 시 알림"
 msgid "Numerical identifier of your user profile."
 msgstr "작사 프로필의 고유 숫자 식별자입니다."
 
+#: app/components/MainMenu.tsx:271:19
+#: app/pages/Stream/ObservedTables.tsx:100:25
+msgid "Observed events"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:139:41
+#: app/pages/Stream/ObservedTables.tsx:208:10
+msgid "Observed tables"
+msgstr ""
+
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:206:16
 msgid "Oka bonus"
 msgstr "오카 보너스"
@@ -1566,7 +1643,7 @@ msgstr "진행 중인 이벤트만"
 msgid "Open Pantheon bot"
 msgstr "Pantheon 봇"
 
-#: app/components/MainMenu.tsx:333:17
+#: app/components/MainMenu.tsx:352:17
 msgid "Open assistant"
 msgstr "Pantheon으로 이동"
 
@@ -1622,7 +1699,7 @@ msgstr "선오름에 따른 본장 지급"
 msgid "Payments and scores"
 msgstr "점수와 보너스"
 
-#: app/components/MainMenu.tsx:138:29 app/pages/OwnedEvents.tsx:440:35
+#: app/components/MainMenu.tsx:148:29 app/pages/OwnedEvents.tsx:440:35
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:234:25
 msgid "Penalties"
 msgstr "벌부"
@@ -1659,6 +1736,11 @@ msgstr "핑후"
 #: app/pages/OwnedEventsEdit/UmaSelect.tsx:91:22
 msgid "Place / Session result"
 msgstr "대국 결과"
+
+#: app/pages/Stream/ObservedTables.tsx:69:14
+#, fuzzy
+msgid "Planned games"
+msgstr "대국 관리"
 
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:141:16
 msgid "Play additional rounds"
@@ -1766,7 +1848,7 @@ msgstr ""
 "쯔모 시 각 상대가 본장마다 지불하는 점수입니다. 론 시 방총자가 모든 상대의 합"
 "계 점수를 지불합니다."
 
-#: app/components/MainMenu.tsx:155:27 app/pages/OwnedEvents.tsx:455:37
+#: app/components/MainMenu.tsx:165:27 app/pages/OwnedEvents.tsx:455:37
 msgid "Predefined seating"
 msgstr "사전 정의 좌석"
 
@@ -1818,7 +1900,7 @@ msgstr "순위표 표시"
 msgid "Ready to approve"
 msgstr "승인 준비됨"
 
-#: app/components/MainMenu.tsx:173:24 app/pages/OwnedEvents.tsx:465:42
+#: app/components/MainMenu.tsx:183:24 app/pages/OwnedEvents.tsx:465:42
 #: app/pages/OwnedEvents.tsx:470:36
 msgid "Rebuild scoring"
 msgstr "점수 재설정"
@@ -1828,7 +1910,7 @@ msgstr "점수 재설정"
 msgid "Recalculate"
 msgstr "재계산"
 
-#: app/components/MainMenu.tsx:185:24
+#: app/components/MainMenu.tsx:195:24
 msgid "Recalculate achievements"
 msgstr "업적 재계산"
 
@@ -1844,7 +1926,7 @@ msgstr ""
 "이벤트 \"%1\" (ID #%2)의 업적을 재계산하시겠습니까? 재계산이 예약되며 몇 분 "
 "후에 완료됩니다"
 
-#: app/components/MainMenu.tsx:201:24
+#: app/components/MainMenu.tsx:211:24
 msgid "Recalculate players stats"
 msgstr "작사 통계 재계산"
 
@@ -1918,7 +2000,7 @@ msgstr ""
 msgid "Register new account"
 msgstr "신규 회원가입"
 
-#: app/components/MainMenu.tsx:288:19 app/pages/ProfileManageAdmin.tsx:347:21
+#: app/components/MainMenu.tsx:307:19 app/pages/ProfileManageAdmin.tsx:347:21
 msgid "Register player"
 msgstr "작사 등록"
 
@@ -1937,6 +2019,11 @@ msgstr "대국 삭제"
 #: app/pages/ProfileManage.tsx:324:16 app/pages/ProfileManage.tsx:386:14
 msgid "Remove my account"
 msgstr "계정 삭제"
+
+#: app/pages/PrivilegesManage/ObserverManagement.tsx:64:18
+#, fuzzy
+msgid "Remove observer"
+msgstr "대국 삭제"
 
 #: app/pages/PlayersManage/ManagementTab.tsx:271:28
 msgid "Remove player from event"
@@ -1991,7 +2078,7 @@ msgstr "좌석 초기화"
 msgid "Reset your password"
 msgstr "비밀번호 재설정"
 
-#: app/helpers/yaku.ts:85:34
+#: app/helpers/yaku.ts:85:34 app/pages/Stream/ObservedTables.tsx:218:12
 msgid "Riichi"
 msgstr "리치"
 
@@ -2015,6 +2102,10 @@ msgstr ""
 msgid "Rinshan kaihou"
 msgstr "영상개화"
 
+#: app/pages/Stream/ObservedTables.tsx:196:39
+msgid "Ron"
+msgstr ""
+
 #: app/helpers/lastRound.ts:88:7 app/helpers/lastRound.ts:99:7
 msgid "Ron, %1 from %2 (%3), riichi: %4"
 msgstr "론: %1 방총: %2 (%3), 리치: %4"
@@ -2022,6 +2113,12 @@ msgstr "론: %1 방총: %2 (%3), 리치: %4"
 #: app/pages/ProfileManage.tsx:274:22 app/pages/ProfileManageAdmin.tsx:296:26
 msgid "Ronin nickname"
 msgstr "Ronin nickname"
+
+#: app/pages/Stream/ObservedTables.tsx:213:16
+#: app/pages/Stream/ObservedTables.tsx:248:20
+#, fuzzy
+msgid "Round %1"
+msgstr "%1 개의 오류를 발견했습니다"
 
 #: app/pages/OwnedEventsEdit/RoundOutcomeSettings.tsx:20:25
 msgid "Round outcomes"
@@ -2226,15 +2323,15 @@ msgstr "사용자 아바타 표시"
 msgid "Shuffle players on the same table randomly"
 msgstr "같은 테이블의 작사에게 바람을 무작위로 배정"
 
-#: app/components/MainMenu.tsx:270:19
+#: app/components/MainMenu.tsx:289:19
 msgid "Sign in"
 msgstr "로그인"
 
-#: app/components/MainMenu.tsx:324:19
+#: app/components/MainMenu.tsx:343:19
 msgid "Sign out"
 msgstr "로그아웃"
 
-#: app/components/MainMenu.tsx:279:19
+#: app/components/MainMenu.tsx:298:19
 msgid "Sign up"
 msgstr "회원가입"
 
@@ -2288,6 +2385,10 @@ msgid "Stop event \"%1\" (id #%2)? This action can't be undone!"
 msgstr ""
 "이벤트 \"%1\" (id #%2)를 종료하시겠습니까? 이 행동은 돌이킬 수 없습니다!"
 
+#: app/components/MainMenu.tsx:129:27
+msgid "Stream control"
+msgstr ""
+
 #: app/pages/SystemStats.tsx:182:18
 msgid "Subsystem"
 msgstr "하위 시스템"
@@ -2325,12 +2426,17 @@ msgstr "대회 첫 대국에 스위스 좌석를 사용할 수 없습니다"
 msgid "System ID"
 msgstr "시스템 ID"
 
-#: app/components/MainMenu.tsx:297:19 app/pages/SystemStats.tsx:104:16
+#: app/components/MainMenu.tsx:316:19 app/pages/SystemStats.tsx:104:16
 msgid "System stats"
 msgstr "시스템 통계"
 
 #: app/pages/GamesControl/GamesList.tsx:126:30
 msgid "Table # %1"
+msgstr "제 #%1 탁"
+
+#: app/pages/Stream/ObservedTables.tsx:73:34
+#, fuzzy
+msgid "Table %1"
 msgstr "제 #%1 탁"
 
 #: app/helpers/yaku.ts:113:34
@@ -2458,17 +2564,21 @@ msgstr ""
 msgid "Three-player game (sanma)"
 msgstr ""
 
+#: app/pages/Stream/ObservedTables.tsx:222:14
+msgid "Time remaining"
+msgstr ""
+
 #: app/pages/OwnedEventsEdit/TournamentSettings.tsx:42:22
 msgid ""
 "Timer starting value. After time runs out, session ending policy is applied "
 "(see below)."
 msgstr "타이머의 시작 값. 타이머가 종료될 경우 하기의 대국 종료 규칙이 적용됨"
 
-#: app/components/MainMenu.tsx:426:18
+#: app/components/MainMenu.tsx:445:18
 msgid "Toggle color scheme"
 msgstr "다크모드 전환"
 
-#: app/components/MainMenu.tsx:416:18
+#: app/components/MainMenu.tsx:435:18
 msgid "Toggle dimmed colors"
 msgstr "저채도모드 전환"
 
@@ -2509,6 +2619,10 @@ msgstr "대회 설정"
 msgid "Try to place players on winds they previously played less"
 msgstr "이전에 적게 배정받은 바람을 우선 배정"
 
+#: app/pages/Stream/ObservedTables.tsx:198:41
+msgid "Tsumo"
+msgstr ""
+
 #: app/helpers/lastRound.ts:110:7
 msgid "Tsumo, %1 (%2), riichi: %3"
 msgstr "쯔모: %1 (%2), 리치: %3"
@@ -2532,6 +2646,11 @@ msgstr "3위 우마 벌부"
 #: app/pages/OwnedEventsEdit/UmaSelect.tsx:80:22
 msgid "Uma penalty for 4th place"
 msgstr "4위 우마 벌부"
+
+#: app/pages/Stream/ObservedTables.tsx:79:30
+#, fuzzy
+msgid "Unable to load stream data"
+msgstr "추가 시간 부여 실패"
 
 #: app/pages/ProfileResetPasswordConfirm.tsx:194:14
 msgid "Update password"
@@ -2793,11 +2912,16 @@ msgstr "표시 / 숨김"
 msgid "yakuman!"
 msgstr "역만!"
 
-#~ msgid "Allow abortive draws"
-#~ msgstr "도중유국 허용"
+#, fuzzy
+#~ msgid "Add dora tile"
+#~ msgstr "추가 시간 부여"
 
 #~ msgid "Chombo in last round ends game"
 #~ msgstr "마지막 국의 촌보로 대국 종료"
+
+#, fuzzy
+#~ msgid "Clear selected table"
+#~ msgstr "작사를 선택하시오"
 
 #~ msgid "Enabled"
 #~ msgstr "사용"
@@ -2808,6 +2932,10 @@ msgstr "역만!"
 #~ msgstr ""
 #~ "활성화하면 시간이 종료된 대국의 마지막 국에서 촌보가 발생해도 추가 국을 진"
 #~ "행하지 않습니다"
+
+#, fuzzy
+#~ msgid "Overlay settings"
+#~ msgstr "역 설정"
 
 #~ msgid "Player is a regular user. Click to promote to event admin."
 #~ msgstr "해당 작사는 일반 유저입니다. 관리자로 승격하려면 클릭하세요."
@@ -2824,11 +2952,35 @@ msgstr "역만!"
 #~ msgid "Really reset timer?"
 #~ msgstr "정말 타이머를 초기화하시겠습니까?"
 
+#, fuzzy
+#~ msgid "Refresh tables"
+#~ msgstr "데이터 새로고침 [%1]"
+
+#, fuzzy
+#~ msgid "Remove tile"
+#~ msgstr "대국 삭제"
+
+#, fuzzy
+#~ msgid "Replace OBS link"
+#~ msgstr "%1 로 교체됨"
+
 #~ msgid "Reset the timer to initial value"
 #~ msgstr "타이머를 초기값으로 되돌림"
 
 #~ msgid "Reset timer"
 #~ msgstr "타이머 초기화"
+
+#, fuzzy
+#~ msgid "Rotation"
+#~ msgstr "알림 설정"
+
+#, fuzzy
+#~ msgid "Show full scores"
+#~ msgstr "목표 점수"
+
+#, fuzzy
+#~ msgid "Show last round result"
+#~ msgstr "마지막 국과 결과 취소"
 
 #~ msgid "Tenhou ID"
 #~ msgstr "천봉 ID"
@@ -2842,6 +2994,10 @@ msgstr "역만!"
 #~ "여기 입력한 점수는 대국 종료 시 우마가 적용된 점수에서 차감됨. 벌부는 대"
 #~ "국 중에만 적용될 수 있으며 이미 대국이 종료된 경우 다음 대국에서 벌부를 적"
 #~ "용함"
+
+#, fuzzy
+#~ msgid "Unable to save stream settings"
+#~ msgstr "좌석 초기화 실패"
 
 #~ msgid "Use separate yakuhai names"
 #~ msgstr "역패 이름 개별 표시"

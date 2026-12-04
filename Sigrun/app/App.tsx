@@ -30,10 +30,14 @@ import { RegisteredPlayers } from './pages/RegisteredPlayers';
 import './App.css';
 import { Meta } from './components/Meta';
 import { TablesState } from './pages/TablesState';
+import { StreamOverlay } from './pages/StreamOverlay';
+import { BroadcastControl } from './pages/BroadcastControl';
 import { routes, Page } from './routes';
 import type { ComponentType } from 'react';
 
 const pages: Record<Page, ComponentType<any>> = {
+  StreamOverlay,
+  BroadcastControl,
   EventList,
   EventInfo,
   RatingTable,

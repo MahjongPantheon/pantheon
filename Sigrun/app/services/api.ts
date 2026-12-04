@@ -26,12 +26,16 @@ import {
   GetGameConfig,
   GetGamesSeries,
   GetLastGames,
+  GetObservedTables,
   GetRecentPublicGames,
   GetPlayer,
   GetPlayerStats,
   GetRatingTable,
+  GetStreamControl,
   GetTablesState,
   GetTimerState,
+  UpdateStreamControl,
+  type EventsUpdateStreamControlPayload,
 } from 'tsclients/proto/mimir.pb';
 import {
   Authorize,
@@ -105,6 +109,18 @@ export class ApiService {
       method: 'GetGameConfig',
     });
     return GetGameConfig({ eventId }, this._clientConfMimir);
+  }
+
+  getObservedTables(eventId: number) {
+    return GetObservedTables({ eventId }, this._clientConfMimir).then(({ tables }) => tables);
+  }
+
+  getStreamControl(eventId: number) {
+    return GetStreamControl({ eventId }, this._clientConfMimir);
+  }
+
+  updateStreamControl(payload: EventsUpdateStreamControlPayload) {
+    return UpdateStreamControl(payload, this._clientConfMimir);
   }
 
   getAllPlayers(eventId: number) {

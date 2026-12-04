@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 19:39+0100\n"
+"POT-Creation-Date: 2026-12-04 16:29+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -128,7 +128,7 @@ msgid "Yakumans"
 msgstr ""
 
 #: app/components/HandsGraph.tsx:81:21
-#: app/helpers/gameLog.ts:157:12
+#: app/helpers/gameLog.ts:147:12
 msgid "%1 han"
 msgstr ""
 
@@ -136,116 +136,122 @@ msgstr ""
 msgid "Hands value"
 msgstr ""
 
-#: app/components/MainMenu.tsx:64:37
+#: app/components/MainMenu.tsx:85:37
 msgid "Current event"
 msgstr ""
 
-#: app/components/MainMenu.tsx:74:40
-#: app/components/MainMenu.tsx:75:28
+#: app/components/MainMenu.tsx:95:40
+#: app/components/MainMenu.tsx:96:28
 msgid "Event admin panel"
 msgstr ""
 
-#: app/components/MainMenu.tsx:83:36
-#: app/components/MainMenu.tsx:84:24
+#: app/components/MainMenu.tsx:104:36
+#: app/components/MainMenu.tsx:105:24
 msgctxt "Event menu"
 msgid "Description"
 msgstr ""
 
-#: app/components/MainMenu.tsx:91:36
-#: app/components/MainMenu.tsx:92:24
+#: app/components/MainMenu.tsx:112:36
+#: app/components/MainMenu.tsx:113:24
 msgctxt "Event menu"
 msgid "Rules overview"
 msgstr ""
 
-#: app/components/MainMenu.tsx:99:36
-#: app/components/MainMenu.tsx:100:24
+#: app/components/MainMenu.tsx:120:36
+#: app/components/MainMenu.tsx:121:24
 msgctxt "Event menu"
 msgid "Recent games"
 msgstr ""
 
-#: app/components/MainMenu.tsx:107:36
-#: app/components/MainMenu.tsx:108:24
+#: app/components/MainMenu.tsx:128:36
+#: app/components/MainMenu.tsx:129:24
 msgctxt "Event menu"
 msgid "Rating table"
 msgstr ""
 
-#: app/components/MainMenu.tsx:116:38
-#: app/components/MainMenu.tsx:117:26
+#: app/components/MainMenu.tsx:137:38
+#: app/components/MainMenu.tsx:138:26
 msgctxt "Event menu"
 msgid "Tables state"
 msgstr ""
 
-#: app/components/MainMenu.tsx:126:38
+#: app/components/MainMenu.tsx:147:38
 msgctxt "Event menu"
 msgid "Registered players"
 msgstr ""
 
-#: app/components/MainMenu.tsx:127:26
+#: app/components/MainMenu.tsx:148:26
 msgctxt "Event menu"
 msgid "Players registered to event"
 msgstr ""
 
-#: app/components/MainMenu.tsx:136:38
-#: app/components/MainMenu.tsx:137:26
+#: app/components/MainMenu.tsx:157:38
+#: app/components/MainMenu.tsx:158:26
 msgctxt "Event menu"
 msgid "Achievements"
 msgstr ""
 
-#: app/components/MainMenu.tsx:146:38
-#: app/components/MainMenu.tsx:147:26
+#: app/components/MainMenu.tsx:167:38
+#: app/components/MainMenu.tsx:168:26
 msgctxt "Event menu"
 msgid "Series rating"
 msgstr ""
 
-#: app/components/MainMenu.tsx:157:40
-#: app/components/MainMenu.tsx:158:28
+#: app/components/MainMenu.tsx:178:40
+#: app/components/MainMenu.tsx:179:28
 msgctxt "Event menu"
 msgid "Timer & seating"
 msgstr ""
 
-#: app/components/MainMenu.tsx:178:33
+#: app/components/MainMenu.tsx:188:38
+#: app/components/MainMenu.tsx:189:26
+msgctxt "Event menu"
+msgid "Broadcast"
+msgstr ""
+
+#: app/components/MainMenu.tsx:209:33
 msgid "Common actions"
 msgstr ""
 
-#: app/components/MainMenu.tsx:185:32
-#: app/components/MainMenu.tsx:186:20
+#: app/components/MainMenu.tsx:216:32
+#: app/components/MainMenu.tsx:217:20
 msgid "To events list"
 msgstr ""
 
-#: app/components/MainMenu.tsx:195:34
-#: app/components/MainMenu.tsx:196:22
+#: app/components/MainMenu.tsx:226:34
+#: app/components/MainMenu.tsx:227:22
 msgid "Edit my profile"
 msgstr ""
 
-#: app/components/MainMenu.tsx:206:34
-#: app/components/MainMenu.tsx:207:22
+#: app/components/MainMenu.tsx:237:34
+#: app/components/MainMenu.tsx:238:22
 msgid "Sign in"
 msgstr ""
 
-#: app/components/MainMenu.tsx:217:34
-#: app/components/MainMenu.tsx:218:22
+#: app/components/MainMenu.tsx:248:34
+#: app/components/MainMenu.tsx:249:22
 msgid "Sign up"
 msgstr ""
 
-#: app/components/MainMenu.tsx:227:32
-#: app/components/MainMenu.tsx:228:20
+#: app/components/MainMenu.tsx:258:32
+#: app/components/MainMenu.tsx:259:20
 msgid "Open assistant"
 msgstr ""
 
-#: app/components/MainMenu.tsx:243:33
-#: app/components/MainMenu.tsx:244:20
+#: app/components/MainMenu.tsx:274:33
+#: app/components/MainMenu.tsx:275:20
 #: app/services/i18n.be.test.ts:35:12
 #: app/services/i18n.selection.test.ts:23:10
 msgid "Language"
 msgstr ""
 
-#: app/components/MainMenu.tsx:318:33
-#: app/components/MainMenu.tsx:319:20
+#: app/components/MainMenu.tsx:349:33
+#: app/components/MainMenu.tsx:350:20
 msgid "Toggle dimmed colors"
 msgstr ""
 
-#: app/components/MainMenu.tsx:329:33
-#: app/components/MainMenu.tsx:330:20
+#: app/components/MainMenu.tsx:360:33
+#: app/components/MainMenu.tsx:361:20
 msgid "Toggle color scheme"
 msgstr ""
 
@@ -460,6 +466,81 @@ msgstr ""
 msgid "View game"
 msgstr ""
 
+#: app/components/StreamRoundResult.tsx:38:39
+msgid "Ron"
+msgstr ""
+
+#: app/components/StreamRoundResult.tsx:39:44
+msgid "Multiple ron"
+msgstr ""
+
+#: app/components/StreamRoundResult.tsx:40:41
+msgid "Tsumo"
+msgstr ""
+
+#: app/components/StreamRoundResult.tsx:41:40
+msgid "Exhaustive draw"
+msgstr ""
+
+#: app/components/StreamRoundResult.tsx:42:41
+msgid "Abortive draw"
+msgstr ""
+
+#: app/components/StreamRoundResult.tsx:43:42
+msgid "Chombo"
+msgstr ""
+
+#: app/components/StreamRoundResult.tsx:44:43
+#: app/pages/EventRulesOverview/RulesetSettings.tsx:162:16
+msgid "Nagashi mangan"
+msgstr ""
+
+#: app/components/StreamRoundResult.tsx:62:60
+#: app/components/StreamRoundResult.tsx:73:45
+msgid "Last round"
+msgstr ""
+
+#: app/components/StreamRoundResult.tsx:66:61
+#: app/pages/StreamOverlay.tsx:98:65
+msgid "Honba"
+msgstr ""
+
+#: app/components/StreamRoundResult.tsx:70:62
+#: app/helpers/yaku.ts:85:34
+#: app/pages/BroadcastControl.tsx:409:41
+#: app/pages/StreamOverlay.tsx:102:66
+#: app/pages/StreamOverlay.tsx:178:24
+msgid "Riichi"
+msgstr ""
+
+#: app/components/StreamRoundResult.tsx:93:31
+msgid "Open hand"
+msgstr ""
+
+#: app/components/StreamRoundResult.tsx:93:54
+msgid "Closed hand"
+msgstr ""
+
+#: app/components/StreamRoundResult.tsx:99:23
+msgid "Hand payment: %1"
+msgstr ""
+
+#: app/components/StreamRoundResult.tsx:109:32
+msgid "Player"
+msgstr ""
+
+#: app/components/StreamRoundResult.tsx:110:32
+msgid "Before"
+msgstr ""
+
+#: app/components/StreamRoundResult.tsx:111:32
+msgid "Change"
+msgstr ""
+
+#: app/components/StreamRoundResult.tsx:112:32
+msgid "After"
+msgstr ""
+
 #: app/components/TextFilter.tsx:24:22
 msgid "Filter events..."
 msgstr ""
@@ -481,93 +562,89 @@ msgstr ""
 msgid "Yaku collected over all time"
 msgstr ""
 
-#: app/helpers/gameLog.ts:28:20
+#: app/helpers/gameLog.ts:29:20
 msgctxt "Riichi bets count"
 msgid "none"
 msgstr ""
 
-#: app/helpers/gameLog.ts:33:11
+#: app/helpers/gameLog.ts:34:11
 msgctxt "Ron log item partial"
 msgid "<b>%1</b>, pao: <b>%2</b>"
 msgstr ""
 
-#: app/helpers/gameLog.ts:38:14
+#: app/helpers/gameLog.ts:39:14
 msgctxt "Ron log item"
 msgid "%1: <b>%2</b> - %3 (%4), %5. Riichi bets: %6"
 msgstr ""
 
-#: app/helpers/gameLog.ts:50:11
+#: app/helpers/gameLog.ts:51:11
 msgctxt "Tsumo item partial"
 msgid "(tsumo, pao: <b>%1</b>)"
 msgstr ""
 
-#: app/helpers/gameLog.ts:53:11
+#: app/helpers/gameLog.ts:54:11
 msgctxt "Tsumo log item partial"
 msgid "(tsumo)"
 msgstr ""
 
-#: app/helpers/gameLog.ts:54:14
+#: app/helpers/gameLog.ts:55:14
 msgctxt "Tsumo log item"
 msgid "%1: <b>%2</b> - %3 %4, %5. Riichi bets: %6"
 msgstr ""
 
-#: app/helpers/gameLog.ts:65:14
+#: app/helpers/gameLog.ts:66:14
 msgctxt "Draw log item"
 msgid "%1: Exhaustive draw (tenpai: %2). Riichi bets: %3"
 msgstr ""
 
-#: app/helpers/gameLog.ts:68:13
+#: app/helpers/gameLog.ts:69:13
 msgid "all tenpai"
 msgstr ""
 
-#: app/helpers/gameLog.ts:69:59
+#: app/helpers/gameLog.ts:70:59
 msgid "all noten"
 msgstr ""
 
-#: app/helpers/gameLog.ts:75:14
+#: app/helpers/gameLog.ts:76:14
 msgctxt "Abortive draw log item"
 msgid "%1: Abortive draw. Riichi bets: %2"
 msgstr ""
 
-#: app/helpers/gameLog.ts:82:14
+#: app/helpers/gameLog.ts:83:14
 msgctxt "Chombo log item"
 msgid "%1: Chombo (<b>%2</b>)"
 msgstr ""
 
-#: app/helpers/gameLog.ts:89:14
+#: app/helpers/gameLog.ts:90:14
 msgctxt "Nagashi log item"
 msgid "%1: Nagashi mangan (<b>%2</b>). Riichi bets: %3"
 msgstr ""
 
-#: app/helpers/gameLog.ts:102:17
+#: app/helpers/gameLog.ts:103:17
 msgctxt "Multiron item partial"
 msgid "<b>%1</b> (pao: <b>%2</b>)"
 msgstr ""
 
-#: app/helpers/gameLog.ts:107:20
+#: app/helpers/gameLog.ts:108:20
 msgctxt "Multiron inner log item"
 msgid "<li>%1 - %2, %3</li>"
 msgstr ""
 
-#: app/helpers/gameLog.ts:116:9
+#: app/helpers/gameLog.ts:117:9
 msgctxt "Multiron outer log item"
 msgid "%1: Ron (<b>%2</b>). Riichi bets: %3"
 msgstr ""
 
-#: app/helpers/gameLog.ts:147:19
+#: app/helpers/gameLog.ts:137:19
 msgid "dora %1"
 msgstr ""
 
-#: app/helpers/gameLog.ts:154:12
+#: app/helpers/gameLog.ts:144:12
 msgid "yakuman!"
 msgstr ""
 
-#: app/helpers/gameLog.ts:159:10
+#: app/helpers/gameLog.ts:149:10
 msgid "%1 han, %2 fu"
-msgstr ""
-
-#: app/helpers/yaku.ts:85:34
-msgid "Riichi"
 msgstr ""
 
 #: app/helpers/yaku.ts:89:34
@@ -1164,6 +1241,149 @@ msgstr ""
 msgid "Last update: %1"
 msgstr ""
 
+#: app/pages/BroadcastControl.tsx:65:29
+#: app/pages/BroadcastControl.tsx:128:27
+msgid "Unable to load stream data"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:141:23
+msgid "Rotate seats counterclockwise"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:144:24
+msgid "Planned games"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:144:51
+msgid "Active games"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:149:48
+#: app/pages/StreamOverlay.tsx:133:43
+msgid "Table %1"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:149:90
+#: app/pages/StreamOverlay.tsx:133:85
+msgid "Game"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:228:18
+msgid "Stream settings were changed in another window"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:230:18
+msgid "Unable to save stream settings"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:240:16
+msgid "Mirror overlay"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:241:23
+msgid "Show scores relative to starting points"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:242:19
+msgid "Show full scores"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:243:24
+msgid "Show dora indicators"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:244:21
+msgid "Show last round result"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:245:26
+msgid "Keep last round result visible"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:250:25
+msgid "Stream control"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:257:10
+msgid "Observed tables"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:262:20
+msgid "Game for the stream"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:266:54
+msgid "No tables available"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:273:20
+msgid "The last selected table is no longer available for selection"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:277:16
+msgid "Clear selected table"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:281:14
+msgid "Refresh tables"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:287:29
+msgid "Overlay settings"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:290:22
+msgid "Camera layout"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:293:41
+msgid "4 cameras"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:294:40
+msgid "2 cameras"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:302:22
+msgid "Opacity (%)"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:313:22
+msgid "Result display duration (seconds)"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:338:39
+msgid "Remove tile"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:360:33
+msgid "Add dora tile"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:436:22
+msgid "OBS browser source URL"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:444:40
+msgid "Copied"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:444:60
+msgid "Copy URL"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:447:18
+msgid "Preview overlay"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:454:18
+msgid "Replace OBS link"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:461:12
+msgid "Create OBS link"
+msgstr ""
+
 #: app/pages/EventInfo.tsx:60:20
 #: app/pages/RatingTable.tsx:189:51
 #: app/pages/RecentGames.tsx:83:49
@@ -1416,10 +1636,6 @@ msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:157:17
 msgid "All"
-msgstr ""
-
-#: app/pages/EventRulesOverview/RulesetSettings.tsx:162:16
-msgid "Nagashi mangan"
 msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:163:22
@@ -1873,19 +2089,39 @@ msgstr ""
 msgid "Last series"
 msgstr ""
 
-#: app/pages/TablesState.tsx:87:29
+#: app/pages/StreamOverlay.tsx:73:47
+msgid "Dora indicators"
+msgstr ""
+
+#: app/pages/StreamOverlay.tsx:73:76
+msgid "Dora"
+msgstr ""
+
+#: app/pages/StreamOverlay.tsx:93:34
+msgid "Game finished"
+msgstr ""
+
+#: app/pages/StreamOverlay.tsx:93:61
+msgid "Round %1"
+msgstr ""
+
+#: app/pages/StreamOverlay.tsx:135:52
+msgid "Planned game"
+msgstr ""
+
+#: app/pages/TablesState.tsx:88:29
 msgid "Tables state is not available for aggregated events"
 msgstr ""
 
-#: app/pages/TablesState.tsx:120:19
+#: app/pages/TablesState.tsx:121:19
 msgid "Tables state"
 msgstr ""
 
-#: app/pages/TablesState.tsx:121:22
+#: app/pages/TablesState.tsx:122:22
 msgid "Current tables state for the event \"%1\" provided by Mahjong Pantheon"
 msgstr ""
 
-#: app/pages/TablesState.tsx:132:10
+#: app/pages/TablesState.tsx:133:10
 msgid "Total: %1 / Still playing: %2 / Finished: %3"
 msgstr ""
 

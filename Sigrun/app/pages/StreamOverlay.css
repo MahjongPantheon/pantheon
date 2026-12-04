@@ -1,0 +1,232 @@
+body:has(.stream-overlay) {
+  background: transparent;
+}
+
+.stream-overlay {
+  --stream-inset: clamp(4px, 0.4vw, 10px);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: #fff;
+  font:
+    600 clamp(12px, 2.2vw, 48px) system-ui,
+    sans-serif;
+}
+
+.stream-overlay-center {
+  position: absolute;
+  top: var(--stream-inset);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 34%;
+  font-size: 0.8em;
+}
+
+.stream-overlay[data-camera-layout='two'] .stream-overlay-center {
+  top: auto;
+  bottom: 50%;
+}
+
+.stream-overlay-status,
+.stream-overlay-player,
+.stream-overlay-result {
+  background: rgb(17 28 34 / var(--stream-surface-opacity));
+  border-radius: 6px;
+  padding: 0.3em 0.45em;
+}
+
+.stream-overlay-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em 0.65em;
+  text-align: center;
+}
+
+.stream-overlay-scoreboard,
+.stream-overlay-counter {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
+.stream-overlay-scoreboard {
+  justify-content: center;
+  font-size: clamp(12px, 3.25vw, 65px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.stream-overlay-counter img {
+  width: auto;
+  height: 0.82em;
+}
+
+.stream-overlay-details {
+  margin-top: 0.3em;
+  color: #d7eddf;
+  font-size: 0.7em;
+}
+
+.stream-overlay-player {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+  max-width: 32%;
+  font-size: 0.9em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.stream-overlay-player[data-seat='0'] {
+  right: var(--stream-inset);
+  bottom: var(--stream-inset);
+}
+
+.stream-overlay-player[data-seat='1'] {
+  top: var(--stream-inset);
+  right: var(--stream-inset);
+}
+
+.stream-overlay-player[data-seat='2'] {
+  top: var(--stream-inset);
+  left: var(--stream-inset);
+}
+
+.stream-overlay-player[data-seat='3'] {
+  bottom: var(--stream-inset);
+  left: var(--stream-inset);
+}
+
+.stream-overlay[data-camera-layout='two'] .stream-overlay-player[data-seat='1'] {
+  top: auto;
+  right: auto;
+  bottom: 50%;
+  left: var(--stream-inset);
+}
+
+.stream-overlay[data-camera-layout='two'] .stream-overlay-player[data-seat='2'] {
+  top: auto;
+  right: var(--stream-inset);
+  bottom: 50%;
+  left: auto;
+}
+
+.stream-overlay-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stream-overlay-player strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.stream-overlay-wind {
+  color: #a4e7bd;
+}
+
+.stream-overlay-player-riichi {
+  position: absolute;
+  top: -0.36em;
+  left: 50%;
+  width: 2.7em;
+  max-width: 100%;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+
+.stream-overlay[data-camera-layout='four']
+  .stream-overlay-player:is([data-seat='1'], [data-seat='2'])
+  .stream-overlay-player-riichi {
+  top: calc(100% + 0.36em);
+}
+
+.stream-overlay-dora {
+  display: flex;
+  align-items: center;
+  gap: 0.1em;
+  min-width: 0;
+}
+
+.stream-overlay-dora-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.08em;
+  min-width: 0;
+  max-width: 3.45em;
+}
+
+.stream-overlay-dora-label {
+  writing-mode: vertical-rl;
+  font-size: max(9px, 0.25em);
+  line-height: 1;
+  color: #d7eddf;
+}
+
+.stream-overlay-tile {
+  flex: none;
+  width: 0.62em;
+  height: auto;
+  background: #fff;
+  border-radius: 4px;
+}
+
+.stream-overlay-result {
+  position: absolute;
+  top: calc(100% + var(--stream-inset));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(94vw, 42em);
+  display: grid;
+  gap: 0.3em;
+  font-size: clamp(10px, 1.3vw, 26px);
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.stream-overlay-result-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  font-size: 1.2em;
+}
+
+.stream-overlay-result-hand > strong {
+  font-size: 1.1em;
+}
+
+.stream-overlay-result-scores {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.stream-overlay-result-scores :is(th, td) {
+  padding: 0.12em 0.45em;
+  text-align: right;
+}
+
+.stream-overlay-result-scores th:first-child {
+  text-align: left;
+}
+
+.stream-overlay-result-scores td {
+  white-space: nowrap;
+}
+
+.stream-overlay-result-scores [data-sign='1'] {
+  color: #a4e7bd;
+}
+
+.stream-overlay-result-scores [data-sign='-1'] {
+  color: #ffb6a5;
+}

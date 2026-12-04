@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 19:39+0100\n"
+"POT-Creation-Date: 2026-12-01 23:46+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -61,115 +61,124 @@ msgstr ""
 msgid "Manage privileges"
 msgstr ""
 
-#: app/components/MainMenu.tsx:128:27
+#: app/components/MainMenu.tsx:129:27
+msgid "Stream control"
+msgstr ""
+
+#: app/components/MainMenu.tsx:138:27
 #: app/pages/OwnedEvents.tsx:431:36
 #: app/pages/OwnedEvents.tsx:433:35
 msgid "Manage players"
 msgstr ""
 
-#: app/components/MainMenu.tsx:138:29
+#: app/components/MainMenu.tsx:148:29
 #: app/pages/OwnedEvents.tsx:440:35
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:234:25
 msgid "Penalties"
 msgstr ""
 
-#: app/components/MainMenu.tsx:145:29
+#: app/components/MainMenu.tsx:155:29
 #: app/pages/OwnedEvents.tsx:447:35
 msgid "Manage games"
 msgstr ""
 
-#: app/components/MainMenu.tsx:155:27
+#: app/components/MainMenu.tsx:165:27
 #: app/pages/OwnedEvents.tsx:455:37
 msgid "Predefined seating"
 msgstr ""
 
-#: app/components/MainMenu.tsx:166:24
+#: app/components/MainMenu.tsx:176:24
 #: app/pages/OwnedEvents.tsx:461:44
 #: app/pages/ProfileManage.tsx:317:29
 msgid "Danger zone"
 msgstr ""
 
-#: app/components/MainMenu.tsx:173:24
+#: app/components/MainMenu.tsx:183:24
 #: app/pages/OwnedEvents.tsx:465:42
 #: app/pages/OwnedEvents.tsx:470:36
 msgid "Rebuild scoring"
 msgstr ""
 
-#: app/components/MainMenu.tsx:185:24
+#: app/components/MainMenu.tsx:195:24
 msgid "Recalculate achievements"
 msgstr ""
 
-#: app/components/MainMenu.tsx:201:24
+#: app/components/MainMenu.tsx:211:24
 msgid "Recalculate players stats"
 msgstr ""
 
-#: app/components/MainMenu.tsx:217:24
+#: app/components/MainMenu.tsx:227:24
 #: app/pages/OwnedEvents.tsx:476:40
 #: app/pages/OwnedEvents.tsx:484:34
 msgid "Finish event"
 msgstr ""
 
-#: app/components/MainMenu.tsx:236:18
+#: app/components/MainMenu.tsx:246:18
 msgid "Common actions"
 msgstr ""
 
-#: app/components/MainMenu.tsx:244:17
+#: app/components/MainMenu.tsx:254:17
 msgid "All events"
 msgstr ""
 
-#: app/components/MainMenu.tsx:252:19
+#: app/components/MainMenu.tsx:262:19
 msgid "My events"
 msgstr ""
 
-#: app/components/MainMenu.tsx:261:19
+#: app/components/MainMenu.tsx:271:19
+#: app/pages/Stream/ObservedTables.tsx:100:25
+msgid "Observed events"
+msgstr ""
+
+#: app/components/MainMenu.tsx:280:19
 msgid "Create new event"
 msgstr ""
 
-#: app/components/MainMenu.tsx:270:19
+#: app/components/MainMenu.tsx:289:19
 msgid "Sign in"
 msgstr ""
 
-#: app/components/MainMenu.tsx:279:19
+#: app/components/MainMenu.tsx:298:19
 msgid "Sign up"
 msgstr ""
 
-#: app/components/MainMenu.tsx:288:19
+#: app/components/MainMenu.tsx:307:19
 #: app/pages/ProfileManageAdmin.tsx:347:21
 msgid "Register player"
 msgstr ""
 
-#: app/components/MainMenu.tsx:297:19
+#: app/components/MainMenu.tsx:316:19
 #: app/pages/SystemStats.tsx:104:16
 msgid "System stats"
 msgstr ""
 
-#: app/components/MainMenu.tsx:306:19
+#: app/components/MainMenu.tsx:325:19
 msgid "Edit profile"
 msgstr ""
 
-#: app/components/MainMenu.tsx:315:19
+#: app/components/MainMenu.tsx:334:19
 msgid "Notifications"
 msgstr ""
 
-#: app/components/MainMenu.tsx:324:19
+#: app/components/MainMenu.tsx:343:19
 msgid "Sign out"
 msgstr ""
 
-#: app/components/MainMenu.tsx:333:17
+#: app/components/MainMenu.tsx:352:17
 msgid "Open assistant"
 msgstr ""
 
-#: app/components/MainMenu.tsx:342:18
+#: app/components/MainMenu.tsx:361:18
 #: app/services/i18n.be.test.ts:35:12
 #: app/services/i18n.selection.test.ts:23:10
 msgid "Language"
 msgstr ""
 
-#: app/components/MainMenu.tsx:416:18
+#: app/components/MainMenu.tsx:435:18
 msgid "Toggle dimmed colors"
 msgstr ""
 
-#: app/components/MainMenu.tsx:426:18
+#: app/components/MainMenu.tsx:445:18
 msgid "Toggle color scheme"
 msgstr ""
 
@@ -337,6 +346,7 @@ msgid "Nagashi mangan, nagashi: %1, tempai: %2, riichi: %3"
 msgstr ""
 
 #: app/helpers/yaku.ts:85:34
+#: app/pages/Stream/ObservedTables.tsx:218:12
 msgid "Riichi"
 msgstr ""
 
@@ -590,7 +600,7 @@ msgstr ""
 msgid "North wind"
 msgstr ""
 
-#: app/Layout.tsx:380:25
+#: app/Layout.tsx:397:25
 msgid "Game & profile management - Forseti"
 msgstr ""
 
@@ -611,11 +621,12 @@ msgstr ""
 #: app/pages/PlayersManage/LocalIdsTab.tsx:74:18
 #: app/pages/PlayersManage/ManagementTab.tsx:86:18
 #: app/pages/PlayersManage/TeamNamesTab.tsx:74:18
-#: app/pages/PrivilegesManage/index.tsx:60:18
+#: app/pages/PrivilegesManage/index.tsx:71:18
 #: app/pages/PrivilegesManage/ManagementTab.tsx:65:18
 #: app/pages/PrivilegesManage/ManagementTab.tsx:82:18
 #: app/pages/PrivilegesManage/ManagementTab.tsx:120:28
 #: app/pages/PrivilegesManage/ManagementTab.tsx:196:28
+#: app/pages/PrivilegesManage/ObserverManagement.tsx:46:37
 #: app/pages/SystemStats.tsx:128:18
 msgid "Error has occurred"
 msgstr ""
@@ -1427,6 +1438,7 @@ msgid "All except triple ron"
 msgstr ""
 
 #: app/pages/OwnedEventsEdit/RoundOutcomeSettings.tsx:50:16
+#: app/pages/Stream/ObservedTables.tsx:202:43
 msgid "Nagashi mangan"
 msgstr ""
 
@@ -2039,7 +2051,7 @@ msgstr ""
 msgid "Team:"
 msgstr ""
 
-#: app/pages/PrivilegesManage/index.tsx:43:16
+#: app/pages/PrivilegesManage/index.tsx:46:16
 msgid "Manage privileges in event"
 msgstr ""
 
@@ -2113,6 +2125,18 @@ msgstr ""
 
 #: app/pages/PrivilegesManage/ManagementTab.tsx:286:14
 msgid "Privileges are updated with delay of up to 10 minutes, so be careful with it as privileges assigned by mistake won't be revoked for 10 minutes."
+msgstr ""
+
+#: app/pages/PrivilegesManage/ObserverManagement.tsx:45:25
+msgid "Event observers"
+msgstr ""
+
+#: app/pages/PrivilegesManage/ObserverManagement.tsx:53:26
+msgid "Find and add observer by name..."
+msgstr ""
+
+#: app/pages/PrivilegesManage/ObserverManagement.tsx:64:18
+msgid "Remove observer"
 msgstr ""
 
 #: app/pages/ProfileConfirm.tsx:33:16
@@ -2546,6 +2570,88 @@ msgstr ""
 
 #: app/pages/ProfileSignup.tsx:174:14
 msgid "show / hide"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:69:14
+msgid "Planned games"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:70:13
+msgid "Active games"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:71:12
+msgid "No tables available"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:73:34
+msgid "Table %1"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:73:76
+msgid "Game"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:79:30
+msgid "Unable to load stream data"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:106:16
+msgid "No events assigned for observation"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:139:41
+#: app/pages/Stream/ObservedTables.tsx:208:10
+msgid "Observed tables"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:196:39
+msgid "Ron"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:197:44
+msgid "Multiple ron"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:198:41
+msgid "Tsumo"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:199:40
+msgid "Exhaustive draw"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:200:41
+msgid "Abortive draw"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:201:42
+msgid "Chombo"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:213:16
+#: app/pages/Stream/ObservedTables.tsx:248:20
+msgid "Round %1"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:215:12
+msgid "Honba"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:222:14
+msgid "Time remaining"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:232:52
+msgid "Dealer"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:239:25
+msgid "Game log"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:241:16
+msgid "No rounds yet"
 msgstr ""
 
 #: app/pages/SystemStats.tsx:159:16

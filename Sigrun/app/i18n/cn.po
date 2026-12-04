@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 19:20+0100\n"
+"POT-Creation-Date: 2026-12-04 16:29+0100\n"
 "PO-Revision-Date: 2026-10-20 00:34+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -42,7 +42,7 @@ msgctxt "Achievements badge"
 msgid "%1 fu"
 msgstr "%1 符"
 
-#: app/components/HandsGraph.tsx:81:21 app/helpers/gameLog.ts:157:12
+#: app/components/HandsGraph.tsx:81:21 app/helpers/gameLog.ts:147:12
 msgid "%1 han"
 msgstr "%1 番"
 
@@ -56,7 +56,7 @@ msgctxt "Achievements badge"
 msgid "%1 han (%2)"
 msgstr "%1 番 (%2)"
 
-#: app/helpers/gameLog.ts:159:10
+#: app/helpers/gameLog.ts:149:10
 msgid "%1 han, %2 fu"
 msgstr "%1 番，%2 符"
 
@@ -130,47 +130,47 @@ msgid "%1 yakuhai"
 msgid_plural "%1 yakuhais"
 msgstr[0] "%1 次役牌"
 
-#: app/helpers/gameLog.ts:54:14
+#: app/helpers/gameLog.ts:55:14
 msgctxt "Tsumo log item"
 msgid "%1: <b>%2</b> - %3 %4, %5. Riichi bets: %6"
 msgstr "%1: <b>%2</b> - %3 %4，%5。立直棒：%6"
 
-#: app/helpers/gameLog.ts:38:14
+#: app/helpers/gameLog.ts:39:14
 msgctxt "Ron log item"
 msgid "%1: <b>%2</b> - %3 (%4), %5. Riichi bets: %6"
 msgstr "%1: <b>%2</b> - %3 (%4)，%5。立直棒：%6"
 
-#: app/helpers/gameLog.ts:75:14
+#: app/helpers/gameLog.ts:76:14
 msgctxt "Abortive draw log item"
 msgid "%1: Abortive draw. Riichi bets: %2"
 msgstr "%1: 中途流局。立直棒：%2"
 
-#: app/helpers/gameLog.ts:82:14
+#: app/helpers/gameLog.ts:83:14
 msgctxt "Chombo log item"
 msgid "%1: Chombo (<b>%2</b>)"
 msgstr "%1: 犯规 (<b>%2</b>)"
 
-#: app/helpers/gameLog.ts:65:14
+#: app/helpers/gameLog.ts:66:14
 msgctxt "Draw log item"
 msgid "%1: Exhaustive draw (tenpai: %2). Riichi bets: %3"
 msgstr "%1: 流局（听牌：%2）。立直棒：%3"
 
-#: app/helpers/gameLog.ts:89:14
+#: app/helpers/gameLog.ts:90:14
 msgctxt "Nagashi log item"
 msgid "%1: Nagashi mangan (<b>%2</b>). Riichi bets: %3"
 msgstr "%1: 流局满贯 (<b>%2</b>)。立直棒：%3"
 
-#: app/helpers/gameLog.ts:116:9
+#: app/helpers/gameLog.ts:117:9
 msgctxt "Multiron outer log item"
 msgid "%1: Ron (<b>%2</b>). Riichi bets: %3"
 msgstr "%1: 荣和 (<b>%2</b>)。立直棒：%3"
 
-#: app/helpers/gameLog.ts:53:11
+#: app/helpers/gameLog.ts:54:11
 msgctxt "Tsumo log item partial"
 msgid "(tsumo)"
 msgstr "（自摸）"
 
-#: app/helpers/gameLog.ts:50:11
+#: app/helpers/gameLog.ts:51:11
 msgctxt "Tsumo item partial"
 msgid "(tsumo, pao: <b>%1</b>)"
 msgstr "（自摸，包牌玩家：<b>%1</b>）"
@@ -190,6 +190,10 @@ msgstr "第 1 名"
 #: app/components/PlayerStatsListing.tsx:34:5
 msgid "1st place: "
 msgstr "第 1 名： "
+
+#: app/pages/BroadcastControl.tsx:294:40
+msgid "2 cameras"
+msgstr ""
 
 #: app/pages/EventRulesOverview/UmaSelect.tsx:88:16
 msgid "2nd"
@@ -211,6 +215,10 @@ msgstr "第 3 名"
 msgid "3rd place: "
 msgstr "第 3 名： "
 
+#: app/pages/BroadcastControl.tsx:293:41
+msgid "4 cameras"
+msgstr ""
+
 #: app/pages/EventRulesOverview/UmaSelect.tsx:95:18
 msgid "4th"
 msgstr "第 4 名"
@@ -219,20 +227,25 @@ msgstr "第 4 名"
 msgid "4th place: "
 msgstr "第 4 名： "
 
-#: app/helpers/gameLog.ts:102:17
+#: app/helpers/gameLog.ts:103:17
 msgctxt "Multiron item partial"
 msgid "<b>%1</b> (pao: <b>%2</b>)"
 msgstr "<b>%1</b>（包牌玩家：<b>%2</b>）"
 
-#: app/helpers/gameLog.ts:33:11
+#: app/helpers/gameLog.ts:34:11
 msgctxt "Ron log item partial"
 msgid "<b>%1</b>, pao: <b>%2</b>"
 msgstr "<b>%1</b>，包牌玩家：<b>%2</b>"
 
-#: app/helpers/gameLog.ts:107:20
+#: app/helpers/gameLog.ts:108:20
 msgctxt "Multiron inner log item"
 msgid "<li>%1 - %2, %3</li>"
 msgstr "<li>%1 - %2，%3</li>"
+
+#: app/components/StreamRoundResult.tsx:42:41
+#, fuzzy
+msgid "Abortive draw"
+msgstr "允许中途流局"
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:148:16
 msgid "Abortive draws"
@@ -243,7 +256,7 @@ msgstr ""
 msgid "Achievements"
 msgstr "成就"
 
-#: app/components/MainMenu.tsx:136:38 app/components/MainMenu.tsx:137:26
+#: app/components/MainMenu.tsx:157:38 app/components/MainMenu.tsx:158:26
 msgctxt "Event menu"
 msgid "Achievements"
 msgstr "成就"
@@ -260,6 +273,15 @@ msgstr "合并活动不提供成就"
 msgid "Achievements list for the event \"%1\" provided by Mahjong Pantheon"
 msgstr "由 Mahjong Pantheon 提供的活动“%1”成就列表"
 
+#: app/pages/BroadcastControl.tsx:144:51
+#, fuzzy
+msgid "Active games"
+msgstr "最近对局"
+
+#: app/pages/BroadcastControl.tsx:360:33
+msgid "Add dora tile"
+msgstr ""
+
 #: app/components/AddOnlineReplayModal.tsx:60:14
 msgid "Add online game"
 msgstr "添加在线对局"
@@ -272,6 +294,10 @@ msgstr "添加在线对局"
 #: app/components/AddOnlineReplayModal.tsx:76:12
 msgid "Add replay"
 msgstr "添加牌谱"
+
+#: app/components/StreamRoundResult.tsx:112:32
+msgid "After"
+msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:99:16
 msgid "Agariyame"
@@ -408,6 +434,10 @@ msgstr "均衡分配座风"
 msgid "Because of riichi: "
 msgstr "因立直： "
 
+#: app/components/StreamRoundResult.tsx:110:32
+msgid "Before"
+msgstr ""
+
 #: app/pages/Achievements.tsx:118:14
 msgid "Best hand"
 msgstr "最佳手牌"
@@ -428,6 +458,11 @@ msgstr "获得的立直棒： "
 msgid "Brave minesweeper"
 msgstr "勇敢的扫雷者"
 
+#: app/components/MainMenu.tsx:188:38 app/components/MainMenu.tsx:189:26
+msgctxt "Event menu"
+msgid "Broadcast"
+msgstr ""
+
 #: app/components/PlayerStatsListing.tsx:172:20
 msgid "By ron: "
 msgstr "荣和： "
@@ -436,9 +471,17 @@ msgstr "荣和： "
 msgid "By tsumo: "
 msgstr "自摸： "
 
+#: app/pages/BroadcastControl.tsx:290:22
+msgid "Camera layout"
+msgstr ""
+
 #: app/pages/Achievements.tsx:480:14
 msgid "Careful planning"
 msgstr "精心策划"
+
+#: app/components/StreamRoundResult.tsx:111:32
+msgid "Change"
+msgstr ""
 
 #: app/helpers/yaku.ts:197:34
 msgid "Chankan"
@@ -473,6 +516,11 @@ msgstr "筹码"
 msgid "Chips value"
 msgstr "筹码点数"
 
+#: app/components/StreamRoundResult.tsx:43:42
+#, fuzzy
+msgid "Chombo"
+msgstr "犯规：%1"
+
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:71:16
 msgid "Chombo after time is out counts as hand"
 msgstr "超时后的犯规计为一局"
@@ -497,15 +545,24 @@ msgstr "九莲宝灯"
 msgid "Chuuren poutou 9-side"
 msgstr "纯正九莲宝灯"
 
+#: app/pages/BroadcastControl.tsx:277:16
+#, fuzzy
+msgid "Clear selected table"
+msgstr "查看所选对局详情"
+
 #: app/pages/PlayerStats.tsx:297:20
 msgid "Close game preview"
 msgstr "关闭对局预览"
+
+#: app/components/StreamRoundResult.tsx:93:54
+msgid "Closed hand"
+msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:185:16
 msgid "Collect riichi bets by atamahane"
 msgstr "按头跳规则分配立直棒"
 
-#: app/components/MainMenu.tsx:178:33
+#: app/components/MainMenu.tsx:209:33
 msgid "Common actions"
 msgstr "常用操作"
 
@@ -516,6 +573,14 @@ msgstr "综合统计"
 #: app/pages/EventRulesOverview/UmaSelect.tsx:46:20
 msgid "Complex position-based"
 msgstr "按顺位设置复杂顺位分"
+
+#: app/pages/BroadcastControl.tsx:444:40
+msgid "Copied"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:444:60
+msgid "Copy URL"
+msgstr ""
 
 #: app/pages/Achievements.tsx:141:32 app/pages/Achievements.tsx:168:32
 #: app/pages/Achievements.tsx:197:32 app/pages/Achievements.tsx:222:32
@@ -537,11 +602,15 @@ msgid ""
 "Count of session in game series. Set to 0 to disable series functionality."
 msgstr "系列中的对局场数。设为 0 可禁用系列功能。"
 
-#: app/components/MainMenu.tsx:64:37
+#: app/pages/BroadcastControl.tsx:461:12
+msgid "Create OBS link"
+msgstr ""
+
+#: app/components/MainMenu.tsx:85:37
 msgid "Current event"
 msgstr "当前活动"
 
-#: app/pages/TablesState.tsx:121:22
+#: app/pages/TablesState.tsx:122:22
 msgid "Current tables state for the event \"%1\" provided by Mahjong Pantheon"
 msgstr "由 Mahjong Pantheon 提供的活动“%1”当前桌况"
 
@@ -566,7 +635,7 @@ msgstr "放铳： "
 msgid "Description"
 msgstr "说明"
 
-#: app/components/MainMenu.tsx:83:36 app/components/MainMenu.tsx:84:24
+#: app/components/MainMenu.tsx:104:36 app/components/MainMenu.tsx:105:24
 msgctxt "Event menu"
 msgid "Description"
 msgstr "说明"
@@ -591,9 +660,18 @@ msgstr ""
 msgid "Do not interrupt session until it ends"
 msgstr "对局自然结束前不终止"
 
+#: app/pages/StreamOverlay.tsx:73:76
+#, fuzzy
+msgid "Dora"
+msgstr "宝牌之王"
+
 #: app/components/PlayerStatsListing.tsx:135:16
 msgid "Dora collected: "
 msgstr "获得的宝牌数： "
+
+#: app/pages/StreamOverlay.tsx:73:47
+msgid "Dora indicators"
+msgstr ""
 
 #: app/pages/Achievements.tsx:505:14
 msgid "Dora lord"
@@ -623,7 +701,7 @@ msgstr "自风：东"
 msgid "East wind"
 msgstr "东风"
 
-#: app/components/MainMenu.tsx:195:34 app/components/MainMenu.tsx:196:22
+#: app/components/MainMenu.tsx:226:34 app/components/MainMenu.tsx:227:22
 msgid "Edit my profile"
 msgstr "编辑我的个人资料"
 
@@ -639,7 +717,7 @@ msgstr "启用聚合役牌"
 msgid "Equalize uma"
 msgstr "同分时平分顺位分"
 
-#: app/components/MainMenu.tsx:74:40 app/components/MainMenu.tsx:75:28
+#: app/components/MainMenu.tsx:95:40 app/components/MainMenu.tsx:96:28
 msgid "Event admin panel"
 msgstr "活动管理面板"
 
@@ -659,6 +737,10 @@ msgstr "活动平台"
 #: app/pages/EventInfo.tsx:118:18
 msgid "Event referees: "
 msgstr "活动裁判： "
+
+#: app/components/StreamRoundResult.tsx:41:40
+msgid "Exhaustive draw"
+msgstr ""
 
 #: app/pages/EventRulesOverview/OnlineSettings.tsx:48:22
 msgid "External gaming platform for the tournament"
@@ -704,6 +786,10 @@ msgstr "替补玩家的固定得分"
 msgid "Fixed uma for replacement player"
 msgstr "替补玩家的固定顺位分"
 
+#: app/pages/BroadcastControl.tsx:149:90 app/pages/StreamOverlay.tsx:133:85
+msgid "Game"
+msgstr ""
+
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:91:25
 msgid "Game duration"
 msgstr "对局时长"
@@ -711,6 +797,14 @@ msgstr "对局时长"
 #: app/pages/EventRulesOverview/OnlineSettings.tsx:78:16
 msgid "Game expiration time (in hours)"
 msgstr "对局有效期（小时）"
+
+#: app/pages/StreamOverlay.tsx:93:34
+msgid "Game finished"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:262:20
+msgid "Game for the stream"
+msgstr ""
 
 #: app/pages/Game.tsx:67:44
 msgid "Game preview"
@@ -850,6 +944,10 @@ msgstr "字牌的贵客"
 msgid "Haitei"
 msgstr "海底摸月"
 
+#: app/components/StreamRoundResult.tsx:99:23
+msgid "Hand payment: %1"
+msgstr ""
+
 #: app/components/HandsGraph.tsx:66:29
 msgid "Hands count"
 msgstr "和牌次数"
@@ -870,6 +968,11 @@ msgstr ""
 msgctxt "context"
 msgid "Hello %1"
 msgstr ""
+
+#: app/components/StreamRoundResult.tsx:66:61 app/pages/StreamOverlay.tsx:98:65
+#, fuzzy
+msgid "Honba"
+msgstr "本场点数"
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:217:16
 msgid "Honba Value"
@@ -990,6 +1093,10 @@ msgstr "计划通"
 msgid "Kazoe yakuman"
 msgstr "累计役满"
 
+#: app/pages/BroadcastControl.tsx:245:26
+msgid "Keep last round result visible"
+msgstr ""
+
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:200:16
 msgid "Kiriage mangan"
 msgstr "切上满贯"
@@ -1006,7 +1113,7 @@ msgstr "国士无双十三面听"
 msgid "Kuitan"
 msgstr "食断"
 
-#: app/components/MainMenu.tsx:243:33 app/components/MainMenu.tsx:244:20
+#: app/components/MainMenu.tsx:274:33 app/components/MainMenu.tsx:275:20
 #: app/services/i18n.be.test.ts:35:12 app/services/i18n.selection.test.ts:23:10
 msgid "Language"
 msgstr "语言"
@@ -1023,6 +1130,12 @@ msgstr "最近对局"
 #: app/pages/RecentGames.tsx:86:24
 msgid "Last games of the event \"%1\", page %2, provided by Mahjong Pantheon"
 msgstr "由 Mahjong Pantheon 提供的活动“%1”最近对局，第 %2 页"
+
+#: app/components/StreamRoundResult.tsx:62:60
+#: app/components/StreamRoundResult.tsx:73:45
+#, fuzzy
+msgid "Last round"
+msgstr "场风：东"
 
 #: app/pages/SeriesRating.tsx:135:22
 msgid "Last series"
@@ -1087,14 +1200,24 @@ msgstr "最少对局场数"
 msgid "Minimum: "
 msgstr "最小值： "
 
+#: app/pages/BroadcastControl.tsx:240:16
+msgid "Mirror overlay"
+msgstr ""
+
 #: app/components/PlayerStatsListing.tsx:105:14
 msgid "Misc stats"
 msgstr "其他统计"
+
+#: app/components/StreamRoundResult.tsx:39:44
+#, fuzzy
+msgid "Multiple ron"
+msgstr "多倍役满"
 
 #: app/pages/EventRulesOverview/YakuSettings.tsx:49:16
 msgid "Multiple yakumans"
 msgstr "多倍役满"
 
+#: app/components/StreamRoundResult.tsx:44:43
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:162:16
 msgid "Nagashi mangan"
 msgstr "流局满贯"
@@ -1110,6 +1233,10 @@ msgstr "下一场对局"
 #: app/pages/Achievements.tsx:645:14
 msgid "Ninja"
 msgstr "忍者"
+
+#: app/pages/BroadcastControl.tsx:266:54
+msgid "No tables available"
+msgstr ""
 
 #: app/pages/Achievements.tsx:365:20
 msgid "No yakumans have been collected"
@@ -1130,6 +1257,14 @@ msgstr "北风"
 #: app/pages/EventRulesOverview/OnlineSettings.tsx:56:19
 msgid "Not selected"
 msgstr "未选择"
+
+#: app/pages/BroadcastControl.tsx:436:22
+msgid "OBS browser source URL"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:257:10
+msgid "Observed tables"
+msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:209:16
 msgid "Oka bonus"
@@ -1155,9 +1290,17 @@ msgstr ""
 msgid "Only for prescripted events, just follow the script"
 msgstr "仅适用于预设活动，按照活动脚本执行"
 
-#: app/components/MainMenu.tsx:227:32 app/components/MainMenu.tsx:228:20
+#: app/pages/BroadcastControl.tsx:302:22
+msgid "Opacity (%)"
+msgstr ""
+
+#: app/components/MainMenu.tsx:258:32 app/components/MainMenu.tsx:259:20
 msgid "Open assistant"
 msgstr "打开助手"
+
+#: app/components/StreamRoundResult.tsx:93:31
+msgid "Open hand"
+msgstr ""
 
 #: app/components/AppHeader.tsx:121:24 app/components/AppHeader.tsx:134:24
 msgid "Open menu"
@@ -1174,6 +1317,11 @@ msgstr "其他情况"
 #: app/pages/Achievements.tsx:147:14
 msgid "Over 9000 fu"
 msgstr "超过 9000 符"
+
+#: app/pages/BroadcastControl.tsx:287:29
+#, fuzzy
+msgid "Overlay settings"
+msgstr "役设置"
 
 #: app/pages/EventRulesOverview/YakuSettings.tsx:94:25
 msgid "Pao rule enabled for:"
@@ -1221,6 +1369,15 @@ msgstr "顺位 / 对局结果"
 msgid "Places stats"
 msgstr "顺位统计"
 
+#: app/pages/StreamOverlay.tsx:135:52
+msgid "Planned game"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:144:24
+#, fuzzy
+msgid "Planned games"
+msgstr "最近对局"
+
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:121:16
 msgid "Play additional rounds"
 msgstr "允许延长对局"
@@ -1233,6 +1390,10 @@ msgstr "仅进行东风战"
 msgid ""
 "Play with 3 players instead of 4. The North seat is removed; uma and seating "
 "are adjusted accordingly."
+msgstr ""
+
+#: app/components/StreamRoundResult.tsx:109:32
+msgid "Player"
 msgstr ""
 
 #: app/pages/RatingTable.tsx:607:7
@@ -1256,7 +1417,7 @@ msgstr "玩家统计"
 msgid "Players having a required minimum of games"
 msgstr "已达到最低对局场数的玩家"
 
-#: app/components/MainMenu.tsx:127:26
+#: app/components/MainMenu.tsx:148:26
 msgctxt "Event menu"
 msgid "Players registered to event"
 msgstr "活动已注册玩家"
@@ -1277,6 +1438,10 @@ msgstr "自摸时每名对手每本场支付的点数。荣和时放铳者支付
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:110:22
 msgid "Prescripted wind shuffle"
 msgstr "预设座风分配"
+
+#: app/pages/BroadcastControl.tsx:447:18
+msgid "Preview overlay"
+msgstr ""
 
 #: app/pages/PlayerStats.tsx:255:20
 msgid "Previous game"
@@ -1301,7 +1466,7 @@ msgstr "排名分"
 msgid "Rating table"
 msgstr "排名表"
 
-#: app/components/MainMenu.tsx:107:36 app/components/MainMenu.tsx:108:24
+#: app/components/MainMenu.tsx:128:36 app/components/MainMenu.tsx:129:24
 msgctxt "Event menu"
 msgid "Rating table"
 msgstr "排名表"
@@ -1318,7 +1483,7 @@ msgstr "由 Mahjong Pantheon 提供的活动“%1”排名表"
 msgid "Recent games"
 msgstr "最近对局"
 
-#: app/components/MainMenu.tsx:99:36 app/components/MainMenu.tsx:100:24
+#: app/components/MainMenu.tsx:120:36 app/components/MainMenu.tsx:121:24
 msgctxt "Event menu"
 msgid "Recent games"
 msgstr "最近对局"
@@ -1327,11 +1492,15 @@ msgstr "最近对局"
 msgid "Red dragon"
 msgstr "红中"
 
+#: app/pages/BroadcastControl.tsx:281:14
+msgid "Refresh tables"
+msgstr ""
+
 #: app/pages/RegisteredPlayers.tsx:92:19 app/pages/RegisteredPlayers.tsx:99:27
 msgid "Registered players"
 msgstr "已注册玩家"
 
-#: app/components/MainMenu.tsx:126:38
+#: app/components/MainMenu.tsx:147:38
 msgctxt "Event menu"
 msgid "Registered players"
 msgstr "已注册玩家"
@@ -1340,15 +1509,29 @@ msgstr "已注册玩家"
 msgid "Registered players of the event \"%1\" provided by Mahjong Pantheon"
 msgstr "由 Mahjong Pantheon 提供的活动“%1”已注册玩家列表"
 
+#: app/pages/BroadcastControl.tsx:338:39
+msgid "Remove tile"
+msgstr ""
+
 #: app/helpers/yaku.ts:201:34
 msgid "Renhou"
 msgstr "人和"
+
+#: app/pages/BroadcastControl.tsx:454:18
+msgid "Replace OBS link"
+msgstr ""
 
 #: app/components/AddOnlineReplayModal.tsx:31:22
 msgid "Replay link is invalid. Please check if you copied it correctly"
 msgstr "牌谱链接无效，请检查是否复制正确"
 
-#: app/helpers/yaku.ts:85:34
+#: app/pages/BroadcastControl.tsx:313:22
+msgid "Result display duration (seconds)"
+msgstr ""
+
+#: app/components/StreamRoundResult.tsx:70:62 app/helpers/yaku.ts:85:34
+#: app/pages/BroadcastControl.tsx:409:41 app/pages/StreamOverlay.tsx:102:66
+#: app/pages/StreamOverlay.tsx:178:24
 msgid "Riichi"
 msgstr "立直"
 
@@ -1382,9 +1565,23 @@ msgstr "立直麻将活动列表"
 msgid "Rinshan kaihou"
 msgstr "岭上开花"
 
+#: app/components/StreamRoundResult.tsx:38:39
+#, fuzzy
+msgid "Ron"
+msgstr "荣和：%1"
+
 #: app/components/GameListing.tsx:226:14
 msgid "Ron: %1"
 msgstr "荣和：%1"
+
+#: app/pages/BroadcastControl.tsx:141:23
+msgid "Rotate seats counterclockwise"
+msgstr ""
+
+#: app/pages/StreamOverlay.tsx:93:61
+#, fuzzy
+msgid "Round %1"
+msgstr "和牌局数： "
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:138:25
 msgid "Round outcomes"
@@ -1404,7 +1601,7 @@ msgstr "和牌局数： "
 msgid "Rules overview"
 msgstr "规则概览"
 
-#: app/components/MainMenu.tsx:91:36 app/components/MainMenu.tsx:92:24
+#: app/components/MainMenu.tsx:112:36 app/components/MainMenu.tsx:113:24
 msgctxt "Event menu"
 msgid "Rules overview"
 msgstr "规则概览"
@@ -1479,7 +1676,7 @@ msgstr "系列长度"
 msgid "Series rating"
 msgstr "系列排名"
 
-#: app/components/MainMenu.tsx:146:38 app/components/MainMenu.tsx:147:26
+#: app/components/MainMenu.tsx:167:38 app/components/MainMenu.tsx:168:26
 msgctxt "Event menu"
 msgid "Series rating"
 msgstr "系列排名"
@@ -1508,15 +1705,33 @@ msgstr "小三元"
 msgid "Shousuushii"
 msgstr "小四喜"
 
+#: app/pages/BroadcastControl.tsx:243:24
+msgid "Show dora indicators"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:242:19
+#, fuzzy
+msgid "Show full scores"
+msgstr "目标点数"
+
+#: app/pages/BroadcastControl.tsx:244:21
+#, fuzzy
+msgid "Show last round result"
+msgstr "最后一局犯规时结束对局"
+
+#: app/pages/BroadcastControl.tsx:241:23
+msgid "Show scores relative to starting points"
+msgstr ""
+
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:98:26
 msgid "Shuffle players on the same table randomly"
 msgstr "随机打乱同桌玩家的座风"
 
-#: app/components/MainMenu.tsx:206:34 app/components/MainMenu.tsx:207:22
+#: app/components/MainMenu.tsx:237:34 app/components/MainMenu.tsx:238:22
 msgid "Sign in"
 msgstr "登录"
 
-#: app/components/MainMenu.tsx:217:34 app/components/MainMenu.tsx:218:22
+#: app/components/MainMenu.tsx:248:34 app/components/MainMenu.tsx:249:22
 msgid "Sign up"
 msgstr "注册"
 
@@ -1557,6 +1772,14 @@ msgstr "南风"
 msgid "Step of arbitrary penalty scores"
 msgstr "额外罚分步长"
 
+#: app/pages/BroadcastControl.tsx:250:25
+msgid "Stream control"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:228:18
+msgid "Stream settings were changed in another window"
+msgstr ""
+
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:73:26
 msgid "Sum of points paid by players in noten to players in tenpai"
 msgstr ""
@@ -1573,16 +1796,21 @@ msgstr "四暗刻単騎"
 msgid "Suukantsu"
 msgstr "四杠子"
 
-#: app/pages/TablesState.tsx:120:19
+#: app/pages/BroadcastControl.tsx:149:48 app/pages/StreamOverlay.tsx:133:43
+#, fuzzy
+msgid "Table %1"
+msgstr "桌况"
+
+#: app/pages/TablesState.tsx:121:19
 msgid "Tables state"
 msgstr "桌况"
 
-#: app/components/MainMenu.tsx:116:38 app/components/MainMenu.tsx:117:26
+#: app/components/MainMenu.tsx:137:38 app/components/MainMenu.tsx:138:26
 msgctxt "Event menu"
 msgid "Tables state"
 msgstr "桌况"
 
-#: app/pages/TablesState.tsx:87:29
+#: app/pages/TablesState.tsx:88:29
 msgid "Tables state is not available for aggregated events"
 msgstr "合并活动不提供桌况"
 
@@ -1629,6 +1857,10 @@ msgstr "土田的得意门生"
 msgid "The great dealer"
 msgstr "大庄家"
 
+#: app/pages/BroadcastControl.tsx:273:20
+msgid "The last selected table is no longer available for selection"
+msgstr ""
+
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:149:22
 msgid ""
 "There will be a separate \"Abortive draw\" outcome to record draws due to "
@@ -1654,7 +1886,7 @@ msgstr "计时器"
 msgid "Timer & seating"
 msgstr "计时器与座位表"
 
-#: app/components/MainMenu.tsx:157:40 app/components/MainMenu.tsx:158:28
+#: app/components/MainMenu.tsx:178:40 app/components/MainMenu.tsx:179:28
 msgctxt "Event menu"
 msgid "Timer & seating"
 msgstr "计时器与座位表"
@@ -1677,7 +1909,7 @@ msgstr "计时器初始值。时间到后，将应用下方的对局结束规则
 msgid "To damaten hands: "
 msgstr "向默听手牌放铳： "
 
-#: app/components/MainMenu.tsx:185:32 app/components/MainMenu.tsx:186:20
+#: app/components/MainMenu.tsx:216:32 app/components/MainMenu.tsx:217:20
 msgid "To events list"
 msgstr "返回活动列表"
 
@@ -1689,11 +1921,11 @@ msgstr "向立直手牌放铳： "
 msgid "To open hands: "
 msgstr "向副露手牌放铳： "
 
-#: app/components/MainMenu.tsx:329:33 app/components/MainMenu.tsx:330:20
+#: app/components/MainMenu.tsx:360:33 app/components/MainMenu.tsx:361:20
 msgid "Toggle color scheme"
 msgstr "切换配色方案"
 
-#: app/components/MainMenu.tsx:318:33 app/components/MainMenu.tsx:319:20
+#: app/components/MainMenu.tsx:349:33 app/components/MainMenu.tsx:350:20
 msgid "Toggle dimmed colors"
 msgstr "切换柔和配色"
 
@@ -1714,7 +1946,7 @@ msgstr "总得点： "
 msgid "Total points lost: "
 msgstr "总失点： "
 
-#: app/pages/TablesState.tsx:132:10
+#: app/pages/TablesState.tsx:133:10
 msgid "Total: %1 / Still playing: %2 / Finished: %3"
 msgstr "总计：%1 / 进行中：%2 / 已结束：%3"
 
@@ -1729,6 +1961,11 @@ msgstr "赛事设置"
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:104:26
 msgid "Try to place players on winds they previously played less"
 msgstr "优先将玩家分配到此前较少使用的座风"
+
+#: app/components/StreamRoundResult.tsx:40:41
+#, fuzzy
+msgid "Tsumo"
+msgstr "自摸：%1"
 
 #: app/components/PlayerStatsListing.tsx:280:16
 msgid "Tsumo payments: "
@@ -1757,6 +1994,15 @@ msgstr "第 3 名顺位分罚分"
 #: app/pages/EventRulesOverview/UmaSelect.tsx:74:22
 msgid "Uma penalty for 4th place"
 msgstr "第 4 名顺位分罚分"
+
+#: app/pages/BroadcastControl.tsx:65:29 app/pages/BroadcastControl.tsx:128:27
+msgid "Unable to load stream data"
+msgstr ""
+
+#: app/pages/BroadcastControl.tsx:230:18
+#, fuzzy
+msgid "Unable to save stream settings"
+msgstr "在线活动设置"
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:273:22
 msgid "Use yakitori rule"
@@ -1903,19 +2149,19 @@ msgid ""
 "functionality is available when this flag is set."
 msgstr "请自行准备赛事脚本。启用此选项后，将无法使用自动排座功能。"
 
-#: app/helpers/gameLog.ts:69:59
+#: app/helpers/gameLog.ts:70:59
 msgid "all noten"
 msgstr "全员未听牌"
 
-#: app/helpers/gameLog.ts:68:13
+#: app/helpers/gameLog.ts:69:13
 msgid "all tenpai"
 msgstr "全员听牌"
 
-#: app/helpers/gameLog.ts:147:19
+#: app/helpers/gameLog.ts:137:19
 msgid "dora %1"
 msgstr "宝牌 %1"
 
-#: app/helpers/gameLog.ts:28:20
+#: app/helpers/gameLog.ts:29:20
 msgctxt "Riichi bets count"
 msgid "none"
 msgstr "无"
@@ -1925,20 +2171,17 @@ msgctxt "Achievements badge"
 msgid "yakuman (%1)"
 msgstr "役满 (%1)"
 
-#: app/helpers/gameLog.ts:154:12
+#: app/helpers/gameLog.ts:144:12
 msgid "yakuman!"
 msgstr "役满！"
-
-#~ msgid "Allow abortive draws"
-#~ msgstr "允许中途流局"
 
 #~ msgid ""
 #~ "Amount of points given for each chip. Chips should be set up in "
 #~ "tournament settings in Tenhou.net."
 #~ msgstr "每枚筹码的点数。筹码应在天凤赛事设置中配置。"
 
-#~ msgid "Chombo in last round ends game"
-#~ msgstr "最后一局犯规时结束对局"
+#~ msgid "Cancel"
+#~ msgstr "取消"
 
 #~ msgid "Count of session in game series."
 #~ msgstr "系列中的对局场数。"

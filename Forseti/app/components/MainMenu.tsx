@@ -120,6 +120,16 @@ export const MainMenu = ({
                     onClick={closeMenu}
                   />
                 )}
+                {privilegesLevel >= PrivilegesLevel.ADMIN && (
+                  <MainMenuLink
+                    testId={`forseti-menu-${testIdScope}-event-stream`}
+                    external={ExternalTarget.SIGRUN}
+                    href={`${env.urls.sigrun}/event/${eventId}/broadcast/control`}
+                    icon={<IconExternalLink size={18} />}
+                    text={i18n._t('Stream control')}
+                    onClick={closeMenu}
+                  />
+                )}
                 {privilegesLevel >= PrivilegesLevel.REFEREE && (
                   <MainMenuLink
                     testId={`forseti-menu-${testIdScope}-event-players`}
@@ -250,6 +260,15 @@ export const MainMenu = ({
             href={'/ownedEvents'}
             icon={<IconList size={20} />}
             text={i18n._t('My events')}
+            onClick={closeMenu}
+          />
+        )}
+        {isLoggedIn && (
+          <MainMenuLink
+            testId={`forseti-menu-${testIdScope}-observed-events`}
+            href='/observedEvents'
+            icon={<IconList size={20} />}
+            text={i18n._t('Observed events')}
             onClick={closeMenu}
           />
         )}

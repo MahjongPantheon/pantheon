@@ -1,4 +1,6 @@
 export const routes = [
+  { path: '/event/:eventId/broadcast', page: 'StreamOverlay' },
+  { path: '/event/:eventId/broadcast/control', page: 'BroadcastControl' },
   { path: '/', page: 'EventList' },
   { path: '/filter/:filter', page: 'EventList' },
   { path: '/page/:page', page: 'EventList' },

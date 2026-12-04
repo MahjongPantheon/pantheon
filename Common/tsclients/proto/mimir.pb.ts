@@ -302,6 +302,89 @@ export interface EventsGetTablesStateResponse {
   tables: protoAtoms.TableState[];
 }
 
+export interface StreamPlayer {
+  id: number;
+  title: string;
+  score: number;
+}
+
+export interface StreamTable {
+  sessionHash: string;
+  tableIndex?: number | null | undefined;
+  planned: boolean;
+  players: StreamPlayer[];
+}
+
+export interface EventsGetObservedTablesResponse {
+  tables: StreamTable[];
+}
+
+export interface EventsGetObservedTablePayload {
+  eventId: number;
+  sessionHash: string;
+}
+
+export interface StreamTableState {
+  table: StreamTable;
+  state: protoAtoms.SessionState;
+  timer: EventsGetTimerStateResponse;
+  status: protoAtoms.SessionStatus;
+  startPoints: number;
+}
+
+export interface EventsGetObservedTableResponse {
+  view: StreamTableState;
+  rounds: protoAtoms.RoundState[];
+}
+
+export interface StreamVisualSettings {
+  opacity: number;
+  rotation: number;
+  mirror: boolean;
+  scoreFromZero: boolean;
+  fullScore: boolean;
+  doraIndicators: boolean;
+  showResults: boolean;
+  resultTimeoutSeconds: number;
+  doraTiles: number[];
+  riichiPlayerIds: number[];
+  twoCameraLayout: boolean;
+  forceShowResults: boolean;
+}
+
+export interface StreamControl {
+  readKey: string;
+  sessionHash: string;
+  settings: StreamVisualSettings;
+  revision: number;
+  roundId: number;
+}
+
+export interface EventsUpdateStreamControlPayload {
+  eventId: number;
+  sessionHash: string;
+  settings: StreamVisualSettings;
+  expectedRevision: number;
+  rotateKey: boolean;
+  roundId: number;
+}
+
+export interface EventsGetStreamSnapshotPayload {
+  eventId: number;
+  readKey: string;
+}
+
+export interface EventsGetStreamSnapshotResponse {
+  view?: StreamTableState | null | undefined;
+  settings: StreamVisualSettings;
+  lastRound?: protoAtoms.RoundState | null | undefined;
+  roundId: number;
+  /**
+   * Absent when there is no timed result. Zero means the timer has expired.
+   */
+  resultRemainingMs?: number | null | undefined;
+}
+
 export interface EventsRegisterPlayerPayload {
   playerId: number;
   eventId: number;
@@ -875,6 +958,66 @@ export async function GetTablesState(
     config,
   );
   return EventsGetTablesStateResponse.decode(response);
+}
+
+export async function GetObservedTables(
+  genericEventPayload: protoAtoms.GenericEventPayload,
+  config?: ClientConfiguration,
+): Promise<EventsGetObservedTablesResponse> {
+  const response = await PBrequest(
+    "/common.Mimir/GetObservedTables",
+    protoAtoms.GenericEventPayload.encode(genericEventPayload),
+    config,
+  );
+  return EventsGetObservedTablesResponse.decode(response);
+}
+
+export async function GetObservedTable(
+  eventsGetObservedTablePayload: EventsGetObservedTablePayload,
+  config?: ClientConfiguration,
+): Promise<EventsGetObservedTableResponse> {
+  const response = await PBrequest(
+    "/common.Mimir/GetObservedTable",
+    EventsGetObservedTablePayload.encode(eventsGetObservedTablePayload),
+    config,
+  );
+  return EventsGetObservedTableResponse.decode(response);
+}
+
+export async function GetStreamControl(
+  genericEventPayload: protoAtoms.GenericEventPayload,
+  config?: ClientConfiguration,
+): Promise<StreamControl> {
+  const response = await PBrequest(
+    "/common.Mimir/GetStreamControl",
+    protoAtoms.GenericEventPayload.encode(genericEventPayload),
+    config,
+  );
+  return StreamControl.decode(response);
+}
+
+export async function UpdateStreamControl(
+  eventsUpdateStreamControlPayload: EventsUpdateStreamControlPayload,
+  config?: ClientConfiguration,
+): Promise<StreamControl> {
+  const response = await PBrequest(
+    "/common.Mimir/UpdateStreamControl",
+    EventsUpdateStreamControlPayload.encode(eventsUpdateStreamControlPayload),
+    config,
+  );
+  return StreamControl.decode(response);
+}
+
+export async function GetStreamSnapshot(
+  eventsGetStreamSnapshotPayload: EventsGetStreamSnapshotPayload,
+  config?: ClientConfiguration,
+): Promise<EventsGetStreamSnapshotResponse> {
+  const response = await PBrequest(
+    "/common.Mimir/GetStreamSnapshot",
+    EventsGetStreamSnapshotPayload.encode(eventsGetStreamSnapshotPayload),
+    config,
+  );
+  return EventsGetStreamSnapshotResponse.decode(response);
 }
 
 export async function StartTimer(
@@ -1775,6 +1918,68 @@ export async function GetTablesStateJSON(
   return EventsGetTablesStateResponseJSON.decode(response);
 }
 
+export async function GetObservedTablesJSON(
+  genericEventPayload: protoAtoms.GenericEventPayload,
+  config?: ClientConfiguration,
+): Promise<EventsGetObservedTablesResponse> {
+  const response = await JSONrequest(
+    "/common.Mimir/GetObservedTables",
+    protoAtoms.GenericEventPayloadJSON.encode(genericEventPayload),
+    config,
+  );
+  return EventsGetObservedTablesResponseJSON.decode(response);
+}
+
+export async function GetObservedTableJSON(
+  eventsGetObservedTablePayload: EventsGetObservedTablePayload,
+  config?: ClientConfiguration,
+): Promise<EventsGetObservedTableResponse> {
+  const response = await JSONrequest(
+    "/common.Mimir/GetObservedTable",
+    EventsGetObservedTablePayloadJSON.encode(eventsGetObservedTablePayload),
+    config,
+  );
+  return EventsGetObservedTableResponseJSON.decode(response);
+}
+
+export async function GetStreamControlJSON(
+  genericEventPayload: protoAtoms.GenericEventPayload,
+  config?: ClientConfiguration,
+): Promise<StreamControl> {
+  const response = await JSONrequest(
+    "/common.Mimir/GetStreamControl",
+    protoAtoms.GenericEventPayloadJSON.encode(genericEventPayload),
+    config,
+  );
+  return StreamControlJSON.decode(response);
+}
+
+export async function UpdateStreamControlJSON(
+  eventsUpdateStreamControlPayload: EventsUpdateStreamControlPayload,
+  config?: ClientConfiguration,
+): Promise<StreamControl> {
+  const response = await JSONrequest(
+    "/common.Mimir/UpdateStreamControl",
+    EventsUpdateStreamControlPayloadJSON.encode(
+      eventsUpdateStreamControlPayload,
+    ),
+    config,
+  );
+  return StreamControlJSON.decode(response);
+}
+
+export async function GetStreamSnapshotJSON(
+  eventsGetStreamSnapshotPayload: EventsGetStreamSnapshotPayload,
+  config?: ClientConfiguration,
+): Promise<EventsGetStreamSnapshotResponse> {
+  const response = await JSONrequest(
+    "/common.Mimir/GetStreamSnapshot",
+    EventsGetStreamSnapshotPayloadJSON.encode(eventsGetStreamSnapshotPayload),
+    config,
+  );
+  return EventsGetStreamSnapshotResponseJSON.decode(response);
+}
+
 export async function StartTimerJSON(
   genericEventPayload: protoAtoms.GenericEventPayload,
   config?: ClientConfiguration,
@@ -2454,6 +2659,30 @@ export interface Mimir<Context = unknown> {
     eventsGetTablesStatePayload: EventsGetTablesStatePayload,
     context: Context,
   ) => Promise<EventsGetTablesStateResponse> | EventsGetTablesStateResponse;
+  GetObservedTables: (
+    genericEventPayload: protoAtoms.GenericEventPayload,
+    context: Context,
+  ) =>
+    | Promise<EventsGetObservedTablesResponse>
+    | EventsGetObservedTablesResponse;
+  GetObservedTable: (
+    eventsGetObservedTablePayload: EventsGetObservedTablePayload,
+    context: Context,
+  ) => Promise<EventsGetObservedTableResponse> | EventsGetObservedTableResponse;
+  GetStreamControl: (
+    genericEventPayload: protoAtoms.GenericEventPayload,
+    context: Context,
+  ) => Promise<StreamControl> | StreamControl;
+  UpdateStreamControl: (
+    eventsUpdateStreamControlPayload: EventsUpdateStreamControlPayload,
+    context: Context,
+  ) => Promise<StreamControl> | StreamControl;
+  GetStreamSnapshot: (
+    eventsGetStreamSnapshotPayload: EventsGetStreamSnapshotPayload,
+    context: Context,
+  ) =>
+    | Promise<EventsGetStreamSnapshotResponse>
+    | EventsGetStreamSnapshotResponse;
   StartTimer: (
     genericEventPayload: protoAtoms.GenericEventPayload,
     context: Context,
@@ -3060,6 +3289,60 @@ export function createMimir<Context>(service: Mimir<Context>) {
         output: {
           protobuf: EventsGetTablesStateResponse,
           json: EventsGetTablesStateResponseJSON,
+        },
+      },
+      GetObservedTables: {
+        name: "GetObservedTables",
+        handler: service.GetObservedTables,
+        input: {
+          protobuf: protoAtoms.GenericEventPayload,
+          json: protoAtoms.GenericEventPayloadJSON,
+        },
+        output: {
+          protobuf: EventsGetObservedTablesResponse,
+          json: EventsGetObservedTablesResponseJSON,
+        },
+      },
+      GetObservedTable: {
+        name: "GetObservedTable",
+        handler: service.GetObservedTable,
+        input: {
+          protobuf: EventsGetObservedTablePayload,
+          json: EventsGetObservedTablePayloadJSON,
+        },
+        output: {
+          protobuf: EventsGetObservedTableResponse,
+          json: EventsGetObservedTableResponseJSON,
+        },
+      },
+      GetStreamControl: {
+        name: "GetStreamControl",
+        handler: service.GetStreamControl,
+        input: {
+          protobuf: protoAtoms.GenericEventPayload,
+          json: protoAtoms.GenericEventPayloadJSON,
+        },
+        output: { protobuf: StreamControl, json: StreamControlJSON },
+      },
+      UpdateStreamControl: {
+        name: "UpdateStreamControl",
+        handler: service.UpdateStreamControl,
+        input: {
+          protobuf: EventsUpdateStreamControlPayload,
+          json: EventsUpdateStreamControlPayloadJSON,
+        },
+        output: { protobuf: StreamControl, json: StreamControlJSON },
+      },
+      GetStreamSnapshot: {
+        name: "GetStreamSnapshot",
+        handler: service.GetStreamSnapshot,
+        input: {
+          protobuf: EventsGetStreamSnapshotPayload,
+          json: EventsGetStreamSnapshotPayloadJSON,
+        },
+        output: {
+          protobuf: EventsGetStreamSnapshotResponse,
+          json: EventsGetStreamSnapshotResponseJSON,
         },
       },
       StartTimer: {
@@ -7622,6 +7905,1107 @@ export const EventsGetTablesStateResponse = {
           const m = protoAtoms.TableState.initialize();
           reader.readMessage(m, protoAtoms.TableState._readMessage);
           msg.tables.push(m);
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const StreamPlayer = {
+  /**
+   * Serializes StreamPlayer to protobuf.
+   */
+  encode: function (msg: PartialDeep<StreamPlayer>): Uint8Array {
+    return StreamPlayer._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes StreamPlayer from protobuf.
+   */
+  decode: function (bytes: ByteSource): StreamPlayer {
+    return StreamPlayer._readMessage(
+      StreamPlayer.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes StreamPlayer with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<StreamPlayer>): StreamPlayer {
+    return {
+      id: 0,
+      title: "",
+      score: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<StreamPlayer>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.id) {
+      writer.writeInt32(1, msg.id);
+    }
+    if (msg.title) {
+      writer.writeString(2, msg.title);
+    }
+    if (msg.score) {
+      writer.writeInt32(3, msg.score);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: StreamPlayer,
+    reader: protoscript.BinaryReader,
+  ): StreamPlayer {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.id = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.title = reader.readString();
+          break;
+        }
+        case 3: {
+          msg.score = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const StreamTable = {
+  /**
+   * Serializes StreamTable to protobuf.
+   */
+  encode: function (msg: PartialDeep<StreamTable>): Uint8Array {
+    return StreamTable._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes StreamTable from protobuf.
+   */
+  decode: function (bytes: ByteSource): StreamTable {
+    return StreamTable._readMessage(
+      StreamTable.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes StreamTable with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<StreamTable>): StreamTable {
+    return {
+      sessionHash: "",
+      tableIndex: undefined,
+      planned: false,
+      players: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<StreamTable>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.sessionHash) {
+      writer.writeString(1, msg.sessionHash);
+    }
+    if (msg.tableIndex != undefined) {
+      writer.writeInt32(2, msg.tableIndex);
+    }
+    if (msg.planned) {
+      writer.writeBool(3, msg.planned);
+    }
+    if (msg.players?.length) {
+      writer.writeRepeatedMessage(
+        4,
+        msg.players as any,
+        StreamPlayer._writeMessage,
+      );
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: StreamTable,
+    reader: protoscript.BinaryReader,
+  ): StreamTable {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.sessionHash = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.tableIndex = reader.readInt32();
+          break;
+        }
+        case 3: {
+          msg.planned = reader.readBool();
+          break;
+        }
+        case 4: {
+          const m = StreamPlayer.initialize();
+          reader.readMessage(m, StreamPlayer._readMessage);
+          msg.players.push(m);
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const EventsGetObservedTablesResponse = {
+  /**
+   * Serializes EventsGetObservedTablesResponse to protobuf.
+   */
+  encode: function (
+    msg: PartialDeep<EventsGetObservedTablesResponse>,
+  ): Uint8Array {
+    return EventsGetObservedTablesResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes EventsGetObservedTablesResponse from protobuf.
+   */
+  decode: function (bytes: ByteSource): EventsGetObservedTablesResponse {
+    return EventsGetObservedTablesResponse._readMessage(
+      EventsGetObservedTablesResponse.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes EventsGetObservedTablesResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<EventsGetObservedTablesResponse>,
+  ): EventsGetObservedTablesResponse {
+    return {
+      tables: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<EventsGetObservedTablesResponse>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.tables?.length) {
+      writer.writeRepeatedMessage(
+        1,
+        msg.tables as any,
+        StreamTable._writeMessage,
+      );
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: EventsGetObservedTablesResponse,
+    reader: protoscript.BinaryReader,
+  ): EventsGetObservedTablesResponse {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          const m = StreamTable.initialize();
+          reader.readMessage(m, StreamTable._readMessage);
+          msg.tables.push(m);
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const EventsGetObservedTablePayload = {
+  /**
+   * Serializes EventsGetObservedTablePayload to protobuf.
+   */
+  encode: function (
+    msg: PartialDeep<EventsGetObservedTablePayload>,
+  ): Uint8Array {
+    return EventsGetObservedTablePayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes EventsGetObservedTablePayload from protobuf.
+   */
+  decode: function (bytes: ByteSource): EventsGetObservedTablePayload {
+    return EventsGetObservedTablePayload._readMessage(
+      EventsGetObservedTablePayload.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes EventsGetObservedTablePayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<EventsGetObservedTablePayload>,
+  ): EventsGetObservedTablePayload {
+    return {
+      eventId: 0,
+      sessionHash: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<EventsGetObservedTablePayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.eventId) {
+      writer.writeInt32(1, msg.eventId);
+    }
+    if (msg.sessionHash) {
+      writer.writeString(2, msg.sessionHash);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: EventsGetObservedTablePayload,
+    reader: protoscript.BinaryReader,
+  ): EventsGetObservedTablePayload {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.eventId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.sessionHash = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const StreamTableState = {
+  /**
+   * Serializes StreamTableState to protobuf.
+   */
+  encode: function (msg: PartialDeep<StreamTableState>): Uint8Array {
+    return StreamTableState._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes StreamTableState from protobuf.
+   */
+  decode: function (bytes: ByteSource): StreamTableState {
+    return StreamTableState._readMessage(
+      StreamTableState.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes StreamTableState with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<StreamTableState>): StreamTableState {
+    return {
+      table: StreamTable.initialize(),
+      state: protoAtoms.SessionState.initialize(),
+      timer: EventsGetTimerStateResponse.initialize(),
+      status: protoAtoms.SessionStatus._fromInt(0),
+      startPoints: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<StreamTableState>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.table) {
+      writer.writeMessage(1, msg.table, StreamTable._writeMessage);
+    }
+    if (msg.state) {
+      writer.writeMessage(2, msg.state, protoAtoms.SessionState._writeMessage);
+    }
+    if (msg.timer) {
+      writer.writeMessage(
+        3,
+        msg.timer,
+        EventsGetTimerStateResponse._writeMessage,
+      );
+    }
+    if (msg.status && protoAtoms.SessionStatus._toInt(msg.status)) {
+      writer.writeEnum(4, protoAtoms.SessionStatus._toInt(msg.status));
+    }
+    if (msg.startPoints) {
+      writer.writeInt32(5, msg.startPoints);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: StreamTableState,
+    reader: protoscript.BinaryReader,
+  ): StreamTableState {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          reader.readMessage(msg.table, StreamTable._readMessage);
+          break;
+        }
+        case 2: {
+          reader.readMessage(msg.state, protoAtoms.SessionState._readMessage);
+          break;
+        }
+        case 3: {
+          reader.readMessage(
+            msg.timer,
+            EventsGetTimerStateResponse._readMessage,
+          );
+          break;
+        }
+        case 4: {
+          msg.status = protoAtoms.SessionStatus._fromInt(reader.readEnum());
+          break;
+        }
+        case 5: {
+          msg.startPoints = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const EventsGetObservedTableResponse = {
+  /**
+   * Serializes EventsGetObservedTableResponse to protobuf.
+   */
+  encode: function (
+    msg: PartialDeep<EventsGetObservedTableResponse>,
+  ): Uint8Array {
+    return EventsGetObservedTableResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes EventsGetObservedTableResponse from protobuf.
+   */
+  decode: function (bytes: ByteSource): EventsGetObservedTableResponse {
+    return EventsGetObservedTableResponse._readMessage(
+      EventsGetObservedTableResponse.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes EventsGetObservedTableResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<EventsGetObservedTableResponse>,
+  ): EventsGetObservedTableResponse {
+    return {
+      view: StreamTableState.initialize(),
+      rounds: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<EventsGetObservedTableResponse>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.view) {
+      writer.writeMessage(1, msg.view, StreamTableState._writeMessage);
+    }
+    if (msg.rounds?.length) {
+      writer.writeRepeatedMessage(
+        2,
+        msg.rounds as any,
+        protoAtoms.RoundState._writeMessage,
+      );
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: EventsGetObservedTableResponse,
+    reader: protoscript.BinaryReader,
+  ): EventsGetObservedTableResponse {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          reader.readMessage(msg.view, StreamTableState._readMessage);
+          break;
+        }
+        case 2: {
+          const m = protoAtoms.RoundState.initialize();
+          reader.readMessage(m, protoAtoms.RoundState._readMessage);
+          msg.rounds.push(m);
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const StreamVisualSettings = {
+  /**
+   * Serializes StreamVisualSettings to protobuf.
+   */
+  encode: function (msg: PartialDeep<StreamVisualSettings>): Uint8Array {
+    return StreamVisualSettings._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes StreamVisualSettings from protobuf.
+   */
+  decode: function (bytes: ByteSource): StreamVisualSettings {
+    return StreamVisualSettings._readMessage(
+      StreamVisualSettings.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes StreamVisualSettings with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<StreamVisualSettings>,
+  ): StreamVisualSettings {
+    return {
+      opacity: 0,
+      rotation: 0,
+      mirror: false,
+      scoreFromZero: false,
+      fullScore: false,
+      doraIndicators: false,
+      showResults: false,
+      resultTimeoutSeconds: 0,
+      doraTiles: [],
+      riichiPlayerIds: [],
+      twoCameraLayout: false,
+      forceShowResults: false,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<StreamVisualSettings>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.opacity) {
+      writer.writeInt32(1, msg.opacity);
+    }
+    if (msg.rotation) {
+      writer.writeInt32(2, msg.rotation);
+    }
+    if (msg.mirror) {
+      writer.writeBool(3, msg.mirror);
+    }
+    if (msg.scoreFromZero) {
+      writer.writeBool(4, msg.scoreFromZero);
+    }
+    if (msg.fullScore) {
+      writer.writeBool(5, msg.fullScore);
+    }
+    if (msg.doraIndicators) {
+      writer.writeBool(6, msg.doraIndicators);
+    }
+    if (msg.showResults) {
+      writer.writeBool(7, msg.showResults);
+    }
+    if (msg.resultTimeoutSeconds) {
+      writer.writeInt32(8, msg.resultTimeoutSeconds);
+    }
+    if (msg.doraTiles?.length) {
+      writer.writePackedInt32(9, msg.doraTiles);
+    }
+    if (msg.riichiPlayerIds?.length) {
+      writer.writePackedInt32(10, msg.riichiPlayerIds);
+    }
+    if (msg.twoCameraLayout) {
+      writer.writeBool(11, msg.twoCameraLayout);
+    }
+    if (msg.forceShowResults) {
+      writer.writeBool(12, msg.forceShowResults);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: StreamVisualSettings,
+    reader: protoscript.BinaryReader,
+  ): StreamVisualSettings {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.opacity = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.rotation = reader.readInt32();
+          break;
+        }
+        case 3: {
+          msg.mirror = reader.readBool();
+          break;
+        }
+        case 4: {
+          msg.scoreFromZero = reader.readBool();
+          break;
+        }
+        case 5: {
+          msg.fullScore = reader.readBool();
+          break;
+        }
+        case 6: {
+          msg.doraIndicators = reader.readBool();
+          break;
+        }
+        case 7: {
+          msg.showResults = reader.readBool();
+          break;
+        }
+        case 8: {
+          msg.resultTimeoutSeconds = reader.readInt32();
+          break;
+        }
+        case 9: {
+          if (reader.isDelimited()) {
+            msg.doraTiles.push(...reader.readPackedInt32());
+          } else {
+            msg.doraTiles.push(reader.readInt32());
+          }
+          break;
+        }
+        case 10: {
+          if (reader.isDelimited()) {
+            msg.riichiPlayerIds.push(...reader.readPackedInt32());
+          } else {
+            msg.riichiPlayerIds.push(reader.readInt32());
+          }
+          break;
+        }
+        case 11: {
+          msg.twoCameraLayout = reader.readBool();
+          break;
+        }
+        case 12: {
+          msg.forceShowResults = reader.readBool();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const StreamControl = {
+  /**
+   * Serializes StreamControl to protobuf.
+   */
+  encode: function (msg: PartialDeep<StreamControl>): Uint8Array {
+    return StreamControl._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes StreamControl from protobuf.
+   */
+  decode: function (bytes: ByteSource): StreamControl {
+    return StreamControl._readMessage(
+      StreamControl.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes StreamControl with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<StreamControl>): StreamControl {
+    return {
+      readKey: "",
+      sessionHash: "",
+      settings: StreamVisualSettings.initialize(),
+      revision: 0,
+      roundId: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<StreamControl>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.readKey) {
+      writer.writeString(1, msg.readKey);
+    }
+    if (msg.sessionHash) {
+      writer.writeString(2, msg.sessionHash);
+    }
+    if (msg.settings) {
+      writer.writeMessage(3, msg.settings, StreamVisualSettings._writeMessage);
+    }
+    if (msg.revision) {
+      writer.writeInt32(4, msg.revision);
+    }
+    if (msg.roundId) {
+      writer.writeInt32(5, msg.roundId);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: StreamControl,
+    reader: protoscript.BinaryReader,
+  ): StreamControl {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.readKey = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.sessionHash = reader.readString();
+          break;
+        }
+        case 3: {
+          reader.readMessage(msg.settings, StreamVisualSettings._readMessage);
+          break;
+        }
+        case 4: {
+          msg.revision = reader.readInt32();
+          break;
+        }
+        case 5: {
+          msg.roundId = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const EventsUpdateStreamControlPayload = {
+  /**
+   * Serializes EventsUpdateStreamControlPayload to protobuf.
+   */
+  encode: function (
+    msg: PartialDeep<EventsUpdateStreamControlPayload>,
+  ): Uint8Array {
+    return EventsUpdateStreamControlPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes EventsUpdateStreamControlPayload from protobuf.
+   */
+  decode: function (bytes: ByteSource): EventsUpdateStreamControlPayload {
+    return EventsUpdateStreamControlPayload._readMessage(
+      EventsUpdateStreamControlPayload.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes EventsUpdateStreamControlPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<EventsUpdateStreamControlPayload>,
+  ): EventsUpdateStreamControlPayload {
+    return {
+      eventId: 0,
+      sessionHash: "",
+      settings: StreamVisualSettings.initialize(),
+      expectedRevision: 0,
+      rotateKey: false,
+      roundId: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<EventsUpdateStreamControlPayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.eventId) {
+      writer.writeInt32(1, msg.eventId);
+    }
+    if (msg.sessionHash) {
+      writer.writeString(2, msg.sessionHash);
+    }
+    if (msg.settings) {
+      writer.writeMessage(3, msg.settings, StreamVisualSettings._writeMessage);
+    }
+    if (msg.expectedRevision) {
+      writer.writeInt32(4, msg.expectedRevision);
+    }
+    if (msg.rotateKey) {
+      writer.writeBool(5, msg.rotateKey);
+    }
+    if (msg.roundId) {
+      writer.writeInt32(6, msg.roundId);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: EventsUpdateStreamControlPayload,
+    reader: protoscript.BinaryReader,
+  ): EventsUpdateStreamControlPayload {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.eventId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.sessionHash = reader.readString();
+          break;
+        }
+        case 3: {
+          reader.readMessage(msg.settings, StreamVisualSettings._readMessage);
+          break;
+        }
+        case 4: {
+          msg.expectedRevision = reader.readInt32();
+          break;
+        }
+        case 5: {
+          msg.rotateKey = reader.readBool();
+          break;
+        }
+        case 6: {
+          msg.roundId = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const EventsGetStreamSnapshotPayload = {
+  /**
+   * Serializes EventsGetStreamSnapshotPayload to protobuf.
+   */
+  encode: function (
+    msg: PartialDeep<EventsGetStreamSnapshotPayload>,
+  ): Uint8Array {
+    return EventsGetStreamSnapshotPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes EventsGetStreamSnapshotPayload from protobuf.
+   */
+  decode: function (bytes: ByteSource): EventsGetStreamSnapshotPayload {
+    return EventsGetStreamSnapshotPayload._readMessage(
+      EventsGetStreamSnapshotPayload.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes EventsGetStreamSnapshotPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<EventsGetStreamSnapshotPayload>,
+  ): EventsGetStreamSnapshotPayload {
+    return {
+      eventId: 0,
+      readKey: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<EventsGetStreamSnapshotPayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.eventId) {
+      writer.writeInt32(1, msg.eventId);
+    }
+    if (msg.readKey) {
+      writer.writeString(2, msg.readKey);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: EventsGetStreamSnapshotPayload,
+    reader: protoscript.BinaryReader,
+  ): EventsGetStreamSnapshotPayload {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.eventId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.readKey = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const EventsGetStreamSnapshotResponse = {
+  /**
+   * Serializes EventsGetStreamSnapshotResponse to protobuf.
+   */
+  encode: function (
+    msg: PartialDeep<EventsGetStreamSnapshotResponse>,
+  ): Uint8Array {
+    return EventsGetStreamSnapshotResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes EventsGetStreamSnapshotResponse from protobuf.
+   */
+  decode: function (bytes: ByteSource): EventsGetStreamSnapshotResponse {
+    return EventsGetStreamSnapshotResponse._readMessage(
+      EventsGetStreamSnapshotResponse.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes EventsGetStreamSnapshotResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<EventsGetStreamSnapshotResponse>,
+  ): EventsGetStreamSnapshotResponse {
+    return {
+      view: undefined,
+      settings: StreamVisualSettings.initialize(),
+      lastRound: undefined,
+      roundId: 0,
+      resultRemainingMs: undefined,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<EventsGetStreamSnapshotResponse>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.view != undefined) {
+      writer.writeMessage(1, msg.view, StreamTableState._writeMessage);
+    }
+    if (msg.settings) {
+      writer.writeMessage(2, msg.settings, StreamVisualSettings._writeMessage);
+    }
+    if (msg.lastRound != undefined) {
+      writer.writeMessage(
+        3,
+        msg.lastRound,
+        protoAtoms.RoundState._writeMessage,
+      );
+    }
+    if (msg.roundId) {
+      writer.writeInt32(4, msg.roundId);
+    }
+    if (msg.resultRemainingMs != undefined) {
+      writer.writeInt32(5, msg.resultRemainingMs);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: EventsGetStreamSnapshotResponse,
+    reader: protoscript.BinaryReader,
+  ): EventsGetStreamSnapshotResponse {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.view = StreamTableState.initialize();
+          reader.readMessage(msg.view, StreamTableState._readMessage);
+          break;
+        }
+        case 2: {
+          reader.readMessage(msg.settings, StreamVisualSettings._readMessage);
+          break;
+        }
+        case 3: {
+          msg.lastRound = protoAtoms.RoundState.initialize();
+          reader.readMessage(msg.lastRound, protoAtoms.RoundState._readMessage);
+          break;
+        }
+        case 4: {
+          msg.roundId = reader.readInt32();
+          break;
+        }
+        case 5: {
+          msg.resultRemainingMs = reader.readInt32();
           break;
         }
         default: {
@@ -14257,6 +15641,971 @@ export const EventsGetTablesStateResponseJSON = {
         protoAtoms.TableStateJSON._readMessage(m, item);
         msg.tables.push(m);
       }
+    }
+    return msg;
+  },
+};
+
+export const StreamPlayerJSON = {
+  /**
+   * Serializes StreamPlayer to JSON.
+   */
+  encode: function (msg: PartialDeep<StreamPlayer>): string {
+    return JSON.stringify(StreamPlayerJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes StreamPlayer from JSON.
+   */
+  decode: function (json: string): StreamPlayer {
+    return StreamPlayerJSON._readMessage(
+      StreamPlayerJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes StreamPlayer with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<StreamPlayer>): StreamPlayer {
+    return {
+      id: 0,
+      title: "",
+      score: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<StreamPlayer>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.id) {
+      json["id"] = msg.id;
+    }
+    if (msg.title) {
+      json["title"] = msg.title;
+    }
+    if (msg.score) {
+      json["score"] = msg.score;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (msg: StreamPlayer, json: any): StreamPlayer {
+    const _id_ = json["id"];
+    if (_id_) {
+      msg.id = protoscript.parseNumber(_id_);
+    }
+    const _title_ = json["title"];
+    if (_title_) {
+      msg.title = _title_;
+    }
+    const _score_ = json["score"];
+    if (_score_) {
+      msg.score = protoscript.parseNumber(_score_);
+    }
+    return msg;
+  },
+};
+
+export const StreamTableJSON = {
+  /**
+   * Serializes StreamTable to JSON.
+   */
+  encode: function (msg: PartialDeep<StreamTable>): string {
+    return JSON.stringify(StreamTableJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes StreamTable from JSON.
+   */
+  decode: function (json: string): StreamTable {
+    return StreamTableJSON._readMessage(
+      StreamTableJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes StreamTable with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<StreamTable>): StreamTable {
+    return {
+      sessionHash: "",
+      tableIndex: undefined,
+      planned: false,
+      players: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<StreamTable>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.sessionHash) {
+      json["sessionHash"] = msg.sessionHash;
+    }
+    if (msg.tableIndex != undefined) {
+      json["tableIndex"] = msg.tableIndex;
+    }
+    if (msg.planned) {
+      json["planned"] = msg.planned;
+    }
+    if (msg.players?.length) {
+      json["players"] = msg.players.map(StreamPlayerJSON._writeMessage);
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (msg: StreamTable, json: any): StreamTable {
+    const _sessionHash_ = json["sessionHash"] ?? json["session_hash"];
+    if (_sessionHash_) {
+      msg.sessionHash = _sessionHash_;
+    }
+    const _tableIndex_ = json["tableIndex"] ?? json["table_index"];
+    if (_tableIndex_) {
+      msg.tableIndex = protoscript.parseNumber(_tableIndex_);
+    }
+    const _planned_ = json["planned"];
+    if (_planned_) {
+      msg.planned = _planned_;
+    }
+    const _players_ = json["players"];
+    if (_players_) {
+      for (const item of _players_) {
+        const m = StreamPlayerJSON.initialize();
+        StreamPlayerJSON._readMessage(m, item);
+        msg.players.push(m);
+      }
+    }
+    return msg;
+  },
+};
+
+export const EventsGetObservedTablesResponseJSON = {
+  /**
+   * Serializes EventsGetObservedTablesResponse to JSON.
+   */
+  encode: function (msg: PartialDeep<EventsGetObservedTablesResponse>): string {
+    return JSON.stringify(
+      EventsGetObservedTablesResponseJSON._writeMessage(msg),
+    );
+  },
+
+  /**
+   * Deserializes EventsGetObservedTablesResponse from JSON.
+   */
+  decode: function (json: string): EventsGetObservedTablesResponse {
+    return EventsGetObservedTablesResponseJSON._readMessage(
+      EventsGetObservedTablesResponseJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes EventsGetObservedTablesResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<EventsGetObservedTablesResponse>,
+  ): EventsGetObservedTablesResponse {
+    return {
+      tables: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<EventsGetObservedTablesResponse>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.tables?.length) {
+      json["tables"] = msg.tables.map(StreamTableJSON._writeMessage);
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: EventsGetObservedTablesResponse,
+    json: any,
+  ): EventsGetObservedTablesResponse {
+    const _tables_ = json["tables"];
+    if (_tables_) {
+      for (const item of _tables_) {
+        const m = StreamTableJSON.initialize();
+        StreamTableJSON._readMessage(m, item);
+        msg.tables.push(m);
+      }
+    }
+    return msg;
+  },
+};
+
+export const EventsGetObservedTablePayloadJSON = {
+  /**
+   * Serializes EventsGetObservedTablePayload to JSON.
+   */
+  encode: function (msg: PartialDeep<EventsGetObservedTablePayload>): string {
+    return JSON.stringify(EventsGetObservedTablePayloadJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes EventsGetObservedTablePayload from JSON.
+   */
+  decode: function (json: string): EventsGetObservedTablePayload {
+    return EventsGetObservedTablePayloadJSON._readMessage(
+      EventsGetObservedTablePayloadJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes EventsGetObservedTablePayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<EventsGetObservedTablePayload>,
+  ): EventsGetObservedTablePayload {
+    return {
+      eventId: 0,
+      sessionHash: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<EventsGetObservedTablePayload>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.eventId) {
+      json["eventId"] = msg.eventId;
+    }
+    if (msg.sessionHash) {
+      json["sessionHash"] = msg.sessionHash;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: EventsGetObservedTablePayload,
+    json: any,
+  ): EventsGetObservedTablePayload {
+    const _eventId_ = json["eventId"] ?? json["event_id"];
+    if (_eventId_) {
+      msg.eventId = protoscript.parseNumber(_eventId_);
+    }
+    const _sessionHash_ = json["sessionHash"] ?? json["session_hash"];
+    if (_sessionHash_) {
+      msg.sessionHash = _sessionHash_;
+    }
+    return msg;
+  },
+};
+
+export const StreamTableStateJSON = {
+  /**
+   * Serializes StreamTableState to JSON.
+   */
+  encode: function (msg: PartialDeep<StreamTableState>): string {
+    return JSON.stringify(StreamTableStateJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes StreamTableState from JSON.
+   */
+  decode: function (json: string): StreamTableState {
+    return StreamTableStateJSON._readMessage(
+      StreamTableStateJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes StreamTableState with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<StreamTableState>): StreamTableState {
+    return {
+      table: StreamTableJSON.initialize(),
+      state: protoAtoms.SessionStateJSON.initialize(),
+      timer: EventsGetTimerStateResponseJSON.initialize(),
+      status: protoAtoms.SessionStatus._fromInt(0),
+      startPoints: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<StreamTableState>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.table) {
+      const _table_ = StreamTableJSON._writeMessage(msg.table);
+      if (Object.keys(_table_).length > 0) {
+        json["table"] = _table_;
+      }
+    }
+    if (msg.state) {
+      const _state_ = protoAtoms.SessionStateJSON._writeMessage(msg.state);
+      if (Object.keys(_state_).length > 0) {
+        json["state"] = _state_;
+      }
+    }
+    if (msg.timer) {
+      const _timer_ = EventsGetTimerStateResponseJSON._writeMessage(msg.timer);
+      if (Object.keys(_timer_).length > 0) {
+        json["timer"] = _timer_;
+      }
+    }
+    if (msg.status && protoAtoms.SessionStatusJSON._toInt(msg.status)) {
+      json["status"] = msg.status;
+    }
+    if (msg.startPoints) {
+      json["startPoints"] = msg.startPoints;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (msg: StreamTableState, json: any): StreamTableState {
+    const _table_ = json["table"];
+    if (_table_) {
+      StreamTableJSON._readMessage(msg.table, _table_);
+    }
+    const _state_ = json["state"];
+    if (_state_) {
+      protoAtoms.SessionStateJSON._readMessage(msg.state, _state_);
+    }
+    const _timer_ = json["timer"];
+    if (_timer_) {
+      EventsGetTimerStateResponseJSON._readMessage(msg.timer, _timer_);
+    }
+    const _status_ = json["status"];
+    if (_status_) {
+      msg.status = protoAtoms.SessionStatus._fromInt(_status_);
+    }
+    const _startPoints_ = json["startPoints"] ?? json["start_points"];
+    if (_startPoints_) {
+      msg.startPoints = protoscript.parseNumber(_startPoints_);
+    }
+    return msg;
+  },
+};
+
+export const EventsGetObservedTableResponseJSON = {
+  /**
+   * Serializes EventsGetObservedTableResponse to JSON.
+   */
+  encode: function (msg: PartialDeep<EventsGetObservedTableResponse>): string {
+    return JSON.stringify(
+      EventsGetObservedTableResponseJSON._writeMessage(msg),
+    );
+  },
+
+  /**
+   * Deserializes EventsGetObservedTableResponse from JSON.
+   */
+  decode: function (json: string): EventsGetObservedTableResponse {
+    return EventsGetObservedTableResponseJSON._readMessage(
+      EventsGetObservedTableResponseJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes EventsGetObservedTableResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<EventsGetObservedTableResponse>,
+  ): EventsGetObservedTableResponse {
+    return {
+      view: StreamTableStateJSON.initialize(),
+      rounds: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<EventsGetObservedTableResponse>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.view) {
+      const _view_ = StreamTableStateJSON._writeMessage(msg.view);
+      if (Object.keys(_view_).length > 0) {
+        json["view"] = _view_;
+      }
+    }
+    if (msg.rounds?.length) {
+      json["rounds"] = msg.rounds.map(protoAtoms.RoundStateJSON._writeMessage);
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: EventsGetObservedTableResponse,
+    json: any,
+  ): EventsGetObservedTableResponse {
+    const _view_ = json["view"];
+    if (_view_) {
+      StreamTableStateJSON._readMessage(msg.view, _view_);
+    }
+    const _rounds_ = json["rounds"];
+    if (_rounds_) {
+      for (const item of _rounds_) {
+        const m = protoAtoms.RoundStateJSON.initialize();
+        protoAtoms.RoundStateJSON._readMessage(m, item);
+        msg.rounds.push(m);
+      }
+    }
+    return msg;
+  },
+};
+
+export const StreamVisualSettingsJSON = {
+  /**
+   * Serializes StreamVisualSettings to JSON.
+   */
+  encode: function (msg: PartialDeep<StreamVisualSettings>): string {
+    return JSON.stringify(StreamVisualSettingsJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes StreamVisualSettings from JSON.
+   */
+  decode: function (json: string): StreamVisualSettings {
+    return StreamVisualSettingsJSON._readMessage(
+      StreamVisualSettingsJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes StreamVisualSettings with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<StreamVisualSettings>,
+  ): StreamVisualSettings {
+    return {
+      opacity: 0,
+      rotation: 0,
+      mirror: false,
+      scoreFromZero: false,
+      fullScore: false,
+      doraIndicators: false,
+      showResults: false,
+      resultTimeoutSeconds: 0,
+      doraTiles: [],
+      riichiPlayerIds: [],
+      twoCameraLayout: false,
+      forceShowResults: false,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<StreamVisualSettings>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.opacity) {
+      json["opacity"] = msg.opacity;
+    }
+    if (msg.rotation) {
+      json["rotation"] = msg.rotation;
+    }
+    if (msg.mirror) {
+      json["mirror"] = msg.mirror;
+    }
+    if (msg.scoreFromZero) {
+      json["scoreFromZero"] = msg.scoreFromZero;
+    }
+    if (msg.fullScore) {
+      json["fullScore"] = msg.fullScore;
+    }
+    if (msg.doraIndicators) {
+      json["doraIndicators"] = msg.doraIndicators;
+    }
+    if (msg.showResults) {
+      json["showResults"] = msg.showResults;
+    }
+    if (msg.resultTimeoutSeconds) {
+      json["resultTimeoutSeconds"] = msg.resultTimeoutSeconds;
+    }
+    if (msg.doraTiles?.length) {
+      json["doraTiles"] = msg.doraTiles;
+    }
+    if (msg.riichiPlayerIds?.length) {
+      json["riichiPlayerIds"] = msg.riichiPlayerIds;
+    }
+    if (msg.twoCameraLayout) {
+      json["twoCameraLayout"] = msg.twoCameraLayout;
+    }
+    if (msg.forceShowResults) {
+      json["forceShowResults"] = msg.forceShowResults;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: StreamVisualSettings,
+    json: any,
+  ): StreamVisualSettings {
+    const _opacity_ = json["opacity"];
+    if (_opacity_) {
+      msg.opacity = protoscript.parseNumber(_opacity_);
+    }
+    const _rotation_ = json["rotation"];
+    if (_rotation_) {
+      msg.rotation = protoscript.parseNumber(_rotation_);
+    }
+    const _mirror_ = json["mirror"];
+    if (_mirror_) {
+      msg.mirror = _mirror_;
+    }
+    const _scoreFromZero_ = json["scoreFromZero"] ?? json["score_from_zero"];
+    if (_scoreFromZero_) {
+      msg.scoreFromZero = _scoreFromZero_;
+    }
+    const _fullScore_ = json["fullScore"] ?? json["full_score"];
+    if (_fullScore_) {
+      msg.fullScore = _fullScore_;
+    }
+    const _doraIndicators_ = json["doraIndicators"] ?? json["dora_indicators"];
+    if (_doraIndicators_) {
+      msg.doraIndicators = _doraIndicators_;
+    }
+    const _showResults_ = json["showResults"] ?? json["show_results"];
+    if (_showResults_) {
+      msg.showResults = _showResults_;
+    }
+    const _resultTimeoutSeconds_ =
+      json["resultTimeoutSeconds"] ?? json["result_timeout_seconds"];
+    if (_resultTimeoutSeconds_) {
+      msg.resultTimeoutSeconds = protoscript.parseNumber(
+        _resultTimeoutSeconds_,
+      );
+    }
+    const _doraTiles_ = json["doraTiles"] ?? json["dora_tiles"];
+    if (_doraTiles_) {
+      msg.doraTiles = _doraTiles_.map(protoscript.parseNumber);
+    }
+    const _riichiPlayerIds_ =
+      json["riichiPlayerIds"] ?? json["riichi_player_ids"];
+    if (_riichiPlayerIds_) {
+      msg.riichiPlayerIds = _riichiPlayerIds_.map(protoscript.parseNumber);
+    }
+    const _twoCameraLayout_ =
+      json["twoCameraLayout"] ?? json["two_camera_layout"];
+    if (_twoCameraLayout_) {
+      msg.twoCameraLayout = _twoCameraLayout_;
+    }
+    const _forceShowResults_ =
+      json["forceShowResults"] ?? json["force_show_results"];
+    if (_forceShowResults_) {
+      msg.forceShowResults = _forceShowResults_;
+    }
+    return msg;
+  },
+};
+
+export const StreamControlJSON = {
+  /**
+   * Serializes StreamControl to JSON.
+   */
+  encode: function (msg: PartialDeep<StreamControl>): string {
+    return JSON.stringify(StreamControlJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes StreamControl from JSON.
+   */
+  decode: function (json: string): StreamControl {
+    return StreamControlJSON._readMessage(
+      StreamControlJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes StreamControl with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<StreamControl>): StreamControl {
+    return {
+      readKey: "",
+      sessionHash: "",
+      settings: StreamVisualSettingsJSON.initialize(),
+      revision: 0,
+      roundId: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<StreamControl>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.readKey) {
+      json["readKey"] = msg.readKey;
+    }
+    if (msg.sessionHash) {
+      json["sessionHash"] = msg.sessionHash;
+    }
+    if (msg.settings) {
+      const _settings_ = StreamVisualSettingsJSON._writeMessage(msg.settings);
+      if (Object.keys(_settings_).length > 0) {
+        json["settings"] = _settings_;
+      }
+    }
+    if (msg.revision) {
+      json["revision"] = msg.revision;
+    }
+    if (msg.roundId) {
+      json["roundId"] = msg.roundId;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (msg: StreamControl, json: any): StreamControl {
+    const _readKey_ = json["readKey"] ?? json["read_key"];
+    if (_readKey_) {
+      msg.readKey = _readKey_;
+    }
+    const _sessionHash_ = json["sessionHash"] ?? json["session_hash"];
+    if (_sessionHash_) {
+      msg.sessionHash = _sessionHash_;
+    }
+    const _settings_ = json["settings"];
+    if (_settings_) {
+      StreamVisualSettingsJSON._readMessage(msg.settings, _settings_);
+    }
+    const _revision_ = json["revision"];
+    if (_revision_) {
+      msg.revision = protoscript.parseNumber(_revision_);
+    }
+    const _roundId_ = json["roundId"] ?? json["round_id"];
+    if (_roundId_) {
+      msg.roundId = protoscript.parseNumber(_roundId_);
+    }
+    return msg;
+  },
+};
+
+export const EventsUpdateStreamControlPayloadJSON = {
+  /**
+   * Serializes EventsUpdateStreamControlPayload to JSON.
+   */
+  encode: function (
+    msg: PartialDeep<EventsUpdateStreamControlPayload>,
+  ): string {
+    return JSON.stringify(
+      EventsUpdateStreamControlPayloadJSON._writeMessage(msg),
+    );
+  },
+
+  /**
+   * Deserializes EventsUpdateStreamControlPayload from JSON.
+   */
+  decode: function (json: string): EventsUpdateStreamControlPayload {
+    return EventsUpdateStreamControlPayloadJSON._readMessage(
+      EventsUpdateStreamControlPayloadJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes EventsUpdateStreamControlPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<EventsUpdateStreamControlPayload>,
+  ): EventsUpdateStreamControlPayload {
+    return {
+      eventId: 0,
+      sessionHash: "",
+      settings: StreamVisualSettingsJSON.initialize(),
+      expectedRevision: 0,
+      rotateKey: false,
+      roundId: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<EventsUpdateStreamControlPayload>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.eventId) {
+      json["eventId"] = msg.eventId;
+    }
+    if (msg.sessionHash) {
+      json["sessionHash"] = msg.sessionHash;
+    }
+    if (msg.settings) {
+      const _settings_ = StreamVisualSettingsJSON._writeMessage(msg.settings);
+      if (Object.keys(_settings_).length > 0) {
+        json["settings"] = _settings_;
+      }
+    }
+    if (msg.expectedRevision) {
+      json["expectedRevision"] = msg.expectedRevision;
+    }
+    if (msg.rotateKey) {
+      json["rotateKey"] = msg.rotateKey;
+    }
+    if (msg.roundId) {
+      json["roundId"] = msg.roundId;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: EventsUpdateStreamControlPayload,
+    json: any,
+  ): EventsUpdateStreamControlPayload {
+    const _eventId_ = json["eventId"] ?? json["event_id"];
+    if (_eventId_) {
+      msg.eventId = protoscript.parseNumber(_eventId_);
+    }
+    const _sessionHash_ = json["sessionHash"] ?? json["session_hash"];
+    if (_sessionHash_) {
+      msg.sessionHash = _sessionHash_;
+    }
+    const _settings_ = json["settings"];
+    if (_settings_) {
+      StreamVisualSettingsJSON._readMessage(msg.settings, _settings_);
+    }
+    const _expectedRevision_ =
+      json["expectedRevision"] ?? json["expected_revision"];
+    if (_expectedRevision_) {
+      msg.expectedRevision = protoscript.parseNumber(_expectedRevision_);
+    }
+    const _rotateKey_ = json["rotateKey"] ?? json["rotate_key"];
+    if (_rotateKey_) {
+      msg.rotateKey = _rotateKey_;
+    }
+    const _roundId_ = json["roundId"] ?? json["round_id"];
+    if (_roundId_) {
+      msg.roundId = protoscript.parseNumber(_roundId_);
+    }
+    return msg;
+  },
+};
+
+export const EventsGetStreamSnapshotPayloadJSON = {
+  /**
+   * Serializes EventsGetStreamSnapshotPayload to JSON.
+   */
+  encode: function (msg: PartialDeep<EventsGetStreamSnapshotPayload>): string {
+    return JSON.stringify(
+      EventsGetStreamSnapshotPayloadJSON._writeMessage(msg),
+    );
+  },
+
+  /**
+   * Deserializes EventsGetStreamSnapshotPayload from JSON.
+   */
+  decode: function (json: string): EventsGetStreamSnapshotPayload {
+    return EventsGetStreamSnapshotPayloadJSON._readMessage(
+      EventsGetStreamSnapshotPayloadJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes EventsGetStreamSnapshotPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<EventsGetStreamSnapshotPayload>,
+  ): EventsGetStreamSnapshotPayload {
+    return {
+      eventId: 0,
+      readKey: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<EventsGetStreamSnapshotPayload>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.eventId) {
+      json["eventId"] = msg.eventId;
+    }
+    if (msg.readKey) {
+      json["readKey"] = msg.readKey;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: EventsGetStreamSnapshotPayload,
+    json: any,
+  ): EventsGetStreamSnapshotPayload {
+    const _eventId_ = json["eventId"] ?? json["event_id"];
+    if (_eventId_) {
+      msg.eventId = protoscript.parseNumber(_eventId_);
+    }
+    const _readKey_ = json["readKey"] ?? json["read_key"];
+    if (_readKey_) {
+      msg.readKey = _readKey_;
+    }
+    return msg;
+  },
+};
+
+export const EventsGetStreamSnapshotResponseJSON = {
+  /**
+   * Serializes EventsGetStreamSnapshotResponse to JSON.
+   */
+  encode: function (msg: PartialDeep<EventsGetStreamSnapshotResponse>): string {
+    return JSON.stringify(
+      EventsGetStreamSnapshotResponseJSON._writeMessage(msg),
+    );
+  },
+
+  /**
+   * Deserializes EventsGetStreamSnapshotResponse from JSON.
+   */
+  decode: function (json: string): EventsGetStreamSnapshotResponse {
+    return EventsGetStreamSnapshotResponseJSON._readMessage(
+      EventsGetStreamSnapshotResponseJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes EventsGetStreamSnapshotResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<EventsGetStreamSnapshotResponse>,
+  ): EventsGetStreamSnapshotResponse {
+    return {
+      view: undefined,
+      settings: StreamVisualSettingsJSON.initialize(),
+      lastRound: undefined,
+      roundId: 0,
+      resultRemainingMs: undefined,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<EventsGetStreamSnapshotResponse>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.view != undefined) {
+      const _view_ = StreamTableStateJSON._writeMessage(msg.view);
+      json["view"] = _view_;
+    }
+    if (msg.settings) {
+      const _settings_ = StreamVisualSettingsJSON._writeMessage(msg.settings);
+      if (Object.keys(_settings_).length > 0) {
+        json["settings"] = _settings_;
+      }
+    }
+    if (msg.lastRound != undefined) {
+      const _lastRound_ = protoAtoms.RoundStateJSON._writeMessage(
+        msg.lastRound,
+      );
+      json["lastRound"] = _lastRound_;
+    }
+    if (msg.roundId) {
+      json["roundId"] = msg.roundId;
+    }
+    if (msg.resultRemainingMs != undefined) {
+      json["resultRemainingMs"] = msg.resultRemainingMs;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: EventsGetStreamSnapshotResponse,
+    json: any,
+  ): EventsGetStreamSnapshotResponse {
+    const _view_ = json["view"];
+    if (_view_) {
+      msg.view = StreamTableStateJSON.initialize();
+      StreamTableStateJSON._readMessage(msg.view, _view_);
+    }
+    const _settings_ = json["settings"];
+    if (_settings_) {
+      StreamVisualSettingsJSON._readMessage(msg.settings, _settings_);
+    }
+    const _lastRound_ = json["lastRound"] ?? json["last_round"];
+    if (_lastRound_) {
+      msg.lastRound = protoAtoms.RoundStateJSON.initialize();
+      protoAtoms.RoundStateJSON._readMessage(msg.lastRound, _lastRound_);
+    }
+    const _roundId_ = json["roundId"] ?? json["round_id"];
+    if (_roundId_) {
+      msg.roundId = protoscript.parseNumber(_roundId_);
+    }
+    const _resultRemainingMs_ =
+      json["resultRemainingMs"] ?? json["result_remaining_ms"];
+    if (_resultRemainingMs_) {
+      msg.resultRemainingMs = protoscript.parseNumber(_resultRemainingMs_);
     }
     return msg;
   },

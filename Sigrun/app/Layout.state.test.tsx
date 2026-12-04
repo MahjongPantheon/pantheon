@@ -73,7 +73,9 @@ vi.mock('./components/MainMenu', () => ({
 vi.mock('./components/AddOnlineReplayModal', () => ({ AddOnlineReplayModal: () => null }));
 vi.mock('./Main', () => ({ Main: ({ children }: PropsWithChildren) => children }));
 vi.mock('./helpers/fontLoader', () => ({ fontLoader: vi.fn() }));
-vi.mock('wouter', () => ({ useRoute: () => [f.timer, null] }));
+vi.mock('wouter', () => ({
+  useRoute: (path: string) => [path.endsWith('/timer') && f.timer, null],
+}));
 
 function Consumer() {
   const auth = useContext(authCtx);

@@ -129,9 +129,15 @@ export class PlayerModel extends Model {
     ).map((reg) => [reg.playerId, reg.session.id]);
   }
 
-  async findPlayersForSessions(sessionHashList: string[], substituteReplacements = false) {
+  async findPlayersForSessions(
+    sessionHashList: string[],
+    substituteReplacements = false,
+    eventId?: number
+  ) {
     const sessionModel = this.getModel(SessionModel);
-    const session = await sessionModel.findByRepresentationalHash(sessionHashList, ['event']);
+    const sessions = await sessionModel.findByRepresentationalHash(sessionHashList, ['event']);
+    const session =
+      eventId === undefined ? sessions : sessions.filter((game) => game.event.id === eventId);
     if (session.length === 0) {
       return {
         playersData: {

@@ -22,3 +22,6 @@
  * uma/oka, ratings and statistics. Frontends filter it out of player lists.
  */
 export const GHOST_PLAYER_ID = -1;
+
+export const MAX_STREAM_DORA_TILES = 5;
+export const MAX_STREAM_DORA_TILE_COPIES = 4;

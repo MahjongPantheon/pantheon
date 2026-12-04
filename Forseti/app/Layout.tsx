@@ -144,13 +144,15 @@ export const Layout: React.FC<React.PropsWithChildren> = ({ children }) => {
   // Menu related logic
   const [match, params] = useRoute('/event/:id/:subpath');
   const [matchEdit, paramsEdit] = useRoute('/ownedEvents/edit/:id');
-  const id = (match ? params : paramsEdit)?.id;
+  const [matchPrivileges, paramsPrivileges] = useRoute('/ownedEvents/privileges/:id');
+  const id = params?.id ?? paramsEdit?.id ?? paramsPrivileges?.id;
   const personId = storage.getPersonId();
   const [privilegesLevel, setPrivilegesLevel] = useState(PrivilegesLevel.NOBODY);
   const [privilegesLoading, setPrivilegesLoading] = useState(true);
   const [eventData, setEventData] = useState<Event | null>(null);
 
   useEffect(() => {
+    let active = true;
     setPrivilegesLoading(true);
     Promise.all([
       api.getSuperadminFlag(personId!),
@@ -158,23 +160,38 @@ export const Layout: React.FC<React.PropsWithChildren> = ({ children }) => {
       api.getIsEventAdmin(personId!, parseInt(id ?? '0', 10)),
     ])
       .then(([isSuperadmin, isReferee, isAdmin]) => {
+        if (!active) return;
         if (isSuperadmin) {
           setPrivilegesLevel(PrivilegesLevel.SUPERADMIN);
         } else if (isAdmin) {
           setPrivilegesLevel(PrivilegesLevel.ADMIN);
         } else if (isReferee) {
           setPrivilegesLevel(PrivilegesLevel.REFEREE);
+        } else {
+          setPrivilegesLevel(PrivilegesLevel.NOBODY);
         }
       })
-      .finally(() => setPrivilegesLoading(false));
+      .catch(() => {
+        if (active) setPrivilegesLevel(PrivilegesLevel.NOBODY);
+      })
+      .finally(() => {
+        if (active) setPrivilegesLoading(false);
+      });
 
-    if (!match && !matchEdit) {
-      return;
+    if (match || matchEdit || matchPrivileges) {
+      api
+        .getEventsById([parseInt(id ?? '0', 10)])
+        .then((events) => {
+          if (active) setEventData(events[0] ?? null);
+        })
+        .catch(() => {
+          if (active) setEventData(null);
+        });
     }
-    api.getEventsById([parseInt(id ?? '0', 10)]).then((e) => {
-      setEventData(e[0]);
-    });
-  }, [match, id, personId]);
+    return () => {
+      active = false;
+    };
+  }, [match, matchEdit, matchPrivileges, id, personId]);
 
   const title =
     (eventData?.title?.length ?? 0) > 32
