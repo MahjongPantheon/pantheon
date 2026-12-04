@@ -7,6 +7,7 @@ import {
   AccessDeleteRuleForPersonPayload,
   AccessGetEventAdminsPayload,
   AccessGetEventAdminsResponse,
+  AccessGetEventObserversResponse,
   AccessGetEventRefereesPayload,
   AccessGetEventRefereesResponse,
   AccessGetOwnedEventIdsPayload,
@@ -43,6 +44,7 @@ import {
   FindByTenhouIds,
   FindByTitle,
   GetEventAdmins,
+  GetEventObservers,
   GetEventReferees,
   GetMajsoulNicknames,
   GetNotificationsSettings,
@@ -72,12 +74,15 @@ import {
   SetNotificationsSettings,
   UpdatePersonalInfo,
 } from 'tsclients/proto/frey.pb.js';
-import { GenericSuccessResponse } from 'tsclients/proto/atoms.pb.js';
+import { GenericEventPayload, GenericSuccessResponse } from 'tsclients/proto/atoms.pb.js';
 
 export class FreyService {
   protected _config: ClientConfiguration;
 
-  constructor(config: ConfigService, meta: MetaService) {
+  constructor(
+    private readonly config: ConfigService,
+    meta: MetaService
+  ) {
     this._config = {
       prefix: '/v2',
       baseURL: config.freyUrl,
@@ -204,6 +209,23 @@ export class FreyService {
     accessGetEventAdminsPayload: AccessGetEventAdminsPayload
   ): Promise<AccessGetEventAdminsResponse> {
     return GetEventAdmins(accessGetEventAdminsPayload, this._config);
+  }
+
+  GetEventObservers(payload: GenericEventPayload): Promise<AccessGetEventObserversResponse> {
+    return GetEventObservers(payload, this._config);
+  }
+
+  GetEventObserversInternal(
+    payload: GenericEventPayload
+  ): Promise<AccessGetEventObserversResponse> {
+    return GetEventObservers(payload, {
+      ...this._config,
+      rpcTransport: (url, opts) =>
+        this._config.rpcTransport!(url, {
+          ...opts,
+          headers: { ...opts.headers, 'X-Internal-Query-Secret': this.config.internalQuerySecret },
+        }),
+    });
   }
 
   GetEventReferees(

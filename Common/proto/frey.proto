@@ -36,6 +36,10 @@ service Frey {
   rpc FindByTitle(PersonsFindByTitlePayload) returns (PersonsFindByTitleResponse);
   rpc GetEventAdmins(AccessGetEventAdminsPayload) returns (AccessGetEventAdminsResponse);
   rpc GetEventReferees(AccessGetEventRefereesPayload) returns (AccessGetEventRefereesResponse);
+  rpc GetEventObservers(GenericEventPayload)
+      returns (AccessGetEventObserversResponse);
+  rpc GetObservedEventIds(AccessGetObservedEventIdsPayload)
+      returns (AccessGetObservedEventIdsResponse);
   rpc GetMajsoulNicknames(PersonsGetMajsoulNicknamesPayload) returns (PersonsGetMajsoulNicknamesResponse);
 
   // admin
@@ -163,6 +167,22 @@ message AccessGetEventRefereesPayload {
 
 message AccessGetEventRefereesResponse {
   repeated EventReferee referees = 1;
+}
+
+message EventObserver {
+  int32 rule_id = 1;
+  int32 person_id = 2;
+  string person_name = 3;
+}
+
+message AccessGetEventObserversResponse {
+  repeated EventObserver observers = 1;
+}
+
+message AccessGetObservedEventIdsPayload {}
+
+message AccessGetObservedEventIdsResponse {
+  repeated int32 event_ids = 1;
 }
 
 message AccessGetSuperadminFlagPayload {

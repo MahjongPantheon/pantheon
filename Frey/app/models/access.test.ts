@@ -67,6 +67,29 @@ function fixture(
 }
 afterEach(() => vi.clearAllMocks());
 
+it('allows event admins to grant and revoke the observer role for their event', async () => {
+  const ruleName = 'OBSERVER_FOR_EVENT';
+  const payload = { eventId: 7, personId: 2, ruleName, ruleValue: 1 };
+  const grant = fixture({ admins: [1] });
+  await expect(addRuleForPerson(grant.db, grant.redis, grant.context, payload)).resolves.toEqual({
+    ruleId: 99,
+  });
+  expect(grant.db.insertInto).toHaveBeenCalledWith('person_access');
+
+  const revoke = fixture({
+    admins: [1],
+    rule: { acl_name: ruleName, event_id: 7, person_id: 2 },
+  });
+  await expect(
+    deleteRuleForPerson(revoke.db, revoke.redis, revoke.context, { ruleId: 99 })
+  ).resolves.toEqual({ success: true });
+
+  const outsider = fixture();
+  await expect(
+    addRuleForPerson(outsider.db, outsider.redis, outsider.context, payload)
+  ).rejects.toMatchObject({ code: 'permission_denied' });
+});
+
 it('denies adding or deleting rules for missing accounts', async () => {
   const f = fixture({
     registered: false,

@@ -244,6 +244,46 @@ export async function GetTablesState(eventsGetTablesStatePayload, config) {
   );
   return EventsGetTablesStateResponse.decode(response);
 }
+export async function GetObservedTables(genericEventPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/GetObservedTables",
+    protoAtoms.GenericEventPayload.encode(genericEventPayload),
+    config
+  );
+  return EventsGetObservedTablesResponse.decode(response);
+}
+export async function GetObservedTable(eventsGetObservedTablePayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/GetObservedTable",
+    EventsGetObservedTablePayload.encode(eventsGetObservedTablePayload),
+    config
+  );
+  return EventsGetObservedTableResponse.decode(response);
+}
+export async function GetStreamControl(genericEventPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/GetStreamControl",
+    protoAtoms.GenericEventPayload.encode(genericEventPayload),
+    config
+  );
+  return StreamControl.decode(response);
+}
+export async function UpdateStreamControl(eventsUpdateStreamControlPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/UpdateStreamControl",
+    EventsUpdateStreamControlPayload.encode(eventsUpdateStreamControlPayload),
+    config
+  );
+  return StreamControl.decode(response);
+}
+export async function GetStreamSnapshot(eventsGetStreamSnapshotPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/GetStreamSnapshot",
+    EventsGetStreamSnapshotPayload.encode(eventsGetStreamSnapshotPayload),
+    config
+  );
+  return EventsGetStreamSnapshotResponse.decode(response);
+}
 export async function StartTimer(genericEventPayload, config) {
   const response = await PBrequest(
     "/common.Mimir/StartTimer",
@@ -845,6 +885,48 @@ export async function GetTablesStateJSON(eventsGetTablesStatePayload, config) {
     config
   );
   return EventsGetTablesStateResponseJSON.decode(response);
+}
+export async function GetObservedTablesJSON(genericEventPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/GetObservedTables",
+    protoAtoms.GenericEventPayloadJSON.encode(genericEventPayload),
+    config
+  );
+  return EventsGetObservedTablesResponseJSON.decode(response);
+}
+export async function GetObservedTableJSON(eventsGetObservedTablePayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/GetObservedTable",
+    EventsGetObservedTablePayloadJSON.encode(eventsGetObservedTablePayload),
+    config
+  );
+  return EventsGetObservedTableResponseJSON.decode(response);
+}
+export async function GetStreamControlJSON(genericEventPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/GetStreamControl",
+    protoAtoms.GenericEventPayloadJSON.encode(genericEventPayload),
+    config
+  );
+  return StreamControlJSON.decode(response);
+}
+export async function UpdateStreamControlJSON(eventsUpdateStreamControlPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/UpdateStreamControl",
+    EventsUpdateStreamControlPayloadJSON.encode(
+      eventsUpdateStreamControlPayload
+    ),
+    config
+  );
+  return StreamControlJSON.decode(response);
+}
+export async function GetStreamSnapshotJSON(eventsGetStreamSnapshotPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/GetStreamSnapshot",
+    EventsGetStreamSnapshotPayloadJSON.encode(eventsGetStreamSnapshotPayload),
+    config
+  );
+  return EventsGetStreamSnapshotResponseJSON.decode(response);
 }
 export async function StartTimerJSON(genericEventPayload, config) {
   const response = await JSONrequest(
@@ -1572,6 +1654,60 @@ export function createMimir(service) {
         output: {
           protobuf: EventsGetTablesStateResponse,
           json: EventsGetTablesStateResponseJSON
+        }
+      },
+      GetObservedTables: {
+        name: "GetObservedTables",
+        handler: service.GetObservedTables,
+        input: {
+          protobuf: protoAtoms.GenericEventPayload,
+          json: protoAtoms.GenericEventPayloadJSON
+        },
+        output: {
+          protobuf: EventsGetObservedTablesResponse,
+          json: EventsGetObservedTablesResponseJSON
+        }
+      },
+      GetObservedTable: {
+        name: "GetObservedTable",
+        handler: service.GetObservedTable,
+        input: {
+          protobuf: EventsGetObservedTablePayload,
+          json: EventsGetObservedTablePayloadJSON
+        },
+        output: {
+          protobuf: EventsGetObservedTableResponse,
+          json: EventsGetObservedTableResponseJSON
+        }
+      },
+      GetStreamControl: {
+        name: "GetStreamControl",
+        handler: service.GetStreamControl,
+        input: {
+          protobuf: protoAtoms.GenericEventPayload,
+          json: protoAtoms.GenericEventPayloadJSON
+        },
+        output: { protobuf: StreamControl, json: StreamControlJSON }
+      },
+      UpdateStreamControl: {
+        name: "UpdateStreamControl",
+        handler: service.UpdateStreamControl,
+        input: {
+          protobuf: EventsUpdateStreamControlPayload,
+          json: EventsUpdateStreamControlPayloadJSON
+        },
+        output: { protobuf: StreamControl, json: StreamControlJSON }
+      },
+      GetStreamSnapshot: {
+        name: "GetStreamSnapshot",
+        handler: service.GetStreamSnapshot,
+        input: {
+          protobuf: EventsGetStreamSnapshotPayload,
+          json: EventsGetStreamSnapshotPayloadJSON
+        },
+        output: {
+          protobuf: EventsGetStreamSnapshotResponse,
+          json: EventsGetStreamSnapshotResponseJSON
         }
       },
       StartTimer: {
@@ -5487,6 +5623,960 @@ export const EventsGetTablesStateResponse = {
           const m = protoAtoms.TableState.initialize();
           reader.readMessage(m, protoAtoms.TableState._readMessage);
           msg.tables.push(m);
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const StreamPlayer = {
+  /**
+   * Serializes StreamPlayer to protobuf.
+   */
+  encode: function(msg) {
+    return StreamPlayer._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes StreamPlayer from protobuf.
+   */
+  decode: function(bytes) {
+    return StreamPlayer._readMessage(
+      StreamPlayer.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes StreamPlayer with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      id: 0,
+      title: "",
+      score: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.id) {
+      writer.writeInt32(1, msg.id);
+    }
+    if (msg.title) {
+      writer.writeString(2, msg.title);
+    }
+    if (msg.score) {
+      writer.writeInt32(3, msg.score);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.id = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.title = reader.readString();
+          break;
+        }
+        case 3: {
+          msg.score = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const StreamTable = {
+  /**
+   * Serializes StreamTable to protobuf.
+   */
+  encode: function(msg) {
+    return StreamTable._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes StreamTable from protobuf.
+   */
+  decode: function(bytes) {
+    return StreamTable._readMessage(
+      StreamTable.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes StreamTable with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      sessionHash: "",
+      tableIndex: void 0,
+      planned: false,
+      players: [],
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.sessionHash) {
+      writer.writeString(1, msg.sessionHash);
+    }
+    if (msg.tableIndex != void 0) {
+      writer.writeInt32(2, msg.tableIndex);
+    }
+    if (msg.planned) {
+      writer.writeBool(3, msg.planned);
+    }
+    if (msg.players?.length) {
+      writer.writeRepeatedMessage(
+        4,
+        msg.players,
+        StreamPlayer._writeMessage
+      );
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.sessionHash = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.tableIndex = reader.readInt32();
+          break;
+        }
+        case 3: {
+          msg.planned = reader.readBool();
+          break;
+        }
+        case 4: {
+          const m = StreamPlayer.initialize();
+          reader.readMessage(m, StreamPlayer._readMessage);
+          msg.players.push(m);
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const EventsGetObservedTablesResponse = {
+  /**
+   * Serializes EventsGetObservedTablesResponse to protobuf.
+   */
+  encode: function(msg) {
+    return EventsGetObservedTablesResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes EventsGetObservedTablesResponse from protobuf.
+   */
+  decode: function(bytes) {
+    return EventsGetObservedTablesResponse._readMessage(
+      EventsGetObservedTablesResponse.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes EventsGetObservedTablesResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      tables: [],
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.tables?.length) {
+      writer.writeRepeatedMessage(
+        1,
+        msg.tables,
+        StreamTable._writeMessage
+      );
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          const m = StreamTable.initialize();
+          reader.readMessage(m, StreamTable._readMessage);
+          msg.tables.push(m);
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const EventsGetObservedTablePayload = {
+  /**
+   * Serializes EventsGetObservedTablePayload to protobuf.
+   */
+  encode: function(msg) {
+    return EventsGetObservedTablePayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes EventsGetObservedTablePayload from protobuf.
+   */
+  decode: function(bytes) {
+    return EventsGetObservedTablePayload._readMessage(
+      EventsGetObservedTablePayload.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes EventsGetObservedTablePayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      sessionHash: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.eventId) {
+      writer.writeInt32(1, msg.eventId);
+    }
+    if (msg.sessionHash) {
+      writer.writeString(2, msg.sessionHash);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.eventId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.sessionHash = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const StreamTableState = {
+  /**
+   * Serializes StreamTableState to protobuf.
+   */
+  encode: function(msg) {
+    return StreamTableState._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes StreamTableState from protobuf.
+   */
+  decode: function(bytes) {
+    return StreamTableState._readMessage(
+      StreamTableState.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes StreamTableState with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      table: StreamTable.initialize(),
+      state: protoAtoms.SessionState.initialize(),
+      timer: EventsGetTimerStateResponse.initialize(),
+      status: protoAtoms.SessionStatus._fromInt(0),
+      startPoints: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.table) {
+      writer.writeMessage(1, msg.table, StreamTable._writeMessage);
+    }
+    if (msg.state) {
+      writer.writeMessage(2, msg.state, protoAtoms.SessionState._writeMessage);
+    }
+    if (msg.timer) {
+      writer.writeMessage(
+        3,
+        msg.timer,
+        EventsGetTimerStateResponse._writeMessage
+      );
+    }
+    if (msg.status && protoAtoms.SessionStatus._toInt(msg.status)) {
+      writer.writeEnum(4, protoAtoms.SessionStatus._toInt(msg.status));
+    }
+    if (msg.startPoints) {
+      writer.writeInt32(5, msg.startPoints);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          reader.readMessage(msg.table, StreamTable._readMessage);
+          break;
+        }
+        case 2: {
+          reader.readMessage(msg.state, protoAtoms.SessionState._readMessage);
+          break;
+        }
+        case 3: {
+          reader.readMessage(
+            msg.timer,
+            EventsGetTimerStateResponse._readMessage
+          );
+          break;
+        }
+        case 4: {
+          msg.status = protoAtoms.SessionStatus._fromInt(reader.readEnum());
+          break;
+        }
+        case 5: {
+          msg.startPoints = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const EventsGetObservedTableResponse = {
+  /**
+   * Serializes EventsGetObservedTableResponse to protobuf.
+   */
+  encode: function(msg) {
+    return EventsGetObservedTableResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes EventsGetObservedTableResponse from protobuf.
+   */
+  decode: function(bytes) {
+    return EventsGetObservedTableResponse._readMessage(
+      EventsGetObservedTableResponse.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes EventsGetObservedTableResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      view: StreamTableState.initialize(),
+      rounds: [],
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.view) {
+      writer.writeMessage(1, msg.view, StreamTableState._writeMessage);
+    }
+    if (msg.rounds?.length) {
+      writer.writeRepeatedMessage(
+        2,
+        msg.rounds,
+        protoAtoms.RoundState._writeMessage
+      );
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          reader.readMessage(msg.view, StreamTableState._readMessage);
+          break;
+        }
+        case 2: {
+          const m = protoAtoms.RoundState.initialize();
+          reader.readMessage(m, protoAtoms.RoundState._readMessage);
+          msg.rounds.push(m);
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const StreamVisualSettings = {
+  /**
+   * Serializes StreamVisualSettings to protobuf.
+   */
+  encode: function(msg) {
+    return StreamVisualSettings._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes StreamVisualSettings from protobuf.
+   */
+  decode: function(bytes) {
+    return StreamVisualSettings._readMessage(
+      StreamVisualSettings.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes StreamVisualSettings with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      opacity: 0,
+      rotation: 0,
+      mirror: false,
+      scoreFromZero: false,
+      fullScore: false,
+      doraIndicators: false,
+      showResults: false,
+      resultTimeoutSeconds: 0,
+      doraTiles: [],
+      riichiPlayerIds: [],
+      twoCameraLayout: false,
+      forceShowResults: false,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.opacity) {
+      writer.writeInt32(1, msg.opacity);
+    }
+    if (msg.rotation) {
+      writer.writeInt32(2, msg.rotation);
+    }
+    if (msg.mirror) {
+      writer.writeBool(3, msg.mirror);
+    }
+    if (msg.scoreFromZero) {
+      writer.writeBool(4, msg.scoreFromZero);
+    }
+    if (msg.fullScore) {
+      writer.writeBool(5, msg.fullScore);
+    }
+    if (msg.doraIndicators) {
+      writer.writeBool(6, msg.doraIndicators);
+    }
+    if (msg.showResults) {
+      writer.writeBool(7, msg.showResults);
+    }
+    if (msg.resultTimeoutSeconds) {
+      writer.writeInt32(8, msg.resultTimeoutSeconds);
+    }
+    if (msg.doraTiles?.length) {
+      writer.writePackedInt32(9, msg.doraTiles);
+    }
+    if (msg.riichiPlayerIds?.length) {
+      writer.writePackedInt32(10, msg.riichiPlayerIds);
+    }
+    if (msg.twoCameraLayout) {
+      writer.writeBool(11, msg.twoCameraLayout);
+    }
+    if (msg.forceShowResults) {
+      writer.writeBool(12, msg.forceShowResults);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.opacity = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.rotation = reader.readInt32();
+          break;
+        }
+        case 3: {
+          msg.mirror = reader.readBool();
+          break;
+        }
+        case 4: {
+          msg.scoreFromZero = reader.readBool();
+          break;
+        }
+        case 5: {
+          msg.fullScore = reader.readBool();
+          break;
+        }
+        case 6: {
+          msg.doraIndicators = reader.readBool();
+          break;
+        }
+        case 7: {
+          msg.showResults = reader.readBool();
+          break;
+        }
+        case 8: {
+          msg.resultTimeoutSeconds = reader.readInt32();
+          break;
+        }
+        case 9: {
+          if (reader.isDelimited()) {
+            msg.doraTiles.push(...reader.readPackedInt32());
+          } else {
+            msg.doraTiles.push(reader.readInt32());
+          }
+          break;
+        }
+        case 10: {
+          if (reader.isDelimited()) {
+            msg.riichiPlayerIds.push(...reader.readPackedInt32());
+          } else {
+            msg.riichiPlayerIds.push(reader.readInt32());
+          }
+          break;
+        }
+        case 11: {
+          msg.twoCameraLayout = reader.readBool();
+          break;
+        }
+        case 12: {
+          msg.forceShowResults = reader.readBool();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const StreamControl = {
+  /**
+   * Serializes StreamControl to protobuf.
+   */
+  encode: function(msg) {
+    return StreamControl._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes StreamControl from protobuf.
+   */
+  decode: function(bytes) {
+    return StreamControl._readMessage(
+      StreamControl.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes StreamControl with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      readKey: "",
+      sessionHash: "",
+      settings: StreamVisualSettings.initialize(),
+      revision: 0,
+      roundId: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.readKey) {
+      writer.writeString(1, msg.readKey);
+    }
+    if (msg.sessionHash) {
+      writer.writeString(2, msg.sessionHash);
+    }
+    if (msg.settings) {
+      writer.writeMessage(3, msg.settings, StreamVisualSettings._writeMessage);
+    }
+    if (msg.revision) {
+      writer.writeInt32(4, msg.revision);
+    }
+    if (msg.roundId) {
+      writer.writeInt32(5, msg.roundId);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.readKey = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.sessionHash = reader.readString();
+          break;
+        }
+        case 3: {
+          reader.readMessage(msg.settings, StreamVisualSettings._readMessage);
+          break;
+        }
+        case 4: {
+          msg.revision = reader.readInt32();
+          break;
+        }
+        case 5: {
+          msg.roundId = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const EventsUpdateStreamControlPayload = {
+  /**
+   * Serializes EventsUpdateStreamControlPayload to protobuf.
+   */
+  encode: function(msg) {
+    return EventsUpdateStreamControlPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes EventsUpdateStreamControlPayload from protobuf.
+   */
+  decode: function(bytes) {
+    return EventsUpdateStreamControlPayload._readMessage(
+      EventsUpdateStreamControlPayload.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes EventsUpdateStreamControlPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      sessionHash: "",
+      settings: StreamVisualSettings.initialize(),
+      expectedRevision: 0,
+      rotateKey: false,
+      roundId: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.eventId) {
+      writer.writeInt32(1, msg.eventId);
+    }
+    if (msg.sessionHash) {
+      writer.writeString(2, msg.sessionHash);
+    }
+    if (msg.settings) {
+      writer.writeMessage(3, msg.settings, StreamVisualSettings._writeMessage);
+    }
+    if (msg.expectedRevision) {
+      writer.writeInt32(4, msg.expectedRevision);
+    }
+    if (msg.rotateKey) {
+      writer.writeBool(5, msg.rotateKey);
+    }
+    if (msg.roundId) {
+      writer.writeInt32(6, msg.roundId);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.eventId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.sessionHash = reader.readString();
+          break;
+        }
+        case 3: {
+          reader.readMessage(msg.settings, StreamVisualSettings._readMessage);
+          break;
+        }
+        case 4: {
+          msg.expectedRevision = reader.readInt32();
+          break;
+        }
+        case 5: {
+          msg.rotateKey = reader.readBool();
+          break;
+        }
+        case 6: {
+          msg.roundId = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const EventsGetStreamSnapshotPayload = {
+  /**
+   * Serializes EventsGetStreamSnapshotPayload to protobuf.
+   */
+  encode: function(msg) {
+    return EventsGetStreamSnapshotPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes EventsGetStreamSnapshotPayload from protobuf.
+   */
+  decode: function(bytes) {
+    return EventsGetStreamSnapshotPayload._readMessage(
+      EventsGetStreamSnapshotPayload.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes EventsGetStreamSnapshotPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      readKey: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.eventId) {
+      writer.writeInt32(1, msg.eventId);
+    }
+    if (msg.readKey) {
+      writer.writeString(2, msg.readKey);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.eventId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.readKey = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const EventsGetStreamSnapshotResponse = {
+  /**
+   * Serializes EventsGetStreamSnapshotResponse to protobuf.
+   */
+  encode: function(msg) {
+    return EventsGetStreamSnapshotResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes EventsGetStreamSnapshotResponse from protobuf.
+   */
+  decode: function(bytes) {
+    return EventsGetStreamSnapshotResponse._readMessage(
+      EventsGetStreamSnapshotResponse.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes EventsGetStreamSnapshotResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      view: void 0,
+      settings: StreamVisualSettings.initialize(),
+      lastRound: void 0,
+      roundId: 0,
+      resultRemainingMs: void 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.view != void 0) {
+      writer.writeMessage(1, msg.view, StreamTableState._writeMessage);
+    }
+    if (msg.settings) {
+      writer.writeMessage(2, msg.settings, StreamVisualSettings._writeMessage);
+    }
+    if (msg.lastRound != void 0) {
+      writer.writeMessage(
+        3,
+        msg.lastRound,
+        protoAtoms.RoundState._writeMessage
+      );
+    }
+    if (msg.roundId) {
+      writer.writeInt32(4, msg.roundId);
+    }
+    if (msg.resultRemainingMs != void 0) {
+      writer.writeInt32(5, msg.resultRemainingMs);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.view = StreamTableState.initialize();
+          reader.readMessage(msg.view, StreamTableState._readMessage);
+          break;
+        }
+        case 2: {
+          reader.readMessage(msg.settings, StreamVisualSettings._readMessage);
+          break;
+        }
+        case 3: {
+          msg.lastRound = protoAtoms.RoundState.initialize();
+          reader.readMessage(msg.lastRound, protoAtoms.RoundState._readMessage);
+          break;
+        }
+        case 4: {
+          msg.roundId = reader.readInt32();
+          break;
+        }
+        case 5: {
+          msg.resultRemainingMs = reader.readInt32();
           break;
         }
         default: {
@@ -11045,6 +12135,851 @@ export const EventsGetTablesStateResponseJSON = {
         protoAtoms.TableStateJSON._readMessage(m, item);
         msg.tables.push(m);
       }
+    }
+    return msg;
+  }
+};
+export const StreamPlayerJSON = {
+  /**
+   * Serializes StreamPlayer to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(StreamPlayerJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes StreamPlayer from JSON.
+   */
+  decode: function(json) {
+    return StreamPlayerJSON._readMessage(
+      StreamPlayerJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes StreamPlayer with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      id: 0,
+      title: "",
+      score: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.id) {
+      json["id"] = msg.id;
+    }
+    if (msg.title) {
+      json["title"] = msg.title;
+    }
+    if (msg.score) {
+      json["score"] = msg.score;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _id_ = json["id"];
+    if (_id_) {
+      msg.id = protoscript.parseNumber(_id_);
+    }
+    const _title_ = json["title"];
+    if (_title_) {
+      msg.title = _title_;
+    }
+    const _score_ = json["score"];
+    if (_score_) {
+      msg.score = protoscript.parseNumber(_score_);
+    }
+    return msg;
+  }
+};
+export const StreamTableJSON = {
+  /**
+   * Serializes StreamTable to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(StreamTableJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes StreamTable from JSON.
+   */
+  decode: function(json) {
+    return StreamTableJSON._readMessage(
+      StreamTableJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes StreamTable with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      sessionHash: "",
+      tableIndex: void 0,
+      planned: false,
+      players: [],
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.sessionHash) {
+      json["sessionHash"] = msg.sessionHash;
+    }
+    if (msg.tableIndex != void 0) {
+      json["tableIndex"] = msg.tableIndex;
+    }
+    if (msg.planned) {
+      json["planned"] = msg.planned;
+    }
+    if (msg.players?.length) {
+      json["players"] = msg.players.map(StreamPlayerJSON._writeMessage);
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _sessionHash_ = json["sessionHash"] ?? json["session_hash"];
+    if (_sessionHash_) {
+      msg.sessionHash = _sessionHash_;
+    }
+    const _tableIndex_ = json["tableIndex"] ?? json["table_index"];
+    if (_tableIndex_) {
+      msg.tableIndex = protoscript.parseNumber(_tableIndex_);
+    }
+    const _planned_ = json["planned"];
+    if (_planned_) {
+      msg.planned = _planned_;
+    }
+    const _players_ = json["players"];
+    if (_players_) {
+      for (const item of _players_) {
+        const m = StreamPlayerJSON.initialize();
+        StreamPlayerJSON._readMessage(m, item);
+        msg.players.push(m);
+      }
+    }
+    return msg;
+  }
+};
+export const EventsGetObservedTablesResponseJSON = {
+  /**
+   * Serializes EventsGetObservedTablesResponse to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(
+      EventsGetObservedTablesResponseJSON._writeMessage(msg)
+    );
+  },
+  /**
+   * Deserializes EventsGetObservedTablesResponse from JSON.
+   */
+  decode: function(json) {
+    return EventsGetObservedTablesResponseJSON._readMessage(
+      EventsGetObservedTablesResponseJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes EventsGetObservedTablesResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      tables: [],
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.tables?.length) {
+      json["tables"] = msg.tables.map(StreamTableJSON._writeMessage);
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _tables_ = json["tables"];
+    if (_tables_) {
+      for (const item of _tables_) {
+        const m = StreamTableJSON.initialize();
+        StreamTableJSON._readMessage(m, item);
+        msg.tables.push(m);
+      }
+    }
+    return msg;
+  }
+};
+export const EventsGetObservedTablePayloadJSON = {
+  /**
+   * Serializes EventsGetObservedTablePayload to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(EventsGetObservedTablePayloadJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes EventsGetObservedTablePayload from JSON.
+   */
+  decode: function(json) {
+    return EventsGetObservedTablePayloadJSON._readMessage(
+      EventsGetObservedTablePayloadJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes EventsGetObservedTablePayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      sessionHash: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.eventId) {
+      json["eventId"] = msg.eventId;
+    }
+    if (msg.sessionHash) {
+      json["sessionHash"] = msg.sessionHash;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _eventId_ = json["eventId"] ?? json["event_id"];
+    if (_eventId_) {
+      msg.eventId = protoscript.parseNumber(_eventId_);
+    }
+    const _sessionHash_ = json["sessionHash"] ?? json["session_hash"];
+    if (_sessionHash_) {
+      msg.sessionHash = _sessionHash_;
+    }
+    return msg;
+  }
+};
+export const StreamTableStateJSON = {
+  /**
+   * Serializes StreamTableState to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(StreamTableStateJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes StreamTableState from JSON.
+   */
+  decode: function(json) {
+    return StreamTableStateJSON._readMessage(
+      StreamTableStateJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes StreamTableState with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      table: StreamTableJSON.initialize(),
+      state: protoAtoms.SessionStateJSON.initialize(),
+      timer: EventsGetTimerStateResponseJSON.initialize(),
+      status: protoAtoms.SessionStatus._fromInt(0),
+      startPoints: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.table) {
+      const _table_ = StreamTableJSON._writeMessage(msg.table);
+      if (Object.keys(_table_).length > 0) {
+        json["table"] = _table_;
+      }
+    }
+    if (msg.state) {
+      const _state_ = protoAtoms.SessionStateJSON._writeMessage(msg.state);
+      if (Object.keys(_state_).length > 0) {
+        json["state"] = _state_;
+      }
+    }
+    if (msg.timer) {
+      const _timer_ = EventsGetTimerStateResponseJSON._writeMessage(msg.timer);
+      if (Object.keys(_timer_).length > 0) {
+        json["timer"] = _timer_;
+      }
+    }
+    if (msg.status && protoAtoms.SessionStatusJSON._toInt(msg.status)) {
+      json["status"] = msg.status;
+    }
+    if (msg.startPoints) {
+      json["startPoints"] = msg.startPoints;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _table_ = json["table"];
+    if (_table_) {
+      StreamTableJSON._readMessage(msg.table, _table_);
+    }
+    const _state_ = json["state"];
+    if (_state_) {
+      protoAtoms.SessionStateJSON._readMessage(msg.state, _state_);
+    }
+    const _timer_ = json["timer"];
+    if (_timer_) {
+      EventsGetTimerStateResponseJSON._readMessage(msg.timer, _timer_);
+    }
+    const _status_ = json["status"];
+    if (_status_) {
+      msg.status = protoAtoms.SessionStatus._fromInt(_status_);
+    }
+    const _startPoints_ = json["startPoints"] ?? json["start_points"];
+    if (_startPoints_) {
+      msg.startPoints = protoscript.parseNumber(_startPoints_);
+    }
+    return msg;
+  }
+};
+export const EventsGetObservedTableResponseJSON = {
+  /**
+   * Serializes EventsGetObservedTableResponse to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(
+      EventsGetObservedTableResponseJSON._writeMessage(msg)
+    );
+  },
+  /**
+   * Deserializes EventsGetObservedTableResponse from JSON.
+   */
+  decode: function(json) {
+    return EventsGetObservedTableResponseJSON._readMessage(
+      EventsGetObservedTableResponseJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes EventsGetObservedTableResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      view: StreamTableStateJSON.initialize(),
+      rounds: [],
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.view) {
+      const _view_ = StreamTableStateJSON._writeMessage(msg.view);
+      if (Object.keys(_view_).length > 0) {
+        json["view"] = _view_;
+      }
+    }
+    if (msg.rounds?.length) {
+      json["rounds"] = msg.rounds.map(protoAtoms.RoundStateJSON._writeMessage);
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _view_ = json["view"];
+    if (_view_) {
+      StreamTableStateJSON._readMessage(msg.view, _view_);
+    }
+    const _rounds_ = json["rounds"];
+    if (_rounds_) {
+      for (const item of _rounds_) {
+        const m = protoAtoms.RoundStateJSON.initialize();
+        protoAtoms.RoundStateJSON._readMessage(m, item);
+        msg.rounds.push(m);
+      }
+    }
+    return msg;
+  }
+};
+export const StreamVisualSettingsJSON = {
+  /**
+   * Serializes StreamVisualSettings to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(StreamVisualSettingsJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes StreamVisualSettings from JSON.
+   */
+  decode: function(json) {
+    return StreamVisualSettingsJSON._readMessage(
+      StreamVisualSettingsJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes StreamVisualSettings with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      opacity: 0,
+      rotation: 0,
+      mirror: false,
+      scoreFromZero: false,
+      fullScore: false,
+      doraIndicators: false,
+      showResults: false,
+      resultTimeoutSeconds: 0,
+      doraTiles: [],
+      riichiPlayerIds: [],
+      twoCameraLayout: false,
+      forceShowResults: false,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.opacity) {
+      json["opacity"] = msg.opacity;
+    }
+    if (msg.rotation) {
+      json["rotation"] = msg.rotation;
+    }
+    if (msg.mirror) {
+      json["mirror"] = msg.mirror;
+    }
+    if (msg.scoreFromZero) {
+      json["scoreFromZero"] = msg.scoreFromZero;
+    }
+    if (msg.fullScore) {
+      json["fullScore"] = msg.fullScore;
+    }
+    if (msg.doraIndicators) {
+      json["doraIndicators"] = msg.doraIndicators;
+    }
+    if (msg.showResults) {
+      json["showResults"] = msg.showResults;
+    }
+    if (msg.resultTimeoutSeconds) {
+      json["resultTimeoutSeconds"] = msg.resultTimeoutSeconds;
+    }
+    if (msg.doraTiles?.length) {
+      json["doraTiles"] = msg.doraTiles;
+    }
+    if (msg.riichiPlayerIds?.length) {
+      json["riichiPlayerIds"] = msg.riichiPlayerIds;
+    }
+    if (msg.twoCameraLayout) {
+      json["twoCameraLayout"] = msg.twoCameraLayout;
+    }
+    if (msg.forceShowResults) {
+      json["forceShowResults"] = msg.forceShowResults;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _opacity_ = json["opacity"];
+    if (_opacity_) {
+      msg.opacity = protoscript.parseNumber(_opacity_);
+    }
+    const _rotation_ = json["rotation"];
+    if (_rotation_) {
+      msg.rotation = protoscript.parseNumber(_rotation_);
+    }
+    const _mirror_ = json["mirror"];
+    if (_mirror_) {
+      msg.mirror = _mirror_;
+    }
+    const _scoreFromZero_ = json["scoreFromZero"] ?? json["score_from_zero"];
+    if (_scoreFromZero_) {
+      msg.scoreFromZero = _scoreFromZero_;
+    }
+    const _fullScore_ = json["fullScore"] ?? json["full_score"];
+    if (_fullScore_) {
+      msg.fullScore = _fullScore_;
+    }
+    const _doraIndicators_ = json["doraIndicators"] ?? json["dora_indicators"];
+    if (_doraIndicators_) {
+      msg.doraIndicators = _doraIndicators_;
+    }
+    const _showResults_ = json["showResults"] ?? json["show_results"];
+    if (_showResults_) {
+      msg.showResults = _showResults_;
+    }
+    const _resultTimeoutSeconds_ = json["resultTimeoutSeconds"] ?? json["result_timeout_seconds"];
+    if (_resultTimeoutSeconds_) {
+      msg.resultTimeoutSeconds = protoscript.parseNumber(
+        _resultTimeoutSeconds_
+      );
+    }
+    const _doraTiles_ = json["doraTiles"] ?? json["dora_tiles"];
+    if (_doraTiles_) {
+      msg.doraTiles = _doraTiles_.map(protoscript.parseNumber);
+    }
+    const _riichiPlayerIds_ = json["riichiPlayerIds"] ?? json["riichi_player_ids"];
+    if (_riichiPlayerIds_) {
+      msg.riichiPlayerIds = _riichiPlayerIds_.map(protoscript.parseNumber);
+    }
+    const _twoCameraLayout_ = json["twoCameraLayout"] ?? json["two_camera_layout"];
+    if (_twoCameraLayout_) {
+      msg.twoCameraLayout = _twoCameraLayout_;
+    }
+    const _forceShowResults_ = json["forceShowResults"] ?? json["force_show_results"];
+    if (_forceShowResults_) {
+      msg.forceShowResults = _forceShowResults_;
+    }
+    return msg;
+  }
+};
+export const StreamControlJSON = {
+  /**
+   * Serializes StreamControl to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(StreamControlJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes StreamControl from JSON.
+   */
+  decode: function(json) {
+    return StreamControlJSON._readMessage(
+      StreamControlJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes StreamControl with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      readKey: "",
+      sessionHash: "",
+      settings: StreamVisualSettingsJSON.initialize(),
+      revision: 0,
+      roundId: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.readKey) {
+      json["readKey"] = msg.readKey;
+    }
+    if (msg.sessionHash) {
+      json["sessionHash"] = msg.sessionHash;
+    }
+    if (msg.settings) {
+      const _settings_ = StreamVisualSettingsJSON._writeMessage(msg.settings);
+      if (Object.keys(_settings_).length > 0) {
+        json["settings"] = _settings_;
+      }
+    }
+    if (msg.revision) {
+      json["revision"] = msg.revision;
+    }
+    if (msg.roundId) {
+      json["roundId"] = msg.roundId;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _readKey_ = json["readKey"] ?? json["read_key"];
+    if (_readKey_) {
+      msg.readKey = _readKey_;
+    }
+    const _sessionHash_ = json["sessionHash"] ?? json["session_hash"];
+    if (_sessionHash_) {
+      msg.sessionHash = _sessionHash_;
+    }
+    const _settings_ = json["settings"];
+    if (_settings_) {
+      StreamVisualSettingsJSON._readMessage(msg.settings, _settings_);
+    }
+    const _revision_ = json["revision"];
+    if (_revision_) {
+      msg.revision = protoscript.parseNumber(_revision_);
+    }
+    const _roundId_ = json["roundId"] ?? json["round_id"];
+    if (_roundId_) {
+      msg.roundId = protoscript.parseNumber(_roundId_);
+    }
+    return msg;
+  }
+};
+export const EventsUpdateStreamControlPayloadJSON = {
+  /**
+   * Serializes EventsUpdateStreamControlPayload to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(
+      EventsUpdateStreamControlPayloadJSON._writeMessage(msg)
+    );
+  },
+  /**
+   * Deserializes EventsUpdateStreamControlPayload from JSON.
+   */
+  decode: function(json) {
+    return EventsUpdateStreamControlPayloadJSON._readMessage(
+      EventsUpdateStreamControlPayloadJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes EventsUpdateStreamControlPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      sessionHash: "",
+      settings: StreamVisualSettingsJSON.initialize(),
+      expectedRevision: 0,
+      rotateKey: false,
+      roundId: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.eventId) {
+      json["eventId"] = msg.eventId;
+    }
+    if (msg.sessionHash) {
+      json["sessionHash"] = msg.sessionHash;
+    }
+    if (msg.settings) {
+      const _settings_ = StreamVisualSettingsJSON._writeMessage(msg.settings);
+      if (Object.keys(_settings_).length > 0) {
+        json["settings"] = _settings_;
+      }
+    }
+    if (msg.expectedRevision) {
+      json["expectedRevision"] = msg.expectedRevision;
+    }
+    if (msg.rotateKey) {
+      json["rotateKey"] = msg.rotateKey;
+    }
+    if (msg.roundId) {
+      json["roundId"] = msg.roundId;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _eventId_ = json["eventId"] ?? json["event_id"];
+    if (_eventId_) {
+      msg.eventId = protoscript.parseNumber(_eventId_);
+    }
+    const _sessionHash_ = json["sessionHash"] ?? json["session_hash"];
+    if (_sessionHash_) {
+      msg.sessionHash = _sessionHash_;
+    }
+    const _settings_ = json["settings"];
+    if (_settings_) {
+      StreamVisualSettingsJSON._readMessage(msg.settings, _settings_);
+    }
+    const _expectedRevision_ = json["expectedRevision"] ?? json["expected_revision"];
+    if (_expectedRevision_) {
+      msg.expectedRevision = protoscript.parseNumber(_expectedRevision_);
+    }
+    const _rotateKey_ = json["rotateKey"] ?? json["rotate_key"];
+    if (_rotateKey_) {
+      msg.rotateKey = _rotateKey_;
+    }
+    const _roundId_ = json["roundId"] ?? json["round_id"];
+    if (_roundId_) {
+      msg.roundId = protoscript.parseNumber(_roundId_);
+    }
+    return msg;
+  }
+};
+export const EventsGetStreamSnapshotPayloadJSON = {
+  /**
+   * Serializes EventsGetStreamSnapshotPayload to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(
+      EventsGetStreamSnapshotPayloadJSON._writeMessage(msg)
+    );
+  },
+  /**
+   * Deserializes EventsGetStreamSnapshotPayload from JSON.
+   */
+  decode: function(json) {
+    return EventsGetStreamSnapshotPayloadJSON._readMessage(
+      EventsGetStreamSnapshotPayloadJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes EventsGetStreamSnapshotPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      readKey: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.eventId) {
+      json["eventId"] = msg.eventId;
+    }
+    if (msg.readKey) {
+      json["readKey"] = msg.readKey;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _eventId_ = json["eventId"] ?? json["event_id"];
+    if (_eventId_) {
+      msg.eventId = protoscript.parseNumber(_eventId_);
+    }
+    const _readKey_ = json["readKey"] ?? json["read_key"];
+    if (_readKey_) {
+      msg.readKey = _readKey_;
+    }
+    return msg;
+  }
+};
+export const EventsGetStreamSnapshotResponseJSON = {
+  /**
+   * Serializes EventsGetStreamSnapshotResponse to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(
+      EventsGetStreamSnapshotResponseJSON._writeMessage(msg)
+    );
+  },
+  /**
+   * Deserializes EventsGetStreamSnapshotResponse from JSON.
+   */
+  decode: function(json) {
+    return EventsGetStreamSnapshotResponseJSON._readMessage(
+      EventsGetStreamSnapshotResponseJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes EventsGetStreamSnapshotResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      view: void 0,
+      settings: StreamVisualSettingsJSON.initialize(),
+      lastRound: void 0,
+      roundId: 0,
+      resultRemainingMs: void 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.view != void 0) {
+      const _view_ = StreamTableStateJSON._writeMessage(msg.view);
+      json["view"] = _view_;
+    }
+    if (msg.settings) {
+      const _settings_ = StreamVisualSettingsJSON._writeMessage(msg.settings);
+      if (Object.keys(_settings_).length > 0) {
+        json["settings"] = _settings_;
+      }
+    }
+    if (msg.lastRound != void 0) {
+      const _lastRound_ = protoAtoms.RoundStateJSON._writeMessage(
+        msg.lastRound
+      );
+      json["lastRound"] = _lastRound_;
+    }
+    if (msg.roundId) {
+      json["roundId"] = msg.roundId;
+    }
+    if (msg.resultRemainingMs != void 0) {
+      json["resultRemainingMs"] = msg.resultRemainingMs;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _view_ = json["view"];
+    if (_view_) {
+      msg.view = StreamTableStateJSON.initialize();
+      StreamTableStateJSON._readMessage(msg.view, _view_);
+    }
+    const _settings_ = json["settings"];
+    if (_settings_) {
+      StreamVisualSettingsJSON._readMessage(msg.settings, _settings_);
+    }
+    const _lastRound_ = json["lastRound"] ?? json["last_round"];
+    if (_lastRound_) {
+      msg.lastRound = protoAtoms.RoundStateJSON.initialize();
+      protoAtoms.RoundStateJSON._readMessage(msg.lastRound, _lastRound_);
+    }
+    const _roundId_ = json["roundId"] ?? json["round_id"];
+    if (_roundId_) {
+      msg.roundId = protoscript.parseNumber(_roundId_);
+    }
+    const _resultRemainingMs_ = json["resultRemainingMs"] ?? json["result_remaining_ms"];
+    if (_resultRemainingMs_) {
+      msg.resultRemainingMs = protoscript.parseNumber(_resultRemainingMs_);
     }
     return msg;
   }

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 19:20+0100\n"
+"POT-Creation-Date: 2026-12-04 16:29+0100\n"
 "PO-Revision-Date: 2026-10-06 23:41+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -54,7 +54,7 @@ msgctxt "Achievements badge"
 msgid "%1 fu"
 msgstr "%1 фу"
 
-#: app/components/HandsGraph.tsx:81:21 app/helpers/gameLog.ts:157:12
+#: app/components/HandsGraph.tsx:81:21 app/helpers/gameLog.ts:147:12
 msgid "%1 han"
 msgstr "%1 хан"
 
@@ -68,7 +68,7 @@ msgctxt "Achievements badge"
 msgid "%1 han (%2)"
 msgstr "%1 хан (%2)"
 
-#: app/helpers/gameLog.ts:159:10
+#: app/helpers/gameLog.ts:149:10
 msgid "%1 han, %2 fu"
 msgstr "%1 хан, %2 фу"
 
@@ -160,47 +160,47 @@ msgstr[0] "%1 якухай"
 msgstr[1] "%1 якухая"
 msgstr[2] "%1 якухаев"
 
-#: app/helpers/gameLog.ts:54:14
+#: app/helpers/gameLog.ts:55:14
 msgctxt "Tsumo log item"
 msgid "%1: <b>%2</b> - %3 %4, %5. Riichi bets: %6"
 msgstr "%1: <b>%2</b> - %3 %4, %5. Ставки риичи: %6"
 
-#: app/helpers/gameLog.ts:38:14
+#: app/helpers/gameLog.ts:39:14
 msgctxt "Ron log item"
 msgid "%1: <b>%2</b> - %3 (%4), %5. Riichi bets: %6"
 msgstr "%1: <b>%2</b> - %3 (%4), %5. Ставки риичи: %6"
 
-#: app/helpers/gameLog.ts:75:14
+#: app/helpers/gameLog.ts:76:14
 msgctxt "Abortive draw log item"
 msgid "%1: Abortive draw. Riichi bets: %2"
 msgstr "%1: Абортивная ничья. Ставки риичи: %2"
 
-#: app/helpers/gameLog.ts:82:14
+#: app/helpers/gameLog.ts:83:14
 msgctxt "Chombo log item"
 msgid "%1: Chombo (<b>%2</b>)"
 msgstr "%1: Чомбо (<b>%2</b>)"
 
-#: app/helpers/gameLog.ts:65:14
+#: app/helpers/gameLog.ts:66:14
 msgctxt "Draw log item"
 msgid "%1: Exhaustive draw (tenpai: %2). Riichi bets: %3"
 msgstr "%1: Ничья (темпай: %2). Ставки риичи: %3"
 
-#: app/helpers/gameLog.ts:89:14
+#: app/helpers/gameLog.ts:90:14
 msgctxt "Nagashi log item"
 msgid "%1: Nagashi mangan (<b>%2</b>). Riichi bets: %3"
 msgstr "%1: Нагаши манган (<b>%2</b>). Ставки риичи: %3"
 
-#: app/helpers/gameLog.ts:116:9
+#: app/helpers/gameLog.ts:117:9
 msgctxt "Multiron outer log item"
 msgid "%1: Ron (<b>%2</b>). Riichi bets: %3"
 msgstr "%1: Рон (<b>%2</b>). Ставки риичи: %3"
 
-#: app/helpers/gameLog.ts:53:11
+#: app/helpers/gameLog.ts:54:11
 msgctxt "Tsumo log item partial"
 msgid "(tsumo)"
 msgstr "(цумо)"
 
-#: app/helpers/gameLog.ts:50:11
+#: app/helpers/gameLog.ts:51:11
 msgctxt "Tsumo item partial"
 msgid "(tsumo, pao: <b>%1</b>)"
 msgstr "(цумо, пао: <b>%1</b>)"
@@ -220,6 +220,10 @@ msgstr "1е"
 #: app/components/PlayerStatsListing.tsx:34:5
 msgid "1st place: "
 msgstr "1 место: "
+
+#: app/pages/BroadcastControl.tsx:294:40
+msgid "2 cameras"
+msgstr "2 камеры"
 
 #: app/pages/EventRulesOverview/UmaSelect.tsx:88:16
 msgid "2nd"
@@ -241,6 +245,10 @@ msgstr "3е"
 msgid "3rd place: "
 msgstr "3 место: "
 
+#: app/pages/BroadcastControl.tsx:293:41
+msgid "4 cameras"
+msgstr "4 камеры"
+
 #: app/pages/EventRulesOverview/UmaSelect.tsx:95:18
 msgid "4th"
 msgstr "4е"
@@ -249,20 +257,24 @@ msgstr "4е"
 msgid "4th place: "
 msgstr "4 место: "
 
-#: app/helpers/gameLog.ts:102:17
+#: app/helpers/gameLog.ts:103:17
 msgctxt "Multiron item partial"
 msgid "<b>%1</b> (pao: <b>%2</b>)"
 msgstr "<b>%1</b> (пао: <b>%2</b>)"
 
-#: app/helpers/gameLog.ts:33:11
+#: app/helpers/gameLog.ts:34:11
 msgctxt "Ron log item partial"
 msgid "<b>%1</b>, pao: <b>%2</b>"
 msgstr "<b>%1</b>, пао: <b>%2</b>"
 
-#: app/helpers/gameLog.ts:107:20
+#: app/helpers/gameLog.ts:108:20
 msgctxt "Multiron inner log item"
 msgid "<li>%1 - %2, %3</li>"
 msgstr "<li>%1 - %2, %3</li>"
+
+#: app/components/StreamRoundResult.tsx:42:41
+msgid "Abortive draw"
+msgstr "Досрочная ничья"
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:148:16
 msgid "Abortive draws"
@@ -273,7 +285,7 @@ msgstr "Абортивные ничьи"
 msgid "Achievements"
 msgstr "Номинации"
 
-#: app/components/MainMenu.tsx:136:38 app/components/MainMenu.tsx:137:26
+#: app/components/MainMenu.tsx:157:38 app/components/MainMenu.tsx:158:26
 msgctxt "Event menu"
 msgid "Achievements"
 msgstr "Номинации"
@@ -292,6 +304,14 @@ msgstr ""
 "Список номинаций для события \"%1\", предоставленные системой Mahjong "
 "Pantheon"
 
+#: app/pages/BroadcastControl.tsx:144:51
+msgid "Active games"
+msgstr "Активные игры"
+
+#: app/pages/BroadcastControl.tsx:360:33
+msgid "Add dora tile"
+msgstr "Добавить тайл доры"
+
 #: app/components/AddOnlineReplayModal.tsx:60:14
 msgid "Add online game"
 msgstr "Добавить онлайн-игру"
@@ -304,6 +324,10 @@ msgstr "Добавить онлайн-игру"
 #: app/components/AddOnlineReplayModal.tsx:76:12
 msgid "Add replay"
 msgstr "Добавить игру"
+
+#: app/components/StreamRoundResult.tsx:112:32
+msgid "After"
+msgstr "После"
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:99:16
 msgid "Agariyame"
@@ -449,6 +473,10 @@ msgstr "Сбалансированный"
 msgid "Because of riichi: "
 msgstr "Из-за риичи: "
 
+#: app/components/StreamRoundResult.tsx:110:32
+msgid "Before"
+msgstr "До"
+
 #: app/pages/Achievements.tsx:118:14
 msgid "Best hand"
 msgstr "Лучшая рука"
@@ -469,6 +497,11 @@ msgstr "Выигравших ставок: "
 msgid "Brave minesweeper"
 msgstr "Бравый сапёр"
 
+#: app/components/MainMenu.tsx:188:38 app/components/MainMenu.tsx:189:26
+msgctxt "Event menu"
+msgid "Broadcast"
+msgstr "Трансляция"
+
 #: app/components/PlayerStatsListing.tsx:172:20
 msgid "By ron: "
 msgstr "По рон: "
@@ -477,9 +510,17 @@ msgstr "По рон: "
 msgid "By tsumo: "
 msgstr "По цумо: "
 
+#: app/pages/BroadcastControl.tsx:290:22
+msgid "Camera layout"
+msgstr "Схема камер"
+
 #: app/pages/Achievements.tsx:480:14
 msgid "Careful planning"
 msgstr "Точный расчет"
+
+#: app/components/StreamRoundResult.tsx:111:32
+msgid "Change"
+msgstr "Изменение"
 
 #: app/helpers/yaku.ts:197:34
 msgid "Chankan"
@@ -514,6 +555,10 @@ msgstr "Чипы"
 msgid "Chips value"
 msgstr "Стоимость чипа"
 
+#: app/components/StreamRoundResult.tsx:43:42
+msgid "Chombo"
+msgstr "Чомбо"
+
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:71:16
 msgid "Chombo after time is out counts as hand"
 msgstr "Чомбо после истечения времени считается раздачей"
@@ -538,15 +583,23 @@ msgstr "Чууренпото"
 msgid "Chuuren poutou 9-side"
 msgstr "Чууренпото 9-ти сторонний"
 
+#: app/pages/BroadcastControl.tsx:277:16
+msgid "Clear selected table"
+msgstr "Снять выбор стола"
+
 #: app/pages/PlayerStats.tsx:297:20
 msgid "Close game preview"
 msgstr "Закрыть предпросмотр"
+
+#: app/components/StreamRoundResult.tsx:93:54
+msgid "Closed hand"
+msgstr "Закрытая рука"
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:185:16
 msgid "Collect riichi bets by atamahane"
 msgstr "Риичи по атамахане"
 
-#: app/components/MainMenu.tsx:178:33
+#: app/components/MainMenu.tsx:209:33
 msgid "Common actions"
 msgstr "Общие действия"
 
@@ -557,6 +610,14 @@ msgstr "Общая статистика"
 #: app/pages/EventRulesOverview/UmaSelect.tsx:46:20
 msgid "Complex position-based"
 msgstr "Сложный, на основе позиций всех игроков"
+
+#: app/pages/BroadcastControl.tsx:444:40
+msgid "Copied"
+msgstr "Скопировано"
+
+#: app/pages/BroadcastControl.tsx:444:60
+msgid "Copy URL"
+msgstr "Скопировать ссылку"
 
 #: app/pages/Achievements.tsx:141:32 app/pages/Achievements.tsx:168:32
 #: app/pages/Achievements.tsx:197:32 app/pages/Achievements.tsx:222:32
@@ -579,11 +640,15 @@ msgid ""
 msgstr ""
 "Количество сессий в одной серии. Поставьте 0, чтобы отключить игровые серии."
 
-#: app/components/MainMenu.tsx:64:37
+#: app/pages/BroadcastControl.tsx:461:12
+msgid "Create OBS link"
+msgstr "Создать ссылку для OBS"
+
+#: app/components/MainMenu.tsx:85:37
 msgid "Current event"
 msgstr "Текущее событие"
 
-#: app/pages/TablesState.tsx:121:22
+#: app/pages/TablesState.tsx:122:22
 msgid "Current tables state for the event \"%1\" provided by Mahjong Pantheon"
 msgstr ""
 "Состояние столов в событии \"%1\", предоставленное системой Mahjong Pantheon"
@@ -609,7 +674,7 @@ msgstr "Набросов в рон: "
 msgid "Description"
 msgstr "Описание"
 
-#: app/components/MainMenu.tsx:83:36 app/components/MainMenu.tsx:84:24
+#: app/components/MainMenu.tsx:104:36 app/components/MainMenu.tsx:105:24
 msgctxt "Event menu"
 msgid "Description"
 msgstr "Описание"
@@ -634,9 +699,17 @@ msgstr "Отключены"
 msgid "Do not interrupt session until it ends"
 msgstr "Не прерывать игру до тех пор, пока она не закончена"
 
+#: app/pages/StreamOverlay.tsx:73:76
+msgid "Dora"
+msgstr "Дора"
+
 #: app/components/PlayerStatsListing.tsx:135:16
 msgid "Dora collected: "
 msgstr "Собрано дор: "
+
+#: app/pages/StreamOverlay.tsx:73:47
+msgid "Dora indicators"
+msgstr "Индикаторы дор"
 
 #: app/pages/Achievements.tsx:505:14
 msgid "Dora lord"
@@ -666,7 +739,7 @@ msgstr "Ветер места: Восток"
 msgid "East wind"
 msgstr "Восточный ветер"
 
-#: app/components/MainMenu.tsx:195:34 app/components/MainMenu.tsx:196:22
+#: app/components/MainMenu.tsx:226:34 app/components/MainMenu.tsx:227:22
 msgid "Edit my profile"
 msgstr "Редактировать мой профиль"
 
@@ -682,7 +755,7 @@ msgstr "Включить агрегированные якухаи"
 msgid "Equalize uma"
 msgstr "Выравнивание умы"
 
-#: app/components/MainMenu.tsx:74:40 app/components/MainMenu.tsx:75:28
+#: app/components/MainMenu.tsx:95:40 app/components/MainMenu.tsx:96:28
 msgid "Event admin panel"
 msgstr "Админка события"
 
@@ -702,6 +775,10 @@ msgstr "Игровая платформа"
 #: app/pages/EventInfo.tsx:118:18
 msgid "Event referees: "
 msgstr "Судьи:"
+
+#: app/components/StreamRoundResult.tsx:41:40
+msgid "Exhaustive draw"
+msgstr "Исчерпывающая ничья"
 
 #: app/pages/EventRulesOverview/OnlineSettings.tsx:48:22
 msgid "External gaming platform for the tournament"
@@ -749,6 +826,10 @@ msgstr "Фиксированное число итоговых очков у и�
 msgid "Fixed uma for replacement player"
 msgstr "Фиксированная ума для игрока замены"
 
+#: app/pages/BroadcastControl.tsx:149:90 app/pages/StreamOverlay.tsx:133:85
+msgid "Game"
+msgstr "Игра"
+
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:91:25
 msgid "Game duration"
 msgstr "Длительность сессии"
@@ -756,6 +837,14 @@ msgstr "Длительность сессии"
 #: app/pages/EventRulesOverview/OnlineSettings.tsx:78:16
 msgid "Game expiration time (in hours)"
 msgstr "Время истечения игры (в часах)"
+
+#: app/pages/StreamOverlay.tsx:93:34
+msgid "Game finished"
+msgstr "Игра завершена"
+
+#: app/pages/BroadcastControl.tsx:262:20
+msgid "Game for the stream"
+msgstr "Игра для трансляции"
 
 #: app/pages/Game.tsx:67:44
 msgid "Game preview"
@@ -899,6 +988,10 @@ msgstr "Довакин aka The mother of dragons"
 msgid "Haitei"
 msgstr "Хайтей"
 
+#: app/components/StreamRoundResult.tsx:99:23
+msgid "Hand payment: %1"
+msgstr "Выплата за руку: %1"
+
 #: app/components/HandsGraph.tsx:66:29
 msgid "Hands count"
 msgstr "Количество рук"
@@ -919,6 +1012,10 @@ msgstr ""
 msgctxt "context"
 msgid "Hello %1"
 msgstr ""
+
+#: app/components/StreamRoundResult.tsx:66:61 app/pages/StreamOverlay.tsx:98:65
+msgid "Honba"
+msgstr "Хонба"
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:217:16
 msgid "Honba Value"
@@ -1052,6 +1149,10 @@ msgstr "Как и планировалось"
 msgid "Kazoe yakuman"
 msgstr "Казое якуман"
 
+#: app/pages/BroadcastControl.tsx:245:26
+msgid "Keep last round result visible"
+msgstr "Принудительно показывать результат последней раздачи"
+
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:200:16
 msgid "Kiriage mangan"
 msgstr "Кириаге манган"
@@ -1068,7 +1169,7 @@ msgstr "Кокуши мусо 13-ти сторонний"
 msgid "Kuitan"
 msgstr "Куитан"
 
-#: app/components/MainMenu.tsx:243:33 app/components/MainMenu.tsx:244:20
+#: app/components/MainMenu.tsx:274:33 app/components/MainMenu.tsx:275:20
 #: app/services/i18n.be.test.ts:35:12 app/services/i18n.selection.test.ts:23:10
 msgid "Language"
 msgstr "Язык"
@@ -1087,6 +1188,11 @@ msgid "Last games of the event \"%1\", page %2, provided by Mahjong Pantheon"
 msgstr ""
 "Последние игры события \"%1\", страница %2, предоставлено системой Mahjong "
 "Pantheon"
+
+#: app/components/StreamRoundResult.tsx:62:60
+#: app/components/StreamRoundResult.tsx:73:45
+msgid "Last round"
+msgstr "Последняя раздача"
 
 #: app/pages/SeriesRating.tsx:135:22
 msgid "Last series"
@@ -1153,14 +1259,23 @@ msgstr "Минимальное число игр"
 msgid "Minimum: "
 msgstr "Минимум: "
 
+#: app/pages/BroadcastControl.tsx:240:16
+msgid "Mirror overlay"
+msgstr "Отразить оверлей"
+
 #: app/components/PlayerStatsListing.tsx:105:14
 msgid "Misc stats"
 msgstr "Дополнительная статистика"
+
+#: app/components/StreamRoundResult.tsx:39:44
+msgid "Multiple ron"
+msgstr "Множественный рон"
 
 #: app/pages/EventRulesOverview/YakuSettings.tsx:49:16
 msgid "Multiple yakumans"
 msgstr "Суммирование якуманов"
 
+#: app/components/StreamRoundResult.tsx:44:43
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:162:16
 msgid "Nagashi mangan"
 msgstr "Нагаши манган"
@@ -1176,6 +1291,10 @@ msgstr "Следующая игра"
 #: app/pages/Achievements.tsx:645:14
 msgid "Ninja"
 msgstr "Ниндзя"
+
+#: app/pages/BroadcastControl.tsx:266:54
+msgid "No tables available"
+msgstr "Нет доступных столов"
 
 #: app/pages/Achievements.tsx:365:20
 msgid "No yakumans have been collected"
@@ -1196,6 +1315,14 @@ msgstr "Северный ветер"
 #: app/pages/EventRulesOverview/OnlineSettings.tsx:56:19
 msgid "Not selected"
 msgstr "Не выбрано"
+
+#: app/pages/BroadcastControl.tsx:436:22
+msgid "OBS browser source URL"
+msgstr "Ссылка для браузерного источника OBS"
+
+#: app/pages/BroadcastControl.tsx:257:10
+msgid "Observed tables"
+msgstr "Наблюдаемые столы"
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:209:16
 msgid "Oka bonus"
@@ -1223,9 +1350,17 @@ msgid "Only for prescripted events, just follow the script"
 msgstr ""
 "Только для событий с предопределенной рассадкой, просто следовать скрипту"
 
-#: app/components/MainMenu.tsx:227:32 app/components/MainMenu.tsx:228:20
+#: app/pages/BroadcastControl.tsx:302:22
+msgid "Opacity (%)"
+msgstr "Непрозрачность (%)"
+
+#: app/components/MainMenu.tsx:258:32 app/components/MainMenu.tsx:259:20
 msgid "Open assistant"
 msgstr "Ассистент"
+
+#: app/components/StreamRoundResult.tsx:93:31
+msgid "Open hand"
+msgstr "Открытая рука"
 
 #: app/components/AppHeader.tsx:121:24 app/components/AppHeader.tsx:134:24
 msgid "Open menu"
@@ -1242,6 +1377,10 @@ msgstr "Прочие ситуации"
 #: app/pages/Achievements.tsx:147:14
 msgid "Over 9000 fu"
 msgstr "Over 9000 fu"
+
+#: app/pages/BroadcastControl.tsx:287:29
+msgid "Overlay settings"
+msgstr "Настройки оверлея"
 
 #: app/pages/EventRulesOverview/YakuSettings.tsx:94:25
 msgid "Pao rule enabled for:"
@@ -1291,6 +1430,14 @@ msgstr "Место / результат"
 msgid "Places stats"
 msgstr "Статистика по местам"
 
+#: app/pages/StreamOverlay.tsx:135:52
+msgid "Planned game"
+msgstr "Планируемая игра"
+
+#: app/pages/BroadcastControl.tsx:144:24
+msgid "Planned games"
+msgstr "Планируемые игры"
+
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:121:16
 msgid "Play additional rounds"
 msgstr "Дополнительные раунды"
@@ -1306,6 +1453,10 @@ msgid ""
 msgstr ""
 "Игра втроём вместо вчетвером. Место севера убирается; ума и рассадка "
 "корректируются соответственно."
+
+#: app/components/StreamRoundResult.tsx:109:32
+msgid "Player"
+msgstr "Игрок"
 
 #: app/pages/RatingTable.tsx:607:7
 msgid "Player ID"
@@ -1330,7 +1481,7 @@ msgstr "Статистика игрока"
 msgid "Players having a required minimum of games"
 msgstr "Игроки, сыгравшие минимальное количество игр"
 
-#: app/components/MainMenu.tsx:127:26
+#: app/components/MainMenu.tsx:148:26
 msgctxt "Event menu"
 msgid "Players registered to event"
 msgstr "Игроки, зарегистрированные в событии"
@@ -1355,6 +1506,10 @@ msgstr ""
 msgid "Prescripted wind shuffle"
 msgstr "Предопределенный"
 
+#: app/pages/BroadcastControl.tsx:447:18
+msgid "Preview overlay"
+msgstr "Открыть оверлей"
+
 #: app/pages/PlayerStats.tsx:255:20
 msgid "Previous game"
 msgstr "Предыдущая игра"
@@ -1378,7 +1533,7 @@ msgstr "Рейтинговые очки"
 msgid "Rating table"
 msgstr "Рейтинг"
 
-#: app/components/MainMenu.tsx:107:36 app/components/MainMenu.tsx:108:24
+#: app/components/MainMenu.tsx:128:36 app/components/MainMenu.tsx:129:24
 msgctxt "Event menu"
 msgid "Rating table"
 msgstr "Рейтинг"
@@ -1396,7 +1551,7 @@ msgstr ""
 msgid "Recent games"
 msgstr "Последние игры"
 
-#: app/components/MainMenu.tsx:99:36 app/components/MainMenu.tsx:100:24
+#: app/components/MainMenu.tsx:120:36 app/components/MainMenu.tsx:121:24
 msgctxt "Event menu"
 msgid "Recent games"
 msgstr "Последние игры"
@@ -1405,11 +1560,15 @@ msgstr "Последние игры"
 msgid "Red dragon"
 msgstr "Красный дракон"
 
+#: app/pages/BroadcastControl.tsx:281:14
+msgid "Refresh tables"
+msgstr "Обновить список столов"
+
 #: app/pages/RegisteredPlayers.tsx:92:19 app/pages/RegisteredPlayers.tsx:99:27
 msgid "Registered players"
 msgstr "Зарегистрированные игроки"
 
-#: app/components/MainMenu.tsx:126:38
+#: app/components/MainMenu.tsx:147:38
 msgctxt "Event menu"
 msgid "Registered players"
 msgstr "Зарегистрированные игроки"
@@ -1420,15 +1579,29 @@ msgstr ""
 "Зарегистрированные игроки в событии \"%1\", предоставленная системой Mahjong "
 "Pantheon"
 
+#: app/pages/BroadcastControl.tsx:338:39
+msgid "Remove tile"
+msgstr "Удалить тайл"
+
 #: app/helpers/yaku.ts:201:34
 msgid "Renhou"
 msgstr "Ренхо"
+
+#: app/pages/BroadcastControl.tsx:454:18
+msgid "Replace OBS link"
+msgstr "Заменить ссылку OBS"
 
 #: app/components/AddOnlineReplayModal.tsx:31:22
 msgid "Replay link is invalid. Please check if you copied it correctly"
 msgstr "Ссылка на игру некорректна. Проверьте правильно ли вы ее скопировали"
 
-#: app/helpers/yaku.ts:85:34
+#: app/pages/BroadcastControl.tsx:313:22
+msgid "Result display duration (seconds)"
+msgstr "Длительность показа результата (секунды)"
+
+#: app/components/StreamRoundResult.tsx:70:62 app/helpers/yaku.ts:85:34
+#: app/pages/BroadcastControl.tsx:409:41 app/pages/StreamOverlay.tsx:102:66
+#: app/pages/StreamOverlay.tsx:178:24
 msgid "Riichi"
 msgstr "Риичи"
 
@@ -1464,9 +1637,21 @@ msgstr "Список турниров и рейтингов"
 msgid "Rinshan kaihou"
 msgstr "Риншан кайхо"
 
+#: app/components/StreamRoundResult.tsx:38:39
+msgid "Ron"
+msgstr "Рон"
+
 #: app/components/GameListing.tsx:226:14
 msgid "Ron: %1"
 msgstr "Рон: %1"
+
+#: app/pages/BroadcastControl.tsx:141:23
+msgid "Rotate seats counterclockwise"
+msgstr "Повернуть места против часовой стрелки"
+
+#: app/pages/StreamOverlay.tsx:93:61
+msgid "Round %1"
+msgstr "Раздача %1"
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:138:25
 msgid "Round outcomes"
@@ -1486,7 +1671,7 @@ msgstr "Выиграно раундов: "
 msgid "Rules overview"
 msgstr "Обзор правил"
 
-#: app/components/MainMenu.tsx:91:36 app/components/MainMenu.tsx:92:24
+#: app/components/MainMenu.tsx:112:36 app/components/MainMenu.tsx:113:24
 msgctxt "Event menu"
 msgid "Rules overview"
 msgstr "Обзор правил"
@@ -1562,7 +1747,7 @@ msgstr "Длина серии"
 msgid "Series rating"
 msgstr "Рейтинг по сериям игр"
 
-#: app/components/MainMenu.tsx:146:38 app/components/MainMenu.tsx:147:26
+#: app/components/MainMenu.tsx:167:38 app/components/MainMenu.tsx:168:26
 msgctxt "Event menu"
 msgid "Series rating"
 msgstr "Рейтинг по сериям игр"
@@ -1592,15 +1777,31 @@ msgstr "Шосанген"
 msgid "Shousuushii"
 msgstr "Шосуши"
 
+#: app/pages/BroadcastControl.tsx:243:24
+msgid "Show dora indicators"
+msgstr "Показывать индикаторы дор"
+
+#: app/pages/BroadcastControl.tsx:242:19
+msgid "Show full scores"
+msgstr "Показывать очки полностью"
+
+#: app/pages/BroadcastControl.tsx:244:21
+msgid "Show last round result"
+msgstr "Показывать результат последней раздачи"
+
+#: app/pages/BroadcastControl.tsx:241:23
+msgid "Show scores relative to starting points"
+msgstr "Показывать очки относительно стартовых"
+
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:98:26
 msgid "Shuffle players on the same table randomly"
 msgstr "Назначать игрокам ветра случайно"
 
-#: app/components/MainMenu.tsx:206:34 app/components/MainMenu.tsx:207:22
+#: app/components/MainMenu.tsx:237:34 app/components/MainMenu.tsx:238:22
 msgid "Sign in"
 msgstr "Войти в систему"
 
-#: app/components/MainMenu.tsx:217:34 app/components/MainMenu.tsx:218:22
+#: app/components/MainMenu.tsx:248:34 app/components/MainMenu.tsx:249:22
 msgid "Sign up"
 msgstr "Зарегистрироваться"
 
@@ -1644,6 +1845,14 @@ msgstr "Южный ветер"
 msgid "Step of arbitrary penalty scores"
 msgstr "Шаг штрафа"
 
+#: app/pages/BroadcastControl.tsx:250:25
+msgid "Stream control"
+msgstr "Управление трансляцией"
+
+#: app/pages/BroadcastControl.tsx:228:18
+msgid "Stream settings were changed in another window"
+msgstr "Настройки трансляции изменены в другом окне"
+
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:73:26
 msgid "Sum of points paid by players in noten to players in tenpai"
 msgstr "Сумма очков, которую игроки в нотэн платят игрокам в тэмпай"
@@ -1660,16 +1869,20 @@ msgstr "Сууанко Танки"
 msgid "Suukantsu"
 msgstr "Сууканцу"
 
-#: app/pages/TablesState.tsx:120:19
+#: app/pages/BroadcastControl.tsx:149:48 app/pages/StreamOverlay.tsx:133:43
+msgid "Table %1"
+msgstr "Стол %1"
+
+#: app/pages/TablesState.tsx:121:19
 msgid "Tables state"
 msgstr "Состояние столов"
 
-#: app/components/MainMenu.tsx:116:38 app/components/MainMenu.tsx:117:26
+#: app/components/MainMenu.tsx:137:38 app/components/MainMenu.tsx:138:26
 msgctxt "Event menu"
 msgid "Tables state"
 msgstr "Состояние столов"
 
-#: app/pages/TablesState.tsx:87:29
+#: app/pages/TablesState.tsx:88:29
 msgid "Tables state is not available for aggregated events"
 msgstr "Для агрегированных событий состояние столов недоступно"
 
@@ -1718,6 +1931,10 @@ msgstr "Любимый ученик Цучиды"
 msgid "The great dealer"
 msgstr "Восточный мастер"
 
+#: app/pages/BroadcastControl.tsx:273:20
+msgid "The last selected table is no longer available for selection"
+msgstr "Последний выбранный стол больше недоступен для выбора"
+
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:149:22
 msgid ""
 "There will be a separate \"Abortive draw\" outcome to record draws due to "
@@ -1743,7 +1960,7 @@ msgstr "Таймер"
 msgid "Timer & seating"
 msgstr "Таймер и рассадка"
 
-#: app/components/MainMenu.tsx:157:40 app/components/MainMenu.tsx:158:28
+#: app/components/MainMenu.tsx:178:40 app/components/MainMenu.tsx:179:28
 msgctxt "Event menu"
 msgid "Timer & seating"
 msgstr "Таймер и рассадка"
@@ -1769,7 +1986,7 @@ msgstr ""
 msgid "To damaten hands: "
 msgstr "В даматен: "
 
-#: app/components/MainMenu.tsx:185:32 app/components/MainMenu.tsx:186:20
+#: app/components/MainMenu.tsx:216:32 app/components/MainMenu.tsx:217:20
 msgid "To events list"
 msgstr "К списку событий"
 
@@ -1781,11 +1998,11 @@ msgstr "В руки с риичи: "
 msgid "To open hands: "
 msgstr "В открытые руки: "
 
-#: app/components/MainMenu.tsx:329:33 app/components/MainMenu.tsx:330:20
+#: app/components/MainMenu.tsx:360:33 app/components/MainMenu.tsx:361:20
 msgid "Toggle color scheme"
 msgstr "Переключить цветовую схему"
 
-#: app/components/MainMenu.tsx:318:33 app/components/MainMenu.tsx:319:20
+#: app/components/MainMenu.tsx:349:33 app/components/MainMenu.tsx:350:20
 msgid "Toggle dimmed colors"
 msgstr "Переключить приглушенную цветовую схему"
 
@@ -1806,7 +2023,7 @@ msgstr "Всего набрано очков: "
 msgid "Total points lost: "
 msgstr "Всего очков потеряно: "
 
-#: app/pages/TablesState.tsx:132:10
+#: app/pages/TablesState.tsx:133:10
 msgid "Total: %1 / Still playing: %2 / Finished: %3"
 msgstr "Всего: %1 / Сейчас играют: %2 / Закончили: %3"
 
@@ -1821,6 +2038,10 @@ msgstr "Настройки турнира"
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:104:26
 msgid "Try to place players on winds they previously played less"
 msgstr "Пытаться сажать игроков на ветра, где они ранее играли реже"
+
+#: app/components/StreamRoundResult.tsx:40:41
+msgid "Tsumo"
+msgstr "Цумо"
 
 #: app/components/PlayerStatsListing.tsx:280:16
 msgid "Tsumo payments: "
@@ -1849,6 +2070,14 @@ msgstr "Ума за 3 место"
 #: app/pages/EventRulesOverview/UmaSelect.tsx:74:22
 msgid "Uma penalty for 4th place"
 msgstr "Ума за 4 место"
+
+#: app/pages/BroadcastControl.tsx:65:29 app/pages/BroadcastControl.tsx:128:27
+msgid "Unable to load stream data"
+msgstr "Не удалось загрузить данные трансляции"
+
+#: app/pages/BroadcastControl.tsx:230:18
+msgid "Unable to save stream settings"
+msgstr "Не удалось сохранить настройки трансляции"
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:273:22
 msgid "Use yakitori rule"
@@ -2004,19 +2233,19 @@ msgstr ""
 "Вы должны подготовить скрипт рассадки самостоятельно. Функциональность "
 "автоматических рассадок недоступна в этом режиме."
 
-#: app/helpers/gameLog.ts:69:59
+#: app/helpers/gameLog.ts:70:59
 msgid "all noten"
 msgstr "все нотен"
 
-#: app/helpers/gameLog.ts:68:13
+#: app/helpers/gameLog.ts:69:13
 msgid "all tenpai"
 msgstr "все темпай"
 
-#: app/helpers/gameLog.ts:147:19
+#: app/helpers/gameLog.ts:137:19
 msgid "dora %1"
 msgstr "дора %1"
 
-#: app/helpers/gameLog.ts:28:20
+#: app/helpers/gameLog.ts:29:20
 msgctxt "Riichi bets count"
 msgid "none"
 msgstr "нет"
@@ -2026,7 +2255,7 @@ msgctxt "Achievements badge"
 msgid "yakuman (%1)"
 msgstr "якуман! (%1)"
 
-#: app/helpers/gameLog.ts:154:12
+#: app/helpers/gameLog.ts:144:12
 msgid "yakuman!"
 msgstr "якуман!"
 
@@ -2044,8 +2273,11 @@ msgstr "якуман!"
 #~ "Количество очков, которое выдается за каждый чип. Чипы должны быть "
 #~ "настроены на Tenhou.net."
 
-#~ msgid "Chombo in last round ends game"
-#~ msgstr "Чомбо в последней раздаче завершает игру"
+#~ msgid "Apply to stream"
+#~ msgstr "Применить к трансляции"
+
+#~ msgid "Cancel"
+#~ msgstr "Отмена"
 
 #~ msgid "Count of session in game series."
 #~ msgstr "Количество сессий в одной серии."
@@ -2069,6 +2301,12 @@ msgstr "якуман!"
 #~ msgstr ""
 #~ "Интервал времени, в течение которого сыгранная игра все еще считается "
 #~ "действительной и может быть внесена в рейтинг."
+
+#~ msgid "Rotation"
+#~ msgstr "Поворот"
+
+#~ msgid "Swap player pairs"
+#~ msgstr "Поменять пары местами"
 
 #~ msgid ""
 #~ "Tenhou Lobby ID. Please contact event administrator for proper link to "

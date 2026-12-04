@@ -6,8 +6,10 @@ import {
   AccessDeleteRuleForPersonPayload,
   AccessGetEventAdminsPayload,
   AccessGetEventAdminsResponse,
+  AccessGetEventObserversResponse,
   AccessGetEventRefereesPayload,
   AccessGetEventRefereesResponse,
+  AccessGetObservedEventIdsResponse,
   AccessGetOwnedEventIdsPayload,
   AccessGetOwnedEventIdsResponse,
   AccessGetSuperadminFlagPayload,
@@ -18,7 +20,12 @@ import { Rights } from '../helpers/rights';
 import { IRedisClient } from '../helpers/cache/RedisClient';
 import { getSuperadminCacheKey } from '../helpers/cache/schema';
 import { Context } from '../context';
-import { ActionNotAllowedError, ExistsError, NotFoundError } from '../helpers/errors';
+import {
+  ActionNotAllowedError,
+  ExistsError,
+  InvalidInputError,
+  NotFoundError,
+} from '../helpers/errors';
 import { verifyHash } from '../helpers/auth';
 
 export async function addRuleForPerson(
@@ -67,6 +74,13 @@ export async function addRuleForPerson(
     if (!isEventAdmin && !isSuperadmin) {
       throw new ActionNotAllowedError('You are not allowed to add referees in this event');
     }
+  } else if (payload.ruleName === Rights.OBSERVER_FOR_EVENT) {
+    if (!isEventAdmin && !isSuperadmin) {
+      throw new ActionNotAllowedError('You are not allowed to add observers in this event');
+    }
+    if (payload.eventId <= 0 || payload.ruleValue !== 1) {
+      throw new InvalidInputError('An observer role must be granted for a specific event');
+    }
   } else {
     if (!isSuperadmin) {
       throw new ActionNotAllowedError('Unknown rule to add');
@@ -91,8 +105,21 @@ export async function addRuleForPerson(
     event_id: payload.eventId,
     person_id: payload.personId,
   };
-  const result = await db.insertInto('person_access').values(value).returning('id').execute();
-  return { ruleId: result[0].id };
+  try {
+    const result = await db.insertInto('person_access').values(value).returning('id').execute();
+    return { ruleId: result[0].id };
+  } catch (error) {
+    if (
+      payload.ruleName === Rights.OBSERVER_FOR_EVENT &&
+      error &&
+      typeof error === 'object' &&
+      'code' in error &&
+      error.code === '23505'
+    ) {
+      throw new ExistsError('This rule already exists');
+    }
+    throw error;
+  }
 }
 
 export async function deleteRuleForPerson(
@@ -151,6 +178,10 @@ export async function deleteRuleForPerson(
   } else if (rule[0].acl_name === Rights.REFEREE_FOR_EVENT) {
     if (!isEventAdmin && !isSuperadmin) {
       throw new ActionNotAllowedError('You are not allowed to remove referees from this event');
+    }
+  } else if (rule[0].acl_name === Rights.OBSERVER_FOR_EVENT) {
+    if (!isEventAdmin && !isSuperadmin) {
+      throw new ActionNotAllowedError('You are not allowed to remove observers from this event');
     }
   } else {
     if (!isSuperadmin) {
@@ -242,6 +273,63 @@ export async function getEventReferees(
       hasAvatar: r.has_avatar === 1,
     })),
   };
+}
+
+async function authenticateObserverLookup(context: Context): Promise<number> {
+  const { personId, authToken, db } = context;
+  if (!personId || !authToken) throw new ActionNotAllowedError('Sign in to view event access');
+  const account = await db
+    .selectFrom('person')
+    .where('id', '=', personId)
+    .select('auth_hash')
+    .executeTakeFirst();
+  if (!account) throw new ActionNotAllowedError('Sign in to view event access');
+  await verifyHash(authToken, account.auth_hash);
+  return personId;
+}
+
+export async function getEventObservers(
+  context: Context,
+  eventId: number
+): Promise<AccessGetEventObserversResponse> {
+  const personId = context.isInternalQuery ? null : await authenticateObserverLookup(context);
+  const { db, redisClient } = context;
+  let query = db
+    .selectFrom('person_access')
+    .innerJoin('person', 'person.id', 'person_access.person_id')
+    .where('event_id', '=', eventId)
+    .where('acl_name', '=', Rights.OBSERVER_FOR_EVENT)
+    .where('acl_value', '=', 1)
+    .select(['person_access.id as ruleId', 'person.id as personId', 'person.title as personName']);
+  if (personId !== null) {
+    const [admins, superadmin] = await Promise.all([
+      getEventAdmins(db, { eventId }),
+      getSuperadminFlag(db, redisClient, { personId }),
+    ]);
+    if (!superadmin.isAdmin && !admins.admins.some((admin) => admin.personId === personId)) {
+      query = query.where('person.id', '=', personId);
+    }
+  }
+  const observers = await query.execute();
+  return {
+    observers: observers.map((observer) => ({ ...observer, ruleId: observer.ruleId ?? 0 })),
+  };
+}
+
+export async function getObservedEventIds(
+  context: Context
+): Promise<AccessGetObservedEventIdsResponse> {
+  const personId = await authenticateObserverLookup(context);
+  const rows = await context.db
+    .selectFrom('person_access')
+    .where('person_id', '=', personId)
+    .where('acl_name', '=', Rights.OBSERVER_FOR_EVENT)
+    .where('acl_value', '=', 1)
+    .where('event_id', '>', 0)
+    .select('event_id')
+    .distinct()
+    .execute();
+  return { eventIds: rows.map((row) => row.event_id) };
 }
 
 export async function getOwnedEventIds(

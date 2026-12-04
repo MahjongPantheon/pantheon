@@ -9,6 +9,7 @@ import { Model } from './Model.js';
 import { GenericSessionPayload } from 'tsclients/proto/atoms.pb.js';
 import { SessionModel } from './SessionModel.js';
 import { SessionEntity } from '../entities/Session.entity.js';
+import type { RoundEntity } from '../entities/Round.entity.js';
 import { RoundModel } from './RoundModel.js';
 import { SessionState } from '../helpers/SessionState.js';
 import { formatRound } from '../helpers/formatters.js';
@@ -53,13 +54,15 @@ export class PlayerInSessionModel extends Model {
     );
   }
 
-  async _getLastRoundCommon(session: SessionEntity): Promise<PlayersGetLastRoundResponse> {
+  async _getLastRoundCommon(
+    session: SessionEntity,
+    round?: RoundEntity
+  ): Promise<PlayersGetLastRoundResponse> {
     const roundModel = this.getModel(RoundModel);
-    const rounds = await roundModel.findBySessionIds([session.id]);
-    if (rounds.length === 0) {
+    const lastRound = round ?? (await roundModel.findBySessionIds([session.id])).at(-1);
+    if (!lastRound) {
       throw new Error(`Round not found for session ${session.id}`);
     }
-    const lastRound = rounds.reduce((prev, curr) => (prev.id > curr.id ? prev : curr));
     const sessionState = new SessionState(
       session.event.ruleset,
       session.intermediateResults?.playerIds ?? [],
@@ -124,11 +127,15 @@ export class PlayerInSessionModel extends Model {
     );
   }
 
-  async _getAllRounds(session: SessionEntity): Promise<PlayersGetAllRoundsResponse> {
+  async _getAllRounds(
+    session: SessionEntity,
+    allowEmpty = false
+  ): Promise<PlayersGetAllRoundsResponse> {
     const roundModel = this.getModel(RoundModel);
     const rounds = await roundModel.findBySessionIds([session.id]);
 
     if (rounds.length === 0) {
+      if (allowEmpty) return { rounds: [] };
       throw new Error(`Round not found for session ${session.id}`);
     }
 

@@ -17,6 +17,7 @@
 
 import { Player, Round } from 'tsclients/proto/atoms.pb';
 import { I18nService } from '../services/i18n';
+import { makeRound } from './round';
 import { YakuId, yakuNameMap as yakuNameMapGen } from './yaku';
 
 export const makeLog = (
@@ -125,23 +126,12 @@ export const makeLog = (
   });
 };
 
-function makeRound(roundIndex: number, playersCount = 4) {
-  if (roundIndex < 1) {
-    return '?';
-  }
-  if (roundIndex > 3 * playersCount) {
-    return `北${roundIndex - 3 * playersCount}`;
-  }
-  if (roundIndex > 2 * playersCount) {
-    return `西${roundIndex - 2 * playersCount}`;
-  }
-  if (roundIndex > playersCount) {
-    return `南${roundIndex - playersCount}`;
-  }
-  return `東${roundIndex}`;
-}
-
-function makeYaku(yaku: YakuId[], dora: number, i18n: I18nService, yakuNames: Map<YakuId, string>) {
+export function makeYaku(
+  yaku: YakuId[],
+  dora: number,
+  i18n: I18nService,
+  yakuNames: Map<YakuId, string>
+) {
   const yakuList = yaku.map((id) => yakuNames.get(id));
   if (dora > 0) {
     yakuList.push(i18n._t('dora %1', [dora]));
@@ -149,7 +139,7 @@ function makeYaku(yaku: YakuId[], dora: number, i18n: I18nService, yakuNames: Ma
   return yakuList.join(', ');
 }
 
-function makeHanFu(han: number, fu: number, i18n: I18nService) {
+export function makeHanFu(han: number, fu: number, i18n: I18nService) {
   if (han < 0) {
     return i18n._t('yakuman!');
   }

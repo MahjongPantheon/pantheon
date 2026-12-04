@@ -100,6 +100,7 @@ import { PenaltyModel } from './models/PenaltyModel.js';
 import { RefereeNoteModel } from './models/RefereeNoteModel.js';
 import { AchievementsModel } from './models/AchievementsModel.js';
 import { SeatingModel } from './models/SeatingModel.js';
+import { StreamModel } from './models/StreamModel.js';
 
 export const mimirServer: Mimir<Context> = {
   GetRulesets: function (): EventsGetRulesetsResponse {
@@ -377,6 +378,19 @@ export const mimirServer: Mimir<Context> = {
     const eventModel = Model.getModel(context.repository, EventModel);
     return eventModel.getTablesState(eventsGetTablesStatePayload);
   },
+  GetObservedTables: (payload, context) =>
+    Model.getModel(context.repository, StreamModel).getObservedTables(payload.eventId),
+  GetObservedTable: (payload, context) =>
+    Model.getModel(context.repository, StreamModel).getObservedTable(
+      payload.eventId,
+      payload.sessionHash
+    ),
+  GetStreamControl: (payload, context) =>
+    Model.getModel(context.repository, StreamModel).getControl(payload.eventId),
+  UpdateStreamControl: (payload, context) =>
+    Model.getModel(context.repository, StreamModel).updateControl(payload),
+  GetStreamSnapshot: (payload, context) =>
+    Model.getModel(context.repository, StreamModel).getSnapshot(payload.eventId, payload.readKey),
   StartTimer: function (
     genericEventPayload: GenericEventPayload,
     context: Context
