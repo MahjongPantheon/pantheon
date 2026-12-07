@@ -28,6 +28,10 @@ export class EventRegistrationModel extends Model {
     });
   }
 
+  async findByReplacementAndEvent(replacementId: number, eventId: number) {
+    return this.repo.em.find(EventRegisteredPlayersEntity, { event: eventId, replacementId });
+  }
+
   async findByEventId(eventIds: number[]) {
     return this.repo.em.findAll(EventRegisteredPlayersEntity, {
       where: {

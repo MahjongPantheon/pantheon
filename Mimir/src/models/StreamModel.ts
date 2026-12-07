@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { IsolationLevel, LockMode, TransactionPropagation } from '@mikro-orm/core';
+import moment from 'moment';
 import { SessionStatus, TournamentGamesStatus } from 'tsclients/proto/atoms.pb.js';
 import type {
   EventsGetObservedTableResponse,
@@ -21,6 +22,7 @@ import { EventStreamEntity } from '../entities/EventStream.entity.js';
 import { SessionEntity } from '../entities/Session.entity.js';
 import { ActionNotAllowedError, InvalidInputError, NotFoundError } from '../helpers/errors.js';
 import { SessionState } from '../helpers/SessionState.js';
+import { EventRegistrationModel } from './EventRegistrationModel.js';
 import { Model } from './Model.js';
 import { PlayerInSessionModel } from './PlayerInSessionModel.js';
 import { PlayerModel } from './PlayerModel.js';
@@ -247,7 +249,9 @@ export class StreamModel extends Model {
         const roundId = round?.id ?? 0;
         const settings = this.settingsForRound(stream, roundId);
         const duration = settings.resultTimeoutSeconds * 1000;
-        const endedAt = Date.parse(round?.endDate ?? '');
+        const endedAt = round?.endDate
+          ? moment.utc(round.endDate, moment.ISO_8601, true).valueOf()
+          : NaN;
         return {
           view: await this.getView(session),
           lastRound:
@@ -277,7 +281,9 @@ export class StreamModel extends Model {
         sessionHash,
         tableIndex: session.tableIndex,
         planned: isPlanned(session, session.event),
-        players: overview.players.map(({ id, title, score }) => ({ id, title, score })),
+        players: overview.players
+          .filter(({ id }) => id !== GHOST_PLAYER_ID)
+          .map(({ id, title, score }) => ({ id, title, score })),
       },
       state: overview.state,
       timer: overview.timerState,
@@ -339,16 +345,17 @@ export class StreamModel extends Model {
   }
 
   private async canViewOtherTables(event: EventEntity, personId: number) {
-    return (
-      event.allowViewOtherTables ||
-      !(
-        await this.getModel(SessionModel).findByPlayerAndEvent(
-          personId,
-          event.id,
-          SessionStatus.SESSION_STATUS_INPROGRESS
-        )
-      ).length
+    if (event.allowViewOtherTables) return true;
+    const replacements = await this.getModel(EventRegistrationModel).findByReplacementAndEvent(
+      personId,
+      event.id
     );
+    const sessions = await this.getModel(SessionModel).findByPlayerAndEvent(
+      [personId, ...replacements.map(({ playerId }) => playerId)],
+      event.id,
+      SessionStatus.SESSION_STATUS_INPROGRESS
+    );
+    return sessions.length === 0;
   }
 
   private settingsForRound(stream: EventStreamEntity, roundId: number): StreamVisualSettings {

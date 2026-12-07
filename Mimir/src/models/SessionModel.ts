@@ -122,7 +122,7 @@ export class SessionModel extends Model {
   }
 
   async findByPlayerAndEvent(
-    playerId: number,
+    playerId: number | number[],
     eventId: number,
     withStatus: SessionStatus | '*' = '*',
     dateFrom?: string,
@@ -132,7 +132,7 @@ export class SessionModel extends Model {
       .createQueryBuilder(SessionEntity)
       .leftJoin('players', 'sp')
       .where({
-        'sp.playerId': playerId,
+        'sp.playerId': Array.isArray(playerId) ? { $in: playerId } : playerId,
         event: eventId,
         ...(withStatus !== '*' ? { status: withStatus } : {}),
         ...(dateFrom
