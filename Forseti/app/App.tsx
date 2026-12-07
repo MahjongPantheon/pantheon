@@ -37,6 +37,7 @@ import { SystemStats } from './pages/SystemStats';
 import './App.css';
 import { ProfileNotifications } from './pages/ProfileNotifications';
 import { PrivilegesManage } from './pages/PrivilegesManage';
+import { ObservedEvents, ObservedTables, ObservedTable } from './pages/Stream/ObservedTables';
 
 export const App = () => {
   return (
@@ -71,6 +72,9 @@ export const App = () => {
       <Route path='/event/:id/players' component={PlayersManage} />
       <Route path='/event/:id/games' component={GamesControl} />
       <Route path='/event/:id/prescript' component={EventPrescript} />
+      <Route path='/observedEvents' component={ObservedEvents} />
+      <Route path='/event/:id/observe' component={ObservedTables} />
+      <Route path='/event/:id/observe/:sessionHash' component={ObservedTable} />
     </Switch>
   );
 };

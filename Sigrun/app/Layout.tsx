@@ -45,7 +45,12 @@ const haveNySpecs =
   (curDate.getMonth() === 11 && curDate.getDate() > 20) ||
   (curDate.getMonth() === 0 && curDate.getDate() < 10);
 
-export function Layout({
+export function Layout(props: { children: ReactNode; emotionCache?: EmotionCache }) {
+  const [overlay] = useRoute('/event/:eventId/broadcast');
+  return overlay ? props.children : <SiteLayout {...props} />;
+}
+
+function SiteLayout({
   children,
   emotionCache,
 }: {

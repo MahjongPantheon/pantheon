@@ -1,12 +1,15 @@
-import { GenericSuccessResponse } from 'tsclients/proto/atoms.pb';
+import { GenericEventPayload, GenericSuccessResponse } from 'tsclients/proto/atoms.pb';
 import {
   AccessAddRuleForPersonPayload,
   AccessAddRuleForPersonResponse,
   AccessDeleteRuleForPersonPayload,
   AccessGetEventAdminsPayload,
   AccessGetEventAdminsResponse,
+  AccessGetEventObserversResponse,
   AccessGetEventRefereesPayload,
   AccessGetEventRefereesResponse,
+  AccessGetObservedEventIdsPayload,
+  AccessGetObservedEventIdsResponse,
   AccessGetOwnedEventIdsPayload,
   AccessGetOwnedEventIdsResponse,
   AccessGetSuperadminFlagPayload,
@@ -54,7 +57,9 @@ import {
   addRuleForPerson,
   deleteRuleForPerson,
   getEventAdmins,
+  getEventObservers,
   getEventReferees,
+  getObservedEventIds,
   getOwnedEventIds,
   getSuperadminFlag,
 } from './models/access';
@@ -215,6 +220,20 @@ export const freyClient: Frey<Context> = {
     context: Context
   ): Promise<AccessGetEventRefereesResponse> {
     return wrapError(getEventReferees(context.db, accessGetEventRefereesPayload));
+  },
+
+  async GetEventObservers(
+    payload: GenericEventPayload,
+    context: Context
+  ): Promise<AccessGetEventObserversResponse> {
+    return wrapError(getEventObservers(context, payload.eventId));
+  },
+
+  async GetObservedEventIds(
+    _payload: AccessGetObservedEventIdsPayload,
+    context: Context
+  ): Promise<AccessGetObservedEventIdsResponse> {
+    return wrapError(getObservedEventIds(context));
   },
 
   async GetMajsoulNicknames(

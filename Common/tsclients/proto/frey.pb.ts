@@ -124,6 +124,22 @@ export interface AccessGetEventRefereesResponse {
   referees: protoAtoms.EventReferee[];
 }
 
+export interface EventObserver {
+  ruleId: number;
+  personId: number;
+  personName: string;
+}
+
+export interface AccessGetEventObserversResponse {
+  observers: EventObserver[];
+}
+
+export interface AccessGetObservedEventIdsPayload {}
+
+export interface AccessGetObservedEventIdsResponse {
+  eventIds: number[];
+}
+
 export interface AccessGetSuperadminFlagPayload {
   personId: number;
 }
@@ -449,6 +465,30 @@ export async function GetEventReferees(
     config,
   );
   return AccessGetEventRefereesResponse.decode(response);
+}
+
+export async function GetEventObservers(
+  genericEventPayload: protoAtoms.GenericEventPayload,
+  config?: ClientConfiguration,
+): Promise<AccessGetEventObserversResponse> {
+  const response = await PBrequest(
+    "/common.Frey/GetEventObservers",
+    protoAtoms.GenericEventPayload.encode(genericEventPayload),
+    config,
+  );
+  return AccessGetEventObserversResponse.decode(response);
+}
+
+export async function GetObservedEventIds(
+  accessGetObservedEventIdsPayload: AccessGetObservedEventIdsPayload,
+  config?: ClientConfiguration,
+): Promise<AccessGetObservedEventIdsResponse> {
+  const response = await PBrequest(
+    "/common.Frey/GetObservedEventIds",
+    AccessGetObservedEventIdsPayload.encode(accessGetObservedEventIdsPayload),
+    config,
+  );
+  return AccessGetObservedEventIdsResponse.decode(response);
 }
 
 export async function GetMajsoulNicknames(
@@ -804,6 +844,32 @@ export async function GetEventRefereesJSON(
   return AccessGetEventRefereesResponseJSON.decode(response);
 }
 
+export async function GetEventObserversJSON(
+  genericEventPayload: protoAtoms.GenericEventPayload,
+  config?: ClientConfiguration,
+): Promise<AccessGetEventObserversResponse> {
+  const response = await JSONrequest(
+    "/common.Frey/GetEventObservers",
+    protoAtoms.GenericEventPayloadJSON.encode(genericEventPayload),
+    config,
+  );
+  return AccessGetEventObserversResponseJSON.decode(response);
+}
+
+export async function GetObservedEventIdsJSON(
+  accessGetObservedEventIdsPayload: AccessGetObservedEventIdsPayload,
+  config?: ClientConfiguration,
+): Promise<AccessGetObservedEventIdsResponse> {
+  const response = await JSONrequest(
+    "/common.Frey/GetObservedEventIds",
+    AccessGetObservedEventIdsPayloadJSON.encode(
+      accessGetObservedEventIdsPayload,
+    ),
+    config,
+  );
+  return AccessGetObservedEventIdsResponseJSON.decode(response);
+}
+
 export async function GetMajsoulNicknamesJSON(
   personsGetMajsoulNicknamesPayload: PersonsGetMajsoulNicknamesPayload,
   config?: ClientConfiguration,
@@ -960,14 +1026,12 @@ export interface Frey<Context = unknown> {
     authRequestRegistrationPayload: AuthRequestRegistrationPayload,
     context: Context,
   ) =>
-    | Promise<AuthRequestRegistrationResponse>
-    | AuthRequestRegistrationResponse;
+    Promise<AuthRequestRegistrationResponse> | AuthRequestRegistrationResponse;
   ApproveRegistration: (
     authApproveRegistrationPayload: AuthApproveRegistrationPayload,
     context: Context,
   ) =>
-    | Promise<AuthApproveRegistrationResponse>
-    | AuthApproveRegistrationResponse;
+    Promise<AuthApproveRegistrationResponse> | AuthApproveRegistrationResponse;
   Authorize: (
     authAuthorizePayload: AuthAuthorizePayload,
     context: Context,
@@ -1036,6 +1100,17 @@ export interface Frey<Context = unknown> {
     accessGetEventRefereesPayload: AccessGetEventRefereesPayload,
     context: Context,
   ) => Promise<AccessGetEventRefereesResponse> | AccessGetEventRefereesResponse;
+  GetEventObservers: (
+    genericEventPayload: protoAtoms.GenericEventPayload,
+    context: Context,
+  ) =>
+    Promise<AccessGetEventObserversResponse> | AccessGetEventObserversResponse;
+  GetObservedEventIds: (
+    accessGetObservedEventIdsPayload: AccessGetObservedEventIdsPayload,
+    context: Context,
+  ) =>
+    | Promise<AccessGetObservedEventIdsResponse>
+    | AccessGetObservedEventIdsResponse;
   GetMajsoulNicknames: (
     personsGetMajsoulNicknamesPayload: PersonsGetMajsoulNicknamesPayload,
     context: Context,
@@ -1049,8 +1124,7 @@ export interface Frey<Context = unknown> {
     accessGetSuperadminFlagPayload: AccessGetSuperadminFlagPayload,
     context: Context,
   ) =>
-    | Promise<AccessGetSuperadminFlagResponse>
-    | AccessGetSuperadminFlagResponse;
+    Promise<AccessGetSuperadminFlagResponse> | AccessGetSuperadminFlagResponse;
   GetOwnedEventIds: (
     accessGetOwnedEventIdsPayload: AccessGetOwnedEventIdsPayload,
     context: Context,
@@ -1303,6 +1377,30 @@ export function createFrey<Context>(service: Frey<Context>) {
         output: {
           protobuf: AccessGetEventRefereesResponse,
           json: AccessGetEventRefereesResponseJSON,
+        },
+      },
+      GetEventObservers: {
+        name: "GetEventObservers",
+        handler: service.GetEventObservers,
+        input: {
+          protobuf: protoAtoms.GenericEventPayload,
+          json: protoAtoms.GenericEventPayloadJSON,
+        },
+        output: {
+          protobuf: AccessGetEventObserversResponse,
+          json: AccessGetEventObserversResponseJSON,
+        },
+      },
+      GetObservedEventIds: {
+        name: "GetObservedEventIds",
+        handler: service.GetObservedEventIds,
+        input: {
+          protobuf: AccessGetObservedEventIdsPayload,
+          json: AccessGetObservedEventIdsPayloadJSON,
+        },
+        output: {
+          protobuf: AccessGetObservedEventIdsResponse,
+          json: AccessGetObservedEventIdsResponseJSON,
         },
       },
       GetMajsoulNicknames: {
@@ -3208,6 +3306,293 @@ export const AccessGetEventRefereesResponse = {
           const m = protoAtoms.EventReferee.initialize();
           reader.readMessage(m, protoAtoms.EventReferee._readMessage);
           msg.referees.push(m);
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const EventObserver = {
+  /**
+   * Serializes EventObserver to protobuf.
+   */
+  encode: function (msg: PartialDeep<EventObserver>): Uint8Array {
+    return EventObserver._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes EventObserver from protobuf.
+   */
+  decode: function (bytes: ByteSource): EventObserver {
+    return EventObserver._readMessage(
+      EventObserver.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes EventObserver with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<EventObserver>): EventObserver {
+    return {
+      ruleId: 0,
+      personId: 0,
+      personName: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<EventObserver>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.ruleId) {
+      writer.writeInt32(1, msg.ruleId);
+    }
+    if (msg.personId) {
+      writer.writeInt32(2, msg.personId);
+    }
+    if (msg.personName) {
+      writer.writeString(3, msg.personName);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: EventObserver,
+    reader: protoscript.BinaryReader,
+  ): EventObserver {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.ruleId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.personId = reader.readInt32();
+          break;
+        }
+        case 3: {
+          msg.personName = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const AccessGetEventObserversResponse = {
+  /**
+   * Serializes AccessGetEventObserversResponse to protobuf.
+   */
+  encode: function (
+    msg: PartialDeep<AccessGetEventObserversResponse>,
+  ): Uint8Array {
+    return AccessGetEventObserversResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes AccessGetEventObserversResponse from protobuf.
+   */
+  decode: function (bytes: ByteSource): AccessGetEventObserversResponse {
+    return AccessGetEventObserversResponse._readMessage(
+      AccessGetEventObserversResponse.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes AccessGetEventObserversResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<AccessGetEventObserversResponse>,
+  ): AccessGetEventObserversResponse {
+    return {
+      observers: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<AccessGetEventObserversResponse>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.observers?.length) {
+      writer.writeRepeatedMessage(
+        1,
+        msg.observers as any,
+        EventObserver._writeMessage,
+      );
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: AccessGetEventObserversResponse,
+    reader: protoscript.BinaryReader,
+  ): AccessGetEventObserversResponse {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          const m = EventObserver.initialize();
+          reader.readMessage(m, EventObserver._readMessage);
+          msg.observers.push(m);
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const AccessGetObservedEventIdsPayload = {
+  /**
+   * Serializes AccessGetObservedEventIdsPayload to protobuf.
+   */
+  encode: function (
+    _msg?: PartialDeep<AccessGetObservedEventIdsPayload>,
+  ): Uint8Array {
+    return new Uint8Array();
+  },
+
+  /**
+   * Deserializes AccessGetObservedEventIdsPayload from protobuf.
+   */
+  decode: function (_bytes?: ByteSource): AccessGetObservedEventIdsPayload {
+    return {};
+  },
+
+  /**
+   * Initializes AccessGetObservedEventIdsPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<AccessGetObservedEventIdsPayload>,
+  ): AccessGetObservedEventIdsPayload {
+    return {
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    _msg: PartialDeep<AccessGetObservedEventIdsPayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    _msg: AccessGetObservedEventIdsPayload,
+    _reader: protoscript.BinaryReader,
+  ): AccessGetObservedEventIdsPayload {
+    return _msg;
+  },
+};
+
+export const AccessGetObservedEventIdsResponse = {
+  /**
+   * Serializes AccessGetObservedEventIdsResponse to protobuf.
+   */
+  encode: function (
+    msg: PartialDeep<AccessGetObservedEventIdsResponse>,
+  ): Uint8Array {
+    return AccessGetObservedEventIdsResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes AccessGetObservedEventIdsResponse from protobuf.
+   */
+  decode: function (bytes: ByteSource): AccessGetObservedEventIdsResponse {
+    return AccessGetObservedEventIdsResponse._readMessage(
+      AccessGetObservedEventIdsResponse.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes AccessGetObservedEventIdsResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<AccessGetObservedEventIdsResponse>,
+  ): AccessGetObservedEventIdsResponse {
+    return {
+      eventIds: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<AccessGetObservedEventIdsResponse>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.eventIds?.length) {
+      writer.writePackedInt32(1, msg.eventIds);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: AccessGetObservedEventIdsResponse,
+    reader: protoscript.BinaryReader,
+  ): AccessGetObservedEventIdsResponse {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          if (reader.isDelimited()) {
+            msg.eventIds.push(...reader.readPackedInt32());
+          } else {
+            msg.eventIds.push(reader.readInt32());
+          }
           break;
         }
         default: {
@@ -6654,6 +7039,249 @@ export const AccessGetEventRefereesResponseJSON = {
         protoAtoms.EventRefereeJSON._readMessage(m, item);
         msg.referees.push(m);
       }
+    }
+    return msg;
+  },
+};
+
+export const EventObserverJSON = {
+  /**
+   * Serializes EventObserver to JSON.
+   */
+  encode: function (msg: PartialDeep<EventObserver>): string {
+    return JSON.stringify(EventObserverJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes EventObserver from JSON.
+   */
+  decode: function (json: string): EventObserver {
+    return EventObserverJSON._readMessage(
+      EventObserverJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes EventObserver with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<EventObserver>): EventObserver {
+    return {
+      ruleId: 0,
+      personId: 0,
+      personName: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<EventObserver>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.ruleId) {
+      json["ruleId"] = msg.ruleId;
+    }
+    if (msg.personId) {
+      json["personId"] = msg.personId;
+    }
+    if (msg.personName) {
+      json["personName"] = msg.personName;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (msg: EventObserver, json: any): EventObserver {
+    const _ruleId_ = json["ruleId"] ?? json["rule_id"];
+    if (_ruleId_) {
+      msg.ruleId = protoscript.parseNumber(_ruleId_);
+    }
+    const _personId_ = json["personId"] ?? json["person_id"];
+    if (_personId_) {
+      msg.personId = protoscript.parseNumber(_personId_);
+    }
+    const _personName_ = json["personName"] ?? json["person_name"];
+    if (_personName_) {
+      msg.personName = _personName_;
+    }
+    return msg;
+  },
+};
+
+export const AccessGetEventObserversResponseJSON = {
+  /**
+   * Serializes AccessGetEventObserversResponse to JSON.
+   */
+  encode: function (msg: PartialDeep<AccessGetEventObserversResponse>): string {
+    return JSON.stringify(
+      AccessGetEventObserversResponseJSON._writeMessage(msg),
+    );
+  },
+
+  /**
+   * Deserializes AccessGetEventObserversResponse from JSON.
+   */
+  decode: function (json: string): AccessGetEventObserversResponse {
+    return AccessGetEventObserversResponseJSON._readMessage(
+      AccessGetEventObserversResponseJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes AccessGetEventObserversResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<AccessGetEventObserversResponse>,
+  ): AccessGetEventObserversResponse {
+    return {
+      observers: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<AccessGetEventObserversResponse>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.observers?.length) {
+      json["observers"] = msg.observers.map(EventObserverJSON._writeMessage);
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: AccessGetEventObserversResponse,
+    json: any,
+  ): AccessGetEventObserversResponse {
+    const _observers_ = json["observers"];
+    if (_observers_) {
+      for (const item of _observers_) {
+        const m = EventObserverJSON.initialize();
+        EventObserverJSON._readMessage(m, item);
+        msg.observers.push(m);
+      }
+    }
+    return msg;
+  },
+};
+
+export const AccessGetObservedEventIdsPayloadJSON = {
+  /**
+   * Serializes AccessGetObservedEventIdsPayload to JSON.
+   */
+  encode: function (
+    _msg?: PartialDeep<AccessGetObservedEventIdsPayload>,
+  ): string {
+    return "{}";
+  },
+
+  /**
+   * Deserializes AccessGetObservedEventIdsPayload from JSON.
+   */
+  decode: function (_json?: string): AccessGetObservedEventIdsPayload {
+    return {};
+  },
+
+  /**
+   * Initializes AccessGetObservedEventIdsPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<AccessGetObservedEventIdsPayload>,
+  ): AccessGetObservedEventIdsPayload {
+    return {
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    _msg: PartialDeep<AccessGetObservedEventIdsPayload>,
+  ): Record<string, unknown> {
+    return {};
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: AccessGetObservedEventIdsPayload,
+    _json: any,
+  ): AccessGetObservedEventIdsPayload {
+    return msg;
+  },
+};
+
+export const AccessGetObservedEventIdsResponseJSON = {
+  /**
+   * Serializes AccessGetObservedEventIdsResponse to JSON.
+   */
+  encode: function (
+    msg: PartialDeep<AccessGetObservedEventIdsResponse>,
+  ): string {
+    return JSON.stringify(
+      AccessGetObservedEventIdsResponseJSON._writeMessage(msg),
+    );
+  },
+
+  /**
+   * Deserializes AccessGetObservedEventIdsResponse from JSON.
+   */
+  decode: function (json: string): AccessGetObservedEventIdsResponse {
+    return AccessGetObservedEventIdsResponseJSON._readMessage(
+      AccessGetObservedEventIdsResponseJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes AccessGetObservedEventIdsResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<AccessGetObservedEventIdsResponse>,
+  ): AccessGetObservedEventIdsResponse {
+    return {
+      eventIds: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<AccessGetObservedEventIdsResponse>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.eventIds?.length) {
+      json["eventIds"] = msg.eventIds;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: AccessGetObservedEventIdsResponse,
+    json: any,
+  ): AccessGetObservedEventIdsResponse {
+    const _eventIds_ = json["eventIds"] ?? json["event_ids"];
+    if (_eventIds_) {
+      msg.eventIds = _eventIds_.map(protoscript.parseNumber);
     }
     return msg;
   },

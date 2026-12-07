@@ -88,4 +88,18 @@ describe('Authenticated event permissions', () => {
     await expect(model.isEventReferee(77)).resolves.toBe(false);
     expect(frey.QuickAuthorize).not.toHaveBeenCalled();
   });
+
+  it('requires an event role for the observed tables and admin rights for stream control', async () => {
+    const { repo, frey } = fixture('valid', false);
+    frey.GetEventAdmins.mockResolvedValue({ admins: [] });
+    const observers = vi.fn(async () => ({ observers: [{ personId: 2 }] }));
+    Object.assign(frey, { GetEventObservers: observers });
+    await expect(
+      mimirServer.GetObservedTables({ eventId: 77 }, { repository: repo })
+    ).rejects.toMatchObject({ code: 'permission_denied' });
+    await expect(
+      mimirServer.GetStreamControl({ eventId: 77 }, { repository: repo })
+    ).rejects.toMatchObject({ code: 'permission_denied' });
+    expect(observers).toHaveBeenCalledWith({ eventId: 77 });
+  });
 });

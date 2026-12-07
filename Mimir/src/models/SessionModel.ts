@@ -122,7 +122,7 @@ export class SessionModel extends Model {
   }
 
   async findByPlayerAndEvent(
-    playerId: number,
+    playerId: number | number[],
     eventId: number,
     withStatus: SessionStatus | '*' = '*',
     dateFrom?: string,
@@ -132,7 +132,7 @@ export class SessionModel extends Model {
       .createQueryBuilder(SessionEntity)
       .leftJoin('players', 'sp')
       .where({
-        'sp.playerId': playerId,
+        'sp.playerId': Array.isArray(playerId) ? { $in: playerId } : playerId,
         event: eventId,
         ...(withStatus !== '*' ? { status: withStatus } : {}),
         ...(dateFrom
@@ -381,10 +381,15 @@ export class SessionModel extends Model {
     };
   }
 
-  async getSessionOverview(sessionHash: string): Promise<GamesGetSessionOverviewResponse> {
+  async getSessionOverview(
+    sessionHash: string,
+    eventId?: number
+  ): Promise<GamesGetSessionOverviewResponse> {
     return this.repo.em.transactional(
       async () => {
-        const session = await this.findByRepresentationalHash([sessionHash]);
+        const sessions = await this.findByRepresentationalHash([sessionHash]);
+        const session =
+          eventId === undefined ? sessions : sessions.filter((game) => game.event.id === eventId);
         if (session.length === 0) {
           throw new NotFoundError('Session not found');
         }
@@ -398,7 +403,11 @@ export class SessionModel extends Model {
         const playerModel = this.getModel(PlayerModel);
         const {
           playersData: { players, replaceMap },
-        } = await playerModel.findPlayersForSessions([session[0].representationalHash!], true);
+        } = await playerModel.findPlayersForSessions(
+          [session[0].representationalHash!],
+          true,
+          eventId
+        );
 
         const sessionState = new SessionState(
           event[0].ruleset,
@@ -490,6 +499,25 @@ export class SessionModel extends Model {
           });
         }
         const event = session[0].event;
+        if (event.syncStart) {
+          const personId = this.repo.meta.personId;
+          const seating = await this.repo.em.findAll(SessionPlayerEntity, {
+            where: { session: session[0].id },
+          });
+          const playerIds = seating
+            .map((seat) => seat.playerId)
+            .filter((id) => id !== GHOST_PLAYER_ID);
+          const isSeated =
+            personId &&
+            (playerIds.includes(personId) ||
+              (
+                await this.getModel(EventRegistrationModel).fetchPlayersRegDataByIds(
+                  [event.id],
+                  playerIds
+                )
+              ).some((registration) => registration.replacementId === personId));
+          if (!isSeated) await this.requireTournamentOfficial(event.id);
+        }
         if (event.gamesStatus === TournamentGamesStatus.TOURNAMENT_GAMES_STATUS_SEATING_READY) {
           throw new Error("Sessions are ready, but not started yet. You can't add new round now");
         }
@@ -728,6 +756,7 @@ export class SessionModel extends Model {
         if (event[0].finished) {
           throw new Error(`Event id #${gamesStartGamePayload.eventId} is already finished`);
         }
+        if (event[0].syncStart) await this.requireTournamentOfficial(event[0].id);
 
         const playerModel = this.getModel(PlayerModel);
         const players = await playerModel.findById(gamesStartGamePayload.players);
@@ -744,6 +773,16 @@ export class SessionModel extends Model {
       },
       { propagation: TransactionPropagation.REQUIRED }
     );
+  }
+
+  private async requireTournamentOfficial(eventId: number) {
+    const players = this.getModel(PlayerModel);
+    if (!(await players.isEventAdmin(eventId)) && !(await players.isEventReferee(eventId))) {
+      throw new TwirpError({
+        code: 'permission_denied',
+        msg: 'Tournament game changes require permission',
+      });
+    }
   }
 
   // Internal method to start arbitrary session from seating code or other sources

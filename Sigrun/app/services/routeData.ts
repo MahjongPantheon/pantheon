@@ -53,6 +53,10 @@ export async function preloadRouteData(
   for (const route of routes) {
     const [match, params] = matchRoute(parse, route.path, pathname);
     if (!match) continue;
+    if (route.page === 'StreamOverlay') {
+      signal.throwIfAborted();
+      return data;
+    }
     const p = params as Record<string, string | undefined>;
     const { eventId, playerId, dateFrom, dateTo, sessionHash } = p;
     const from = dateFrom != null ? decodeURIComponent(dateFrom) : undefined;
@@ -159,6 +163,9 @@ export async function preloadRouteData(
       case 'EventRulesOverview':
       case 'TablesState':
         pending.push(load('RulesOverview_' + eventId, () => api.getGameConfig(id)));
+        break;
+      case 'BroadcastControl':
+        // The panel fetches the personal OBS key after client authentication.
         break;
     }
     break;

@@ -25,6 +25,7 @@ const api = {
   getSuperadminFlag: vi.fn(),
   getPersonalInfo: vi.fn(),
   getOwnedEventIds: vi.fn(),
+  getStreamControl: vi.fn(),
 };
 const service = api as unknown as ApiService;
 const signal = () => new AbortController().signal;
@@ -34,23 +35,44 @@ beforeEach(() => {
   api.getEventsById.mockResolvedValue([{ id: 42, title: 'Event' }]);
 });
 
-it.each(routes)('preloads the registered route $path', async ({ path }) => {
-  const values: Record<string, string> = {
-    eventId: '42',
-    playerId: '7',
-    filter: 'Club',
-    page: '2',
-    orderBy: 'rating',
-    minGamesSelector: 'min',
-    dateFrom: '2026-01-01',
-    dateTo: '2026-11-18',
-    sessionHash: 'abc',
-  };
-  const url = path.replace(/:(\w+)/g, (_, name: string) => values[name]);
-  const data = await preloadRouteData(url, service, null, signal());
-  expect(data.Global_auth_).toEqual([false, false, null, []]);
-  expect(Object.keys(data).some((key) => key.endsWith('__err'))).toBe(false);
-  expect(Object.keys(data).length).toBeGreaterThan(2);
+it.each(routes.filter(({ page }) => page !== 'StreamOverlay' && page !== 'BroadcastControl'))(
+  'preloads the registered route $path',
+  async ({ path }) => {
+    const values: Record<string, string> = {
+      eventId: '42',
+      playerId: '7',
+      filter: 'Club',
+      page: '2',
+      orderBy: 'rating',
+      minGamesSelector: 'min',
+      dateFrom: '2026-01-01',
+      dateTo: '2026-11-18',
+      sessionHash: 'abc',
+    };
+    const url = path.replace(/:(\w+)/g, (_, name: string) => values[name]);
+    const data = await preloadRouteData(url, service, null, signal());
+    expect(data.Global_auth_).toEqual([false, false, null, []]);
+    expect(Object.keys(data).some((key) => key.endsWith('__err'))).toBe(false);
+    expect(Object.keys(data).length).toBeGreaterThan(2);
+  }
+);
+
+it('preloads the broadcast panel without including the personal OBS key', async () => {
+  api.quickAuthorize.mockResolvedValue(true);
+  api.getSuperadminFlag.mockResolvedValue(false);
+  api.getPersonalInfo.mockResolvedValue({ id: 7 });
+  api.getOwnedEventIds.mockResolvedValue([42]);
+  expect(await preloadRouteData('/event/42/broadcast/control', service, 7, signal())).toEqual({
+    Global_auth_7: [true, false, { id: 7 }, [42]],
+    EventInfo_event_42: [{ id: 42, title: 'Event' }],
+  });
+  expect(api.getStreamControl).not.toHaveBeenCalled();
+});
+
+it('does not preload account or event data for an OBS source', async () => {
+  expect(await preloadRouteData('/event/42/broadcast', service, 7, signal())).toEqual({});
+  expect(api.quickAuthorize).not.toHaveBeenCalled();
+  expect(api.getEventsById).not.toHaveBeenCalled();
 });
 
 it('handles encoded filters, pagination and query strings the same as the router', async () => {

@@ -4,6 +4,7 @@ import { AchievementsEntity } from './entities/Achievements.entity.js';
 import { EventEntity } from './entities/Event.entity.js';
 import { EventPrescriptEntity } from './entities/EventPrescript.entity.js';
 import { EventRegisteredPlayersEntity } from './entities/EventRegisteredPlayers.entity.js';
+import { EventStreamEntity } from './entities/EventStream.entity.js';
 import { HandEntity } from './entities/Hand.entity.js';
 import { JobsQueueEntity } from './entities/JobsQueue.entity.js';
 import { PenaltyEntity } from './entities/Penalty.entity.js';
@@ -35,6 +36,7 @@ export const createBaseConfig = () =>
       EventEntity,
       EventPrescriptEntity,
       EventRegisteredPlayersEntity,
+      EventStreamEntity,
       HandEntity,
       JobsQueueEntity,
       PenaltyEntity,

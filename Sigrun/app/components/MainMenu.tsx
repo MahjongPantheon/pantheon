@@ -21,12 +21,14 @@ import {
   IconSun,
   IconUserPlus,
   IconUsers,
+  IconVideo,
 } from '@tabler/icons-react';
 import { EventType, PlatformType } from 'tsclients/proto/atoms.pb';
 import { FlagEn, FlagKo, FlagRu, FlagDe, FlagJa, FlagCn, FlagBe } from '../helpers/flags';
 import { useI18n } from '../hooks/i18n';
-import { useContext } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { AddOnlineReplayLink } from './AddOnlineReplayLink';
+import { useApi } from '../hooks/api';
 
 type MainMenuProps = {
   closeMenu?: () => void;
@@ -48,8 +50,27 @@ export const MainMenu = ({
   const i18n = useI18n();
   const globals = useContext(globalsCtx);
   const auth = useContext(authCtx);
+  const api = useApi();
+  const eventId = globals.data.eventId?.length === 1 ? globals.data.eventId[0] : null;
+  const personId = isLoggedIn ? auth.userInfo?.id : null;
+  const [broadcastAccess, setBroadcastAccess] = useState<{ eventId: number; personId: number }>();
   const { toggleColorScheme } = useMantineColorScheme();
   const isDark = useMantineColorScheme().colorScheme === 'dark';
+
+  useEffect(() => {
+    setBroadcastAccess(undefined);
+    if (!eventId || !personId) return;
+    let active = true;
+    void api.getStreamControl(eventId).then(
+      () => {
+        if (active) setBroadcastAccess({ eventId, personId });
+      },
+      () => undefined
+    );
+    return () => {
+      active = false;
+    };
+  }, [api, eventId, personId]);
 
   return (
     <>
@@ -159,6 +180,16 @@ export const MainMenu = ({
                     onClick={closeMenu}
                   />
                 )}
+              {broadcastAccess?.eventId === eventId && broadcastAccess?.personId === personId && (
+                <MainMenuLink
+                  testId={`sigrun-menu-${testIdScope}-broadcast`}
+                  href={`/event/${eventId}/broadcast/control`}
+                  icon={<IconVideo size={24} />}
+                  text={showLabels ? i18n._pt('Event menu', 'Broadcast') : ''}
+                  title={i18n._pt('Event menu', 'Broadcast')}
+                  onClick={closeMenu}
+                />
+              )}
               {globals.data.type === EventType.EVENT_TYPE_ONLINE &&
                 globals.data.platformType === PlatformType.PLATFORM_TYPE_TENHOUNET &&
                 globals.data.eventId?.length === 1 &&

@@ -37,6 +37,8 @@ import {
   GetEventsById,
   GetEventStates,
   GetGameConfig,
+  GetObservedTable,
+  GetObservedTables,
   GetPrescriptedEventConfig,
   GetRulesets,
   GetTablesState,
@@ -77,6 +79,8 @@ import {
   DepersonalizeAccount,
   FindByTitle,
   GetEventAdmins,
+  GetEventObservers,
+  GetObservedEventIds,
   GetOwnedEventIds,
   GetPersonalInfo,
   GetSuperadminFlag,
@@ -119,6 +123,33 @@ export class ApiService {
   setAnalytics(analytics: Analytics) {
     this._analytics = analytics;
     return this;
+  }
+
+  getEventObservers(eventId: number) {
+    return GetEventObservers({ eventId }, this._clientConfFrey).then((value) => value.observers);
+  }
+
+  getObservedEventIds() {
+    return GetObservedEventIds({}, this._clientConfFrey).then((value) => value.eventIds);
+  }
+
+  addEventObserver(personId: number, eventId: number) {
+    return AddRuleForPerson(
+      { personId, eventId, ruleName: 'OBSERVER_FOR_EVENT', ruleValue: 1 },
+      this._clientConfFrey
+    ).then((value) => value.ruleId);
+  }
+
+  removeEventObserver(ruleId: number) {
+    return DeleteRuleForPerson({ ruleId }, this._clientConfFrey).then((value) => value.success);
+  }
+
+  getObservedTables(eventId: number) {
+    return GetObservedTables({ eventId }, this._clientConfMimir).then((value) => value.tables);
+  }
+
+  getObservedTable(eventId: number, sessionHash: string) {
+    return GetObservedTable({ eventId, sessionHash }, this._clientConfMimir);
   }
 
   setEventId(eventId: number) {

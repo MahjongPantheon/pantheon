@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 19:38+0100\n"
+"POT-Creation-Date: 2026-12-01 23:46+0100\n"
 "PO-Revision-Date: 2026-10-20 01:13+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -113,6 +113,11 @@ msgstr ""
 msgid "A reason for penalty is mandatory"
 msgstr "Прычына штрафу абавязковая"
 
+#: app/pages/Stream/ObservedTables.tsx:200:41
+#, fuzzy
+msgid "Abortive draw"
+msgstr "Дазволіць абартыўныя нічыі"
+
 #: app/helpers/lastRound.ts:129:13
 msgid "Abortive draw, riichi: %1"
 msgstr "Абартыўная нічыя, рыічы: %1"
@@ -132,6 +137,11 @@ msgstr "Патрабуецца дзеянне"
 #: app/pages/OwnedEvents.tsx:397:26
 msgid "Actions"
 msgstr "Дзеянні"
+
+#: app/pages/Stream/ObservedTables.tsx:70:13
+#, fuzzy
+msgid "Active games"
+msgstr "Выдаліць гульню"
 
 #: app/pages/Penalties/PenaltyForm.tsx:110:45
 msgid "Add a penalty"
@@ -176,7 +186,7 @@ msgid ""
 "All dates and time will be displayed according to the selected timezone."
 msgstr "Усе даты і час будуць паказаны ў выбраным часавым поясе."
 
-#: app/components/MainMenu.tsx:244:17
+#: app/components/MainMenu.tsx:254:17
 msgid "All events"
 msgstr "Усе падзеі"
 
@@ -421,6 +431,11 @@ msgstr "Чынрота"
 msgid "Chips value"
 msgstr "Кошт фішак"
 
+#: app/pages/Stream/ObservedTables.tsx:201:42
+#, fuzzy
+msgid "Chombo"
+msgstr "Чомба, %1"
+
 #: app/pages/OwnedEventsEdit/TournamentSettings.tsx:78:16
 msgid "Chombo after time is out counts as hand"
 msgstr "Чомба пасля заканчэння часу лічыцца раздачай"
@@ -457,7 +472,7 @@ msgstr "Горад"
 msgid "Collect riichi bets by atamahane"
 msgstr "Размяркоўваць стаўкі рыічы паводле атамаханэ"
 
-#: app/components/MainMenu.tsx:236:18
+#: app/components/MainMenu.tsx:246:18
 msgid "Common actions"
 msgstr "Асноўныя дзеянні"
 
@@ -509,7 +524,7 @@ msgstr "Колькасць сесій у серыі гульняў. Укажыц
 msgid "Country"
 msgstr "Краіна"
 
-#: app/components/MainMenu.tsx:261:19
+#: app/components/MainMenu.tsx:280:19
 msgid "Create new event"
 msgstr "Стварыць новую падзею"
 
@@ -538,7 +553,7 @@ msgstr "Дайсангэн"
 msgid "Daisuushii"
 msgstr "Дайсусі"
 
-#: app/components/MainMenu.tsx:166:24 app/pages/OwnedEvents.tsx:461:44
+#: app/components/MainMenu.tsx:176:24 app/pages/OwnedEvents.tsx:461:44
 #: app/pages/ProfileManage.tsx:317:29
 msgid "Danger zone"
 msgstr "Небяспечная зона"
@@ -546,6 +561,10 @@ msgstr "Небяспечная зона"
 #: app/pages/SystemStats.tsx:175:18
 msgid "Data slice"
 msgstr "Зрэз даных"
+
+#: app/pages/Stream/ObservedTables.tsx:232:52
+msgid "Dealer"
+msgstr ""
 
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:123:16
 msgid "Disable renchans"
@@ -595,7 +614,7 @@ msgstr "Рэдагаваць падзею :: %1"
 msgid "Edit event settings"
 msgstr "Рэдагаваць налады падзеі"
 
-#: app/components/MainMenu.tsx:306:19
+#: app/components/MainMenu.tsx:325:19
 msgid "Edit profile"
 msgstr "Рэдагаваць профіль"
 
@@ -661,11 +680,12 @@ msgstr "Параўну дзяліць ума пры роўных ачках"
 #: app/pages/PlayersManage/LocalIdsTab.tsx:74:18
 #: app/pages/PlayersManage/ManagementTab.tsx:86:18
 #: app/pages/PlayersManage/TeamNamesTab.tsx:74:18
-#: app/pages/PrivilegesManage/index.tsx:60:18
+#: app/pages/PrivilegesManage/index.tsx:71:18
 #: app/pages/PrivilegesManage/ManagementTab.tsx:65:18
 #: app/pages/PrivilegesManage/ManagementTab.tsx:82:18
 #: app/pages/PrivilegesManage/ManagementTab.tsx:120:28
 #: app/pages/PrivilegesManage/ManagementTab.tsx:196:28
+#: app/pages/PrivilegesManage/ObserverManagement.tsx:46:37
 #: app/pages/SystemStats.tsx:128:18
 msgid "Error has occurred"
 msgstr "Адбылася памылка"
@@ -681,6 +701,10 @@ msgstr "Падзея завершана"
 #: app/pages/OwnedEvents.tsx:401:36
 msgid "Event management"
 msgstr "Кіраванне падзеяй"
+
+#: app/pages/PrivilegesManage/ObserverManagement.tsx:45:25
+msgid "Event observers"
+msgstr ""
 
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:53:18
 msgid "Event platform"
@@ -713,6 +737,10 @@ msgstr ""
 #: app/components/MainMenu.tsx:83:22
 msgid "Event: %1"
 msgstr "Падзея: %1"
+
+#: app/pages/Stream/ObservedTables.tsx:199:40
+msgid "Exhaustive draw"
+msgstr ""
 
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:54:24
 msgid "External gaming platform for the tournament"
@@ -866,6 +894,11 @@ msgstr "Файл занадта вялікі"
 msgid "Find and add administrator by name..."
 msgstr "Знайсці і дадаць адміністратара па імені..."
 
+#: app/pages/PrivilegesManage/ObserverManagement.tsx:53:26
+#, fuzzy
+msgid "Find and add observer by name..."
+msgstr "Знайсці і дадаць суддзю па імені..."
+
 #: app/pages/PlayersManage/ManagementTab.tsx:172:30
 msgid "Find and add player by name or ID..."
 msgstr "Знайсці і дадаць гульца па імені або ID..."
@@ -878,7 +911,7 @@ msgstr "Знайсці і дадаць суддзю па імені..."
 msgid "Find replacement player by name or ID..."
 msgstr "Знайсці замену па імені або ID..."
 
-#: app/components/MainMenu.tsx:217:24 app/pages/OwnedEvents.tsx:476:40
+#: app/components/MainMenu.tsx:227:24 app/pages/OwnedEvents.tsx:476:40
 #: app/pages/OwnedEvents.tsx:484:34
 msgid "Finish event"
 msgstr "Завяршыць падзею"
@@ -935,7 +968,11 @@ msgstr[0] "Знойдзена %1 памылка"
 msgstr[1] "Знойдзены %1 памылкі"
 msgstr[2] "Знойдзена %1 памылак"
 
-#: app/Layout.tsx:380:25
+#: app/pages/Stream/ObservedTables.tsx:73:76
+msgid "Game"
+msgstr ""
+
+#: app/Layout.tsx:397:25
 msgid "Game & profile management - Forseti"
 msgstr "Кіраванне гульнямі і профілем — Forseti"
 
@@ -946,6 +983,10 @@ msgstr "Працягласць гульні"
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:106:16
 msgid "Game expiration time (in hours)"
 msgstr "Тэрмін дзеяння гульні (у гадзінах)"
+
+#: app/pages/Stream/ObservedTables.tsx:239:25
+msgid "Game log"
+msgstr ""
 
 #: app/pages/GamesControl/index.tsx:68:16
 msgid "Games management"
@@ -1003,6 +1044,11 @@ msgstr "Схаваць табліцу вынікаў"
 #: app/pages/GamesControl/TournamentControls.tsx:134:19
 msgid "Hide results table and achievements"
 msgstr "Схаваць табліцу вынікаў і намінацыі"
+
+#: app/pages/Stream/ObservedTables.tsx:215:12
+#, fuzzy
+msgid "Honba"
+msgstr "Кошт хонба"
 
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:215:16
 msgid "Honba Value"
@@ -1225,7 +1271,7 @@ msgstr "Кокусі мусо з чаканнем на 13 бакоў"
 msgid "Kuitan"
 msgstr "Куітан"
 
-#: app/components/MainMenu.tsx:342:18 app/services/i18n.be.test.ts:35:12
+#: app/components/MainMenu.tsx:361:18 app/services/i18n.be.test.ts:35:12
 #: app/services/i18n.selection.test.ts:23:10
 msgid "Language"
 msgstr "Мова"
@@ -1301,7 +1347,7 @@ msgstr "Кіраванне бягучымі гульнямі"
 msgid "Manage event settings: rename event, change yaku settings, etc."
 msgstr "Кіраванне наладамі падзеі: змяненне назвы, налад яку і г.д."
 
-#: app/components/MainMenu.tsx:145:29 app/pages/OwnedEvents.tsx:447:35
+#: app/components/MainMenu.tsx:155:29 app/pages/OwnedEvents.tsx:447:35
 msgid "Manage games"
 msgstr "Кіраванне гульнямі"
 
@@ -1321,7 +1367,7 @@ msgstr "Кіраванне маімі падзеямі"
 msgid "Manage penalties"
 msgstr "Кіраванне штрафамі"
 
-#: app/components/MainMenu.tsx:128:27 app/pages/OwnedEvents.tsx:431:36
+#: app/components/MainMenu.tsx:138:27 app/pages/OwnedEvents.tsx:431:36
 #: app/pages/OwnedEvents.tsx:433:35
 msgid "Manage players"
 msgstr "Кіраванне гульцамі"
@@ -1342,7 +1388,7 @@ msgstr "Кіраванне загадзя зададзенай рассадка�
 msgid "Manage privileges"
 msgstr "Кіраванне прывілеямі"
 
-#: app/pages/PrivilegesManage/index.tsx:43:16
+#: app/pages/PrivilegesManage/index.tsx:46:16
 msgid "Manage privileges in event"
 msgstr "Кіраванне прывілеямі ў падзеі"
 
@@ -1386,15 +1432,21 @@ msgstr "Мінімальная колькасць гульняў"
 msgid "Multiline. Markdown syntax supported."
 msgstr "Шматрадковы тэкст. Падтрымліваецца Markdown."
 
+#: app/pages/Stream/ObservedTables.tsx:197:44
+#, fuzzy
+msgid "Multiple ron"
+msgstr "Некалькі якуманаў"
+
 #: app/pages/OwnedEventsEdit/YakuSettings.tsx:50:16
 msgid "Multiple yakumans"
 msgstr "Некалькі якуманаў"
 
-#: app/components/MainMenu.tsx:252:19
+#: app/components/MainMenu.tsx:262:19
 msgid "My events"
 msgstr "Мае падзеі"
 
 #: app/pages/OwnedEventsEdit/RoundOutcomeSettings.tsx:50:16
+#: app/pages/Stream/ObservedTables.tsx:202:43
 msgid "Nagashi mangan"
 msgstr "Нагасі манган"
 
@@ -1422,6 +1474,11 @@ msgstr "Штрафы чомба яшчэ не прызначаны"
 msgid "No errors found"
 msgstr "Памылак не знойдзена"
 
+#: app/pages/Stream/ObservedTables.tsx:106:16
+#, fuzzy
+msgid "No events assigned for observation"
+msgstr "Штрафы яшчэ не прызначаны"
+
 #: app/pages/GamesControl/TournamentControls.tsx:230:18
 msgid "No more prescripted sessions available"
 msgstr "Больш няма даступных сесій паводле сцэнарыя"
@@ -1437,6 +1494,16 @@ msgstr ""
 #: app/components/RefereeNotes.tsx:151:15
 msgid "No referee notes yet"
 msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:241:16
+#, fuzzy
+msgid "No rounds yet"
+msgstr "Вецер раўнда: Поўнач"
+
+#: app/pages/Stream/ObservedTables.tsx:71:12
+#, fuzzy
+msgid "No tables available"
+msgstr "Паказваць рэйтынгавую табліцу"
 
 #: app/pages/GamesControl/SeatingCorrection.tsx:97:72
 msgid "North"
@@ -1483,7 +1550,7 @@ msgstr "Нічога не знойдзена"
 msgid "Notice"
 msgstr "Папярэджанне"
 
-#: app/components/MainMenu.tsx:315:19
+#: app/components/MainMenu.tsx:334:19
 msgid "Notifications"
 msgstr "Апавяшчэнні"
 
@@ -1560,6 +1627,16 @@ msgstr "Апавяшчаць, калі вас выклікалі як суддз
 msgid "Numerical identifier of your user profile."
 msgstr "Лічбавы ідэнтыфікатар вашага профілю."
 
+#: app/components/MainMenu.tsx:271:19
+#: app/pages/Stream/ObservedTables.tsx:100:25
+msgid "Observed events"
+msgstr ""
+
+#: app/pages/Stream/ObservedTables.tsx:139:41
+#: app/pages/Stream/ObservedTables.tsx:208:10
+msgid "Observed tables"
+msgstr ""
+
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:206:16
 msgid "Oka bonus"
 msgstr "Бонус ока"
@@ -1595,7 +1672,7 @@ msgstr "Толькі бягучыя падзеі"
 msgid "Open Pantheon bot"
 msgstr "Адкрыць бота Pantheon"
 
-#: app/components/MainMenu.tsx:333:17
+#: app/components/MainMenu.tsx:352:17
 msgid "Open assistant"
 msgstr "Адкрыць асістэнта"
 
@@ -1651,7 +1728,7 @@ msgstr "Аплачваць хонба паводле атамаханэ"
 msgid "Payments and scores"
 msgstr "Выплаты і ачкі"
 
-#: app/components/MainMenu.tsx:138:29 app/pages/OwnedEvents.tsx:440:35
+#: app/components/MainMenu.tsx:148:29 app/pages/OwnedEvents.tsx:440:35
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:234:25
 msgid "Penalties"
 msgstr "Штрафы"
@@ -1688,6 +1765,11 @@ msgstr "Пін-фу"
 #: app/pages/OwnedEventsEdit/UmaSelect.tsx:91:22
 msgid "Place / Session result"
 msgstr "Месца / Вынік сесіі"
+
+#: app/pages/Stream/ObservedTables.tsx:69:14
+#, fuzzy
+msgid "Planned games"
+msgstr "Кіраванне гульнямі"
 
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:141:16
 msgid "Play additional rounds"
@@ -1795,7 +1877,7 @@ msgstr ""
 "Ачкі, якія кожны сапернік плаціць за адну хонбу пры цумо. Пры роне той, хто "
 "скінуў тайл, плаціць агульную суму за ўсіх сапернікаў."
 
-#: app/components/MainMenu.tsx:155:27 app/pages/OwnedEvents.tsx:455:37
+#: app/components/MainMenu.tsx:165:27 app/pages/OwnedEvents.tsx:455:37
 msgid "Predefined seating"
 msgstr "Загадзя зададзеная рассадка"
 
@@ -1847,7 +1929,7 @@ msgstr "Паказваць рэйтынгавую табліцу"
 msgid "Ready to approve"
 msgstr "Гатова да пацвярджэння"
 
-#: app/components/MainMenu.tsx:173:24 app/pages/OwnedEvents.tsx:465:42
+#: app/components/MainMenu.tsx:183:24 app/pages/OwnedEvents.tsx:465:42
 #: app/pages/OwnedEvents.tsx:470:36
 msgid "Rebuild scoring"
 msgstr "Пералічыць ачкі"
@@ -1857,7 +1939,7 @@ msgstr "Пералічыць ачкі"
 msgid "Recalculate"
 msgstr "Пералічыць"
 
-#: app/components/MainMenu.tsx:185:24
+#: app/components/MainMenu.tsx:195:24
 msgid "Recalculate achievements"
 msgstr "Пералічыць намінацыі"
 
@@ -1873,7 +1955,7 @@ msgstr ""
 "Пералічыць намінацыі падзеі «%1» (ID #%2)? Пералік будзе запланаваны і "
 "завершыцца праз некалькі хвілін"
 
-#: app/components/MainMenu.tsx:201:24
+#: app/components/MainMenu.tsx:211:24
 msgid "Recalculate players stats"
 msgstr "Пералічыць статыстыку гульцоў"
 
@@ -1947,7 +2029,7 @@ msgstr ""
 msgid "Register new account"
 msgstr "Зарэгістраваць новы ўліковы запіс"
 
-#: app/components/MainMenu.tsx:288:19 app/pages/ProfileManageAdmin.tsx:347:21
+#: app/components/MainMenu.tsx:307:19 app/pages/ProfileManageAdmin.tsx:347:21
 msgid "Register player"
 msgstr "Зарэгістраваць гульца"
 
@@ -1966,6 +2048,11 @@ msgstr "Выдаліць гульню"
 #: app/pages/ProfileManage.tsx:324:16 app/pages/ProfileManage.tsx:386:14
 msgid "Remove my account"
 msgstr "Выдаліць мой уліковы запіс"
+
+#: app/pages/PrivilegesManage/ObserverManagement.tsx:64:18
+#, fuzzy
+msgid "Remove observer"
+msgstr "Выдаліць гульню"
 
 #: app/pages/PlayersManage/ManagementTab.tsx:271:28
 msgid "Remove player from event"
@@ -2020,7 +2107,7 @@ msgstr "Скінуць рассадку"
 msgid "Reset your password"
 msgstr "Скінуць пароль"
 
-#: app/helpers/yaku.ts:85:34
+#: app/helpers/yaku.ts:85:34 app/pages/Stream/ObservedTables.tsx:218:12
 msgid "Riichi"
 msgstr "Рыічы"
 
@@ -2044,6 +2131,10 @@ msgstr ""
 msgid "Rinshan kaihou"
 msgstr "Рыншан кайхо"
 
+#: app/pages/Stream/ObservedTables.tsx:196:39
+msgid "Ron"
+msgstr ""
+
 #: app/helpers/lastRound.ts:88:7 app/helpers/lastRound.ts:99:7
 msgid "Ron, %1 from %2 (%3), riichi: %4"
 msgstr "Рон, %1 з %2 (%3), рыічы: %4"
@@ -2051,6 +2142,12 @@ msgstr "Рон, %1 з %2 (%3), рыічы: %4"
 #: app/pages/ProfileManage.tsx:274:22 app/pages/ProfileManageAdmin.tsx:296:26
 msgid "Ronin nickname"
 msgstr "Імя ў Ronin"
+
+#: app/pages/Stream/ObservedTables.tsx:213:16
+#: app/pages/Stream/ObservedTables.tsx:248:20
+#, fuzzy
+msgid "Round %1"
+msgstr "Знойдзена %1 памылка"
 
 #: app/pages/OwnedEventsEdit/RoundOutcomeSettings.tsx:20:25
 msgid "Round outcomes"
@@ -2258,15 +2355,15 @@ msgstr "Паказваць аватар карыстальніка"
 msgid "Shuffle players on the same table randomly"
 msgstr "Выпадкова размеркаваць гульцоў за адным сталом"
 
-#: app/components/MainMenu.tsx:270:19
+#: app/components/MainMenu.tsx:289:19
 msgid "Sign in"
 msgstr "Увайсці"
 
-#: app/components/MainMenu.tsx:324:19
+#: app/components/MainMenu.tsx:343:19
 msgid "Sign out"
 msgstr "Выйсці"
 
-#: app/components/MainMenu.tsx:279:19
+#: app/components/MainMenu.tsx:298:19
 msgid "Sign up"
 msgstr "Зарэгістравацца"
 
@@ -2319,6 +2416,10 @@ msgstr "Завяршыць падзею"
 msgid "Stop event \"%1\" (id #%2)? This action can't be undone!"
 msgstr "Завяршыць падзею «%1» (ID #%2)? Гэта дзеянне нельга скасаваць!"
 
+#: app/components/MainMenu.tsx:129:27
+msgid "Stream control"
+msgstr ""
+
 #: app/pages/SystemStats.tsx:182:18
 msgid "Subsystem"
 msgstr "Падсістэма"
@@ -2356,12 +2457,17 @@ msgstr "Швейцарскую рассадку нельга выкарысто�
 msgid "System ID"
 msgstr "Сістэмны ID"
 
-#: app/components/MainMenu.tsx:297:19 app/pages/SystemStats.tsx:104:16
+#: app/components/MainMenu.tsx:316:19 app/pages/SystemStats.tsx:104:16
 msgid "System stats"
 msgstr "Сістэмная статыстыка"
 
 #: app/pages/GamesControl/GamesList.tsx:126:30
 msgid "Table # %1"
+msgstr "Стол # %1"
+
+#: app/pages/Stream/ObservedTables.tsx:73:34
+#, fuzzy
+msgid "Table %1"
 msgstr "Стол # %1"
 
 #: app/helpers/yaku.ts:113:34
@@ -2492,6 +2598,10 @@ msgstr ""
 msgid "Three-player game (sanma)"
 msgstr ""
 
+#: app/pages/Stream/ObservedTables.tsx:222:14
+msgid "Time remaining"
+msgstr ""
+
 #: app/pages/OwnedEventsEdit/TournamentSettings.tsx:42:22
 msgid ""
 "Timer starting value. After time runs out, session ending policy is applied "
@@ -2500,11 +2610,11 @@ msgstr ""
 "Пачатковае значэнне таймера. Калі час скончыцца, прымяняюцца правілы "
 "завяршэння сесіі, указаныя ніжэй."
 
-#: app/components/MainMenu.tsx:426:18
+#: app/components/MainMenu.tsx:445:18
 msgid "Toggle color scheme"
 msgstr "Змяніць каляровую схему"
 
-#: app/components/MainMenu.tsx:416:18
+#: app/components/MainMenu.tsx:435:18
 msgid "Toggle dimmed colors"
 msgstr "Пераключыць прыглушаныя колеры"
 
@@ -2546,6 +2656,10 @@ msgid "Try to place players on winds they previously played less"
 msgstr ""
 "Па магчымасці прызначаць гульцам вятры, на якіх яны раней гулялі радзей"
 
+#: app/pages/Stream/ObservedTables.tsx:198:41
+msgid "Tsumo"
+msgstr ""
+
 #: app/helpers/lastRound.ts:110:7
 msgid "Tsumo, %1 (%2), riichi: %3"
 msgstr "Цумо, %1 (%2), рыічы: %3"
@@ -2569,6 +2683,11 @@ msgstr "Штраф ума за 3-е месца"
 #: app/pages/OwnedEventsEdit/UmaSelect.tsx:80:22
 msgid "Uma penalty for 4th place"
 msgstr "Штраф ума за 4-е месца"
+
+#: app/pages/Stream/ObservedTables.tsx:79:30
+#, fuzzy
+msgid "Unable to load stream data"
+msgstr "Не ўдалося дадаць час"
 
 #: app/pages/ProfileResetPasswordConfirm.tsx:194:14
 msgid "Update password"
@@ -2835,11 +2954,16 @@ msgstr "паказаць / схаваць"
 msgid "yakuman!"
 msgstr "якуман!"
 
-#~ msgid "Allow abortive draws"
-#~ msgstr "Дазволіць абартыўныя нічыі"
+#, fuzzy
+#~ msgid "Add dora tile"
+#~ msgstr "Дадаць час"
 
 #~ msgid "Chombo in last round ends game"
 #~ msgstr "Чомба ў апошняй раздачы завяршае гульню"
+
+#, fuzzy
+#~ msgid "Clear selected table"
+#~ msgstr "Выберыце гульца"
 
 #~ msgid "Enabled"
 #~ msgstr "Уключана"
@@ -2850,6 +2974,38 @@ msgstr "якуман!"
 #~ msgstr ""
 #~ "Калі адзначана, чомба ў апошняй раздачы пасля заканчэння часу завершыць "
 #~ "гульню і не дазволіць згуляць яшчэ адну раздачу"
+
+#, fuzzy
+#~ msgid "Overlay settings"
+#~ msgstr "Налады яку"
+
+#, fuzzy
+#~ msgid "Refresh tables"
+#~ msgstr "Абнавіць даныя [%1]"
+
+#, fuzzy
+#~ msgid "Remove tile"
+#~ msgstr "Выдаліць гульню"
+
+#, fuzzy
+#~ msgid "Replace OBS link"
+#~ msgstr "Замена: %1"
+
+#, fuzzy
+#~ msgid "Rotation"
+#~ msgstr "Апавяшчэнні"
+
+#, fuzzy
+#~ msgid "Show full scores"
+#~ msgstr "Мэтавая колькасць ачкоў"
+
+#, fuzzy
+#~ msgid "Show last round result"
+#~ msgstr "Адмяніць раунд і вынікі"
+
+#, fuzzy
+#~ msgid "Unable to save stream settings"
+#~ msgstr "Не ўдалося скінуць рассадку"
 
 #~ msgid "Use separate yakuhai names"
 #~ msgstr "Выкарыстоўваць асобныя назвы якухай"

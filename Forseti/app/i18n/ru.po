@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 19:38+0100\n"
+"POT-Creation-Date: 2026-12-01 23:46+0100\n"
 "PO-Revision-Date: 2025-10-19 23:15+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -113,6 +113,10 @@ msgstr ""
 msgid "A reason for penalty is mandatory"
 msgstr "Указывать причину штрафа обязательно"
 
+#: app/pages/Stream/ObservedTables.tsx:200:41
+msgid "Abortive draw"
+msgstr "Досрочная ничья"
+
 #: app/helpers/lastRound.ts:129:13
 msgid "Abortive draw, riichi: %1"
 msgstr "Абортивная ничья, риичи: %1"
@@ -132,6 +136,10 @@ msgstr "Требуется действие"
 #: app/pages/OwnedEvents.tsx:397:26
 msgid "Actions"
 msgstr "Действия"
+
+#: app/pages/Stream/ObservedTables.tsx:70:13
+msgid "Active games"
+msgstr "Активные игры"
 
 #: app/pages/Penalties/PenaltyForm.tsx:110:45
 msgid "Add a penalty"
@@ -177,7 +185,7 @@ msgid ""
 msgstr ""
 "Все даты и время будут отображаться с учетом выбранного часового пояса."
 
-#: app/components/MainMenu.tsx:244:17
+#: app/components/MainMenu.tsx:254:17
 msgid "All events"
 msgstr "К списку всех событий"
 
@@ -430,6 +438,10 @@ msgstr "Чинрото"
 msgid "Chips value"
 msgstr "Стоимость чипа"
 
+#: app/pages/Stream/ObservedTables.tsx:201:42
+msgid "Chombo"
+msgstr "Чомбо"
+
 #: app/pages/OwnedEventsEdit/TournamentSettings.tsx:78:16
 msgid "Chombo after time is out counts as hand"
 msgstr "Чомбо после истечения времени считается раздачей"
@@ -466,7 +478,7 @@ msgstr "Город"
 msgid "Collect riichi bets by atamahane"
 msgstr "Риичи по атамахане"
 
-#: app/components/MainMenu.tsx:236:18
+#: app/components/MainMenu.tsx:246:18
 msgid "Common actions"
 msgstr "Общие действия"
 
@@ -519,7 +531,7 @@ msgstr ""
 msgid "Country"
 msgstr "Страна"
 
-#: app/components/MainMenu.tsx:261:19
+#: app/components/MainMenu.tsx:280:19
 msgid "Create new event"
 msgstr "Создать новое событие"
 
@@ -548,7 +560,7 @@ msgstr "Дайсанген"
 msgid "Daisuushii"
 msgstr "Дайсуши"
 
-#: app/components/MainMenu.tsx:166:24 app/pages/OwnedEvents.tsx:461:44
+#: app/components/MainMenu.tsx:176:24 app/pages/OwnedEvents.tsx:461:44
 #: app/pages/ProfileManage.tsx:317:29
 msgid "Danger zone"
 msgstr "Зона особого внимания"
@@ -556,6 +568,10 @@ msgstr "Зона особого внимания"
 #: app/pages/SystemStats.tsx:175:18
 msgid "Data slice"
 msgstr "Срез данных"
+
+#: app/pages/Stream/ObservedTables.tsx:232:52
+msgid "Dealer"
+msgstr "Дилер"
 
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:123:16
 msgid "Disable renchans"
@@ -605,7 +621,7 @@ msgstr "Редактирование события :: %1"
 msgid "Edit event settings"
 msgstr "Настройки события"
 
-#: app/components/MainMenu.tsx:306:19
+#: app/components/MainMenu.tsx:325:19
 msgid "Edit profile"
 msgstr "Редактировать профиль"
 
@@ -671,11 +687,12 @@ msgstr "Выравнивание умы"
 #: app/pages/PlayersManage/LocalIdsTab.tsx:74:18
 #: app/pages/PlayersManage/ManagementTab.tsx:86:18
 #: app/pages/PlayersManage/TeamNamesTab.tsx:74:18
-#: app/pages/PrivilegesManage/index.tsx:60:18
+#: app/pages/PrivilegesManage/index.tsx:71:18
 #: app/pages/PrivilegesManage/ManagementTab.tsx:65:18
 #: app/pages/PrivilegesManage/ManagementTab.tsx:82:18
 #: app/pages/PrivilegesManage/ManagementTab.tsx:120:28
 #: app/pages/PrivilegesManage/ManagementTab.tsx:196:28
+#: app/pages/PrivilegesManage/ObserverManagement.tsx:46:37
 #: app/pages/SystemStats.tsx:128:18
 msgid "Error has occurred"
 msgstr "Произошла ошибка"
@@ -691,6 +708,10 @@ msgstr "Событие завершено"
 #: app/pages/OwnedEvents.tsx:401:36
 msgid "Event management"
 msgstr "Управление событием"
+
+#: app/pages/PrivilegesManage/ObserverManagement.tsx:45:25
+msgid "Event observers"
+msgstr "Наблюдатели события"
 
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:53:18
 msgid "Event platform"
@@ -723,6 +744,10 @@ msgstr "Заметка о событии"
 #: app/components/MainMenu.tsx:83:22
 msgid "Event: %1"
 msgstr "Cобытие: %1"
+
+#: app/pages/Stream/ObservedTables.tsx:199:40
+msgid "Exhaustive draw"
+msgstr "Исчерпывающая ничья"
 
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:54:24
 msgid "External gaming platform for the tournament"
@@ -878,6 +903,10 @@ msgstr "Слишком большой файл"
 msgid "Find and add administrator by name..."
 msgstr "Найти и добавить администратора по имени..."
 
+#: app/pages/PrivilegesManage/ObserverManagement.tsx:53:26
+msgid "Find and add observer by name..."
+msgstr "Найти и добавить наблюдателя по имени…"
+
 #: app/pages/PlayersManage/ManagementTab.tsx:172:30
 msgid "Find and add player by name or ID..."
 msgstr "Найти и добавить игрока по имени или ID..."
@@ -890,7 +919,7 @@ msgstr "Найти и добавить судью по имени..."
 msgid "Find replacement player by name or ID..."
 msgstr "Найти замену по имени или ID..."
 
-#: app/components/MainMenu.tsx:217:24 app/pages/OwnedEvents.tsx:476:40
+#: app/components/MainMenu.tsx:227:24 app/pages/OwnedEvents.tsx:476:40
 #: app/pages/OwnedEvents.tsx:484:34
 msgid "Finish event"
 msgstr "Завершить событие"
@@ -945,7 +974,11 @@ msgstr[0] "Найдена %1 ошибка"
 msgstr[1] "Найдено %1 ошибки"
 msgstr[2] "Найдено %1 ошибок"
 
-#: app/Layout.tsx:380:25
+#: app/pages/Stream/ObservedTables.tsx:73:76
+msgid "Game"
+msgstr "Игра"
+
+#: app/Layout.tsx:397:25
 msgid "Game & profile management - Forseti"
 msgstr "Управление играми и профилем — Форсети"
 
@@ -956,6 +989,10 @@ msgstr "Длительность сессии"
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:106:16
 msgid "Game expiration time (in hours)"
 msgstr "Время истечения игры (в часах)"
+
+#: app/pages/Stream/ObservedTables.tsx:239:25
+msgid "Game log"
+msgstr "Журнал игры"
 
 #: app/pages/GamesControl/index.tsx:68:16
 msgid "Games management"
@@ -1013,6 +1050,10 @@ msgstr "Скрыть таблицу результатов"
 #: app/pages/GamesControl/TournamentControls.tsx:134:19
 msgid "Hide results table and achievements"
 msgstr "Скрыть таблицу результатов и номинации"
+
+#: app/pages/Stream/ObservedTables.tsx:215:12
+msgid "Honba"
+msgstr "Хонба"
 
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:215:16
 msgid "Honba Value"
@@ -1249,7 +1290,7 @@ msgstr "Кокушимусо 13-ти сторонний"
 msgid "Kuitan"
 msgstr "Куитан"
 
-#: app/components/MainMenu.tsx:342:18 app/services/i18n.be.test.ts:35:12
+#: app/components/MainMenu.tsx:361:18 app/services/i18n.be.test.ts:35:12
 #: app/services/i18n.selection.test.ts:23:10
 msgid "Language"
 msgstr "Язык"
@@ -1326,7 +1367,7 @@ msgstr ""
 "Управление настройками события: переименование, управление настройками яку, "
 "и.т.д."
 
-#: app/components/MainMenu.tsx:145:29 app/pages/OwnedEvents.tsx:447:35
+#: app/components/MainMenu.tsx:155:29 app/pages/OwnedEvents.tsx:447:35
 msgid "Manage games"
 msgstr "Управление играми"
 
@@ -1346,7 +1387,7 @@ msgstr "Мои события"
 msgid "Manage penalties"
 msgstr "Штрафы"
 
-#: app/components/MainMenu.tsx:128:27 app/pages/OwnedEvents.tsx:431:36
+#: app/components/MainMenu.tsx:138:27 app/pages/OwnedEvents.tsx:431:36
 #: app/pages/OwnedEvents.tsx:433:35
 msgid "Manage players"
 msgstr "Управление игроками"
@@ -1368,7 +1409,7 @@ msgstr "Предопределенная рассадка"
 msgid "Manage privileges"
 msgstr "Управление привилегиями"
 
-#: app/pages/PrivilegesManage/index.tsx:43:16
+#: app/pages/PrivilegesManage/index.tsx:46:16
 msgid "Manage privileges in event"
 msgstr "Управление привилегиями в событии"
 
@@ -1413,15 +1454,20 @@ msgstr "Минимальное число игр"
 msgid "Multiline. Markdown syntax supported."
 msgstr "Многострочное. Поддерживается синтаксис Markdown."
 
+#: app/pages/Stream/ObservedTables.tsx:197:44
+msgid "Multiple ron"
+msgstr "Множественный рон"
+
 #: app/pages/OwnedEventsEdit/YakuSettings.tsx:50:16
 msgid "Multiple yakumans"
 msgstr "Суммирование якуманов"
 
-#: app/components/MainMenu.tsx:252:19
+#: app/components/MainMenu.tsx:262:19
 msgid "My events"
 msgstr "Мои события"
 
 #: app/pages/OwnedEventsEdit/RoundOutcomeSettings.tsx:50:16
+#: app/pages/Stream/ObservedTables.tsx:202:43
 msgid "Nagashi mangan"
 msgstr "Нагаши манган"
 
@@ -1449,6 +1495,10 @@ msgstr "Нет назначенных штрафов чомбо"
 msgid "No errors found"
 msgstr "Ошибок не найдено"
 
+#: app/pages/Stream/ObservedTables.tsx:106:16
+msgid "No events assigned for observation"
+msgstr "Нет событий, назначенных для наблюдения"
+
 #: app/pages/GamesControl/TournamentControls.tsx:230:18
 msgid "No more prescripted sessions available"
 msgstr "Больше нет доступных сессий по сценарию"
@@ -1464,6 +1514,14 @@ msgstr "Заметок судей об игроках пока нет"
 #: app/components/RefereeNotes.tsx:151:15
 msgid "No referee notes yet"
 msgstr "Заметок судей пока нет"
+
+#: app/pages/Stream/ObservedTables.tsx:241:16
+msgid "No rounds yet"
+msgstr "Раздач пока нет"
+
+#: app/pages/Stream/ObservedTables.tsx:71:12
+msgid "No tables available"
+msgstr "Нет доступных столов"
 
 #: app/pages/GamesControl/SeatingCorrection.tsx:97:72
 msgid "North"
@@ -1510,7 +1568,7 @@ msgstr "Ничего не найдено"
 msgid "Notice"
 msgstr "Предупреждение"
 
-#: app/components/MainMenu.tsx:315:19
+#: app/components/MainMenu.tsx:334:19
 msgid "Notifications"
 msgstr "Уведомления"
 
@@ -1588,6 +1646,16 @@ msgstr "Уведомлять, когда вас вызвали за стол к�
 msgid "Numerical identifier of your user profile."
 msgstr "Числовой идентификатор вашего пользователя."
 
+#: app/components/MainMenu.tsx:271:19
+#: app/pages/Stream/ObservedTables.tsx:100:25
+msgid "Observed events"
+msgstr "Наблюдаемые события"
+
+#: app/pages/Stream/ObservedTables.tsx:139:41
+#: app/pages/Stream/ObservedTables.tsx:208:10
+msgid "Observed tables"
+msgstr "Наблюдаемые столы"
+
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:206:16
 msgid "Oka bonus"
 msgstr "Ока"
@@ -1623,7 +1691,7 @@ msgstr "Только текущие события"
 msgid "Open Pantheon bot"
 msgstr "Открыть бот Pantheon"
 
-#: app/components/MainMenu.tsx:333:17
+#: app/components/MainMenu.tsx:352:17
 msgid "Open assistant"
 msgstr "Открыть ассистент"
 
@@ -1679,7 +1747,7 @@ msgstr "Хонба по атамахане"
 msgid "Payments and scores"
 msgstr "Выплаты и очки"
 
-#: app/components/MainMenu.tsx:138:29 app/pages/OwnedEvents.tsx:440:35
+#: app/components/MainMenu.tsx:148:29 app/pages/OwnedEvents.tsx:440:35
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:234:25
 msgid "Penalties"
 msgstr "Штрафы"
@@ -1716,6 +1784,10 @@ msgstr "Пин-фу"
 #: app/pages/OwnedEventsEdit/UmaSelect.tsx:91:22
 msgid "Place / Session result"
 msgstr "Место / результат"
+
+#: app/pages/Stream/ObservedTables.tsx:69:14
+msgid "Planned games"
+msgstr "Планируемые игры"
 
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:141:16
 msgid "Play additional rounds"
@@ -1828,7 +1900,7 @@ msgstr ""
 "Очки, которые каждый соперник платит за одну хонбу при цумо. При роне "
 "проигравший платит общую сумму за всех соперников."
 
-#: app/components/MainMenu.tsx:155:27 app/pages/OwnedEvents.tsx:455:37
+#: app/components/MainMenu.tsx:165:27 app/pages/OwnedEvents.tsx:455:37
 msgid "Predefined seating"
 msgstr "Предопределенная рассадка"
 
@@ -1881,7 +1953,7 @@ msgstr "Рейтинговая таблица видна"
 msgid "Ready to approve"
 msgstr "Ждет подтверждения"
 
-#: app/components/MainMenu.tsx:173:24 app/pages/OwnedEvents.tsx:465:42
+#: app/components/MainMenu.tsx:183:24 app/pages/OwnedEvents.tsx:465:42
 #: app/pages/OwnedEvents.tsx:470:36
 msgid "Rebuild scoring"
 msgstr "Перестроить скоринг"
@@ -1891,7 +1963,7 @@ msgstr "Перестроить скоринг"
 msgid "Recalculate"
 msgstr "Пересчитать"
 
-#: app/components/MainMenu.tsx:185:24
+#: app/components/MainMenu.tsx:195:24
 msgid "Recalculate achievements"
 msgstr "Пересчитать номинации"
 
@@ -1907,7 +1979,7 @@ msgstr ""
 "Пересчитать номинации для события \"%1\" (id #%2)? Пересчет будет "
 "запланирован и выполнен в ближайшие минуты"
 
-#: app/components/MainMenu.tsx:201:24
+#: app/components/MainMenu.tsx:211:24
 msgid "Recalculate players stats"
 msgstr "Пересчитать статистику игроков"
 
@@ -1984,7 +2056,7 @@ msgstr "Обновить заметки"
 msgid "Register new account"
 msgstr "Зарегистрировать новый аккаунт"
 
-#: app/components/MainMenu.tsx:288:19 app/pages/ProfileManageAdmin.tsx:347:21
+#: app/components/MainMenu.tsx:307:19 app/pages/ProfileManageAdmin.tsx:347:21
 msgid "Register player"
 msgstr "Зарегистрировать игрока"
 
@@ -2003,6 +2075,10 @@ msgstr "Удалить игру"
 #: app/pages/ProfileManage.tsx:324:16 app/pages/ProfileManage.tsx:386:14
 msgid "Remove my account"
 msgstr "Удалить аккаунт"
+
+#: app/pages/PrivilegesManage/ObserverManagement.tsx:64:18
+msgid "Remove observer"
+msgstr "Удалить наблюдателя"
 
 #: app/pages/PlayersManage/ManagementTab.tsx:271:28
 msgid "Remove player from event"
@@ -2057,7 +2133,7 @@ msgstr "Сбросить рассадку"
 msgid "Reset your password"
 msgstr "Сбросить пароль"
 
-#: app/helpers/yaku.ts:85:34
+#: app/helpers/yaku.ts:85:34 app/pages/Stream/ObservedTables.tsx:218:12
 msgid "Riichi"
 msgstr "Риичи"
 
@@ -2081,6 +2157,10 @@ msgstr ""
 msgid "Rinshan kaihou"
 msgstr "Риншан кайхо"
 
+#: app/pages/Stream/ObservedTables.tsx:196:39
+msgid "Ron"
+msgstr "Рон"
+
 #: app/helpers/lastRound.ts:88:7 app/helpers/lastRound.ts:99:7
 msgid "Ron, %1 from %2 (%3), riichi: %4"
 msgstr "Рон, %1 с %2 (%3), риичи: %4"
@@ -2088,6 +2168,11 @@ msgstr "Рон, %1 с %2 (%3), риичи: %4"
 #: app/pages/ProfileManage.tsx:274:22 app/pages/ProfileManageAdmin.tsx:296:26
 msgid "Ronin nickname"
 msgstr "Никнейм на Ronin"
+
+#: app/pages/Stream/ObservedTables.tsx:213:16
+#: app/pages/Stream/ObservedTables.tsx:248:20
+msgid "Round %1"
+msgstr "Раздача %1"
 
 #: app/pages/OwnedEventsEdit/RoundOutcomeSettings.tsx:20:25
 msgid "Round outcomes"
@@ -2298,15 +2383,15 @@ msgstr "Показывать аватар пользователя"
 msgid "Shuffle players on the same table randomly"
 msgstr "Назначать игрокам ветра случайно"
 
-#: app/components/MainMenu.tsx:270:19
+#: app/components/MainMenu.tsx:289:19
 msgid "Sign in"
 msgstr "Войти"
 
-#: app/components/MainMenu.tsx:324:19
+#: app/components/MainMenu.tsx:343:19
 msgid "Sign out"
 msgstr "Выйти"
 
-#: app/components/MainMenu.tsx:279:19
+#: app/components/MainMenu.tsx:298:19
 msgid "Sign up"
 msgstr "Зарегистрироваться"
 
@@ -2359,6 +2444,10 @@ msgstr "Завершить событие"
 msgid "Stop event \"%1\" (id #%2)? This action can't be undone!"
 msgstr "Завершить событие \"%1\" (id #%2)? Отменить это действие невозможно!"
 
+#: app/components/MainMenu.tsx:129:27
+msgid "Stream control"
+msgstr "Управление трансляцией"
+
 #: app/pages/SystemStats.tsx:182:18
 msgid "Subsystem"
 msgstr "Подсистема"
@@ -2397,13 +2486,17 @@ msgstr ""
 msgid "System ID"
 msgstr "ID в системе"
 
-#: app/components/MainMenu.tsx:297:19 app/pages/SystemStats.tsx:104:16
+#: app/components/MainMenu.tsx:316:19 app/pages/SystemStats.tsx:104:16
 msgid "System stats"
 msgstr "Системная статистика"
 
 #: app/pages/GamesControl/GamesList.tsx:126:30
 msgid "Table # %1"
 msgstr "Стол № %1"
+
+#: app/pages/Stream/ObservedTables.tsx:73:34
+msgid "Table %1"
+msgstr "Стол %1"
 
 #: app/helpers/yaku.ts:113:34
 msgid "Tanyao"
@@ -2537,6 +2630,10 @@ msgstr ""
 msgid "Three-player game (sanma)"
 msgstr "Игра втроём (санма)"
 
+#: app/pages/Stream/ObservedTables.tsx:222:14
+msgid "Time remaining"
+msgstr "Осталось времени"
+
 #: app/pages/OwnedEventsEdit/TournamentSettings.tsx:42:22
 msgid ""
 "Timer starting value. After time runs out, session ending policy is applied "
@@ -2545,11 +2642,11 @@ msgstr ""
 "Стартовое значение таймера. После истечения таймера, применяется политика "
 "окончания игры (см. ниже)"
 
-#: app/components/MainMenu.tsx:426:18
+#: app/components/MainMenu.tsx:445:18
 msgid "Toggle color scheme"
 msgstr "Переключить цветовую схему"
 
-#: app/components/MainMenu.tsx:416:18
+#: app/components/MainMenu.tsx:435:18
 msgid "Toggle dimmed colors"
 msgstr "Переключить приглушенную цветовую схему"
 
@@ -2590,6 +2687,10 @@ msgstr "Настройки турнира"
 msgid "Try to place players on winds they previously played less"
 msgstr "Пытаться сажать игроков на ветра, где они ранее играли реже"
 
+#: app/pages/Stream/ObservedTables.tsx:198:41
+msgid "Tsumo"
+msgstr "Цумо"
+
 #: app/helpers/lastRound.ts:110:7
 msgid "Tsumo, %1 (%2), riichi: %3"
 msgstr "Цумо, %1 (%2), риичи: %3"
@@ -2613,6 +2714,10 @@ msgstr "Ума за 3 место"
 #: app/pages/OwnedEventsEdit/UmaSelect.tsx:80:22
 msgid "Uma penalty for 4th place"
 msgstr "Ума за 4 место"
+
+#: app/pages/Stream/ObservedTables.tsx:79:30
+msgid "Unable to load stream data"
+msgstr "Не удалось загрузить данные трансляции"
 
 #: app/pages/ProfileResetPasswordConfirm.tsx:194:14
 msgid "Update password"
@@ -2883,11 +2988,26 @@ msgstr "якуман!"
 #~ msgid "Achievements: hidden; show?"
 #~ msgstr "Номинации: скрыты; показать?"
 
+#~ msgid "Add dora tile"
+#~ msgstr "Добавить тайл доры"
+
 #~ msgid "Allow abortive draws"
 #~ msgstr "Разрешить абортивные ничьи"
 
+#~ msgid "Apply to stream"
+#~ msgstr "Применить к трансляции"
+
 #~ msgid "Chombo in last round ends game"
 #~ msgstr "Чомбо в последней раздаче завершает игру"
+
+#~ msgid "Clear selected table"
+#~ msgstr "Снять выбор стола"
+
+#~ msgid "Copied"
+#~ msgstr "Скопировано"
+
+#~ msgid "Copy URL"
+#~ msgstr "Скопировать ссылку"
 
 #~ msgid "Enabled"
 #~ msgstr "Включено"
@@ -2895,12 +3015,27 @@ msgstr "якуман!"
 #~ msgid "Event not shown in global list; show?"
 #~ msgstr "Событие скрыто из общего списка; показать?"
 
+#~ msgid "Game for the stream"
+#~ msgstr "Игра для трансляции"
+
 #~ msgid ""
 #~ "If this is set, chombo will not allow players to play one more hand if "
 #~ "time is out and it is final hand of the game"
 #~ msgstr ""
 #~ "Если отмечено, чомбо в последней раздаче после истечения таймера завершит "
 #~ "игру и не позволит сыграть еще одну раздачу"
+
+#~ msgid "Mirror overlay"
+#~ msgstr "Отразить оверлей"
+
+#~ msgid "OBS browser source URL"
+#~ msgstr "Ссылка для браузерного источника OBS"
+
+#~ msgid "Opacity (%)"
+#~ msgstr "Непрозрачность (%)"
+
+#~ msgid "Overlay settings"
+#~ msgstr "Настройки оверлея"
 
 #~ msgid "Player is a regular user. Click to promote to event admin."
 #~ msgstr ""
@@ -2913,6 +3048,9 @@ msgstr "якуман!"
 #~ msgid "Please select penalty amount"
 #~ msgstr "Выберите размер штрафа"
 
+#~ msgid "Preview overlay"
+#~ msgstr "Открыть оверлей"
+
 #~ msgid "Randomize seating by wind"
 #~ msgstr "Перемешать игроков по ветрам за каждым столом"
 
@@ -2922,14 +3060,47 @@ msgstr "якуман!"
 #~ msgid "Really reset timer?"
 #~ msgstr "Действительно сбросить таймер?"
 
+#~ msgid "Refresh tables"
+#~ msgstr "Обновить список столов"
+
+#~ msgid "Remove tile"
+#~ msgstr "Удалить тайл"
+
+#~ msgid "Replace OBS link"
+#~ msgstr "Заменить ссылку OBS"
+
 #~ msgid "Reset the timer to initial value"
 #~ msgstr "Сбросить таймер к начальному значению"
 
 #~ msgid "Reset timer"
 #~ msgstr "Сбросить таймер"
 
+#~ msgid "Result display duration (seconds)"
+#~ msgstr "Длительность показа результата (секунды)"
+
+#~ msgid "Rotation"
+#~ msgstr "Поворот"
+
+#~ msgid "Show dora indicators"
+#~ msgstr "Показывать индикаторы дор"
+
+#~ msgid "Show full scores"
+#~ msgstr "Показывать очки полностью"
+
+#~ msgid "Show last round result"
+#~ msgstr "Показывать результат последней раздачи"
+
+#~ msgid "Show scores relative to starting points"
+#~ msgstr "Показывать очки относительно стартовых"
+
+#~ msgid "Stream settings were changed in another window"
+#~ msgstr "Настройки трансляции изменены в другом окне"
+
 #~ msgid "Tenhou ID"
 #~ msgstr "Tenhou ID"
+
+#~ msgid "The last selected table is no longer available for selection"
+#~ msgstr "Последний выбранный стол больше недоступен для выбора"
 
 #~ msgid ""
 #~ "The points you enter here will be subtracted from player score after uma "
@@ -2941,6 +3112,9 @@ msgstr "якуман!"
 #~ "после применения рангового бонуса (умы) после завершения сессии. "
 #~ "Внимание: штраф может быть применен только во время игры. Если игра уже "
 #~ "завершилась, штраф можно применить только в следующей игре."
+
+#~ msgid "Unable to save stream settings"
+#~ msgstr "Не удалось сохранить настройки трансляции"
 
 #~ msgid "Use separate yakuhai names"
 #~ msgstr "Использовать отдельные названия якухай"

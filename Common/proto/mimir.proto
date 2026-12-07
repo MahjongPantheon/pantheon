@@ -50,6 +50,15 @@ service Mimir {
   rpc FinishEvent(GenericEventPayload) returns (GenericSuccessResponse);
   rpc ToggleListed(GenericEventPayload) returns (GenericSuccessResponse);
   rpc GetTablesState(EventsGetTablesStatePayload) returns (EventsGetTablesStateResponse);
+  rpc GetObservedTables(GenericEventPayload)
+      returns (EventsGetObservedTablesResponse);
+  rpc GetObservedTable(EventsGetObservedTablePayload)
+      returns (EventsGetObservedTableResponse);
+  rpc GetStreamControl(GenericEventPayload) returns (StreamControl);
+  rpc UpdateStreamControl(EventsUpdateStreamControlPayload)
+      returns (StreamControl);
+  rpc GetStreamSnapshot(EventsGetStreamSnapshotPayload)
+      returns (EventsGetStreamSnapshotResponse);
   rpc StartTimer(GenericEventPayload) returns (GenericSuccessResponse);
   rpc RegisterPlayer(EventsRegisterPlayerPayload) returns (GenericSuccessResponse);
   rpc UnregisterPlayer(EventsUnregisterPlayerPayload) returns (GenericSuccessResponse);
@@ -365,6 +374,87 @@ message EventsGetTablesStatePayload {
 
 message EventsGetTablesStateResponse {
   repeated TableState tables = 1;
+}
+
+message StreamPlayer {
+  int32 id = 1;
+  string title = 2;
+  int32 score = 3;
+}
+
+message StreamTable {
+  string session_hash = 1;
+  optional int32 table_index = 2;
+  bool planned = 3;
+  repeated StreamPlayer players = 4;
+}
+
+message EventsGetObservedTablesResponse {
+  repeated StreamTable tables = 1;
+}
+
+message EventsGetObservedTablePayload {
+  int32 event_id = 1;
+  string session_hash = 2;
+}
+
+message StreamTableState {
+  StreamTable table = 1;
+  SessionState state = 2;
+  EventsGetTimerStateResponse timer = 3;
+  SessionStatus status = 4;
+  int32 start_points = 5;
+}
+
+message EventsGetObservedTableResponse {
+  StreamTableState view = 1;
+  repeated RoundState rounds = 2;
+}
+
+message StreamVisualSettings {
+  int32 opacity = 1;
+  int32 rotation = 2;
+  bool mirror = 3;
+  bool score_from_zero = 4;
+  bool full_score = 5;
+  bool dora_indicators = 6;
+  bool show_results = 7;
+  int32 result_timeout_seconds = 8;
+  repeated int32 dora_tiles = 9;
+  repeated int32 riichi_player_ids = 10;
+  bool two_camera_layout = 11;
+  bool force_show_results = 12;
+}
+
+message StreamControl {
+  string read_key = 1;
+  string session_hash = 2;
+  StreamVisualSettings settings = 3;
+  int32 revision = 4;
+  int32 round_id = 5;
+}
+
+message EventsUpdateStreamControlPayload {
+  int32 event_id = 1;
+  string session_hash = 2;
+  StreamVisualSettings settings = 3;
+  int32 expected_revision = 4;
+  bool rotate_key = 5;
+  int32 round_id = 6;
+}
+
+message EventsGetStreamSnapshotPayload {
+  int32 event_id = 1;
+  string read_key = 2;
+}
+
+message EventsGetStreamSnapshotResponse {
+  optional StreamTableState view = 1;
+  StreamVisualSettings settings = 2;
+  optional RoundState last_round = 3;
+  int32 round_id = 4;
+  // Absent when there is no timed result. Zero means the timer has expired.
+  optional int32 result_remaining_ms = 5;
 }
 
 message EventsRegisterPlayerPayload {

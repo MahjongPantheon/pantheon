@@ -39,6 +39,7 @@ import { useI18n } from '../hooks/i18n';
 import { Meta } from '../components/Meta';
 import { EventsGetTablesStateResponse } from 'tsclients/proto/mimir.pb';
 import { IconCheck } from '@tabler/icons-react';
+import { makeRound } from '../helpers/round';
 
 export const TablesState: React.FC<{ params: { eventId: string } }> = ({ params: { eventId } }) => {
   const events = useEvent(eventId);
@@ -153,21 +154,6 @@ export const TablesState: React.FC<{ params: { eventId: string } }> = ({ params:
   );
 };
 
-function makeRound(roundIndex: number, playersCount = 4) {
-  if (roundIndex < 1) {
-    return '?';
-  }
-  if (roundIndex > 3 * playersCount) {
-    return `北${roundIndex - 3 * playersCount}`;
-  }
-  if (roundIndex > 2 * playersCount) {
-    return `西${roundIndex - 2 * playersCount}`;
-  }
-  if (roundIndex > playersCount) {
-    return `南${roundIndex - playersCount}`;
-  }
-  return `東${roundIndex}`;
-}
 const winds = ['東', '南', '西', '北'];
 const colors: MantineColor[] = ['red', 'yellow', 'green', 'blue'];
 function Table({
