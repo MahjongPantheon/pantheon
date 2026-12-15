@@ -1,3 +1,5 @@
+import { eventTypeForPresentation } from '../../../Common/onlineRules';
+import { usePantheonAddon } from '../hooks/pantheonAddon';
 import { globalsCtx } from '../hooks/globals';
 import { authCtx } from '../hooks/auth';
 import { Divider, Group, NavLink, Stack, useMantineColorScheme } from '@mantine/core';
@@ -45,9 +47,11 @@ export const MainMenu = ({
   showLabels,
   testIdScope,
 }: MainMenuProps) => {
+  const addonEnabled = usePantheonAddon();
   const i18n = useI18n();
   const globals = useContext(globalsCtx);
   const auth = useContext(authCtx);
+  const visibleEventType = eventTypeForPresentation(globals.data.type, addonEnabled);
   const { toggleColorScheme } = useMantineColorScheme();
   const isDark = useMantineColorScheme().colorScheme === 'dark';
 
@@ -108,7 +112,7 @@ export const MainMenu = ({
                 title={i18n._pt('Event menu', 'Rating table')}
                 onClick={closeMenu}
               />
-              {globals.data.type === EventType.EVENT_TYPE_TOURNAMENT && (
+              {visibleEventType === EventType.EVENT_TYPE_TOURNAMENT && (
                 <MainMenuLink
                   testId={`sigrun-menu-${testIdScope}-tables-state`}
                   href={`/event/${globals.data.eventId?.join('.')}/tablesState`}
@@ -118,7 +122,10 @@ export const MainMenu = ({
                   onClick={closeMenu}
                 />
               )}
-              {globals.data.type === EventType.EVENT_TYPE_ONLINE && (
+              {(visibleEventType === EventType.EVENT_TYPE_ONLINE ||
+                (addonEnabled &&
+                  (visibleEventType === EventType.EVENT_TYPE_PANTHEON ||
+                    visibleEventType === EventType.EVENT_TYPE_ONLINE_TOURNAMENT))) && (
                 <MainMenuLink
                   testId={`sigrun-menu-${testIdScope}-registered-players`}
                   href={`/event/${globals.data.eventId?.[0]}/playersList`}
@@ -148,7 +155,7 @@ export const MainMenu = ({
                   onClick={closeMenu}
                 />
               )}
-              {globals.data.type === EventType.EVENT_TYPE_TOURNAMENT &&
+              {visibleEventType === EventType.EVENT_TYPE_TOURNAMENT &&
                 globals.data.eventId?.length === 1 && (
                   <MainMenuLink
                     testId={`sigrun-menu-${testIdScope}-timer`}
@@ -159,7 +166,7 @@ export const MainMenu = ({
                     onClick={closeMenu}
                   />
                 )}
-              {globals.data.type === EventType.EVENT_TYPE_ONLINE &&
+              {visibleEventType === EventType.EVENT_TYPE_ONLINE &&
                 globals.data.platformType === PlatformType.PLATFORM_TYPE_TENHOUNET &&
                 globals.data.eventId?.length === 1 &&
                 globals.data.allowManualAddReplay && (

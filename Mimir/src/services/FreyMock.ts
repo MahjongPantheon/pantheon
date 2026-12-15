@@ -81,6 +81,7 @@ export class FreyServiceMock extends FreyService {
   Me(_authMePayload: AuthMePayload): Promise<AuthMeResponse> {
     return Promise.resolve({
       personId: 1,
+      codeAccount: false,
       email: 'test@example.com',
       title: '123',
       tenhouId: '123',

@@ -19,6 +19,49 @@ Frey is a simple authentication service with abilities of personal data storage.
 
 ### Developer information
 
+#### Skadi gem shop
+
+Apply `20261213-online-shop` before deploying the shop client. `GetOnlineShop`
+returns prices, ownership, active items and the existing gem balance.
+`BuyOnlineShopItem` charges five gems for a custom stick, tile back, surface or background;
+owned items and the free defaults are safe to repeat without another charge.
+`SelectOnlineShopItems` replaces one category, validates ownership, requires one
+stick/back/surface and allows zero or more backgrounds. Purchases and selections lock
+the same `online_rating` row used by outfit funding and game rewards. The stable
+catalog is in `Common/shop.ts`; artwork and translated names belong to Skadi.
+Golden cedar is the free tile-back default, including for accounts created before
+that category existed; custom tile-back selection uses the existing shop columns.
+`GetOnlineShop` also provides coin prices for Magic tools: silver/gold tickets
+use the existing 5,000/7,500 prices and one crystal costs 3,000 coins.
+`BuyOnlineMagicTool` returns the current account and familiar collection, and
+shares the existing `online_character_action` receipt ledger. Crystal purchases
+use its `CRYSTAL` product type; no additional migration is needed. The account
+row lock serializes coin spending and gem rewards with every other wallet operation.
+Retries reuse the same request ID, charge once and return current balances.
+`./run test Frey` includes transaction, concurrency, persistence and Twirp checks.
+
+#### Code-phrase accounts
+
+Apply the additive `20261208-code-accounts` and `20261208-code-accounts-index`
+migrations before deploying this feature. `person.code_account` defaults to false
+and has the `person_code_account` index. Offline eligibility queries should filter
+on `code_account = false`; title searches do this by default. Online callers can
+set `include_code_accounts`, and personal-info responses expose the flag.
+
+`RegisterCodeAccount` reserves a unique nickname and returns a code phrase once.
+Only the existing salted password hashes are retained. `AuthorizeCodePhrase`
+uses those same authentication helpers. Guest identities live in Njord's Redis
+store and never create Frey people, wallets or ratings.
+
+Authenticated code-phrase accounts can request full registration. Email confirmation
+at Forseti's `/profile/complete/confirm/:code` updates the same person ID and clears
+the flag, preserving characters and game data. Until confirmation the original
+credentials work; afterwards the phrase and its old authentication token stop
+working. Pending confirmations expire after one hour, are single-use, and are
+replaced by newer requests. Email claims are checked again at confirmation and
+serialized with normal registration and administrative email changes. Existing
+emails are rejected; this flow never links or merges accounts.
+
 #### Test coverage
 
 `./run test Frey` runs Vitest and the external test server with V8 coverage enabled.
@@ -54,6 +97,17 @@ effort and pending samples may be lost on worker shutdown; telemetry failures
 never change the RPC result.
 
 #### Profile lookup memory
+
+Apply the additive `20261129-player-nickname` migration before deploying nickname
+support. `Person.nickname` is separate from the existing profile title and is
+public in profile lookups. Account creation and profile updates accept an optional
+nickname; omitting it during an update preserves the current value. Values are
+trimmed, normalized to NFC, and limited to 12 Unicode code points without control
+characters. A partial unique index enforces uniqueness regardless of case, including
+concurrent claims. Empty values and `NoName` (in any case) clear the nickname;
+online clients display `NoName` for these accounts. Deleting an account clears its
+nickname and frees it for reuse. The profile title retains its existing use for
+event administration and ratings.
 
 Profile queries select the response fields explicitly. The existing per-person Redis
 cache also retains the hash, superadmin flag, and last-login timestamp used by
@@ -97,7 +151,129 @@ still apply. A failure partway through a batch leaves preceding changes in place
 We accept any help with developing, testing and improving our system, so please feel free to create issues or send
 pull requests for missing functionality.
 
+### Common-lobby online ranks
+
+As of the gaming-profile cutover, **Mimir owns current common-lobby rank and RP**.
+Apply `20261129-ratings-to-mimir` before deploying the new Mimir/Njord clients.
+Internal `ClaimGamingAccounts` locks and freezes legacy rank/RP, allowing Mimir
+to initialize a player exactly once while preserving thousandth-point precision.
+Legacy `RecordOnlineSession` rejects new rating changes for claimed players;
+existing receipt retries still work. `RecordGamingCoins` settles coins only using
+the existing idempotent receipt ledger. Identity, wallet, tickets and character
+ownership stay in Frey. `GetOnlineAccount`/`GetOnlineRatings` contain the legacy
+rating snapshot; current clients use Mimir's `GetGamingRatings` instead.
+
+The original rating rules below are now shared in `Common/gaming/rating.ts`.
+
+`GetOnlineRatings` reads persistent ratings; existing and new people default to
+Novice with zero points. `RecordOnlineSession` requires the existing nonempty
+`INTERNAL_QUERY_SECRET` header from Njord and rejects event games and AI IDs.
+Apply migration `20261123-online-ratings` before deploying this API.
+
+Ratings live in PostgreSQL's `online_rating` table, separate from profile caches.
+The integer `points` column stores thousandths of a rating point; API values are
+rating points. All four updates and an immutable session receipt commit in one
+transaction. Session IDs deduplicate retries; conflicting reuse is rejected.
+Rows are locked in person-ID order to serialize simultaneous completions.
+Rank is stored separately because promotion and demotion have different thresholds.
+
+The change is `(final score - starting score + place bonus) / 1000`, using the
+rank before the session's update. Ties follow initial seat order.
+
+| Rank        | Promote at | Demote below | 1st   | 2nd  | 3rd    | 4th    |
+| ----------- | ---------- | ------------ | ----- | ---- | ------ | ------ |
+| Novice      | 100        | Never        | 15000 | 5000 | 0      | -10000 |
+| Rookie      | 450        | Never        | 15000 | 5000 | 0      | -10000 |
+| Advanced    | 900        | At 300       | 15000 | 5000 | -5000  | -15000 |
+| Expert      | 1500       | 600          | 15000 | 5000 | -10000 | -20000 |
+| Master      | 3000       | 1000         | 15000 | 0    | -10000 | -30000 |
+| Grandmaster | —          | 2000         | 15000 | 0    | -15000 | -40000 |
+
+Novice losses are nullified. A Rookie below 300 also keeps their current points
+on a loss; after reaching 300 their floor is 300. Higher ranks cannot fall below 300. Advanced demotes at 300 inclusive; the other demotion boundaries are strict.
+An update crosses every applicable rank threshold, including large changes.
+
+### Common-lobby coins
+
+Outfit funding uses the additive `20261206-outfit-contributions` migration.
+`ContributeOnlineOutfit` permanently assigns a chosen positive amount of gems to
+an owned character. Its wallet row lock and per-player request receipt make
+concurrent requests and lost-response retries safe. Contributions cannot exceed
+the available balance or remaining requirement. Reaching 20 gems automatically
+unlocks and equips the outfit; changing outfits never refunds a contribution.
+Collection responses expose progress for every character, including existing
+unlocks. The older unlock RPC charges only the remaining requirement.
+
+Apply the additive `20261124-online-coins` migration before deploying. The same
+`online_rating` row holds the coin balance (default 3,000) and the last successful
+refill timestamp. PostgreSQL persists both independently of Redis. Settlement
+updates coins and its receipt in one transaction for completed common-lobby sessions
+with at least one registered account. Mimir commits gaming data before asking Frey to settle;
+a failed response is retried. Retries never settle either balance twice.
+
+Pool bot seats carry validated, match-local starting balances. Frey calculates their
+display-only coin changes in the idempotent session receipt, using the same placement
+and score rules, but never creates a person or wallet for them. Real people retain
+normal awards; browser guests retain no balance. Explicit AI practice is excluded.
+
+Coins change by `trunc((final score - starting score) / 100) * 5`, with an extra
+500 for first place, then the resulting balance is clamped to zero.
+`GetOnlineAccount` returns the authenticated player's balance, rank, rating and
+refill availability. `RefillOnlineCoins` grants 1,000 only at zero balance and
+at least 24 hours after the last successful refill. Both require the player's
+normal credentials; callers cannot select another account. Refill and settlement
+share a row lock, preventing concurrent requests from overwriting each other.
+
+Assumptions recorded for review:
+
+- Existing players receive the same initial 3,000 coins as new players.
+- Historical sessions are not replayed for coins; a retry of an old receipt
+  returns its original result without a new award or deduction.
+- Incomplete hundreds of score points are ignored toward zero. Normal Mahjong
+  scores already use whole hundreds.
+- Ties use initial seat order, matching the existing rating standings; exactly
+  one player receives the first-place bonus.
+- A zero balance does not block matchmaking; no entry fee or minimum balance
+  was requested.
+- The first refill is immediately available at zero. The confirmed 24-hour
+  cooldown starts only after a successful refill and persists through games,
+  reloads and Redis restarts.
+
 ### Legend
 
 **Frey** (or Freyr) is a god in Norse mythology associated with sacral kingship and prosperity, with sunshine
 and fair weather. See wikipedia for details :)
+
+### Online character tickets and selection
+
+Apply `20261124-online-ticket-characters` after the coin migration. Every account
+starts with female1 and female2, selects female1, and has zero tickets. Ticket
+counts, owned IDs and the selected ID persist on `online_rating`; purchase/draw
+receipts live in `online_character_action` and cascade with the account.
+
+`BuyOnlineTicket`, `SpendOnlineTicket` and `SelectOnlineCharacter` require normal
+player credentials and operate only on that player. Silver costs 5,000 coins at
+15% challenge chance; gold costs 7,500 at 25%. Server-side cryptographic randomness
+selects uniformly among missing human characters. A hit creates a challenge,
+without granting ownership. Other rolls, including a complete collection, grant
+one gem. Charbot never enters the collection catalog.
+
+Apply `20261208-gacha-challenges` before deploying updated Frey, Njord and Skadi.
+The challenge table links to ticket receipts, permits one unacknowledged challenge
+per person, and binds an accepted challenge to one unique game ID. Declining an
+unstarted offer grants two gems. Only Njord's internal start/finish RPCs can submit
+a game result: strictly outscoring the target unlocks the character; a tie, loss or
+forfeit grants five gems. Ownership changes only on a win, while selected artwork
+stays unchanged. These sessions grant no coins, RP or achievements.
+
+Challenges, receipts and gem rewards share the wallet lock. Repeated start,
+finish, decline and acknowledgement requests cannot grant extra rewards. Pending
+offers and unacknowledged results are returned with the collection after reload.
+Finish or decline and acknowledge the current challenge before rolling again.
+
+Coin operations, settlements and inventory changes serialize on the account row.
+Player-scoped request IDs make purchases/draws safe to retry, including a lost
+success response. Replays return the original draw result and current balances.
+`GetOnlineCharacters` returns the owner's catalog, inventory and ticket offers;
+`GetPlayerCharacters` exposes only public selected IDs using the same bounded
+lookup policy as online ratings. See [review notes](../docs/reviews/skadi-character-collection.md).

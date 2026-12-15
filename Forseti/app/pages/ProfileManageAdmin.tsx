@@ -1,3 +1,4 @@
+import { usePantheonAddon } from '../hooks/pantheonAddon';
 /*  Forseti: personal area & event control panel
  *  Copyright (C) 2023  o.klimenko aka ctizen
  *
@@ -51,9 +52,11 @@ import { FileUploadButton } from '../components/FileUploadButton';
 import { env } from '../env';
 import { authCtx, PrivilegesLevel } from '../hooks/auth';
 import { isRoninIdTaken } from '../helpers/roninIdTaken';
+import { isNicknameTaken } from '../helpers/nicknameTaken';
 
 export const ProfileManageAdmin: React.FC<{ params: { id?: string } }> = ({ params: { id } }) => {
   const { privilegesLevel, isLoggedIn } = useContext(authCtx);
+  const addonEnabled = usePantheonAddon();
   const i18n = useI18n();
   usePageTitle(id ? i18n._t('Update player account') : i18n._t('Register new account'));
   const api = useApi();
@@ -71,6 +74,7 @@ export const ProfileManageAdmin: React.FC<{ params: { id?: string } }> = ({ para
     initialValues: {
       email: '',
       title: '',
+      nickname: '',
       password: '',
       city: '',
       country: '',
@@ -85,11 +89,17 @@ export const ProfileManageAdmin: React.FC<{ params: { id?: string } }> = ({ para
       email: (value: string) =>
         /^\S+@\S+$/.test(value.trim().toLowerCase()) ? null : i18n._t('Invalid email'),
       title: (value: string) => (value.trim().toLowerCase() ? null : i18n._t('Invalid title')),
+      nickname: (value: string) =>
+        addonEnabled && [...value.trim().normalize('NFC')].length > 12
+          ? i18n._t('Nickname cannot be longer than 12 characters')
+          : null,
     },
   });
 
   const showSaveError = (err: unknown, message: string) => {
-    if (isRoninIdTaken(err)) {
+    if (isNicknameTaken(err)) {
+      form.setFieldError('nickname', i18n._t('This nickname is already taken'));
+    } else if (isRoninIdTaken(err)) {
       form.setFieldError('roninId', i18n._t('This Ronin nickname is already taken'));
     } else {
       notifications.show({ color: 'red', message });
@@ -100,6 +110,7 @@ export const ProfileManageAdmin: React.FC<{ params: { id?: string } }> = ({ para
     (values: {
       email: string;
       title: string;
+      nickname: string;
       password: string;
       city: string;
       country: string;
@@ -120,7 +131,8 @@ export const ProfileManageAdmin: React.FC<{ params: { id?: string } }> = ({ para
             values.country.trim(),
             values.phone.trim(),
             values.tenhouId.trim(),
-            values.roninId.trim()
+            values.roninId.trim(),
+            addonEnabled ? values.nickname.trim() : undefined
           )
           .then((resp) => {
             setIsSaving(false);
@@ -155,7 +167,8 @@ export const ProfileManageAdmin: React.FC<{ params: { id?: string } }> = ({ para
             '',
             -1,
             -1,
-            values.roninId.trim()
+            values.roninId.trim(),
+            addonEnabled ? values.nickname.trim() : undefined
           )
           .then((resp) => {
             setIsSaving(false);
@@ -181,7 +194,7 @@ export const ProfileManageAdmin: React.FC<{ params: { id?: string } }> = ({ para
           });
       }
     },
-    [api]
+    [api, addonEnabled]
   );
 
   useEffect(() => {
@@ -198,7 +211,7 @@ export const ProfileManageAdmin: React.FC<{ params: { id?: string } }> = ({ para
 
     if (id) {
       api.getPersonalInfo(parseInt(id, 10)).then((player) => {
-        form.setValues(player);
+        form.setValues({ ...player, nickname: player.nickname ?? '' });
         setPlayerEditId(player.id);
         setIsLoading(false);
       });
@@ -246,6 +259,21 @@ export const ProfileManageAdmin: React.FC<{ params: { id?: string } }> = ({ para
             data-testid='forseti-profile-manage-admin-title'
             {...form.getInputProps('title')}
           />
+          {addonEnabled && (
+            <>
+              <Space h='md' />
+              <TextInput
+                leftSection={<IconIdBadge2 size='1rem' />}
+                label={i18n._t('Pantheon nickname')}
+                description={i18n._t(
+                  'Shown in online games and chat. Up to 12 characters, unique ignoring case. Leave empty to use NoName.'
+                )}
+                placeholder='NoName'
+                data-testid='forseti-profile-manage-admin-nickname'
+                {...form.getInputProps('nickname')}
+              />
+            </>
+          )}
           {!id && (
             <>
               <Space h='md' />

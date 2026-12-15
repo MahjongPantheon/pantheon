@@ -1,3 +1,5 @@
+import { eventTypeForPresentation } from '../../../../Common/onlineRules';
+import { usePantheonAddon } from '../../hooks/pantheonAddon';
 /*  Forseti: personal area & event control panel
  *  Copyright (C) 2023  o.klimenko aka ctizen
  *
@@ -39,6 +41,7 @@ import {
   PlatformType,
   RulesetConfig,
   UmaType,
+  TurnDuration,
   WindShuffleMode,
 } from 'tsclients/proto/atoms.pb';
 import { TopActionButton } from '../../components/TopActionButton';
@@ -55,6 +58,7 @@ export const OwnedEventsEdit: React.FC<{ params: { id?: string; copyId?: string 
 }) => {
   const { isLoggedIn, privilegesLevel, privilegesLoading } = useContext(authCtx);
   const api = useApi();
+  const addonEnabled = usePantheonAddon();
   const i18n = useI18n();
   api.setEventId(0);
   const storage = useStorage();
@@ -97,6 +101,7 @@ export const OwnedEventsEdit: React.FC<{ params: { id?: string; copyId?: string 
         minGames: 0, // local/online
         lobbyId: 0, // online
         allowViewOtherTables: false,
+        spectatorDelaySeconds: 300,
         platformId:
           privilegesLevel === PrivilegesLevel.SUPERADMIN
             ? PlatformType.PLATFORM_TYPE_UNSPECIFIED
@@ -116,6 +121,8 @@ export const OwnedEventsEdit: React.FC<{ params: { id?: string; copyId?: string 
         withAbortives: false,
         allowTripleRonWithAbortives: false,
         withTobi: false,
+        withAkadora: true,
+        turnDuration: TurnDuration.TURN_DURATION_20_5,
         withKazoe: false,
         withKiriageMangan: false,
         withKuitan: false,
@@ -159,10 +166,20 @@ export const OwnedEventsEdit: React.FC<{ params: { id?: string; copyId?: string 
 
     validate: {
       event: {
+        spectatorDelaySeconds: (value) =>
+          value == null || (Number.isInteger(value) && value >= 0 && value <= 900)
+            ? null
+            : i18n._t('Spectator delay must be between 0 and 900 seconds'),
         title: (value) => (value.length > 4 ? null : 'Please use title more than 4 symbols long'),
         timezone: (value) => (value ? null : 'Timezone must be selected'),
       },
       ruleset: {
+        startPoints: (value, values) =>
+          (values.event.type !== EventType.EVENT_TYPE_PANTHEON &&
+            values.event.type !== EventType.EVENT_TYPE_ONLINE_TOURNAMENT) ||
+          (value > 0 && value % 100 === 0)
+            ? null
+            : i18n._t('Starting points must be a positive multiple of 100'),
         goalPoints: (value, values) =>
           isGoalPointsValid(value, values.ruleset)
             ? null
@@ -171,7 +188,14 @@ export const OwnedEventsEdit: React.FC<{ params: { id?: string; copyId?: string 
     },
   });
 
-  const eventType = form.useWatchValue('event.type') ?? EventType.EVENT_TYPE_LOCAL;
+  const eventType = eventTypeForPresentation(
+    form.useWatchValue('event.type') ?? EventType.EVENT_TYPE_LOCAL,
+    addonEnabled
+  );
+
+  useEffect(() => {
+    setActiveTab('basic');
+  }, [eventType]);
 
   useEffect(() => {
     if (!validationAttempt) {
@@ -360,7 +384,10 @@ export const OwnedEventsEdit: React.FC<{ params: { id?: string; copyId?: string 
             </Tabs.Panel>
             <Tabs.Panel value={eventType} data-settings-tab={eventType} pt='xs'>
               <Stack>
-                {eventType === EventType.EVENT_TYPE_ONLINE && (
+                {(eventType === EventType.EVENT_TYPE_ONLINE ||
+                  (addonEnabled &&
+                    (eventType === EventType.EVENT_TYPE_PANTHEON ||
+                      eventType === EventType.EVENT_TYPE_ONLINE_TOURNAMENT))) && (
                   <OnlineSettings form={form} i18n={i18n} />
                 )}
                 {eventType === EventType.EVENT_TYPE_LOCAL && (
@@ -372,10 +399,18 @@ export const OwnedEventsEdit: React.FC<{ params: { id?: string; copyId?: string 
               </Stack>
             </Tabs.Panel>
             <Tabs.Panel value='ruleset_tuning' data-settings-tab='ruleset_tuning' pt='xs'>
-              <RulesetSettings form={form} i18n={i18n} />
+              {(!addonEnabled ||
+                (eventType !== EventType.EVENT_TYPE_PANTHEON &&
+                  eventType !== EventType.EVENT_TYPE_ONLINE_TOURNAMENT)) && (
+                <RulesetSettings form={form} i18n={i18n} />
+              )}
             </Tabs.Panel>
             <Tabs.Panel value='yaku_tuning' data-settings-tab='yaku_tuning' pt='xs'>
-              <YakuSettings form={form} i18n={i18n} />
+              {(!addonEnabled ||
+                (eventType !== EventType.EVENT_TYPE_PANTHEON &&
+                  eventType !== EventType.EVENT_TYPE_ONLINE_TOURNAMENT)) && (
+                <YakuSettings form={form} i18n={i18n} />
+              )}
             </Tabs.Panel>
           </Tabs>
           {!isFinished && (

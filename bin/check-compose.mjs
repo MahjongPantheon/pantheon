@@ -9,6 +9,15 @@ const load = (name) => JSON.parse(read(`${name}.json`));
 const applications =
   'tyr forseti sigrun bragi frey mimir hugin gullveig meili hermod skirnir'.split(' ');
 const infrastructure = 'db redis pgadmin cadvisor dbwatcher grafana dozzle'.split(' ');
+const assertLogRotation = (data, label) => {
+  for (const [name, service] of Object.entries(data.services)) {
+    assert.deepEqual(
+      service.logging,
+      { driver: 'json-file', options: { 'max-size': '10m', 'max-file': '3' } },
+      `${label}: ${name} must bound container logs so PostgreSQL can retain disk space`
+    );
+  }
+};
 const assertRestartPolicies = (data, label) => {
   for (const name of [...applications, ...infrastructure]) {
     assert.equal(
@@ -51,6 +60,7 @@ for (const mode of ['dev', 'source', 'image']) {
   for (const arch of ['amd64', 'arm64']) {
     const data = load(`${mode}-${arch}`);
     assert.equal(data.name, 'pantheon');
+    assertLogRotation(data, `${mode}-${arch}`);
     if (mode !== 'dev') assertRestartPolicies(data, `${mode}-${arch}`);
     for (const [name, port] of Object.entries(ports)) {
       assert.ok(

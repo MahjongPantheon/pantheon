@@ -19,6 +19,7 @@ import { pendingRpc } from '../../../Common/pendingRpc';
 import { v4 } from 'uuid';
 import {
   AddExtraTime,
+  AddPantheonTournamentBots,
   AddPenalty,
   AddRefereeNote,
   CancelGame,
@@ -69,8 +70,12 @@ import {
 import {
   AddRuleForPerson,
   ApproveRegistration,
+  RequestAccountUpgrade,
+  ApproveAccountUpgrade,
   ApproveResetPassword,
   Authorize,
+  AuthorizeCodePhrase,
+  RegisterCodeAccount,
   ChangePassword,
   CreateAccount,
   DeleteRuleForPerson,
@@ -184,6 +189,10 @@ export class ApiService {
     );
   }
 
+  addTournamentBots(eventId: number) {
+    return AddPantheonTournamentBots({ eventId }, this._clientConfMimir).then((r) => r.success);
+  }
+
   getTablesState(eventId: number) {
     this._analytics?.track(Analytics.LOAD_STARTED, { method: 'GetTablesState' });
     return GetTablesState({ eventId, omitLastRound: false }, this._clientConfMimir).then(
@@ -210,6 +219,14 @@ export class ApiService {
     return Authorize({ email, password }, this._clientConfFrey);
   }
 
+  authorizeCodePhrase(passphrase: string) {
+    return AuthorizeCodePhrase({ passphrase }, this._clientConfFrey);
+  }
+
+  registerCodeAccount(username: string) {
+    return RegisterCodeAccount({ username }, this._clientConfFrey);
+  }
+
   requestRegistration(email: string, title: string, password: string) {
     this._analytics?.track(Analytics.LOAD_STARTED, { method: 'RequestRegistration' });
     return RequestRegistration({ email, title, password }, this._clientConfFrey);
@@ -218,6 +235,14 @@ export class ApiService {
   confirmRegistration(code: string) {
     this._analytics?.track(Analytics.LOAD_STARTED, { method: 'ApproveRegistration' });
     return ApproveRegistration({ approvalCode: code }, this._clientConfFrey);
+  }
+
+  requestAccountUpgrade(email: string, title: string, password: string) {
+    return RequestAccountUpgrade({ email, title, password }, this._clientConfFrey);
+  }
+
+  confirmAccountUpgrade(code: string) {
+    return ApproveAccountUpgrade({ approvalCode: code }, this._clientConfFrey);
   }
 
   requestPasswordRecovery(email: string) {
@@ -276,7 +301,8 @@ export class ApiService {
     msNickname: string,
     msFriendId: number,
     msAccountId: number,
-    roninId: string
+    roninId: string,
+    nickname?: string
   ) {
     this._analytics?.track(Analytics.LOAD_STARTED, { method: 'UpdatePersonalInfo' });
     return UpdatePersonalInfo(
@@ -294,6 +320,7 @@ export class ApiService {
         msFriendId,
         msAccountId,
         roninId,
+        nickname,
       },
       this._clientConfFrey
     ).then((resp) => resp.success);
@@ -474,9 +501,12 @@ export class ApiService {
     return UnregisterPlayer({ eventId, playerId }, this._clientConfMimir).then((r) => r.success);
   }
 
-  findByTitle(query: string) {
+  findByTitle(query: string, includeCodeAccounts = false) {
     this._analytics?.track(Analytics.LOAD_STARTED, { method: 'FindByTitle' });
-    return FindByTitle({ query }, this._clientConfFrey).then((r) => r.people);
+    return FindByTitle(
+      { query, ...(includeCodeAccounts ? { includeCodeAccounts: true } : {}) },
+      this._clientConfFrey
+    ).then((r) => r.people);
   }
 
   addEventAdmin(playerId: number, eventId: number) {
@@ -721,11 +751,12 @@ export class ApiService {
     country: string,
     phone: string,
     tenhouId: string,
-    roninId: string
+    roninId: string,
+    nickname?: string
   ) {
     this._analytics?.track(Analytics.LOAD_STARTED, { method: 'CreateAccount' });
     return CreateAccount(
-      { email, title, password, city, country, phone, tenhouId, roninId },
+      { email, title, password, city, country, phone, tenhouId, roninId, nickname },
       this._clientConfFrey
     ).then((r) => r.personId);
   }

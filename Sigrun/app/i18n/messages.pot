@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 19:39+0100\n"
+"POT-Creation-Date: 2026-12-15 02:44+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -43,8 +43,8 @@ msgid "Description"
 msgstr ""
 
 #: app/components/AppFooter.tsx:63:22
-#: app/pages/EventRulesOverview/index.tsx:67:44
-#: app/pages/EventRulesOverview/index.tsx:74:35
+#: app/pages/EventRulesOverview/index.tsx:69:44
+#: app/pages/EventRulesOverview/index.tsx:76:35
 msgid "Rules overview"
 msgstr ""
 
@@ -87,15 +87,23 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
-#: app/components/EventTypeIcon.tsx:41:18
+#: app/components/EventTypeIcon.tsx:43:18
 msgid "Local rating"
 msgstr ""
 
-#: app/components/EventTypeIcon.tsx:54:18
+#: app/components/EventTypeIcon.tsx:56:18
 msgid "Tournament"
 msgstr ""
 
-#: app/components/EventTypeIcon.tsx:67:18
+#: app/components/EventTypeIcon.tsx:77:19
+msgid "Online tournament"
+msgstr ""
+
+#: app/components/EventTypeIcon.tsx:78:19
+msgid "Pantheon online game"
+msgstr ""
+
+#: app/components/EventTypeIcon.tsx:79:17
 msgid "Online event"
 msgstr ""
 
@@ -136,116 +144,116 @@ msgstr ""
 msgid "Hands value"
 msgstr ""
 
-#: app/components/MainMenu.tsx:64:37
+#: app/components/MainMenu.tsx:66:37
 msgid "Current event"
 msgstr ""
 
-#: app/components/MainMenu.tsx:74:40
-#: app/components/MainMenu.tsx:75:28
+#: app/components/MainMenu.tsx:76:40
+#: app/components/MainMenu.tsx:77:28
 msgid "Event admin panel"
 msgstr ""
 
-#: app/components/MainMenu.tsx:83:36
-#: app/components/MainMenu.tsx:84:24
+#: app/components/MainMenu.tsx:85:36
+#: app/components/MainMenu.tsx:86:24
 msgctxt "Event menu"
 msgid "Description"
 msgstr ""
 
-#: app/components/MainMenu.tsx:91:36
-#: app/components/MainMenu.tsx:92:24
+#: app/components/MainMenu.tsx:93:36
+#: app/components/MainMenu.tsx:94:24
 msgctxt "Event menu"
 msgid "Rules overview"
 msgstr ""
 
-#: app/components/MainMenu.tsx:99:36
-#: app/components/MainMenu.tsx:100:24
+#: app/components/MainMenu.tsx:101:36
+#: app/components/MainMenu.tsx:102:24
 msgctxt "Event menu"
 msgid "Recent games"
 msgstr ""
 
-#: app/components/MainMenu.tsx:107:36
-#: app/components/MainMenu.tsx:108:24
+#: app/components/MainMenu.tsx:109:36
+#: app/components/MainMenu.tsx:110:24
 msgctxt "Event menu"
 msgid "Rating table"
 msgstr ""
 
-#: app/components/MainMenu.tsx:116:38
-#: app/components/MainMenu.tsx:117:26
+#: app/components/MainMenu.tsx:118:38
+#: app/components/MainMenu.tsx:119:26
 msgctxt "Event menu"
 msgid "Tables state"
 msgstr ""
 
-#: app/components/MainMenu.tsx:126:38
+#: app/components/MainMenu.tsx:131:38
 msgctxt "Event menu"
 msgid "Registered players"
 msgstr ""
 
-#: app/components/MainMenu.tsx:127:26
+#: app/components/MainMenu.tsx:132:26
 msgctxt "Event menu"
 msgid "Players registered to event"
 msgstr ""
 
-#: app/components/MainMenu.tsx:136:38
-#: app/components/MainMenu.tsx:137:26
+#: app/components/MainMenu.tsx:141:38
+#: app/components/MainMenu.tsx:142:26
 msgctxt "Event menu"
 msgid "Achievements"
 msgstr ""
 
-#: app/components/MainMenu.tsx:146:38
-#: app/components/MainMenu.tsx:147:26
+#: app/components/MainMenu.tsx:151:38
+#: app/components/MainMenu.tsx:152:26
 msgctxt "Event menu"
 msgid "Series rating"
 msgstr ""
 
-#: app/components/MainMenu.tsx:157:40
-#: app/components/MainMenu.tsx:158:28
+#: app/components/MainMenu.tsx:162:40
+#: app/components/MainMenu.tsx:163:28
 msgctxt "Event menu"
 msgid "Timer & seating"
 msgstr ""
 
-#: app/components/MainMenu.tsx:178:33
+#: app/components/MainMenu.tsx:183:33
 msgid "Common actions"
 msgstr ""
 
-#: app/components/MainMenu.tsx:185:32
-#: app/components/MainMenu.tsx:186:20
+#: app/components/MainMenu.tsx:190:32
+#: app/components/MainMenu.tsx:191:20
 msgid "To events list"
 msgstr ""
 
-#: app/components/MainMenu.tsx:195:34
-#: app/components/MainMenu.tsx:196:22
+#: app/components/MainMenu.tsx:200:34
+#: app/components/MainMenu.tsx:201:22
 msgid "Edit my profile"
 msgstr ""
 
-#: app/components/MainMenu.tsx:206:34
-#: app/components/MainMenu.tsx:207:22
+#: app/components/MainMenu.tsx:211:34
+#: app/components/MainMenu.tsx:212:22
 msgid "Sign in"
 msgstr ""
 
-#: app/components/MainMenu.tsx:217:34
-#: app/components/MainMenu.tsx:218:22
+#: app/components/MainMenu.tsx:222:34
+#: app/components/MainMenu.tsx:223:22
 msgid "Sign up"
 msgstr ""
 
-#: app/components/MainMenu.tsx:227:32
-#: app/components/MainMenu.tsx:228:20
+#: app/components/MainMenu.tsx:232:32
+#: app/components/MainMenu.tsx:233:20
 msgid "Open assistant"
 msgstr ""
 
-#: app/components/MainMenu.tsx:243:33
-#: app/components/MainMenu.tsx:244:20
+#: app/components/MainMenu.tsx:248:33
+#: app/components/MainMenu.tsx:249:20
 #: app/services/i18n.be.test.ts:35:12
 #: app/services/i18n.selection.test.ts:23:10
 msgid "Language"
 msgstr ""
 
-#: app/components/MainMenu.tsx:318:33
-#: app/components/MainMenu.tsx:319:20
+#: app/components/MainMenu.tsx:323:33
+#: app/components/MainMenu.tsx:324:20
 msgid "Toggle dimmed colors"
 msgstr ""
 
-#: app/components/MainMenu.tsx:329:33
-#: app/components/MainMenu.tsx:330:20
+#: app/components/MainMenu.tsx:334:33
+#: app/components/MainMenu.tsx:335:20
 msgid "Toggle color scheme"
 msgstr ""
 
@@ -965,6 +973,7 @@ msgid "Given for collecting a yakuman during tournament."
 msgstr ""
 
 #: app/pages/Achievements.tsx:356:36
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:51:16
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:194:16
 msgid "Kazoe yakuman"
 msgstr ""
@@ -1196,101 +1205,179 @@ msgstr ""
 msgid "Riichi mahjong events list"
 msgstr ""
 
-#: app/pages/EventRulesOverview/index.tsx:56:12
+#: app/pages/EventRulesOverview/index.tsx:58:12
 msgid "Ruleset details page is not available for aggregated events"
 msgstr ""
 
-#: app/pages/EventRulesOverview/index.tsx:68:24
+#: app/pages/EventRulesOverview/index.tsx:70:24
 msgid "Rules overview for the event \"%1\" provided by Mahjong Pantheon"
 msgstr ""
 
 #: app/pages/EventRulesOverview/LocalSettings.tsx:36:16
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:98:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:106:16
 msgid "Series length"
 msgstr ""
 
 #: app/pages/EventRulesOverview/LocalSettings.tsx:37:22
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:99:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:107:22
 msgid "Count of session in game series. Set to 0 to disable series functionality."
 msgstr ""
 
 #: app/pages/EventRulesOverview/LocalSettings.tsx:46:16
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:108:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:116:16
 msgid "Minimal games count"
 msgstr ""
 
 #: app/pages/EventRulesOverview/LocalSettings.tsx:47:22
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:109:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:117:22
 msgid "Minimal count of games the player should play to get into the rating table."
 msgstr ""
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:41:10
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:47:10
 msgid "Please note: you should set up the rating accordingly to tournament settings in game platform, otherwise expect errors on replay submit!"
 msgstr ""
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:47:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:53:16
 msgid "Event platform"
 msgstr ""
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:48:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:54:22
 msgid "External gaming platform for the tournament"
 msgstr ""
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:56:19
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:64:21
 msgid "Not selected"
 msgstr ""
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:59:33
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:67:33
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:78:24
 msgid "Team tournament"
 msgstr ""
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:62:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:70:16
 msgid "Allow adding of replays manually"
 msgstr ""
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:63:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:71:22
 msgid "If checked, any player participating in event will be able to add new replays through user interface. Disable this if you have any external tool which adds replays automatically."
 msgstr ""
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:70:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:78:16
 msgid "Lobby ID"
 msgstr ""
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:78:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:86:16
 msgid "Game expiration time (in hours)"
 msgstr ""
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:79:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:87:22
 msgid "Interval of time when played online game is still considered valid and can be added to the rating. Set to 0 to disable expiration."
 msgstr ""
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:88:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:96:16
 msgid "Chips value"
 msgstr ""
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:89:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:97:22
 msgid "Amount of points given for each chip. Chips should be set up in tournament settings in Tenhou.net. Set to 0 to disable chips."
 msgstr ""
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:118:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:126:16
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:120:16
 msgid "Fixed score applied to replacement player"
 msgstr ""
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:119:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:127:22
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:121:22
 msgid "Fixed amount of result score applied for each replacement player regardless of session results."
 msgstr ""
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:128:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:136:16
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:130:16
 msgid "Fixed uma for replacement player"
 msgstr ""
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:129:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:137:22
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:131:22
 msgid "Fixed amount of rank penalty applied for each replacement player regardless of session results."
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:15:16
+#: app/pages/EventRulesOverview/RulesetSettings.tsx:52:16
+msgid "Initial points"
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:21:16
+#: app/pages/EventRulesOverview/RulesetSettings.tsx:93:16
+msgid "Tonpuusen"
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:22:22
+msgid "Play East 1 to East 4 only."
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:27:16
+#: app/pages/EventRulesOverview/RulesetSettings.tsx:99:16
+msgid "Agariyame"
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:28:22
+msgid "End the session when the final dealer wins or is tenpai after a draw and is the sole score leader."
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:35:16
+msgid "Bankruptcy"
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:36:22
+msgid "End the session below zero points. Riichi requires at least 1,000 points."
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:43:16
+#: app/pages/EventRulesOverview/RulesetSettings.tsx:140:16
+msgid "Atamahane"
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:44:22
+msgid "Only the closest winner after the discarder in turn order receives a ron win."
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:52:22
+msgid "Count 13 or more han as yakuman; otherwise cap hands at sanbaiman."
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:57:16
+#: app/pages/EventRulesOverview/RulesetSettings.tsx:200:16
+msgid "Kiriage mangan"
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:58:22
+msgid "Round 4 han 30 fu and 3 han 60 fu up to mangan."
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:63:16
+#: app/pages/EventRulesOverview/YakuSettings.tsx:41:16
+msgid "Kuitan"
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:64:22
+msgid "Allow tanyao on open hands."
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:69:16
+msgid "Akadora"
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:70:22
+msgid "Use one red five in each suit."
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:75:16
+msgid "Turn duration"
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:76:22
+msgid "Reserve seconds per round + seconds per decision. The reserve resets each round."
 msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:44:16
@@ -1299,10 +1386,6 @@ msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:45:22
 msgid "Score given to all players in the beginning of the rating"
-msgstr ""
-
-#: app/pages/EventRulesOverview/RulesetSettings.tsx:52:16
-msgid "Initial points"
 msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:53:22
@@ -1338,16 +1421,8 @@ msgstr ""
 msgid "Game duration"
 msgstr ""
 
-#: app/pages/EventRulesOverview/RulesetSettings.tsx:93:16
-msgid "Tonpuusen"
-msgstr ""
-
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:94:22
 msgid "Play only east rounds"
-msgstr ""
-
-#: app/pages/EventRulesOverview/RulesetSettings.tsx:99:16
-msgid "Agariyame"
 msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:100:22
@@ -1388,10 +1463,6 @@ msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:138:25
 msgid "Round outcomes"
-msgstr ""
-
-#: app/pages/EventRulesOverview/RulesetSettings.tsx:140:16
-msgid "Atamahane"
 msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:141:22
@@ -1460,10 +1531,6 @@ msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:195:22
 msgid "13+ han hands are considered yakuman, not sanbaiman."
-msgstr ""
-
-#: app/pages/EventRulesOverview/RulesetSettings.tsx:200:16
-msgid "Kiriage mangan"
 msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:201:22
@@ -1538,23 +1605,23 @@ msgstr ""
 msgid "Amount of penalty applied to those who didn't win once in game."
 msgstr ""
 
-#: app/pages/EventRulesOverview/TabsList.tsx:43:10
+#: app/pages/EventRulesOverview/TabsList.tsx:48:12
 msgid "Ruleset details"
 msgstr ""
 
-#: app/pages/EventRulesOverview/TabsList.tsx:51:12
+#: app/pages/EventRulesOverview/TabsList.tsx:57:12
 msgid "Local event settings"
 msgstr ""
 
-#: app/pages/EventRulesOverview/TabsList.tsx:60:12
+#: app/pages/EventRulesOverview/TabsList.tsx:66:12
 msgid "Tournament settings"
 msgstr ""
 
-#: app/pages/EventRulesOverview/TabsList.tsx:69:12
+#: app/pages/EventRulesOverview/TabsList.tsx:78:12
 msgid "Online event settings"
 msgstr ""
 
-#: app/pages/EventRulesOverview/TabsList.tsx:77:10
+#: app/pages/EventRulesOverview/TabsList.tsx:89:12
 msgid "Yaku settings"
 msgstr ""
 
@@ -1692,10 +1759,6 @@ msgstr ""
 
 #: app/pages/EventRulesOverview/UmaSelect.tsx:154:20
 msgid "Otherwise"
-msgstr ""
-
-#: app/pages/EventRulesOverview/YakuSettings.tsx:41:16
-msgid "Kuitan"
 msgstr ""
 
 #: app/pages/EventRulesOverview/YakuSettings.tsx:42:22

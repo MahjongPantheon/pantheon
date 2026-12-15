@@ -1,0 +1,90 @@
+import { riichiSticks, tileBackIds } from './cosmetics';
+
+/** Stable product IDs and gem prices; artwork and translated names belong to Skadi. */
+export const backgroundIds = [
+  'a-moon-small-enough-to-hold',
+  'above-the-cloudline',
+  'after-the-town-falls-asleep',
+  'an-encore-in-the-ginkgo-grove',
+  'before-the-break',
+  'before-the-lilies-close',
+  'breakfast-at-the-glaziers',
+  'dont-turn-it-yet',
+  'knees-above-the-sill',
+  'last-chair-up',
+  'late-tea-by-the-glass',
+  'laundry-weather',
+  'lemon-on-the-house',
+  'listen-after-the-bell',
+  'midnight-in-the-fountain',
+  'moths-at-the-window',
+  'no-seat-like-the-front',
+  'one-for-the-album',
+  'one-more-stop-for-tea',
+  'one-more-take',
+  'one-step-onto-the-quay',
+  'rain-after-the-last-curtain',
+  'rain-on-the-downbeat',
+  'rain-over-the-ferry-market',
+  'storm-in-a-teacup',
+  'sunday-by-the-inland-sea',
+  'the-apple-in-the-way',
+  'the-bamboo-rehearsal',
+  'the-brass-fish',
+  'the-bridge-over-lilies',
+  'the-door-that-listens',
+  'the-dragons-midnight-visit',
+  'the-fifth-sparrow',
+  'the-first-crack',
+  'the-first-glide',
+  'the-lantern-fleet',
+  'the-last-local',
+  'the-last-look-back',
+  'the-last-pear',
+  'the-loose-thread',
+  'the-moon-delivery',
+  'the-noodle-carriers',
+  'the-plum-swing',
+  'the-precious-cargo',
+  'the-red-balloon-follows',
+  'the-second-sunset',
+  'the-steps-before-breakfast',
+  'the-stone-lions-secret',
+  'the-umbrella-exchange',
+  'the-watching-tile',
+  'the-whistle-test',
+  'the-wind-up-waltz',
+  'thunder-on-cue',
+  'twist-at-little-sparrow',
+  'waiting-with-a-leaf',
+  'when-the-curtain-sticks',
+  'where-the-chart-runs-out',
+  'white-on-white',
+  'wind-on-the-orchard-bank',
+  'winter-wait',
+] as const;
+export const shopKinds = ['riichiStick', 'tileBack', 'background', 'tableSurface'] as const;
+export type ShopKind = (typeof shopKinds)[number];
+export const shopTabs = [...shopKinds, 'magicTools'] as const;
+export type ShopTab = (typeof shopTabs)[number];
+export const magicToolIds = ['silverTicket', 'goldTicket', 'crystal'] as const;
+export type MagicToolId = (typeof magicToolIds)[number];
+export const shopItems = [
+  ...riichiSticks.map((id) => ({
+    id: 'stick:' + id,
+    kind: 'riichiStick' as const,
+    price: id === 'classic' ? 0 : 5,
+  })),
+  ...tileBackIds.map((id) => ({
+    id: 'back:' + id,
+    kind: 'tileBack' as const,
+    price: id === 'cedar' ? 0 : 5,
+  })),
+  ...backgroundIds.map((id) => ({ id: 'background:' + id, kind: 'background' as const, price: 5 })),
+  ...['1', '2', '3', '4', '5', '6'].map((id) => ({
+    id: 'surface:' + id,
+    kind: 'tableSurface' as const,
+    price: id === '1' ? 0 : 5,
+  })),
+];
+export const defaultShopItems = ['stick:classic', 'surface:1', 'back:cedar'];

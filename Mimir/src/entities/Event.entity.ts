@@ -1,4 +1,5 @@
-import { Embedded, Entity, Index, PrimaryKey, Property } from '@mikro-orm/decorators/legacy';
+import { Check, Embedded, Entity, Index, PrimaryKey, Property } from '@mikro-orm/decorators/legacy';
+import { OptionalProps } from '@mikro-orm/postgresql';
 
 import { RulesetEntity } from './Ruleset.entity.js';
 import { PlatformType, TournamentGamesStatus, WindShuffleMode } from 'tsclients/proto/atoms.pb.js';
@@ -8,6 +9,7 @@ import { PlatformType, TournamentGamesStatus, WindShuffleMode } from 'tsclients/
 @Index({ properties: ['lobbyId'] })
 @Index({ properties: ['title'] })
 export class EventEntity {
+  [OptionalProps]?: 'spectatorDelaySeconds';
   @PrimaryKey()
   id!: number;
 
@@ -80,6 +82,13 @@ export class EventEntity {
     nullable: true,
   })
   lobbyId?: number;
+
+  @Property({ fieldName: 'spectator_delay_seconds', type: 'integer', default: 300 })
+  @Check({
+    name: 'event_spectator_delay_range',
+    expression: '(spectator_delay_seconds >= 0) AND (spectator_delay_seconds <= 900)',
+  })
+  spectatorDelaySeconds = 300;
 
   @Embedded({
     entity: () => RulesetEntity,

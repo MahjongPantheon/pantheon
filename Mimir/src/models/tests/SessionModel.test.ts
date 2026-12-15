@@ -70,6 +70,22 @@ describe('Session previews and finalization', () => {
     repo.em.clear();
   });
 
+  it('rejects manual round recording into a seated online tournament game', async () => {
+    const { event, session, saved } = makeSession(EndingPolicy.ENDING_POLICY_EP_UNSPECIFIED);
+    event.isOnline = 1;
+    event.syncStart = 1;
+    vi.spyOn(model, 'findByRepresentationalHash').mockResolvedValue([session]);
+    vi.spyOn(Model.getModel(repo, IdempotencyModel), 'execute').mockImplementation(
+      async (_scope, _method, _key, _request, action) => action()
+    );
+    const persist = vi.spyOn(repo.em, 'persist');
+    await expect(
+      model.addRound(session.representationalHash, roundFixtures[0][1], session.nextRoundToken)
+    ).rejects.toThrow('recorded by Njord');
+    expect(session.intermediateResults).toBe(saved);
+    expect(persist).not.toHaveBeenCalled();
+  });
+
   it.each(policies)(
     'rejects unaffordable riichi in previews and new rounds (policy=%s)',
     async (policy) => {

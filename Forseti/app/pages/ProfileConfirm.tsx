@@ -25,7 +25,10 @@ import { useI18n } from '../hooks/i18n';
 import { useEffect, useState } from 'react';
 import { I18nService } from '../services/i18n';
 
-export const ProfileConfirm: React.FC<{ params: { code: string } }> = ({ params: { code } }) => {
+export const ProfileConfirm: React.FC<{ params: { code: string }; upgrade?: boolean }> = ({
+  params: { code },
+  upgrade = false,
+}) => {
   const api = useApi();
   const i18n = useI18n();
   const [isLoading, setIsLoading] = useState(true);
@@ -35,8 +38,10 @@ export const ProfileConfirm: React.FC<{ params: { code: string } }> = ({ params:
 
   useEffect(() => {
     setIsLoading(true);
-    api
-      .confirmRegistration(code)
+    const confirm = upgrade
+      ? api.confirmAccountUpgrade.bind(api)
+      : api.confirmRegistration.bind(api);
+    confirm(code)
       .then((resp) => {
         if (resp.personId) {
           setIsSuccess(true);
@@ -53,12 +58,12 @@ export const ProfileConfirm: React.FC<{ params: { code: string } }> = ({ params:
   return (
     <Container>
       <LoadingOverlay visible={isLoading} overlayProps={{ opacity: 1 }} />
-      {isSuccess ? <SuccessAlert i18n={i18n} /> : <ErrorAlert i18n={i18n} />}
+      {isSuccess ? <SuccessAlert i18n={i18n} /> : <ErrorAlert i18n={i18n} upgrade={upgrade} />}
     </Container>
   );
 };
 
-function ErrorAlert({ i18n }: { i18n: I18nService }) {
+function ErrorAlert({ i18n, upgrade }: { i18n: I18nService; upgrade: boolean }) {
   return (
     <>
       <Alert
@@ -72,9 +77,9 @@ function ErrorAlert({ i18n }: { i18n: I18nService }) {
       </Alert>
       <Space h='xl' />
       <Group justify='flex-end'>
-        <Link to='/profile/signup'>
+        <Link to={upgrade ? '/profile/complete' : '/profile/signup'}>
           <Button data-testid='forseti-confirm-go-to-signup' variant='filled'>
-            {i18n._t('Go to Signup page')}
+            {upgrade ? i18n._t('Complete registration') : i18n._t('Go to Signup page')}
           </Button>
         </Link>
       </Group>

@@ -29,6 +29,20 @@ import { ApiProvider } from './hooks/api';
 import { AnalyticsProvider } from './hooks/analytics';
 import { I18nProvider } from './hooks/i18n';
 import { registerFrontErrorHandler } from './helpers/logFrontError';
+import { EmbeddedLogin } from './pages/EmbeddedLogin';
+import { embeddedLoginPath } from '../../Common/embeddedLogin';
+import { usePantheonAddon } from './hooks/pantheonAddon';
+
+const Content = () => {
+  const addonEnabled = usePantheonAddon();
+  return addonEnabled && window.location.pathname === embeddedLoginPath ? (
+    <EmbeddedLogin />
+  ) : (
+    <Layout>
+      <App />
+    </Layout>
+  );
+};
 registerFrontErrorHandler();
 const root = createRoot(document.getElementById('forseti-root')!);
 window.addEventListener('DOMContentLoaded', () => {
@@ -39,9 +53,7 @@ window.addEventListener('DOMContentLoaded', () => {
           <I18nProvider>
             <AnalyticsProvider>
               <ApiProvider>
-                <Layout>
-                  <App />
-                </Layout>
+                <Content />
               </ApiProvider>
             </AnalyticsProvider>
           </I18nProvider>

@@ -60,6 +60,7 @@ const players = [1, 2, 3].map((id) =>
 );
 
 beforeEach(() => {
+  vi.stubEnv('VITE_ENABLE_PANTHEON_ADDON', 'true');
   vi.resetAllMocks();
   api.updateSeatingFlag.mockResolvedValue(true);
   api.unregisterPlayer.mockResolvedValue(true);
@@ -69,6 +70,7 @@ beforeEach(() => {
   root = createRoot(container);
 });
 afterEach(() => {
+  vi.unstubAllEnvs();
   act(() => root.unmount());
   container.remove();
 });
@@ -86,7 +88,7 @@ async function render(
             eventId={42}
             players={players}
             setPlayers={setPlayers}
-            config={GameConfig.initialize({ syncStart: true, isOnline: true })}
+            config={GameConfig.initialize({ syncStart: true, isOnline: false })}
             event={Event.initialize({ type: EventType.EVENT_TYPE_TOURNAMENT })}
             tables={[]}
             {...props}
@@ -160,6 +162,7 @@ it.each([false, true])('sets a replacement only after API success (%s)', async (
 });
 it('shows Ronin nicknames instead of Tenhou nicknames for a Ronin event', async () => {
   await render({
+    config: GameConfig.initialize({ syncStart: false, isOnline: true }),
     players: players.map((p) => ({ ...p, roninId: `ronin${p.id}` })),
     event: Event.initialize({
       type: EventType.EVENT_TYPE_ONLINE,
@@ -239,3 +242,29 @@ it('disables seating changes while a session is in progress', async () => {
       .disabled
   ).toBe(true);
 });
+
+it.each([false, true])(
+  'sets a smart bot replacement without opening a player selector (%s)',
+  async (success) => {
+    api.updatePlayerReplacement.mockResolvedValue(success);
+    await render({
+      config: GameConfig.initialize({ syncStart: true, isOnline: true }),
+      event: Event.initialize({ type: EventType.EVENT_TYPE_ONLINE_TOURNAMENT }),
+    });
+    await click('replace-2');
+    expect(api.updatePlayerReplacement).toHaveBeenCalledWith(2, 42, -2);
+    expect(
+      document.querySelector('[data-testid="forseti-players-replacement-selector"]')
+    ).toBeNull();
+    if (success)
+      expect(setPlayers).toHaveBeenCalledWith([
+        players[0],
+        {
+          ...players[1],
+          replacedBy: { id: -2, title: 'Smart bot', hasAvatar: false, lastUpdate: '' },
+        },
+        players[2],
+      ]);
+    else expect(setPlayers).not.toHaveBeenCalled();
+  }
+);

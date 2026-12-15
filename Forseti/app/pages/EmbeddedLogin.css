@@ -1,0 +1,150 @@
+@font-face {
+  font-family: 'Embedded Alice';
+  src: url('../assets/alice.woff2') format('woff2');
+  font-display: swap;
+}
+html.embedded-login,
+body.embedded-login,
+body.embedded-login #forseti-root {
+  margin: 0;
+  background: transparent;
+  color-scheme: dark;
+}
+.embeddedAuth {
+  width: 100%;
+  color: #f2edf7;
+  font:
+    20px/1.4 'Embedded Alice',
+    'IBM Plex Sans',
+    serif;
+}
+.embeddedAuth * {
+  box-sizing: border-box;
+  font: inherit;
+}
+.embeddedAuth-tabs {
+  display: flex;
+  align-items: flex-end;
+  height: 48px;
+}
+.embeddedAuth button {
+  position: relative;
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 1px solid #89729f;
+  background: #3c294a;
+  color: #f2edf7;
+  cursor: pointer;
+}
+.embeddedAuth-tabs button {
+  flex: 1;
+  height: 45px;
+  min-height: 45px;
+  padding: 4px 12px;
+  font-size: 16px;
+  border-color: #65546f;
+  background: #1c1724;
+}
+.embeddedAuth-tabs button[aria-selected='true'] {
+  z-index: 1;
+  height: 48px;
+  border-color: #89729f;
+  border-bottom-color: #241d2e;
+  background: #241d2e;
+  color: #f1d39b;
+}
+.embeddedAuth-panel {
+  position: relative;
+  margin-top: -1px;
+  padding: 16px;
+  background: #241d2e;
+  border: 1px solid #89729f;
+}
+.embeddedAuth-fields {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.embeddedAuth p {
+  margin: 0;
+}
+.embeddedAuth input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 8px 16px;
+  border: 1px solid #89729f;
+  border-radius: 0;
+  background: #1c1724;
+  color: #f2edf7;
+}
+.embeddedAuth button:not([role='tab']) {
+  justify-self: end;
+  width: fit-content;
+  max-width: 100%;
+}
+.embeddedAuth input::placeholder {
+  color: #b2a5c1;
+  opacity: 1;
+}
+.embeddedAuth button:hover:not(:disabled):not([role='tab']) {
+  background: #50375f;
+}
+.embeddedAuth input:focus-visible,
+.embeddedAuth button:focus-visible {
+  outline: 2px solid #f1d39b;
+  outline-offset: -2px;
+}
+.embeddedAuth button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.embeddedAuth-guest {
+  display: block;
+  margin-top: 44px;
+  margin-left: auto;
+}
+.embeddedAuth-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.embeddedAuth-actions > button {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.embeddedAuth-actions:has(.embeddedAuth-error) > button {
+  max-width: 60%;
+}
+.embeddedAuth-error {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: #e8a1ac;
+  font-size: 16px;
+}
+.embeddedAuth-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  border: 2px solid #65546f;
+  border-top-color: #f1d39b;
+  border-radius: 50%;
+  animation: embedded-auth-spin 1s linear infinite;
+}
+@keyframes embedded-auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .embeddedAuth-spinner {
+    animation: none;
+  }
+}

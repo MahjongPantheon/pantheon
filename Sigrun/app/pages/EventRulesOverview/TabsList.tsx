@@ -1,3 +1,5 @@
+import { eventTypeForPresentation } from '../../../../Common/onlineRules';
+import { usePantheonAddon } from '../../hooks/pantheonAddon';
 /*  Sigrun: rating tables and statistics frontend
  *  Copyright (C) 2023  o.klimenko aka ctizen
  *
@@ -32,16 +34,22 @@ type TabsProps = {
   eventType: EventType;
 };
 
-export const TabsList: React.FC<TabsProps> = ({ eventType, i18n }) => {
+export const TabsList: React.FC<TabsProps> = ({ eventType: sourceEventType, i18n }) => {
+  const addonEnabled = usePantheonAddon();
+  const eventType = eventTypeForPresentation(sourceEventType, addonEnabled);
   return (
     <>
-      <Tabs.Tab
-        data-testid='sigrun-rules-tab-ruleset'
-        value='ruleset_tuning'
-        leftSection={<IconAdjustments size='0.8rem' />}
-      >
-        {i18n._t('Ruleset details')}
-      </Tabs.Tab>
+      {(!addonEnabled ||
+        (eventType !== EventType.EVENT_TYPE_PANTHEON &&
+          eventType !== EventType.EVENT_TYPE_ONLINE_TOURNAMENT)) && (
+        <Tabs.Tab
+          data-testid='sigrun-rules-tab-ruleset'
+          value='ruleset_tuning'
+          leftSection={<IconAdjustments size='0.8rem' />}
+        >
+          {i18n._t('Ruleset details')}
+        </Tabs.Tab>
+      )}
       {eventType === EventType.EVENT_TYPE_LOCAL && (
         <Tabs.Tab
           data-testid='sigrun-rules-tab-local'
@@ -60,22 +68,29 @@ export const TabsList: React.FC<TabsProps> = ({ eventType, i18n }) => {
           {i18n._t('Tournament settings')}
         </Tabs.Tab>
       )}
-      {eventType === EventType.EVENT_TYPE_ONLINE && (
+      {(eventType === EventType.EVENT_TYPE_ONLINE ||
+        (addonEnabled &&
+          (eventType === EventType.EVENT_TYPE_PANTHEON ||
+            eventType === EventType.EVENT_TYPE_ONLINE_TOURNAMENT))) && (
         <Tabs.Tab
           data-testid='sigrun-rules-tab-online'
-          value={EventType.EVENT_TYPE_ONLINE}
+          value={eventType}
           leftSection={<IconNetwork size='0.8rem' />}
         >
           {i18n._t('Online event settings')}
         </Tabs.Tab>
       )}
-      <Tabs.Tab
-        data-testid='sigrun-rules-tab-yaku'
-        value='yaku_tuning'
-        leftSection={<IconListCheck size='0.8rem' />}
-      >
-        {i18n._t('Yaku settings')}
-      </Tabs.Tab>
+      {(!addonEnabled ||
+        (eventType !== EventType.EVENT_TYPE_PANTHEON &&
+          eventType !== EventType.EVENT_TYPE_ONLINE_TOURNAMENT)) && (
+        <Tabs.Tab
+          data-testid='sigrun-rules-tab-yaku'
+          value='yaku_tuning'
+          leftSection={<IconListCheck size='0.8rem' />}
+        >
+          {i18n._t('Yaku settings')}
+        </Tabs.Tab>
+      )}
     </>
   );
 };

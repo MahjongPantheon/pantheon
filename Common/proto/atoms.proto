@@ -42,6 +42,7 @@ message Person {
   bool has_avatar = 5;
   string last_update = 6;
   string ronin_id = 7;
+  optional string nickname = 8;
 }
 
 message PersonEx {
@@ -59,6 +60,8 @@ message PersonEx {
   string telegram_id = 13;
   string notifications = 14;
   string ronin_id = 15;
+  optional string nickname = 16;
+  optional bool code_account = 17;
 }
 
 // Mimir specifics
@@ -68,6 +71,8 @@ enum EventType {
   EVENT_TYPE_TOURNAMENT = 1;
   EVENT_TYPE_LOCAL = 2;
   EVENT_TYPE_ONLINE = 3;
+  EVENT_TYPE_PANTHEON = 4;
+  EVENT_TYPE_ONLINE_TOURNAMENT = 5;
 }
 
 enum TournamentGamesStatus {
@@ -133,6 +138,7 @@ message MyEvent {
   string title = 2;
   string description = 3;
   bool is_online = 4;
+  PlatformType platform_id = 5;
 }
 
 message GameConfig {
@@ -476,6 +482,7 @@ message EventData {
   bool allow_manual_add_replay = 20;
   optional WindShuffleMode wind_shuffle_mode = 21;
   optional string request_id = 22; // required by CreateEvent; reuse across retries
+  optional int32 spectator_delay_seconds = 23; // Pantheon broadcasts: 0..900; default 300
 }
 
 message TableState {
@@ -488,6 +495,7 @@ message TableState {
   repeated IntermediateResultOfSession scores = 8;
   repeated RegisteredPlayer players = 9;
   optional int32 extra_time = 10;
+  optional int32 current_honba_count = 11;
 }
 
 message Achievement {
@@ -577,6 +585,15 @@ enum PlatformType {
   PLATFORM_TYPE_TENHOUNET = 1;
   PLATFORM_TYPE_MAHJONGSOUL = 2;
   PLATFORM_TYPE_RONIN = 3;
+  PLATFORM_TYPE_PANTHEON = 4;
+}
+
+enum TurnDuration {
+  TURN_DURATION_UNSPECIFIED = 0;
+  TURN_DURATION_60_20 = 1;
+  TURN_DURATION_30_10 = 2;
+  TURN_DURATION_20_5 = 3;
+  TURN_DURATION_10_3 = 4;
 }
 
 message RulesetConfig {
@@ -640,6 +657,12 @@ message RulesetConfig {
   // Allow triple ron while other abortive draws remain enabled.
   // Ignored when with_abortives is false; unset preserves all abortive draws.
   bool allow_triple_ron_with_abortives = 47;
+  bool with_akadora = 51;
+  // Reserve seconds per round + seconds per decision. Unspecified means 20+5.
+  TurnDuration turn_duration = 48;
+  // Optional presentation aids for Pantheon games. Missing/false keeps them enabled.
+  optional bool disable_dora_highlights = 49;
+  optional bool disable_wait_popups = 50;
 }
 
 message MajsoulSearchEx {

@@ -334,3 +334,63 @@ responses to arrays, preserving existing array entries and removing `loserId`.
 Ron outcomes and individual hand records retain their scalar loser field.
 Each player's existing chombo payment is applied once. Reciprocal transfers
 between players who received chombo cancel out and are omitted from payment details.
+
+Pantheon online events (`PLATFORM_TYPE_PANTHEON`) receive completed sessions from Njord via
+`RecordPantheonSession`, authenticated using `X-Internal-Query-Secret`. The import is atomic
+and idempotent by event and match ID. It reuses the online ratings/statistics pipeline and
+stores raw table history in `pantheon_session_history` (migration 20261122000000).
+`GetPantheonEventConfig` validates active registrations for new games.
+`GetPantheonSessionHistory` exposes completed history to participants with valid Frey
+credentials and internal services. Common-lobby games are never submitted. Njord owns
+played point settlements; Mimir applies event rating/uma/oka rules to those scores.
+Tournament state includes each table's completion status, derived from its stored
+session, so a finished table can leave the lobby view before the other tables end.
+
+Tournament readiness withdrawal uses internal `UnsetPantheonTournamentReady`.
+It locks the event row in the same transaction that checks the seating phase and
+removes the player from `readyPlayers`. Session advancement takes the same lock.
+A withdrawal that loses to startup returns the running state without changing
+readiness, so Njord can continue delivering the assigned session.
+
+### Common-lobby gaming profiles
+
+`GetGamingRatings`, authenticated self-only `GetGamingProfile`, and internal-only
+`RecordGamingSession` use `GamingModel` and four independent tables:
+`gaming_player`, `gaming_session`, `gaming_session_player`, `gaming_achievement`.
+Apply `Migration20261129000000` and Frey's `20261129-ratings-to-mimir` migration
+before deploying updated Mimir, Njord and Skadi. No ports or event tables change.
+
+Mimir lazily claims each legacy Frey rank/RP snapshot, with no historical stats
+or achievement backfill. Per-player and per-session PostgreSQL advisory locks
+serialize initialization and completions. One transaction stores RP, counters,
+per-game winning hands, placement and achievement unlock times. A fingerprint
+rejects conflicting facts for an existing session. Existing legacy Frey receipts
+are acknowledged without adding historical stats or applying the rating twice.
+After commit Mimir calls Frey's idempotent coin-only settlement; Njord retains and
+retries delivery until both services acknowledge. Profile reads lock the player
+so rank, lifetime counters and recent history describe the same committed state.
+
+Eligibility is common lobby plus four distinct seats and at least one
+registered account. Reserved guest and configured pool-bot IDs participate in placement calculations;
+only positive registered IDs receive persistent RP, achievements and coin
+settlement. No guest or pool-bot player row is created. Pool bots receive simulated
+RP and rank changes in the session receipt for display, using their supplied starting
+rank/RP, without accumulating gaming profiles, histories or achievements.
+Explicit AI practice, interrupted games and event
+sessions are excluded. Gaming code does not create events, registrations,
+event ratings, jobs, statistics or event achievements. The rules and limits are
+consumed by the optional online-game client.
+
+Offline registration and replacement reject Frey's `code_account` flag. These
+checks refresh personal information to allow a recently confirmed full account
+without waiting for Mimir's profile cache. Online events continue to accept these
+accounts. Apply both Frey code-account migrations, including the flag's index,
+and deploy the regenerated shared protocol clients with all affected services.
+
+### Pantheon gameplay customization
+
+Pantheon online games use a separate event type. Event-lobby sessions capture
+starting points, tonpuusen, agariyame, bankruptcy, atamahane, kazoe yakuman,
+kiriage mangan, kuitan, akadora and the selected turn duration at matchmaking.
+Forseti's online settings tab and Sigrun's rules preview show the same options.
+See [defaults, local scoring-library setup and review assumptions](../docs/reviews/gameplay-customization.md).

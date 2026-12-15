@@ -1,8 +1,9 @@
 import { act } from 'react';
 import { createRoot, Root } from 'react-dom/client';
-import { MantineProvider } from '@mantine/core';
+import { MantineProvider, Tabs } from '@mantine/core';
 import { useForm } from '@mantine/form';
-import { EventData, EventType, RulesetConfig } from 'tsclients/proto/atoms.pb';
+import { EventData, EventType, RulesetConfig, PlatformType } from 'tsclients/proto/atoms.pb';
+import { TabsList } from './TabsList';
 import { BasicSettings } from './BasicSettings';
 import { YakuSettings } from './YakuSettings';
 import { FormFields, FormHandle } from './types';
@@ -12,6 +13,12 @@ let currentForm: FormHandle;
 const renderPage = vi.fn();
 
 const i18n = { _t: (text: string) => text } as I18nService;
+const pantheonPreset = RulesetConfig.initialize({
+  startPoints: 25000,
+  withKazoe: true,
+  withKuitan: true,
+  withAkadora: true,
+});
 
 function Fixture({
   newEvent = true,
@@ -39,13 +46,23 @@ function Fixture({
   currentForm = form;
   return (
     <MantineProvider env='test'>
+      <Tabs defaultValue='basic'>
+        <Tabs.List>
+          <TabsList form={form} i18n={i18n} />
+        </Tabs.List>
+      </Tabs>
       <BasicSettings
         form={form}
         i18n={i18n}
         newEvent={newEvent}
-        rulesets={[]}
+        rulesets={[{ value: 'pantheon', label: 'Pantheon online game', rules: pantheonPreset }]}
         timezones={[]}
-        setFormValues={vi.fn()}
+        setFormValues={(event, ruleset) =>
+          form.setValues({
+            event,
+            ruleset: { ...ruleset, allowedYaku: {}, yakuWithPao: {}, doubleYakuman: {} },
+          })
+        }
       />
       <YakuSettings form={form} i18n={i18n} />
     </MantineProvider>
@@ -56,6 +73,7 @@ let container: HTMLDivElement;
 let root: Root;
 
 beforeEach(() => {
+  vi.stubEnv('VITE_ENABLE_PANTHEON_ADDON', 'true');
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   vi.stubGlobal(
     'matchMedia',
@@ -75,6 +93,7 @@ beforeEach(() => {
   root = createRoot(container);
 });
 afterEach(() => {
+  vi.unstubAllEnvs();
   act(() => root.unmount());
   container.remove();
   vi.unstubAllGlobals();
@@ -201,4 +220,76 @@ it('updates uncontrolled fields when loading data and preserves edits across unr
       '[data-testid="forseti-event-settings-basic-settings-event-title"]'
     )!.value
   ).toBe('Programmatic update');
+});
+
+it.each([EventType.EVENT_TYPE_PANTHEON, EventType.EVENT_TYPE_ONLINE_TOURNAMENT])(
+  'loads Pantheon defaults, hides unsupported tabs and returns to external online settings (%s)',
+  (eventType) => {
+    act(() => root.render(<Fixture />));
+    selectType(eventType);
+    expect(currentForm.getValues().event).toMatchObject({
+      type: eventType,
+      platformId: PlatformType.PLATFORM_TYPE_PANTHEON,
+      lobbyId: 0,
+      allowManualAddReplay: false,
+    });
+    expect(currentForm.getValues().ruleset).toMatchObject({
+      startPoints: 25000,
+      withKazoe: true,
+      withKuitan: true,
+      withAkadora: true,
+    });
+    expect(
+      container.querySelector('[data-testid="forseti-event-settings-basic-settings-event-ruleset"]')
+    ).toBeNull();
+    expect(
+      container.querySelector('[data-testid="forseti-event-settings-tab-ruleset"]')
+    ).toBeNull();
+    expect(container.querySelector('[data-testid="forseti-event-settings-tab-yaku"]')).toBeNull();
+    expect(
+      container.querySelector('[data-testid="forseti-event-settings-tab-online"]')
+    ).not.toBeNull();
+    selectType(EventType.EVENT_TYPE_ONLINE);
+    expect(currentForm.getValues().event.platformId).toBe(PlatformType.PLATFORM_TYPE_TENHOUNET);
+    expect(
+      container.querySelector('[data-testid="forseti-event-settings-tab-ruleset"]')
+    ).not.toBeNull();
+  }
+);
+
+it('keeps the legacy event choices while off and adds new choices after configuration arrives', () => {
+  vi.stubEnv('VITE_ENABLE_PANTHEON_ADDON', 'false');
+  act(() => root.render(<Fixture />));
+  const choices = () =>
+    [...container.querySelectorAll('input[type="radio"]')].map(
+      (input) => (input as HTMLInputElement).value
+    );
+  expect(choices()).toEqual([
+    EventType.EVENT_TYPE_LOCAL,
+    EventType.EVENT_TYPE_ONLINE,
+    EventType.EVENT_TYPE_TOURNAMENT,
+  ]);
+  expect(
+    container.querySelector('[data-testid="forseti-event-settings-tab-ruleset"]')
+  ).not.toBeNull();
+  act(() => {
+    vi.stubEnv('VITE_ENABLE_PANTHEON_ADDON', 'true');
+    window.dispatchEvent(new Event('pantheon:environment'));
+  });
+  expect(choices()).toContain(EventType.EVENT_TYPE_PANTHEON);
+  expect(choices()).toContain(EventType.EVENT_TYPE_ONLINE_TOURNAMENT);
+  expect(currentForm.getValues().event.type).toBe(EventType.EVENT_TYPE_LOCAL);
+});
+
+it('shows existing add-on events with the legacy online presentation when off', () => {
+  vi.stubEnv('VITE_ENABLE_PANTHEON_ADDON', 'false');
+  act(() => root.render(<Fixture newEvent={false} type={EventType.EVENT_TYPE_PANTHEON} />));
+  expect(container.textContent).toContain('Type: Online event');
+  expect(
+    container.querySelector('[data-testid="forseti-event-settings-tab-online"]')
+  ).not.toBeNull();
+  expect(
+    container.querySelector('[data-testid="forseti-event-settings-tab-ruleset"]')
+  ).not.toBeNull();
+  expect(container.querySelector('[data-testid="forseti-event-settings-tab-yaku"]')).not.toBeNull();
 });

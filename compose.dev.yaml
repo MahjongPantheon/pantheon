@@ -1,6 +1,11 @@
 # Development tooling, bind mounts and container-owned watchers.
 services:
   development-init:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
     image: ghcr.io/mahjongpantheon/pantheon-tyr-${CONTAINER_ARCH:-amd64}:${DEV_IMAGE_TAG:-development}
     build:
       context: .

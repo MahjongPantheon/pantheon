@@ -33,6 +33,7 @@ function _t(str: string): string {
 }
 
 export interface ISkirnirService {
+  messagePlayerDisconnected(eventId: number, tableId: number, playerId: number): Promise<void>;
   messageSeatingReady(playerIds: number[], table: number, eventId: number): Promise<void>;
   messageSessionStartingSoon(playerIds: number[], eventId: number): Promise<void>;
   messageCallReferee(eventId: number, tableId: number): Promise<void>;
@@ -150,6 +151,25 @@ export class SkirnirService implements ISkirnirService {
     await this._sendMessage(
       ids,
       `[<b>${eventTitle}</b>]\n\n⚠️⚠️ Referee is requested at table # ${tableId}`
+    );
+  }
+
+  public async messagePlayerDisconnected(
+    eventId: number,
+    tableId: number,
+    playerId: number
+  ): Promise<void> {
+    const { people } = await this._repo.frey.GetPersonalInfo({ ids: [playerId] });
+    const settings = await this._fetchNotificationSettings(await this._fetchReferees(eventId));
+    const [disabled, title] = await this._fetchEventData(eventId);
+    if (disabled) return;
+    const person = people[0];
+    const name = (
+      person?.nickname?.length ? person.nickname : (person?.title ?? 'Player ' + playerId)
+    ).replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c]!);
+    await this._sendMessage(
+      this._getFilteredIdsByPermissions(Notifications.RefereeCalled, settings),
+      `[<b>${title}</b>]\n\n⚠️ ${name} at table #${tableId} has been disconnected for 3 minutes. Automatic draw-and-discard will continue until this game ends. This player probably needs a replacement for the next session.`
     );
   }
 

@@ -1,3 +1,5 @@
+import { eventTypeForPresentation } from '../../../Common/onlineRules';
+import { usePantheonAddon } from '../hooks/pantheonAddon';
 /*  Forseti: personal area & event control panel
  *  Copyright (C) 2023  o.klimenko aka ctizen
  *
@@ -71,6 +73,7 @@ export const OwnedEvents: React.FC<{ params: { page?: string } }> = ({ params: {
   const api = useApi();
   api.setEventId(0);
   const { isLoggedIn, privilegesLevel } = useContext(authCtx);
+  const addonEnabled = usePantheonAddon();
   const i18n = useI18n();
   const storage = useStorage();
   const theme = useMantineTheme();
@@ -309,6 +312,7 @@ export const OwnedEvents: React.FC<{ params: { page?: string } }> = ({ params: {
         </Group>
         <Stack justify='flex-start' gap='0'>
           {events.map((event, idx) => {
+            const visibleEventType = eventTypeForPresentation(event.type, addonEnabled);
             return (
               <Group
                 data-testid={`forseti-owned-event-row-${event.id}`}
@@ -324,7 +328,7 @@ export const OwnedEvents: React.FC<{ params: { page?: string } }> = ({ params: {
                 }}
               >
                 <Group style={{ flex: 1, flexWrap: 'nowrap' }}>
-                  {event.type === EventType.EVENT_TYPE_LOCAL && (
+                  {visibleEventType === EventType.EVENT_TYPE_LOCAL && (
                     <Tooltip
                       events={{ hover: true, touch: true, focus: true }}
                       openDelay={500}
@@ -337,7 +341,7 @@ export const OwnedEvents: React.FC<{ params: { page?: string } }> = ({ params: {
                       </Avatar>
                     </Tooltip>
                   )}
-                  {event.type === EventType.EVENT_TYPE_TOURNAMENT && (
+                  {visibleEventType === EventType.EVENT_TYPE_TOURNAMENT && (
                     <Tooltip
                       events={{ hover: true, touch: true, focus: true }}
                       openDelay={500}
@@ -350,13 +354,22 @@ export const OwnedEvents: React.FC<{ params: { page?: string } }> = ({ params: {
                       </Avatar>
                     </Tooltip>
                   )}
-                  {event.type === EventType.EVENT_TYPE_ONLINE && (
+                  {(visibleEventType === EventType.EVENT_TYPE_ONLINE ||
+                    (addonEnabled &&
+                      (visibleEventType === EventType.EVENT_TYPE_PANTHEON ||
+                        visibleEventType === EventType.EVENT_TYPE_ONLINE_TOURNAMENT))) && (
                     <Tooltip
                       events={{ hover: true, touch: true, focus: true }}
                       openDelay={500}
                       position='bottom'
                       withArrow
-                      label={i18n._t('Online event')}
+                      label={
+                        visibleEventType === EventType.EVENT_TYPE_ONLINE_TOURNAMENT
+                          ? i18n._t('Online tournament')
+                          : visibleEventType === EventType.EVENT_TYPE_PANTHEON
+                            ? i18n._t('Pantheon online game')
+                            : i18n._t('Online event')
+                      }
                     >
                       <Avatar color='blue' radius='xl'>
                         <IconNetwork />

@@ -1,8 +1,11 @@
+import { normalizePantheonRules } from '../helpers/pantheonRules.js';
 import { GHOST_PLAYER_ID } from '../../../Common/constants.js';
 import moment from 'moment-timezone';
 import { TransactionPropagation } from '@mikro-orm/core';
 import { EventEntity } from '../entities/Event.entity.js';
 import { Model } from './Model.js';
+import { PantheonTournamentModel } from './PantheonTournamentModel.js';
+import { BOT_REPLACEMENT_ID, isOnlineTournament } from '../../../Common/pantheonTournament.js';
 import { IdempotencyModel } from './IdempotencyModel.js';
 import {
   EventsGetAllRegisteredPlayersPayload,
@@ -106,12 +109,17 @@ export class EventModel extends Model {
       title: e.title,
       description: e.description,
       isRatingShown: !e.hideResults,
-      tournamentStarted: !e.isOnline && !!e.syncStart && sessionCounts[e.id] > 0,
-      type: e.isOnline
-        ? EventType.EVENT_TYPE_ONLINE
-        : e.syncStart
-          ? EventType.EVENT_TYPE_TOURNAMENT
-          : EventType.EVENT_TYPE_LOCAL,
+      tournamentStarted: !!e.syncStart && sessionCounts[e.id] > 0,
+      type:
+        e.isOnline && e.syncStart
+          ? EventType.EVENT_TYPE_ONLINE_TOURNAMENT
+          : e.isOnline
+            ? e.onlinePlatform === PlatformType.PLATFORM_TYPE_PANTHEON
+              ? EventType.EVENT_TYPE_PANTHEON
+              : EventType.EVENT_TYPE_ONLINE
+            : e.syncStart
+              ? EventType.EVENT_TYPE_TOURNAMENT
+              : EventType.EVENT_TYPE_LOCAL,
       hasSeries: e.seriesLength > 0,
       achievementsShown: !e.hideAchievements,
       platformId: e.onlinePlatform ?? PlatformType.PLATFORM_TYPE_UNSPECIFIED,
@@ -236,7 +244,7 @@ export class EventModel extends Model {
                   id: regs.map((r) => r.event.id),
                   finished: 0,
                 },
-                fields: ['id', 'title', 'isOnline', 'description'],
+                fields: ['id', 'title', 'isOnline', 'description', 'onlinePlatform'],
                 orderBy: {
                   id: -1,
                 },
@@ -247,6 +255,7 @@ export class EventModel extends Model {
             title: e.title,
             description: e.description,
             isOnline: !!e.isOnline,
+            platformId: e.onlinePlatform ?? PlatformType.PLATFORM_TYPE_UNSPECIFIED,
           })),
         };
       },
@@ -752,6 +761,15 @@ export class EventModel extends Model {
           throw new Error('One or more events not found');
         }
         const needLocalIds = events.length === 1 && events[0].isPrescripted;
+        const botReplacements = new Set(
+          (
+            await this.getModel(EventRegistrationModel).findByEventId(
+              eventsGetAllRegisteredPlayersPayload.eventIds
+            )
+          )
+            .filter((r) => r.replacementId === BOT_REPLACEMENT_ID)
+            .map((r) => r.playerId)
+        );
 
         const playerModel = this.getModel(PlayerModel);
         const eventRegModel = this.getModel(EventRegistrationModel);
@@ -783,14 +801,16 @@ export class EventModel extends Model {
               hasAvatar: player.hasAvatar,
               lastUpdate: player.lastUpdate,
               ignoreSeating: ignoredPlayers.includes(player.id),
-              replacedBy: replaceMap.has(player.id)
-                ? {
-                    id: replaceMap.get(player.id)!.id,
-                    title: replaceMap.get(player.id)!.title,
-                    hasAvatar: replaceMap.get(player.id)!.hasAvatar,
-                    lastUpdate: replaceMap.get(player.id)!.lastUpdate,
-                  }
-                : null,
+              replacedBy: botReplacements.has(player.id)
+                ? { id: BOT_REPLACEMENT_ID, title: 'Smart bot', hasAvatar: false, lastUpdate: '' }
+                : replaceMap.has(player.id)
+                  ? {
+                      id: replaceMap.get(player.id)!.id,
+                      title: replaceMap.get(player.id)!.title,
+                      hasAvatar: replaceMap.get(player.id)!.hasAvatar,
+                      lastUpdate: replaceMap.get(player.id)!.lastUpdate,
+                    }
+                  : null,
             };
             return data;
           }),
@@ -820,16 +840,22 @@ export class EventModel extends Model {
         return {
           id: eventsGetEventForEditPayload.id,
           event: {
-            type: event.isOnline
-              ? EventType.EVENT_TYPE_ONLINE
-              : event.syncStart
-                ? EventType.EVENT_TYPE_TOURNAMENT
-                : EventType.EVENT_TYPE_LOCAL,
+            type:
+              event.isOnline && event.syncStart
+                ? EventType.EVENT_TYPE_ONLINE_TOURNAMENT
+                : event.isOnline
+                  ? event.onlinePlatform === PlatformType.PLATFORM_TYPE_PANTHEON
+                    ? EventType.EVENT_TYPE_PANTHEON
+                    : EventType.EVENT_TYPE_ONLINE
+                  : event.syncStart
+                    ? EventType.EVENT_TYPE_TOURNAMENT
+                    : EventType.EVENT_TYPE_LOCAL,
             title: event.title,
             description: event.description,
             duration: event.gameDuration ?? 0,
             timezone: event.timezone,
             lobbyId: event.lobbyId ?? 0,
+            spectatorDelaySeconds: event.spectatorDelaySeconds,
             seriesLength: event.seriesLength,
             minGames: event.minGamesCount,
             isTeam: event.isTeam === 1,
@@ -858,6 +884,18 @@ export class EventModel extends Model {
             throw new Error('Ruleset configuration is required');
           }
 
+          if (
+            eventData.type === EventType.EVENT_TYPE_PANTHEON ||
+            eventData.type === EventType.EVENT_TYPE_ONLINE_TOURNAMENT ||
+            (eventData.type === EventType.EVENT_TYPE_ONLINE &&
+              eventData.platformId === PlatformType.PLATFORM_TYPE_PANTHEON)
+          ) {
+            eventData.platformId = PlatformType.PLATFORM_TYPE_PANTHEON;
+            eventData.allowManualAddReplay = false;
+            eventData.lobbyId = 0;
+            eventData.rulesetConfig = normalizePantheonRules(eventData.rulesetConfig);
+          }
+
           // Check if we have rights to create new event
           if (!this.repo.meta.personId) {
             throw new Error("You don't have the necessary permissions to create a new event");
@@ -881,9 +919,33 @@ export class EventModel extends Model {
           event.onlinePlatform = eventData.platformId;
           event.statHost = statHost;
           event.windShuffleMode = eventData.windShuffleMode ?? undefined;
+          if (
+            eventData.spectatorDelaySeconds !== undefined &&
+            eventData.spectatorDelaySeconds !== null
+          ) {
+            if (
+              !Number.isInteger(eventData.spectatorDelaySeconds) ||
+              eventData.spectatorDelaySeconds < 0 ||
+              eventData.spectatorDelaySeconds > 900
+            )
+              throw new Error('Spectator delay must be between 0 and 900 seconds');
+            event.spectatorDelaySeconds = eventData.spectatorDelaySeconds;
+          }
           event.finished = 0;
 
           switch (eventData.type) {
+            case EventType.EVENT_TYPE_ONLINE_TOURNAMENT:
+              event.allowPlayerAppend = 0;
+              event.autoSeating = 1;
+              event.syncStart = 1;
+              event.syncEnd = 1;
+              event.isOnline = 1;
+              event.useTimer = 0;
+              event.usePenalty = 1;
+              event.isTeam = eventData.isTeam ? 1 : 0;
+              event.lobbyId = 0;
+              event.isPrescripted = 0;
+              break;
             case EventType.EVENT_TYPE_TOURNAMENT:
               event.allowPlayerAppend = 0;
               event.autoSeating = eventData.isPrescripted ? 0 : 1;
@@ -895,6 +957,7 @@ export class EventModel extends Model {
               event.isTeam = eventData.isTeam ? 1 : 0;
               event.isPrescripted = eventData.isPrescripted ? 1 : 0;
               break;
+            case EventType.EVENT_TYPE_PANTHEON:
             case EventType.EVENT_TYPE_ONLINE:
               event.allowPlayerAppend = 0;
               event.autoSeating = 0;
@@ -1016,6 +1079,16 @@ export class EventModel extends Model {
         event.hideAchievements = eventData.event.achievementsShown ? 0 : 1;
         event.seriesLength = eventData.event.seriesLength;
         event.minGamesCount = eventData.event.minGames;
+        const pantheon =
+          event.isOnline && event.onlinePlatform === PlatformType.PLATFORM_TYPE_PANTHEON;
+        if (pantheon) {
+          eventData.event.platformId = PlatformType.PLATFORM_TYPE_PANTHEON;
+          eventData.event.allowManualAddReplay = false;
+          eventData.event.lobbyId = 0;
+          eventData.event.rulesetConfig = normalizePantheonRules(eventData.event.rulesetConfig);
+        } else if (eventData.event.platformId === PlatformType.PLATFORM_TYPE_PANTHEON) {
+          throw new Error('Create a Pantheon online event to host games');
+        }
         this.validateSanmaSettings(
           eventData.event.rulesetConfig,
           event.isOnline ? EventType.EVENT_TYPE_ONLINE : undefined
@@ -1031,14 +1104,37 @@ export class EventModel extends Model {
         event.allowManualAddReplay = eventData.event.allowManualAddReplay ? 1 : 0;
         event.statHost = statHost;
         event.windShuffleMode = eventData.event.windShuffleMode ?? undefined;
+        if (
+          eventData.event.spectatorDelaySeconds !== undefined &&
+          eventData.event.spectatorDelaySeconds !== null
+        ) {
+          if (
+            !Number.isInteger(eventData.event.spectatorDelaySeconds) ||
+            eventData.event.spectatorDelaySeconds < 0 ||
+            eventData.event.spectatorDelaySeconds > 900
+          )
+            throw new Error('Spectator delay must be between 0 and 900 seconds');
+          event.spectatorDelaySeconds = eventData.event.spectatorDelaySeconds;
+        }
 
         if (
-          this.repo.meta.personId &&
-          (
-            await this.repo.frey.GetSuperadminFlag({
-              personId: this.repo.meta.personId,
-            })
-          ).isAdmin
+          (this.repo.meta.personId &&
+            (
+              await this.repo.frey.GetSuperadminFlag({
+                personId: this.repo.meta.personId,
+              })
+            ).isAdmin) ||
+          ([PlatformType.PLATFORM_TYPE_TENHOUNET, PlatformType.PLATFORM_TYPE_PANTHEON].some(
+            (platform) => platform === eventData.event.platformId
+          ) &&
+            [
+              PlatformType.PLATFORM_TYPE_TENHOUNET,
+              PlatformType.PLATFORM_TYPE_PANTHEON,
+              PlatformType.PLATFORM_TYPE_UNSPECIFIED,
+            ].some(
+              (platform) =>
+                platform === (event.onlinePlatform ?? PlatformType.PLATFORM_TYPE_UNSPECIFIED)
+            ))
         ) {
           event.onlinePlatform = eventData.event.platformId;
         } else if (
@@ -1051,9 +1147,9 @@ export class EventModel extends Model {
 
         if (event.syncStart) {
           // should be a tournament
-          event.autoSeating = eventData.event.isPrescripted ? 0 : 1;
+          event.autoSeating = event.isOnline ? 1 : eventData.event.isPrescripted ? 0 : 1;
           event.isTeam = eventData.event.isTeam ? 1 : 0;
-          event.isPrescripted = eventData.event.isPrescripted ? 1 : 0;
+          event.isPrescripted = event.isOnline ? 0 : eventData.event.isPrescripted ? 1 : 0;
         } else if (event.isOnline) {
           // should be online tournament
           event.isTeam = eventData.event.isTeam ? 1 : 0;
@@ -1466,6 +1562,9 @@ export class EventModel extends Model {
               ? null
               : RoundEntity.toMessage(lastRounds[game.id]),
           currentRoundIndex: sessionStates[gIndex].getRound(),
+          ...(isOnlineTournament(event)
+            ? { currentHonbaCount: sessionStates[gIndex].getHonba() }
+            : {}),
           scores,
           players: [...game.players]
             .filter((p) => p.playerId !== GHOST_PLAYER_ID)
@@ -1508,6 +1607,10 @@ export class EventModel extends Model {
           throw new Error("You don't have the necessary permissions to start timer");
         }
 
+        if (event.isOnline && event.syncStart) {
+          await this.getModel(PantheonTournamentModel).start(eventId);
+          return { success: true };
+        }
         if (event.gamesStatus === TournamentGamesStatus.TOURNAMENT_GAMES_STATUS_SEATING_READY) {
           event.gamesStatus = TournamentGamesStatus.TOURNAMENT_GAMES_STATUS_STARTED;
         }

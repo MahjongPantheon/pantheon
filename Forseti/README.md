@@ -7,10 +7,16 @@
 Features:
 
 - Allows user profile management
+- With the optional add-on enabled, profiles include a separate **Pantheon nickname** for online games and chat.
+  Nicknames contain at most 12 Unicode characters and are unique regardless of
+  case. Leaving this field empty displays **NoName**. Users can edit their own
+  nickname; superadmins can also set it when creating or editing an account.
 - Allows starting a tournament session with random or manual seating
 - Allows players' registration.
 - Allows additional penalties for players.
 - Shows current state of tournament tables and recently added rounds.
+- Online tournaments show an unfinished-session count and compact player, round
+  and honba rows in Manage games, refreshed every five seconds.
 - Allows cancellation of round results, recently added through [Tyr](https://github.com/MahjongPantheon/pantheon/tree/master/Tyr).
 
 ### Technologies of Forseti
@@ -30,6 +36,33 @@ Unit test coverage (`./run test forseti` from the repository root) must reach
 at least 85% for lines, statements, functions, and branches. Reports are written
 to `Forseti/coverage/`.
 
+### Embedded login
+
+Skadi embeds `/profile/login/embedded` on desktop and mobile. This isolated page
+contains native email/password, code-phrase and registration tabs, with a transparent
+page background, square corners and content-sized, right-aligned action buttons. Errors sit at the left of the same action row.
+The active tab joins its panel; inactive tabs are darker and 3 CSS pixels shorter.
+Email and password use field placeholders. The form fits its contents with 16px gaps. Anonymous play sits outside the panel.
+There is no application shell, navigation, recovery link or privileges query.
+
+Frey owns authentication and username registration through the existing Twirp RPCs.
+New code phrases stay in memory until the user confirms saving them; only then are
+the usual shared login cookies written. Nonce-bound messages report readiness,
+height, registration locks and completion to the referrer-verified embedding origin.
+Credentials never enter these messages. Skadi verifies the cookies before opening
+the lobby. A loading indicator covers iframe startup until the form and font are
+ready. The ordinary `/profile/login` page retains its navigation and recovery link.
+
+### Completing code-phrase registration
+
+Skadi's account button opens `/profile/complete` using the existing shared login
+cookies. The form starts with empty, required email and password fields. Its
+confirmation link uses `/profile/complete/confirm/:code`; Frey updates the existing
+person rather than creating or merging accounts. The code phrase works until
+confirmation, after which email/password login replaces it. Existing database
+emails are rejected. Offline player selectors exclude code-phrase accounts;
+online event selectors include them.
+
 ### Legend
 
 **Forseti** is the god of justice and reconciliation in Norse mythology. See wikipedia for details :)
@@ -39,3 +72,21 @@ to `Forseti/coverage/`.
 Vite excludes the local `tsclients` package from dependency prebundling. These
 protocol clients can change without a lockfile change; serving them as source
 avoids reusing a browser-cached codec that silently drops newly added fields.
+
+For games hosted by Njord and Skadi, select **Pantheon online game** as the event
+type. Register players as usual. The Online event settings tab contains the
+supported gameplay choices; the event itself is its lobby. External platforms
+remain under Online event. See [gameplay customization and review assumptions](../docs/reviews/gameplay-customization.md).
+
+**Dora highlights** and **Wait popups** can be disabled independently for each
+Pantheon event. Both are enabled by default, including for existing events.
+Changes apply to new games and are preserved in broadcasts and saved replays.
+
+Pantheon event settings also contain **Spectator delay (seconds)**, from 0 to 900
+seconds, default 300. Changes apply to sessions whose first deal has not yet
+started. The common lobby always uses five minutes. Viewing requires sign-in but
+does not require event registration. See [spectator behavior and checks](../docs/reviews/spectator-mode.md).
+
+All online-game presentation changes default to off behind
+`VITE_ENABLE_PANTHEON_ADDON=false`. See [the rollout guide](../docs/technical/optional-online-addon.md)
+for production configuration, late delivery and validation.

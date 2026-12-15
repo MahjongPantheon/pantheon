@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 19:20+0100\n"
+"POT-Creation-Date: 2026-12-15 02:44+0100\n"
 "PO-Revision-Date: 2026-10-20 01:13+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -273,7 +273,7 @@ msgstr ""
 msgid "Achievements"
 msgstr "Намінацыі"
 
-#: app/components/MainMenu.tsx:136:38 app/components/MainMenu.tsx:137:26
+#: app/components/MainMenu.tsx:141:38 app/components/MainMenu.tsx:142:26
 msgctxt "Event menu"
 msgid "Achievements"
 msgstr "Намінацыі"
@@ -303,6 +303,7 @@ msgstr "Дадаць анлайн-гульню"
 msgid "Add replay"
 msgstr "Дадаць запіс гульні"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:27:16
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:99:16
 msgid "Agariyame"
 msgstr "Агарыямэ"
@@ -311,6 +312,10 @@ msgstr "Агарыямэ"
 #: app/pages/RecentGames.tsx:83:49
 msgid "Aggregated event"
 msgstr "Аб'яднаная падзея"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:69:16
+msgid "Akadora"
+msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:157:17
 msgid "All"
@@ -334,7 +339,7 @@ msgstr ""
 "не адзначана, пераможцы атрымаюць свае стаўкі назад, а астатнія стаўкі "
 "атрымае першы пераможца."
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:62:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:70:16
 msgid "Allow adding of replays manually"
 msgstr "Дазволіць дадаваць запісы гульняў уручную"
 
@@ -345,6 +350,10 @@ msgstr "Дазволіць вылет па ачках"
 #: app/pages/EventRulesOverview/YakuSettings.tsx:50:22
 msgid "Allow combination of yakumans, e.g. tsuuisou + daisangen"
 msgstr "Дазволіць спалучэнне якуманаў, напрыклад цуісо + дайсангэн"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:64:22
+msgid "Allow tanyao on open hands."
+msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:264:18
 msgid "Amount of chombo penalty"
@@ -358,7 +367,7 @@ msgstr "Памер штрафу, які адымаецца пасля завяр
 msgid "Amount of penalty applied to those who didn't win once in game."
 msgstr "Памер штрафу для гульцоў, якія ні разу не выйгралі за гульню."
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:89:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:97:22
 msgid ""
 "Amount of points given for each chip. Chips should be set up in tournament "
 "settings in Tenhou.net. Set to 0 to disable chips."
@@ -389,6 +398,7 @@ msgstr "Колькасць ачкоў, якую трэба набраць для
 msgid "And your riichi bet, please"
 msgstr "І вашу палачку рыічы, калі ласка"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:43:16
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:140:16
 msgid "Atamahane"
 msgstr "Атамаханэ"
@@ -436,6 +446,11 @@ msgstr "Уверх"
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:103:20
 msgid "Balanced wind shuffle"
 msgstr "Збалансаванае размеркаванне вятроў"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:35:16
+#, fuzzy
+msgid "Bankruptcy"
+msgstr "Дазволіць вылет па ачках"
 
 #: app/components/PlayerStatsListing.tsx:220:20
 msgid "Because of riichi: "
@@ -502,7 +517,7 @@ msgstr "Чынрота"
 msgid "Chips"
 msgstr "Фішкі"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:88:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:96:16
 msgid "Chips value"
 msgstr "Кошт фішак"
 
@@ -538,7 +553,7 @@ msgstr "Закрыць прагляд гульні"
 msgid "Collect riichi bets by atamahane"
 msgstr "Размяркоўваць стаўкі рыічы паводле атамаханэ"
 
-#: app/components/MainMenu.tsx:178:33
+#: app/components/MainMenu.tsx:183:33
 msgid "Common actions"
 msgstr "Асноўныя дзеянні"
 
@@ -564,13 +579,17 @@ msgstr "Складаны, у залежнасці ад пазіцыі"
 msgid "Couldn't get nomination details"
 msgstr "Не ўдалося атрымаць падрабязнасці намінацыі"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:52:22
+msgid "Count 13 or more han as yakuman; otherwise cap hands at sanbaiman."
+msgstr ""
+
 #: app/pages/EventRulesOverview/LocalSettings.tsx:37:22
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:99:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:107:22
 msgid ""
 "Count of session in game series. Set to 0 to disable series functionality."
 msgstr "Колькасць сесій у серыі гульняў. Укажыце 0, каб адключыць серыі."
 
-#: app/components/MainMenu.tsx:64:37
+#: app/components/MainMenu.tsx:66:37
 msgid "Current event"
 msgstr "Бягучая падзея"
 
@@ -599,7 +618,7 @@ msgstr "Набросы ў рон: "
 msgid "Description"
 msgstr "Апісанне"
 
-#: app/components/MainMenu.tsx:83:36 app/components/MainMenu.tsx:84:24
+#: app/components/MainMenu.tsx:85:36 app/components/MainMenu.tsx:86:24
 msgctxt "Event menu"
 msgid "Description"
 msgstr "Апісанне"
@@ -656,7 +675,7 @@ msgstr "Вецер месца: Усход"
 msgid "East wind"
 msgstr "Усходні вецер"
 
-#: app/components/MainMenu.tsx:195:34 app/components/MainMenu.tsx:196:22
+#: app/components/MainMenu.tsx:200:34 app/components/MainMenu.tsx:201:22
 msgid "Edit my profile"
 msgstr "Рэдагаваць мой профіль"
 
@@ -668,11 +687,22 @@ msgstr "Уключыць вынік «Нагасі манган» для зап�
 msgid "Enable aggregated yakuhai"
 msgstr "Уключыць агрэгаваныя якухаі"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:36:22
+msgid ""
+"End the session below zero points. Riichi requires at least 1,000 points."
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:28:22
+msgid ""
+"End the session when the final dealer wins or is tenpai after a draw and is "
+"the sole score leader."
+msgstr ""
+
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:225:16
 msgid "Equalize uma"
 msgstr "Параўну дзяліць ума пры роўных ачках"
 
-#: app/components/MainMenu.tsx:74:40 app/components/MainMenu.tsx:75:28
+#: app/components/MainMenu.tsx:76:40 app/components/MainMenu.tsx:77:28
 msgid "Event admin panel"
 msgstr "Панэль кіравання падзеяй"
 
@@ -685,7 +715,7 @@ msgstr "Адміністратары падзеі: "
 msgid "Event list"
 msgstr "Спіс падзей"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:47:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:53:16
 msgid "Event platform"
 msgstr "Платформа падзеі"
 
@@ -693,7 +723,7 @@ msgstr "Платформа падзеі"
 msgid "Event referees: "
 msgstr "Суддзі падзеі: "
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:48:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:54:22
 msgid "External gaming platform for the tournament"
 msgstr "Знешняя гульнявая платформа для турніру"
 
@@ -713,7 +743,7 @@ msgstr "Канчатковы лік гульні"
 msgid "First displayed game"
 msgstr "Першая паказаная гульня"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:129:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:137:22
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:131:22
 msgid ""
 "Fixed amount of rank penalty applied for each replacement player regardless "
@@ -722,7 +752,7 @@ msgstr ""
 "Фіксаваны ранговы штраф для кожнага гульца на замене незалежна ад вынікаў "
 "сесіі."
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:119:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:127:22
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:121:22
 msgid ""
 "Fixed amount of result score applied for each replacement player regardless "
@@ -731,12 +761,12 @@ msgstr ""
 "Фіксаваная колькасць выніковых ачкоў для кожнага гульца на замене незалежна "
 "ад вынікаў сесіі."
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:118:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:126:16
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:120:16
 msgid "Fixed score applied to replacement player"
 msgstr "Фіксаваны лік для гульца на замене"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:128:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:136:16
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:130:16
 msgid "Fixed uma for replacement player"
 msgstr "Фіксаваная ума для гульца на замене"
@@ -745,7 +775,7 @@ msgstr "Фіксаваная ума для гульца на замене"
 msgid "Game duration"
 msgstr "Працягласць гульні"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:78:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:86:16
 msgid "Game expiration time (in hours)"
 msgstr "Тэрмін дзеяння гульні (у гадзінах)"
 
@@ -950,7 +980,7 @@ msgstr "Спосаб размеркавання гульцоў за адным �
 msgid "I saw them dancing"
 msgstr "Я бачыў іх танец"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:63:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:71:22
 msgid ""
 "If checked, any player participating in event will be able to add new "
 "replays through user interface. Disable this if you have any external tool "
@@ -998,6 +1028,7 @@ msgstr ""
 msgid "Iipeikou"
 msgstr "Ііпэйко"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:15:16
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:52:16
 msgid "Initial points"
 msgstr "Пачатковыя ачкі"
@@ -1006,7 +1037,7 @@ msgstr "Пачатковыя ачкі"
 msgid "Initial rating"
 msgstr "Пачатковы рэйтынг"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:79:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:87:22
 msgid ""
 "Interval of time when played online game is still considered valid and can "
 "be added to the rating. Set to 0 to disable expiration."
@@ -1035,10 +1066,12 @@ msgid "Just as planned"
 msgstr "Усё паводле плана"
 
 #: app/pages/Achievements.tsx:356:36
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:51:16
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:194:16
 msgid "Kazoe yakuman"
 msgstr "Кадзоэ якуман"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:57:16
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:200:16
 msgid "Kiriage mangan"
 msgstr "Кірыягэ манган"
@@ -1051,11 +1084,12 @@ msgstr "Кокусі мусо"
 msgid "Kokushi musou 13-side"
 msgstr "Кокусі мусо з чаканнем на 13 бакоў"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:63:16
 #: app/pages/EventRulesOverview/YakuSettings.tsx:41:16
 msgid "Kuitan"
 msgstr "Куітан"
 
-#: app/components/MainMenu.tsx:243:33 app/components/MainMenu.tsx:244:20
+#: app/components/MainMenu.tsx:248:33 app/components/MainMenu.tsx:249:20
 #: app/services/i18n.be.test.ts:35:12 app/services/i18n.selection.test.ts:23:10
 msgid "Language"
 msgstr "Мова"
@@ -1085,15 +1119,15 @@ msgstr "Апошняе абнаўленне: %1"
 msgid "List of all events registered with Mahjong Pantheon"
 msgstr "Спіс усіх падзей, зарэгістраваных у Mahjong Pantheon"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:70:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:78:16
 msgid "Lobby ID"
 msgstr "ID лобі"
 
-#: app/pages/EventRulesOverview/TabsList.tsx:51:12
+#: app/pages/EventRulesOverview/TabsList.tsx:57:12
 msgid "Local event settings"
 msgstr "Налады лакальнай падзеі"
 
-#: app/components/EventTypeIcon.tsx:41:18
+#: app/components/EventTypeIcon.tsx:43:18
 msgid "Local rating"
 msgstr "Лакальны рэйтынг"
 
@@ -1122,14 +1156,14 @@ msgid "Min arbitrary penalty score"
 msgstr "Мінімальны дадатковы штраф"
 
 #: app/pages/EventRulesOverview/LocalSettings.tsx:47:22
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:109:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:117:22
 msgid ""
 "Minimal count of games the player should play to get into the rating table."
 msgstr ""
 "Мінімальная колькасць гульняў для трапляння гульца ў рэйтынгавую табліцу."
 
 #: app/pages/EventRulesOverview/LocalSettings.tsx:46:16
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:108:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:116:16
 msgid "Minimal games count"
 msgstr "Мінімальная колькасць гульняў"
 
@@ -1177,7 +1211,7 @@ msgstr "Вецер месца: Поўнач"
 msgid "North wind"
 msgstr "Паўночны вецер"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:56:19
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:64:21
 msgid "Not selected"
 msgstr "Не выбрана"
 
@@ -1185,13 +1219,17 @@ msgstr "Не выбрана"
 msgid "Oka bonus"
 msgstr "Бонус ока"
 
-#: app/components/EventTypeIcon.tsx:67:18
+#: app/components/EventTypeIcon.tsx:79:17
 msgid "Online event"
 msgstr "Анлайн-падзея"
 
-#: app/pages/EventRulesOverview/TabsList.tsx:69:12
+#: app/pages/EventRulesOverview/TabsList.tsx:78:12
 msgid "Online event settings"
 msgstr "Налады анлайн-падзеі"
+
+#: app/components/EventTypeIcon.tsx:77:19
+msgid "Online tournament"
+msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:141:22
 msgid ""
@@ -1207,7 +1245,12 @@ msgid "Only for prescripted events, just follow the script"
 msgstr ""
 "Толькі для падзей з загадзя зададзеным сцэнарыем; прытрымлівацца сцэнарыя"
 
-#: app/components/MainMenu.tsx:227:32 app/components/MainMenu.tsx:228:20
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:44:22
+msgid ""
+"Only the closest winner after the discarder in turn order receives a ron win."
+msgstr ""
+
+#: app/components/MainMenu.tsx:232:32 app/components/MainMenu.tsx:233:20
 msgid "Open assistant"
 msgstr "Адкрыць асістэнта"
 
@@ -1226,6 +1269,11 @@ msgstr "Інакш"
 #: app/pages/Achievements.tsx:147:14
 msgid "Over 9000 fu"
 msgstr "Больш за 9000 фу"
+
+#: app/components/EventTypeIcon.tsx:78:19
+#, fuzzy
+msgid "Pantheon online game"
+msgstr "Дадаць анлайн-гульню"
 
 #: app/pages/EventRulesOverview/YakuSettings.tsx:94:25
 msgid "Pao rule enabled for:"
@@ -1275,6 +1323,10 @@ msgstr "Месца / Вынік сесіі"
 msgid "Places stats"
 msgstr "Статыстыка месцаў"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:22:22
+msgid "Play East 1 to East 4 only."
+msgstr ""
+
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:121:16
 msgid "Play additional rounds"
 msgstr "Гуляць дадатковыя раўнды"
@@ -1310,12 +1362,12 @@ msgstr "Статыстыка гульца"
 msgid "Players having a required minimum of games"
 msgstr "Гульцы з неабходнай мінімальнай колькасцю гульняў"
 
-#: app/components/MainMenu.tsx:127:26
+#: app/components/MainMenu.tsx:132:26
 msgctxt "Event menu"
 msgid "Players registered to event"
 msgstr "Гульцы, зарэгістраваныя ў падзеі"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:41:10
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:47:10
 msgid ""
 "Please note: you should set up the rating accordingly to tournament settings "
 "in game platform, otherwise expect errors on replay submit!"
@@ -1358,7 +1410,7 @@ msgstr "Рэйтынгавыя ачкі"
 msgid "Rating table"
 msgstr "Рэйтынгавая табліца"
 
-#: app/components/MainMenu.tsx:107:36 app/components/MainMenu.tsx:108:24
+#: app/components/MainMenu.tsx:109:36 app/components/MainMenu.tsx:110:24
 msgctxt "Event menu"
 msgid "Rating table"
 msgstr "Рэйтынгавая табліца"
@@ -1375,7 +1427,7 @@ msgstr "Рэйтынгавая табліца падзеі «%1» ад Mahjong P
 msgid "Recent games"
 msgstr "Апошнія гульні"
 
-#: app/components/MainMenu.tsx:99:36 app/components/MainMenu.tsx:100:24
+#: app/components/MainMenu.tsx:101:36 app/components/MainMenu.tsx:102:24
 msgctxt "Event menu"
 msgid "Recent games"
 msgstr "Апошнія гульні"
@@ -1388,7 +1440,7 @@ msgstr "Чырвоны цмок"
 msgid "Registered players"
 msgstr "Зарэгістраваныя гульцы"
 
-#: app/components/MainMenu.tsx:126:38
+#: app/components/MainMenu.tsx:131:38
 msgctxt "Event menu"
 msgid "Registered players"
 msgstr "Зарэгістраваныя гульцы"
@@ -1406,6 +1458,12 @@ msgid "Replay link is invalid. Please check if you copied it correctly"
 msgstr ""
 "Спасылка на запіс гульні няправільная. Праверце, ці правільна вы яе "
 "скапіявалі"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:76:22
+msgid ""
+"Reserve seconds per round + seconds per decision. The reserve resets each "
+"round."
+msgstr ""
 
 #: app/helpers/yaku.ts:85:34
 msgid "Riichi"
@@ -1447,6 +1505,11 @@ msgstr "Рыншан кайхо"
 msgid "Ron: %1"
 msgstr "Рон: %1"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:58:22
+#, fuzzy
+msgid "Round 4 han 30 fu and 3 han 60 fu up to mangan."
+msgstr "Рукі 4/30 і 3/60 акругляюцца да мангана."
+
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:138:25
 msgid "Round outcomes"
 msgstr "Вынікі раздач"
@@ -1460,25 +1523,25 @@ msgid "Rounds won: "
 msgstr "Выйграна раздач: "
 
 #: app/components/AppFooter.tsx:63:22
-#: app/pages/EventRulesOverview/index.tsx:67:44
-#: app/pages/EventRulesOverview/index.tsx:74:35
+#: app/pages/EventRulesOverview/index.tsx:69:44
+#: app/pages/EventRulesOverview/index.tsx:76:35
 msgid "Rules overview"
 msgstr "Агляд правілаў"
 
-#: app/components/MainMenu.tsx:91:36 app/components/MainMenu.tsx:92:24
+#: app/components/MainMenu.tsx:93:36 app/components/MainMenu.tsx:94:24
 msgctxt "Event menu"
 msgid "Rules overview"
 msgstr "Агляд правілаў"
 
-#: app/pages/EventRulesOverview/index.tsx:68:24
+#: app/pages/EventRulesOverview/index.tsx:70:24
 msgid "Rules overview for the event \"%1\" provided by Mahjong Pantheon"
 msgstr "Агляд правілаў падзеі «%1» ад Mahjong Pantheon"
 
-#: app/pages/EventRulesOverview/TabsList.tsx:43:10
+#: app/pages/EventRulesOverview/TabsList.tsx:48:12
 msgid "Ruleset details"
 msgstr "Падрабязнасці правілаў"
 
-#: app/pages/EventRulesOverview/index.tsx:56:12
+#: app/pages/EventRulesOverview/index.tsx:58:12
 msgid "Ruleset details page is not available for aggregated events"
 msgstr "Падрабязнасці правілаў недаступныя для аб'яднаных падзей"
 
@@ -1531,7 +1594,7 @@ msgid "Select uma bonus type"
 msgstr "Выберыце тып бонусу ума"
 
 #: app/pages/EventRulesOverview/LocalSettings.tsx:36:16
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:98:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:106:16
 msgid "Series length"
 msgstr "Даўжыня серыі"
 
@@ -1540,7 +1603,7 @@ msgstr "Даўжыня серыі"
 msgid "Series rating"
 msgstr "Рэйтынг серый"
 
-#: app/components/MainMenu.tsx:146:38 app/components/MainMenu.tsx:147:26
+#: app/components/MainMenu.tsx:151:38 app/components/MainMenu.tsx:152:26
 msgctxt "Event menu"
 msgid "Series rating"
 msgstr "Рэйтынг серый"
@@ -1573,11 +1636,11 @@ msgstr "Сёсусі"
 msgid "Shuffle players on the same table randomly"
 msgstr "Выпадкова размеркаваць гульцоў за адным сталом"
 
-#: app/components/MainMenu.tsx:206:34 app/components/MainMenu.tsx:207:22
+#: app/components/MainMenu.tsx:211:34 app/components/MainMenu.tsx:212:22
 msgid "Sign in"
 msgstr "Увайсці"
 
-#: app/components/MainMenu.tsx:217:34 app/components/MainMenu.tsx:218:22
+#: app/components/MainMenu.tsx:222:34 app/components/MainMenu.tsx:223:22
 msgid "Sign up"
 msgstr "Зарэгістравацца"
 
@@ -1639,7 +1702,7 @@ msgstr "Суканцу"
 msgid "Tables state"
 msgstr "Стан сталоў"
 
-#: app/components/MainMenu.tsx:116:38 app/components/MainMenu.tsx:117:26
+#: app/components/MainMenu.tsx:118:38 app/components/MainMenu.tsx:119:26
 msgctxt "Event menu"
 msgid "Tables state"
 msgstr "Стан сталоў"
@@ -1664,7 +1727,7 @@ msgstr ""
 msgid "Team"
 msgstr "Каманда"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:59:33
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:67:33
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:78:24
 msgid "Team tournament"
 msgstr "Камандны турнір"
@@ -1718,7 +1781,7 @@ msgstr "Таймер"
 msgid "Timer & seating"
 msgstr "Таймер і рассадка"
 
-#: app/components/MainMenu.tsx:157:40 app/components/MainMenu.tsx:158:28
+#: app/components/MainMenu.tsx:162:40 app/components/MainMenu.tsx:163:28
 msgctxt "Event menu"
 msgid "Timer & seating"
 msgstr "Таймер і рассадка"
@@ -1743,7 +1806,7 @@ msgstr ""
 msgid "To damaten hands: "
 msgstr "У рукі з даматэнам: "
 
-#: app/components/MainMenu.tsx:185:32 app/components/MainMenu.tsx:186:20
+#: app/components/MainMenu.tsx:190:32 app/components/MainMenu.tsx:191:20
 msgid "To events list"
 msgstr "Да спісу падзей"
 
@@ -1755,11 +1818,11 @@ msgstr "У рукі з рыічы: "
 msgid "To open hands: "
 msgstr "У адкрытыя рукі: "
 
-#: app/components/MainMenu.tsx:329:33 app/components/MainMenu.tsx:330:20
+#: app/components/MainMenu.tsx:334:33 app/components/MainMenu.tsx:335:20
 msgid "Toggle color scheme"
 msgstr "Змяніць каляровую схему"
 
-#: app/components/MainMenu.tsx:318:33 app/components/MainMenu.tsx:319:20
+#: app/components/MainMenu.tsx:323:33 app/components/MainMenu.tsx:324:20
 msgid "Toggle dimmed colors"
 msgstr "Пераключыць прыглушаныя колеры"
 
@@ -1767,6 +1830,7 @@ msgstr "Пераключыць прыглушаныя колеры"
 msgid "Toitoi"
 msgstr "Той-той"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:21:16
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:93:16
 msgid "Tonpuusen"
 msgstr "Тонпусэн"
@@ -1784,11 +1848,11 @@ msgstr "Усяго страчана ачкоў: "
 msgid "Total: %1 / Still playing: %2 / Finished: %3"
 msgstr "Усяго: %1 / Яшчэ гуляюць: %2 / Завершылі: %3"
 
-#: app/components/EventTypeIcon.tsx:54:18
+#: app/components/EventTypeIcon.tsx:56:18
 msgid "Tournament"
 msgstr "Турнір"
 
-#: app/pages/EventRulesOverview/TabsList.tsx:60:12
+#: app/pages/EventRulesOverview/TabsList.tsx:66:12
 msgid "Tournament settings"
 msgstr "Налады турніру"
 
@@ -1809,6 +1873,10 @@ msgstr "Цумо: %1"
 msgid "Tsuuiisou"
 msgstr "Цуіса"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:75:16
+msgid "Turn duration"
+msgstr ""
+
 #: app/pages/EventRulesOverview/UmaSelect.tsx:55:20
 msgid "Uma bonus for 1st place"
 msgstr "Бонус ума за 1-е месца"
@@ -1824,6 +1892,10 @@ msgstr "Штраф ума за 3-е месца"
 #: app/pages/EventRulesOverview/UmaSelect.tsx:74:22
 msgid "Uma penalty for 4th place"
 msgstr "Штраф ума за 4-е месца"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:70:22
+msgid "Use one red five in each suit."
+msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:273:22
 msgid "Use yakitori rule"
@@ -1942,7 +2014,7 @@ msgstr "Дазволеныя яку"
 msgid "Yaku collected over all time"
 msgstr "Яку, сабраныя за ўвесь час"
 
-#: app/pages/EventRulesOverview/TabsList.tsx:77:10
+#: app/pages/EventRulesOverview/TabsList.tsx:89:12
 msgid "Yaku settings"
 msgstr "Налады яку"
 

@@ -136,6 +136,18 @@ export class OnlineSessionModel extends Model {
       );
     }
 
+    return this.storeParsedSession(event, session, rounds, replayHash, replayLink, platformId);
+  }
+
+  async storeParsedSession(
+    event: EventEntity,
+    session: SessionEntity,
+    rounds: RoundEntity[],
+    replayHash: string,
+    replayLink: string,
+    platformId: PlatformType,
+    preserveSeating = false
+  ): Promise<GamesAddOnlineReplayResponse> {
     if (rounds.length === 0) {
       throw new DataMalformedError('The replay has no rounds');
     }
@@ -163,8 +175,9 @@ export class OnlineSessionModel extends Model {
     }
 
     const playerIds = session.intermediateResults?.playerIds ?? [];
-    session.representationalHash = sha1(playerIds.join(',') + new Date().getTime().toString());
-    session.endDate = moment.utc().format('YYYY-MM-DD HH:mm:ss');
+    if (!preserveSeating)
+      session.representationalHash = sha1(playerIds.join(',') + new Date().getTime().toString());
+    session.endDate ??= moment.utc().format('YYYY-MM-DD HH:mm:ss');
 
     // History stores the session ID as a scalar, so reserve it before the final flush.
     if (!session.id) {
@@ -233,7 +246,7 @@ export class OnlineSessionModel extends Model {
     const playerModel = this.getModel(PlayerModel);
     const cronModel = this.getModel(CronModel);
 
-    const sessionPlayerEntities = playerIds.map((id, idx) => {
+    const sessionPlayerEntities = (preserveSeating ? [] : playerIds).map((id, idx) => {
       const e = new SessionPlayerEntity();
       e.order = idx + 1;
       e.playerId = id;

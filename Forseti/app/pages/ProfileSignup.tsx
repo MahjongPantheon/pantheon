@@ -31,17 +31,19 @@ import {
 } from '@mantine/core';
 import { IconCircleCheck, IconLock, IconMailQuestion, IconSignature } from '@tabler/icons-react';
 import { Link } from 'wouter';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useApi } from '../hooks/api';
 import { useDisclosure } from '@mantine/hooks';
 import { usePageTitle } from '../hooks/pageTitle';
 import { calcPasswordStrength } from '../helpers/passwordStrength';
 import { env } from '../env';
+import { useStorage } from '../hooks/storage';
 
-export const ProfileSignup: React.FC = () => {
+export const ProfileSignup: React.FC<{ upgrade?: boolean }> = ({ upgrade = false }) => {
   const i18n = useI18n();
-  usePageTitle(i18n._t('Register new account'));
+  usePageTitle(upgrade ? i18n._t('Complete registration') : i18n._t('Register new account'));
   const api = useApi();
+  const storage = useStorage();
   api.setEventId(0);
   const [success, setSuccess] = useState(false);
   const [registerInProgress, setRegisterInProgress] = useState(false);
@@ -66,35 +68,59 @@ export const ProfileSignup: React.FC = () => {
     },
   });
 
+  useEffect(() => {
+    if (!upgrade) return;
+    let active = true;
+    const personId = storage.getPersonId();
+    if (personId)
+      void api
+        .getPersonalInfo(personId)
+        .then((person) => {
+          if (active && person && !form.isDirty('title')) form.setFieldValue('title', person.title);
+        })
+        .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [api, storage, upgrade]);
+
   const submitForm = useCallback(
     (values: { email: string; title: string; password: string }) => {
       setRegisterInProgress(true);
-      api
-        .requestRegistration(
-          values.email.trim().toLowerCase(),
-          values.title.trim(),
-          values.password.trim()
-        )
+      const request = upgrade
+        ? api.requestAccountUpgrade.bind(api)
+        : api.requestRegistration.bind(api);
+      request(values.email.trim().toLowerCase(), values.title.trim(), values.password.trim())
         .then((resp) => {
           if (resp.approvalCode && process.env.NODE_ENV !== 'production') {
             // debug mode; code will not be sent in production mode
             alert(
-              'Confirmation link: ' + window.location.host + '/profile/confirm/' + resp.approvalCode
+              'Confirmation link: ' +
+                window.location.origin +
+                (upgrade ? '/profile/complete/confirm/' : '/profile/confirm/') +
+                resp.approvalCode
             );
           }
           setSuccess(true);
           setRegisterInProgress(false);
         })
-        .catch(() => {
+        .catch((error: { code?: string }) => {
           setSuccess(false);
           setRegisterInProgress(false);
+          if (upgrade && error.code === 'already_exists') {
+            form.setFieldError(
+              'email',
+              i18n._t('This email is already registered. Use another email.')
+            );
+            return;
+          }
           form.setFieldError(
             'password',
             i18n._t('Failed to request registration. Is your connection stable?')
           );
         });
     },
-    [api]
+    [api, upgrade]
   );
 
   const [opened, { toggle }] = useDisclosure(false);
@@ -110,6 +136,13 @@ export const ProfileSignup: React.FC = () => {
             color='green'
           >
             {i18n._t('Please check your mailbox for the verification email.')}
+            {upgrade && (
+              <p>
+                {i18n._t(
+                  'Your code phrase will keep working until you confirm your email. Then use your new email and password to log in.'
+                )}
+              </p>
+            )}
           </Alert>
         </Container>
       </>
@@ -119,9 +152,18 @@ export const ProfileSignup: React.FC = () => {
   return (
     <>
       <Container>
+        {upgrade && (
+          <Alert title={i18n._t('Complete registration')} mb='md'>
+            {i18n._t(
+              'Add an email and password to your current account. Your ID, characters and game progress will be kept.'
+            )}
+          </Alert>
+        )}
         <form onSubmit={form.onSubmit(submitForm)}>
           <TextInput
             data-testid='forseti-signup-email'
+            required={upgrade}
+            autoComplete={upgrade ? 'off' : undefined}
             leftSection={<IconMailQuestion size='1rem' />}
             description={i18n._t('Enter your e-mail address')}
             {...form.getInputProps('email')}
@@ -138,6 +180,8 @@ export const ProfileSignup: React.FC = () => {
           <Space h='md' />
           <PasswordInput
             data-testid='forseti-signup-password'
+            required={upgrade}
+            autoComplete='new-password'
             description={i18n._t('Enter strong password')}
             leftSection={<IconLock size='1rem' />}
             {...form.getInputProps('password')}
@@ -150,13 +194,15 @@ export const ProfileSignup: React.FC = () => {
             {...form.getInputProps('privacyPolicy', { type: 'checkbox' })}
           />
           <Group justify='flex-end' mt='md'>
-            <Link to='/profile/login'>
-              <Button data-testid='forseti-signup-go-to-login' variant='outline'>
-                {i18n._t('Already registered?')}
-              </Button>
-            </Link>
+            {!upgrade && (
+              <Link to='/profile/login'>
+                <Button data-testid='forseti-signup-go-to-login' variant='outline'>
+                  {i18n._t('Already registered?')}
+                </Button>
+              </Link>
+            )}
             <Button type='submit' data-testid='forseti-signup-submit' disabled={registerInProgress}>
-              {i18n._t('Register new account')}
+              {upgrade ? i18n._t('Send confirmation email') : i18n._t('Register new account')}
             </Button>
           </Group>
         </form>

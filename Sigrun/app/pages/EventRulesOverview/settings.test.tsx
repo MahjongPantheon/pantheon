@@ -1,8 +1,16 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { MantineProvider } from '@mantine/core';
+import { MantineProvider, Tabs } from '@mantine/core';
+import { TabsList } from './TabsList';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { Event, EventType, GameConfig, UmaType, WindShuffleMode } from 'tsclients/proto/atoms.pb';
+import {
+  Event,
+  EventType,
+  GameConfig,
+  TurnDuration,
+  UmaType,
+  WindShuffleMode,
+} from 'tsclients/proto/atoms.pb';
 import { YakuId } from '../../helpers/yaku';
 import { I18nService } from '../../services/i18n';
 import { LocalSettings } from './LocalSettings';
@@ -47,6 +55,7 @@ const config = GameConfig.decode(
   })
 );
 beforeEach(() => {
+  vi.stubEnv('VITE_ENABLE_PANTHEON_ADDON', 'true');
   Object.defineProperty(document, 'fonts', {
     configurable: true,
     value: { addEventListener: vi.fn(), removeEventListener: vi.fn() },
@@ -58,6 +67,7 @@ beforeEach(() => {
   }));
 });
 afterEach(() => {
+  vi.unstubAllEnvs();
   cleanup();
   vi.unstubAllGlobals();
 });
@@ -204,5 +214,114 @@ it.each([
     expect(input.value).toBe(label);
     expect(input.readOnly).toBe(true);
     expect(renderToString(component)).toContain(`value="${label}"`);
+  }
+);
+
+it('previews exactly the Pantheon game choices and renders them on the server', () => {
+  const customized = {
+    ...config,
+    rulesetConfig: {
+      ...config.rulesetConfig,
+      startPoints: 40000,
+      withAkadora: false,
+      withKazoe: true,
+      withKuitan: true,
+      turnDuration: TurnDuration.TURN_DURATION_60_20,
+    },
+  };
+  const content = (
+    <MantineProvider env='test'>
+      <OnlineSettings
+        event={{ ...event, type: EventType.EVENT_TYPE_PANTHEON }}
+        config={customized}
+        i18n={i18n}
+      />
+    </MantineProvider>
+  );
+  const { container } = render(content);
+  expect(screen.getByLabelText<HTMLInputElement>('Initial points').value).toBe('40000');
+  expect(screen.getByLabelText<HTMLInputElement>('Akadora').checked).toBe(false);
+  expect(screen.getByLabelText<HTMLInputElement>('Kazoe yakuman').checked).toBe(true);
+  expect(screen.getByLabelText<HTMLInputElement>('Turn duration').value).toBe('60+20');
+  expect(screen.queryByLabelText('Lobby ID')).toBeNull();
+  expect(screen.queryByLabelText('Chips value')).toBeNull();
+  expect(container.querySelectorAll('input[type="checkbox"]')).toHaveLength(8);
+  for (const field of container.querySelectorAll('input')) expect(field.readOnly).toBe(true);
+  expect(renderToString(content)).toContain('60+20');
+});
+
+it('keeps the legacy read-only form while disabled and updates on late configuration', () => {
+  vi.stubEnv('VITE_ENABLE_PANTHEON_ADDON', 'false');
+  const content = (
+    <MantineProvider env='test'>
+      <OnlineSettings
+        config={config}
+        event={{ ...event, type: EventType.EVENT_TYPE_PANTHEON }}
+        i18n={i18n}
+      />
+    </MantineProvider>
+  );
+  render(content);
+  expect(screen.getByLabelText<HTMLInputElement>('Lobby ID').value).toBe('123');
+  expect(screen.queryByLabelText('Tonpuusen')).toBeNull();
+  expect(renderToString(content)).toContain('Lobby ID');
+  expect(renderToString(content)).not.toContain('Tonpuusen');
+  vi.stubEnv('VITE_ENABLE_PANTHEON_ADDON', 'true');
+  fireEvent(window, new window.Event('pantheon:environment'));
+  expect(screen.getByLabelText('Tonpuusen')).toBeTruthy();
+  expect(screen.queryByLabelText('Lobby ID')).toBeNull();
+  expect(renderToString(content)).toContain('Tonpuusen');
+});
+
+it('retains the legacy online tabs for existing add-on events while disabled', () => {
+  vi.stubEnv('VITE_ENABLE_PANTHEON_ADDON', 'false');
+  const content = (
+    <MantineProvider env='test'>
+      <Tabs defaultValue='ruleset_tuning'>
+        <Tabs.List>
+          <TabsList eventType={EventType.EVENT_TYPE_PANTHEON} i18n={i18n} />
+        </Tabs.List>
+      </Tabs>
+    </MantineProvider>
+  );
+  render(content);
+  expect(screen.getByRole('tab', { name: 'Ruleset details' })).toBeTruthy();
+  expect(screen.getByRole('tab', { name: 'Online event settings' })).toBeTruthy();
+  expect(screen.getByRole('tab', { name: 'Yaku settings' })).toBeTruthy();
+  expect(renderToString(content)).toContain('Ruleset details');
+});
+
+it.each([false, true])(
+  'preserves every existing tab and gates only add-on tabs with flag %s',
+  (enabled) => {
+    vi.stubEnv('VITE_ENABLE_PANTHEON_ADDON', String(enabled));
+    for (const [type, label] of [
+      [EventType.EVENT_TYPE_LOCAL, 'Local event settings'],
+      [EventType.EVENT_TYPE_TOURNAMENT, 'Tournament settings'],
+      [EventType.EVENT_TYPE_ONLINE, 'Online event settings'],
+      [EventType.EVENT_TYPE_PANTHEON, 'Online event settings'],
+      [EventType.EVENT_TYPE_ONLINE_TOURNAMENT, 'Online event settings'],
+    ] as const) {
+      const { unmount } = render(
+        <MantineProvider env='test'>
+          <Tabs defaultValue='ruleset_tuning'>
+            <Tabs.List>
+              <TabsList eventType={type} i18n={i18n} />
+            </Tabs.List>
+          </Tabs>
+        </MantineProvider>
+      );
+      expect(screen.getByRole('tab', { name: label })).toBeTruthy();
+      const optional =
+        enabled &&
+        (type === EventType.EVENT_TYPE_PANTHEON || type === EventType.EVENT_TYPE_ONLINE_TOURNAMENT);
+      expect(screen.queryAllByRole('tab', { name: 'Ruleset details' })).toHaveLength(
+        optional ? 0 : 1
+      );
+      expect(screen.queryAllByRole('tab', { name: 'Yaku settings' })).toHaveLength(
+        optional ? 0 : 1
+      );
+      unmount();
+    }
   }
 );

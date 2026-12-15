@@ -139,3 +139,14 @@ response change together with Sigrun to distinguish unknown hashes from outages.
 ### Legend
 
 **Sigrun** (Old Norse "victory rune") is a valkyrie in Norse mythology. See wikipedia for details :)
+
+### Pantheon gameplay customization
+
+Pantheon online games use a separate event type. Event-lobby sessions capture
+starting points, tonpuusen, agariyame, bankruptcy, atamahane, kazoe yakuman,
+kiriage mangan, kuitan, akadora and the selected turn duration at matchmaking.
+Forseti's online settings tab and Sigrun's rules preview show the same options.
+See [defaults, local scoring-library setup and review assumptions](../docs/reviews/gameplay-customization.md).
+
+Optional online-game icons, navigation and rules controls default to off behind
+`VITE_ENABLE_PANTHEON_ADDON=false`. See [the rollout guide](../docs/technical/optional-online-addon.md).

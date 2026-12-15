@@ -1,3 +1,4 @@
+import { usePantheonAddon } from '../hooks/pantheonAddon';
 /*  Forseti: personal area & event control panel
  *  Copyright (C) 2023  o.klimenko aka ctizen
  *
@@ -57,8 +58,10 @@ import { FileUploadButton } from '../components/FileUploadButton';
 import { env } from '../env';
 import { useDisclosure } from '@mantine/hooks';
 import { isRoninIdTaken } from '../helpers/roninIdTaken';
+import { isNicknameTaken } from '../helpers/nicknameTaken';
 
 export const ProfileManage: React.FC = () => {
+  const addonEnabled = usePantheonAddon();
   const i18n = useI18n();
   usePageTitle(i18n._t('Manage your account'));
   const api = useApi();
@@ -81,6 +84,7 @@ export const ProfileManage: React.FC = () => {
     initialValues: {
       email: '',
       title: '',
+      nickname: '',
       country: '',
       city: '',
       phone: '',
@@ -92,6 +96,10 @@ export const ProfileManage: React.FC = () => {
 
     validate: {
       title: (value: string) => (value.trim().toLowerCase() ? null : i18n._t('Invalid title')),
+      nickname: (value: string) =>
+        addonEnabled && [...value.trim().normalize('NFC')].length > 12
+          ? i18n._t('Nickname cannot be longer than 12 characters')
+          : null,
       tenhouId: (value: string) =>
         value.length > 8
           ? i18n._t(
@@ -118,6 +126,7 @@ export const ProfileManage: React.FC = () => {
     (values: {
       email: string;
       title: string;
+      nickname: string;
       country: string;
       city: string;
       phone: string;
@@ -141,7 +150,8 @@ export const ProfileManage: React.FC = () => {
           '',
           -1,
           -1,
-          values.roninId.trim()
+          values.roninId.trim(),
+          addonEnabled ? values.nickname.trim() : undefined
         )
         .then((resp) => {
           setIsSaving(false);
@@ -153,6 +163,10 @@ export const ProfileManage: React.FC = () => {
         })
         .catch((err: unknown) => {
           setIsSaving(false);
+          if (isNicknameTaken(err)) {
+            form.setFieldError('nickname', i18n._t('This nickname is already taken'));
+            return;
+          }
           if (isRoninIdTaken(err)) {
             form.setFieldError('roninId', i18n._t('This Ronin nickname is already taken'));
             return;
@@ -163,7 +177,7 @@ export const ProfileManage: React.FC = () => {
           });
         });
     },
-    [api]
+    [api, addonEnabled]
   );
 
   useEffect(() => {
@@ -175,6 +189,7 @@ export const ProfileManage: React.FC = () => {
       api.getPersonalInfo(personId).then((resp) => {
         form.setFieldValue('email', resp.email);
         form.setFieldValue('title', resp.title);
+        form.setFieldValue('nickname', resp.nickname ?? '');
         form.setFieldValue('city', resp.city);
         form.setFieldValue('phone', resp.phone);
         form.setFieldValue('tenhouId', resp.tenhouId);
@@ -228,6 +243,22 @@ export const ProfileManage: React.FC = () => {
               data-testid='forseti-profile-manage-title'
               {...form.getInputProps('title')}
             />
+            {addonEnabled && (
+              <>
+                <Space h='md' />
+                <TextInput
+                  leftSection={<IconIdBadge2 size='1rem' />}
+                  label={i18n._t('Pantheon nickname')}
+                  description={i18n._t(
+                    'Shown in online games and chat. Up to 12 characters, unique ignoring case. Leave empty to use NoName.'
+                  )}
+                  placeholder='NoName'
+                  data-testid='forseti-profile-manage-nickname'
+                  {...form.getInputProps('nickname')}
+                />
+                <Space h='md' />
+              </>
+            )}
             <TextInput
               data-testid='forseti-profile-system-id'
               disabled={true}

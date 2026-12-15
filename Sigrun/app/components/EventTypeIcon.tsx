@@ -1,3 +1,5 @@
+import { eventTypeForPresentation } from '../../../Common/onlineRules';
+import { usePantheonAddon } from '../hooks/pantheonAddon';
 /*  Sigrun: rating tables and statistics frontend
  *  Copyright (C) 2023  o.klimenko aka ctizen
  *
@@ -29,10 +31,12 @@ export const EventTypeIcon = ({
   iconSize?: number;
   size?: MantineSize;
 }) => {
+  const addonEnabled = usePantheonAddon();
   const i18n = useI18n();
+  const visibleEventType = eventTypeForPresentation(event.type, addonEnabled);
   return (
     <>
-      {event.type === EventType.EVENT_TYPE_LOCAL && (
+      {visibleEventType === EventType.EVENT_TYPE_LOCAL && (
         <Tooltip
           events={{ hover: true, touch: true, focus: true }}
           openDelay={500}
@@ -45,7 +49,7 @@ export const EventTypeIcon = ({
           </Avatar>
         </Tooltip>
       )}
-      {event.type === EventType.EVENT_TYPE_TOURNAMENT && (
+      {visibleEventType === EventType.EVENT_TYPE_TOURNAMENT && (
         <Tooltip
           events={{ hover: true, touch: true, focus: true }}
           openDelay={500}
@@ -58,13 +62,24 @@ export const EventTypeIcon = ({
           </Avatar>
         </Tooltip>
       )}
-      {event.type === EventType.EVENT_TYPE_ONLINE && (
+      {(visibleEventType === EventType.EVENT_TYPE_ONLINE ||
+        (addonEnabled &&
+          (visibleEventType === EventType.EVENT_TYPE_PANTHEON ||
+            visibleEventType === EventType.EVENT_TYPE_ONLINE_TOURNAMENT))) && (
         <Tooltip
           events={{ hover: true, touch: true, focus: true }}
           openDelay={500}
           position='bottom'
           withArrow
-          label={i18n._t('Online event')}
+          label={
+            addonEnabled &&
+            (visibleEventType === EventType.EVENT_TYPE_PANTHEON ||
+              visibleEventType === EventType.EVENT_TYPE_ONLINE_TOURNAMENT)
+              ? visibleEventType === EventType.EVENT_TYPE_ONLINE_TOURNAMENT
+                ? i18n._t('Online tournament')
+                : i18n._t('Pantheon online game')
+              : i18n._t('Online event')
+          }
         >
           <Avatar color='blue' radius='xl' size={size}>
             <IconNetwork size={iconSize} />

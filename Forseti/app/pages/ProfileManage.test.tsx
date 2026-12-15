@@ -27,11 +27,14 @@ let container: HTMLDivElement;
 let root: Root;
 
 beforeEach(async () => {
+  vi.stubEnv('VITE_ENABLE_PANTHEON_ADDON', 'true');
   vi.resetAllMocks();
+  api.updatePersonalInfo.mockResolvedValue(true);
   api.getCountries.mockResolvedValue({ countries: [], preferredByIp: 'DE' });
   api.getPersonalInfo.mockResolvedValue({
     email: 'a@b.test',
     title: 'Alice',
+    nickname: 'AliceOnline',
     city: '',
     phone: '',
     tenhouId: '',
@@ -52,6 +55,7 @@ beforeEach(async () => {
 });
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   act(() => root.unmount());
   container.remove();
 });
@@ -63,6 +67,54 @@ async function save() {
       .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
   });
 }
+
+async function setNickname(value: string) {
+  const input = container.querySelector<HTMLInputElement>(
+    '[data-testid="forseti-profile-manage-nickname"]'
+  )!;
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, value);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+}
+
+it('loads the nickname separately and saves a trimmed Unicode nickname', async () => {
+  const input = container.querySelector<HTMLInputElement>(
+    '[data-testid="forseti-profile-manage-nickname"]'
+  )!;
+  expect(input.value).toBe('AliceOnline');
+  await setNickname('  ' + '😀'.repeat(12) + '  ');
+  api.updatePersonalInfo.mockResolvedValue(true);
+  await save();
+  expect(api.updatePersonalInfo.mock.calls[0][13]).toBe('😀'.repeat(12));
+  expect(api.updatePersonalInfo.mock.calls[0][1]).toBe('Alice');
+});
+
+it('shows a taken nickname on its field', async () => {
+  api.updatePersonalInfo.mockRejectedValue({
+    code: 'already_exists',
+    msg: 'Nickname is already taken',
+  });
+  await save();
+  const field = container.querySelector('[data-testid="forseti-profile-manage-nickname"]')!;
+  expect(field.closest('.mantine-InputWrapper-root')?.textContent).toContain(
+    'This nickname is already taken'
+  );
+  expect(show).not.toHaveBeenCalled();
+});
+
+it.each(['a', 'я', '界', '😀'])('rejects more than twelve %s characters', async (character) => {
+  await setNickname(character.repeat(13));
+  await save();
+  expect(api.updatePersonalInfo).not.toHaveBeenCalled();
+  expect(container.textContent).toContain('Nickname cannot be longer than 12 characters');
+});
+
+it('lets the user clear their nickname', async () => {
+  await setNickname('   ');
+  await save();
+  expect(api.updatePersonalInfo.mock.calls[0][13]).toBe('');
+});
 
 it('shows a taken Ronin nickname as an error on its field', async () => {
   api.updatePersonalInfo.mockRejectedValue({
@@ -107,4 +159,15 @@ it('saves the trimmed Ronin nickname and reports a refused save', async () => {
 
   await save();
   expect(show).toHaveBeenCalledWith(expect.objectContaining({ color: 'red' }));
+});
+
+it('hides the nickname and leaves it out of profile updates when disabled', async () => {
+  act(() => {
+    vi.stubEnv('VITE_ENABLE_PANTHEON_ADDON', 'false');
+    window.dispatchEvent(new Event('pantheon:environment'));
+  });
+  expect(container.querySelector('[data-testid="forseti-profile-manage-nickname"]')).toBeNull();
+  await save();
+  expect(api.updatePersonalInfo).toHaveBeenCalledTimes(1);
+  expect(api.updatePersonalInfo.mock.calls[0][13]).toBeUndefined();
 });

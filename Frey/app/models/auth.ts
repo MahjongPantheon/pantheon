@@ -34,6 +34,7 @@ import {
   NotFoundError,
 } from '../helpers/errors';
 import { env } from '../helpers/env';
+import { assertEmailAvailable } from '../helpers/accountEmail';
 
 export async function authorize(
   db: Database,
@@ -62,45 +63,40 @@ export async function authorize(
 }
 
 export async function approveRegistration(
-  db: Database,
+  database: Database,
   payload: AuthApproveRegistrationPayload
 ): Promise<AuthApproveRegistrationResponse> {
-  const regData = await db
-    .selectFrom('registrant')
-    .where('approval_code', '=', payload.approvalCode)
-    .selectAll()
-    .execute();
+  return database.transaction().execute(async (db) => {
+    const regData = await db
+      .selectFrom('registrant')
+      .where('approval_code', '=', payload.approvalCode)
+      .selectAll()
+      .forUpdate()
+      .execute();
 
-  if (regData.length === 0) {
-    throw new InvalidInputError('Approval code is invalid');
-  }
+    if (regData.length === 0) {
+      throw new InvalidInputError('Approval code is invalid');
+    }
 
-  const personData = await db
-    .selectFrom('person')
-    .where('email', '=', regData[0].email)
-    .select(['id'])
-    .execute();
+    await assertEmailAvailable(db, regData[0].email);
 
-  if (personData.length > 0) {
-    throw new ExistsError('Email is already registered');
-  }
+    const ret = await db
+      .insertInto('person')
+      .values({
+        email: regData[0].email,
+        auth_salt: regData[0].auth_salt,
+        auth_hash: regData[0].auth_hash,
+        title: regData[0].title,
+        disabled: 0,
+        country: '',
+      })
+      .returning('id')
+      .execute();
 
-  const ret = await db
-    .insertInto('person')
-    .values({
-      email: regData[0].email,
-      auth_salt: regData[0].auth_salt,
-      auth_hash: regData[0].auth_hash,
-      title: regData[0].title,
-      disabled: 0,
-      country: '',
-    })
-    .returning('id')
-    .execute();
+    await db.deleteFrom('registrant').where('approval_code', '=', payload.approvalCode).execute();
 
-  await db.deleteFrom('registrant').where('approval_code', '=', payload.approvalCode).execute();
-
-  return { personId: ret[0].id };
+    return { personId: ret[0].id };
+  });
 }
 
 export async function approveResetPassword(
@@ -223,6 +219,7 @@ export async function me(
     hasAvatar: !!personData.has_avatar,
     lastUpdate: personData.last_update ?? '',
     roninId: personData.ronin_id ?? '',
+    codeAccount: personData.code_account ?? false,
   };
 }
 
@@ -305,6 +302,7 @@ export async function requestResetPassword(
   const result = await db
     .selectFrom('person')
     .where('email', '=', payload.email)
+    .where('id', 'not in', db.selectFrom('tournament_bot').select('person_id'))
     .select('id')
     .execute();
 

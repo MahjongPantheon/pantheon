@@ -1,3 +1,4 @@
+import { usePantheonAddon } from './hooks/pantheonAddon';
 /*  Forseti: personal area & event control panel
  *  Copyright (C) 2023  o.klimenko aka ctizen
  *
@@ -39,14 +40,29 @@ import { ProfileNotifications } from './pages/ProfileNotifications';
 import { PrivilegesManage } from './pages/PrivilegesManage';
 
 export const App = () => {
+  const addonEnabled = usePantheonAddon();
   return (
     <Switch>
       <Route path='/' component={OwnedEvents} />
       <Route path='/stats' component={SystemStats} />
       <Route path='/stats/:period' component={SystemStats} />
 
-      <Route path='/profile/login' component={ProfileLogin} />
-      <Route path='/profile/signup' component={ProfileSignup} />
+      <Route path='/profile/login'>
+        <ProfileLogin />
+      </Route>
+      <Route path='/profile/signup'>
+        <ProfileSignup />
+      </Route>
+      {addonEnabled && (
+        <Route path='/profile/complete'>
+          <ProfileSignup upgrade />
+        </Route>
+      )}
+      {addonEnabled && (
+        <Route path='/profile/complete/confirm/:code'>
+          {(params) => <ProfileConfirm params={{ code: params.code }} upgrade />}
+        </Route>
+      )}
       <Route path='/profile/confirm/:code' component={ProfileConfirm} />
       <Route path='/profile/resetPassword' component={ProfileResetPassword} />
       <Route path='/profile/resetPasswordConfirm/:code' component={ProfileResetPasswordConfirm} />

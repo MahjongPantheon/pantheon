@@ -24,6 +24,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { createGameApi } from './app/services/gameApi';
 
 export default defineConfig({
+  optimizeDeps: { exclude: ['tsclients'] },
   ssr: {
     noExternal: ['tsclients'],
   },

@@ -4,6 +4,8 @@ export const EventType = {
   EVENT_TYPE_TOURNAMENT: "EVENT_TYPE_TOURNAMENT",
   EVENT_TYPE_LOCAL: "EVENT_TYPE_LOCAL",
   EVENT_TYPE_ONLINE: "EVENT_TYPE_ONLINE",
+  EVENT_TYPE_PANTHEON: "EVENT_TYPE_PANTHEON",
+  EVENT_TYPE_ONLINE_TOURNAMENT: "EVENT_TYPE_ONLINE_TOURNAMENT",
   /**
    * @private
    */
@@ -20,6 +22,12 @@ export const EventType = {
       }
       case 3: {
         return "EVENT_TYPE_ONLINE";
+      }
+      case 4: {
+        return "EVENT_TYPE_PANTHEON";
+      }
+      case 5: {
+        return "EVENT_TYPE_ONLINE_TOURNAMENT";
       }
       // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
       default: {
@@ -43,6 +51,12 @@ export const EventType = {
       }
       case "EVENT_TYPE_ONLINE": {
         return 3;
+      }
+      case "EVENT_TYPE_PANTHEON": {
+        return 4;
+      }
+      case "EVENT_TYPE_ONLINE_TOURNAMENT": {
+        return 5;
       }
       // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
       default: {
@@ -389,6 +403,7 @@ export const PlatformType = {
   PLATFORM_TYPE_TENHOUNET: "PLATFORM_TYPE_TENHOUNET",
   PLATFORM_TYPE_MAHJONGSOUL: "PLATFORM_TYPE_MAHJONGSOUL",
   PLATFORM_TYPE_RONIN: "PLATFORM_TYPE_RONIN",
+  PLATFORM_TYPE_PANTHEON: "PLATFORM_TYPE_PANTHEON",
   /**
    * @private
    */
@@ -405,6 +420,9 @@ export const PlatformType = {
       }
       case 3: {
         return "PLATFORM_TYPE_RONIN";
+      }
+      case 4: {
+        return "PLATFORM_TYPE_PANTHEON";
       }
       // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
       default: {
@@ -428,6 +446,68 @@ export const PlatformType = {
       }
       case "PLATFORM_TYPE_RONIN": {
         return 3;
+      }
+      case "PLATFORM_TYPE_PANTHEON": {
+        return 4;
+      }
+      // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
+      default: {
+        return i;
+      }
+    }
+  }
+};
+export const TurnDuration = {
+  TURN_DURATION_UNSPECIFIED: "TURN_DURATION_UNSPECIFIED",
+  TURN_DURATION_60_20: "TURN_DURATION_60_20",
+  TURN_DURATION_30_10: "TURN_DURATION_30_10",
+  TURN_DURATION_20_5: "TURN_DURATION_20_5",
+  TURN_DURATION_10_3: "TURN_DURATION_10_3",
+  /**
+   * @private
+   */
+  _fromInt: function(i) {
+    switch (i) {
+      case 0: {
+        return "TURN_DURATION_UNSPECIFIED";
+      }
+      case 1: {
+        return "TURN_DURATION_60_20";
+      }
+      case 2: {
+        return "TURN_DURATION_30_10";
+      }
+      case 3: {
+        return "TURN_DURATION_20_5";
+      }
+      case 4: {
+        return "TURN_DURATION_10_3";
+      }
+      // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
+      default: {
+        return i;
+      }
+    }
+  },
+  /**
+   * @private
+   */
+  _toInt: function(i) {
+    switch (i) {
+      case "TURN_DURATION_UNSPECIFIED": {
+        return 0;
+      }
+      case "TURN_DURATION_60_20": {
+        return 1;
+      }
+      case "TURN_DURATION_30_10": {
+        return 2;
+      }
+      case "TURN_DURATION_20_5": {
+        return 3;
+      }
+      case "TURN_DURATION_10_3": {
+        return 4;
       }
       // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
       default: {
@@ -645,6 +725,7 @@ export const Person = {
       hasAvatar: false,
       lastUpdate: "",
       roninId: "",
+      nickname: void 0,
       ...msg
     };
   },
@@ -672,6 +753,9 @@ export const Person = {
     }
     if (msg.roninId) {
       writer.writeString(7, msg.roninId);
+    }
+    if (msg.nickname != void 0) {
+      writer.writeString(8, msg.nickname);
     }
     return writer;
   },
@@ -708,6 +792,10 @@ export const Person = {
         }
         case 7: {
           msg.roninId = reader.readString();
+          break;
+        }
+        case 8: {
+          msg.nickname = reader.readString();
           break;
         }
         default: {
@@ -757,6 +845,8 @@ export const PersonEx = {
       telegramId: "",
       notifications: "",
       roninId: "",
+      nickname: void 0,
+      codeAccount: void 0,
       ...msg
     };
   },
@@ -805,6 +895,12 @@ export const PersonEx = {
     }
     if (msg.roninId) {
       writer.writeString(15, msg.roninId);
+    }
+    if (msg.nickname != void 0) {
+      writer.writeString(16, msg.nickname);
+    }
+    if (msg.codeAccount != void 0) {
+      writer.writeBool(17, msg.codeAccount);
     }
     return writer;
   },
@@ -869,6 +965,14 @@ export const PersonEx = {
         }
         case 15: {
           msg.roninId = reader.readString();
+          break;
+        }
+        case 16: {
+          msg.nickname = reader.readString();
+          break;
+        }
+        case 17: {
+          msg.codeAccount = reader.readBool();
           break;
         }
         default: {
@@ -1158,6 +1262,7 @@ export const MyEvent = {
       title: "",
       description: "",
       isOnline: false,
+      platformId: PlatformType._fromInt(0),
       ...msg
     };
   },
@@ -1176,6 +1281,9 @@ export const MyEvent = {
     }
     if (msg.isOnline) {
       writer.writeBool(4, msg.isOnline);
+    }
+    if (msg.platformId && PlatformType._toInt(msg.platformId)) {
+      writer.writeEnum(5, PlatformType._toInt(msg.platformId));
     }
     return writer;
   },
@@ -1200,6 +1308,10 @@ export const MyEvent = {
         }
         case 4: {
           msg.isOnline = reader.readBool();
+          break;
+        }
+        case 5: {
+          msg.platformId = PlatformType._fromInt(reader.readEnum());
           break;
         }
         default: {
@@ -4723,6 +4835,7 @@ export const EventData = {
       allowManualAddReplay: false,
       windShuffleMode: void 0,
       requestId: void 0,
+      spectatorDelaySeconds: void 0,
       ...msg
     };
   },
@@ -4786,6 +4899,9 @@ export const EventData = {
     }
     if (msg.requestId != void 0) {
       writer.writeString(22, msg.requestId);
+    }
+    if (msg.spectatorDelaySeconds != void 0) {
+      writer.writeInt32(23, msg.spectatorDelaySeconds);
     }
     return writer;
   },
@@ -4872,6 +4988,10 @@ export const EventData = {
           msg.requestId = reader.readString();
           break;
         }
+        case 23: {
+          msg.spectatorDelaySeconds = reader.readInt32();
+          break;
+        }
         default: {
           reader.skipField();
           break;
@@ -4914,6 +5034,7 @@ export const TableState = {
       scores: [],
       players: [],
       extraTime: void 0,
+      currentHonbaCount: void 0,
       ...msg
     };
   },
@@ -4955,6 +5076,9 @@ export const TableState = {
     }
     if (msg.extraTime != void 0) {
       writer.writeInt32(10, msg.extraTime);
+    }
+    if (msg.currentHonbaCount != void 0) {
+      writer.writeInt32(11, msg.currentHonbaCount);
     }
     return writer;
   },
@@ -5004,6 +5128,10 @@ export const TableState = {
         }
         case 10: {
           msg.extraTime = reader.readInt32();
+          break;
+        }
+        case 11: {
+          msg.currentHonbaCount = reader.readInt32();
           break;
         }
         default: {
@@ -5915,6 +6043,10 @@ export const RulesetConfig = {
       chomboCountsAsHand: false,
       honbaValuePerPlayer: 0,
       allowTripleRonWithAbortives: false,
+      withAkadora: false,
+      turnDuration: TurnDuration._fromInt(0),
+      disableDoraHighlights: void 0,
+      disableWaitPopups: void 0,
       ...msg
     };
   },
@@ -6056,6 +6188,18 @@ export const RulesetConfig = {
     }
     if (msg.allowTripleRonWithAbortives) {
       writer.writeBool(47, msg.allowTripleRonWithAbortives);
+    }
+    if (msg.withAkadora) {
+      writer.writeBool(51, msg.withAkadora);
+    }
+    if (msg.turnDuration && TurnDuration._toInt(msg.turnDuration)) {
+      writer.writeEnum(48, TurnDuration._toInt(msg.turnDuration));
+    }
+    if (msg.disableDoraHighlights != void 0) {
+      writer.writeBool(49, msg.disableDoraHighlights);
+    }
+    if (msg.disableWaitPopups != void 0) {
+      writer.writeBool(50, msg.disableWaitPopups);
     }
     return writer;
   },
@@ -6256,6 +6400,22 @@ export const RulesetConfig = {
         }
         case 47: {
           msg.allowTripleRonWithAbortives = reader.readBool();
+          break;
+        }
+        case 51: {
+          msg.withAkadora = reader.readBool();
+          break;
+        }
+        case 48: {
+          msg.turnDuration = TurnDuration._fromInt(reader.readEnum());
+          break;
+        }
+        case 49: {
+          msg.disableDoraHighlights = reader.readBool();
+          break;
+        }
+        case 50: {
+          msg.disableWaitPopups = reader.readBool();
           break;
         }
         default: {
@@ -6573,6 +6733,8 @@ export const EventTypeJSON = {
   EVENT_TYPE_TOURNAMENT: "EVENT_TYPE_TOURNAMENT",
   EVENT_TYPE_LOCAL: "EVENT_TYPE_LOCAL",
   EVENT_TYPE_ONLINE: "EVENT_TYPE_ONLINE",
+  EVENT_TYPE_PANTHEON: "EVENT_TYPE_PANTHEON",
+  EVENT_TYPE_ONLINE_TOURNAMENT: "EVENT_TYPE_ONLINE_TOURNAMENT",
   /**
    * @private
    */
@@ -6589,6 +6751,12 @@ export const EventTypeJSON = {
       }
       case 3: {
         return "EVENT_TYPE_ONLINE";
+      }
+      case 4: {
+        return "EVENT_TYPE_PANTHEON";
+      }
+      case 5: {
+        return "EVENT_TYPE_ONLINE_TOURNAMENT";
       }
       // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
       default: {
@@ -6612,6 +6780,12 @@ export const EventTypeJSON = {
       }
       case "EVENT_TYPE_ONLINE": {
         return 3;
+      }
+      case "EVENT_TYPE_PANTHEON": {
+        return 4;
+      }
+      case "EVENT_TYPE_ONLINE_TOURNAMENT": {
+        return 5;
       }
       // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
       default: {
@@ -6958,6 +7132,7 @@ export const PlatformTypeJSON = {
   PLATFORM_TYPE_TENHOUNET: "PLATFORM_TYPE_TENHOUNET",
   PLATFORM_TYPE_MAHJONGSOUL: "PLATFORM_TYPE_MAHJONGSOUL",
   PLATFORM_TYPE_RONIN: "PLATFORM_TYPE_RONIN",
+  PLATFORM_TYPE_PANTHEON: "PLATFORM_TYPE_PANTHEON",
   /**
    * @private
    */
@@ -6974,6 +7149,9 @@ export const PlatformTypeJSON = {
       }
       case 3: {
         return "PLATFORM_TYPE_RONIN";
+      }
+      case 4: {
+        return "PLATFORM_TYPE_PANTHEON";
       }
       // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
       default: {
@@ -6997,6 +7175,68 @@ export const PlatformTypeJSON = {
       }
       case "PLATFORM_TYPE_RONIN": {
         return 3;
+      }
+      case "PLATFORM_TYPE_PANTHEON": {
+        return 4;
+      }
+      // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
+      default: {
+        return i;
+      }
+    }
+  }
+};
+export const TurnDurationJSON = {
+  TURN_DURATION_UNSPECIFIED: "TURN_DURATION_UNSPECIFIED",
+  TURN_DURATION_60_20: "TURN_DURATION_60_20",
+  TURN_DURATION_30_10: "TURN_DURATION_30_10",
+  TURN_DURATION_20_5: "TURN_DURATION_20_5",
+  TURN_DURATION_10_3: "TURN_DURATION_10_3",
+  /**
+   * @private
+   */
+  _fromInt: function(i) {
+    switch (i) {
+      case 0: {
+        return "TURN_DURATION_UNSPECIFIED";
+      }
+      case 1: {
+        return "TURN_DURATION_60_20";
+      }
+      case 2: {
+        return "TURN_DURATION_30_10";
+      }
+      case 3: {
+        return "TURN_DURATION_20_5";
+      }
+      case 4: {
+        return "TURN_DURATION_10_3";
+      }
+      // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
+      default: {
+        return i;
+      }
+    }
+  },
+  /**
+   * @private
+   */
+  _toInt: function(i) {
+    switch (i) {
+      case "TURN_DURATION_UNSPECIFIED": {
+        return 0;
+      }
+      case "TURN_DURATION_60_20": {
+        return 1;
+      }
+      case "TURN_DURATION_30_10": {
+        return 2;
+      }
+      case "TURN_DURATION_20_5": {
+        return 3;
+      }
+      case "TURN_DURATION_10_3": {
+        return 4;
       }
       // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
       default: {
@@ -7186,6 +7426,7 @@ export const PersonJSON = {
       hasAvatar: false,
       lastUpdate: "",
       roninId: "",
+      nickname: void 0,
       ...msg
     };
   },
@@ -7214,6 +7455,9 @@ export const PersonJSON = {
     }
     if (msg.roninId) {
       json["roninId"] = msg.roninId;
+    }
+    if (msg.nickname != void 0) {
+      json["nickname"] = msg.nickname;
     }
     return json;
   },
@@ -7248,6 +7492,10 @@ export const PersonJSON = {
     const _roninId_ = json["roninId"] ?? json["ronin_id"];
     if (_roninId_) {
       msg.roninId = _roninId_;
+    }
+    const _nickname_ = json["nickname"];
+    if (_nickname_) {
+      msg.nickname = _nickname_;
     }
     return msg;
   }
@@ -7287,6 +7535,8 @@ export const PersonExJSON = {
       telegramId: "",
       notifications: "",
       roninId: "",
+      nickname: void 0,
+      codeAccount: void 0,
       ...msg
     };
   },
@@ -7336,6 +7586,12 @@ export const PersonExJSON = {
     }
     if (msg.roninId) {
       json["roninId"] = msg.roninId;
+    }
+    if (msg.nickname != void 0) {
+      json["nickname"] = msg.nickname;
+    }
+    if (msg.codeAccount != void 0) {
+      json["codeAccount"] = msg.codeAccount;
     }
     return json;
   },
@@ -7398,6 +7654,14 @@ export const PersonExJSON = {
     const _roninId_ = json["roninId"] ?? json["ronin_id"];
     if (_roninId_) {
       msg.roninId = _roninId_;
+    }
+    const _nickname_ = json["nickname"];
+    if (_nickname_) {
+      msg.nickname = _nickname_;
+    }
+    const _codeAccount_ = json["codeAccount"] ?? json["code_account"];
+    if (_codeAccount_) {
+      msg.codeAccount = _codeAccount_;
     }
     return msg;
   }
@@ -7646,6 +7910,7 @@ export const MyEventJSON = {
       title: "",
       description: "",
       isOnline: false,
+      platformId: PlatformType._fromInt(0),
       ...msg
     };
   },
@@ -7665,6 +7930,9 @@ export const MyEventJSON = {
     }
     if (msg.isOnline) {
       json["isOnline"] = msg.isOnline;
+    }
+    if (msg.platformId && PlatformTypeJSON._toInt(msg.platformId)) {
+      json["platformId"] = msg.platformId;
     }
     return json;
   },
@@ -7687,6 +7955,10 @@ export const MyEventJSON = {
     const _isOnline_ = json["isOnline"] ?? json["is_online"];
     if (_isOnline_) {
       msg.isOnline = _isOnline_;
+    }
+    const _platformId_ = json["platformId"] ?? json["platform_id"];
+    if (_platformId_) {
+      msg.platformId = PlatformType._fromInt(_platformId_);
     }
     return msg;
   }
@@ -10798,6 +11070,7 @@ export const EventDataJSON = {
       allowManualAddReplay: false,
       windShuffleMode: void 0,
       requestId: void 0,
+      spectatorDelaySeconds: void 0,
       ...msg
     };
   },
@@ -10867,6 +11140,9 @@ export const EventDataJSON = {
     }
     if (msg.requestId != void 0) {
       json["requestId"] = msg.requestId;
+    }
+    if (msg.spectatorDelaySeconds != void 0) {
+      json["spectatorDelaySeconds"] = msg.spectatorDelaySeconds;
     }
     return json;
   },
@@ -10950,6 +11226,12 @@ export const EventDataJSON = {
     if (_requestId_) {
       msg.requestId = _requestId_;
     }
+    const _spectatorDelaySeconds_ = json["spectatorDelaySeconds"] ?? json["spectator_delay_seconds"];
+    if (_spectatorDelaySeconds_) {
+      msg.spectatorDelaySeconds = protoscript.parseNumber(
+        _spectatorDelaySeconds_
+      );
+    }
     return msg;
   }
 };
@@ -10983,6 +11265,7 @@ export const TableStateJSON = {
       scores: [],
       players: [],
       extraTime: void 0,
+      currentHonbaCount: void 0,
       ...msg
     };
   },
@@ -11020,6 +11303,9 @@ export const TableStateJSON = {
     }
     if (msg.extraTime != void 0) {
       json["extraTime"] = msg.extraTime;
+    }
+    if (msg.currentHonbaCount != void 0) {
+      json["currentHonbaCount"] = msg.currentHonbaCount;
     }
     return json;
   },
@@ -11071,6 +11357,10 @@ export const TableStateJSON = {
     const _extraTime_ = json["extraTime"] ?? json["extra_time"];
     if (_extraTime_) {
       msg.extraTime = protoscript.parseNumber(_extraTime_);
+    }
+    const _currentHonbaCount_ = json["currentHonbaCount"] ?? json["current_honba_count"];
+    if (_currentHonbaCount_) {
+      msg.currentHonbaCount = protoscript.parseNumber(_currentHonbaCount_);
     }
     return msg;
   }
@@ -11852,6 +12142,10 @@ export const RulesetConfigJSON = {
       chomboCountsAsHand: false,
       honbaValuePerPlayer: 0,
       allowTripleRonWithAbortives: false,
+      withAkadora: false,
+      turnDuration: TurnDuration._fromInt(0),
+      disableDoraHighlights: void 0,
+      disableWaitPopups: void 0,
       ...msg
     };
   },
@@ -12000,6 +12294,18 @@ export const RulesetConfigJSON = {
     }
     if (msg.allowTripleRonWithAbortives) {
       json["allowTripleRonWithAbortives"] = msg.allowTripleRonWithAbortives;
+    }
+    if (msg.withAkadora) {
+      json["withAkadora"] = msg.withAkadora;
+    }
+    if (msg.turnDuration && TurnDurationJSON._toInt(msg.turnDuration)) {
+      json["turnDuration"] = msg.turnDuration;
+    }
+    if (msg.disableDoraHighlights != void 0) {
+      json["disableDoraHighlights"] = msg.disableDoraHighlights;
+    }
+    if (msg.disableWaitPopups != void 0) {
+      json["disableWaitPopups"] = msg.disableWaitPopups;
     }
     return json;
   },
@@ -12190,6 +12496,22 @@ export const RulesetConfigJSON = {
     const _allowTripleRonWithAbortives_ = json["allowTripleRonWithAbortives"] ?? json["allow_triple_ron_with_abortives"];
     if (_allowTripleRonWithAbortives_) {
       msg.allowTripleRonWithAbortives = _allowTripleRonWithAbortives_;
+    }
+    const _withAkadora_ = json["withAkadora"] ?? json["with_akadora"];
+    if (_withAkadora_) {
+      msg.withAkadora = _withAkadora_;
+    }
+    const _turnDuration_ = json["turnDuration"] ?? json["turn_duration"];
+    if (_turnDuration_) {
+      msg.turnDuration = TurnDuration._fromInt(_turnDuration_);
+    }
+    const _disableDoraHighlights_ = json["disableDoraHighlights"] ?? json["disable_dora_highlights"];
+    if (_disableDoraHighlights_) {
+      msg.disableDoraHighlights = _disableDoraHighlights_;
+    }
+    const _disableWaitPopups_ = json["disableWaitPopups"] ?? json["disable_wait_popups"];
+    if (_disableWaitPopups_) {
+      msg.disableWaitPopups = _disableWaitPopups_;
     }
     return msg;
   }

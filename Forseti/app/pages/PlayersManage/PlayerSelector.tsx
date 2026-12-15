@@ -29,7 +29,15 @@ export const PlayerSelector: React.FC<{
   placeholder: string;
   excludePlayers: number[];
   testId: string;
-}> = ({ eventId, onPlayerSelect, placeholder, excludePlayers, testId }) => {
+  includeCodeAccounts?: boolean;
+}> = ({
+  eventId,
+  onPlayerSelect,
+  placeholder,
+  excludePlayers,
+  testId,
+  includeCodeAccounts = false,
+}) => {
   const api = useApi();
   const [loading, setLoading] = useState(false);
   const [query, setQuery] = useState('');
@@ -45,9 +53,11 @@ export const PlayerSelector: React.FC<{
           let result: Person[];
           if (playerId > 0 && playerId <= 2147483647) {
             const player = await api.getPersonalInfo(playerId);
-            result = player ? [player] : [];
+            result = player && (!player.codeAccount || includeCodeAccounts) ? [player] : [];
           } else {
-            result = await api.findByTitle(value);
+            result = includeCodeAccounts
+              ? await api.findByTitle(value, true)
+              : await api.findByTitle(value);
           }
           if (requestId === request.current) {
             setPlayers(result);
@@ -62,7 +72,7 @@ export const PlayerSelector: React.FC<{
           }
         }
       }, 300),
-    [api]
+    [api, includeCodeAccounts]
   );
 
   useEffect(

@@ -17,6 +17,7 @@ import {
 } from 'tsclients/proto/atoms.pb.js';
 import { SessionEntity } from '../entities/Session.entity.js';
 import { filterPersonalData } from '../helpers/filterPersonalData.js';
+import { BOT_REPLACEMENT_ID, isOnlineTournament } from '../../../Common/pantheonTournament.js';
 
 export class EventRegistrationModel extends Model {
   async findByPlayerAndEvent(ids: number[], eventId: number) {
@@ -232,7 +233,7 @@ export class EventRegistrationModel extends Model {
     const replacements: Record<number, number> = {};
     const regs = await this.findByEventId([eventId]);
     for (const reg of regs) {
-      if (!reg.playerId || !reg.replacementId) {
+      if (!reg.playerId || !reg.replacementId || reg.replacementId < 0) {
         continue;
       }
       replacements[reg.playerId] = reg.replacementId;
@@ -257,6 +258,12 @@ export class EventRegistrationModel extends Model {
         const event = await this.repo.em.findOne(EventEntity, eventId);
         if (!event) {
           throw new Error(`Event ${eventId} not found`);
+        }
+
+        if (!event.isOnline) {
+          const [person] = await playerModel.findById([playerId], true);
+          if (person?.codeAccount)
+            throw new Error('Complete account registration before joining offline events');
         }
 
         if (!event.allowPlayerAppend) {
@@ -396,6 +403,26 @@ export class EventRegistrationModel extends Model {
           throw new Error(`Player ${playerId} is not registered for event ${eventId}`);
         }
 
+        const event = await this.repo.em.findOneOrFail(EventEntity, eventId, {
+          lockMode: LockMode.PESSIMISTIC_WRITE,
+          refresh: true,
+        });
+        if (!event.isOnline && replacementId > 0) {
+          const [person] = await playerModel.findById([replacementId], true);
+          if (person?.codeAccount)
+            throw new Error('Complete account registration before joining offline events');
+        }
+        if (
+          replacementId < -1 &&
+          (!isOnlineTournament(event) || replacementId !== BOT_REPLACEMENT_ID)
+        )
+          throw new Error('Bot replacement is available only in online tournaments');
+        if (
+          isOnlineTournament(event) &&
+          replacementId !== -1 &&
+          replacementId !== BOT_REPLACEMENT_ID
+        )
+          throw new Error('Online tournaments use a bot as the replacement');
         regItem[0].replacementId = replacementId === -1 ? undefined : replacementId;
         this.repo.em.persist(regItem[0]);
         return { success: true };

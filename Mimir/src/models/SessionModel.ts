@@ -1,5 +1,6 @@
 import { checkRiichiPoints, checkRonWinners } from '../helpers/roundValidation.js';
 import { correctSessionSeating } from '../helpers/correctSessionSeating.js';
+import { isOnlineTournament } from '../../../Common/pantheonTournament.js';
 import { GHOST_PLAYER_ID } from '../../../Common/constants.js';
 import { LockMode, TransactionPropagation } from '@mikro-orm/core';
 import { randomUUID } from 'node:crypto';
@@ -490,6 +491,8 @@ export class SessionModel extends Model {
           });
         }
         const event = session[0].event;
+        if (isOnlineTournament(event))
+          throw new Error('Online tournament rounds are recorded by Njord');
         if (event.gamesStatus === TournamentGamesStatus.TOURNAMENT_GAMES_STATUS_SEATING_READY) {
           throw new Error("Sessions are ready, but not started yet. You can't add new round now");
         }

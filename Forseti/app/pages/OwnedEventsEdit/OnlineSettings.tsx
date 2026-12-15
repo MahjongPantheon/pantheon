@@ -1,3 +1,4 @@
+import { usePantheonAddon } from '../../hooks/pantheonAddon';
 /*  Forseti: personal area & event control panel
  *  Copyright (C) 2023  o.klimenko aka ctizen
  *
@@ -16,6 +17,8 @@
  */
 
 import { I18nService } from '../../services/i18n';
+import { PantheonSettings } from './PantheonSettings';
+import { isPantheonEvent } from '../../../../Common/onlineRules';
 import * as React from 'react';
 import { NumberInput } from '../../components/NumberInput';
 import { Checkbox, Select, Text, TextInput } from '@mantine/core';
@@ -39,7 +42,13 @@ type OnlineSettingsProps = {
 };
 
 export const OnlineSettings: React.FC<OnlineSettingsProps> = ({ form, i18n }) => {
+  const addonEnabled = usePantheonAddon();
   const { privilegesLevel } = useContext(authCtx);
+  const platform = form.useWatchValue('event.platformId');
+  const type = form.useWatchValue('event.type');
+  if (addonEnabled && isPantheonEvent({ type, platformId: platform }))
+    return <PantheonSettings form={form} i18n={i18n} />;
+  const LobbyInput = addonEnabled ? NumberInput : TextInput;
   return (
     <>
       <Text>
@@ -47,7 +56,7 @@ export const OnlineSettings: React.FC<OnlineSettingsProps> = ({ form, i18n }) =>
           'Please note: you should set up the rating accordingly to tournament settings in game platform, otherwise expect errors on replay submit!'
         )}
       </Text>
-      {privilegesLevel === PrivilegesLevel.SUPERADMIN && (
+      {(addonEnabled || privilegesLevel === PrivilegesLevel.SUPERADMIN) && (
         <Select
           leftSection={<IconAffiliateFilled size='1rem' />}
           label={i18n._t('Event platform')}
@@ -69,13 +78,17 @@ export const OnlineSettings: React.FC<OnlineSettingsProps> = ({ form, i18n }) =>
               value: PlatformType.PLATFORM_TYPE_RONIN,
               label: 'Ronin',
             },
-          ]}
+          ].filter(
+            (item) =>
+              privilegesLevel === PrivilegesLevel.SUPERADMIN ||
+              item.value === PlatformType.PLATFORM_TYPE_TENHOUNET
+          )}
           data-testid='forseti-event-settings-online-settings-event-platform-id'
           key={form.key('event.platformId')}
           {...form.getInputProps('event.platformId')}
         />
       )}
-      <TextInput
+      <LobbyInput
         withAsterisk
         leftSection={<IconUsers size='1rem' />}
         label={i18n._t('Lobby ID')}

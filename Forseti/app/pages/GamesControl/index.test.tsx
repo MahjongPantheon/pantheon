@@ -47,6 +47,7 @@ let container: HTMLDivElement;
 let root: Root;
 
 beforeEach(() => {
+  vi.stubEnv('VITE_ENABLE_PANTHEON_ADDON', 'true');
   vi.useFakeTimers();
   vi.clearAllMocks();
   api.getGameConfig.mockResolvedValue(GameConfig.initialize({ syncStart: true }));
@@ -62,6 +63,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   act(() => root.unmount());
   container.remove();
   vi.useRealTimers();
@@ -101,6 +103,15 @@ it('polls once per minute in StrictMode and retries after a failed refresh', asy
   expect(show).toHaveBeenCalledWith(expect.objectContaining({ message: 'Offline' }));
   await advance(60);
   expect(api.getGameConfig).toHaveBeenCalledTimes(2);
+});
+
+it('refreshes online tournament progress every five seconds', async () => {
+  api.getGameConfig.mockResolvedValue(GameConfig.initialize({ syncStart: true, isOnline: true }));
+  await render();
+  api.getTablesState.mockClear();
+  await advance(5);
+  expect(api.getTablesState).toHaveBeenCalledExactlyOnceWith(1);
+  expect(container.querySelector('[data-testid="forseti-online-sessions"]')).not.toBeNull();
 });
 
 it('uses the current event for actions and ignores an old event refresh', async () => {

@@ -14,6 +14,8 @@ export function selectPersonProfile(db: Database) {
       'person.tenhou_id',
       'person.ronin_id',
       'person.title',
+      'person.nickname as online_nickname',
+      'person.code_account',
       'person.email',
       'person.phone',
       'person.has_avatar',

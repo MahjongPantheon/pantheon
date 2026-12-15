@@ -34,7 +34,9 @@ export function formatGameResult(
       ratingDelta: result.ratingDelta,
       place: result.place,
     })),
-    rounds: rounds.map((round: RoundEntity) => formatRound(round, session.intermediateResults!)),
+    rounds: rounds.map((round: RoundEntity) =>
+      formatRound(round, round.lastSessionState ?? session.intermediateResults!)
+    ),
   };
 }
 
@@ -141,7 +143,10 @@ export function formatRound(round: RoundEntity, sessionState: SessionStateEntity
 }
 
 export function makeReplayLink(hash: string | null, platform: PlatformType, origLink?: string) {
-  if (platform === PlatformType.PLATFORM_TYPE_RONIN) {
+  if (
+    platform === PlatformType.PLATFORM_TYPE_RONIN ||
+    platform === PlatformType.PLATFORM_TYPE_PANTHEON
+  ) {
     return origLink ?? '';
   }
 

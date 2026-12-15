@@ -1,5 +1,6 @@
 import { authenticateCaller } from '../helpers/authentication.js';
 import { GHOST_PLAYER_ID } from '../../../Common/constants.js';
+import { BOT_REPLACEMENT_ID } from '../../../Common/pantheonTournament.js';
 import { TransactionPropagation } from '@mikro-orm/core';
 import { PersonEx, Player } from 'tsclients/proto/atoms.pb.js';
 import { Model } from './Model.js';
@@ -12,7 +13,7 @@ import { filterPersonalData, filterPersonalDataSingle } from '../helpers/filterP
 export class PlayerModel extends Model {
   async findById(ids: number[], skipCache = false, filterPD = true): Promise<PersonEx[]> {
     const requestedIds = ids;
-    ids = ids.filter((id) => id !== GHOST_PLAYER_ID);
+    ids = ids.filter((id) => id !== GHOST_PLAYER_ID && id !== BOT_REPLACEMENT_ID);
     let missingIds: number[] = [];
     const fetchedData = new Map<number, PersonEx>();
     const fetchedRemote = new Map<number, PersonEx>();
@@ -48,6 +49,10 @@ export class PlayerModel extends Model {
 
     const allData: PersonEx[] = [];
     for (const id of requestedIds) {
+      if (id === BOT_REPLACEMENT_ID) {
+        allData.push(PersonEx.initialize({ id, title: 'Smart bot', nickname: 'Smart bot' }));
+        continue;
+      }
       if (id === GHOST_PLAYER_ID) {
         allData.push({ ...filterPersonalDataSingle(), id, title: '', lastUpdate: '' });
         continue;

@@ -1,6 +1,11 @@
 # Local hostname proxy, shared by development and local production.
 services:
   reverse-proxy:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
     image: pantheon-reverse-proxy
     build:
       context: ./Common/ReverseProxy

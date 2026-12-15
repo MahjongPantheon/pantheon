@@ -27,7 +27,10 @@ import { useI18n } from '../hooks/i18n';
 import { useCallback, useContext } from 'react';
 import { authCtx } from '../hooks/auth';
 
-export const ProfileLogin: React.FC = () => {
+export const ProfileLogin: React.FC<{ embedded?: boolean; onAuthenticated?: () => void }> = ({
+  embedded = false,
+  onAuthenticated,
+}) => {
   const storage = useStorage();
   const api = useApi();
   api.setEventId(0);
@@ -57,7 +60,8 @@ export const ProfileLogin: React.FC = () => {
           storage.setAuthToken(resp.authToken);
           api.setCredentials(resp.personId, resp.authToken);
           setIsLoggedIn(true);
-          navigate('/');
+          if (onAuthenticated) onAuthenticated();
+          else navigate('/');
         })
         .catch(() => {
           form.setFieldError(
@@ -66,10 +70,10 @@ export const ProfileLogin: React.FC = () => {
           );
         });
     },
-    [api]
+    [api, onAuthenticated]
   );
 
-  if (isLoggedIn) {
+  if (isLoggedIn && !embedded) {
     return <Redirect to='/profile/manage' />;
   }
 
@@ -90,11 +94,13 @@ export const ProfileLogin: React.FC = () => {
           {...form.getInputProps('password')}
         />
         <Group justify='flex-end' mt='md'>
-          <Link to='/profile/resetPassword'>
-            <Button data-testid='forseti-login-forgot-password' variant='outline'>
-              {i18n._t('Forgot your password?')}
-            </Button>
-          </Link>
+          {!embedded && (
+            <Link to='/profile/resetPassword'>
+              <Button data-testid='forseti-login-forgot-password' variant='outline'>
+                {i18n._t('Forgot your password?')}
+              </Button>
+            </Link>
+          )}
           <Button type='submit' data-testid='forseti-login-submit'>
             {i18n._t('Proceed with sign in')}
           </Button>

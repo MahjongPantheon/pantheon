@@ -1,3 +1,5 @@
+import { eventTypeForPresentation } from '../../../../Common/onlineRules';
+import { usePantheonAddon } from '../../hooks/pantheonAddon';
 /*  Sigrun: rating tables and statistics frontend
  *  Copyright (C) 2023  o.klimenko aka ctizen
  *
@@ -35,6 +37,7 @@ export const EventRulesOverview: React.FC<{ params: { eventId: string } }> = ({
   params: { eventId },
 }) => {
   const api = useApi();
+  const addonEnabled = usePantheonAddon();
   const i18n = useI18n();
   const events = useEvent(eventId);
   const [ruleset] = useIsomorphicState(
@@ -60,6 +63,7 @@ export const EventRulesOverview: React.FC<{ params: { eventId: string } }> = ({
   }
 
   const event = events[0];
+  const visibleEventType = eventTypeForPresentation(event.type, addonEnabled);
   return (
     <>
       <Container data-testid='sigrun-rules-page'>
@@ -75,28 +79,47 @@ export const EventRulesOverview: React.FC<{ params: { eventId: string } }> = ({
         </h2>
         <Divider size='xs' />
         <Space h='md' />
-        <Tabs defaultValue='ruleset_tuning'>
+        <Tabs
+          defaultValue={
+            addonEnabled &&
+            (visibleEventType === EventType.EVENT_TYPE_PANTHEON ||
+              visibleEventType === EventType.EVENT_TYPE_ONLINE_TOURNAMENT)
+              ? visibleEventType
+              : 'ruleset_tuning'
+          }
+        >
           <Tabs.List justify='flex-start'>
-            <TabsList i18n={i18n} eventType={event.type} />
+            <TabsList i18n={i18n} eventType={visibleEventType} />
           </Tabs.List>
           <Tabs.Panel value='ruleset_tuning' pt='xs'>
-            <RulesetSettings config={ruleset} i18n={i18n} />
+            {(!addonEnabled ||
+              (visibleEventType !== EventType.EVENT_TYPE_PANTHEON &&
+                visibleEventType !== EventType.EVENT_TYPE_ONLINE_TOURNAMENT)) && (
+              <RulesetSettings config={ruleset} i18n={i18n} />
+            )}
           </Tabs.Panel>
-          <Tabs.Panel value={event.type ?? EventType.EVENT_TYPE_LOCAL} pt='xs'>
+          <Tabs.Panel value={visibleEventType ?? EventType.EVENT_TYPE_LOCAL} pt='xs'>
             <Stack>
-              {event.type === EventType.EVENT_TYPE_ONLINE && (
+              {(visibleEventType === EventType.EVENT_TYPE_ONLINE ||
+                (addonEnabled &&
+                  (visibleEventType === EventType.EVENT_TYPE_PANTHEON ||
+                    visibleEventType === EventType.EVENT_TYPE_ONLINE_TOURNAMENT))) && (
                 <OnlineSettings event={event} config={ruleset} i18n={i18n} />
               )}
-              {event.type === EventType.EVENT_TYPE_LOCAL && (
+              {visibleEventType === EventType.EVENT_TYPE_LOCAL && (
                 <LocalSettings config={ruleset} i18n={i18n} />
               )}
-              {event.type === EventType.EVENT_TYPE_TOURNAMENT && (
+              {visibleEventType === EventType.EVENT_TYPE_TOURNAMENT && (
                 <TournamentSettings config={ruleset} i18n={i18n} />
               )}
             </Stack>
           </Tabs.Panel>
           <Tabs.Panel value='yaku_tuning' pt='xs'>
-            <YakuSettings config={ruleset} i18n={i18n} />
+            {(!addonEnabled ||
+              (visibleEventType !== EventType.EVENT_TYPE_PANTHEON &&
+                visibleEventType !== EventType.EVENT_TYPE_ONLINE_TOURNAMENT)) && (
+              <YakuSettings config={ruleset} i18n={i18n} />
+            )}
           </Tabs.Panel>
         </Tabs>
       </Container>

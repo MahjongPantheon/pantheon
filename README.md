@@ -16,6 +16,11 @@ Docker Compose owns startup, process supervision and logs. `./run` is
 our Bash entry point for lifecycle, checks and helpers. Host requirements are
 Bash 4+ and Docker with Compose and BuildKit. Node.js, pnpm, gettext and test tools
 run inside containers, including the infrastructure regression tests.
+Container stdout/stderr logs rotate at 10 MB and retain three files per container
+in every mode. This keeps verbose development output from filling the disk used
+by PostgreSQL. Existing containers adopt these limits when recreated; restarting
+an existing container does not update its logging configuration.
+
 `./run help` lists commands; `./run task SERVICE help` lists owning
 service tasks. Makefiles and Just are no longer used.
 

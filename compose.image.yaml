@@ -3,6 +3,11 @@ volumes:
   services_modules: {}
 services:
   dependencies-init:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
     image: ghcr.io/mahjongpantheon/pantheon-tyr-${CONTAINER_ARCH:-amd64}:${IMAGE_TAG:-latest}
     entrypoint:
     - /bin/sh

@@ -286,9 +286,19 @@ export function TournamentControls({
               testId='forseti-tournament-start-timer'
               disabled={tablesState.length === 0}
               i18n={i18n}
-              title={i18n._t('Start timer and sessions')}
-              text={i18n._t('Start timer')}
-              warning={i18n._t('Start timer and game sessions?')}
+              title={
+                eventConfig?.isOnline
+                  ? i18n._t('Start the session ready check')
+                  : i18n._t('Start timer and sessions')
+              }
+              text={eventConfig?.isOnline ? i18n._t('Start session') : i18n._t('Start timer')}
+              warning={
+                eventConfig?.isOnline
+                  ? i18n._t(
+                      'Start the three-minute ready check? Missing players will be replaced by bots, and all tables will start together.'
+                    )
+                  : i18n._t('Start timer and game sessions?')
+              }
               icon={<IconPlayerPlay />}
               color='red'
               onConfirm={startTimer}
@@ -297,36 +307,45 @@ export function TournamentControls({
         )}
         {currentStage === Stage.STARTED && (
           <Stack>
-            <Confirmation
-              testId='forseti-tournament-add-extra-time'
-              disabled={tablesState.length === 0}
-              i18n={i18n}
-              title={i18n._t('Add extra time')}
-              text={i18n._t('Add extra time')}
-              warning={
-                <>
-                  <Select
-                    data-testid='forseti-tournament-extra-time'
-                    label={i18n._t('Select extra time')}
-                    value={extraTime}
-                    onChange={setExtraTime}
-                    data={[
-                      { value: '60', label: i18n._t('1 minute') },
-                      { value: '120', label: i18n._t('2 minutes') },
-                      { value: '180', label: i18n._t('3 minutes') },
-                      { value: '240', label: i18n._t('4 minutes') },
-                      { value: '300', label: i18n._t('5 minutes') },
-                      { value: '420', label: i18n._t('7 minutes') },
-                    ]}
-                  />
-                  <Space h='md' />
-                  <Text>{i18n._t('Add selected amount of extra time for all tables?')}</Text>
-                </>
-              }
-              icon={<IconClockHour3 />}
-              color='orange'
-              onConfirm={() => addExtraTime(parseInt(extraTime ?? '60', 10))}
-            />
+            {eventConfig?.isOnline && (
+              <Text>
+                {i18n._t(
+                  'Sessions start together after the ready check. Players missing its three-minute deadline are replaced by bots.'
+                )}
+              </Text>
+            )}
+            {!eventConfig?.isOnline && (
+              <Confirmation
+                testId='forseti-tournament-add-extra-time'
+                disabled={tablesState.length === 0}
+                i18n={i18n}
+                title={i18n._t('Add extra time')}
+                text={i18n._t('Add extra time')}
+                warning={
+                  <>
+                    <Select
+                      data-testid='forseti-tournament-extra-time'
+                      label={i18n._t('Select extra time')}
+                      value={extraTime}
+                      onChange={setExtraTime}
+                      data={[
+                        { value: '60', label: i18n._t('1 minute') },
+                        { value: '120', label: i18n._t('2 minutes') },
+                        { value: '180', label: i18n._t('3 minutes') },
+                        { value: '240', label: i18n._t('4 minutes') },
+                        { value: '300', label: i18n._t('5 minutes') },
+                        { value: '420', label: i18n._t('7 minutes') },
+                      ]}
+                    />
+                    <Space h='md' />
+                    <Text>{i18n._t('Add selected amount of extra time for all tables?')}</Text>
+                  </>
+                }
+                icon={<IconClockHour3 />}
+                color='orange'
+                onConfirm={() => addExtraTime(parseInt(extraTime ?? '60', 10))}
+              />
+            )}
             <Button
               data-testid='forseti-tournament-toggle-results-running'
               color={eventConfig?.hideResults ? 'red' : 'gray'}

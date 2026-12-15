@@ -6,6 +6,7 @@ import {
   PersonEx,
   SessionStatus,
   WindShuffleMode,
+  TurnDuration,
 } from 'tsclients/proto/atoms.pb.js';
 import { Model } from '../Model.js';
 import { EventModel } from '../EventModel.js';
@@ -48,6 +49,72 @@ const eventData = {
 };
 
 describe('Event creation', () => {
+  it('creates and edits a distinct Pantheon event with persistent gameplay settings', async () => {
+    const rules = {
+      ...RulesetEntity.createRuleset('pantheon').rules,
+      startPoints: 40000,
+      disableDoraHighlights: true,
+      disableWaitPopups: true,
+      tonpuusen: true,
+      withAkadora: false,
+      turnDuration: TurnDuration.TURN_DURATION_60_20,
+    };
+    const { eventId } = await model.createEvent({
+      ...eventData,
+      type: EventType.EVENT_TYPE_PANTHEON,
+      platformId: PlatformType.PLATFORM_TYPE_TENHOUNET,
+      rulesetConfig: rules,
+    });
+    const view = await model.getEventForEdit({ id: eventId });
+    expect(view.event.type).toBe(EventType.EVENT_TYPE_PANTHEON);
+    expect(view.event.platformId).toBe(PlatformType.PLATFORM_TYPE_PANTHEON);
+    expect(view.event.allowManualAddReplay).toBe(false);
+    expect(view.event.spectatorDelaySeconds).toBe(300);
+    expect(view.event.rulesetConfig).toMatchObject(rules);
+    await model.updateEvent({
+      id: eventId,
+      event: {
+        ...view.event,
+        spectatorDelaySeconds: 0,
+        rulesetConfig: { ...rules, withAkadora: true, disableDoraHighlights: false },
+      },
+    });
+    expect((await model.getEventForEdit({ id: eventId })).event.rulesetConfig.withAkadora).toBe(
+      true
+    );
+    expect((await model.getEventForEdit({ id: eventId })).event.spectatorDelaySeconds).toBe(0);
+    expect((await model.getEventForEdit({ id: eventId })).event.rulesetConfig).toMatchObject({
+      disableDoraHighlights: false,
+      disableWaitPopups: true,
+    });
+    for (const delay of [-1, 901, 0.5]) {
+      await expect(
+        model.updateEvent({ id: eventId, event: { ...view.event, spectatorDelaySeconds: delay } })
+      ).rejects.toThrow('Spectator delay');
+      await expect(
+        model.createEvent({
+          ...eventData,
+          type: EventType.EVENT_TYPE_PANTHEON,
+          spectatorDelaySeconds: delay,
+        })
+      ).rejects.toThrow('Spectator delay');
+    }
+  });
+
+  it.each([
+    { startPoints: 0 },
+    { startPoints: 25555 },
+    { turnDuration: 'invalid' as TurnDuration },
+  ])('rejects unsupported Pantheon settings %j', async (overrides) => {
+    await expect(
+      model.createEvent({
+        ...eventData,
+        type: EventType.EVENT_TYPE_PANTHEON,
+        rulesetConfig: { ...RulesetEntity.createRuleset('pantheon').rules, ...overrides },
+      })
+    ).rejects.toThrow();
+  });
+
   it('creates a sanma event with three-player rules', async () => {
     const { eventId } = await model.createEvent({
       ...eventData,

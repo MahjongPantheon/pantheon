@@ -17,8 +17,33 @@ syntax = "proto3";
 package common;
 
 import "proto/atoms.proto";
+import "proto/frey.proto";
 
 service Mimir {
+  rpc AddPantheonTournamentBots(GenericEventPayload)
+      returns (GenericSuccessResponse);
+  rpc ListPantheonTournaments(OnlineAccountPayload)
+      returns (PantheonTournamentsResponse);
+  rpc GetPantheonTournamentLobby(PantheonTournamentPlayerPayload)
+      returns (PantheonTournamentState);
+  rpc SetPantheonTournamentReady(PantheonTournamentPlayerPayload)
+      returns (PantheonTournamentState);
+  rpc UnsetPantheonTournamentReady(PantheonTournamentPlayerPayload)
+      returns (PantheonTournamentState);
+  rpc AdvancePantheonTournament(PantheonTournamentAdvancePayload)
+      returns (PantheonTournamentState);
+  rpc ReportPantheonTournamentDisconnect(PantheonTournamentDisconnectPayload)
+      returns (GenericSuccessResponse);
+  // Common-lobby gaming data is independent of event records and event ratings.
+  rpc GetGamingRatings(GetOnlineRatingsPayload) returns (GetOnlineRatingsResponse);
+  rpc GetGamingProfile(OnlineAccountPayload) returns (GamingProfile);
+  rpc RecordGamingSession(RecordOnlineSessionPayload) returns (RecordOnlineSessionResponse);
+  rpc GetPantheonEventConfig(PantheonEventConfigPayload)
+      returns (PantheonEventConfigResponse);
+  rpc RecordPantheonSession(PantheonSessionPayload)
+      returns (GenericSessionPayload);
+  rpc GetPantheonSessionHistory(GenericSessionPayload)
+      returns (PantheonSessionHistoryResponse);
   rpc GetRulesets(EventsGetRulesetsPayload) returns (EventsGetRulesetsResponse);
   rpc GetEvents(EventsGetEventsPayload) returns (EventsGetEventsResponse);
   rpc GetEventsById(EventsGetEventsByIdPayload) returns (EventsGetEventsByIdResponse);
@@ -94,6 +119,77 @@ service Mimir {
   rpc ListRefereeNotes(GenericEventPayload) returns (RefereeNotesResponse);
   rpc AddRefereeNote(AddRefereeNotePayload) returns (GenericSuccessResponse);
   rpc GetCurrentStateForPlayer(GetCurrentStatePayload) returns (GetCurrentStateResponse);
+}
+
+// Common-lobby snapshots, independent of event sessions and event achievements.
+message GamingPlacement {
+  string match_id = 1;
+  int32 number = 2;
+  int32 place = 3;
+  int32 score = 4;
+  string finished_at = 5;
+}
+message GamingAchievement {
+  string id = 1;
+  string title = 2;
+  string category = 3;
+  int32 progress = 4;
+  int32 target = 5;
+  optional string unlocked_at = 6;
+}
+message GamingProfile {
+  OnlineRating rating = 1;
+  double rank_min = 2;
+  optional double rank_max = 3;
+  int32 matches = 4;
+  repeated GamingPlacement placements = 5;
+  // GamingWin snapshot shared by Mimir and the round-results renderer.
+  optional string best_hand = 6;
+  int32 riichi_wins = 7;
+  int32 open_wins = 8;
+  int32 damaten_wins = 9;
+  repeated int32 places = 10;
+  repeated int32 wind_wins = 11;
+  repeated GamingAchievement achievements = 12;
+}
+
+// Internal Njord calls: authenticated with the shared internal-query secret.
+message PantheonEventConfigPayload {
+  int32 event_id = 1;
+  repeated int32 player_ids = 2;
+}
+
+message PantheonEventConfigResponse {
+  RulesetConfig ruleset = 1;
+  optional int32 spectator_delay_seconds = 2;
+}
+
+message PantheonSessionRound {
+  Round outcome = 1;
+  map<int32, int32> scores_before = 2;
+  map<int32, int32> scores_after = 3;
+  int32 riichi_before = 4;
+  int32 riichi_after = 5;
+}
+
+message PantheonSessionPayload {
+  int32 event_id = 1;
+  string match_id = 2;
+  repeated int32 player_ids = 3;
+  repeated PantheonSessionRound rounds = 4;
+  // Complete versioned engine history: deals, draws, calls and reactions.
+  string history = 5;
+  string started_at = 6;
+  string finished_at = 7;
+  // Captured at matchmaking; event settings may change before completion.
+  // Zero retains compatibility with older Njord deliveries.
+  int32 starting_points = 8;
+  // Public Skadi viewer URL; the JSON is stored and served separately.
+  string replay_link = 9;
+}
+
+message PantheonSessionHistoryResponse {
+  string history = 1;
 }
 
 message EventsGetRulesetsPayload {}
@@ -568,4 +664,52 @@ message GetCurrentStateResponse {
 message ChomboResponse {
   repeated Chombo chombos = 1;
   repeated Player players = 2;
+}
+
+message PantheonTournamentTable {
+  int32 session_id = 1;
+  int32 table_index = 2;
+  string match_id = 3;
+  repeated int32 player_ids = 4;
+  repeated int32 bot_player_ids = 5;
+  optional bool finished = 6;
+}
+
+message PantheonTournamentState {
+  int32 event_id = 1;
+  bool is_tournament = 2;
+  string seating_id = 3;
+  string phase = 4;
+  double ready_deadline = 5;
+  repeated PantheonTournamentTable tables = 6;
+  repeated int32 ready_player_ids = 7;
+  repeated Player players = 8;
+  string dispatch_owner = 9;
+}
+
+message PantheonTournamentsResponse {
+  repeated PantheonTournamentState tournaments = 1;
+}
+message PantheonTournamentPlayerPayload {
+  int32 event_id = 1;
+  int32 player_id = 2;
+  string seating_id = 3;
+}
+message PantheonTournamentAdvancePayload {
+  int32 event_id = 1;
+  string seating_id = 2;
+  repeated int32 present_player_ids = 3;
+  string owner_id = 4;
+  repeated PantheonTournamentProgress progress = 5;
+}
+message PantheonTournamentProgress {
+  string match_id = 1;
+  // One-based round index, matching TableState and recorded rounds.
+  int32 round_index = 2;
+  int32 honba_count = 3;
+}
+message PantheonTournamentDisconnectPayload {
+  int32 event_id = 1;
+  string match_id = 2;
+  int32 player_id = 3;
 }

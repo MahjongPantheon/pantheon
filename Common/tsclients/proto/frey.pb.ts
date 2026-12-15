@@ -16,6 +16,221 @@ import * as protoAtoms from "./atoms.pb";
 //                 Types                  //
 //========================================//
 
+export type OnlineRank =
+  | "NOVICE"
+  | "ROOKIE"
+  | "ADVANCED"
+  | "EXPERT"
+  | "MASTER"
+  | "GRANDMASTER";
+
+export type OnlineTicketType = "SILVER" | "GOLD";
+
+export type OnlineChallengeStatus =
+  | "OFFERED"
+  | "PLAYING"
+  | "WON"
+  | "LOST"
+  | "DECLINED";
+
+export interface OnlineRating {
+  personId: number;
+  rating: number;
+  rank: OnlineRank;
+}
+
+export interface GetOnlineRatingsPayload {
+  personIds: number[];
+}
+
+export interface GetOnlineRatingsResponse {
+  ratings: OnlineRating[];
+}
+
+export interface OnlineAccountPayload {}
+
+export interface OnlineAccount {
+  rating: OnlineRating;
+  coins: number;
+  /**
+   * Unix milliseconds; zero if no refill has ever been requested.
+   */
+  nextCoinRefillAt: number;
+  canRefillCoins: boolean;
+  silverTickets: number;
+  goldTickets: number;
+}
+
+export interface OnlineCharacter {
+  /**
+   * Stable asset identity; display names and histories are server-owned content.
+   */
+  id: string;
+  name: string;
+  history: string;
+}
+
+export interface OnlineTicketOffer {
+  type: OnlineTicketType;
+  price: number;
+  successPercent: number;
+}
+
+export interface OnlineCharacterCollection {
+  characters: OnlineCharacter[];
+  ownedCharacterIds: string[];
+  selectedCharacterId: string;
+  ticketOffers: OnlineTicketOffer[];
+  gems: number;
+  outfitPrice: number;
+  unlockedBondCharacterIds: string[];
+  activeBondCharacterIds: string[];
+  outfitProgress: OnlineOutfitProgress[];
+  characterChallenge?: OnlineCharacterChallenge | null | undefined;
+}
+
+export interface OnlineCharacterChallenge {
+  id: string;
+  characterId: string;
+  status: OnlineChallengeStatus;
+  matchId: string;
+  playerScore: number;
+  targetScore: number;
+  awardedGems: number;
+  characterName: string;
+}
+
+export interface OnlineCharacterChallengeRequest {
+  challengeId: string;
+}
+
+export interface StartOnlineCharacterChallengePayload {
+  challengeId: string;
+  personId: number;
+  matchId: string;
+}
+
+export interface FinishOnlineCharacterChallengePayload {
+  challengeId: string;
+  personId: number;
+  matchId: string;
+  playerScore: number;
+  targetScore: number;
+  forfeited: boolean;
+}
+
+export interface OnlineOutfitProgress {
+  characterId: string;
+  spentGems: number;
+}
+
+export interface ContributeOnlineOutfitPayload {
+  characterId: string;
+  amount: number;
+  /**
+   * Reuse when retrying the same permanent contribution.
+   */
+  requestId: string;
+}
+
+export interface OnlinePlayerCharacter {
+  personId: number;
+  characterId: string;
+  bondOutfit: boolean;
+  bondUnlocked: boolean;
+}
+
+export interface GetPlayerCharactersResponse {
+  players: OnlinePlayerCharacter[];
+}
+
+export interface OnlineTicketRequest {
+  type: OnlineTicketType;
+  /**
+   * Reuse for retries of the same purchase or draw; scoped to the authenticated player.
+   */
+  requestId: string;
+}
+
+export interface OnlineTicketResult {
+  account: OnlineAccount;
+  collection: OnlineCharacterCollection;
+  acquiredCharacterId?: string | null | undefined;
+  awardedGems: number;
+  characterChallenge?: OnlineCharacterChallenge | null | undefined;
+}
+
+export interface SelectOnlineCharacterPayload {
+  characterId: string;
+}
+
+export interface TournamentBotPlayersResponse {
+  personIds: number[];
+}
+
+export interface SelectOnlineOutfitPayload {
+  characterId: string;
+  bondOutfit: boolean;
+}
+
+export interface OnlineSessionPlayer {
+  personId: number;
+  startingScore: number;
+  finalScore: number;
+  /**
+   * Match-local pool bot: display-only starting balances, never a Frey person.
+   */
+  bot?: OnlineSessionBot | null | undefined;
+}
+
+export interface OnlineSessionBot {
+  rating: number;
+  rank: OnlineRank;
+  coins: number;
+}
+
+export interface RecordOnlineSessionPayload {
+  matchId: string;
+  lobbyId: number;
+  /**
+   * Initial seat order breaks ties. Four seats; explicit AI practice and event games are excluded.
+   */
+  players: OnlineSessionPlayer[];
+  /**
+   * Authoritative completed ReplayGame, supplied by Njord for new gaming statistics.
+   */
+  game?: string | null | undefined;
+}
+
+export interface GamingAccountsClaimPayload {
+  personIds: number[];
+  matchId?: string | null | undefined;
+}
+
+export interface GamingAccountsClaimResponse {
+  ratings: OnlineRating[];
+  legacyFingerprint?: string | null | undefined;
+  legacyChanges: OnlineRatingChange[];
+}
+
+export interface OnlineRatingChange {
+  personId: number;
+  before: number;
+  after: number;
+  rankBefore: OnlineRank;
+  rankAfter: OnlineRank;
+  place: number;
+  /**
+   * Absent on historical sessions recorded before coins were introduced.
+   */
+  coinsBefore?: number | null | undefined;
+  coinsAfter?: number | null | undefined;
+}
+
+export interface RecordOnlineSessionResponse {
+  changes: OnlineRatingChange[];
+}
+
 export interface E2eCreateAccountsPayload {
   people: PersonsCreateAccountPayload[];
 }
@@ -57,6 +272,23 @@ export interface AuthAuthorizeResponse {
   authToken: string;
 }
 
+export interface CodeAccountRegisterPayload {
+  username: string;
+}
+
+export interface CodeAccountRegisterResponse {
+  personId: number;
+  authToken: string;
+  /**
+   * Returned only at creation; never stored as plaintext.
+   */
+  passphrase: string;
+}
+
+export interface CodePhraseAuthorizePayload {
+  passphrase: string;
+}
+
 export interface AuthQuickAuthorizePayload {
   personId: number;
   authToken: string;
@@ -79,6 +311,7 @@ export interface AuthMeResponse {
   hasAvatar: boolean;
   lastUpdate: string;
   roninId: string;
+  codeAccount: boolean;
 }
 
 export interface AuthChangePasswordPayload {
@@ -164,6 +397,7 @@ export interface PersonsCreateAccountPayload {
   tenhouId: string;
   country: string;
   roninId?: string | null | undefined;
+  nickname?: string | null | undefined;
 }
 
 export interface PersonsCreateAccountResponse {
@@ -184,6 +418,7 @@ export interface PersonsUpdatePersonalInfoPayload {
   msFriendId?: number | null | undefined;
   msAccountId?: number | null | undefined;
   roninId?: string | null | undefined;
+  nickname?: string | null | undefined;
 }
 
 export interface PersonsGetPersonalInfoPayload {
@@ -212,6 +447,10 @@ export interface PersonsFindByTenhouIdsResponse {
 
 export interface PersonsFindByTitlePayload {
   query: string;
+  /**
+   * Offline player selectors exclude code accounts unless explicitly requested.
+   */
+  includeCodeAccounts?: boolean | null | undefined;
 }
 
 export interface PersonsFindByTitleResponse {
@@ -243,9 +482,351 @@ export interface PersonsSetNotificationsSettingsPayload {
   notifications: string;
 }
 
+/**
+ * Purchases are permanent and repeatable without charging twice for an owned item.
+ */
+export interface OnlineShopItem {
+  id: string;
+  kind: string;
+  price: number;
+}
+
+export interface OnlineShopCollection {
+  items: OnlineShopItem[];
+  ownedItemIds: string[];
+  selectedItemIds: string[];
+  gems: number;
+  magicToolOffers: OnlineMagicToolOffer[];
+}
+
+export interface OnlineMagicToolOffer {
+  id: string;
+  price: number;
+}
+
+export interface BuyOnlineMagicToolPayload {
+  itemId: string;
+  /**
+   * Reuse for retries of this purchase, including after a lost response.
+   */
+  requestId: string;
+}
+
+export interface OnlineMagicToolResult {
+  account: OnlineAccount;
+  collection: OnlineCharacterCollection;
+}
+
+export interface BuyOnlineShopItemPayload {
+  itemId: string;
+}
+
+/**
+ * Replace the selection of one category; backgrounds allow zero or more items.
+ */
+export interface SelectOnlineShopItemsPayload {
+  kind: string;
+  itemIds: string[];
+}
+
 //========================================//
 //          Frey Protobuf Client          //
 //========================================//
+
+export async function GetOnlineRatings(
+  getOnlineRatingsPayload: GetOnlineRatingsPayload,
+  config?: ClientConfiguration,
+): Promise<GetOnlineRatingsResponse> {
+  const response = await PBrequest(
+    "/common.Frey/GetOnlineRatings",
+    GetOnlineRatingsPayload.encode(getOnlineRatingsPayload),
+    config,
+  );
+  return GetOnlineRatingsResponse.decode(response);
+}
+
+/**
+ * Authenticated player's persistent common-lobby account.
+ */
+export async function GetOnlineAccount(
+  onlineAccountPayload: OnlineAccountPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineAccount> {
+  const response = await PBrequest(
+    "/common.Frey/GetOnlineAccount",
+    OnlineAccountPayload.encode(onlineAccountPayload),
+    config,
+  );
+  return OnlineAccount.decode(response);
+}
+
+export async function RefillOnlineCoins(
+  onlineAccountPayload: OnlineAccountPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineAccount> {
+  const response = await PBrequest(
+    "/common.Frey/RefillOnlineCoins",
+    OnlineAccountPayload.encode(onlineAccountPayload),
+    config,
+  );
+  return OnlineAccount.decode(response);
+}
+
+export async function GetOnlineShop(
+  onlineAccountPayload: OnlineAccountPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineShopCollection> {
+  const response = await PBrequest(
+    "/common.Frey/GetOnlineShop",
+    OnlineAccountPayload.encode(onlineAccountPayload),
+    config,
+  );
+  return OnlineShopCollection.decode(response);
+}
+
+export async function BuyOnlineShopItem(
+  buyOnlineShopItemPayload: BuyOnlineShopItemPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineShopCollection> {
+  const response = await PBrequest(
+    "/common.Frey/BuyOnlineShopItem",
+    BuyOnlineShopItemPayload.encode(buyOnlineShopItemPayload),
+    config,
+  );
+  return OnlineShopCollection.decode(response);
+}
+
+export async function BuyOnlineMagicTool(
+  buyOnlineMagicToolPayload: BuyOnlineMagicToolPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineMagicToolResult> {
+  const response = await PBrequest(
+    "/common.Frey/BuyOnlineMagicTool",
+    BuyOnlineMagicToolPayload.encode(buyOnlineMagicToolPayload),
+    config,
+  );
+  return OnlineMagicToolResult.decode(response);
+}
+
+export async function SelectOnlineShopItems(
+  selectOnlineShopItemsPayload: SelectOnlineShopItemsPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineShopCollection> {
+  const response = await PBrequest(
+    "/common.Frey/SelectOnlineShopItems",
+    SelectOnlineShopItemsPayload.encode(selectOnlineShopItemsPayload),
+    config,
+  );
+  return OnlineShopCollection.decode(response);
+}
+
+export async function GetOnlineCharacters(
+  onlineAccountPayload: OnlineAccountPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineCharacterCollection> {
+  const response = await PBrequest(
+    "/common.Frey/GetOnlineCharacters",
+    OnlineAccountPayload.encode(onlineAccountPayload),
+    config,
+  );
+  return OnlineCharacterCollection.decode(response);
+}
+
+/**
+ * Internal only: non-login identities for tournament filler seats.
+ */
+export async function GetTournamentBotPlayers(
+  onlineAccountPayload: OnlineAccountPayload,
+  config?: ClientConfiguration,
+): Promise<TournamentBotPlayersResponse> {
+  const response = await PBrequest(
+    "/common.Frey/GetTournamentBotPlayers",
+    OnlineAccountPayload.encode(onlineAccountPayload),
+    config,
+  );
+  return TournamentBotPlayersResponse.decode(response);
+}
+
+export async function GetPlayerCharacters(
+  getOnlineRatingsPayload: GetOnlineRatingsPayload,
+  config?: ClientConfiguration,
+): Promise<GetPlayerCharactersResponse> {
+  const response = await PBrequest(
+    "/common.Frey/GetPlayerCharacters",
+    GetOnlineRatingsPayload.encode(getOnlineRatingsPayload),
+    config,
+  );
+  return GetPlayerCharactersResponse.decode(response);
+}
+
+export async function BuyOnlineTicket(
+  onlineTicketRequest: OnlineTicketRequest,
+  config?: ClientConfiguration,
+): Promise<OnlineTicketResult> {
+  const response = await PBrequest(
+    "/common.Frey/BuyOnlineTicket",
+    OnlineTicketRequest.encode(onlineTicketRequest),
+    config,
+  );
+  return OnlineTicketResult.decode(response);
+}
+
+export async function SpendOnlineTicket(
+  onlineTicketRequest: OnlineTicketRequest,
+  config?: ClientConfiguration,
+): Promise<OnlineTicketResult> {
+  const response = await PBrequest(
+    "/common.Frey/SpendOnlineTicket",
+    OnlineTicketRequest.encode(onlineTicketRequest),
+    config,
+  );
+  return OnlineTicketResult.decode(response);
+}
+
+export async function DeclineOnlineCharacterChallenge(
+  onlineCharacterChallengeRequest: OnlineCharacterChallengeRequest,
+  config?: ClientConfiguration,
+): Promise<OnlineCharacterChallenge> {
+  const response = await PBrequest(
+    "/common.Frey/DeclineOnlineCharacterChallenge",
+    OnlineCharacterChallengeRequest.encode(onlineCharacterChallengeRequest),
+    config,
+  );
+  return OnlineCharacterChallenge.decode(response);
+}
+
+export async function AcknowledgeOnlineCharacterChallenge(
+  onlineCharacterChallengeRequest: OnlineCharacterChallengeRequest,
+  config?: ClientConfiguration,
+): Promise<protoAtoms.GenericSuccessResponse> {
+  const response = await PBrequest(
+    "/common.Frey/AcknowledgeOnlineCharacterChallenge",
+    OnlineCharacterChallengeRequest.encode(onlineCharacterChallengeRequest),
+    config,
+  );
+  return protoAtoms.GenericSuccessResponse.decode(response);
+}
+
+/**
+ * Internal Njord owner only. Clients cannot submit scores or grant characters.
+ */
+export async function StartOnlineCharacterChallenge(
+  startOnlineCharacterChallengePayload: StartOnlineCharacterChallengePayload,
+  config?: ClientConfiguration,
+): Promise<OnlineCharacterChallenge> {
+  const response = await PBrequest(
+    "/common.Frey/StartOnlineCharacterChallenge",
+    StartOnlineCharacterChallengePayload.encode(
+      startOnlineCharacterChallengePayload,
+    ),
+    config,
+  );
+  return OnlineCharacterChallenge.decode(response);
+}
+
+export async function FinishOnlineCharacterChallenge(
+  finishOnlineCharacterChallengePayload: FinishOnlineCharacterChallengePayload,
+  config?: ClientConfiguration,
+): Promise<OnlineCharacterChallenge> {
+  const response = await PBrequest(
+    "/common.Frey/FinishOnlineCharacterChallenge",
+    FinishOnlineCharacterChallengePayload.encode(
+      finishOnlineCharacterChallengePayload,
+    ),
+    config,
+  );
+  return OnlineCharacterChallenge.decode(response);
+}
+
+export async function SelectOnlineCharacter(
+  selectOnlineCharacterPayload: SelectOnlineCharacterPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineCharacterCollection> {
+  const response = await PBrequest(
+    "/common.Frey/SelectOnlineCharacter",
+    SelectOnlineCharacterPayload.encode(selectOnlineCharacterPayload),
+    config,
+  );
+  return OnlineCharacterCollection.decode(response);
+}
+
+export async function UnlockOnlineOutfit(
+  selectOnlineCharacterPayload: SelectOnlineCharacterPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineCharacterCollection> {
+  const response = await PBrequest(
+    "/common.Frey/UnlockOnlineOutfit",
+    SelectOnlineCharacterPayload.encode(selectOnlineCharacterPayload),
+    config,
+  );
+  return OnlineCharacterCollection.decode(response);
+}
+
+export async function ContributeOnlineOutfit(
+  contributeOnlineOutfitPayload: ContributeOnlineOutfitPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineCharacterCollection> {
+  const response = await PBrequest(
+    "/common.Frey/ContributeOnlineOutfit",
+    ContributeOnlineOutfitPayload.encode(contributeOnlineOutfitPayload),
+    config,
+  );
+  return OnlineCharacterCollection.decode(response);
+}
+
+export async function SelectOnlineOutfit(
+  selectOnlineOutfitPayload: SelectOnlineOutfitPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineCharacterCollection> {
+  const response = await PBrequest(
+    "/common.Frey/SelectOnlineOutfit",
+    SelectOnlineOutfitPayload.encode(selectOnlineOutfitPayload),
+    config,
+  );
+  return OnlineCharacterCollection.decode(response);
+}
+
+/**
+ * Trusted Njord completion only; idempotent by match_id.
+ */
+export async function RecordOnlineSession(
+  recordOnlineSessionPayload: RecordOnlineSessionPayload,
+  config?: ClientConfiguration,
+): Promise<RecordOnlineSessionResponse> {
+  const response = await PBrequest(
+    "/common.Frey/RecordOnlineSession",
+    RecordOnlineSessionPayload.encode(recordOnlineSessionPayload),
+    config,
+  );
+  return RecordOnlineSessionResponse.decode(response);
+}
+
+/**
+ * Internal migration freezes the old rating before Mimir starts writing it.
+ */
+export async function ClaimGamingAccounts(
+  gamingAccountsClaimPayload: GamingAccountsClaimPayload,
+  config?: ClientConfiguration,
+): Promise<GamingAccountsClaimResponse> {
+  const response = await PBrequest(
+    "/common.Frey/ClaimGamingAccounts",
+    GamingAccountsClaimPayload.encode(gamingAccountsClaimPayload),
+    config,
+  );
+  return GamingAccountsClaimResponse.decode(response);
+}
+
+export async function RecordGamingCoins(
+  recordOnlineSessionPayload: RecordOnlineSessionPayload,
+  config?: ClientConfiguration,
+): Promise<RecordOnlineSessionResponse> {
+  const response = await PBrequest(
+    "/common.Frey/RecordGamingCoins",
+    RecordOnlineSessionPayload.encode(recordOnlineSessionPayload),
+    config,
+  );
+  return RecordOnlineSessionResponse.decode(response);
+}
 
 export async function RequestRegistration(
   authRequestRegistrationPayload: AuthRequestRegistrationPayload,
@@ -281,6 +862,54 @@ export async function Authorize(
     config,
   );
   return AuthAuthorizeResponse.decode(response);
+}
+
+export async function RegisterCodeAccount(
+  codeAccountRegisterPayload: CodeAccountRegisterPayload,
+  config?: ClientConfiguration,
+): Promise<CodeAccountRegisterResponse> {
+  const response = await PBrequest(
+    "/common.Frey/RegisterCodeAccount",
+    CodeAccountRegisterPayload.encode(codeAccountRegisterPayload),
+    config,
+  );
+  return CodeAccountRegisterResponse.decode(response);
+}
+
+export async function AuthorizeCodePhrase(
+  codePhraseAuthorizePayload: CodePhraseAuthorizePayload,
+  config?: ClientConfiguration,
+): Promise<AuthAuthorizeResponse> {
+  const response = await PBrequest(
+    "/common.Frey/AuthorizeCodePhrase",
+    CodePhraseAuthorizePayload.encode(codePhraseAuthorizePayload),
+    config,
+  );
+  return AuthAuthorizeResponse.decode(response);
+}
+
+export async function RequestAccountUpgrade(
+  authRequestRegistrationPayload: AuthRequestRegistrationPayload,
+  config?: ClientConfiguration,
+): Promise<AuthRequestRegistrationResponse> {
+  const response = await PBrequest(
+    "/common.Frey/RequestAccountUpgrade",
+    AuthRequestRegistrationPayload.encode(authRequestRegistrationPayload),
+    config,
+  );
+  return AuthRequestRegistrationResponse.decode(response);
+}
+
+export async function ApproveAccountUpgrade(
+  authApproveRegistrationPayload: AuthApproveRegistrationPayload,
+  config?: ClientConfiguration,
+): Promise<AuthApproveRegistrationResponse> {
+  const response = await PBrequest(
+    "/common.Frey/ApproveAccountUpgrade",
+    AuthApproveRegistrationPayload.encode(authApproveRegistrationPayload),
+    config,
+  );
+  return AuthApproveRegistrationResponse.decode(response);
 }
 
 export async function QuickAuthorize(
@@ -598,6 +1227,301 @@ export async function E2eUnregisterPlayers(
 //            Frey JSON Client            //
 //========================================//
 
+export async function GetOnlineRatingsJSON(
+  getOnlineRatingsPayload: GetOnlineRatingsPayload,
+  config?: ClientConfiguration,
+): Promise<GetOnlineRatingsResponse> {
+  const response = await JSONrequest(
+    "/common.Frey/GetOnlineRatings",
+    GetOnlineRatingsPayloadJSON.encode(getOnlineRatingsPayload),
+    config,
+  );
+  return GetOnlineRatingsResponseJSON.decode(response);
+}
+
+/**
+ * Authenticated player's persistent common-lobby account.
+ */
+export async function GetOnlineAccountJSON(
+  onlineAccountPayload: OnlineAccountPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineAccount> {
+  const response = await JSONrequest(
+    "/common.Frey/GetOnlineAccount",
+    OnlineAccountPayloadJSON.encode(onlineAccountPayload),
+    config,
+  );
+  return OnlineAccountJSON.decode(response);
+}
+
+export async function RefillOnlineCoinsJSON(
+  onlineAccountPayload: OnlineAccountPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineAccount> {
+  const response = await JSONrequest(
+    "/common.Frey/RefillOnlineCoins",
+    OnlineAccountPayloadJSON.encode(onlineAccountPayload),
+    config,
+  );
+  return OnlineAccountJSON.decode(response);
+}
+
+export async function GetOnlineShopJSON(
+  onlineAccountPayload: OnlineAccountPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineShopCollection> {
+  const response = await JSONrequest(
+    "/common.Frey/GetOnlineShop",
+    OnlineAccountPayloadJSON.encode(onlineAccountPayload),
+    config,
+  );
+  return OnlineShopCollectionJSON.decode(response);
+}
+
+export async function BuyOnlineShopItemJSON(
+  buyOnlineShopItemPayload: BuyOnlineShopItemPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineShopCollection> {
+  const response = await JSONrequest(
+    "/common.Frey/BuyOnlineShopItem",
+    BuyOnlineShopItemPayloadJSON.encode(buyOnlineShopItemPayload),
+    config,
+  );
+  return OnlineShopCollectionJSON.decode(response);
+}
+
+export async function BuyOnlineMagicToolJSON(
+  buyOnlineMagicToolPayload: BuyOnlineMagicToolPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineMagicToolResult> {
+  const response = await JSONrequest(
+    "/common.Frey/BuyOnlineMagicTool",
+    BuyOnlineMagicToolPayloadJSON.encode(buyOnlineMagicToolPayload),
+    config,
+  );
+  return OnlineMagicToolResultJSON.decode(response);
+}
+
+export async function SelectOnlineShopItemsJSON(
+  selectOnlineShopItemsPayload: SelectOnlineShopItemsPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineShopCollection> {
+  const response = await JSONrequest(
+    "/common.Frey/SelectOnlineShopItems",
+    SelectOnlineShopItemsPayloadJSON.encode(selectOnlineShopItemsPayload),
+    config,
+  );
+  return OnlineShopCollectionJSON.decode(response);
+}
+
+export async function GetOnlineCharactersJSON(
+  onlineAccountPayload: OnlineAccountPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineCharacterCollection> {
+  const response = await JSONrequest(
+    "/common.Frey/GetOnlineCharacters",
+    OnlineAccountPayloadJSON.encode(onlineAccountPayload),
+    config,
+  );
+  return OnlineCharacterCollectionJSON.decode(response);
+}
+
+/**
+ * Internal only: non-login identities for tournament filler seats.
+ */
+export async function GetTournamentBotPlayersJSON(
+  onlineAccountPayload: OnlineAccountPayload,
+  config?: ClientConfiguration,
+): Promise<TournamentBotPlayersResponse> {
+  const response = await JSONrequest(
+    "/common.Frey/GetTournamentBotPlayers",
+    OnlineAccountPayloadJSON.encode(onlineAccountPayload),
+    config,
+  );
+  return TournamentBotPlayersResponseJSON.decode(response);
+}
+
+export async function GetPlayerCharactersJSON(
+  getOnlineRatingsPayload: GetOnlineRatingsPayload,
+  config?: ClientConfiguration,
+): Promise<GetPlayerCharactersResponse> {
+  const response = await JSONrequest(
+    "/common.Frey/GetPlayerCharacters",
+    GetOnlineRatingsPayloadJSON.encode(getOnlineRatingsPayload),
+    config,
+  );
+  return GetPlayerCharactersResponseJSON.decode(response);
+}
+
+export async function BuyOnlineTicketJSON(
+  onlineTicketRequest: OnlineTicketRequest,
+  config?: ClientConfiguration,
+): Promise<OnlineTicketResult> {
+  const response = await JSONrequest(
+    "/common.Frey/BuyOnlineTicket",
+    OnlineTicketRequestJSON.encode(onlineTicketRequest),
+    config,
+  );
+  return OnlineTicketResultJSON.decode(response);
+}
+
+export async function SpendOnlineTicketJSON(
+  onlineTicketRequest: OnlineTicketRequest,
+  config?: ClientConfiguration,
+): Promise<OnlineTicketResult> {
+  const response = await JSONrequest(
+    "/common.Frey/SpendOnlineTicket",
+    OnlineTicketRequestJSON.encode(onlineTicketRequest),
+    config,
+  );
+  return OnlineTicketResultJSON.decode(response);
+}
+
+export async function DeclineOnlineCharacterChallengeJSON(
+  onlineCharacterChallengeRequest: OnlineCharacterChallengeRequest,
+  config?: ClientConfiguration,
+): Promise<OnlineCharacterChallenge> {
+  const response = await JSONrequest(
+    "/common.Frey/DeclineOnlineCharacterChallenge",
+    OnlineCharacterChallengeRequestJSON.encode(onlineCharacterChallengeRequest),
+    config,
+  );
+  return OnlineCharacterChallengeJSON.decode(response);
+}
+
+export async function AcknowledgeOnlineCharacterChallengeJSON(
+  onlineCharacterChallengeRequest: OnlineCharacterChallengeRequest,
+  config?: ClientConfiguration,
+): Promise<protoAtoms.GenericSuccessResponse> {
+  const response = await JSONrequest(
+    "/common.Frey/AcknowledgeOnlineCharacterChallenge",
+    OnlineCharacterChallengeRequestJSON.encode(onlineCharacterChallengeRequest),
+    config,
+  );
+  return protoAtoms.GenericSuccessResponseJSON.decode(response);
+}
+
+/**
+ * Internal Njord owner only. Clients cannot submit scores or grant characters.
+ */
+export async function StartOnlineCharacterChallengeJSON(
+  startOnlineCharacterChallengePayload: StartOnlineCharacterChallengePayload,
+  config?: ClientConfiguration,
+): Promise<OnlineCharacterChallenge> {
+  const response = await JSONrequest(
+    "/common.Frey/StartOnlineCharacterChallenge",
+    StartOnlineCharacterChallengePayloadJSON.encode(
+      startOnlineCharacterChallengePayload,
+    ),
+    config,
+  );
+  return OnlineCharacterChallengeJSON.decode(response);
+}
+
+export async function FinishOnlineCharacterChallengeJSON(
+  finishOnlineCharacterChallengePayload: FinishOnlineCharacterChallengePayload,
+  config?: ClientConfiguration,
+): Promise<OnlineCharacterChallenge> {
+  const response = await JSONrequest(
+    "/common.Frey/FinishOnlineCharacterChallenge",
+    FinishOnlineCharacterChallengePayloadJSON.encode(
+      finishOnlineCharacterChallengePayload,
+    ),
+    config,
+  );
+  return OnlineCharacterChallengeJSON.decode(response);
+}
+
+export async function SelectOnlineCharacterJSON(
+  selectOnlineCharacterPayload: SelectOnlineCharacterPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineCharacterCollection> {
+  const response = await JSONrequest(
+    "/common.Frey/SelectOnlineCharacter",
+    SelectOnlineCharacterPayloadJSON.encode(selectOnlineCharacterPayload),
+    config,
+  );
+  return OnlineCharacterCollectionJSON.decode(response);
+}
+
+export async function UnlockOnlineOutfitJSON(
+  selectOnlineCharacterPayload: SelectOnlineCharacterPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineCharacterCollection> {
+  const response = await JSONrequest(
+    "/common.Frey/UnlockOnlineOutfit",
+    SelectOnlineCharacterPayloadJSON.encode(selectOnlineCharacterPayload),
+    config,
+  );
+  return OnlineCharacterCollectionJSON.decode(response);
+}
+
+export async function ContributeOnlineOutfitJSON(
+  contributeOnlineOutfitPayload: ContributeOnlineOutfitPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineCharacterCollection> {
+  const response = await JSONrequest(
+    "/common.Frey/ContributeOnlineOutfit",
+    ContributeOnlineOutfitPayloadJSON.encode(contributeOnlineOutfitPayload),
+    config,
+  );
+  return OnlineCharacterCollectionJSON.decode(response);
+}
+
+export async function SelectOnlineOutfitJSON(
+  selectOnlineOutfitPayload: SelectOnlineOutfitPayload,
+  config?: ClientConfiguration,
+): Promise<OnlineCharacterCollection> {
+  const response = await JSONrequest(
+    "/common.Frey/SelectOnlineOutfit",
+    SelectOnlineOutfitPayloadJSON.encode(selectOnlineOutfitPayload),
+    config,
+  );
+  return OnlineCharacterCollectionJSON.decode(response);
+}
+
+/**
+ * Trusted Njord completion only; idempotent by match_id.
+ */
+export async function RecordOnlineSessionJSON(
+  recordOnlineSessionPayload: RecordOnlineSessionPayload,
+  config?: ClientConfiguration,
+): Promise<RecordOnlineSessionResponse> {
+  const response = await JSONrequest(
+    "/common.Frey/RecordOnlineSession",
+    RecordOnlineSessionPayloadJSON.encode(recordOnlineSessionPayload),
+    config,
+  );
+  return RecordOnlineSessionResponseJSON.decode(response);
+}
+
+/**
+ * Internal migration freezes the old rating before Mimir starts writing it.
+ */
+export async function ClaimGamingAccountsJSON(
+  gamingAccountsClaimPayload: GamingAccountsClaimPayload,
+  config?: ClientConfiguration,
+): Promise<GamingAccountsClaimResponse> {
+  const response = await JSONrequest(
+    "/common.Frey/ClaimGamingAccounts",
+    GamingAccountsClaimPayloadJSON.encode(gamingAccountsClaimPayload),
+    config,
+  );
+  return GamingAccountsClaimResponseJSON.decode(response);
+}
+
+export async function RecordGamingCoinsJSON(
+  recordOnlineSessionPayload: RecordOnlineSessionPayload,
+  config?: ClientConfiguration,
+): Promise<RecordOnlineSessionResponse> {
+  const response = await JSONrequest(
+    "/common.Frey/RecordGamingCoins",
+    RecordOnlineSessionPayloadJSON.encode(recordOnlineSessionPayload),
+    config,
+  );
+  return RecordOnlineSessionResponseJSON.decode(response);
+}
+
 export async function RequestRegistrationJSON(
   authRequestRegistrationPayload: AuthRequestRegistrationPayload,
   config?: ClientConfiguration,
@@ -632,6 +1556,54 @@ export async function AuthorizeJSON(
     config,
   );
   return AuthAuthorizeResponseJSON.decode(response);
+}
+
+export async function RegisterCodeAccountJSON(
+  codeAccountRegisterPayload: CodeAccountRegisterPayload,
+  config?: ClientConfiguration,
+): Promise<CodeAccountRegisterResponse> {
+  const response = await JSONrequest(
+    "/common.Frey/RegisterCodeAccount",
+    CodeAccountRegisterPayloadJSON.encode(codeAccountRegisterPayload),
+    config,
+  );
+  return CodeAccountRegisterResponseJSON.decode(response);
+}
+
+export async function AuthorizeCodePhraseJSON(
+  codePhraseAuthorizePayload: CodePhraseAuthorizePayload,
+  config?: ClientConfiguration,
+): Promise<AuthAuthorizeResponse> {
+  const response = await JSONrequest(
+    "/common.Frey/AuthorizeCodePhrase",
+    CodePhraseAuthorizePayloadJSON.encode(codePhraseAuthorizePayload),
+    config,
+  );
+  return AuthAuthorizeResponseJSON.decode(response);
+}
+
+export async function RequestAccountUpgradeJSON(
+  authRequestRegistrationPayload: AuthRequestRegistrationPayload,
+  config?: ClientConfiguration,
+): Promise<AuthRequestRegistrationResponse> {
+  const response = await JSONrequest(
+    "/common.Frey/RequestAccountUpgrade",
+    AuthRequestRegistrationPayloadJSON.encode(authRequestRegistrationPayload),
+    config,
+  );
+  return AuthRequestRegistrationResponseJSON.decode(response);
+}
+
+export async function ApproveAccountUpgradeJSON(
+  authApproveRegistrationPayload: AuthApproveRegistrationPayload,
+  config?: ClientConfiguration,
+): Promise<AuthApproveRegistrationResponse> {
+  const response = await JSONrequest(
+    "/common.Frey/ApproveAccountUpgrade",
+    AuthApproveRegistrationPayloadJSON.encode(authApproveRegistrationPayload),
+    config,
+  );
+  return AuthApproveRegistrationResponseJSON.decode(response);
 }
 
 export async function QuickAuthorizeJSON(
@@ -956,6 +1928,115 @@ export async function E2eUnregisterPlayersJSON(
 //========================================//
 
 export interface Frey<Context = unknown> {
+  GetOnlineRatings: (
+    getOnlineRatingsPayload: GetOnlineRatingsPayload,
+    context: Context,
+  ) => Promise<GetOnlineRatingsResponse> | GetOnlineRatingsResponse;
+  /**
+   * Authenticated player's persistent common-lobby account.
+   */
+  GetOnlineAccount: (
+    onlineAccountPayload: OnlineAccountPayload,
+    context: Context,
+  ) => Promise<OnlineAccount> | OnlineAccount;
+  RefillOnlineCoins: (
+    onlineAccountPayload: OnlineAccountPayload,
+    context: Context,
+  ) => Promise<OnlineAccount> | OnlineAccount;
+  GetOnlineShop: (
+    onlineAccountPayload: OnlineAccountPayload,
+    context: Context,
+  ) => Promise<OnlineShopCollection> | OnlineShopCollection;
+  BuyOnlineShopItem: (
+    buyOnlineShopItemPayload: BuyOnlineShopItemPayload,
+    context: Context,
+  ) => Promise<OnlineShopCollection> | OnlineShopCollection;
+  BuyOnlineMagicTool: (
+    buyOnlineMagicToolPayload: BuyOnlineMagicToolPayload,
+    context: Context,
+  ) => Promise<OnlineMagicToolResult> | OnlineMagicToolResult;
+  SelectOnlineShopItems: (
+    selectOnlineShopItemsPayload: SelectOnlineShopItemsPayload,
+    context: Context,
+  ) => Promise<OnlineShopCollection> | OnlineShopCollection;
+  GetOnlineCharacters: (
+    onlineAccountPayload: OnlineAccountPayload,
+    context: Context,
+  ) => Promise<OnlineCharacterCollection> | OnlineCharacterCollection;
+  /**
+   * Internal only: non-login identities for tournament filler seats.
+   */
+  GetTournamentBotPlayers: (
+    onlineAccountPayload: OnlineAccountPayload,
+    context: Context,
+  ) => Promise<TournamentBotPlayersResponse> | TournamentBotPlayersResponse;
+  GetPlayerCharacters: (
+    getOnlineRatingsPayload: GetOnlineRatingsPayload,
+    context: Context,
+  ) => Promise<GetPlayerCharactersResponse> | GetPlayerCharactersResponse;
+  BuyOnlineTicket: (
+    onlineTicketRequest: OnlineTicketRequest,
+    context: Context,
+  ) => Promise<OnlineTicketResult> | OnlineTicketResult;
+  SpendOnlineTicket: (
+    onlineTicketRequest: OnlineTicketRequest,
+    context: Context,
+  ) => Promise<OnlineTicketResult> | OnlineTicketResult;
+  DeclineOnlineCharacterChallenge: (
+    onlineCharacterChallengeRequest: OnlineCharacterChallengeRequest,
+    context: Context,
+  ) => Promise<OnlineCharacterChallenge> | OnlineCharacterChallenge;
+  AcknowledgeOnlineCharacterChallenge: (
+    onlineCharacterChallengeRequest: OnlineCharacterChallengeRequest,
+    context: Context,
+  ) =>
+    | Promise<protoAtoms.GenericSuccessResponse>
+    | protoAtoms.GenericSuccessResponse;
+  /**
+   * Internal Njord owner only. Clients cannot submit scores or grant characters.
+   */
+  StartOnlineCharacterChallenge: (
+    startOnlineCharacterChallengePayload: StartOnlineCharacterChallengePayload,
+    context: Context,
+  ) => Promise<OnlineCharacterChallenge> | OnlineCharacterChallenge;
+  FinishOnlineCharacterChallenge: (
+    finishOnlineCharacterChallengePayload: FinishOnlineCharacterChallengePayload,
+    context: Context,
+  ) => Promise<OnlineCharacterChallenge> | OnlineCharacterChallenge;
+  SelectOnlineCharacter: (
+    selectOnlineCharacterPayload: SelectOnlineCharacterPayload,
+    context: Context,
+  ) => Promise<OnlineCharacterCollection> | OnlineCharacterCollection;
+  UnlockOnlineOutfit: (
+    selectOnlineCharacterPayload: SelectOnlineCharacterPayload,
+    context: Context,
+  ) => Promise<OnlineCharacterCollection> | OnlineCharacterCollection;
+  ContributeOnlineOutfit: (
+    contributeOnlineOutfitPayload: ContributeOnlineOutfitPayload,
+    context: Context,
+  ) => Promise<OnlineCharacterCollection> | OnlineCharacterCollection;
+  SelectOnlineOutfit: (
+    selectOnlineOutfitPayload: SelectOnlineOutfitPayload,
+    context: Context,
+  ) => Promise<OnlineCharacterCollection> | OnlineCharacterCollection;
+  /**
+   * Trusted Njord completion only; idempotent by match_id.
+   */
+  RecordOnlineSession: (
+    recordOnlineSessionPayload: RecordOnlineSessionPayload,
+    context: Context,
+  ) => Promise<RecordOnlineSessionResponse> | RecordOnlineSessionResponse;
+  /**
+   * Internal migration freezes the old rating before Mimir starts writing it.
+   */
+  ClaimGamingAccounts: (
+    gamingAccountsClaimPayload: GamingAccountsClaimPayload,
+    context: Context,
+  ) => Promise<GamingAccountsClaimResponse> | GamingAccountsClaimResponse;
+  RecordGamingCoins: (
+    recordOnlineSessionPayload: RecordOnlineSessionPayload,
+    context: Context,
+  ) => Promise<RecordOnlineSessionResponse> | RecordOnlineSessionResponse;
   RequestRegistration: (
     authRequestRegistrationPayload: AuthRequestRegistrationPayload,
     context: Context,
@@ -972,6 +2053,26 @@ export interface Frey<Context = unknown> {
     authAuthorizePayload: AuthAuthorizePayload,
     context: Context,
   ) => Promise<AuthAuthorizeResponse> | AuthAuthorizeResponse;
+  RegisterCodeAccount: (
+    codeAccountRegisterPayload: CodeAccountRegisterPayload,
+    context: Context,
+  ) => Promise<CodeAccountRegisterResponse> | CodeAccountRegisterResponse;
+  AuthorizeCodePhrase: (
+    codePhraseAuthorizePayload: CodePhraseAuthorizePayload,
+    context: Context,
+  ) => Promise<AuthAuthorizeResponse> | AuthAuthorizeResponse;
+  RequestAccountUpgrade: (
+    authRequestRegistrationPayload: AuthRequestRegistrationPayload,
+    context: Context,
+  ) =>
+    | Promise<AuthRequestRegistrationResponse>
+    | AuthRequestRegistrationResponse;
+  ApproveAccountUpgrade: (
+    authApproveRegistrationPayload: AuthApproveRegistrationPayload,
+    context: Context,
+  ) =>
+    | Promise<AuthApproveRegistrationResponse>
+    | AuthApproveRegistrationResponse;
   QuickAuthorize: (
     authQuickAuthorizePayload: AuthQuickAuthorizePayload,
     context: Context,
@@ -1107,6 +2208,264 @@ export function createFrey<Context>(service: Frey<Context>) {
   return {
     name: "common.Frey",
     methods: {
+      GetOnlineRatings: {
+        name: "GetOnlineRatings",
+        handler: service.GetOnlineRatings,
+        input: {
+          protobuf: GetOnlineRatingsPayload,
+          json: GetOnlineRatingsPayloadJSON,
+        },
+        output: {
+          protobuf: GetOnlineRatingsResponse,
+          json: GetOnlineRatingsResponseJSON,
+        },
+      },
+      GetOnlineAccount: {
+        name: "GetOnlineAccount",
+        handler: service.GetOnlineAccount,
+        input: {
+          protobuf: OnlineAccountPayload,
+          json: OnlineAccountPayloadJSON,
+        },
+        output: { protobuf: OnlineAccount, json: OnlineAccountJSON },
+      },
+      RefillOnlineCoins: {
+        name: "RefillOnlineCoins",
+        handler: service.RefillOnlineCoins,
+        input: {
+          protobuf: OnlineAccountPayload,
+          json: OnlineAccountPayloadJSON,
+        },
+        output: { protobuf: OnlineAccount, json: OnlineAccountJSON },
+      },
+      GetOnlineShop: {
+        name: "GetOnlineShop",
+        handler: service.GetOnlineShop,
+        input: {
+          protobuf: OnlineAccountPayload,
+          json: OnlineAccountPayloadJSON,
+        },
+        output: {
+          protobuf: OnlineShopCollection,
+          json: OnlineShopCollectionJSON,
+        },
+      },
+      BuyOnlineShopItem: {
+        name: "BuyOnlineShopItem",
+        handler: service.BuyOnlineShopItem,
+        input: {
+          protobuf: BuyOnlineShopItemPayload,
+          json: BuyOnlineShopItemPayloadJSON,
+        },
+        output: {
+          protobuf: OnlineShopCollection,
+          json: OnlineShopCollectionJSON,
+        },
+      },
+      BuyOnlineMagicTool: {
+        name: "BuyOnlineMagicTool",
+        handler: service.BuyOnlineMagicTool,
+        input: {
+          protobuf: BuyOnlineMagicToolPayload,
+          json: BuyOnlineMagicToolPayloadJSON,
+        },
+        output: {
+          protobuf: OnlineMagicToolResult,
+          json: OnlineMagicToolResultJSON,
+        },
+      },
+      SelectOnlineShopItems: {
+        name: "SelectOnlineShopItems",
+        handler: service.SelectOnlineShopItems,
+        input: {
+          protobuf: SelectOnlineShopItemsPayload,
+          json: SelectOnlineShopItemsPayloadJSON,
+        },
+        output: {
+          protobuf: OnlineShopCollection,
+          json: OnlineShopCollectionJSON,
+        },
+      },
+      GetOnlineCharacters: {
+        name: "GetOnlineCharacters",
+        handler: service.GetOnlineCharacters,
+        input: {
+          protobuf: OnlineAccountPayload,
+          json: OnlineAccountPayloadJSON,
+        },
+        output: {
+          protobuf: OnlineCharacterCollection,
+          json: OnlineCharacterCollectionJSON,
+        },
+      },
+      GetTournamentBotPlayers: {
+        name: "GetTournamentBotPlayers",
+        handler: service.GetTournamentBotPlayers,
+        input: {
+          protobuf: OnlineAccountPayload,
+          json: OnlineAccountPayloadJSON,
+        },
+        output: {
+          protobuf: TournamentBotPlayersResponse,
+          json: TournamentBotPlayersResponseJSON,
+        },
+      },
+      GetPlayerCharacters: {
+        name: "GetPlayerCharacters",
+        handler: service.GetPlayerCharacters,
+        input: {
+          protobuf: GetOnlineRatingsPayload,
+          json: GetOnlineRatingsPayloadJSON,
+        },
+        output: {
+          protobuf: GetPlayerCharactersResponse,
+          json: GetPlayerCharactersResponseJSON,
+        },
+      },
+      BuyOnlineTicket: {
+        name: "BuyOnlineTicket",
+        handler: service.BuyOnlineTicket,
+        input: { protobuf: OnlineTicketRequest, json: OnlineTicketRequestJSON },
+        output: { protobuf: OnlineTicketResult, json: OnlineTicketResultJSON },
+      },
+      SpendOnlineTicket: {
+        name: "SpendOnlineTicket",
+        handler: service.SpendOnlineTicket,
+        input: { protobuf: OnlineTicketRequest, json: OnlineTicketRequestJSON },
+        output: { protobuf: OnlineTicketResult, json: OnlineTicketResultJSON },
+      },
+      DeclineOnlineCharacterChallenge: {
+        name: "DeclineOnlineCharacterChallenge",
+        handler: service.DeclineOnlineCharacterChallenge,
+        input: {
+          protobuf: OnlineCharacterChallengeRequest,
+          json: OnlineCharacterChallengeRequestJSON,
+        },
+        output: {
+          protobuf: OnlineCharacterChallenge,
+          json: OnlineCharacterChallengeJSON,
+        },
+      },
+      AcknowledgeOnlineCharacterChallenge: {
+        name: "AcknowledgeOnlineCharacterChallenge",
+        handler: service.AcknowledgeOnlineCharacterChallenge,
+        input: {
+          protobuf: OnlineCharacterChallengeRequest,
+          json: OnlineCharacterChallengeRequestJSON,
+        },
+        output: {
+          protobuf: protoAtoms.GenericSuccessResponse,
+          json: protoAtoms.GenericSuccessResponseJSON,
+        },
+      },
+      StartOnlineCharacterChallenge: {
+        name: "StartOnlineCharacterChallenge",
+        handler: service.StartOnlineCharacterChallenge,
+        input: {
+          protobuf: StartOnlineCharacterChallengePayload,
+          json: StartOnlineCharacterChallengePayloadJSON,
+        },
+        output: {
+          protobuf: OnlineCharacterChallenge,
+          json: OnlineCharacterChallengeJSON,
+        },
+      },
+      FinishOnlineCharacterChallenge: {
+        name: "FinishOnlineCharacterChallenge",
+        handler: service.FinishOnlineCharacterChallenge,
+        input: {
+          protobuf: FinishOnlineCharacterChallengePayload,
+          json: FinishOnlineCharacterChallengePayloadJSON,
+        },
+        output: {
+          protobuf: OnlineCharacterChallenge,
+          json: OnlineCharacterChallengeJSON,
+        },
+      },
+      SelectOnlineCharacter: {
+        name: "SelectOnlineCharacter",
+        handler: service.SelectOnlineCharacter,
+        input: {
+          protobuf: SelectOnlineCharacterPayload,
+          json: SelectOnlineCharacterPayloadJSON,
+        },
+        output: {
+          protobuf: OnlineCharacterCollection,
+          json: OnlineCharacterCollectionJSON,
+        },
+      },
+      UnlockOnlineOutfit: {
+        name: "UnlockOnlineOutfit",
+        handler: service.UnlockOnlineOutfit,
+        input: {
+          protobuf: SelectOnlineCharacterPayload,
+          json: SelectOnlineCharacterPayloadJSON,
+        },
+        output: {
+          protobuf: OnlineCharacterCollection,
+          json: OnlineCharacterCollectionJSON,
+        },
+      },
+      ContributeOnlineOutfit: {
+        name: "ContributeOnlineOutfit",
+        handler: service.ContributeOnlineOutfit,
+        input: {
+          protobuf: ContributeOnlineOutfitPayload,
+          json: ContributeOnlineOutfitPayloadJSON,
+        },
+        output: {
+          protobuf: OnlineCharacterCollection,
+          json: OnlineCharacterCollectionJSON,
+        },
+      },
+      SelectOnlineOutfit: {
+        name: "SelectOnlineOutfit",
+        handler: service.SelectOnlineOutfit,
+        input: {
+          protobuf: SelectOnlineOutfitPayload,
+          json: SelectOnlineOutfitPayloadJSON,
+        },
+        output: {
+          protobuf: OnlineCharacterCollection,
+          json: OnlineCharacterCollectionJSON,
+        },
+      },
+      RecordOnlineSession: {
+        name: "RecordOnlineSession",
+        handler: service.RecordOnlineSession,
+        input: {
+          protobuf: RecordOnlineSessionPayload,
+          json: RecordOnlineSessionPayloadJSON,
+        },
+        output: {
+          protobuf: RecordOnlineSessionResponse,
+          json: RecordOnlineSessionResponseJSON,
+        },
+      },
+      ClaimGamingAccounts: {
+        name: "ClaimGamingAccounts",
+        handler: service.ClaimGamingAccounts,
+        input: {
+          protobuf: GamingAccountsClaimPayload,
+          json: GamingAccountsClaimPayloadJSON,
+        },
+        output: {
+          protobuf: GamingAccountsClaimResponse,
+          json: GamingAccountsClaimResponseJSON,
+        },
+      },
+      RecordGamingCoins: {
+        name: "RecordGamingCoins",
+        handler: service.RecordGamingCoins,
+        input: {
+          protobuf: RecordOnlineSessionPayload,
+          json: RecordOnlineSessionPayloadJSON,
+        },
+        output: {
+          protobuf: RecordOnlineSessionResponse,
+          json: RecordOnlineSessionResponseJSON,
+        },
+      },
       RequestRegistration: {
         name: "RequestRegistration",
         handler: service.RequestRegistration,
@@ -1141,6 +2500,54 @@ export function createFrey<Context>(service: Frey<Context>) {
         output: {
           protobuf: AuthAuthorizeResponse,
           json: AuthAuthorizeResponseJSON,
+        },
+      },
+      RegisterCodeAccount: {
+        name: "RegisterCodeAccount",
+        handler: service.RegisterCodeAccount,
+        input: {
+          protobuf: CodeAccountRegisterPayload,
+          json: CodeAccountRegisterPayloadJSON,
+        },
+        output: {
+          protobuf: CodeAccountRegisterResponse,
+          json: CodeAccountRegisterResponseJSON,
+        },
+      },
+      AuthorizeCodePhrase: {
+        name: "AuthorizeCodePhrase",
+        handler: service.AuthorizeCodePhrase,
+        input: {
+          protobuf: CodePhraseAuthorizePayload,
+          json: CodePhraseAuthorizePayloadJSON,
+        },
+        output: {
+          protobuf: AuthAuthorizeResponse,
+          json: AuthAuthorizeResponseJSON,
+        },
+      },
+      RequestAccountUpgrade: {
+        name: "RequestAccountUpgrade",
+        handler: service.RequestAccountUpgrade,
+        input: {
+          protobuf: AuthRequestRegistrationPayload,
+          json: AuthRequestRegistrationPayloadJSON,
+        },
+        output: {
+          protobuf: AuthRequestRegistrationResponse,
+          json: AuthRequestRegistrationResponseJSON,
+        },
+      },
+      ApproveAccountUpgrade: {
+        name: "ApproveAccountUpgrade",
+        handler: service.ApproveAccountUpgrade,
+        input: {
+          protobuf: AuthApproveRegistrationPayload,
+          json: AuthApproveRegistrationPayloadJSON,
+        },
+        output: {
+          protobuf: AuthApproveRegistrationResponse,
+          json: AuthApproveRegistrationResponseJSON,
         },
       },
       QuickAuthorize: {
@@ -1444,6 +2851,2709 @@ export function createFrey<Context>(service: Frey<Context>) {
 //========================================//
 //        Protobuf Encode / Decode        //
 //========================================//
+
+export const OnlineRank = {
+  NOVICE: "NOVICE",
+  ROOKIE: "ROOKIE",
+  ADVANCED: "ADVANCED",
+  EXPERT: "EXPERT",
+  MASTER: "MASTER",
+  GRANDMASTER: "GRANDMASTER",
+  /**
+   * @private
+   */
+  _fromInt: function (i: number): OnlineRank {
+    switch (i) {
+      case 0: {
+        return "NOVICE";
+      }
+      case 1: {
+        return "ROOKIE";
+      }
+      case 2: {
+        return "ADVANCED";
+      }
+      case 3: {
+        return "EXPERT";
+      }
+      case 4: {
+        return "MASTER";
+      }
+      case 5: {
+        return "GRANDMASTER";
+      }
+      // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
+      default: {
+        return i as unknown as OnlineRank;
+      }
+    }
+  },
+  /**
+   * @private
+   */
+  _toInt: function (i: OnlineRank): number {
+    switch (i) {
+      case "NOVICE": {
+        return 0;
+      }
+      case "ROOKIE": {
+        return 1;
+      }
+      case "ADVANCED": {
+        return 2;
+      }
+      case "EXPERT": {
+        return 3;
+      }
+      case "MASTER": {
+        return 4;
+      }
+      case "GRANDMASTER": {
+        return 5;
+      }
+      // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
+      default: {
+        return i as unknown as number;
+      }
+    }
+  },
+} as const;
+
+export const OnlineTicketType = {
+  SILVER: "SILVER",
+  GOLD: "GOLD",
+  /**
+   * @private
+   */
+  _fromInt: function (i: number): OnlineTicketType {
+    switch (i) {
+      case 0: {
+        return "SILVER";
+      }
+      case 1: {
+        return "GOLD";
+      }
+      // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
+      default: {
+        return i as unknown as OnlineTicketType;
+      }
+    }
+  },
+  /**
+   * @private
+   */
+  _toInt: function (i: OnlineTicketType): number {
+    switch (i) {
+      case "SILVER": {
+        return 0;
+      }
+      case "GOLD": {
+        return 1;
+      }
+      // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
+      default: {
+        return i as unknown as number;
+      }
+    }
+  },
+} as const;
+
+export const OnlineChallengeStatus = {
+  OFFERED: "OFFERED",
+  PLAYING: "PLAYING",
+  WON: "WON",
+  LOST: "LOST",
+  DECLINED: "DECLINED",
+  /**
+   * @private
+   */
+  _fromInt: function (i: number): OnlineChallengeStatus {
+    switch (i) {
+      case 0: {
+        return "OFFERED";
+      }
+      case 1: {
+        return "PLAYING";
+      }
+      case 2: {
+        return "WON";
+      }
+      case 3: {
+        return "LOST";
+      }
+      case 4: {
+        return "DECLINED";
+      }
+      // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
+      default: {
+        return i as unknown as OnlineChallengeStatus;
+      }
+    }
+  },
+  /**
+   * @private
+   */
+  _toInt: function (i: OnlineChallengeStatus): number {
+    switch (i) {
+      case "OFFERED": {
+        return 0;
+      }
+      case "PLAYING": {
+        return 1;
+      }
+      case "WON": {
+        return 2;
+      }
+      case "LOST": {
+        return 3;
+      }
+      case "DECLINED": {
+        return 4;
+      }
+      // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
+      default: {
+        return i as unknown as number;
+      }
+    }
+  },
+} as const;
+
+export const OnlineRating = {
+  /**
+   * Serializes OnlineRating to protobuf.
+   */
+  encode: function (msg: PartialDeep<OnlineRating>): Uint8Array {
+    return OnlineRating._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes OnlineRating from protobuf.
+   */
+  decode: function (bytes: ByteSource): OnlineRating {
+    return OnlineRating._readMessage(
+      OnlineRating.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes OnlineRating with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<OnlineRating>): OnlineRating {
+    return {
+      personId: 0,
+      rating: 0,
+      rank: OnlineRank._fromInt(0),
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineRating>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.personId) {
+      writer.writeInt32(1, msg.personId);
+    }
+    if (msg.rating) {
+      writer.writeDouble(2, msg.rating);
+    }
+    if (msg.rank && OnlineRank._toInt(msg.rank)) {
+      writer.writeEnum(3, OnlineRank._toInt(msg.rank));
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineRating,
+    reader: protoscript.BinaryReader,
+  ): OnlineRating {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.personId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.rating = reader.readDouble();
+          break;
+        }
+        case 3: {
+          msg.rank = OnlineRank._fromInt(reader.readEnum());
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const GetOnlineRatingsPayload = {
+  /**
+   * Serializes GetOnlineRatingsPayload to protobuf.
+   */
+  encode: function (msg: PartialDeep<GetOnlineRatingsPayload>): Uint8Array {
+    return GetOnlineRatingsPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes GetOnlineRatingsPayload from protobuf.
+   */
+  decode: function (bytes: ByteSource): GetOnlineRatingsPayload {
+    return GetOnlineRatingsPayload._readMessage(
+      GetOnlineRatingsPayload.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes GetOnlineRatingsPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<GetOnlineRatingsPayload>,
+  ): GetOnlineRatingsPayload {
+    return {
+      personIds: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<GetOnlineRatingsPayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.personIds?.length) {
+      writer.writePackedInt32(1, msg.personIds);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: GetOnlineRatingsPayload,
+    reader: protoscript.BinaryReader,
+  ): GetOnlineRatingsPayload {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          if (reader.isDelimited()) {
+            msg.personIds.push(...reader.readPackedInt32());
+          } else {
+            msg.personIds.push(reader.readInt32());
+          }
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const GetOnlineRatingsResponse = {
+  /**
+   * Serializes GetOnlineRatingsResponse to protobuf.
+   */
+  encode: function (msg: PartialDeep<GetOnlineRatingsResponse>): Uint8Array {
+    return GetOnlineRatingsResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes GetOnlineRatingsResponse from protobuf.
+   */
+  decode: function (bytes: ByteSource): GetOnlineRatingsResponse {
+    return GetOnlineRatingsResponse._readMessage(
+      GetOnlineRatingsResponse.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes GetOnlineRatingsResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<GetOnlineRatingsResponse>,
+  ): GetOnlineRatingsResponse {
+    return {
+      ratings: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<GetOnlineRatingsResponse>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.ratings?.length) {
+      writer.writeRepeatedMessage(
+        1,
+        msg.ratings as any,
+        OnlineRating._writeMessage,
+      );
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: GetOnlineRatingsResponse,
+    reader: protoscript.BinaryReader,
+  ): GetOnlineRatingsResponse {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          const m = OnlineRating.initialize();
+          reader.readMessage(m, OnlineRating._readMessage);
+          msg.ratings.push(m);
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlineAccountPayload = {
+  /**
+   * Serializes OnlineAccountPayload to protobuf.
+   */
+  encode: function (_msg?: PartialDeep<OnlineAccountPayload>): Uint8Array {
+    return new Uint8Array();
+  },
+
+  /**
+   * Deserializes OnlineAccountPayload from protobuf.
+   */
+  decode: function (_bytes?: ByteSource): OnlineAccountPayload {
+    return {};
+  },
+
+  /**
+   * Initializes OnlineAccountPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineAccountPayload>,
+  ): OnlineAccountPayload {
+    return {
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    _msg: PartialDeep<OnlineAccountPayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    _msg: OnlineAccountPayload,
+    _reader: protoscript.BinaryReader,
+  ): OnlineAccountPayload {
+    return _msg;
+  },
+};
+
+export const OnlineAccount = {
+  /**
+   * Serializes OnlineAccount to protobuf.
+   */
+  encode: function (msg: PartialDeep<OnlineAccount>): Uint8Array {
+    return OnlineAccount._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes OnlineAccount from protobuf.
+   */
+  decode: function (bytes: ByteSource): OnlineAccount {
+    return OnlineAccount._readMessage(
+      OnlineAccount.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes OnlineAccount with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<OnlineAccount>): OnlineAccount {
+    return {
+      rating: OnlineRating.initialize(),
+      coins: 0,
+      nextCoinRefillAt: 0,
+      canRefillCoins: false,
+      silverTickets: 0,
+      goldTickets: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineAccount>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.rating) {
+      writer.writeMessage(1, msg.rating, OnlineRating._writeMessage);
+    }
+    if (msg.coins) {
+      writer.writeInt32(2, msg.coins);
+    }
+    if (msg.nextCoinRefillAt) {
+      writer.writeDouble(3, msg.nextCoinRefillAt);
+    }
+    if (msg.canRefillCoins) {
+      writer.writeBool(4, msg.canRefillCoins);
+    }
+    if (msg.silverTickets) {
+      writer.writeInt32(5, msg.silverTickets);
+    }
+    if (msg.goldTickets) {
+      writer.writeInt32(6, msg.goldTickets);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineAccount,
+    reader: protoscript.BinaryReader,
+  ): OnlineAccount {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          reader.readMessage(msg.rating, OnlineRating._readMessage);
+          break;
+        }
+        case 2: {
+          msg.coins = reader.readInt32();
+          break;
+        }
+        case 3: {
+          msg.nextCoinRefillAt = reader.readDouble();
+          break;
+        }
+        case 4: {
+          msg.canRefillCoins = reader.readBool();
+          break;
+        }
+        case 5: {
+          msg.silverTickets = reader.readInt32();
+          break;
+        }
+        case 6: {
+          msg.goldTickets = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlineCharacter = {
+  /**
+   * Serializes OnlineCharacter to protobuf.
+   */
+  encode: function (msg: PartialDeep<OnlineCharacter>): Uint8Array {
+    return OnlineCharacter._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes OnlineCharacter from protobuf.
+   */
+  decode: function (bytes: ByteSource): OnlineCharacter {
+    return OnlineCharacter._readMessage(
+      OnlineCharacter.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes OnlineCharacter with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<OnlineCharacter>): OnlineCharacter {
+    return {
+      id: "",
+      name: "",
+      history: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineCharacter>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.id) {
+      writer.writeString(1, msg.id);
+    }
+    if (msg.name) {
+      writer.writeString(2, msg.name);
+    }
+    if (msg.history) {
+      writer.writeString(3, msg.history);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineCharacter,
+    reader: protoscript.BinaryReader,
+  ): OnlineCharacter {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.id = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.name = reader.readString();
+          break;
+        }
+        case 3: {
+          msg.history = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlineTicketOffer = {
+  /**
+   * Serializes OnlineTicketOffer to protobuf.
+   */
+  encode: function (msg: PartialDeep<OnlineTicketOffer>): Uint8Array {
+    return OnlineTicketOffer._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes OnlineTicketOffer from protobuf.
+   */
+  decode: function (bytes: ByteSource): OnlineTicketOffer {
+    return OnlineTicketOffer._readMessage(
+      OnlineTicketOffer.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes OnlineTicketOffer with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<OnlineTicketOffer>): OnlineTicketOffer {
+    return {
+      type: OnlineTicketType._fromInt(0),
+      price: 0,
+      successPercent: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineTicketOffer>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.type && OnlineTicketType._toInt(msg.type)) {
+      writer.writeEnum(1, OnlineTicketType._toInt(msg.type));
+    }
+    if (msg.price) {
+      writer.writeInt32(2, msg.price);
+    }
+    if (msg.successPercent) {
+      writer.writeInt32(3, msg.successPercent);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineTicketOffer,
+    reader: protoscript.BinaryReader,
+  ): OnlineTicketOffer {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.type = OnlineTicketType._fromInt(reader.readEnum());
+          break;
+        }
+        case 2: {
+          msg.price = reader.readInt32();
+          break;
+        }
+        case 3: {
+          msg.successPercent = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlineCharacterCollection = {
+  /**
+   * Serializes OnlineCharacterCollection to protobuf.
+   */
+  encode: function (msg: PartialDeep<OnlineCharacterCollection>): Uint8Array {
+    return OnlineCharacterCollection._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes OnlineCharacterCollection from protobuf.
+   */
+  decode: function (bytes: ByteSource): OnlineCharacterCollection {
+    return OnlineCharacterCollection._readMessage(
+      OnlineCharacterCollection.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes OnlineCharacterCollection with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineCharacterCollection>,
+  ): OnlineCharacterCollection {
+    return {
+      characters: [],
+      ownedCharacterIds: [],
+      selectedCharacterId: "",
+      ticketOffers: [],
+      gems: 0,
+      outfitPrice: 0,
+      unlockedBondCharacterIds: [],
+      activeBondCharacterIds: [],
+      outfitProgress: [],
+      characterChallenge: undefined,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineCharacterCollection>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.characters?.length) {
+      writer.writeRepeatedMessage(
+        1,
+        msg.characters as any,
+        OnlineCharacter._writeMessage,
+      );
+    }
+    if (msg.ownedCharacterIds?.length) {
+      writer.writeRepeatedString(2, msg.ownedCharacterIds);
+    }
+    if (msg.selectedCharacterId) {
+      writer.writeString(3, msg.selectedCharacterId);
+    }
+    if (msg.ticketOffers?.length) {
+      writer.writeRepeatedMessage(
+        4,
+        msg.ticketOffers as any,
+        OnlineTicketOffer._writeMessage,
+      );
+    }
+    if (msg.gems) {
+      writer.writeInt32(5, msg.gems);
+    }
+    if (msg.outfitPrice) {
+      writer.writeInt32(6, msg.outfitPrice);
+    }
+    if (msg.unlockedBondCharacterIds?.length) {
+      writer.writeRepeatedString(7, msg.unlockedBondCharacterIds);
+    }
+    if (msg.activeBondCharacterIds?.length) {
+      writer.writeRepeatedString(8, msg.activeBondCharacterIds);
+    }
+    if (msg.outfitProgress?.length) {
+      writer.writeRepeatedMessage(
+        9,
+        msg.outfitProgress as any,
+        OnlineOutfitProgress._writeMessage,
+      );
+    }
+    if (msg.characterChallenge != undefined) {
+      writer.writeMessage(
+        10,
+        msg.characterChallenge,
+        OnlineCharacterChallenge._writeMessage,
+      );
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineCharacterCollection,
+    reader: protoscript.BinaryReader,
+  ): OnlineCharacterCollection {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          const m = OnlineCharacter.initialize();
+          reader.readMessage(m, OnlineCharacter._readMessage);
+          msg.characters.push(m);
+          break;
+        }
+        case 2: {
+          msg.ownedCharacterIds.push(reader.readString());
+          break;
+        }
+        case 3: {
+          msg.selectedCharacterId = reader.readString();
+          break;
+        }
+        case 4: {
+          const m = OnlineTicketOffer.initialize();
+          reader.readMessage(m, OnlineTicketOffer._readMessage);
+          msg.ticketOffers.push(m);
+          break;
+        }
+        case 5: {
+          msg.gems = reader.readInt32();
+          break;
+        }
+        case 6: {
+          msg.outfitPrice = reader.readInt32();
+          break;
+        }
+        case 7: {
+          msg.unlockedBondCharacterIds.push(reader.readString());
+          break;
+        }
+        case 8: {
+          msg.activeBondCharacterIds.push(reader.readString());
+          break;
+        }
+        case 9: {
+          const m = OnlineOutfitProgress.initialize();
+          reader.readMessage(m, OnlineOutfitProgress._readMessage);
+          msg.outfitProgress.push(m);
+          break;
+        }
+        case 10: {
+          msg.characterChallenge = OnlineCharacterChallenge.initialize();
+          reader.readMessage(
+            msg.characterChallenge,
+            OnlineCharacterChallenge._readMessage,
+          );
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlineCharacterChallenge = {
+  /**
+   * Serializes OnlineCharacterChallenge to protobuf.
+   */
+  encode: function (msg: PartialDeep<OnlineCharacterChallenge>): Uint8Array {
+    return OnlineCharacterChallenge._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes OnlineCharacterChallenge from protobuf.
+   */
+  decode: function (bytes: ByteSource): OnlineCharacterChallenge {
+    return OnlineCharacterChallenge._readMessage(
+      OnlineCharacterChallenge.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes OnlineCharacterChallenge with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineCharacterChallenge>,
+  ): OnlineCharacterChallenge {
+    return {
+      id: "",
+      characterId: "",
+      status: OnlineChallengeStatus._fromInt(0),
+      matchId: "",
+      playerScore: 0,
+      targetScore: 0,
+      awardedGems: 0,
+      characterName: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineCharacterChallenge>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.id) {
+      writer.writeString(1, msg.id);
+    }
+    if (msg.characterId) {
+      writer.writeString(2, msg.characterId);
+    }
+    if (msg.status && OnlineChallengeStatus._toInt(msg.status)) {
+      writer.writeEnum(3, OnlineChallengeStatus._toInt(msg.status));
+    }
+    if (msg.matchId) {
+      writer.writeString(4, msg.matchId);
+    }
+    if (msg.playerScore) {
+      writer.writeInt32(5, msg.playerScore);
+    }
+    if (msg.targetScore) {
+      writer.writeInt32(6, msg.targetScore);
+    }
+    if (msg.awardedGems) {
+      writer.writeInt32(7, msg.awardedGems);
+    }
+    if (msg.characterName) {
+      writer.writeString(8, msg.characterName);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineCharacterChallenge,
+    reader: protoscript.BinaryReader,
+  ): OnlineCharacterChallenge {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.id = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.characterId = reader.readString();
+          break;
+        }
+        case 3: {
+          msg.status = OnlineChallengeStatus._fromInt(reader.readEnum());
+          break;
+        }
+        case 4: {
+          msg.matchId = reader.readString();
+          break;
+        }
+        case 5: {
+          msg.playerScore = reader.readInt32();
+          break;
+        }
+        case 6: {
+          msg.targetScore = reader.readInt32();
+          break;
+        }
+        case 7: {
+          msg.awardedGems = reader.readInt32();
+          break;
+        }
+        case 8: {
+          msg.characterName = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlineCharacterChallengeRequest = {
+  /**
+   * Serializes OnlineCharacterChallengeRequest to protobuf.
+   */
+  encode: function (
+    msg: PartialDeep<OnlineCharacterChallengeRequest>,
+  ): Uint8Array {
+    return OnlineCharacterChallengeRequest._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes OnlineCharacterChallengeRequest from protobuf.
+   */
+  decode: function (bytes: ByteSource): OnlineCharacterChallengeRequest {
+    return OnlineCharacterChallengeRequest._readMessage(
+      OnlineCharacterChallengeRequest.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes OnlineCharacterChallengeRequest with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineCharacterChallengeRequest>,
+  ): OnlineCharacterChallengeRequest {
+    return {
+      challengeId: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineCharacterChallengeRequest>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.challengeId) {
+      writer.writeString(1, msg.challengeId);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineCharacterChallengeRequest,
+    reader: protoscript.BinaryReader,
+  ): OnlineCharacterChallengeRequest {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.challengeId = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const StartOnlineCharacterChallengePayload = {
+  /**
+   * Serializes StartOnlineCharacterChallengePayload to protobuf.
+   */
+  encode: function (
+    msg: PartialDeep<StartOnlineCharacterChallengePayload>,
+  ): Uint8Array {
+    return StartOnlineCharacterChallengePayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes StartOnlineCharacterChallengePayload from protobuf.
+   */
+  decode: function (bytes: ByteSource): StartOnlineCharacterChallengePayload {
+    return StartOnlineCharacterChallengePayload._readMessage(
+      StartOnlineCharacterChallengePayload.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes StartOnlineCharacterChallengePayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<StartOnlineCharacterChallengePayload>,
+  ): StartOnlineCharacterChallengePayload {
+    return {
+      challengeId: "",
+      personId: 0,
+      matchId: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<StartOnlineCharacterChallengePayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.challengeId) {
+      writer.writeString(1, msg.challengeId);
+    }
+    if (msg.personId) {
+      writer.writeInt32(2, msg.personId);
+    }
+    if (msg.matchId) {
+      writer.writeString(3, msg.matchId);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: StartOnlineCharacterChallengePayload,
+    reader: protoscript.BinaryReader,
+  ): StartOnlineCharacterChallengePayload {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.challengeId = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.personId = reader.readInt32();
+          break;
+        }
+        case 3: {
+          msg.matchId = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const FinishOnlineCharacterChallengePayload = {
+  /**
+   * Serializes FinishOnlineCharacterChallengePayload to protobuf.
+   */
+  encode: function (
+    msg: PartialDeep<FinishOnlineCharacterChallengePayload>,
+  ): Uint8Array {
+    return FinishOnlineCharacterChallengePayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes FinishOnlineCharacterChallengePayload from protobuf.
+   */
+  decode: function (bytes: ByteSource): FinishOnlineCharacterChallengePayload {
+    return FinishOnlineCharacterChallengePayload._readMessage(
+      FinishOnlineCharacterChallengePayload.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes FinishOnlineCharacterChallengePayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<FinishOnlineCharacterChallengePayload>,
+  ): FinishOnlineCharacterChallengePayload {
+    return {
+      challengeId: "",
+      personId: 0,
+      matchId: "",
+      playerScore: 0,
+      targetScore: 0,
+      forfeited: false,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<FinishOnlineCharacterChallengePayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.challengeId) {
+      writer.writeString(1, msg.challengeId);
+    }
+    if (msg.personId) {
+      writer.writeInt32(2, msg.personId);
+    }
+    if (msg.matchId) {
+      writer.writeString(3, msg.matchId);
+    }
+    if (msg.playerScore) {
+      writer.writeInt32(4, msg.playerScore);
+    }
+    if (msg.targetScore) {
+      writer.writeInt32(5, msg.targetScore);
+    }
+    if (msg.forfeited) {
+      writer.writeBool(6, msg.forfeited);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: FinishOnlineCharacterChallengePayload,
+    reader: protoscript.BinaryReader,
+  ): FinishOnlineCharacterChallengePayload {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.challengeId = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.personId = reader.readInt32();
+          break;
+        }
+        case 3: {
+          msg.matchId = reader.readString();
+          break;
+        }
+        case 4: {
+          msg.playerScore = reader.readInt32();
+          break;
+        }
+        case 5: {
+          msg.targetScore = reader.readInt32();
+          break;
+        }
+        case 6: {
+          msg.forfeited = reader.readBool();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlineOutfitProgress = {
+  /**
+   * Serializes OnlineOutfitProgress to protobuf.
+   */
+  encode: function (msg: PartialDeep<OnlineOutfitProgress>): Uint8Array {
+    return OnlineOutfitProgress._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes OnlineOutfitProgress from protobuf.
+   */
+  decode: function (bytes: ByteSource): OnlineOutfitProgress {
+    return OnlineOutfitProgress._readMessage(
+      OnlineOutfitProgress.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes OnlineOutfitProgress with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineOutfitProgress>,
+  ): OnlineOutfitProgress {
+    return {
+      characterId: "",
+      spentGems: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineOutfitProgress>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.characterId) {
+      writer.writeString(1, msg.characterId);
+    }
+    if (msg.spentGems) {
+      writer.writeInt32(2, msg.spentGems);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineOutfitProgress,
+    reader: protoscript.BinaryReader,
+  ): OnlineOutfitProgress {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.characterId = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.spentGems = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const ContributeOnlineOutfitPayload = {
+  /**
+   * Serializes ContributeOnlineOutfitPayload to protobuf.
+   */
+  encode: function (
+    msg: PartialDeep<ContributeOnlineOutfitPayload>,
+  ): Uint8Array {
+    return ContributeOnlineOutfitPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes ContributeOnlineOutfitPayload from protobuf.
+   */
+  decode: function (bytes: ByteSource): ContributeOnlineOutfitPayload {
+    return ContributeOnlineOutfitPayload._readMessage(
+      ContributeOnlineOutfitPayload.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes ContributeOnlineOutfitPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<ContributeOnlineOutfitPayload>,
+  ): ContributeOnlineOutfitPayload {
+    return {
+      characterId: "",
+      amount: 0,
+      requestId: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<ContributeOnlineOutfitPayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.characterId) {
+      writer.writeString(1, msg.characterId);
+    }
+    if (msg.amount) {
+      writer.writeInt32(2, msg.amount);
+    }
+    if (msg.requestId) {
+      writer.writeString(3, msg.requestId);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: ContributeOnlineOutfitPayload,
+    reader: protoscript.BinaryReader,
+  ): ContributeOnlineOutfitPayload {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.characterId = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.amount = reader.readInt32();
+          break;
+        }
+        case 3: {
+          msg.requestId = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlinePlayerCharacter = {
+  /**
+   * Serializes OnlinePlayerCharacter to protobuf.
+   */
+  encode: function (msg: PartialDeep<OnlinePlayerCharacter>): Uint8Array {
+    return OnlinePlayerCharacter._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes OnlinePlayerCharacter from protobuf.
+   */
+  decode: function (bytes: ByteSource): OnlinePlayerCharacter {
+    return OnlinePlayerCharacter._readMessage(
+      OnlinePlayerCharacter.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes OnlinePlayerCharacter with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlinePlayerCharacter>,
+  ): OnlinePlayerCharacter {
+    return {
+      personId: 0,
+      characterId: "",
+      bondOutfit: false,
+      bondUnlocked: false,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlinePlayerCharacter>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.personId) {
+      writer.writeInt32(1, msg.personId);
+    }
+    if (msg.characterId) {
+      writer.writeString(2, msg.characterId);
+    }
+    if (msg.bondOutfit) {
+      writer.writeBool(3, msg.bondOutfit);
+    }
+    if (msg.bondUnlocked) {
+      writer.writeBool(4, msg.bondUnlocked);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlinePlayerCharacter,
+    reader: protoscript.BinaryReader,
+  ): OnlinePlayerCharacter {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.personId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.characterId = reader.readString();
+          break;
+        }
+        case 3: {
+          msg.bondOutfit = reader.readBool();
+          break;
+        }
+        case 4: {
+          msg.bondUnlocked = reader.readBool();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const GetPlayerCharactersResponse = {
+  /**
+   * Serializes GetPlayerCharactersResponse to protobuf.
+   */
+  encode: function (msg: PartialDeep<GetPlayerCharactersResponse>): Uint8Array {
+    return GetPlayerCharactersResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes GetPlayerCharactersResponse from protobuf.
+   */
+  decode: function (bytes: ByteSource): GetPlayerCharactersResponse {
+    return GetPlayerCharactersResponse._readMessage(
+      GetPlayerCharactersResponse.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes GetPlayerCharactersResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<GetPlayerCharactersResponse>,
+  ): GetPlayerCharactersResponse {
+    return {
+      players: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<GetPlayerCharactersResponse>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.players?.length) {
+      writer.writeRepeatedMessage(
+        1,
+        msg.players as any,
+        OnlinePlayerCharacter._writeMessage,
+      );
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: GetPlayerCharactersResponse,
+    reader: protoscript.BinaryReader,
+  ): GetPlayerCharactersResponse {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          const m = OnlinePlayerCharacter.initialize();
+          reader.readMessage(m, OnlinePlayerCharacter._readMessage);
+          msg.players.push(m);
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlineTicketRequest = {
+  /**
+   * Serializes OnlineTicketRequest to protobuf.
+   */
+  encode: function (msg: PartialDeep<OnlineTicketRequest>): Uint8Array {
+    return OnlineTicketRequest._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes OnlineTicketRequest from protobuf.
+   */
+  decode: function (bytes: ByteSource): OnlineTicketRequest {
+    return OnlineTicketRequest._readMessage(
+      OnlineTicketRequest.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes OnlineTicketRequest with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineTicketRequest>,
+  ): OnlineTicketRequest {
+    return {
+      type: OnlineTicketType._fromInt(0),
+      requestId: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineTicketRequest>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.type && OnlineTicketType._toInt(msg.type)) {
+      writer.writeEnum(1, OnlineTicketType._toInt(msg.type));
+    }
+    if (msg.requestId) {
+      writer.writeString(2, msg.requestId);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineTicketRequest,
+    reader: protoscript.BinaryReader,
+  ): OnlineTicketRequest {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.type = OnlineTicketType._fromInt(reader.readEnum());
+          break;
+        }
+        case 2: {
+          msg.requestId = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlineTicketResult = {
+  /**
+   * Serializes OnlineTicketResult to protobuf.
+   */
+  encode: function (msg: PartialDeep<OnlineTicketResult>): Uint8Array {
+    return OnlineTicketResult._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes OnlineTicketResult from protobuf.
+   */
+  decode: function (bytes: ByteSource): OnlineTicketResult {
+    return OnlineTicketResult._readMessage(
+      OnlineTicketResult.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes OnlineTicketResult with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<OnlineTicketResult>): OnlineTicketResult {
+    return {
+      account: OnlineAccount.initialize(),
+      collection: OnlineCharacterCollection.initialize(),
+      acquiredCharacterId: undefined,
+      awardedGems: 0,
+      characterChallenge: undefined,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineTicketResult>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.account) {
+      writer.writeMessage(1, msg.account, OnlineAccount._writeMessage);
+    }
+    if (msg.collection) {
+      writer.writeMessage(
+        2,
+        msg.collection,
+        OnlineCharacterCollection._writeMessage,
+      );
+    }
+    if (msg.acquiredCharacterId != undefined) {
+      writer.writeString(3, msg.acquiredCharacterId);
+    }
+    if (msg.awardedGems) {
+      writer.writeInt32(4, msg.awardedGems);
+    }
+    if (msg.characterChallenge != undefined) {
+      writer.writeMessage(
+        5,
+        msg.characterChallenge,
+        OnlineCharacterChallenge._writeMessage,
+      );
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineTicketResult,
+    reader: protoscript.BinaryReader,
+  ): OnlineTicketResult {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          reader.readMessage(msg.account, OnlineAccount._readMessage);
+          break;
+        }
+        case 2: {
+          reader.readMessage(
+            msg.collection,
+            OnlineCharacterCollection._readMessage,
+          );
+          break;
+        }
+        case 3: {
+          msg.acquiredCharacterId = reader.readString();
+          break;
+        }
+        case 4: {
+          msg.awardedGems = reader.readInt32();
+          break;
+        }
+        case 5: {
+          msg.characterChallenge = OnlineCharacterChallenge.initialize();
+          reader.readMessage(
+            msg.characterChallenge,
+            OnlineCharacterChallenge._readMessage,
+          );
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const SelectOnlineCharacterPayload = {
+  /**
+   * Serializes SelectOnlineCharacterPayload to protobuf.
+   */
+  encode: function (
+    msg: PartialDeep<SelectOnlineCharacterPayload>,
+  ): Uint8Array {
+    return SelectOnlineCharacterPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes SelectOnlineCharacterPayload from protobuf.
+   */
+  decode: function (bytes: ByteSource): SelectOnlineCharacterPayload {
+    return SelectOnlineCharacterPayload._readMessage(
+      SelectOnlineCharacterPayload.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes SelectOnlineCharacterPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<SelectOnlineCharacterPayload>,
+  ): SelectOnlineCharacterPayload {
+    return {
+      characterId: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<SelectOnlineCharacterPayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.characterId) {
+      writer.writeString(1, msg.characterId);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: SelectOnlineCharacterPayload,
+    reader: protoscript.BinaryReader,
+  ): SelectOnlineCharacterPayload {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.characterId = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const TournamentBotPlayersResponse = {
+  /**
+   * Serializes TournamentBotPlayersResponse to protobuf.
+   */
+  encode: function (
+    msg: PartialDeep<TournamentBotPlayersResponse>,
+  ): Uint8Array {
+    return TournamentBotPlayersResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes TournamentBotPlayersResponse from protobuf.
+   */
+  decode: function (bytes: ByteSource): TournamentBotPlayersResponse {
+    return TournamentBotPlayersResponse._readMessage(
+      TournamentBotPlayersResponse.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes TournamentBotPlayersResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<TournamentBotPlayersResponse>,
+  ): TournamentBotPlayersResponse {
+    return {
+      personIds: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<TournamentBotPlayersResponse>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.personIds?.length) {
+      writer.writePackedInt32(1, msg.personIds);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: TournamentBotPlayersResponse,
+    reader: protoscript.BinaryReader,
+  ): TournamentBotPlayersResponse {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          if (reader.isDelimited()) {
+            msg.personIds.push(...reader.readPackedInt32());
+          } else {
+            msg.personIds.push(reader.readInt32());
+          }
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const SelectOnlineOutfitPayload = {
+  /**
+   * Serializes SelectOnlineOutfitPayload to protobuf.
+   */
+  encode: function (msg: PartialDeep<SelectOnlineOutfitPayload>): Uint8Array {
+    return SelectOnlineOutfitPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes SelectOnlineOutfitPayload from protobuf.
+   */
+  decode: function (bytes: ByteSource): SelectOnlineOutfitPayload {
+    return SelectOnlineOutfitPayload._readMessage(
+      SelectOnlineOutfitPayload.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes SelectOnlineOutfitPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<SelectOnlineOutfitPayload>,
+  ): SelectOnlineOutfitPayload {
+    return {
+      characterId: "",
+      bondOutfit: false,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<SelectOnlineOutfitPayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.characterId) {
+      writer.writeString(1, msg.characterId);
+    }
+    if (msg.bondOutfit) {
+      writer.writeBool(2, msg.bondOutfit);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: SelectOnlineOutfitPayload,
+    reader: protoscript.BinaryReader,
+  ): SelectOnlineOutfitPayload {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.characterId = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.bondOutfit = reader.readBool();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlineSessionPlayer = {
+  /**
+   * Serializes OnlineSessionPlayer to protobuf.
+   */
+  encode: function (msg: PartialDeep<OnlineSessionPlayer>): Uint8Array {
+    return OnlineSessionPlayer._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes OnlineSessionPlayer from protobuf.
+   */
+  decode: function (bytes: ByteSource): OnlineSessionPlayer {
+    return OnlineSessionPlayer._readMessage(
+      OnlineSessionPlayer.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes OnlineSessionPlayer with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineSessionPlayer>,
+  ): OnlineSessionPlayer {
+    return {
+      personId: 0,
+      startingScore: 0,
+      finalScore: 0,
+      bot: undefined,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineSessionPlayer>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.personId) {
+      writer.writeInt32(1, msg.personId);
+    }
+    if (msg.startingScore) {
+      writer.writeInt32(2, msg.startingScore);
+    }
+    if (msg.finalScore) {
+      writer.writeInt32(3, msg.finalScore);
+    }
+    if (msg.bot != undefined) {
+      writer.writeMessage(4, msg.bot, OnlineSessionBot._writeMessage);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineSessionPlayer,
+    reader: protoscript.BinaryReader,
+  ): OnlineSessionPlayer {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.personId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.startingScore = reader.readInt32();
+          break;
+        }
+        case 3: {
+          msg.finalScore = reader.readInt32();
+          break;
+        }
+        case 4: {
+          msg.bot = OnlineSessionBot.initialize();
+          reader.readMessage(msg.bot, OnlineSessionBot._readMessage);
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlineSessionBot = {
+  /**
+   * Serializes OnlineSessionBot to protobuf.
+   */
+  encode: function (msg: PartialDeep<OnlineSessionBot>): Uint8Array {
+    return OnlineSessionBot._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes OnlineSessionBot from protobuf.
+   */
+  decode: function (bytes: ByteSource): OnlineSessionBot {
+    return OnlineSessionBot._readMessage(
+      OnlineSessionBot.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes OnlineSessionBot with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<OnlineSessionBot>): OnlineSessionBot {
+    return {
+      rating: 0,
+      rank: OnlineRank._fromInt(0),
+      coins: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineSessionBot>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.rating) {
+      writer.writeDouble(1, msg.rating);
+    }
+    if (msg.rank && OnlineRank._toInt(msg.rank)) {
+      writer.writeEnum(2, OnlineRank._toInt(msg.rank));
+    }
+    if (msg.coins) {
+      writer.writeInt32(3, msg.coins);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineSessionBot,
+    reader: protoscript.BinaryReader,
+  ): OnlineSessionBot {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.rating = reader.readDouble();
+          break;
+        }
+        case 2: {
+          msg.rank = OnlineRank._fromInt(reader.readEnum());
+          break;
+        }
+        case 3: {
+          msg.coins = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const RecordOnlineSessionPayload = {
+  /**
+   * Serializes RecordOnlineSessionPayload to protobuf.
+   */
+  encode: function (msg: PartialDeep<RecordOnlineSessionPayload>): Uint8Array {
+    return RecordOnlineSessionPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes RecordOnlineSessionPayload from protobuf.
+   */
+  decode: function (bytes: ByteSource): RecordOnlineSessionPayload {
+    return RecordOnlineSessionPayload._readMessage(
+      RecordOnlineSessionPayload.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes RecordOnlineSessionPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<RecordOnlineSessionPayload>,
+  ): RecordOnlineSessionPayload {
+    return {
+      matchId: "",
+      lobbyId: 0,
+      players: [],
+      game: undefined,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<RecordOnlineSessionPayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.matchId) {
+      writer.writeString(1, msg.matchId);
+    }
+    if (msg.lobbyId) {
+      writer.writeInt32(2, msg.lobbyId);
+    }
+    if (msg.players?.length) {
+      writer.writeRepeatedMessage(
+        3,
+        msg.players as any,
+        OnlineSessionPlayer._writeMessage,
+      );
+    }
+    if (msg.game != undefined) {
+      writer.writeString(4, msg.game);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: RecordOnlineSessionPayload,
+    reader: protoscript.BinaryReader,
+  ): RecordOnlineSessionPayload {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.matchId = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.lobbyId = reader.readInt32();
+          break;
+        }
+        case 3: {
+          const m = OnlineSessionPlayer.initialize();
+          reader.readMessage(m, OnlineSessionPlayer._readMessage);
+          msg.players.push(m);
+          break;
+        }
+        case 4: {
+          msg.game = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const GamingAccountsClaimPayload = {
+  /**
+   * Serializes GamingAccountsClaimPayload to protobuf.
+   */
+  encode: function (msg: PartialDeep<GamingAccountsClaimPayload>): Uint8Array {
+    return GamingAccountsClaimPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes GamingAccountsClaimPayload from protobuf.
+   */
+  decode: function (bytes: ByteSource): GamingAccountsClaimPayload {
+    return GamingAccountsClaimPayload._readMessage(
+      GamingAccountsClaimPayload.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes GamingAccountsClaimPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<GamingAccountsClaimPayload>,
+  ): GamingAccountsClaimPayload {
+    return {
+      personIds: [],
+      matchId: undefined,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<GamingAccountsClaimPayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.personIds?.length) {
+      writer.writePackedInt32(1, msg.personIds);
+    }
+    if (msg.matchId != undefined) {
+      writer.writeString(2, msg.matchId);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: GamingAccountsClaimPayload,
+    reader: protoscript.BinaryReader,
+  ): GamingAccountsClaimPayload {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          if (reader.isDelimited()) {
+            msg.personIds.push(...reader.readPackedInt32());
+          } else {
+            msg.personIds.push(reader.readInt32());
+          }
+          break;
+        }
+        case 2: {
+          msg.matchId = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const GamingAccountsClaimResponse = {
+  /**
+   * Serializes GamingAccountsClaimResponse to protobuf.
+   */
+  encode: function (msg: PartialDeep<GamingAccountsClaimResponse>): Uint8Array {
+    return GamingAccountsClaimResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes GamingAccountsClaimResponse from protobuf.
+   */
+  decode: function (bytes: ByteSource): GamingAccountsClaimResponse {
+    return GamingAccountsClaimResponse._readMessage(
+      GamingAccountsClaimResponse.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes GamingAccountsClaimResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<GamingAccountsClaimResponse>,
+  ): GamingAccountsClaimResponse {
+    return {
+      ratings: [],
+      legacyFingerprint: undefined,
+      legacyChanges: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<GamingAccountsClaimResponse>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.ratings?.length) {
+      writer.writeRepeatedMessage(
+        1,
+        msg.ratings as any,
+        OnlineRating._writeMessage,
+      );
+    }
+    if (msg.legacyFingerprint != undefined) {
+      writer.writeString(2, msg.legacyFingerprint);
+    }
+    if (msg.legacyChanges?.length) {
+      writer.writeRepeatedMessage(
+        3,
+        msg.legacyChanges as any,
+        OnlineRatingChange._writeMessage,
+      );
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: GamingAccountsClaimResponse,
+    reader: protoscript.BinaryReader,
+  ): GamingAccountsClaimResponse {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          const m = OnlineRating.initialize();
+          reader.readMessage(m, OnlineRating._readMessage);
+          msg.ratings.push(m);
+          break;
+        }
+        case 2: {
+          msg.legacyFingerprint = reader.readString();
+          break;
+        }
+        case 3: {
+          const m = OnlineRatingChange.initialize();
+          reader.readMessage(m, OnlineRatingChange._readMessage);
+          msg.legacyChanges.push(m);
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlineRatingChange = {
+  /**
+   * Serializes OnlineRatingChange to protobuf.
+   */
+  encode: function (msg: PartialDeep<OnlineRatingChange>): Uint8Array {
+    return OnlineRatingChange._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes OnlineRatingChange from protobuf.
+   */
+  decode: function (bytes: ByteSource): OnlineRatingChange {
+    return OnlineRatingChange._readMessage(
+      OnlineRatingChange.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes OnlineRatingChange with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<OnlineRatingChange>): OnlineRatingChange {
+    return {
+      personId: 0,
+      before: 0,
+      after: 0,
+      rankBefore: OnlineRank._fromInt(0),
+      rankAfter: OnlineRank._fromInt(0),
+      place: 0,
+      coinsBefore: undefined,
+      coinsAfter: undefined,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineRatingChange>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.personId) {
+      writer.writeInt32(1, msg.personId);
+    }
+    if (msg.before) {
+      writer.writeDouble(2, msg.before);
+    }
+    if (msg.after) {
+      writer.writeDouble(3, msg.after);
+    }
+    if (msg.rankBefore && OnlineRank._toInt(msg.rankBefore)) {
+      writer.writeEnum(4, OnlineRank._toInt(msg.rankBefore));
+    }
+    if (msg.rankAfter && OnlineRank._toInt(msg.rankAfter)) {
+      writer.writeEnum(5, OnlineRank._toInt(msg.rankAfter));
+    }
+    if (msg.place) {
+      writer.writeInt32(6, msg.place);
+    }
+    if (msg.coinsBefore != undefined) {
+      writer.writeInt32(7, msg.coinsBefore);
+    }
+    if (msg.coinsAfter != undefined) {
+      writer.writeInt32(8, msg.coinsAfter);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineRatingChange,
+    reader: protoscript.BinaryReader,
+  ): OnlineRatingChange {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.personId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.before = reader.readDouble();
+          break;
+        }
+        case 3: {
+          msg.after = reader.readDouble();
+          break;
+        }
+        case 4: {
+          msg.rankBefore = OnlineRank._fromInt(reader.readEnum());
+          break;
+        }
+        case 5: {
+          msg.rankAfter = OnlineRank._fromInt(reader.readEnum());
+          break;
+        }
+        case 6: {
+          msg.place = reader.readInt32();
+          break;
+        }
+        case 7: {
+          msg.coinsBefore = reader.readInt32();
+          break;
+        }
+        case 8: {
+          msg.coinsAfter = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const RecordOnlineSessionResponse = {
+  /**
+   * Serializes RecordOnlineSessionResponse to protobuf.
+   */
+  encode: function (msg: PartialDeep<RecordOnlineSessionResponse>): Uint8Array {
+    return RecordOnlineSessionResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes RecordOnlineSessionResponse from protobuf.
+   */
+  decode: function (bytes: ByteSource): RecordOnlineSessionResponse {
+    return RecordOnlineSessionResponse._readMessage(
+      RecordOnlineSessionResponse.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes RecordOnlineSessionResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<RecordOnlineSessionResponse>,
+  ): RecordOnlineSessionResponse {
+    return {
+      changes: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<RecordOnlineSessionResponse>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.changes?.length) {
+      writer.writeRepeatedMessage(
+        1,
+        msg.changes as any,
+        OnlineRatingChange._writeMessage,
+      );
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: RecordOnlineSessionResponse,
+    reader: protoscript.BinaryReader,
+  ): RecordOnlineSessionResponse {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          const m = OnlineRatingChange.initialize();
+          reader.readMessage(m, OnlineRatingChange._readMessage);
+          msg.changes.push(m);
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
 
 export const E2eCreateAccountsPayload = {
   /**
@@ -2137,6 +6247,232 @@ export const AuthAuthorizeResponse = {
   },
 };
 
+export const CodeAccountRegisterPayload = {
+  /**
+   * Serializes CodeAccountRegisterPayload to protobuf.
+   */
+  encode: function (msg: PartialDeep<CodeAccountRegisterPayload>): Uint8Array {
+    return CodeAccountRegisterPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes CodeAccountRegisterPayload from protobuf.
+   */
+  decode: function (bytes: ByteSource): CodeAccountRegisterPayload {
+    return CodeAccountRegisterPayload._readMessage(
+      CodeAccountRegisterPayload.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes CodeAccountRegisterPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<CodeAccountRegisterPayload>,
+  ): CodeAccountRegisterPayload {
+    return {
+      username: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<CodeAccountRegisterPayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.username) {
+      writer.writeString(1, msg.username);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: CodeAccountRegisterPayload,
+    reader: protoscript.BinaryReader,
+  ): CodeAccountRegisterPayload {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.username = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const CodeAccountRegisterResponse = {
+  /**
+   * Serializes CodeAccountRegisterResponse to protobuf.
+   */
+  encode: function (msg: PartialDeep<CodeAccountRegisterResponse>): Uint8Array {
+    return CodeAccountRegisterResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes CodeAccountRegisterResponse from protobuf.
+   */
+  decode: function (bytes: ByteSource): CodeAccountRegisterResponse {
+    return CodeAccountRegisterResponse._readMessage(
+      CodeAccountRegisterResponse.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes CodeAccountRegisterResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<CodeAccountRegisterResponse>,
+  ): CodeAccountRegisterResponse {
+    return {
+      personId: 0,
+      authToken: "",
+      passphrase: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<CodeAccountRegisterResponse>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.personId) {
+      writer.writeInt32(1, msg.personId);
+    }
+    if (msg.authToken) {
+      writer.writeString(2, msg.authToken);
+    }
+    if (msg.passphrase) {
+      writer.writeString(3, msg.passphrase);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: CodeAccountRegisterResponse,
+    reader: protoscript.BinaryReader,
+  ): CodeAccountRegisterResponse {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.personId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.authToken = reader.readString();
+          break;
+        }
+        case 3: {
+          msg.passphrase = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const CodePhraseAuthorizePayload = {
+  /**
+   * Serializes CodePhraseAuthorizePayload to protobuf.
+   */
+  encode: function (msg: PartialDeep<CodePhraseAuthorizePayload>): Uint8Array {
+    return CodePhraseAuthorizePayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes CodePhraseAuthorizePayload from protobuf.
+   */
+  decode: function (bytes: ByteSource): CodePhraseAuthorizePayload {
+    return CodePhraseAuthorizePayload._readMessage(
+      CodePhraseAuthorizePayload.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes CodePhraseAuthorizePayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<CodePhraseAuthorizePayload>,
+  ): CodePhraseAuthorizePayload {
+    return {
+      passphrase: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<CodePhraseAuthorizePayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.passphrase) {
+      writer.writeString(1, msg.passphrase);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: CodePhraseAuthorizePayload,
+    reader: protoscript.BinaryReader,
+  ): CodePhraseAuthorizePayload {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.passphrase = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
 export const AuthQuickAuthorizePayload = {
   /**
    * Serializes AuthQuickAuthorizePayload to protobuf.
@@ -2366,6 +6702,7 @@ export const AuthMeResponse = {
       hasAvatar: false,
       lastUpdate: "",
       roninId: "",
+      codeAccount: false,
       ...msg,
     };
   },
@@ -2406,6 +6743,9 @@ export const AuthMeResponse = {
     }
     if (msg.roninId) {
       writer.writeString(11, msg.roninId);
+    }
+    if (msg.codeAccount) {
+      writer.writeBool(12, msg.codeAccount);
     }
     return writer;
   },
@@ -2458,6 +6798,10 @@ export const AuthMeResponse = {
         }
         case 11: {
           msg.roninId = reader.readString();
+          break;
+        }
+        case 12: {
+          msg.codeAccount = reader.readBool();
           break;
         }
         default: {
@@ -3788,6 +8132,7 @@ export const PersonsCreateAccountPayload = {
       tenhouId: "",
       country: "",
       roninId: undefined,
+      nickname: undefined,
       ...msg,
     };
   },
@@ -3822,6 +8167,9 @@ export const PersonsCreateAccountPayload = {
     }
     if (msg.roninId != undefined) {
       writer.writeString(8, msg.roninId);
+    }
+    if (msg.nickname != undefined) {
+      writer.writeString(9, msg.nickname);
     }
     return writer;
   },
@@ -3866,6 +8214,10 @@ export const PersonsCreateAccountPayload = {
         }
         case 8: {
           msg.roninId = reader.readString();
+          break;
+        }
+        case 9: {
+          msg.nickname = reader.readString();
           break;
         }
         default: {
@@ -3993,6 +8345,7 @@ export const PersonsUpdatePersonalInfoPayload = {
       msFriendId: undefined,
       msAccountId: undefined,
       roninId: undefined,
+      nickname: undefined,
       ...msg,
     };
   },
@@ -4042,6 +8395,9 @@ export const PersonsUpdatePersonalInfoPayload = {
     }
     if (msg.roninId != undefined) {
       writer.writeString(13, msg.roninId);
+    }
+    if (msg.nickname != undefined) {
+      writer.writeString(14, msg.nickname);
     }
     return writer;
   },
@@ -4106,6 +8462,10 @@ export const PersonsUpdatePersonalInfoPayload = {
         }
         case 13: {
           msg.roninId = reader.readString();
+          break;
+        }
+        case 14: {
+          msg.nickname = reader.readString();
           break;
         }
         default: {
@@ -4601,6 +8961,7 @@ export const PersonsFindByTitlePayload = {
   ): PersonsFindByTitlePayload {
     return {
       query: "",
+      includeCodeAccounts: undefined,
       ...msg,
     };
   },
@@ -4614,6 +8975,9 @@ export const PersonsFindByTitlePayload = {
   ): protoscript.BinaryWriter {
     if (msg.query) {
       writer.writeString(1, msg.query);
+    }
+    if (msg.includeCodeAccounts != undefined) {
+      writer.writeBool(2, msg.includeCodeAccounts);
     }
     return writer;
   },
@@ -4630,6 +8994,10 @@ export const PersonsFindByTitlePayload = {
       switch (field) {
         case 1: {
           msg.query = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.includeCodeAccounts = reader.readBool();
           break;
         }
         default: {
@@ -5161,9 +9529,2954 @@ export const PersonsSetNotificationsSettingsPayload = {
   },
 };
 
+export const OnlineShopItem = {
+  /**
+   * Serializes OnlineShopItem to protobuf.
+   */
+  encode: function (msg: PartialDeep<OnlineShopItem>): Uint8Array {
+    return OnlineShopItem._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes OnlineShopItem from protobuf.
+   */
+  decode: function (bytes: ByteSource): OnlineShopItem {
+    return OnlineShopItem._readMessage(
+      OnlineShopItem.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes OnlineShopItem with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<OnlineShopItem>): OnlineShopItem {
+    return {
+      id: "",
+      kind: "",
+      price: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineShopItem>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.id) {
+      writer.writeString(1, msg.id);
+    }
+    if (msg.kind) {
+      writer.writeString(2, msg.kind);
+    }
+    if (msg.price) {
+      writer.writeUint32(3, msg.price);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineShopItem,
+    reader: protoscript.BinaryReader,
+  ): OnlineShopItem {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.id = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.kind = reader.readString();
+          break;
+        }
+        case 3: {
+          msg.price = reader.readUint32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlineShopCollection = {
+  /**
+   * Serializes OnlineShopCollection to protobuf.
+   */
+  encode: function (msg: PartialDeep<OnlineShopCollection>): Uint8Array {
+    return OnlineShopCollection._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes OnlineShopCollection from protobuf.
+   */
+  decode: function (bytes: ByteSource): OnlineShopCollection {
+    return OnlineShopCollection._readMessage(
+      OnlineShopCollection.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes OnlineShopCollection with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineShopCollection>,
+  ): OnlineShopCollection {
+    return {
+      items: [],
+      ownedItemIds: [],
+      selectedItemIds: [],
+      gems: 0,
+      magicToolOffers: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineShopCollection>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.items?.length) {
+      writer.writeRepeatedMessage(
+        1,
+        msg.items as any,
+        OnlineShopItem._writeMessage,
+      );
+    }
+    if (msg.ownedItemIds?.length) {
+      writer.writeRepeatedString(2, msg.ownedItemIds);
+    }
+    if (msg.selectedItemIds?.length) {
+      writer.writeRepeatedString(3, msg.selectedItemIds);
+    }
+    if (msg.gems) {
+      writer.writeUint32(4, msg.gems);
+    }
+    if (msg.magicToolOffers?.length) {
+      writer.writeRepeatedMessage(
+        5,
+        msg.magicToolOffers as any,
+        OnlineMagicToolOffer._writeMessage,
+      );
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineShopCollection,
+    reader: protoscript.BinaryReader,
+  ): OnlineShopCollection {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          const m = OnlineShopItem.initialize();
+          reader.readMessage(m, OnlineShopItem._readMessage);
+          msg.items.push(m);
+          break;
+        }
+        case 2: {
+          msg.ownedItemIds.push(reader.readString());
+          break;
+        }
+        case 3: {
+          msg.selectedItemIds.push(reader.readString());
+          break;
+        }
+        case 4: {
+          msg.gems = reader.readUint32();
+          break;
+        }
+        case 5: {
+          const m = OnlineMagicToolOffer.initialize();
+          reader.readMessage(m, OnlineMagicToolOffer._readMessage);
+          msg.magicToolOffers.push(m);
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlineMagicToolOffer = {
+  /**
+   * Serializes OnlineMagicToolOffer to protobuf.
+   */
+  encode: function (msg: PartialDeep<OnlineMagicToolOffer>): Uint8Array {
+    return OnlineMagicToolOffer._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes OnlineMagicToolOffer from protobuf.
+   */
+  decode: function (bytes: ByteSource): OnlineMagicToolOffer {
+    return OnlineMagicToolOffer._readMessage(
+      OnlineMagicToolOffer.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes OnlineMagicToolOffer with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineMagicToolOffer>,
+  ): OnlineMagicToolOffer {
+    return {
+      id: "",
+      price: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineMagicToolOffer>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.id) {
+      writer.writeString(1, msg.id);
+    }
+    if (msg.price) {
+      writer.writeUint32(2, msg.price);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineMagicToolOffer,
+    reader: protoscript.BinaryReader,
+  ): OnlineMagicToolOffer {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.id = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.price = reader.readUint32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const BuyOnlineMagicToolPayload = {
+  /**
+   * Serializes BuyOnlineMagicToolPayload to protobuf.
+   */
+  encode: function (msg: PartialDeep<BuyOnlineMagicToolPayload>): Uint8Array {
+    return BuyOnlineMagicToolPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes BuyOnlineMagicToolPayload from protobuf.
+   */
+  decode: function (bytes: ByteSource): BuyOnlineMagicToolPayload {
+    return BuyOnlineMagicToolPayload._readMessage(
+      BuyOnlineMagicToolPayload.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes BuyOnlineMagicToolPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<BuyOnlineMagicToolPayload>,
+  ): BuyOnlineMagicToolPayload {
+    return {
+      itemId: "",
+      requestId: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<BuyOnlineMagicToolPayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.itemId) {
+      writer.writeString(1, msg.itemId);
+    }
+    if (msg.requestId) {
+      writer.writeString(2, msg.requestId);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: BuyOnlineMagicToolPayload,
+    reader: protoscript.BinaryReader,
+  ): BuyOnlineMagicToolPayload {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.itemId = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.requestId = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlineMagicToolResult = {
+  /**
+   * Serializes OnlineMagicToolResult to protobuf.
+   */
+  encode: function (msg: PartialDeep<OnlineMagicToolResult>): Uint8Array {
+    return OnlineMagicToolResult._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes OnlineMagicToolResult from protobuf.
+   */
+  decode: function (bytes: ByteSource): OnlineMagicToolResult {
+    return OnlineMagicToolResult._readMessage(
+      OnlineMagicToolResult.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes OnlineMagicToolResult with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineMagicToolResult>,
+  ): OnlineMagicToolResult {
+    return {
+      account: OnlineAccount.initialize(),
+      collection: OnlineCharacterCollection.initialize(),
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineMagicToolResult>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.account) {
+      writer.writeMessage(1, msg.account, OnlineAccount._writeMessage);
+    }
+    if (msg.collection) {
+      writer.writeMessage(
+        2,
+        msg.collection,
+        OnlineCharacterCollection._writeMessage,
+      );
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineMagicToolResult,
+    reader: protoscript.BinaryReader,
+  ): OnlineMagicToolResult {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          reader.readMessage(msg.account, OnlineAccount._readMessage);
+          break;
+        }
+        case 2: {
+          reader.readMessage(
+            msg.collection,
+            OnlineCharacterCollection._readMessage,
+          );
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const BuyOnlineShopItemPayload = {
+  /**
+   * Serializes BuyOnlineShopItemPayload to protobuf.
+   */
+  encode: function (msg: PartialDeep<BuyOnlineShopItemPayload>): Uint8Array {
+    return BuyOnlineShopItemPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes BuyOnlineShopItemPayload from protobuf.
+   */
+  decode: function (bytes: ByteSource): BuyOnlineShopItemPayload {
+    return BuyOnlineShopItemPayload._readMessage(
+      BuyOnlineShopItemPayload.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes BuyOnlineShopItemPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<BuyOnlineShopItemPayload>,
+  ): BuyOnlineShopItemPayload {
+    return {
+      itemId: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<BuyOnlineShopItemPayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.itemId) {
+      writer.writeString(1, msg.itemId);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: BuyOnlineShopItemPayload,
+    reader: protoscript.BinaryReader,
+  ): BuyOnlineShopItemPayload {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.itemId = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const SelectOnlineShopItemsPayload = {
+  /**
+   * Serializes SelectOnlineShopItemsPayload to protobuf.
+   */
+  encode: function (
+    msg: PartialDeep<SelectOnlineShopItemsPayload>,
+  ): Uint8Array {
+    return SelectOnlineShopItemsPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes SelectOnlineShopItemsPayload from protobuf.
+   */
+  decode: function (bytes: ByteSource): SelectOnlineShopItemsPayload {
+    return SelectOnlineShopItemsPayload._readMessage(
+      SelectOnlineShopItemsPayload.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes SelectOnlineShopItemsPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<SelectOnlineShopItemsPayload>,
+  ): SelectOnlineShopItemsPayload {
+    return {
+      kind: "",
+      itemIds: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<SelectOnlineShopItemsPayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.kind) {
+      writer.writeString(1, msg.kind);
+    }
+    if (msg.itemIds?.length) {
+      writer.writeRepeatedString(2, msg.itemIds);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: SelectOnlineShopItemsPayload,
+    reader: protoscript.BinaryReader,
+  ): SelectOnlineShopItemsPayload {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.kind = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.itemIds.push(reader.readString());
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
 //========================================//
 //          JSON Encode / Decode          //
 //========================================//
+
+export const OnlineRankJSON = {
+  NOVICE: "NOVICE",
+  ROOKIE: "ROOKIE",
+  ADVANCED: "ADVANCED",
+  EXPERT: "EXPERT",
+  MASTER: "MASTER",
+  GRANDMASTER: "GRANDMASTER",
+  /**
+   * @private
+   */
+  _fromInt: function (i: number): OnlineRank {
+    switch (i) {
+      case 0: {
+        return "NOVICE";
+      }
+      case 1: {
+        return "ROOKIE";
+      }
+      case 2: {
+        return "ADVANCED";
+      }
+      case 3: {
+        return "EXPERT";
+      }
+      case 4: {
+        return "MASTER";
+      }
+      case 5: {
+        return "GRANDMASTER";
+      }
+      // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
+      default: {
+        return i as unknown as OnlineRank;
+      }
+    }
+  },
+  /**
+   * @private
+   */
+  _toInt: function (i: OnlineRank): number {
+    switch (i) {
+      case "NOVICE": {
+        return 0;
+      }
+      case "ROOKIE": {
+        return 1;
+      }
+      case "ADVANCED": {
+        return 2;
+      }
+      case "EXPERT": {
+        return 3;
+      }
+      case "MASTER": {
+        return 4;
+      }
+      case "GRANDMASTER": {
+        return 5;
+      }
+      // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
+      default: {
+        return i as unknown as number;
+      }
+    }
+  },
+} as const;
+
+export const OnlineTicketTypeJSON = {
+  SILVER: "SILVER",
+  GOLD: "GOLD",
+  /**
+   * @private
+   */
+  _fromInt: function (i: number): OnlineTicketType {
+    switch (i) {
+      case 0: {
+        return "SILVER";
+      }
+      case 1: {
+        return "GOLD";
+      }
+      // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
+      default: {
+        return i as unknown as OnlineTicketType;
+      }
+    }
+  },
+  /**
+   * @private
+   */
+  _toInt: function (i: OnlineTicketType): number {
+    switch (i) {
+      case "SILVER": {
+        return 0;
+      }
+      case "GOLD": {
+        return 1;
+      }
+      // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
+      default: {
+        return i as unknown as number;
+      }
+    }
+  },
+} as const;
+
+export const OnlineChallengeStatusJSON = {
+  OFFERED: "OFFERED",
+  PLAYING: "PLAYING",
+  WON: "WON",
+  LOST: "LOST",
+  DECLINED: "DECLINED",
+  /**
+   * @private
+   */
+  _fromInt: function (i: number): OnlineChallengeStatus {
+    switch (i) {
+      case 0: {
+        return "OFFERED";
+      }
+      case 1: {
+        return "PLAYING";
+      }
+      case 2: {
+        return "WON";
+      }
+      case 3: {
+        return "LOST";
+      }
+      case 4: {
+        return "DECLINED";
+      }
+      // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
+      default: {
+        return i as unknown as OnlineChallengeStatus;
+      }
+    }
+  },
+  /**
+   * @private
+   */
+  _toInt: function (i: OnlineChallengeStatus): number {
+    switch (i) {
+      case "OFFERED": {
+        return 0;
+      }
+      case "PLAYING": {
+        return 1;
+      }
+      case "WON": {
+        return 2;
+      }
+      case "LOST": {
+        return 3;
+      }
+      case "DECLINED": {
+        return 4;
+      }
+      // unknown values are preserved as numbers. this occurs when new enum values are introduced and the generated code is out of date.
+      default: {
+        return i as unknown as number;
+      }
+    }
+  },
+} as const;
+
+export const OnlineRatingJSON = {
+  /**
+   * Serializes OnlineRating to JSON.
+   */
+  encode: function (msg: PartialDeep<OnlineRating>): string {
+    return JSON.stringify(OnlineRatingJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes OnlineRating from JSON.
+   */
+  decode: function (json: string): OnlineRating {
+    return OnlineRatingJSON._readMessage(
+      OnlineRatingJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes OnlineRating with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<OnlineRating>): OnlineRating {
+    return {
+      personId: 0,
+      rating: 0,
+      rank: OnlineRank._fromInt(0),
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineRating>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.personId) {
+      json["personId"] = msg.personId;
+    }
+    if (msg.rating) {
+      json["rating"] = msg.rating;
+    }
+    if (msg.rank && OnlineRankJSON._toInt(msg.rank)) {
+      json["rank"] = msg.rank;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (msg: OnlineRating, json: any): OnlineRating {
+    const _personId_ = json["personId"] ?? json["person_id"];
+    if (_personId_) {
+      msg.personId = protoscript.parseNumber(_personId_);
+    }
+    const _rating_ = json["rating"];
+    if (_rating_) {
+      msg.rating = protoscript.parseDouble(_rating_);
+    }
+    const _rank_ = json["rank"];
+    if (_rank_) {
+      msg.rank = OnlineRank._fromInt(_rank_);
+    }
+    return msg;
+  },
+};
+
+export const GetOnlineRatingsPayloadJSON = {
+  /**
+   * Serializes GetOnlineRatingsPayload to JSON.
+   */
+  encode: function (msg: PartialDeep<GetOnlineRatingsPayload>): string {
+    return JSON.stringify(GetOnlineRatingsPayloadJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes GetOnlineRatingsPayload from JSON.
+   */
+  decode: function (json: string): GetOnlineRatingsPayload {
+    return GetOnlineRatingsPayloadJSON._readMessage(
+      GetOnlineRatingsPayloadJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes GetOnlineRatingsPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<GetOnlineRatingsPayload>,
+  ): GetOnlineRatingsPayload {
+    return {
+      personIds: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<GetOnlineRatingsPayload>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.personIds?.length) {
+      json["personIds"] = msg.personIds;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: GetOnlineRatingsPayload,
+    json: any,
+  ): GetOnlineRatingsPayload {
+    const _personIds_ = json["personIds"] ?? json["person_ids"];
+    if (_personIds_) {
+      msg.personIds = _personIds_.map(protoscript.parseNumber);
+    }
+    return msg;
+  },
+};
+
+export const GetOnlineRatingsResponseJSON = {
+  /**
+   * Serializes GetOnlineRatingsResponse to JSON.
+   */
+  encode: function (msg: PartialDeep<GetOnlineRatingsResponse>): string {
+    return JSON.stringify(GetOnlineRatingsResponseJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes GetOnlineRatingsResponse from JSON.
+   */
+  decode: function (json: string): GetOnlineRatingsResponse {
+    return GetOnlineRatingsResponseJSON._readMessage(
+      GetOnlineRatingsResponseJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes GetOnlineRatingsResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<GetOnlineRatingsResponse>,
+  ): GetOnlineRatingsResponse {
+    return {
+      ratings: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<GetOnlineRatingsResponse>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.ratings?.length) {
+      json["ratings"] = msg.ratings.map(OnlineRatingJSON._writeMessage);
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: GetOnlineRatingsResponse,
+    json: any,
+  ): GetOnlineRatingsResponse {
+    const _ratings_ = json["ratings"];
+    if (_ratings_) {
+      for (const item of _ratings_) {
+        const m = OnlineRatingJSON.initialize();
+        OnlineRatingJSON._readMessage(m, item);
+        msg.ratings.push(m);
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlineAccountPayloadJSON = {
+  /**
+   * Serializes OnlineAccountPayload to JSON.
+   */
+  encode: function (_msg?: PartialDeep<OnlineAccountPayload>): string {
+    return "{}";
+  },
+
+  /**
+   * Deserializes OnlineAccountPayload from JSON.
+   */
+  decode: function (_json?: string): OnlineAccountPayload {
+    return {};
+  },
+
+  /**
+   * Initializes OnlineAccountPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineAccountPayload>,
+  ): OnlineAccountPayload {
+    return {
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    _msg: PartialDeep<OnlineAccountPayload>,
+  ): Record<string, unknown> {
+    return {};
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineAccountPayload,
+    _json: any,
+  ): OnlineAccountPayload {
+    return msg;
+  },
+};
+
+export const OnlineAccountJSON = {
+  /**
+   * Serializes OnlineAccount to JSON.
+   */
+  encode: function (msg: PartialDeep<OnlineAccount>): string {
+    return JSON.stringify(OnlineAccountJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes OnlineAccount from JSON.
+   */
+  decode: function (json: string): OnlineAccount {
+    return OnlineAccountJSON._readMessage(
+      OnlineAccountJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes OnlineAccount with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<OnlineAccount>): OnlineAccount {
+    return {
+      rating: OnlineRatingJSON.initialize(),
+      coins: 0,
+      nextCoinRefillAt: 0,
+      canRefillCoins: false,
+      silverTickets: 0,
+      goldTickets: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineAccount>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.rating) {
+      const _rating_ = OnlineRatingJSON._writeMessage(msg.rating);
+      if (Object.keys(_rating_).length > 0) {
+        json["rating"] = _rating_;
+      }
+    }
+    if (msg.coins) {
+      json["coins"] = msg.coins;
+    }
+    if (msg.nextCoinRefillAt) {
+      json["nextCoinRefillAt"] = msg.nextCoinRefillAt;
+    }
+    if (msg.canRefillCoins) {
+      json["canRefillCoins"] = msg.canRefillCoins;
+    }
+    if (msg.silverTickets) {
+      json["silverTickets"] = msg.silverTickets;
+    }
+    if (msg.goldTickets) {
+      json["goldTickets"] = msg.goldTickets;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (msg: OnlineAccount, json: any): OnlineAccount {
+    const _rating_ = json["rating"];
+    if (_rating_) {
+      OnlineRatingJSON._readMessage(msg.rating, _rating_);
+    }
+    const _coins_ = json["coins"];
+    if (_coins_) {
+      msg.coins = protoscript.parseNumber(_coins_);
+    }
+    const _nextCoinRefillAt_ =
+      json["nextCoinRefillAt"] ?? json["next_coin_refill_at"];
+    if (_nextCoinRefillAt_) {
+      msg.nextCoinRefillAt = protoscript.parseDouble(_nextCoinRefillAt_);
+    }
+    const _canRefillCoins_ = json["canRefillCoins"] ?? json["can_refill_coins"];
+    if (_canRefillCoins_) {
+      msg.canRefillCoins = _canRefillCoins_;
+    }
+    const _silverTickets_ = json["silverTickets"] ?? json["silver_tickets"];
+    if (_silverTickets_) {
+      msg.silverTickets = protoscript.parseNumber(_silverTickets_);
+    }
+    const _goldTickets_ = json["goldTickets"] ?? json["gold_tickets"];
+    if (_goldTickets_) {
+      msg.goldTickets = protoscript.parseNumber(_goldTickets_);
+    }
+    return msg;
+  },
+};
+
+export const OnlineCharacterJSON = {
+  /**
+   * Serializes OnlineCharacter to JSON.
+   */
+  encode: function (msg: PartialDeep<OnlineCharacter>): string {
+    return JSON.stringify(OnlineCharacterJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes OnlineCharacter from JSON.
+   */
+  decode: function (json: string): OnlineCharacter {
+    return OnlineCharacterJSON._readMessage(
+      OnlineCharacterJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes OnlineCharacter with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<OnlineCharacter>): OnlineCharacter {
+    return {
+      id: "",
+      name: "",
+      history: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineCharacter>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.id) {
+      json["id"] = msg.id;
+    }
+    if (msg.name) {
+      json["name"] = msg.name;
+    }
+    if (msg.history) {
+      json["history"] = msg.history;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (msg: OnlineCharacter, json: any): OnlineCharacter {
+    const _id_ = json["id"];
+    if (_id_) {
+      msg.id = _id_;
+    }
+    const _name_ = json["name"];
+    if (_name_) {
+      msg.name = _name_;
+    }
+    const _history_ = json["history"];
+    if (_history_) {
+      msg.history = _history_;
+    }
+    return msg;
+  },
+};
+
+export const OnlineTicketOfferJSON = {
+  /**
+   * Serializes OnlineTicketOffer to JSON.
+   */
+  encode: function (msg: PartialDeep<OnlineTicketOffer>): string {
+    return JSON.stringify(OnlineTicketOfferJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes OnlineTicketOffer from JSON.
+   */
+  decode: function (json: string): OnlineTicketOffer {
+    return OnlineTicketOfferJSON._readMessage(
+      OnlineTicketOfferJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes OnlineTicketOffer with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<OnlineTicketOffer>): OnlineTicketOffer {
+    return {
+      type: OnlineTicketType._fromInt(0),
+      price: 0,
+      successPercent: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineTicketOffer>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.type && OnlineTicketTypeJSON._toInt(msg.type)) {
+      json["type"] = msg.type;
+    }
+    if (msg.price) {
+      json["price"] = msg.price;
+    }
+    if (msg.successPercent) {
+      json["successPercent"] = msg.successPercent;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineTicketOffer,
+    json: any,
+  ): OnlineTicketOffer {
+    const _type_ = json["type"];
+    if (_type_) {
+      msg.type = OnlineTicketType._fromInt(_type_);
+    }
+    const _price_ = json["price"];
+    if (_price_) {
+      msg.price = protoscript.parseNumber(_price_);
+    }
+    const _successPercent_ = json["successPercent"] ?? json["success_percent"];
+    if (_successPercent_) {
+      msg.successPercent = protoscript.parseNumber(_successPercent_);
+    }
+    return msg;
+  },
+};
+
+export const OnlineCharacterCollectionJSON = {
+  /**
+   * Serializes OnlineCharacterCollection to JSON.
+   */
+  encode: function (msg: PartialDeep<OnlineCharacterCollection>): string {
+    return JSON.stringify(OnlineCharacterCollectionJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes OnlineCharacterCollection from JSON.
+   */
+  decode: function (json: string): OnlineCharacterCollection {
+    return OnlineCharacterCollectionJSON._readMessage(
+      OnlineCharacterCollectionJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes OnlineCharacterCollection with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineCharacterCollection>,
+  ): OnlineCharacterCollection {
+    return {
+      characters: [],
+      ownedCharacterIds: [],
+      selectedCharacterId: "",
+      ticketOffers: [],
+      gems: 0,
+      outfitPrice: 0,
+      unlockedBondCharacterIds: [],
+      activeBondCharacterIds: [],
+      outfitProgress: [],
+      characterChallenge: undefined,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineCharacterCollection>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.characters?.length) {
+      json["characters"] = msg.characters.map(
+        OnlineCharacterJSON._writeMessage,
+      );
+    }
+    if (msg.ownedCharacterIds?.length) {
+      json["ownedCharacterIds"] = msg.ownedCharacterIds;
+    }
+    if (msg.selectedCharacterId) {
+      json["selectedCharacterId"] = msg.selectedCharacterId;
+    }
+    if (msg.ticketOffers?.length) {
+      json["ticketOffers"] = msg.ticketOffers.map(
+        OnlineTicketOfferJSON._writeMessage,
+      );
+    }
+    if (msg.gems) {
+      json["gems"] = msg.gems;
+    }
+    if (msg.outfitPrice) {
+      json["outfitPrice"] = msg.outfitPrice;
+    }
+    if (msg.unlockedBondCharacterIds?.length) {
+      json["unlockedBondCharacterIds"] = msg.unlockedBondCharacterIds;
+    }
+    if (msg.activeBondCharacterIds?.length) {
+      json["activeBondCharacterIds"] = msg.activeBondCharacterIds;
+    }
+    if (msg.outfitProgress?.length) {
+      json["outfitProgress"] = msg.outfitProgress.map(
+        OnlineOutfitProgressJSON._writeMessage,
+      );
+    }
+    if (msg.characterChallenge != undefined) {
+      const _characterChallenge_ = OnlineCharacterChallengeJSON._writeMessage(
+        msg.characterChallenge,
+      );
+      json["characterChallenge"] = _characterChallenge_;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineCharacterCollection,
+    json: any,
+  ): OnlineCharacterCollection {
+    const _characters_ = json["characters"];
+    if (_characters_) {
+      for (const item of _characters_) {
+        const m = OnlineCharacterJSON.initialize();
+        OnlineCharacterJSON._readMessage(m, item);
+        msg.characters.push(m);
+      }
+    }
+    const _ownedCharacterIds_ =
+      json["ownedCharacterIds"] ?? json["owned_character_ids"];
+    if (_ownedCharacterIds_) {
+      msg.ownedCharacterIds = _ownedCharacterIds_;
+    }
+    const _selectedCharacterId_ =
+      json["selectedCharacterId"] ?? json["selected_character_id"];
+    if (_selectedCharacterId_) {
+      msg.selectedCharacterId = _selectedCharacterId_;
+    }
+    const _ticketOffers_ = json["ticketOffers"] ?? json["ticket_offers"];
+    if (_ticketOffers_) {
+      for (const item of _ticketOffers_) {
+        const m = OnlineTicketOfferJSON.initialize();
+        OnlineTicketOfferJSON._readMessage(m, item);
+        msg.ticketOffers.push(m);
+      }
+    }
+    const _gems_ = json["gems"];
+    if (_gems_) {
+      msg.gems = protoscript.parseNumber(_gems_);
+    }
+    const _outfitPrice_ = json["outfitPrice"] ?? json["outfit_price"];
+    if (_outfitPrice_) {
+      msg.outfitPrice = protoscript.parseNumber(_outfitPrice_);
+    }
+    const _unlockedBondCharacterIds_ =
+      json["unlockedBondCharacterIds"] ?? json["unlocked_bond_character_ids"];
+    if (_unlockedBondCharacterIds_) {
+      msg.unlockedBondCharacterIds = _unlockedBondCharacterIds_;
+    }
+    const _activeBondCharacterIds_ =
+      json["activeBondCharacterIds"] ?? json["active_bond_character_ids"];
+    if (_activeBondCharacterIds_) {
+      msg.activeBondCharacterIds = _activeBondCharacterIds_;
+    }
+    const _outfitProgress_ = json["outfitProgress"] ?? json["outfit_progress"];
+    if (_outfitProgress_) {
+      for (const item of _outfitProgress_) {
+        const m = OnlineOutfitProgressJSON.initialize();
+        OnlineOutfitProgressJSON._readMessage(m, item);
+        msg.outfitProgress.push(m);
+      }
+    }
+    const _characterChallenge_ =
+      json["characterChallenge"] ?? json["character_challenge"];
+    if (_characterChallenge_) {
+      msg.characterChallenge = OnlineCharacterChallengeJSON.initialize();
+      OnlineCharacterChallengeJSON._readMessage(
+        msg.characterChallenge,
+        _characterChallenge_,
+      );
+    }
+    return msg;
+  },
+};
+
+export const OnlineCharacterChallengeJSON = {
+  /**
+   * Serializes OnlineCharacterChallenge to JSON.
+   */
+  encode: function (msg: PartialDeep<OnlineCharacterChallenge>): string {
+    return JSON.stringify(OnlineCharacterChallengeJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes OnlineCharacterChallenge from JSON.
+   */
+  decode: function (json: string): OnlineCharacterChallenge {
+    return OnlineCharacterChallengeJSON._readMessage(
+      OnlineCharacterChallengeJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes OnlineCharacterChallenge with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineCharacterChallenge>,
+  ): OnlineCharacterChallenge {
+    return {
+      id: "",
+      characterId: "",
+      status: OnlineChallengeStatus._fromInt(0),
+      matchId: "",
+      playerScore: 0,
+      targetScore: 0,
+      awardedGems: 0,
+      characterName: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineCharacterChallenge>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.id) {
+      json["id"] = msg.id;
+    }
+    if (msg.characterId) {
+      json["characterId"] = msg.characterId;
+    }
+    if (msg.status && OnlineChallengeStatusJSON._toInt(msg.status)) {
+      json["status"] = msg.status;
+    }
+    if (msg.matchId) {
+      json["matchId"] = msg.matchId;
+    }
+    if (msg.playerScore) {
+      json["playerScore"] = msg.playerScore;
+    }
+    if (msg.targetScore) {
+      json["targetScore"] = msg.targetScore;
+    }
+    if (msg.awardedGems) {
+      json["awardedGems"] = msg.awardedGems;
+    }
+    if (msg.characterName) {
+      json["characterName"] = msg.characterName;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineCharacterChallenge,
+    json: any,
+  ): OnlineCharacterChallenge {
+    const _id_ = json["id"];
+    if (_id_) {
+      msg.id = _id_;
+    }
+    const _characterId_ = json["characterId"] ?? json["character_id"];
+    if (_characterId_) {
+      msg.characterId = _characterId_;
+    }
+    const _status_ = json["status"];
+    if (_status_) {
+      msg.status = OnlineChallengeStatus._fromInt(_status_);
+    }
+    const _matchId_ = json["matchId"] ?? json["match_id"];
+    if (_matchId_) {
+      msg.matchId = _matchId_;
+    }
+    const _playerScore_ = json["playerScore"] ?? json["player_score"];
+    if (_playerScore_) {
+      msg.playerScore = protoscript.parseNumber(_playerScore_);
+    }
+    const _targetScore_ = json["targetScore"] ?? json["target_score"];
+    if (_targetScore_) {
+      msg.targetScore = protoscript.parseNumber(_targetScore_);
+    }
+    const _awardedGems_ = json["awardedGems"] ?? json["awarded_gems"];
+    if (_awardedGems_) {
+      msg.awardedGems = protoscript.parseNumber(_awardedGems_);
+    }
+    const _characterName_ = json["characterName"] ?? json["character_name"];
+    if (_characterName_) {
+      msg.characterName = _characterName_;
+    }
+    return msg;
+  },
+};
+
+export const OnlineCharacterChallengeRequestJSON = {
+  /**
+   * Serializes OnlineCharacterChallengeRequest to JSON.
+   */
+  encode: function (msg: PartialDeep<OnlineCharacterChallengeRequest>): string {
+    return JSON.stringify(
+      OnlineCharacterChallengeRequestJSON._writeMessage(msg),
+    );
+  },
+
+  /**
+   * Deserializes OnlineCharacterChallengeRequest from JSON.
+   */
+  decode: function (json: string): OnlineCharacterChallengeRequest {
+    return OnlineCharacterChallengeRequestJSON._readMessage(
+      OnlineCharacterChallengeRequestJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes OnlineCharacterChallengeRequest with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineCharacterChallengeRequest>,
+  ): OnlineCharacterChallengeRequest {
+    return {
+      challengeId: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineCharacterChallengeRequest>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.challengeId) {
+      json["challengeId"] = msg.challengeId;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineCharacterChallengeRequest,
+    json: any,
+  ): OnlineCharacterChallengeRequest {
+    const _challengeId_ = json["challengeId"] ?? json["challenge_id"];
+    if (_challengeId_) {
+      msg.challengeId = _challengeId_;
+    }
+    return msg;
+  },
+};
+
+export const StartOnlineCharacterChallengePayloadJSON = {
+  /**
+   * Serializes StartOnlineCharacterChallengePayload to JSON.
+   */
+  encode: function (
+    msg: PartialDeep<StartOnlineCharacterChallengePayload>,
+  ): string {
+    return JSON.stringify(
+      StartOnlineCharacterChallengePayloadJSON._writeMessage(msg),
+    );
+  },
+
+  /**
+   * Deserializes StartOnlineCharacterChallengePayload from JSON.
+   */
+  decode: function (json: string): StartOnlineCharacterChallengePayload {
+    return StartOnlineCharacterChallengePayloadJSON._readMessage(
+      StartOnlineCharacterChallengePayloadJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes StartOnlineCharacterChallengePayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<StartOnlineCharacterChallengePayload>,
+  ): StartOnlineCharacterChallengePayload {
+    return {
+      challengeId: "",
+      personId: 0,
+      matchId: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<StartOnlineCharacterChallengePayload>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.challengeId) {
+      json["challengeId"] = msg.challengeId;
+    }
+    if (msg.personId) {
+      json["personId"] = msg.personId;
+    }
+    if (msg.matchId) {
+      json["matchId"] = msg.matchId;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: StartOnlineCharacterChallengePayload,
+    json: any,
+  ): StartOnlineCharacterChallengePayload {
+    const _challengeId_ = json["challengeId"] ?? json["challenge_id"];
+    if (_challengeId_) {
+      msg.challengeId = _challengeId_;
+    }
+    const _personId_ = json["personId"] ?? json["person_id"];
+    if (_personId_) {
+      msg.personId = protoscript.parseNumber(_personId_);
+    }
+    const _matchId_ = json["matchId"] ?? json["match_id"];
+    if (_matchId_) {
+      msg.matchId = _matchId_;
+    }
+    return msg;
+  },
+};
+
+export const FinishOnlineCharacterChallengePayloadJSON = {
+  /**
+   * Serializes FinishOnlineCharacterChallengePayload to JSON.
+   */
+  encode: function (
+    msg: PartialDeep<FinishOnlineCharacterChallengePayload>,
+  ): string {
+    return JSON.stringify(
+      FinishOnlineCharacterChallengePayloadJSON._writeMessage(msg),
+    );
+  },
+
+  /**
+   * Deserializes FinishOnlineCharacterChallengePayload from JSON.
+   */
+  decode: function (json: string): FinishOnlineCharacterChallengePayload {
+    return FinishOnlineCharacterChallengePayloadJSON._readMessage(
+      FinishOnlineCharacterChallengePayloadJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes FinishOnlineCharacterChallengePayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<FinishOnlineCharacterChallengePayload>,
+  ): FinishOnlineCharacterChallengePayload {
+    return {
+      challengeId: "",
+      personId: 0,
+      matchId: "",
+      playerScore: 0,
+      targetScore: 0,
+      forfeited: false,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<FinishOnlineCharacterChallengePayload>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.challengeId) {
+      json["challengeId"] = msg.challengeId;
+    }
+    if (msg.personId) {
+      json["personId"] = msg.personId;
+    }
+    if (msg.matchId) {
+      json["matchId"] = msg.matchId;
+    }
+    if (msg.playerScore) {
+      json["playerScore"] = msg.playerScore;
+    }
+    if (msg.targetScore) {
+      json["targetScore"] = msg.targetScore;
+    }
+    if (msg.forfeited) {
+      json["forfeited"] = msg.forfeited;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: FinishOnlineCharacterChallengePayload,
+    json: any,
+  ): FinishOnlineCharacterChallengePayload {
+    const _challengeId_ = json["challengeId"] ?? json["challenge_id"];
+    if (_challengeId_) {
+      msg.challengeId = _challengeId_;
+    }
+    const _personId_ = json["personId"] ?? json["person_id"];
+    if (_personId_) {
+      msg.personId = protoscript.parseNumber(_personId_);
+    }
+    const _matchId_ = json["matchId"] ?? json["match_id"];
+    if (_matchId_) {
+      msg.matchId = _matchId_;
+    }
+    const _playerScore_ = json["playerScore"] ?? json["player_score"];
+    if (_playerScore_) {
+      msg.playerScore = protoscript.parseNumber(_playerScore_);
+    }
+    const _targetScore_ = json["targetScore"] ?? json["target_score"];
+    if (_targetScore_) {
+      msg.targetScore = protoscript.parseNumber(_targetScore_);
+    }
+    const _forfeited_ = json["forfeited"];
+    if (_forfeited_) {
+      msg.forfeited = _forfeited_;
+    }
+    return msg;
+  },
+};
+
+export const OnlineOutfitProgressJSON = {
+  /**
+   * Serializes OnlineOutfitProgress to JSON.
+   */
+  encode: function (msg: PartialDeep<OnlineOutfitProgress>): string {
+    return JSON.stringify(OnlineOutfitProgressJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes OnlineOutfitProgress from JSON.
+   */
+  decode: function (json: string): OnlineOutfitProgress {
+    return OnlineOutfitProgressJSON._readMessage(
+      OnlineOutfitProgressJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes OnlineOutfitProgress with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineOutfitProgress>,
+  ): OnlineOutfitProgress {
+    return {
+      characterId: "",
+      spentGems: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineOutfitProgress>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.characterId) {
+      json["characterId"] = msg.characterId;
+    }
+    if (msg.spentGems) {
+      json["spentGems"] = msg.spentGems;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineOutfitProgress,
+    json: any,
+  ): OnlineOutfitProgress {
+    const _characterId_ = json["characterId"] ?? json["character_id"];
+    if (_characterId_) {
+      msg.characterId = _characterId_;
+    }
+    const _spentGems_ = json["spentGems"] ?? json["spent_gems"];
+    if (_spentGems_) {
+      msg.spentGems = protoscript.parseNumber(_spentGems_);
+    }
+    return msg;
+  },
+};
+
+export const ContributeOnlineOutfitPayloadJSON = {
+  /**
+   * Serializes ContributeOnlineOutfitPayload to JSON.
+   */
+  encode: function (msg: PartialDeep<ContributeOnlineOutfitPayload>): string {
+    return JSON.stringify(ContributeOnlineOutfitPayloadJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes ContributeOnlineOutfitPayload from JSON.
+   */
+  decode: function (json: string): ContributeOnlineOutfitPayload {
+    return ContributeOnlineOutfitPayloadJSON._readMessage(
+      ContributeOnlineOutfitPayloadJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes ContributeOnlineOutfitPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<ContributeOnlineOutfitPayload>,
+  ): ContributeOnlineOutfitPayload {
+    return {
+      characterId: "",
+      amount: 0,
+      requestId: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<ContributeOnlineOutfitPayload>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.characterId) {
+      json["characterId"] = msg.characterId;
+    }
+    if (msg.amount) {
+      json["amount"] = msg.amount;
+    }
+    if (msg.requestId) {
+      json["requestId"] = msg.requestId;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: ContributeOnlineOutfitPayload,
+    json: any,
+  ): ContributeOnlineOutfitPayload {
+    const _characterId_ = json["characterId"] ?? json["character_id"];
+    if (_characterId_) {
+      msg.characterId = _characterId_;
+    }
+    const _amount_ = json["amount"];
+    if (_amount_) {
+      msg.amount = protoscript.parseNumber(_amount_);
+    }
+    const _requestId_ = json["requestId"] ?? json["request_id"];
+    if (_requestId_) {
+      msg.requestId = _requestId_;
+    }
+    return msg;
+  },
+};
+
+export const OnlinePlayerCharacterJSON = {
+  /**
+   * Serializes OnlinePlayerCharacter to JSON.
+   */
+  encode: function (msg: PartialDeep<OnlinePlayerCharacter>): string {
+    return JSON.stringify(OnlinePlayerCharacterJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes OnlinePlayerCharacter from JSON.
+   */
+  decode: function (json: string): OnlinePlayerCharacter {
+    return OnlinePlayerCharacterJSON._readMessage(
+      OnlinePlayerCharacterJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes OnlinePlayerCharacter with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlinePlayerCharacter>,
+  ): OnlinePlayerCharacter {
+    return {
+      personId: 0,
+      characterId: "",
+      bondOutfit: false,
+      bondUnlocked: false,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlinePlayerCharacter>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.personId) {
+      json["personId"] = msg.personId;
+    }
+    if (msg.characterId) {
+      json["characterId"] = msg.characterId;
+    }
+    if (msg.bondOutfit) {
+      json["bondOutfit"] = msg.bondOutfit;
+    }
+    if (msg.bondUnlocked) {
+      json["bondUnlocked"] = msg.bondUnlocked;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlinePlayerCharacter,
+    json: any,
+  ): OnlinePlayerCharacter {
+    const _personId_ = json["personId"] ?? json["person_id"];
+    if (_personId_) {
+      msg.personId = protoscript.parseNumber(_personId_);
+    }
+    const _characterId_ = json["characterId"] ?? json["character_id"];
+    if (_characterId_) {
+      msg.characterId = _characterId_;
+    }
+    const _bondOutfit_ = json["bondOutfit"] ?? json["bond_outfit"];
+    if (_bondOutfit_) {
+      msg.bondOutfit = _bondOutfit_;
+    }
+    const _bondUnlocked_ = json["bondUnlocked"] ?? json["bond_unlocked"];
+    if (_bondUnlocked_) {
+      msg.bondUnlocked = _bondUnlocked_;
+    }
+    return msg;
+  },
+};
+
+export const GetPlayerCharactersResponseJSON = {
+  /**
+   * Serializes GetPlayerCharactersResponse to JSON.
+   */
+  encode: function (msg: PartialDeep<GetPlayerCharactersResponse>): string {
+    return JSON.stringify(GetPlayerCharactersResponseJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes GetPlayerCharactersResponse from JSON.
+   */
+  decode: function (json: string): GetPlayerCharactersResponse {
+    return GetPlayerCharactersResponseJSON._readMessage(
+      GetPlayerCharactersResponseJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes GetPlayerCharactersResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<GetPlayerCharactersResponse>,
+  ): GetPlayerCharactersResponse {
+    return {
+      players: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<GetPlayerCharactersResponse>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.players?.length) {
+      json["players"] = msg.players.map(
+        OnlinePlayerCharacterJSON._writeMessage,
+      );
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: GetPlayerCharactersResponse,
+    json: any,
+  ): GetPlayerCharactersResponse {
+    const _players_ = json["players"];
+    if (_players_) {
+      for (const item of _players_) {
+        const m = OnlinePlayerCharacterJSON.initialize();
+        OnlinePlayerCharacterJSON._readMessage(m, item);
+        msg.players.push(m);
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlineTicketRequestJSON = {
+  /**
+   * Serializes OnlineTicketRequest to JSON.
+   */
+  encode: function (msg: PartialDeep<OnlineTicketRequest>): string {
+    return JSON.stringify(OnlineTicketRequestJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes OnlineTicketRequest from JSON.
+   */
+  decode: function (json: string): OnlineTicketRequest {
+    return OnlineTicketRequestJSON._readMessage(
+      OnlineTicketRequestJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes OnlineTicketRequest with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineTicketRequest>,
+  ): OnlineTicketRequest {
+    return {
+      type: OnlineTicketType._fromInt(0),
+      requestId: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineTicketRequest>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.type && OnlineTicketTypeJSON._toInt(msg.type)) {
+      json["type"] = msg.type;
+    }
+    if (msg.requestId) {
+      json["requestId"] = msg.requestId;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineTicketRequest,
+    json: any,
+  ): OnlineTicketRequest {
+    const _type_ = json["type"];
+    if (_type_) {
+      msg.type = OnlineTicketType._fromInt(_type_);
+    }
+    const _requestId_ = json["requestId"] ?? json["request_id"];
+    if (_requestId_) {
+      msg.requestId = _requestId_;
+    }
+    return msg;
+  },
+};
+
+export const OnlineTicketResultJSON = {
+  /**
+   * Serializes OnlineTicketResult to JSON.
+   */
+  encode: function (msg: PartialDeep<OnlineTicketResult>): string {
+    return JSON.stringify(OnlineTicketResultJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes OnlineTicketResult from JSON.
+   */
+  decode: function (json: string): OnlineTicketResult {
+    return OnlineTicketResultJSON._readMessage(
+      OnlineTicketResultJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes OnlineTicketResult with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<OnlineTicketResult>): OnlineTicketResult {
+    return {
+      account: OnlineAccountJSON.initialize(),
+      collection: OnlineCharacterCollectionJSON.initialize(),
+      acquiredCharacterId: undefined,
+      awardedGems: 0,
+      characterChallenge: undefined,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineTicketResult>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.account) {
+      const _account_ = OnlineAccountJSON._writeMessage(msg.account);
+      if (Object.keys(_account_).length > 0) {
+        json["account"] = _account_;
+      }
+    }
+    if (msg.collection) {
+      const _collection_ = OnlineCharacterCollectionJSON._writeMessage(
+        msg.collection,
+      );
+      if (Object.keys(_collection_).length > 0) {
+        json["collection"] = _collection_;
+      }
+    }
+    if (msg.acquiredCharacterId != undefined) {
+      json["acquiredCharacterId"] = msg.acquiredCharacterId;
+    }
+    if (msg.awardedGems) {
+      json["awardedGems"] = msg.awardedGems;
+    }
+    if (msg.characterChallenge != undefined) {
+      const _characterChallenge_ = OnlineCharacterChallengeJSON._writeMessage(
+        msg.characterChallenge,
+      );
+      json["characterChallenge"] = _characterChallenge_;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineTicketResult,
+    json: any,
+  ): OnlineTicketResult {
+    const _account_ = json["account"];
+    if (_account_) {
+      OnlineAccountJSON._readMessage(msg.account, _account_);
+    }
+    const _collection_ = json["collection"];
+    if (_collection_) {
+      OnlineCharacterCollectionJSON._readMessage(msg.collection, _collection_);
+    }
+    const _acquiredCharacterId_ =
+      json["acquiredCharacterId"] ?? json["acquired_character_id"];
+    if (_acquiredCharacterId_) {
+      msg.acquiredCharacterId = _acquiredCharacterId_;
+    }
+    const _awardedGems_ = json["awardedGems"] ?? json["awarded_gems"];
+    if (_awardedGems_) {
+      msg.awardedGems = protoscript.parseNumber(_awardedGems_);
+    }
+    const _characterChallenge_ =
+      json["characterChallenge"] ?? json["character_challenge"];
+    if (_characterChallenge_) {
+      msg.characterChallenge = OnlineCharacterChallengeJSON.initialize();
+      OnlineCharacterChallengeJSON._readMessage(
+        msg.characterChallenge,
+        _characterChallenge_,
+      );
+    }
+    return msg;
+  },
+};
+
+export const SelectOnlineCharacterPayloadJSON = {
+  /**
+   * Serializes SelectOnlineCharacterPayload to JSON.
+   */
+  encode: function (msg: PartialDeep<SelectOnlineCharacterPayload>): string {
+    return JSON.stringify(SelectOnlineCharacterPayloadJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes SelectOnlineCharacterPayload from JSON.
+   */
+  decode: function (json: string): SelectOnlineCharacterPayload {
+    return SelectOnlineCharacterPayloadJSON._readMessage(
+      SelectOnlineCharacterPayloadJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes SelectOnlineCharacterPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<SelectOnlineCharacterPayload>,
+  ): SelectOnlineCharacterPayload {
+    return {
+      characterId: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<SelectOnlineCharacterPayload>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.characterId) {
+      json["characterId"] = msg.characterId;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: SelectOnlineCharacterPayload,
+    json: any,
+  ): SelectOnlineCharacterPayload {
+    const _characterId_ = json["characterId"] ?? json["character_id"];
+    if (_characterId_) {
+      msg.characterId = _characterId_;
+    }
+    return msg;
+  },
+};
+
+export const TournamentBotPlayersResponseJSON = {
+  /**
+   * Serializes TournamentBotPlayersResponse to JSON.
+   */
+  encode: function (msg: PartialDeep<TournamentBotPlayersResponse>): string {
+    return JSON.stringify(TournamentBotPlayersResponseJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes TournamentBotPlayersResponse from JSON.
+   */
+  decode: function (json: string): TournamentBotPlayersResponse {
+    return TournamentBotPlayersResponseJSON._readMessage(
+      TournamentBotPlayersResponseJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes TournamentBotPlayersResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<TournamentBotPlayersResponse>,
+  ): TournamentBotPlayersResponse {
+    return {
+      personIds: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<TournamentBotPlayersResponse>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.personIds?.length) {
+      json["personIds"] = msg.personIds;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: TournamentBotPlayersResponse,
+    json: any,
+  ): TournamentBotPlayersResponse {
+    const _personIds_ = json["personIds"] ?? json["person_ids"];
+    if (_personIds_) {
+      msg.personIds = _personIds_.map(protoscript.parseNumber);
+    }
+    return msg;
+  },
+};
+
+export const SelectOnlineOutfitPayloadJSON = {
+  /**
+   * Serializes SelectOnlineOutfitPayload to JSON.
+   */
+  encode: function (msg: PartialDeep<SelectOnlineOutfitPayload>): string {
+    return JSON.stringify(SelectOnlineOutfitPayloadJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes SelectOnlineOutfitPayload from JSON.
+   */
+  decode: function (json: string): SelectOnlineOutfitPayload {
+    return SelectOnlineOutfitPayloadJSON._readMessage(
+      SelectOnlineOutfitPayloadJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes SelectOnlineOutfitPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<SelectOnlineOutfitPayload>,
+  ): SelectOnlineOutfitPayload {
+    return {
+      characterId: "",
+      bondOutfit: false,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<SelectOnlineOutfitPayload>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.characterId) {
+      json["characterId"] = msg.characterId;
+    }
+    if (msg.bondOutfit) {
+      json["bondOutfit"] = msg.bondOutfit;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: SelectOnlineOutfitPayload,
+    json: any,
+  ): SelectOnlineOutfitPayload {
+    const _characterId_ = json["characterId"] ?? json["character_id"];
+    if (_characterId_) {
+      msg.characterId = _characterId_;
+    }
+    const _bondOutfit_ = json["bondOutfit"] ?? json["bond_outfit"];
+    if (_bondOutfit_) {
+      msg.bondOutfit = _bondOutfit_;
+    }
+    return msg;
+  },
+};
+
+export const OnlineSessionPlayerJSON = {
+  /**
+   * Serializes OnlineSessionPlayer to JSON.
+   */
+  encode: function (msg: PartialDeep<OnlineSessionPlayer>): string {
+    return JSON.stringify(OnlineSessionPlayerJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes OnlineSessionPlayer from JSON.
+   */
+  decode: function (json: string): OnlineSessionPlayer {
+    return OnlineSessionPlayerJSON._readMessage(
+      OnlineSessionPlayerJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes OnlineSessionPlayer with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineSessionPlayer>,
+  ): OnlineSessionPlayer {
+    return {
+      personId: 0,
+      startingScore: 0,
+      finalScore: 0,
+      bot: undefined,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineSessionPlayer>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.personId) {
+      json["personId"] = msg.personId;
+    }
+    if (msg.startingScore) {
+      json["startingScore"] = msg.startingScore;
+    }
+    if (msg.finalScore) {
+      json["finalScore"] = msg.finalScore;
+    }
+    if (msg.bot != undefined) {
+      const _bot_ = OnlineSessionBotJSON._writeMessage(msg.bot);
+      json["bot"] = _bot_;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineSessionPlayer,
+    json: any,
+  ): OnlineSessionPlayer {
+    const _personId_ = json["personId"] ?? json["person_id"];
+    if (_personId_) {
+      msg.personId = protoscript.parseNumber(_personId_);
+    }
+    const _startingScore_ = json["startingScore"] ?? json["starting_score"];
+    if (_startingScore_) {
+      msg.startingScore = protoscript.parseNumber(_startingScore_);
+    }
+    const _finalScore_ = json["finalScore"] ?? json["final_score"];
+    if (_finalScore_) {
+      msg.finalScore = protoscript.parseNumber(_finalScore_);
+    }
+    const _bot_ = json["bot"];
+    if (_bot_) {
+      msg.bot = OnlineSessionBotJSON.initialize();
+      OnlineSessionBotJSON._readMessage(msg.bot, _bot_);
+    }
+    return msg;
+  },
+};
+
+export const OnlineSessionBotJSON = {
+  /**
+   * Serializes OnlineSessionBot to JSON.
+   */
+  encode: function (msg: PartialDeep<OnlineSessionBot>): string {
+    return JSON.stringify(OnlineSessionBotJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes OnlineSessionBot from JSON.
+   */
+  decode: function (json: string): OnlineSessionBot {
+    return OnlineSessionBotJSON._readMessage(
+      OnlineSessionBotJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes OnlineSessionBot with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<OnlineSessionBot>): OnlineSessionBot {
+    return {
+      rating: 0,
+      rank: OnlineRank._fromInt(0),
+      coins: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineSessionBot>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.rating) {
+      json["rating"] = msg.rating;
+    }
+    if (msg.rank && OnlineRankJSON._toInt(msg.rank)) {
+      json["rank"] = msg.rank;
+    }
+    if (msg.coins) {
+      json["coins"] = msg.coins;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (msg: OnlineSessionBot, json: any): OnlineSessionBot {
+    const _rating_ = json["rating"];
+    if (_rating_) {
+      msg.rating = protoscript.parseDouble(_rating_);
+    }
+    const _rank_ = json["rank"];
+    if (_rank_) {
+      msg.rank = OnlineRank._fromInt(_rank_);
+    }
+    const _coins_ = json["coins"];
+    if (_coins_) {
+      msg.coins = protoscript.parseNumber(_coins_);
+    }
+    return msg;
+  },
+};
+
+export const RecordOnlineSessionPayloadJSON = {
+  /**
+   * Serializes RecordOnlineSessionPayload to JSON.
+   */
+  encode: function (msg: PartialDeep<RecordOnlineSessionPayload>): string {
+    return JSON.stringify(RecordOnlineSessionPayloadJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes RecordOnlineSessionPayload from JSON.
+   */
+  decode: function (json: string): RecordOnlineSessionPayload {
+    return RecordOnlineSessionPayloadJSON._readMessage(
+      RecordOnlineSessionPayloadJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes RecordOnlineSessionPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<RecordOnlineSessionPayload>,
+  ): RecordOnlineSessionPayload {
+    return {
+      matchId: "",
+      lobbyId: 0,
+      players: [],
+      game: undefined,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<RecordOnlineSessionPayload>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.matchId) {
+      json["matchId"] = msg.matchId;
+    }
+    if (msg.lobbyId) {
+      json["lobbyId"] = msg.lobbyId;
+    }
+    if (msg.players?.length) {
+      json["players"] = msg.players.map(OnlineSessionPlayerJSON._writeMessage);
+    }
+    if (msg.game != undefined) {
+      json["game"] = msg.game;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: RecordOnlineSessionPayload,
+    json: any,
+  ): RecordOnlineSessionPayload {
+    const _matchId_ = json["matchId"] ?? json["match_id"];
+    if (_matchId_) {
+      msg.matchId = _matchId_;
+    }
+    const _lobbyId_ = json["lobbyId"] ?? json["lobby_id"];
+    if (_lobbyId_) {
+      msg.lobbyId = protoscript.parseNumber(_lobbyId_);
+    }
+    const _players_ = json["players"];
+    if (_players_) {
+      for (const item of _players_) {
+        const m = OnlineSessionPlayerJSON.initialize();
+        OnlineSessionPlayerJSON._readMessage(m, item);
+        msg.players.push(m);
+      }
+    }
+    const _game_ = json["game"];
+    if (_game_) {
+      msg.game = _game_;
+    }
+    return msg;
+  },
+};
+
+export const GamingAccountsClaimPayloadJSON = {
+  /**
+   * Serializes GamingAccountsClaimPayload to JSON.
+   */
+  encode: function (msg: PartialDeep<GamingAccountsClaimPayload>): string {
+    return JSON.stringify(GamingAccountsClaimPayloadJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes GamingAccountsClaimPayload from JSON.
+   */
+  decode: function (json: string): GamingAccountsClaimPayload {
+    return GamingAccountsClaimPayloadJSON._readMessage(
+      GamingAccountsClaimPayloadJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes GamingAccountsClaimPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<GamingAccountsClaimPayload>,
+  ): GamingAccountsClaimPayload {
+    return {
+      personIds: [],
+      matchId: undefined,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<GamingAccountsClaimPayload>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.personIds?.length) {
+      json["personIds"] = msg.personIds;
+    }
+    if (msg.matchId != undefined) {
+      json["matchId"] = msg.matchId;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: GamingAccountsClaimPayload,
+    json: any,
+  ): GamingAccountsClaimPayload {
+    const _personIds_ = json["personIds"] ?? json["person_ids"];
+    if (_personIds_) {
+      msg.personIds = _personIds_.map(protoscript.parseNumber);
+    }
+    const _matchId_ = json["matchId"] ?? json["match_id"];
+    if (_matchId_) {
+      msg.matchId = _matchId_;
+    }
+    return msg;
+  },
+};
+
+export const GamingAccountsClaimResponseJSON = {
+  /**
+   * Serializes GamingAccountsClaimResponse to JSON.
+   */
+  encode: function (msg: PartialDeep<GamingAccountsClaimResponse>): string {
+    return JSON.stringify(GamingAccountsClaimResponseJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes GamingAccountsClaimResponse from JSON.
+   */
+  decode: function (json: string): GamingAccountsClaimResponse {
+    return GamingAccountsClaimResponseJSON._readMessage(
+      GamingAccountsClaimResponseJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes GamingAccountsClaimResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<GamingAccountsClaimResponse>,
+  ): GamingAccountsClaimResponse {
+    return {
+      ratings: [],
+      legacyFingerprint: undefined,
+      legacyChanges: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<GamingAccountsClaimResponse>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.ratings?.length) {
+      json["ratings"] = msg.ratings.map(OnlineRatingJSON._writeMessage);
+    }
+    if (msg.legacyFingerprint != undefined) {
+      json["legacyFingerprint"] = msg.legacyFingerprint;
+    }
+    if (msg.legacyChanges?.length) {
+      json["legacyChanges"] = msg.legacyChanges.map(
+        OnlineRatingChangeJSON._writeMessage,
+      );
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: GamingAccountsClaimResponse,
+    json: any,
+  ): GamingAccountsClaimResponse {
+    const _ratings_ = json["ratings"];
+    if (_ratings_) {
+      for (const item of _ratings_) {
+        const m = OnlineRatingJSON.initialize();
+        OnlineRatingJSON._readMessage(m, item);
+        msg.ratings.push(m);
+      }
+    }
+    const _legacyFingerprint_ =
+      json["legacyFingerprint"] ?? json["legacy_fingerprint"];
+    if (_legacyFingerprint_) {
+      msg.legacyFingerprint = _legacyFingerprint_;
+    }
+    const _legacyChanges_ = json["legacyChanges"] ?? json["legacy_changes"];
+    if (_legacyChanges_) {
+      for (const item of _legacyChanges_) {
+        const m = OnlineRatingChangeJSON.initialize();
+        OnlineRatingChangeJSON._readMessage(m, item);
+        msg.legacyChanges.push(m);
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlineRatingChangeJSON = {
+  /**
+   * Serializes OnlineRatingChange to JSON.
+   */
+  encode: function (msg: PartialDeep<OnlineRatingChange>): string {
+    return JSON.stringify(OnlineRatingChangeJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes OnlineRatingChange from JSON.
+   */
+  decode: function (json: string): OnlineRatingChange {
+    return OnlineRatingChangeJSON._readMessage(
+      OnlineRatingChangeJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes OnlineRatingChange with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<OnlineRatingChange>): OnlineRatingChange {
+    return {
+      personId: 0,
+      before: 0,
+      after: 0,
+      rankBefore: OnlineRank._fromInt(0),
+      rankAfter: OnlineRank._fromInt(0),
+      place: 0,
+      coinsBefore: undefined,
+      coinsAfter: undefined,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineRatingChange>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.personId) {
+      json["personId"] = msg.personId;
+    }
+    if (msg.before) {
+      json["before"] = msg.before;
+    }
+    if (msg.after) {
+      json["after"] = msg.after;
+    }
+    if (msg.rankBefore && OnlineRankJSON._toInt(msg.rankBefore)) {
+      json["rankBefore"] = msg.rankBefore;
+    }
+    if (msg.rankAfter && OnlineRankJSON._toInt(msg.rankAfter)) {
+      json["rankAfter"] = msg.rankAfter;
+    }
+    if (msg.place) {
+      json["place"] = msg.place;
+    }
+    if (msg.coinsBefore != undefined) {
+      json["coinsBefore"] = msg.coinsBefore;
+    }
+    if (msg.coinsAfter != undefined) {
+      json["coinsAfter"] = msg.coinsAfter;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineRatingChange,
+    json: any,
+  ): OnlineRatingChange {
+    const _personId_ = json["personId"] ?? json["person_id"];
+    if (_personId_) {
+      msg.personId = protoscript.parseNumber(_personId_);
+    }
+    const _before_ = json["before"];
+    if (_before_) {
+      msg.before = protoscript.parseDouble(_before_);
+    }
+    const _after_ = json["after"];
+    if (_after_) {
+      msg.after = protoscript.parseDouble(_after_);
+    }
+    const _rankBefore_ = json["rankBefore"] ?? json["rank_before"];
+    if (_rankBefore_) {
+      msg.rankBefore = OnlineRank._fromInt(_rankBefore_);
+    }
+    const _rankAfter_ = json["rankAfter"] ?? json["rank_after"];
+    if (_rankAfter_) {
+      msg.rankAfter = OnlineRank._fromInt(_rankAfter_);
+    }
+    const _place_ = json["place"];
+    if (_place_) {
+      msg.place = protoscript.parseNumber(_place_);
+    }
+    const _coinsBefore_ = json["coinsBefore"] ?? json["coins_before"];
+    if (_coinsBefore_) {
+      msg.coinsBefore = protoscript.parseNumber(_coinsBefore_);
+    }
+    const _coinsAfter_ = json["coinsAfter"] ?? json["coins_after"];
+    if (_coinsAfter_) {
+      msg.coinsAfter = protoscript.parseNumber(_coinsAfter_);
+    }
+    return msg;
+  },
+};
+
+export const RecordOnlineSessionResponseJSON = {
+  /**
+   * Serializes RecordOnlineSessionResponse to JSON.
+   */
+  encode: function (msg: PartialDeep<RecordOnlineSessionResponse>): string {
+    return JSON.stringify(RecordOnlineSessionResponseJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes RecordOnlineSessionResponse from JSON.
+   */
+  decode: function (json: string): RecordOnlineSessionResponse {
+    return RecordOnlineSessionResponseJSON._readMessage(
+      RecordOnlineSessionResponseJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes RecordOnlineSessionResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<RecordOnlineSessionResponse>,
+  ): RecordOnlineSessionResponse {
+    return {
+      changes: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<RecordOnlineSessionResponse>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.changes?.length) {
+      json["changes"] = msg.changes.map(OnlineRatingChangeJSON._writeMessage);
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: RecordOnlineSessionResponse,
+    json: any,
+  ): RecordOnlineSessionResponse {
+    const _changes_ = json["changes"];
+    if (_changes_) {
+      for (const item of _changes_) {
+        const m = OnlineRatingChangeJSON.initialize();
+        OnlineRatingChangeJSON._readMessage(m, item);
+        msg.changes.push(m);
+      }
+    }
+    return msg;
+  },
+};
 
 export const E2eCreateAccountsPayloadJSON = {
   /**
@@ -5741,6 +13054,196 @@ export const AuthAuthorizeResponseJSON = {
   },
 };
 
+export const CodeAccountRegisterPayloadJSON = {
+  /**
+   * Serializes CodeAccountRegisterPayload to JSON.
+   */
+  encode: function (msg: PartialDeep<CodeAccountRegisterPayload>): string {
+    return JSON.stringify(CodeAccountRegisterPayloadJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes CodeAccountRegisterPayload from JSON.
+   */
+  decode: function (json: string): CodeAccountRegisterPayload {
+    return CodeAccountRegisterPayloadJSON._readMessage(
+      CodeAccountRegisterPayloadJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes CodeAccountRegisterPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<CodeAccountRegisterPayload>,
+  ): CodeAccountRegisterPayload {
+    return {
+      username: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<CodeAccountRegisterPayload>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.username) {
+      json["username"] = msg.username;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: CodeAccountRegisterPayload,
+    json: any,
+  ): CodeAccountRegisterPayload {
+    const _username_ = json["username"];
+    if (_username_) {
+      msg.username = _username_;
+    }
+    return msg;
+  },
+};
+
+export const CodeAccountRegisterResponseJSON = {
+  /**
+   * Serializes CodeAccountRegisterResponse to JSON.
+   */
+  encode: function (msg: PartialDeep<CodeAccountRegisterResponse>): string {
+    return JSON.stringify(CodeAccountRegisterResponseJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes CodeAccountRegisterResponse from JSON.
+   */
+  decode: function (json: string): CodeAccountRegisterResponse {
+    return CodeAccountRegisterResponseJSON._readMessage(
+      CodeAccountRegisterResponseJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes CodeAccountRegisterResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<CodeAccountRegisterResponse>,
+  ): CodeAccountRegisterResponse {
+    return {
+      personId: 0,
+      authToken: "",
+      passphrase: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<CodeAccountRegisterResponse>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.personId) {
+      json["personId"] = msg.personId;
+    }
+    if (msg.authToken) {
+      json["authToken"] = msg.authToken;
+    }
+    if (msg.passphrase) {
+      json["passphrase"] = msg.passphrase;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: CodeAccountRegisterResponse,
+    json: any,
+  ): CodeAccountRegisterResponse {
+    const _personId_ = json["personId"] ?? json["person_id"];
+    if (_personId_) {
+      msg.personId = protoscript.parseNumber(_personId_);
+    }
+    const _authToken_ = json["authToken"] ?? json["auth_token"];
+    if (_authToken_) {
+      msg.authToken = _authToken_;
+    }
+    const _passphrase_ = json["passphrase"];
+    if (_passphrase_) {
+      msg.passphrase = _passphrase_;
+    }
+    return msg;
+  },
+};
+
+export const CodePhraseAuthorizePayloadJSON = {
+  /**
+   * Serializes CodePhraseAuthorizePayload to JSON.
+   */
+  encode: function (msg: PartialDeep<CodePhraseAuthorizePayload>): string {
+    return JSON.stringify(CodePhraseAuthorizePayloadJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes CodePhraseAuthorizePayload from JSON.
+   */
+  decode: function (json: string): CodePhraseAuthorizePayload {
+    return CodePhraseAuthorizePayloadJSON._readMessage(
+      CodePhraseAuthorizePayloadJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes CodePhraseAuthorizePayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<CodePhraseAuthorizePayload>,
+  ): CodePhraseAuthorizePayload {
+    return {
+      passphrase: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<CodePhraseAuthorizePayload>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.passphrase) {
+      json["passphrase"] = msg.passphrase;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: CodePhraseAuthorizePayload,
+    json: any,
+  ): CodePhraseAuthorizePayload {
+    const _passphrase_ = json["passphrase"];
+    if (_passphrase_) {
+      msg.passphrase = _passphrase_;
+    }
+    return msg;
+  },
+};
+
 export const AuthQuickAuthorizePayloadJSON = {
   /**
    * Serializes AuthQuickAuthorizePayload to JSON.
@@ -5939,6 +13442,7 @@ export const AuthMeResponseJSON = {
       hasAvatar: false,
       lastUpdate: "",
       roninId: "",
+      codeAccount: false,
       ...msg,
     };
   },
@@ -5979,6 +13483,9 @@ export const AuthMeResponseJSON = {
     }
     if (msg.roninId) {
       json["roninId"] = msg.roninId;
+    }
+    if (msg.codeAccount) {
+      json["codeAccount"] = msg.codeAccount;
     }
     return json;
   },
@@ -6026,6 +13533,10 @@ export const AuthMeResponseJSON = {
     const _roninId_ = json["roninId"] ?? json["ronin_id"];
     if (_roninId_) {
       msg.roninId = _roninId_;
+    }
+    const _codeAccount_ = json["codeAccount"] ?? json["code_account"];
+    if (_codeAccount_) {
+      msg.codeAccount = _codeAccount_;
     }
     return msg;
   },
@@ -7134,6 +14645,7 @@ export const PersonsCreateAccountPayloadJSON = {
       tenhouId: "",
       country: "",
       roninId: undefined,
+      nickname: undefined,
       ...msg,
     };
   },
@@ -7168,6 +14680,9 @@ export const PersonsCreateAccountPayloadJSON = {
     }
     if (msg.roninId != undefined) {
       json["roninId"] = msg.roninId;
+    }
+    if (msg.nickname != undefined) {
+      json["nickname"] = msg.nickname;
     }
     return json;
   },
@@ -7210,6 +14725,10 @@ export const PersonsCreateAccountPayloadJSON = {
     const _roninId_ = json["roninId"] ?? json["ronin_id"];
     if (_roninId_) {
       msg.roninId = _roninId_;
+    }
+    const _nickname_ = json["nickname"];
+    if (_nickname_) {
+      msg.nickname = _nickname_;
     }
     return msg;
   },
@@ -7315,6 +14834,7 @@ export const PersonsUpdatePersonalInfoPayloadJSON = {
       msFriendId: undefined,
       msAccountId: undefined,
       roninId: undefined,
+      nickname: undefined,
       ...msg,
     };
   },
@@ -7364,6 +14884,9 @@ export const PersonsUpdatePersonalInfoPayloadJSON = {
     }
     if (msg.roninId != undefined) {
       json["roninId"] = msg.roninId;
+    }
+    if (msg.nickname != undefined) {
+      json["nickname"] = msg.nickname;
     }
     return json;
   },
@@ -7426,6 +14949,10 @@ export const PersonsUpdatePersonalInfoPayloadJSON = {
     const _roninId_ = json["roninId"] ?? json["ronin_id"];
     if (_roninId_) {
       msg.roninId = _roninId_;
+    }
+    const _nickname_ = json["nickname"];
+    if (_nickname_) {
+      msg.nickname = _nickname_;
     }
     return msg;
   },
@@ -7823,6 +15350,7 @@ export const PersonsFindByTitlePayloadJSON = {
   ): PersonsFindByTitlePayload {
     return {
       query: "",
+      includeCodeAccounts: undefined,
       ...msg,
     };
   },
@@ -7837,6 +15365,9 @@ export const PersonsFindByTitlePayloadJSON = {
     if (msg.query) {
       json["query"] = msg.query;
     }
+    if (msg.includeCodeAccounts != undefined) {
+      json["includeCodeAccounts"] = msg.includeCodeAccounts;
+    }
     return json;
   },
 
@@ -7850,6 +15381,11 @@ export const PersonsFindByTitlePayloadJSON = {
     const _query_ = json["query"];
     if (_query_) {
       msg.query = _query_;
+    }
+    const _includeCodeAccounts_ =
+      json["includeCodeAccounts"] ?? json["include_code_accounts"];
+    if (_includeCodeAccounts_) {
+      msg.includeCodeAccounts = _includeCodeAccounts_;
     }
     return msg;
   },
@@ -8298,6 +15834,507 @@ export const PersonsSetNotificationsSettingsPayloadJSON = {
     const _notifications_ = json["notifications"];
     if (_notifications_) {
       msg.notifications = _notifications_;
+    }
+    return msg;
+  },
+};
+
+export const OnlineShopItemJSON = {
+  /**
+   * Serializes OnlineShopItem to JSON.
+   */
+  encode: function (msg: PartialDeep<OnlineShopItem>): string {
+    return JSON.stringify(OnlineShopItemJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes OnlineShopItem from JSON.
+   */
+  decode: function (json: string): OnlineShopItem {
+    return OnlineShopItemJSON._readMessage(
+      OnlineShopItemJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes OnlineShopItem with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<OnlineShopItem>): OnlineShopItem {
+    return {
+      id: "",
+      kind: "",
+      price: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineShopItem>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.id) {
+      json["id"] = msg.id;
+    }
+    if (msg.kind) {
+      json["kind"] = msg.kind;
+    }
+    if (msg.price) {
+      json["price"] = msg.price;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (msg: OnlineShopItem, json: any): OnlineShopItem {
+    const _id_ = json["id"];
+    if (_id_) {
+      msg.id = _id_;
+    }
+    const _kind_ = json["kind"];
+    if (_kind_) {
+      msg.kind = _kind_;
+    }
+    const _price_ = json["price"];
+    if (_price_) {
+      msg.price = protoscript.parseNumber(_price_);
+    }
+    return msg;
+  },
+};
+
+export const OnlineShopCollectionJSON = {
+  /**
+   * Serializes OnlineShopCollection to JSON.
+   */
+  encode: function (msg: PartialDeep<OnlineShopCollection>): string {
+    return JSON.stringify(OnlineShopCollectionJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes OnlineShopCollection from JSON.
+   */
+  decode: function (json: string): OnlineShopCollection {
+    return OnlineShopCollectionJSON._readMessage(
+      OnlineShopCollectionJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes OnlineShopCollection with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineShopCollection>,
+  ): OnlineShopCollection {
+    return {
+      items: [],
+      ownedItemIds: [],
+      selectedItemIds: [],
+      gems: 0,
+      magicToolOffers: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineShopCollection>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.items?.length) {
+      json["items"] = msg.items.map(OnlineShopItemJSON._writeMessage);
+    }
+    if (msg.ownedItemIds?.length) {
+      json["ownedItemIds"] = msg.ownedItemIds;
+    }
+    if (msg.selectedItemIds?.length) {
+      json["selectedItemIds"] = msg.selectedItemIds;
+    }
+    if (msg.gems) {
+      json["gems"] = msg.gems;
+    }
+    if (msg.magicToolOffers?.length) {
+      json["magicToolOffers"] = msg.magicToolOffers.map(
+        OnlineMagicToolOfferJSON._writeMessage,
+      );
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineShopCollection,
+    json: any,
+  ): OnlineShopCollection {
+    const _items_ = json["items"];
+    if (_items_) {
+      for (const item of _items_) {
+        const m = OnlineShopItemJSON.initialize();
+        OnlineShopItemJSON._readMessage(m, item);
+        msg.items.push(m);
+      }
+    }
+    const _ownedItemIds_ = json["ownedItemIds"] ?? json["owned_item_ids"];
+    if (_ownedItemIds_) {
+      msg.ownedItemIds = _ownedItemIds_;
+    }
+    const _selectedItemIds_ =
+      json["selectedItemIds"] ?? json["selected_item_ids"];
+    if (_selectedItemIds_) {
+      msg.selectedItemIds = _selectedItemIds_;
+    }
+    const _gems_ = json["gems"];
+    if (_gems_) {
+      msg.gems = protoscript.parseNumber(_gems_);
+    }
+    const _magicToolOffers_ =
+      json["magicToolOffers"] ?? json["magic_tool_offers"];
+    if (_magicToolOffers_) {
+      for (const item of _magicToolOffers_) {
+        const m = OnlineMagicToolOfferJSON.initialize();
+        OnlineMagicToolOfferJSON._readMessage(m, item);
+        msg.magicToolOffers.push(m);
+      }
+    }
+    return msg;
+  },
+};
+
+export const OnlineMagicToolOfferJSON = {
+  /**
+   * Serializes OnlineMagicToolOffer to JSON.
+   */
+  encode: function (msg: PartialDeep<OnlineMagicToolOffer>): string {
+    return JSON.stringify(OnlineMagicToolOfferJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes OnlineMagicToolOffer from JSON.
+   */
+  decode: function (json: string): OnlineMagicToolOffer {
+    return OnlineMagicToolOfferJSON._readMessage(
+      OnlineMagicToolOfferJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes OnlineMagicToolOffer with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineMagicToolOffer>,
+  ): OnlineMagicToolOffer {
+    return {
+      id: "",
+      price: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineMagicToolOffer>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.id) {
+      json["id"] = msg.id;
+    }
+    if (msg.price) {
+      json["price"] = msg.price;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineMagicToolOffer,
+    json: any,
+  ): OnlineMagicToolOffer {
+    const _id_ = json["id"];
+    if (_id_) {
+      msg.id = _id_;
+    }
+    const _price_ = json["price"];
+    if (_price_) {
+      msg.price = protoscript.parseNumber(_price_);
+    }
+    return msg;
+  },
+};
+
+export const BuyOnlineMagicToolPayloadJSON = {
+  /**
+   * Serializes BuyOnlineMagicToolPayload to JSON.
+   */
+  encode: function (msg: PartialDeep<BuyOnlineMagicToolPayload>): string {
+    return JSON.stringify(BuyOnlineMagicToolPayloadJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes BuyOnlineMagicToolPayload from JSON.
+   */
+  decode: function (json: string): BuyOnlineMagicToolPayload {
+    return BuyOnlineMagicToolPayloadJSON._readMessage(
+      BuyOnlineMagicToolPayloadJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes BuyOnlineMagicToolPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<BuyOnlineMagicToolPayload>,
+  ): BuyOnlineMagicToolPayload {
+    return {
+      itemId: "",
+      requestId: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<BuyOnlineMagicToolPayload>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.itemId) {
+      json["itemId"] = msg.itemId;
+    }
+    if (msg.requestId) {
+      json["requestId"] = msg.requestId;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: BuyOnlineMagicToolPayload,
+    json: any,
+  ): BuyOnlineMagicToolPayload {
+    const _itemId_ = json["itemId"] ?? json["item_id"];
+    if (_itemId_) {
+      msg.itemId = _itemId_;
+    }
+    const _requestId_ = json["requestId"] ?? json["request_id"];
+    if (_requestId_) {
+      msg.requestId = _requestId_;
+    }
+    return msg;
+  },
+};
+
+export const OnlineMagicToolResultJSON = {
+  /**
+   * Serializes OnlineMagicToolResult to JSON.
+   */
+  encode: function (msg: PartialDeep<OnlineMagicToolResult>): string {
+    return JSON.stringify(OnlineMagicToolResultJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes OnlineMagicToolResult from JSON.
+   */
+  decode: function (json: string): OnlineMagicToolResult {
+    return OnlineMagicToolResultJSON._readMessage(
+      OnlineMagicToolResultJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes OnlineMagicToolResult with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<OnlineMagicToolResult>,
+  ): OnlineMagicToolResult {
+    return {
+      account: OnlineAccountJSON.initialize(),
+      collection: OnlineCharacterCollectionJSON.initialize(),
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<OnlineMagicToolResult>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.account) {
+      const _account_ = OnlineAccountJSON._writeMessage(msg.account);
+      if (Object.keys(_account_).length > 0) {
+        json["account"] = _account_;
+      }
+    }
+    if (msg.collection) {
+      const _collection_ = OnlineCharacterCollectionJSON._writeMessage(
+        msg.collection,
+      );
+      if (Object.keys(_collection_).length > 0) {
+        json["collection"] = _collection_;
+      }
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: OnlineMagicToolResult,
+    json: any,
+  ): OnlineMagicToolResult {
+    const _account_ = json["account"];
+    if (_account_) {
+      OnlineAccountJSON._readMessage(msg.account, _account_);
+    }
+    const _collection_ = json["collection"];
+    if (_collection_) {
+      OnlineCharacterCollectionJSON._readMessage(msg.collection, _collection_);
+    }
+    return msg;
+  },
+};
+
+export const BuyOnlineShopItemPayloadJSON = {
+  /**
+   * Serializes BuyOnlineShopItemPayload to JSON.
+   */
+  encode: function (msg: PartialDeep<BuyOnlineShopItemPayload>): string {
+    return JSON.stringify(BuyOnlineShopItemPayloadJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes BuyOnlineShopItemPayload from JSON.
+   */
+  decode: function (json: string): BuyOnlineShopItemPayload {
+    return BuyOnlineShopItemPayloadJSON._readMessage(
+      BuyOnlineShopItemPayloadJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes BuyOnlineShopItemPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<BuyOnlineShopItemPayload>,
+  ): BuyOnlineShopItemPayload {
+    return {
+      itemId: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<BuyOnlineShopItemPayload>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.itemId) {
+      json["itemId"] = msg.itemId;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: BuyOnlineShopItemPayload,
+    json: any,
+  ): BuyOnlineShopItemPayload {
+    const _itemId_ = json["itemId"] ?? json["item_id"];
+    if (_itemId_) {
+      msg.itemId = _itemId_;
+    }
+    return msg;
+  },
+};
+
+export const SelectOnlineShopItemsPayloadJSON = {
+  /**
+   * Serializes SelectOnlineShopItemsPayload to JSON.
+   */
+  encode: function (msg: PartialDeep<SelectOnlineShopItemsPayload>): string {
+    return JSON.stringify(SelectOnlineShopItemsPayloadJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes SelectOnlineShopItemsPayload from JSON.
+   */
+  decode: function (json: string): SelectOnlineShopItemsPayload {
+    return SelectOnlineShopItemsPayloadJSON._readMessage(
+      SelectOnlineShopItemsPayloadJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes SelectOnlineShopItemsPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<SelectOnlineShopItemsPayload>,
+  ): SelectOnlineShopItemsPayload {
+    return {
+      kind: "",
+      itemIds: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<SelectOnlineShopItemsPayload>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.kind) {
+      json["kind"] = msg.kind;
+    }
+    if (msg.itemIds?.length) {
+      json["itemIds"] = msg.itemIds;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: SelectOnlineShopItemsPayload,
+    json: any,
+  ): SelectOnlineShopItemsPayload {
+    const _kind_ = json["kind"];
+    if (_kind_) {
+      msg.kind = _kind_;
+    }
+    const _itemIds_ = json["itemIds"] ?? json["item_ids"];
+    if (_itemIds_) {
+      msg.itemIds = _itemIds_;
     }
     return msg;
   },

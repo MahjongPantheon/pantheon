@@ -93,6 +93,10 @@ export class I18nService {
   public init(onReady: (localeName: string) => void, onError: (error: any) => void) {
     // See also app.component.ts where this item is set
     const lang = this.storage.getLang();
+    if (lang === 'ema') {
+      this.i18nController.setLocale('en', () => onReady('ema'), onError);
+      return;
+    }
     if (lang) {
       if (!supportedLanguages.includes(lang)) {
         this.storage.deleteLang();
@@ -116,6 +120,15 @@ export class I18nService {
 
   get _t() {
     return this.i18n._t;
+  }
+
+  /** The embedding client owns the shared language cookie. Keep form values in place. */
+  selectLocale(language: string, ready: () => void) {
+    this.i18nController.setLocale(
+      supportedLanguages.includes(language) ? language : 'en',
+      ready,
+      (error) => console.error(error)
+    );
   }
   get _pt() {
     return this.i18n._pt;

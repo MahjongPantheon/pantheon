@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 19:20+0100\n"
+"POT-Creation-Date: 2026-12-15 02:44+0100\n"
 "PO-Revision-Date: 2026-10-20 00:34+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -243,7 +243,7 @@ msgstr ""
 msgid "Achievements"
 msgstr "実績"
 
-#: app/components/MainMenu.tsx:136:38 app/components/MainMenu.tsx:137:26
+#: app/components/MainMenu.tsx:141:38 app/components/MainMenu.tsx:142:26
 msgctxt "Event menu"
 msgid "Achievements"
 msgstr "実績"
@@ -273,6 +273,7 @@ msgstr "オンライン対局を追加"
 msgid "Add replay"
 msgstr "牌譜を追加"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:27:16
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:99:16
 msgid "Agariyame"
 msgstr "アガリやめ"
@@ -281,6 +282,10 @@ msgstr "アガリやめ"
 #: app/pages/RecentGames.tsx:83:49
 msgid "Aggregated event"
 msgstr "集計イベント"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:69:16
+msgid "Akadora"
+msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:157:17
 msgid "All"
@@ -303,7 +308,7 @@ msgstr ""
 "場の立直棒をすべて頭ハネの順で最初の和了者に渡します。無効の場合、和了者は自"
 "分の立直棒を回収し、残りは最初の和了者に渡します。"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:62:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:70:16
 msgid "Allow adding of replays manually"
 msgstr "牌譜の手動追加を許可"
 
@@ -314,6 +319,10 @@ msgstr "トビを有効にする"
 #: app/pages/EventRulesOverview/YakuSettings.tsx:50:22
 msgid "Allow combination of yakumans, e.g. tsuuisou + daisangen"
 msgstr "字一色＋大三元などの複合役満を認める"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:64:22
+msgid "Allow tanyao on open hands."
+msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:264:18
 msgid "Amount of chombo penalty"
@@ -327,7 +336,7 @@ msgstr "対局終了後、ウマを加算してから差し引くペナルティ
 msgid "Amount of penalty applied to those who didn't win once in game."
 msgstr "対局中に一度も和了しなかったプレイヤーへのペナルティ点。"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:89:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:97:22
 msgid ""
 "Amount of points given for each chip. Chips should be set up in tournament "
 "settings in Tenhou.net. Set to 0 to disable chips."
@@ -358,6 +367,7 @@ msgstr "対局終了に必要な目標点。"
 msgid "And your riichi bet, please"
 msgstr "立直棒、いただきます"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:43:16
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:140:16
 msgid "Atamahane"
 msgstr "頭ハネ"
@@ -405,6 +415,11 @@ msgstr "ページ上部へ"
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:103:20
 msgid "Balanced wind shuffle"
 msgstr "座風を均等に割り当てる"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:35:16
+#, fuzzy
+msgid "Bankruptcy"
+msgstr "トビを有効にする"
 
 #: app/components/PlayerStatsListing.tsx:220:20
 msgid "Because of riichi: "
@@ -471,7 +486,7 @@ msgstr "清老頭"
 msgid "Chips"
 msgstr "チップ"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:88:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:96:16
 msgid "Chips value"
 msgstr "チップの点数"
 
@@ -507,7 +522,7 @@ msgstr "対局プレビューを閉じる"
 msgid "Collect riichi bets by atamahane"
 msgstr "立直棒を頭ハネで配分"
 
-#: app/components/MainMenu.tsx:178:33
+#: app/components/MainMenu.tsx:183:33
 msgid "Common actions"
 msgstr "よく使う操作"
 
@@ -533,13 +548,17 @@ msgstr "順位別の詳細設定"
 msgid "Couldn't get nomination details"
 msgstr "実績の詳細を取得できませんでした"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:52:22
+msgid "Count 13 or more han as yakuman; otherwise cap hands at sanbaiman."
+msgstr ""
+
 #: app/pages/EventRulesOverview/LocalSettings.tsx:37:22
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:99:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:107:22
 msgid ""
 "Count of session in game series. Set to 0 to disable series functionality."
 msgstr "シリーズ内の対局数。0 にするとシリーズ機能を無効にします。"
 
-#: app/components/MainMenu.tsx:64:37
+#: app/components/MainMenu.tsx:66:37
 msgid "Current event"
 msgstr "現在のイベント"
 
@@ -568,7 +587,7 @@ msgstr "放銃： "
 msgid "Description"
 msgstr "説明"
 
-#: app/components/MainMenu.tsx:83:36 app/components/MainMenu.tsx:84:24
+#: app/components/MainMenu.tsx:85:36 app/components/MainMenu.tsx:86:24
 msgctxt "Event menu"
 msgid "Description"
 msgstr "説明"
@@ -625,7 +644,7 @@ msgstr "自風：東"
 msgid "East wind"
 msgstr "東風"
 
-#: app/components/MainMenu.tsx:195:34 app/components/MainMenu.tsx:196:22
+#: app/components/MainMenu.tsx:200:34 app/components/MainMenu.tsx:201:22
 msgid "Edit my profile"
 msgstr "自分のプロフィールを編集"
 
@@ -637,11 +656,22 @@ msgstr "特殊な流局を記録するため「流し満貫」の結果を有効
 msgid "Enable aggregated yakuhai"
 msgstr "役牌の集約を有効にする"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:36:22
+msgid ""
+"End the session below zero points. Riichi requires at least 1,000 points."
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:28:22
+msgid ""
+"End the session when the final dealer wins or is tenpai after a draw and is "
+"the sole score leader."
+msgstr ""
+
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:225:16
 msgid "Equalize uma"
 msgstr "同点時にウマを均等にする"
 
-#: app/components/MainMenu.tsx:74:40 app/components/MainMenu.tsx:75:28
+#: app/components/MainMenu.tsx:76:40 app/components/MainMenu.tsx:77:28
 msgid "Event admin panel"
 msgstr "イベント管理画面"
 
@@ -654,7 +684,7 @@ msgstr "イベント管理者： "
 msgid "Event list"
 msgstr "イベント一覧"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:47:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:53:16
 msgid "Event platform"
 msgstr "イベントのプラットフォーム"
 
@@ -662,7 +692,7 @@ msgstr "イベントのプラットフォーム"
 msgid "Event referees: "
 msgstr "イベント審判： "
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:48:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:54:22
 msgid "External gaming platform for the tournament"
 msgstr "大会に使用する外部ゲームプラットフォーム"
 
@@ -682,7 +712,7 @@ msgstr "対局の最終得点"
 msgid "First displayed game"
 msgstr "表示する最初の対局"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:129:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:137:22
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:131:22
 msgid ""
 "Fixed amount of rank penalty applied for each replacement player regardless "
@@ -690,19 +720,19 @@ msgid ""
 msgstr ""
 "対局結果にかかわらず、各代打プレイヤーに適用する固定の順位ペナルティ点。"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:119:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:127:22
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:121:22
 msgid ""
 "Fixed amount of result score applied for each replacement player regardless "
 "of session results."
 msgstr "対局結果にかかわらず、各代打プレイヤーに適用する固定の結果点。"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:118:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:126:16
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:120:16
 msgid "Fixed score applied to replacement player"
 msgstr "代打プレイヤーの固定得点"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:128:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:136:16
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:130:16
 msgid "Fixed uma for replacement player"
 msgstr "代打プレイヤーの固定ウマ"
@@ -711,7 +741,7 @@ msgstr "代打プレイヤーの固定ウマ"
 msgid "Game duration"
 msgstr "対局時間"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:78:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:86:16
 msgid "Game expiration time (in hours)"
 msgstr "対局の有効期間（時間）"
 
@@ -916,7 +946,7 @@ msgstr "同じテーブルのプレイヤーの座風の割り当て方法"
 msgid "I saw them dancing"
 msgstr "踊る姿を見た"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:63:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:71:22
 msgid ""
 "If checked, any player participating in event will be able to add new "
 "replays through user interface. Disable this if you have any external tool "
@@ -962,6 +992,7 @@ msgstr ""
 msgid "Iipeikou"
 msgstr "一盃口"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:15:16
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:52:16
 msgid "Initial points"
 msgstr "開始点"
@@ -970,7 +1001,7 @@ msgstr "開始点"
 msgid "Initial rating"
 msgstr "初期ランキング点"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:79:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:87:22
 msgid ""
 "Interval of time when played online game is still considered valid and can "
 "be added to the rating. Set to 0 to disable expiration."
@@ -999,10 +1030,12 @@ msgid "Just as planned"
 msgstr "計画通り"
 
 #: app/pages/Achievements.tsx:356:36
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:51:16
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:194:16
 msgid "Kazoe yakuman"
 msgstr "数え役満"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:57:16
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:200:16
 msgid "Kiriage mangan"
 msgstr "切り上げ満貫"
@@ -1015,11 +1048,12 @@ msgstr "国士無双"
 msgid "Kokushi musou 13-side"
 msgstr "国士無双十三面待ち"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:63:16
 #: app/pages/EventRulesOverview/YakuSettings.tsx:41:16
 msgid "Kuitan"
 msgstr "喰いタン"
 
-#: app/components/MainMenu.tsx:243:33 app/components/MainMenu.tsx:244:20
+#: app/components/MainMenu.tsx:248:33 app/components/MainMenu.tsx:249:20
 #: app/services/i18n.be.test.ts:35:12 app/services/i18n.selection.test.ts:23:10
 msgid "Language"
 msgstr "言語"
@@ -1049,15 +1083,15 @@ msgstr "最終更新：%1"
 msgid "List of all events registered with Mahjong Pantheon"
 msgstr "Mahjong Pantheon に登録されているすべてのイベントの一覧"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:70:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:78:16
 msgid "Lobby ID"
 msgstr "ロビー ID"
 
-#: app/pages/EventRulesOverview/TabsList.tsx:51:12
+#: app/pages/EventRulesOverview/TabsList.tsx:57:12
 msgid "Local event settings"
 msgstr "ローカルイベント設定"
 
-#: app/components/EventTypeIcon.tsx:41:18
+#: app/components/EventTypeIcon.tsx:43:18
 msgid "Local rating"
 msgstr "ローカルランキング"
 
@@ -1086,13 +1120,13 @@ msgid "Min arbitrary penalty score"
 msgstr "個別ペナルティの下限点"
 
 #: app/pages/EventRulesOverview/LocalSettings.tsx:47:22
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:109:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:117:22
 msgid ""
 "Minimal count of games the player should play to get into the rating table."
 msgstr "ランキング表に掲載されるために必要な最低対局数。"
 
 #: app/pages/EventRulesOverview/LocalSettings.tsx:46:16
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:108:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:116:16
 msgid "Minimal games count"
 msgstr "最低対局数"
 
@@ -1140,7 +1174,7 @@ msgstr "自風：北"
 msgid "North wind"
 msgstr "北風"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:56:19
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:64:21
 msgid "Not selected"
 msgstr "未選択"
 
@@ -1148,13 +1182,17 @@ msgstr "未選択"
 msgid "Oka bonus"
 msgstr "オカ"
 
-#: app/components/EventTypeIcon.tsx:67:18
+#: app/components/EventTypeIcon.tsx:79:17
 msgid "Online event"
 msgstr "オンラインイベント"
 
-#: app/pages/EventRulesOverview/TabsList.tsx:69:12
+#: app/pages/EventRulesOverview/TabsList.tsx:78:12
 msgid "Online event settings"
 msgstr "オンラインイベント設定"
+
+#: app/components/EventTypeIcon.tsx:77:19
+msgid "Online tournament"
+msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:141:22
 msgid ""
@@ -1169,7 +1207,12 @@ msgstr ""
 msgid "Only for prescripted events, just follow the script"
 msgstr "事前指定のイベント専用です。イベント進行表に従います"
 
-#: app/components/MainMenu.tsx:227:32 app/components/MainMenu.tsx:228:20
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:44:22
+msgid ""
+"Only the closest winner after the discarder in turn order receives a ron win."
+msgstr ""
+
+#: app/components/MainMenu.tsx:232:32 app/components/MainMenu.tsx:233:20
 msgid "Open assistant"
 msgstr "アシスタントを開く"
 
@@ -1188,6 +1231,11 @@ msgstr "それ以外"
 #: app/pages/Achievements.tsx:147:14
 msgid "Over 9000 fu"
 msgstr "9000 符を超えた！"
+
+#: app/components/EventTypeIcon.tsx:78:19
+#, fuzzy
+msgid "Pantheon online game"
+msgstr "オンライン対局を追加"
 
 #: app/pages/EventRulesOverview/YakuSettings.tsx:94:25
 msgid "Pao rule enabled for:"
@@ -1237,6 +1285,10 @@ msgstr "順位 / 対局結果"
 msgid "Places stats"
 msgstr "順位統計"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:22:22
+msgid "Play East 1 to East 4 only."
+msgstr ""
+
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:121:16
 msgid "Play additional rounds"
 msgstr "延長戦を行う"
@@ -1272,12 +1324,12 @@ msgstr "プレイヤー統計"
 msgid "Players having a required minimum of games"
 msgstr "最低対局数を満たしたプレイヤー"
 
-#: app/components/MainMenu.tsx:127:26
+#: app/components/MainMenu.tsx:132:26
 msgctxt "Event menu"
 msgid "Players registered to event"
 msgstr "イベントに登録されたプレイヤー"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:41:10
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:47:10
 msgid ""
 "Please note: you should set up the rating accordingly to tournament settings "
 "in game platform, otherwise expect errors on replay submit!"
@@ -1320,7 +1372,7 @@ msgstr "ランキング点"
 msgid "Rating table"
 msgstr "ランキング表"
 
-#: app/components/MainMenu.tsx:107:36 app/components/MainMenu.tsx:108:24
+#: app/components/MainMenu.tsx:109:36 app/components/MainMenu.tsx:110:24
 msgctxt "Event menu"
 msgid "Rating table"
 msgstr "ランキング表"
@@ -1337,7 +1389,7 @@ msgstr "Mahjong Pantheon によるイベント「%1」のランキング表"
 msgid "Recent games"
 msgstr "最近の対局"
 
-#: app/components/MainMenu.tsx:99:36 app/components/MainMenu.tsx:100:24
+#: app/components/MainMenu.tsx:101:36 app/components/MainMenu.tsx:102:24
 msgctxt "Event menu"
 msgid "Recent games"
 msgstr "最近の対局"
@@ -1350,7 +1402,7 @@ msgstr "中"
 msgid "Registered players"
 msgstr "登録プレイヤー"
 
-#: app/components/MainMenu.tsx:126:38
+#: app/components/MainMenu.tsx:131:38
 msgctxt "Event menu"
 msgid "Registered players"
 msgstr "登録プレイヤー"
@@ -1366,6 +1418,12 @@ msgstr "人和"
 #: app/components/AddOnlineReplayModal.tsx:31:22
 msgid "Replay link is invalid. Please check if you copied it correctly"
 msgstr "牌譜リンクが無効です。正しくコピーしたかご確認ください"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:76:22
+msgid ""
+"Reserve seconds per round + seconds per decision. The reserve resets each "
+"round."
+msgstr ""
 
 #: app/helpers/yaku.ts:85:34
 msgid "Riichi"
@@ -1405,6 +1463,11 @@ msgstr "嶺上開花"
 msgid "Ron: %1"
 msgstr "ロン：%1"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:58:22
+#, fuzzy
+msgid "Round 4 han 30 fu and 3 han 60 fu up to mangan."
+msgstr "4 番 30 符と 3 番 60 符を満貫に切り上げます。"
+
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:138:25
 msgid "Round outcomes"
 msgstr "局の結果"
@@ -1418,25 +1481,25 @@ msgid "Rounds won: "
 msgstr "和了回数： "
 
 #: app/components/AppFooter.tsx:63:22
-#: app/pages/EventRulesOverview/index.tsx:67:44
-#: app/pages/EventRulesOverview/index.tsx:74:35
+#: app/pages/EventRulesOverview/index.tsx:69:44
+#: app/pages/EventRulesOverview/index.tsx:76:35
 msgid "Rules overview"
 msgstr "ルール概要"
 
-#: app/components/MainMenu.tsx:91:36 app/components/MainMenu.tsx:92:24
+#: app/components/MainMenu.tsx:93:36 app/components/MainMenu.tsx:94:24
 msgctxt "Event menu"
 msgid "Rules overview"
 msgstr "ルール概要"
 
-#: app/pages/EventRulesOverview/index.tsx:68:24
+#: app/pages/EventRulesOverview/index.tsx:70:24
 msgid "Rules overview for the event \"%1\" provided by Mahjong Pantheon"
 msgstr "Mahjong Pantheon によるイベント「%1」のルール概要"
 
-#: app/pages/EventRulesOverview/TabsList.tsx:43:10
+#: app/pages/EventRulesOverview/TabsList.tsx:48:12
 msgid "Ruleset details"
 msgstr "ルール詳細"
 
-#: app/pages/EventRulesOverview/index.tsx:56:12
+#: app/pages/EventRulesOverview/index.tsx:58:12
 msgid "Ruleset details page is not available for aggregated events"
 msgstr "集計イベントではルール詳細ページを表示できません"
 
@@ -1489,7 +1552,7 @@ msgid "Select uma bonus type"
 msgstr "ウマの種類を選択"
 
 #: app/pages/EventRulesOverview/LocalSettings.tsx:36:16
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:98:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:106:16
 msgid "Series length"
 msgstr "シリーズの長さ"
 
@@ -1498,7 +1561,7 @@ msgstr "シリーズの長さ"
 msgid "Series rating"
 msgstr "シリーズランキング"
 
-#: app/components/MainMenu.tsx:146:38 app/components/MainMenu.tsx:147:26
+#: app/components/MainMenu.tsx:151:38 app/components/MainMenu.tsx:152:26
 msgctxt "Event menu"
 msgid "Series rating"
 msgstr "シリーズランキング"
@@ -1531,11 +1594,11 @@ msgstr "小四喜"
 msgid "Shuffle players on the same table randomly"
 msgstr "同じテーブルのプレイヤーの座風をランダムに割り当てる"
 
-#: app/components/MainMenu.tsx:206:34 app/components/MainMenu.tsx:207:22
+#: app/components/MainMenu.tsx:211:34 app/components/MainMenu.tsx:212:22
 msgid "Sign in"
 msgstr "ログイン"
 
-#: app/components/MainMenu.tsx:217:34 app/components/MainMenu.tsx:218:22
+#: app/components/MainMenu.tsx:222:34 app/components/MainMenu.tsx:223:22
 msgid "Sign up"
 msgstr "登録"
 
@@ -1597,7 +1660,7 @@ msgstr "四槓子"
 msgid "Tables state"
 msgstr "テーブル状況"
 
-#: app/components/MainMenu.tsx:116:38 app/components/MainMenu.tsx:117:26
+#: app/components/MainMenu.tsx:118:38 app/components/MainMenu.tsx:119:26
 msgctxt "Event menu"
 msgid "Tables state"
 msgstr "テーブル状況"
@@ -1622,7 +1685,7 @@ msgstr ""
 msgid "Team"
 msgstr "チーム"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:59:33
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:67:33
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:78:24
 msgid "Team tournament"
 msgstr "チーム大会"
@@ -1676,7 +1739,7 @@ msgstr "タイマー"
 msgid "Timer & seating"
 msgstr "タイマーと座席表"
 
-#: app/components/MainMenu.tsx:157:40 app/components/MainMenu.tsx:158:28
+#: app/components/MainMenu.tsx:162:40 app/components/MainMenu.tsx:163:28
 msgctxt "Event menu"
 msgid "Timer & seating"
 msgstr "タイマーと座席表"
@@ -1700,7 +1763,7 @@ msgstr ""
 msgid "To damaten hands: "
 msgstr "ダマテンへの放銃： "
 
-#: app/components/MainMenu.tsx:185:32 app/components/MainMenu.tsx:186:20
+#: app/components/MainMenu.tsx:190:32 app/components/MainMenu.tsx:191:20
 msgid "To events list"
 msgstr "イベント一覧へ"
 
@@ -1712,11 +1775,11 @@ msgstr "立直への放銃： "
 msgid "To open hands: "
 msgstr "副露した手への放銃： "
 
-#: app/components/MainMenu.tsx:329:33 app/components/MainMenu.tsx:330:20
+#: app/components/MainMenu.tsx:334:33 app/components/MainMenu.tsx:335:20
 msgid "Toggle color scheme"
 msgstr "配色を切り替える"
 
-#: app/components/MainMenu.tsx:318:33 app/components/MainMenu.tsx:319:20
+#: app/components/MainMenu.tsx:323:33 app/components/MainMenu.tsx:324:20
 msgid "Toggle dimmed colors"
 msgstr "落ち着いた配色に切り替える"
 
@@ -1724,6 +1787,7 @@ msgstr "落ち着いた配色に切り替える"
 msgid "Toitoi"
 msgstr "対々和"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:21:16
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:93:16
 msgid "Tonpuusen"
 msgstr "東風戦"
@@ -1741,11 +1805,11 @@ msgstr "総失点： "
 msgid "Total: %1 / Still playing: %2 / Finished: %3"
 msgstr "合計：%1 / 対局中：%2 / 終了：%3"
 
-#: app/components/EventTypeIcon.tsx:54:18
+#: app/components/EventTypeIcon.tsx:56:18
 msgid "Tournament"
 msgstr "大会"
 
-#: app/pages/EventRulesOverview/TabsList.tsx:60:12
+#: app/pages/EventRulesOverview/TabsList.tsx:66:12
 msgid "Tournament settings"
 msgstr "大会設定"
 
@@ -1765,6 +1829,10 @@ msgstr "ツモ：%1"
 msgid "Tsuuiisou"
 msgstr "字一色"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:75:16
+msgid "Turn duration"
+msgstr ""
+
 #: app/pages/EventRulesOverview/UmaSelect.tsx:55:20
 msgid "Uma bonus for 1st place"
 msgstr "1 位のウマ"
@@ -1780,6 +1848,10 @@ msgstr "3 位のウマ減点"
 #: app/pages/EventRulesOverview/UmaSelect.tsx:74:22
 msgid "Uma penalty for 4th place"
 msgstr "4 位のウマ減点"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:70:22
+msgid "Use one red five in each suit."
+msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:273:22
 msgid "Use yakitori rule"
@@ -1896,7 +1968,7 @@ msgstr "有効な役"
 msgid "Yaku collected over all time"
 msgstr "これまでに和了した役"
 
-#: app/pages/EventRulesOverview/TabsList.tsx:77:10
+#: app/pages/EventRulesOverview/TabsList.tsx:89:12
 msgid "Yaku settings"
 msgstr "役の設定"
 

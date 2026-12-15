@@ -1,3 +1,5 @@
+import { eventTypeForPresentation } from '../../../Common/onlineRules';
+import { usePantheonAddon } from '../hooks/pantheonAddon';
 import { Divider, Group, NavLink, Stack } from '@mantine/core';
 import { ExternalTarget, MainMenuLink } from './MainMenuLink';
 import { env } from '../env';
@@ -57,7 +59,9 @@ export const MainMenu = ({
   eventData,
   testIdScope,
 }: MainMenuProps) => {
+  const addonEnabled = usePantheonAddon();
   const i18n = useI18n();
+  const visibleEventType = eventTypeForPresentation(eventData?.type, addonEnabled);
   const api = useApi();
   const modals = useContext(modalsCtx);
   const { isLoggedIn, privilegesLevel } = useContext(authCtx);
@@ -129,24 +133,25 @@ export const MainMenu = ({
                     onClick={closeMenu}
                   />
                 )}
-                {eventData.type !== EventType.EVENT_TYPE_ONLINE && (
-                  <>
-                    <MainMenuLink
-                      testId={`forseti-menu-${testIdScope}-event-penalties`}
-                      href={`/event/${eventId}/penalties`}
-                      icon={<IconAlertOctagon size={18} />}
-                      text={i18n._t('Penalties')}
-                      onClick={closeMenu}
-                    />
-                    <MainMenuLink
-                      testId={`forseti-menu-${testIdScope}-event-games`}
-                      href={`/event/${eventId}/games`}
-                      icon={<IconOlympics size={18} />}
-                      text={i18n._t('Manage games')}
-                      onClick={closeMenu}
-                    />
-                  </>
-                )}
+                {visibleEventType !== EventType.EVENT_TYPE_ONLINE &&
+                  (!addonEnabled || visibleEventType !== EventType.EVENT_TYPE_PANTHEON) && (
+                    <>
+                      <MainMenuLink
+                        testId={`forseti-menu-${testIdScope}-event-penalties`}
+                        href={`/event/${eventId}/penalties`}
+                        icon={<IconAlertOctagon size={18} />}
+                        text={i18n._t('Penalties')}
+                        onClick={closeMenu}
+                      />
+                      <MainMenuLink
+                        testId={`forseti-menu-${testIdScope}-event-games`}
+                        href={`/event/${eventId}/games`}
+                        icon={<IconOlympics size={18} />}
+                        text={i18n._t('Manage games')}
+                        onClick={closeMenu}
+                      />
+                    </>
+                  )}
                 {eventData?.isPrescripted && privilegesLevel >= PrivilegesLevel.ADMIN && (
                   <MainMenuLink
                     testId={`forseti-menu-${testIdScope}-event-seating`}

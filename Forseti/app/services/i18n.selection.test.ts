@@ -41,3 +41,18 @@ it('falls back to English when browser languages are unsupported', async () => {
   for (const getter of [i18n._gg, i18n._ngg, i18n._pgg, i18n._npgg])
     expect(typeof getter).toBe('function');
 });
+
+it('keeps the shared EMA preference while rendering English and can update an embedded form without rewriting it', async () => {
+  const { i18n, storage } = fixture('ema');
+  expect(await initialize(i18n)).toBe('ema');
+  expect(storage.getLang()).toBe('ema');
+  await new Promise<void>((resolve) => {
+    i18n.selectLocale('ru', resolve);
+  });
+  expect(i18n._t('Log in with email')).toBe('Войти по электронной почте');
+  expect(storage.getLang()).toBe('ema');
+  await new Promise<void>((resolve) => {
+    i18n.selectLocale('ema', resolve);
+  });
+  expect(i18n._t('Log in with email')).toBe('Log in with email');
+});

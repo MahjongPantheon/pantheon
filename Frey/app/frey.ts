@@ -1,3 +1,4 @@
+import { getOnlineShop, buyOnlineShopItem, selectOnlineShopItems } from './models/onlineShop';
 import { GenericSuccessResponse } from 'tsclients/proto/atoms.pb';
 import {
   AccessAddRuleForPersonPayload,
@@ -83,8 +84,115 @@ import {
 } from './models/persons';
 import { wrapError } from './helpers/errors';
 import { e2eCreateAccounts, e2eRegisterPlayers, e2eUnregisterPlayers } from './models/e2e';
+import { getOnlineRatings, recordOnlineSession } from './models/onlineRatings';
+import { claimGamingAccounts } from './models/gamingMigration';
+import { getOnlineAccount, refillOnlineCoins } from './models/onlineCoins';
+import {
+  getOnlineCharacters,
+  getPlayerCharacters,
+  selectOnlineCharacter,
+  transactOnlineTicket,
+  updateOnlineOutfit,
+  contributeOnlineOutfit,
+  buyOnlineMagicTool,
+} from './models/onlineCharacters';
+import { getTournamentBotPlayers } from './models/tournamentBots';
+import {
+  registerCodeAccount,
+  authorizeCodePhrase,
+  requestAccountUpgrade,
+  approveAccountUpgrade,
+} from './models/codeAccounts';
+
+import {
+  declineOnlineChallenge,
+  acknowledgeOnlineChallenge,
+  startOnlineChallenge,
+  finishOnlineChallenge,
+} from './models/onlineChallenges';
 
 export const freyClient: Frey<Context> = {
+  DeclineOnlineCharacterChallenge(payload, context) {
+    return wrapError(declineOnlineChallenge(context, payload));
+  },
+  AcknowledgeOnlineCharacterChallenge(payload, context) {
+    return wrapError(acknowledgeOnlineChallenge(context, payload));
+  },
+  StartOnlineCharacterChallenge(payload, context) {
+    return wrapError(startOnlineChallenge(context, payload));
+  },
+  FinishOnlineCharacterChallenge(payload, context) {
+    return wrapError(finishOnlineChallenge(context, payload));
+  },
+  RegisterCodeAccount(payload, context) {
+    return wrapError(registerCodeAccount(context.db, payload));
+  },
+  AuthorizeCodePhrase(payload, context) {
+    return wrapError(authorizeCodePhrase(context.db, payload));
+  },
+  RequestAccountUpgrade(payload, context) {
+    return wrapError(requestAccountUpgrade(context, payload));
+  },
+  ApproveAccountUpgrade(payload, context) {
+    return wrapError(approveAccountUpgrade(context, payload));
+  },
+  GetTournamentBotPlayers(_payload, context) {
+    return wrapError(getTournamentBotPlayers(context));
+  },
+  GetOnlineShop(_payload, context) {
+    return wrapError(getOnlineShop(context));
+  },
+  BuyOnlineShopItem(payload, context) {
+    return wrapError(buyOnlineShopItem(context, payload));
+  },
+  BuyOnlineMagicTool(payload, context) {
+    return wrapError(buyOnlineMagicTool(context, payload));
+  },
+  SelectOnlineShopItems(payload, context) {
+    return wrapError(selectOnlineShopItems(context, payload));
+  },
+  GetOnlineCharacters(_payload, context) {
+    return wrapError(getOnlineCharacters(context));
+  },
+  GetPlayerCharacters(payload, context) {
+    return wrapError(getPlayerCharacters(context, payload));
+  },
+  BuyOnlineTicket(payload, context) {
+    return wrapError(transactOnlineTicket(context, payload, 'buy'));
+  },
+  SpendOnlineTicket(payload, context) {
+    return wrapError(transactOnlineTicket(context, payload, 'spend'));
+  },
+  SelectOnlineCharacter(payload, context) {
+    return wrapError(selectOnlineCharacter(context, payload));
+  },
+  UnlockOnlineOutfit(payload, context) {
+    return wrapError(updateOnlineOutfit(context, { ...payload, bondOutfit: true }, true));
+  },
+  ContributeOnlineOutfit(payload, context) {
+    return wrapError(contributeOnlineOutfit(context, payload));
+  },
+  SelectOnlineOutfit(payload, context) {
+    return wrapError(updateOnlineOutfit(context, payload));
+  },
+  GetOnlineAccount(_payload, context) {
+    return wrapError(getOnlineAccount(context));
+  },
+  RefillOnlineCoins(_payload, context) {
+    return wrapError(refillOnlineCoins(context));
+  },
+  GetOnlineRatings(payload, context) {
+    return wrapError(getOnlineRatings(context, payload));
+  },
+  RecordOnlineSession(payload, context) {
+    return wrapError(recordOnlineSession(context, payload));
+  },
+  ClaimGamingAccounts(payload, context) {
+    return wrapError(claimGamingAccounts(context, payload));
+  },
+  RecordGamingCoins(payload, context) {
+    return wrapError(recordOnlineSession(context, payload, true));
+  },
   E2eCreateAccounts(
     payload: E2eCreateAccountsPayload,
     context: Context

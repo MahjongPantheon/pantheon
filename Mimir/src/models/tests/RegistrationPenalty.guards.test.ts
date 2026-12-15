@@ -8,7 +8,7 @@ import { EventRegisteredPlayersEntity } from '../../entities/EventRegisteredPlay
 import { PenaltyEntity } from '../../entities/Penalty.entity.js';
 import { RulesetEntity } from '../../entities/Ruleset.entity.js';
 import type { Repository } from '../../services/Repository.js';
-import { TournamentGamesStatus } from 'tsclients/proto/atoms.pb.js';
+import { TournamentGamesStatus, PersonEx } from 'tsclients/proto/atoms.pb.js';
 
 function fixture(personId: number | null = 7) {
   const event: EventEntity = Object.assign(new EventEntity(), {
@@ -42,6 +42,9 @@ function fixture(personId: number | null = 7) {
   const penalties = Model.getModel(repo, PenaltyModel);
   vi.spyOn(player, 'isEventAdmin').mockResolvedValue(false);
   vi.spyOn(player, 'isEventReferee').mockResolvedValue(false);
+  vi.spyOn(player, 'findById').mockResolvedValue([
+    PersonEx.initialize({ id: 1, codeAccount: false }),
+  ]);
   vi.spyOn(events, 'findById').mockResolvedValue([event]);
   vi.spyOn(regs, 'findByPlayerAndEvent').mockResolvedValue([registration]);
   return { event, registration, penalty, em, skirnir, player, events, regs, penalties };
@@ -129,6 +132,32 @@ it('lets referees assign and remove replacements without changing other registra
   expect(f.registration.replacementId).toBe(2);
   await f.regs.updatePlayerReplacement({ eventId: 42, playerId: 1, replacementId: -1 });
   expect(f.registration.replacementId).toBeUndefined();
+});
+
+it('blocks semi-registered players from offline registration while keeping online registration available', async () => {
+  const f = fixture();
+  vi.mocked(f.player.isEventAdmin).mockResolvedValue(true);
+  vi.mocked(f.regs.findByPlayerAndEvent).mockResolvedValue([]);
+  vi.mocked(f.player.findById).mockResolvedValue([
+    PersonEx.initialize({ id: 1, codeAccount: true }),
+  ]);
+  f.event.isOnline = 0;
+  await expect(f.regs.registerPlayer(42, 1)).rejects.toThrow('Complete account registration');
+  f.event.isOnline = 1;
+  await expect(f.regs.registerPlayer(42, 1)).resolves.toEqual({ success: true });
+});
+
+it('blocks semi-registered players from serving as an offline replacement', async () => {
+  const f = fixture();
+  vi.mocked(f.player.isEventReferee).mockResolvedValue(true);
+  vi.mocked(f.player.findById).mockResolvedValue([
+    PersonEx.initialize({ id: 2, codeAccount: true }),
+  ]);
+  f.event.isOnline = 0;
+  await expect(
+    f.regs.updatePlayerReplacement({ eventId: 42, playerId: 1, replacementId: 2 })
+  ).rejects.toThrow('Complete account registration');
+  expect(f.em.persist).not.toHaveBeenCalled();
 });
 
 it('rejects missing penalty resources and normalizes an omitted cancellation reason', async () => {

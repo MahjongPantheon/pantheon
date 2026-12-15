@@ -29,7 +29,7 @@ export function runtimeEnvironment() {
         define: Object.fromEntries(
           [...environmentKeys('app')].map((key) => [
             `import.meta.env.${key}`,
-            `globalThis.__PANTHEON_ENV__.${key}`,
+            `globalThis.__PANTHEON_ENV__?.${key}`,
           ])
         ),
       };

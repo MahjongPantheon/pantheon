@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 19:20+0100\n"
+"POT-Creation-Date: 2026-12-15 02:44+0100\n"
 "PO-Revision-Date: 2026-10-06 23:43+0300\n"
 "Last-Translator: Geunmo Kim <kimgeunmo@gmail.com>\n"
 "Language-Team: \n"
@@ -249,7 +249,7 @@ msgstr ""
 msgid "Achievements"
 msgstr "업적"
 
-#: app/components/MainMenu.tsx:136:38 app/components/MainMenu.tsx:137:26
+#: app/components/MainMenu.tsx:141:38 app/components/MainMenu.tsx:142:26
 msgctxt "Event menu"
 msgid "Achievements"
 msgstr "업적"
@@ -279,6 +279,7 @@ msgstr "온라인 대국 추가"
 msgid "Add replay"
 msgstr "패보 추가"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:27:16
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:99:16
 msgid "Agariyame"
 msgstr "아가리야메"
@@ -287,6 +288,10 @@ msgstr "아가리야메"
 #: app/pages/RecentGames.tsx:83:49
 msgid "Aggregated event"
 msgstr "통합 이벤트"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:69:16
+msgid "Akadora"
+msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:157:17
 msgid "All"
@@ -310,7 +315,7 @@ msgstr ""
 "공탁 후 화료한 작사는 리치봉을 돌려받고 화료 실패 시 첫번째 작사가 리치봉 습"
 "득"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:62:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:70:16
 msgid "Allow adding of replays manually"
 msgstr "수동 패보 추가 허용"
 
@@ -321,6 +326,10 @@ msgstr "들통 허용"
 #: app/pages/EventRulesOverview/YakuSettings.tsx:50:22
 msgid "Allow combination of yakumans, e.g. tsuuisou + daisangen"
 msgstr "역만 중첩을 허용, 예시: 자일색 + 대삼원"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:64:22
+msgid "Allow tanyao on open hands."
+msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:264:18
 msgid "Amount of chombo penalty"
@@ -334,7 +343,7 @@ msgstr "대국 종료 및 우마 적용 후에 적용될 촌보 벌부값"
 msgid "Amount of penalty applied to those who didn't win once in game."
 msgstr "한번도 화료하지 못한 작사에게 적용될 야키토리 벌부값"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:89:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:97:22
 msgid ""
 "Amount of points given for each chip. Chips should be set up in tournament "
 "settings in Tenhou.net. Set to 0 to disable chips."
@@ -365,6 +374,7 @@ msgstr "대국 종료를 위해 도달해야 하는 점수"
 msgid "And your riichi bet, please"
 msgstr "이제 이 리치봉은 제 겁니다"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:43:16
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:140:16
 msgid "Atamahane"
 msgstr "선오름(아타마하네)"
@@ -412,6 +422,11 @@ msgstr "맨 위로 이동"
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:103:20
 msgid "Balanced wind shuffle"
 msgstr "균등한 바람 배정"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:35:16
+#, fuzzy
+msgid "Bankruptcy"
+msgstr "들통 허용"
 
 #: app/components/PlayerStatsListing.tsx:220:20
 msgid "Because of riichi: "
@@ -478,7 +493,7 @@ msgstr "청노두"
 msgid "Chips"
 msgstr "칩"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:88:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:96:16
 msgid "Chips value"
 msgstr "칩 가치"
 
@@ -514,7 +529,7 @@ msgstr "대국 미리보기 닫기"
 msgid "Collect riichi bets by atamahane"
 msgstr "선오름에 따른 리치봉 지급"
 
-#: app/components/MainMenu.tsx:178:33
+#: app/components/MainMenu.tsx:183:33
 msgid "Common actions"
 msgstr "일반 동작"
 
@@ -540,13 +555,17 @@ msgstr "복잡한 위치 기반"
 msgid "Couldn't get nomination details"
 msgstr "후보 정보를 불러올 수 없습니다"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:52:22
+msgid "Count 13 or more han as yakuman; otherwise cap hands at sanbaiman."
+msgstr ""
+
 #: app/pages/EventRulesOverview/LocalSettings.tsx:37:22
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:99:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:107:22
 msgid ""
 "Count of session in game series. Set to 0 to disable series functionality."
 msgstr "시리즈에 표시되는 대국 수. 시리즈를 비활성화하려면 0으로 설정하시오"
 
-#: app/components/MainMenu.tsx:64:37
+#: app/components/MainMenu.tsx:66:37
 msgid "Current event"
 msgstr "현재 이벤트"
 
@@ -575,7 +594,7 @@ msgstr "방총: "
 msgid "Description"
 msgstr "이벤트 소개"
 
-#: app/components/MainMenu.tsx:83:36 app/components/MainMenu.tsx:84:24
+#: app/components/MainMenu.tsx:85:36 app/components/MainMenu.tsx:86:24
 msgctxt "Event menu"
 msgid "Description"
 msgstr "이벤트 소개"
@@ -632,7 +651,7 @@ msgstr "자풍: 동"
 msgid "East wind"
 msgstr "동풍"
 
-#: app/components/MainMenu.tsx:195:34 app/components/MainMenu.tsx:196:22
+#: app/components/MainMenu.tsx:200:34 app/components/MainMenu.tsx:201:22
 msgid "Edit my profile"
 msgstr "내 프로필 수정"
 
@@ -644,11 +663,22 @@ msgstr "특별 유국인 \"유국만관\" 결과가 활성화됨"
 msgid "Enable aggregated yakuhai"
 msgstr "집계된 역패 사용"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:36:22
+msgid ""
+"End the session below zero points. Riichi requires at least 1,000 points."
+msgstr ""
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:28:22
+msgid ""
+"End the session when the final dealer wins or is tenpai after a draw and is "
+"the sole score leader."
+msgstr ""
+
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:225:16
 msgid "Equalize uma"
 msgstr "동점 동일 우마"
 
-#: app/components/MainMenu.tsx:74:40 app/components/MainMenu.tsx:75:28
+#: app/components/MainMenu.tsx:76:40 app/components/MainMenu.tsx:77:28
 msgid "Event admin panel"
 msgstr "관리자 패널에서 이벤트 편집"
 
@@ -661,7 +691,7 @@ msgstr "관리자: "
 msgid "Event list"
 msgstr "이벤트 목록"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:47:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:53:16
 msgid "Event platform"
 msgstr "이벤트 플랫폼"
 
@@ -669,7 +699,7 @@ msgstr "이벤트 플랫폼"
 msgid "Event referees: "
 msgstr "심판: "
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:48:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:54:22
 msgid "External gaming platform for the tournament"
 msgstr "대회에 사용할 외부 게임 플랫폼"
 
@@ -689,26 +719,26 @@ msgstr "최종 점수"
 msgid "First displayed game"
 msgstr "표시할 첫 게임"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:129:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:137:22
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:131:22
 msgid ""
 "Fixed amount of rank penalty applied for each replacement player regardless "
 "of session results."
 msgstr "대국 결과에 관계없이 교체 작사에게 적용되는 고정 우마값"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:119:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:127:22
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:121:22
 msgid ""
 "Fixed amount of result score applied for each replacement player regardless "
 "of session results."
 msgstr "대국 결과에 관계없이 교체 작사에게 적용되는 고정 결과 점수"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:118:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:126:16
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:120:16
 msgid "Fixed score applied to replacement player"
 msgstr "교체 작사에게 고정 점수 적용"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:128:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:136:16
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:130:16
 msgid "Fixed uma for replacement player"
 msgstr "교체 작사에게 고정 우마 적용"
@@ -717,7 +747,7 @@ msgstr "교체 작사에게 고정 우마 적용"
 msgid "Game duration"
 msgstr "대국 시간"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:78:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:86:16
 msgid "Game expiration time (in hours)"
 msgstr "대국 만료 기간 (시간)"
 
@@ -921,7 +951,7 @@ msgstr "같은 테이블의 작사에게 바람을 배정하는 방법"
 msgid "I saw them dancing"
 msgstr "혼자서도 잘 해요"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:63:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:71:22
 msgid ""
 "If checked, any player participating in event will be able to add new "
 "replays through user interface. Disable this if you have any external tool "
@@ -967,6 +997,7 @@ msgstr ""
 msgid "Iipeikou"
 msgstr "이페코"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:15:16
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:52:16
 msgid "Initial points"
 msgstr "대국 시작 점수"
@@ -975,7 +1006,7 @@ msgstr "대국 시작 점수"
 msgid "Initial rating"
 msgstr "이벤트 시작 점수"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:79:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:87:22
 msgid ""
 "Interval of time when played online game is still considered valid and can "
 "be added to the rating. Set to 0 to disable expiration."
@@ -1004,10 +1035,12 @@ msgid "Just as planned"
 msgstr "계획대로"
 
 #: app/pages/Achievements.tsx:356:36
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:51:16
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:194:16
 msgid "Kazoe yakuman"
 msgstr "헤아림 역만"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:57:16
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:200:16
 msgid "Kiriage mangan"
 msgstr "절상 만관"
@@ -1020,11 +1053,12 @@ msgstr "국사무쌍"
 msgid "Kokushi musou 13-side"
 msgstr "국사무쌍"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:63:16
 #: app/pages/EventRulesOverview/YakuSettings.tsx:41:16
 msgid "Kuitan"
 msgstr "쿠이탕"
 
-#: app/components/MainMenu.tsx:243:33 app/components/MainMenu.tsx:244:20
+#: app/components/MainMenu.tsx:248:33 app/components/MainMenu.tsx:249:20
 #: app/services/i18n.be.test.ts:35:12 app/services/i18n.selection.test.ts:23:10
 msgid "Language"
 msgstr "언어"
@@ -1054,15 +1088,15 @@ msgstr "마지막 업데이트: %1"
 msgid "List of all events registered with Mahjong Pantheon"
 msgstr "Mahjong Pantheon에 등록된 모든 이벤트 목록"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:70:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:78:16
 msgid "Lobby ID"
 msgstr "로비 ID"
 
-#: app/pages/EventRulesOverview/TabsList.tsx:51:12
+#: app/pages/EventRulesOverview/TabsList.tsx:57:12
 msgid "Local event settings"
 msgstr "로컬 이벤트 설정"
 
-#: app/components/EventTypeIcon.tsx:41:18
+#: app/components/EventTypeIcon.tsx:43:18
 msgid "Local rating"
 msgstr "로컬 이벤트"
 
@@ -1091,13 +1125,13 @@ msgid "Min arbitrary penalty score"
 msgstr "최소 임의 벌부 점수"
 
 #: app/pages/EventRulesOverview/LocalSettings.tsx:47:22
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:109:22
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:117:22
 msgid ""
 "Minimal count of games the player should play to get into the rating table."
 msgstr "순위표에 입성하기 위해 치뤄야 하는 최소 대국 수"
 
 #: app/pages/EventRulesOverview/LocalSettings.tsx:46:16
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:108:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:116:16
 msgid "Minimal games count"
 msgstr "최소 대국 수"
 
@@ -1145,7 +1179,7 @@ msgstr "자풍: 북"
 msgid "North wind"
 msgstr "북풍"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:56:19
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:64:21
 msgid "Not selected"
 msgstr "선택되지 않음"
 
@@ -1153,13 +1187,17 @@ msgstr "선택되지 않음"
 msgid "Oka bonus"
 msgstr "오카 보너스"
 
-#: app/components/EventTypeIcon.tsx:67:18
+#: app/components/EventTypeIcon.tsx:79:17
 msgid "Online event"
 msgstr "온라인 이벤트"
 
-#: app/pages/EventRulesOverview/TabsList.tsx:69:12
+#: app/pages/EventRulesOverview/TabsList.tsx:78:12
 msgid "Online event settings"
 msgstr "온라인 이벤트 설정"
+
+#: app/components/EventTypeIcon.tsx:77:19
+msgid "Online tournament"
+msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:141:22
 msgid ""
@@ -1174,7 +1212,12 @@ msgstr ""
 msgid "Only for prescripted events, just follow the script"
 msgstr "사전 정의된 이벤트 전용으로, 이벤트 스크립트를 따름"
 
-#: app/components/MainMenu.tsx:227:32 app/components/MainMenu.tsx:228:20
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:44:22
+msgid ""
+"Only the closest winner after the discarder in turn order receives a ron win."
+msgstr ""
+
+#: app/components/MainMenu.tsx:232:32 app/components/MainMenu.tsx:233:20
 msgid "Open assistant"
 msgstr "Pantheon으로 이동"
 
@@ -1193,6 +1236,11 @@ msgstr "기타"
 #: app/pages/Achievements.tsx:147:14
 msgid "Over 9000 fu"
 msgstr "호오! 부수력이 올라갔군요"
+
+#: app/components/EventTypeIcon.tsx:78:19
+#, fuzzy
+msgid "Pantheon online game"
+msgstr "온라인 대국 추가"
 
 #: app/pages/EventRulesOverview/YakuSettings.tsx:94:25
 msgid "Pao rule enabled for:"
@@ -1242,6 +1290,10 @@ msgstr "대국 결과"
 msgid "Places stats"
 msgstr "순위 통계"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:22:22
+msgid "Play East 1 to East 4 only."
+msgstr ""
+
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:121:16
 msgid "Play additional rounds"
 msgstr "남입 / 서입"
@@ -1277,12 +1329,12 @@ msgstr "작사 통계"
 msgid "Players having a required minimum of games"
 msgstr "최소 대국 수를 채운 작사"
 
-#: app/components/MainMenu.tsx:127:26
+#: app/components/MainMenu.tsx:132:26
 msgctxt "Event menu"
 msgid "Players registered to event"
 msgstr "이벤트 등록 작사 목록"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:41:10
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:47:10
 msgid ""
 "Please note: you should set up the rating accordingly to tournament settings "
 "in game platform, otherwise expect errors on replay submit!"
@@ -1325,7 +1377,7 @@ msgstr "점수"
 msgid "Rating table"
 msgstr "순위표"
 
-#: app/components/MainMenu.tsx:107:36 app/components/MainMenu.tsx:108:24
+#: app/components/MainMenu.tsx:109:36 app/components/MainMenu.tsx:110:24
 msgctxt "Event menu"
 msgid "Rating table"
 msgstr "순위표"
@@ -1342,7 +1394,7 @@ msgstr "Mahjong Pantheon에서 제공되는 이벤트 \"%1\"의 순위표"
 msgid "Recent games"
 msgstr "최근 대국"
 
-#: app/components/MainMenu.tsx:99:36 app/components/MainMenu.tsx:100:24
+#: app/components/MainMenu.tsx:101:36 app/components/MainMenu.tsx:102:24
 msgctxt "Event menu"
 msgid "Recent games"
 msgstr "최근 대국"
@@ -1355,7 +1407,7 @@ msgstr "중"
 msgid "Registered players"
 msgstr "등록 작사 목록"
 
-#: app/components/MainMenu.tsx:126:38
+#: app/components/MainMenu.tsx:131:38
 msgctxt "Event menu"
 msgid "Registered players"
 msgstr "등록 작사 목록"
@@ -1371,6 +1423,12 @@ msgstr "인화"
 #: app/components/AddOnlineReplayModal.tsx:31:22
 msgid "Replay link is invalid. Please check if you copied it correctly"
 msgstr "패보 링크가 유효하지 않습니다. 제대로 복사되었는지 확인하세요"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:76:22
+msgid ""
+"Reserve seconds per round + seconds per decision. The reserve resets each "
+"round."
+msgstr ""
 
 #: app/helpers/yaku.ts:85:34
 msgid "Riichi"
@@ -1412,6 +1470,11 @@ msgstr "영상개화"
 msgid "Ron: %1"
 msgstr "론: %1"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:58:22
+#, fuzzy
+msgid "Round 4 han 30 fu and 3 han 60 fu up to mangan."
+msgstr "4판30부와 3부60부는 만관으로 취급됨"
+
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:138:25
 msgid "Round outcomes"
 msgstr "국 결과"
@@ -1425,25 +1488,25 @@ msgid "Rounds won: "
 msgstr "화료: "
 
 #: app/components/AppFooter.tsx:63:22
-#: app/pages/EventRulesOverview/index.tsx:67:44
-#: app/pages/EventRulesOverview/index.tsx:74:35
+#: app/pages/EventRulesOverview/index.tsx:69:44
+#: app/pages/EventRulesOverview/index.tsx:76:35
 msgid "Rules overview"
 msgstr "규칙 개요"
 
-#: app/components/MainMenu.tsx:91:36 app/components/MainMenu.tsx:92:24
+#: app/components/MainMenu.tsx:93:36 app/components/MainMenu.tsx:94:24
 msgctxt "Event menu"
 msgid "Rules overview"
 msgstr "규칙 개요"
 
-#: app/pages/EventRulesOverview/index.tsx:68:24
+#: app/pages/EventRulesOverview/index.tsx:70:24
 msgid "Rules overview for the event \"%1\" provided by Mahjong Pantheon"
 msgstr "Mahjong Pantheon에서 제공되는 이벤트 \"%1\"의 규칙 개요"
 
-#: app/pages/EventRulesOverview/TabsList.tsx:43:10
+#: app/pages/EventRulesOverview/TabsList.tsx:48:12
 msgid "Ruleset details"
 msgstr "상세 규칙"
 
-#: app/pages/EventRulesOverview/index.tsx:56:12
+#: app/pages/EventRulesOverview/index.tsx:58:12
 msgid "Ruleset details page is not available for aggregated events"
 msgstr "통합 이벤트에서는 상세 규칙을 사용 할 수 없습니다"
 
@@ -1496,7 +1559,7 @@ msgid "Select uma bonus type"
 msgstr "우마 보너스 종류 선택"
 
 #: app/pages/EventRulesOverview/LocalSettings.tsx:36:16
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:98:16
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:106:16
 msgid "Series length"
 msgstr "시리즈 길이"
 
@@ -1505,7 +1568,7 @@ msgstr "시리즈 길이"
 msgid "Series rating"
 msgstr "시리즈 순위"
 
-#: app/components/MainMenu.tsx:146:38 app/components/MainMenu.tsx:147:26
+#: app/components/MainMenu.tsx:151:38 app/components/MainMenu.tsx:152:26
 msgctxt "Event menu"
 msgid "Series rating"
 msgstr "시리즈 순위"
@@ -1538,11 +1601,11 @@ msgstr "소사희"
 msgid "Shuffle players on the same table randomly"
 msgstr "같은 테이블의 작사에게 바람을 무작위로 배정"
 
-#: app/components/MainMenu.tsx:206:34 app/components/MainMenu.tsx:207:22
+#: app/components/MainMenu.tsx:211:34 app/components/MainMenu.tsx:212:22
 msgid "Sign in"
 msgstr "로그인"
 
-#: app/components/MainMenu.tsx:217:34 app/components/MainMenu.tsx:218:22
+#: app/components/MainMenu.tsx:222:34 app/components/MainMenu.tsx:223:22
 msgid "Sign up"
 msgstr "회원가입"
 
@@ -1604,7 +1667,7 @@ msgstr "스깡쯔"
 msgid "Tables state"
 msgstr "순위 통계"
 
-#: app/components/MainMenu.tsx:116:38 app/components/MainMenu.tsx:117:26
+#: app/components/MainMenu.tsx:118:38 app/components/MainMenu.tsx:119:26
 msgctxt "Event menu"
 msgid "Tables state"
 msgstr "순위 통계"
@@ -1629,7 +1692,7 @@ msgstr ""
 msgid "Team"
 msgstr "팀"
 
-#: app/pages/EventRulesOverview/OnlineSettings.tsx:59:33
+#: app/pages/EventRulesOverview/OnlineSettings.tsx:67:33
 #: app/pages/EventRulesOverview/TournamentSettings.tsx:78:24
 msgid "Team tournament"
 msgstr "팀 대회"
@@ -1683,7 +1746,7 @@ msgstr "타이머"
 msgid "Timer & seating"
 msgstr "타이머 및 좌석"
 
-#: app/components/MainMenu.tsx:157:40 app/components/MainMenu.tsx:158:28
+#: app/components/MainMenu.tsx:162:40 app/components/MainMenu.tsx:163:28
 msgctxt "Event menu"
 msgid "Timer & seating"
 msgstr "타이머 및 좌석"
@@ -1706,7 +1769,7 @@ msgstr "타이머의 시작 값. 타이머가 종료될 경우 하기의 대국 
 msgid "To damaten hands: "
 msgstr "다마텐 상대: "
 
-#: app/components/MainMenu.tsx:185:32 app/components/MainMenu.tsx:186:20
+#: app/components/MainMenu.tsx:190:32 app/components/MainMenu.tsx:191:20
 msgid "To events list"
 msgstr "이벤트 목록"
 
@@ -1718,11 +1781,11 @@ msgstr "리치 상대: "
 msgid "To open hands: "
 msgstr "비멘젠 상대: "
 
-#: app/components/MainMenu.tsx:329:33 app/components/MainMenu.tsx:330:20
+#: app/components/MainMenu.tsx:334:33 app/components/MainMenu.tsx:335:20
 msgid "Toggle color scheme"
 msgstr "다크모드 전환"
 
-#: app/components/MainMenu.tsx:318:33 app/components/MainMenu.tsx:319:20
+#: app/components/MainMenu.tsx:323:33 app/components/MainMenu.tsx:324:20
 msgid "Toggle dimmed colors"
 msgstr "저채도모드 전환"
 
@@ -1730,6 +1793,7 @@ msgstr "저채도모드 전환"
 msgid "Toitoi"
 msgstr "또이또이"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:21:16
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:93:16
 msgid "Tonpuusen"
 msgstr "동풍전"
@@ -1747,11 +1811,11 @@ msgstr "총 실점: "
 msgid "Total: %1 / Still playing: %2 / Finished: %3"
 msgstr "전체: %1 / 진행 중: %2 / 종료: %3"
 
-#: app/components/EventTypeIcon.tsx:54:18
+#: app/components/EventTypeIcon.tsx:56:18
 msgid "Tournament"
 msgstr "대회"
 
-#: app/pages/EventRulesOverview/TabsList.tsx:60:12
+#: app/pages/EventRulesOverview/TabsList.tsx:66:12
 msgid "Tournament settings"
 msgstr "대회 설정"
 
@@ -1771,6 +1835,10 @@ msgstr "쯔모: %1"
 msgid "Tsuuiisou"
 msgstr "자일색"
 
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:75:16
+msgid "Turn duration"
+msgstr ""
+
 #: app/pages/EventRulesOverview/UmaSelect.tsx:55:20
 msgid "Uma bonus for 1st place"
 msgstr "1위 우마 보너스"
@@ -1786,6 +1854,10 @@ msgstr "3위 우마 벌부"
 #: app/pages/EventRulesOverview/UmaSelect.tsx:74:22
 msgid "Uma penalty for 4th place"
 msgstr "4위 우마 벌부"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx:70:22
+msgid "Use one red five in each suit."
+msgstr ""
 
 #: app/pages/EventRulesOverview/RulesetSettings.tsx:273:22
 msgid "Use yakitori rule"
@@ -1902,7 +1974,7 @@ msgstr "허용 역"
 msgid "Yaku collected over all time"
 msgstr "역 완성 횟수"
 
-#: app/pages/EventRulesOverview/TabsList.tsx:77:10
+#: app/pages/EventRulesOverview/TabsList.tsx:89:12
 msgid "Yaku settings"
 msgstr "역 설정"
 

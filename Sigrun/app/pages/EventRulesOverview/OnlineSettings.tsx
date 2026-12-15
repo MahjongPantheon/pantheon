@@ -1,3 +1,4 @@
+import { usePantheonAddon } from '../../hooks/pantheonAddon';
 /*  Sigrun: rating tables and statistics frontend
  *  Copyright (C) 2023  o.klimenko aka ctizen
  *
@@ -15,6 +16,8 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { PantheonSettings } from './PantheonSettings';
+import { isPantheonEvent } from '../../../../Common/onlineRules';
 import * as React from 'react';
 import { Checkbox, NumberInput, Text, TextInput } from '@mantine/core';
 import {
@@ -35,6 +38,9 @@ type OnlineSettingsProps = {
 };
 
 export const OnlineSettings: React.FC<OnlineSettingsProps> = ({ config, event, i18n }) => {
+  const addonEnabled = usePantheonAddon();
+  if (addonEnabled && isPantheonEvent(event))
+    return <PantheonSettings config={config} i18n={i18n} />;
   return (
     <>
       <Text>
@@ -53,7 +59,9 @@ export const OnlineSettings: React.FC<OnlineSettingsProps> = ({ config, event, i
               ? 'MahjongSoul'
               : event.platformId === PlatformType.PLATFORM_TYPE_RONIN
                 ? 'Ronin'
-                : i18n._t('Not selected')
+                : addonEnabled && event.platformId === PlatformType.PLATFORM_TYPE_PANTHEON
+                  ? 'Pantheon (Skadi)'
+                  : i18n._t('Not selected')
         }
       />
       <Checkbox readOnly label={i18n._t('Team tournament')} checked={config.isTeam} />

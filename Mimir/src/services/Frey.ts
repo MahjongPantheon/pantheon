@@ -2,6 +2,11 @@ import { ClientConfiguration } from 'twirpscript';
 import { ConfigService } from './Config.js';
 import { MetaService } from './Meta.js';
 import {
+  ClaimGamingAccounts,
+  GetTournamentBotPlayers,
+  RecordGamingCoins,
+  type GamingAccountsClaimPayload,
+  type RecordOnlineSessionPayload,
   AccessAddRuleForPersonPayload,
   AccessAddRuleForPersonResponse,
   AccessDeleteRuleForPersonPayload,
@@ -75,6 +80,7 @@ import {
 import { GenericSuccessResponse } from 'tsclients/proto/atoms.pb.js';
 
 export class FreyService {
+  private readonly gamingConfig: ClientConfiguration;
   protected _config: ClientConfiguration;
 
   constructor(config: ConfigService, meta: MetaService) {
@@ -112,6 +118,28 @@ export class FreyService {
       }
       return resp;
     };
+    this.gamingConfig = {
+      ...this._config,
+      rpcTransport: (url, options) =>
+        fetch(url, {
+          ...options,
+          body: options.body instanceof Uint8Array ? new Uint8Array(options.body) : options.body,
+          headers: { ...options.headers, 'X-Internal-Query-Secret': config.internalQuerySecret },
+          signal: AbortSignal.timeout(10000),
+        }),
+    };
+  }
+
+  ClaimGamingAccounts(payload: GamingAccountsClaimPayload) {
+    return ClaimGamingAccounts(payload, this.gamingConfig);
+  }
+
+  GetTournamentBotPlayers() {
+    return GetTournamentBotPlayers({}, this.gamingConfig);
+  }
+
+  RecordGamingCoins(payload: RecordOnlineSessionPayload) {
+    return RecordGamingCoins(payload, this.gamingConfig);
   }
 
   RequestRegistration(

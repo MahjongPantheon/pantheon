@@ -1,7 +1,114 @@
 import * as protoscript from "protoscript";
 import { JSONrequest, PBrequest } from "twirpscript";
 export { MIN_SUPPORTED_VERSION_0_0_56 } from "twirpscript";
+import * as protoFrey from "./frey.pb";
 import * as protoAtoms from "./atoms.pb";
+export async function AddPantheonTournamentBots(genericEventPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/AddPantheonTournamentBots",
+    protoAtoms.GenericEventPayload.encode(genericEventPayload),
+    config
+  );
+  return protoAtoms.GenericSuccessResponse.decode(response);
+}
+export async function ListPantheonTournaments(onlineAccountPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/ListPantheonTournaments",
+    protoFrey.OnlineAccountPayload.encode(onlineAccountPayload),
+    config
+  );
+  return PantheonTournamentsResponse.decode(response);
+}
+export async function GetPantheonTournamentLobby(pantheonTournamentPlayerPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/GetPantheonTournamentLobby",
+    PantheonTournamentPlayerPayload.encode(pantheonTournamentPlayerPayload),
+    config
+  );
+  return PantheonTournamentState.decode(response);
+}
+export async function SetPantheonTournamentReady(pantheonTournamentPlayerPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/SetPantheonTournamentReady",
+    PantheonTournamentPlayerPayload.encode(pantheonTournamentPlayerPayload),
+    config
+  );
+  return PantheonTournamentState.decode(response);
+}
+export async function UnsetPantheonTournamentReady(pantheonTournamentPlayerPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/UnsetPantheonTournamentReady",
+    PantheonTournamentPlayerPayload.encode(pantheonTournamentPlayerPayload),
+    config
+  );
+  return PantheonTournamentState.decode(response);
+}
+export async function AdvancePantheonTournament(pantheonTournamentAdvancePayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/AdvancePantheonTournament",
+    PantheonTournamentAdvancePayload.encode(pantheonTournamentAdvancePayload),
+    config
+  );
+  return PantheonTournamentState.decode(response);
+}
+export async function ReportPantheonTournamentDisconnect(pantheonTournamentDisconnectPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/ReportPantheonTournamentDisconnect",
+    PantheonTournamentDisconnectPayload.encode(
+      pantheonTournamentDisconnectPayload
+    ),
+    config
+  );
+  return protoAtoms.GenericSuccessResponse.decode(response);
+}
+export async function GetGamingRatings(getOnlineRatingsPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/GetGamingRatings",
+    protoFrey.GetOnlineRatingsPayload.encode(getOnlineRatingsPayload),
+    config
+  );
+  return protoFrey.GetOnlineRatingsResponse.decode(response);
+}
+export async function GetGamingProfile(onlineAccountPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/GetGamingProfile",
+    protoFrey.OnlineAccountPayload.encode(onlineAccountPayload),
+    config
+  );
+  return GamingProfile.decode(response);
+}
+export async function RecordGamingSession(recordOnlineSessionPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/RecordGamingSession",
+    protoFrey.RecordOnlineSessionPayload.encode(recordOnlineSessionPayload),
+    config
+  );
+  return protoFrey.RecordOnlineSessionResponse.decode(response);
+}
+export async function GetPantheonEventConfig(pantheonEventConfigPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/GetPantheonEventConfig",
+    PantheonEventConfigPayload.encode(pantheonEventConfigPayload),
+    config
+  );
+  return PantheonEventConfigResponse.decode(response);
+}
+export async function RecordPantheonSession(pantheonSessionPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/RecordPantheonSession",
+    PantheonSessionPayload.encode(pantheonSessionPayload),
+    config
+  );
+  return protoAtoms.GenericSessionPayload.decode(response);
+}
+export async function GetPantheonSessionHistory(genericSessionPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/GetPantheonSessionHistory",
+    protoAtoms.GenericSessionPayload.encode(genericSessionPayload),
+    config
+  );
+  return PantheonSessionHistoryResponse.decode(response);
+}
 export async function GetRulesets(eventsGetRulesetsPayload, config) {
   const response = await PBrequest(
     "/common.Mimir/GetRulesets",
@@ -599,6 +706,114 @@ export async function GetCurrentStateForPlayer(getCurrentStatePayload, config) {
     config
   );
   return GetCurrentStateResponse.decode(response);
+}
+export async function AddPantheonTournamentBotsJSON(genericEventPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/AddPantheonTournamentBots",
+    protoAtoms.GenericEventPayloadJSON.encode(genericEventPayload),
+    config
+  );
+  return protoAtoms.GenericSuccessResponseJSON.decode(response);
+}
+export async function ListPantheonTournamentsJSON(onlineAccountPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/ListPantheonTournaments",
+    protoFrey.OnlineAccountPayloadJSON.encode(onlineAccountPayload),
+    config
+  );
+  return PantheonTournamentsResponseJSON.decode(response);
+}
+export async function GetPantheonTournamentLobbyJSON(pantheonTournamentPlayerPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/GetPantheonTournamentLobby",
+    PantheonTournamentPlayerPayloadJSON.encode(pantheonTournamentPlayerPayload),
+    config
+  );
+  return PantheonTournamentStateJSON.decode(response);
+}
+export async function SetPantheonTournamentReadyJSON(pantheonTournamentPlayerPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/SetPantheonTournamentReady",
+    PantheonTournamentPlayerPayloadJSON.encode(pantheonTournamentPlayerPayload),
+    config
+  );
+  return PantheonTournamentStateJSON.decode(response);
+}
+export async function UnsetPantheonTournamentReadyJSON(pantheonTournamentPlayerPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/UnsetPantheonTournamentReady",
+    PantheonTournamentPlayerPayloadJSON.encode(pantheonTournamentPlayerPayload),
+    config
+  );
+  return PantheonTournamentStateJSON.decode(response);
+}
+export async function AdvancePantheonTournamentJSON(pantheonTournamentAdvancePayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/AdvancePantheonTournament",
+    PantheonTournamentAdvancePayloadJSON.encode(
+      pantheonTournamentAdvancePayload
+    ),
+    config
+  );
+  return PantheonTournamentStateJSON.decode(response);
+}
+export async function ReportPantheonTournamentDisconnectJSON(pantheonTournamentDisconnectPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/ReportPantheonTournamentDisconnect",
+    PantheonTournamentDisconnectPayloadJSON.encode(
+      pantheonTournamentDisconnectPayload
+    ),
+    config
+  );
+  return protoAtoms.GenericSuccessResponseJSON.decode(response);
+}
+export async function GetGamingRatingsJSON(getOnlineRatingsPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/GetGamingRatings",
+    protoFrey.GetOnlineRatingsPayloadJSON.encode(getOnlineRatingsPayload),
+    config
+  );
+  return protoFrey.GetOnlineRatingsResponseJSON.decode(response);
+}
+export async function GetGamingProfileJSON(onlineAccountPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/GetGamingProfile",
+    protoFrey.OnlineAccountPayloadJSON.encode(onlineAccountPayload),
+    config
+  );
+  return GamingProfileJSON.decode(response);
+}
+export async function RecordGamingSessionJSON(recordOnlineSessionPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/RecordGamingSession",
+    protoFrey.RecordOnlineSessionPayloadJSON.encode(recordOnlineSessionPayload),
+    config
+  );
+  return protoFrey.RecordOnlineSessionResponseJSON.decode(response);
+}
+export async function GetPantheonEventConfigJSON(pantheonEventConfigPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/GetPantheonEventConfig",
+    PantheonEventConfigPayloadJSON.encode(pantheonEventConfigPayload),
+    config
+  );
+  return PantheonEventConfigResponseJSON.decode(response);
+}
+export async function RecordPantheonSessionJSON(pantheonSessionPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/RecordPantheonSession",
+    PantheonSessionPayloadJSON.encode(pantheonSessionPayload),
+    config
+  );
+  return protoAtoms.GenericSessionPayloadJSON.decode(response);
+}
+export async function GetPantheonSessionHistoryJSON(genericSessionPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/GetPantheonSessionHistory",
+    protoAtoms.GenericSessionPayloadJSON.encode(genericSessionPayload),
+    config
+  );
+  return PantheonSessionHistoryResponseJSON.decode(response);
 }
 export async function GetRulesetsJSON(eventsGetRulesetsPayload, config) {
   const response = await JSONrequest(
@@ -1214,6 +1429,159 @@ export function createMimir(service) {
   return {
     name: "common.Mimir",
     methods: {
+      AddPantheonTournamentBots: {
+        name: "AddPantheonTournamentBots",
+        handler: service.AddPantheonTournamentBots,
+        input: {
+          protobuf: protoAtoms.GenericEventPayload,
+          json: protoAtoms.GenericEventPayloadJSON
+        },
+        output: {
+          protobuf: protoAtoms.GenericSuccessResponse,
+          json: protoAtoms.GenericSuccessResponseJSON
+        }
+      },
+      ListPantheonTournaments: {
+        name: "ListPantheonTournaments",
+        handler: service.ListPantheonTournaments,
+        input: {
+          protobuf: protoFrey.OnlineAccountPayload,
+          json: protoFrey.OnlineAccountPayloadJSON
+        },
+        output: {
+          protobuf: PantheonTournamentsResponse,
+          json: PantheonTournamentsResponseJSON
+        }
+      },
+      GetPantheonTournamentLobby: {
+        name: "GetPantheonTournamentLobby",
+        handler: service.GetPantheonTournamentLobby,
+        input: {
+          protobuf: PantheonTournamentPlayerPayload,
+          json: PantheonTournamentPlayerPayloadJSON
+        },
+        output: {
+          protobuf: PantheonTournamentState,
+          json: PantheonTournamentStateJSON
+        }
+      },
+      SetPantheonTournamentReady: {
+        name: "SetPantheonTournamentReady",
+        handler: service.SetPantheonTournamentReady,
+        input: {
+          protobuf: PantheonTournamentPlayerPayload,
+          json: PantheonTournamentPlayerPayloadJSON
+        },
+        output: {
+          protobuf: PantheonTournamentState,
+          json: PantheonTournamentStateJSON
+        }
+      },
+      UnsetPantheonTournamentReady: {
+        name: "UnsetPantheonTournamentReady",
+        handler: service.UnsetPantheonTournamentReady,
+        input: {
+          protobuf: PantheonTournamentPlayerPayload,
+          json: PantheonTournamentPlayerPayloadJSON
+        },
+        output: {
+          protobuf: PantheonTournamentState,
+          json: PantheonTournamentStateJSON
+        }
+      },
+      AdvancePantheonTournament: {
+        name: "AdvancePantheonTournament",
+        handler: service.AdvancePantheonTournament,
+        input: {
+          protobuf: PantheonTournamentAdvancePayload,
+          json: PantheonTournamentAdvancePayloadJSON
+        },
+        output: {
+          protobuf: PantheonTournamentState,
+          json: PantheonTournamentStateJSON
+        }
+      },
+      ReportPantheonTournamentDisconnect: {
+        name: "ReportPantheonTournamentDisconnect",
+        handler: service.ReportPantheonTournamentDisconnect,
+        input: {
+          protobuf: PantheonTournamentDisconnectPayload,
+          json: PantheonTournamentDisconnectPayloadJSON
+        },
+        output: {
+          protobuf: protoAtoms.GenericSuccessResponse,
+          json: protoAtoms.GenericSuccessResponseJSON
+        }
+      },
+      GetGamingRatings: {
+        name: "GetGamingRatings",
+        handler: service.GetGamingRatings,
+        input: {
+          protobuf: protoFrey.GetOnlineRatingsPayload,
+          json: protoFrey.GetOnlineRatingsPayloadJSON
+        },
+        output: {
+          protobuf: protoFrey.GetOnlineRatingsResponse,
+          json: protoFrey.GetOnlineRatingsResponseJSON
+        }
+      },
+      GetGamingProfile: {
+        name: "GetGamingProfile",
+        handler: service.GetGamingProfile,
+        input: {
+          protobuf: protoFrey.OnlineAccountPayload,
+          json: protoFrey.OnlineAccountPayloadJSON
+        },
+        output: { protobuf: GamingProfile, json: GamingProfileJSON }
+      },
+      RecordGamingSession: {
+        name: "RecordGamingSession",
+        handler: service.RecordGamingSession,
+        input: {
+          protobuf: protoFrey.RecordOnlineSessionPayload,
+          json: protoFrey.RecordOnlineSessionPayloadJSON
+        },
+        output: {
+          protobuf: protoFrey.RecordOnlineSessionResponse,
+          json: protoFrey.RecordOnlineSessionResponseJSON
+        }
+      },
+      GetPantheonEventConfig: {
+        name: "GetPantheonEventConfig",
+        handler: service.GetPantheonEventConfig,
+        input: {
+          protobuf: PantheonEventConfigPayload,
+          json: PantheonEventConfigPayloadJSON
+        },
+        output: {
+          protobuf: PantheonEventConfigResponse,
+          json: PantheonEventConfigResponseJSON
+        }
+      },
+      RecordPantheonSession: {
+        name: "RecordPantheonSession",
+        handler: service.RecordPantheonSession,
+        input: {
+          protobuf: PantheonSessionPayload,
+          json: PantheonSessionPayloadJSON
+        },
+        output: {
+          protobuf: protoAtoms.GenericSessionPayload,
+          json: protoAtoms.GenericSessionPayloadJSON
+        }
+      },
+      GetPantheonSessionHistory: {
+        name: "GetPantheonSessionHistory",
+        handler: service.GetPantheonSessionHistory,
+        input: {
+          protobuf: protoAtoms.GenericSessionPayload,
+          json: protoAtoms.GenericSessionPayloadJSON
+        },
+        output: {
+          protobuf: PantheonSessionHistoryResponse,
+          json: PantheonSessionHistoryResponseJSON
+        }
+      },
       GetRulesets: {
         name: "GetRulesets",
         handler: service.GetRulesets,
@@ -2078,6 +2446,873 @@ export function createMimir(service) {
     }
   };
 }
+export const GamingPlacement = {
+  /**
+   * Serializes GamingPlacement to protobuf.
+   */
+  encode: function(msg) {
+    return GamingPlacement._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes GamingPlacement from protobuf.
+   */
+  decode: function(bytes) {
+    return GamingPlacement._readMessage(
+      GamingPlacement.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes GamingPlacement with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      matchId: "",
+      number: 0,
+      place: 0,
+      score: 0,
+      finishedAt: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.matchId) {
+      writer.writeString(1, msg.matchId);
+    }
+    if (msg.number) {
+      writer.writeInt32(2, msg.number);
+    }
+    if (msg.place) {
+      writer.writeInt32(3, msg.place);
+    }
+    if (msg.score) {
+      writer.writeInt32(4, msg.score);
+    }
+    if (msg.finishedAt) {
+      writer.writeString(5, msg.finishedAt);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.matchId = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.number = reader.readInt32();
+          break;
+        }
+        case 3: {
+          msg.place = reader.readInt32();
+          break;
+        }
+        case 4: {
+          msg.score = reader.readInt32();
+          break;
+        }
+        case 5: {
+          msg.finishedAt = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const GamingAchievement = {
+  /**
+   * Serializes GamingAchievement to protobuf.
+   */
+  encode: function(msg) {
+    return GamingAchievement._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes GamingAchievement from protobuf.
+   */
+  decode: function(bytes) {
+    return GamingAchievement._readMessage(
+      GamingAchievement.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes GamingAchievement with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      id: "",
+      title: "",
+      category: "",
+      progress: 0,
+      target: 0,
+      unlockedAt: void 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.id) {
+      writer.writeString(1, msg.id);
+    }
+    if (msg.title) {
+      writer.writeString(2, msg.title);
+    }
+    if (msg.category) {
+      writer.writeString(3, msg.category);
+    }
+    if (msg.progress) {
+      writer.writeInt32(4, msg.progress);
+    }
+    if (msg.target) {
+      writer.writeInt32(5, msg.target);
+    }
+    if (msg.unlockedAt != void 0) {
+      writer.writeString(6, msg.unlockedAt);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.id = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.title = reader.readString();
+          break;
+        }
+        case 3: {
+          msg.category = reader.readString();
+          break;
+        }
+        case 4: {
+          msg.progress = reader.readInt32();
+          break;
+        }
+        case 5: {
+          msg.target = reader.readInt32();
+          break;
+        }
+        case 6: {
+          msg.unlockedAt = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const GamingProfile = {
+  /**
+   * Serializes GamingProfile to protobuf.
+   */
+  encode: function(msg) {
+    return GamingProfile._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes GamingProfile from protobuf.
+   */
+  decode: function(bytes) {
+    return GamingProfile._readMessage(
+      GamingProfile.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes GamingProfile with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      rating: protoFrey.OnlineRating.initialize(),
+      rankMin: 0,
+      rankMax: void 0,
+      matches: 0,
+      placements: [],
+      bestHand: void 0,
+      riichiWins: 0,
+      openWins: 0,
+      damatenWins: 0,
+      places: [],
+      windWins: [],
+      achievements: [],
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.rating) {
+      writer.writeMessage(1, msg.rating, protoFrey.OnlineRating._writeMessage);
+    }
+    if (msg.rankMin) {
+      writer.writeDouble(2, msg.rankMin);
+    }
+    if (msg.rankMax != void 0) {
+      writer.writeDouble(3, msg.rankMax);
+    }
+    if (msg.matches) {
+      writer.writeInt32(4, msg.matches);
+    }
+    if (msg.placements?.length) {
+      writer.writeRepeatedMessage(
+        5,
+        msg.placements,
+        GamingPlacement._writeMessage
+      );
+    }
+    if (msg.bestHand != void 0) {
+      writer.writeString(6, msg.bestHand);
+    }
+    if (msg.riichiWins) {
+      writer.writeInt32(7, msg.riichiWins);
+    }
+    if (msg.openWins) {
+      writer.writeInt32(8, msg.openWins);
+    }
+    if (msg.damatenWins) {
+      writer.writeInt32(9, msg.damatenWins);
+    }
+    if (msg.places?.length) {
+      writer.writePackedInt32(10, msg.places);
+    }
+    if (msg.windWins?.length) {
+      writer.writePackedInt32(11, msg.windWins);
+    }
+    if (msg.achievements?.length) {
+      writer.writeRepeatedMessage(
+        12,
+        msg.achievements,
+        GamingAchievement._writeMessage
+      );
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          reader.readMessage(msg.rating, protoFrey.OnlineRating._readMessage);
+          break;
+        }
+        case 2: {
+          msg.rankMin = reader.readDouble();
+          break;
+        }
+        case 3: {
+          msg.rankMax = reader.readDouble();
+          break;
+        }
+        case 4: {
+          msg.matches = reader.readInt32();
+          break;
+        }
+        case 5: {
+          const m = GamingPlacement.initialize();
+          reader.readMessage(m, GamingPlacement._readMessage);
+          msg.placements.push(m);
+          break;
+        }
+        case 6: {
+          msg.bestHand = reader.readString();
+          break;
+        }
+        case 7: {
+          msg.riichiWins = reader.readInt32();
+          break;
+        }
+        case 8: {
+          msg.openWins = reader.readInt32();
+          break;
+        }
+        case 9: {
+          msg.damatenWins = reader.readInt32();
+          break;
+        }
+        case 10: {
+          if (reader.isDelimited()) {
+            msg.places.push(...reader.readPackedInt32());
+          } else {
+            msg.places.push(reader.readInt32());
+          }
+          break;
+        }
+        case 11: {
+          if (reader.isDelimited()) {
+            msg.windWins.push(...reader.readPackedInt32());
+          } else {
+            msg.windWins.push(reader.readInt32());
+          }
+          break;
+        }
+        case 12: {
+          const m = GamingAchievement.initialize();
+          reader.readMessage(m, GamingAchievement._readMessage);
+          msg.achievements.push(m);
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const PantheonEventConfigPayload = {
+  /**
+   * Serializes PantheonEventConfigPayload to protobuf.
+   */
+  encode: function(msg) {
+    return PantheonEventConfigPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes PantheonEventConfigPayload from protobuf.
+   */
+  decode: function(bytes) {
+    return PantheonEventConfigPayload._readMessage(
+      PantheonEventConfigPayload.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes PantheonEventConfigPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      playerIds: [],
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.eventId) {
+      writer.writeInt32(1, msg.eventId);
+    }
+    if (msg.playerIds?.length) {
+      writer.writePackedInt32(2, msg.playerIds);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.eventId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          if (reader.isDelimited()) {
+            msg.playerIds.push(...reader.readPackedInt32());
+          } else {
+            msg.playerIds.push(reader.readInt32());
+          }
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const PantheonEventConfigResponse = {
+  /**
+   * Serializes PantheonEventConfigResponse to protobuf.
+   */
+  encode: function(msg) {
+    return PantheonEventConfigResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes PantheonEventConfigResponse from protobuf.
+   */
+  decode: function(bytes) {
+    return PantheonEventConfigResponse._readMessage(
+      PantheonEventConfigResponse.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes PantheonEventConfigResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      ruleset: protoAtoms.RulesetConfig.initialize(),
+      spectatorDelaySeconds: void 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.ruleset) {
+      writer.writeMessage(
+        1,
+        msg.ruleset,
+        protoAtoms.RulesetConfig._writeMessage
+      );
+    }
+    if (msg.spectatorDelaySeconds != void 0) {
+      writer.writeInt32(2, msg.spectatorDelaySeconds);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          reader.readMessage(
+            msg.ruleset,
+            protoAtoms.RulesetConfig._readMessage
+          );
+          break;
+        }
+        case 2: {
+          msg.spectatorDelaySeconds = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const PantheonSessionRound = {
+  /**
+   * Serializes PantheonSessionRound to protobuf.
+   */
+  encode: function(msg) {
+    return PantheonSessionRound._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes PantheonSessionRound from protobuf.
+   */
+  decode: function(bytes) {
+    return PantheonSessionRound._readMessage(
+      PantheonSessionRound.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes PantheonSessionRound with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      outcome: protoAtoms.Round.initialize(),
+      scoresBefore: {},
+      scoresAfter: {},
+      riichiBefore: 0,
+      riichiAfter: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.outcome) {
+      writer.writeMessage(1, msg.outcome, protoAtoms.Round._writeMessage);
+    }
+    if (msg.scoresBefore) {
+      writer.writeRepeatedMessage(
+        2,
+        Object.entries(msg.scoresBefore).map(([key, value]) => ({
+          key,
+          value
+        })),
+        PantheonSessionRound.ScoresBefore._writeMessage
+      );
+    }
+    if (msg.scoresAfter) {
+      writer.writeRepeatedMessage(
+        3,
+        Object.entries(msg.scoresAfter).map(([key, value]) => ({
+          key,
+          value
+        })),
+        PantheonSessionRound.ScoresAfter._writeMessage
+      );
+    }
+    if (msg.riichiBefore) {
+      writer.writeInt32(4, msg.riichiBefore);
+    }
+    if (msg.riichiAfter) {
+      writer.writeInt32(5, msg.riichiAfter);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          reader.readMessage(msg.outcome, protoAtoms.Round._readMessage);
+          break;
+        }
+        case 2: {
+          const map = {};
+          reader.readMessage(
+            map,
+            PantheonSessionRound.ScoresBefore._readMessage
+          );
+          msg.scoresBefore[map.key.toString()] = map.value;
+          break;
+        }
+        case 3: {
+          const map = {};
+          reader.readMessage(
+            map,
+            PantheonSessionRound.ScoresAfter._readMessage
+          );
+          msg.scoresAfter[map.key.toString()] = map.value;
+          break;
+        }
+        case 4: {
+          msg.riichiBefore = reader.readInt32();
+          break;
+        }
+        case 5: {
+          msg.riichiAfter = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+  ScoresBefore: {
+    /**
+     * @private
+     */
+    _writeMessage: function(msg, writer) {
+      if (msg.key) {
+        writer.writeInt32(1, msg.key);
+      }
+      if (msg.value) {
+        writer.writeInt32(2, msg.value);
+      }
+      return writer;
+    },
+    /**
+     * @private
+     */
+    _readMessage: function(msg, reader) {
+      while (reader.nextField()) {
+        const field = reader.getFieldNumber();
+        switch (field) {
+          case 1: {
+            msg.key = reader.readInt32();
+            break;
+          }
+          case 2: {
+            msg.value = reader.readInt32();
+            break;
+          }
+          default: {
+            reader.skipField();
+            break;
+          }
+        }
+      }
+      return msg;
+    }
+  },
+  ScoresAfter: {
+    /**
+     * @private
+     */
+    _writeMessage: function(msg, writer) {
+      if (msg.key) {
+        writer.writeInt32(1, msg.key);
+      }
+      if (msg.value) {
+        writer.writeInt32(2, msg.value);
+      }
+      return writer;
+    },
+    /**
+     * @private
+     */
+    _readMessage: function(msg, reader) {
+      while (reader.nextField()) {
+        const field = reader.getFieldNumber();
+        switch (field) {
+          case 1: {
+            msg.key = reader.readInt32();
+            break;
+          }
+          case 2: {
+            msg.value = reader.readInt32();
+            break;
+          }
+          default: {
+            reader.skipField();
+            break;
+          }
+        }
+      }
+      return msg;
+    }
+  }
+};
+export const PantheonSessionPayload = {
+  /**
+   * Serializes PantheonSessionPayload to protobuf.
+   */
+  encode: function(msg) {
+    return PantheonSessionPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes PantheonSessionPayload from protobuf.
+   */
+  decode: function(bytes) {
+    return PantheonSessionPayload._readMessage(
+      PantheonSessionPayload.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes PantheonSessionPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      matchId: "",
+      playerIds: [],
+      rounds: [],
+      history: "",
+      startedAt: "",
+      finishedAt: "",
+      startingPoints: 0,
+      replayLink: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.eventId) {
+      writer.writeInt32(1, msg.eventId);
+    }
+    if (msg.matchId) {
+      writer.writeString(2, msg.matchId);
+    }
+    if (msg.playerIds?.length) {
+      writer.writePackedInt32(3, msg.playerIds);
+    }
+    if (msg.rounds?.length) {
+      writer.writeRepeatedMessage(
+        4,
+        msg.rounds,
+        PantheonSessionRound._writeMessage
+      );
+    }
+    if (msg.history) {
+      writer.writeString(5, msg.history);
+    }
+    if (msg.startedAt) {
+      writer.writeString(6, msg.startedAt);
+    }
+    if (msg.finishedAt) {
+      writer.writeString(7, msg.finishedAt);
+    }
+    if (msg.startingPoints) {
+      writer.writeInt32(8, msg.startingPoints);
+    }
+    if (msg.replayLink) {
+      writer.writeString(9, msg.replayLink);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.eventId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.matchId = reader.readString();
+          break;
+        }
+        case 3: {
+          if (reader.isDelimited()) {
+            msg.playerIds.push(...reader.readPackedInt32());
+          } else {
+            msg.playerIds.push(reader.readInt32());
+          }
+          break;
+        }
+        case 4: {
+          const m = PantheonSessionRound.initialize();
+          reader.readMessage(m, PantheonSessionRound._readMessage);
+          msg.rounds.push(m);
+          break;
+        }
+        case 5: {
+          msg.history = reader.readString();
+          break;
+        }
+        case 6: {
+          msg.startedAt = reader.readString();
+          break;
+        }
+        case 7: {
+          msg.finishedAt = reader.readString();
+          break;
+        }
+        case 8: {
+          msg.startingPoints = reader.readInt32();
+          break;
+        }
+        case 9: {
+          msg.replayLink = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const PantheonSessionHistoryResponse = {
+  /**
+   * Serializes PantheonSessionHistoryResponse to protobuf.
+   */
+  encode: function(msg) {
+    return PantheonSessionHistoryResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes PantheonSessionHistoryResponse from protobuf.
+   */
+  decode: function(bytes) {
+    return PantheonSessionHistoryResponse._readMessage(
+      PantheonSessionHistoryResponse.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes PantheonSessionHistoryResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      history: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.history) {
+      writer.writeString(1, msg.history);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.history = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
 export const EventsGetRulesetsPayload = {
   /**
    * Serializes EventsGetRulesetsPayload to protobuf.
@@ -8120,6 +9355,1370 @@ export const ChomboResponse = {
     return msg;
   }
 };
+export const PantheonTournamentTable = {
+  /**
+   * Serializes PantheonTournamentTable to protobuf.
+   */
+  encode: function(msg) {
+    return PantheonTournamentTable._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes PantheonTournamentTable from protobuf.
+   */
+  decode: function(bytes) {
+    return PantheonTournamentTable._readMessage(
+      PantheonTournamentTable.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes PantheonTournamentTable with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      sessionId: 0,
+      tableIndex: 0,
+      matchId: "",
+      playerIds: [],
+      botPlayerIds: [],
+      finished: void 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.sessionId) {
+      writer.writeInt32(1, msg.sessionId);
+    }
+    if (msg.tableIndex) {
+      writer.writeInt32(2, msg.tableIndex);
+    }
+    if (msg.matchId) {
+      writer.writeString(3, msg.matchId);
+    }
+    if (msg.playerIds?.length) {
+      writer.writePackedInt32(4, msg.playerIds);
+    }
+    if (msg.botPlayerIds?.length) {
+      writer.writePackedInt32(5, msg.botPlayerIds);
+    }
+    if (msg.finished != void 0) {
+      writer.writeBool(6, msg.finished);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.sessionId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.tableIndex = reader.readInt32();
+          break;
+        }
+        case 3: {
+          msg.matchId = reader.readString();
+          break;
+        }
+        case 4: {
+          if (reader.isDelimited()) {
+            msg.playerIds.push(...reader.readPackedInt32());
+          } else {
+            msg.playerIds.push(reader.readInt32());
+          }
+          break;
+        }
+        case 5: {
+          if (reader.isDelimited()) {
+            msg.botPlayerIds.push(...reader.readPackedInt32());
+          } else {
+            msg.botPlayerIds.push(reader.readInt32());
+          }
+          break;
+        }
+        case 6: {
+          msg.finished = reader.readBool();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const PantheonTournamentState = {
+  /**
+   * Serializes PantheonTournamentState to protobuf.
+   */
+  encode: function(msg) {
+    return PantheonTournamentState._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes PantheonTournamentState from protobuf.
+   */
+  decode: function(bytes) {
+    return PantheonTournamentState._readMessage(
+      PantheonTournamentState.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes PantheonTournamentState with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      isTournament: false,
+      seatingId: "",
+      phase: "",
+      readyDeadline: 0,
+      tables: [],
+      readyPlayerIds: [],
+      players: [],
+      dispatchOwner: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.eventId) {
+      writer.writeInt32(1, msg.eventId);
+    }
+    if (msg.isTournament) {
+      writer.writeBool(2, msg.isTournament);
+    }
+    if (msg.seatingId) {
+      writer.writeString(3, msg.seatingId);
+    }
+    if (msg.phase) {
+      writer.writeString(4, msg.phase);
+    }
+    if (msg.readyDeadline) {
+      writer.writeDouble(5, msg.readyDeadline);
+    }
+    if (msg.tables?.length) {
+      writer.writeRepeatedMessage(
+        6,
+        msg.tables,
+        PantheonTournamentTable._writeMessage
+      );
+    }
+    if (msg.readyPlayerIds?.length) {
+      writer.writePackedInt32(7, msg.readyPlayerIds);
+    }
+    if (msg.players?.length) {
+      writer.writeRepeatedMessage(
+        8,
+        msg.players,
+        protoAtoms.Player._writeMessage
+      );
+    }
+    if (msg.dispatchOwner) {
+      writer.writeString(9, msg.dispatchOwner);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.eventId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.isTournament = reader.readBool();
+          break;
+        }
+        case 3: {
+          msg.seatingId = reader.readString();
+          break;
+        }
+        case 4: {
+          msg.phase = reader.readString();
+          break;
+        }
+        case 5: {
+          msg.readyDeadline = reader.readDouble();
+          break;
+        }
+        case 6: {
+          const m = PantheonTournamentTable.initialize();
+          reader.readMessage(m, PantheonTournamentTable._readMessage);
+          msg.tables.push(m);
+          break;
+        }
+        case 7: {
+          if (reader.isDelimited()) {
+            msg.readyPlayerIds.push(...reader.readPackedInt32());
+          } else {
+            msg.readyPlayerIds.push(reader.readInt32());
+          }
+          break;
+        }
+        case 8: {
+          const m = protoAtoms.Player.initialize();
+          reader.readMessage(m, protoAtoms.Player._readMessage);
+          msg.players.push(m);
+          break;
+        }
+        case 9: {
+          msg.dispatchOwner = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const PantheonTournamentsResponse = {
+  /**
+   * Serializes PantheonTournamentsResponse to protobuf.
+   */
+  encode: function(msg) {
+    return PantheonTournamentsResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes PantheonTournamentsResponse from protobuf.
+   */
+  decode: function(bytes) {
+    return PantheonTournamentsResponse._readMessage(
+      PantheonTournamentsResponse.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes PantheonTournamentsResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      tournaments: [],
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.tournaments?.length) {
+      writer.writeRepeatedMessage(
+        1,
+        msg.tournaments,
+        PantheonTournamentState._writeMessage
+      );
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          const m = PantheonTournamentState.initialize();
+          reader.readMessage(m, PantheonTournamentState._readMessage);
+          msg.tournaments.push(m);
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const PantheonTournamentPlayerPayload = {
+  /**
+   * Serializes PantheonTournamentPlayerPayload to protobuf.
+   */
+  encode: function(msg) {
+    return PantheonTournamentPlayerPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes PantheonTournamentPlayerPayload from protobuf.
+   */
+  decode: function(bytes) {
+    return PantheonTournamentPlayerPayload._readMessage(
+      PantheonTournamentPlayerPayload.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes PantheonTournamentPlayerPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      playerId: 0,
+      seatingId: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.eventId) {
+      writer.writeInt32(1, msg.eventId);
+    }
+    if (msg.playerId) {
+      writer.writeInt32(2, msg.playerId);
+    }
+    if (msg.seatingId) {
+      writer.writeString(3, msg.seatingId);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.eventId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.playerId = reader.readInt32();
+          break;
+        }
+        case 3: {
+          msg.seatingId = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const PantheonTournamentAdvancePayload = {
+  /**
+   * Serializes PantheonTournamentAdvancePayload to protobuf.
+   */
+  encode: function(msg) {
+    return PantheonTournamentAdvancePayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes PantheonTournamentAdvancePayload from protobuf.
+   */
+  decode: function(bytes) {
+    return PantheonTournamentAdvancePayload._readMessage(
+      PantheonTournamentAdvancePayload.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes PantheonTournamentAdvancePayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      seatingId: "",
+      presentPlayerIds: [],
+      ownerId: "",
+      progress: [],
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.eventId) {
+      writer.writeInt32(1, msg.eventId);
+    }
+    if (msg.seatingId) {
+      writer.writeString(2, msg.seatingId);
+    }
+    if (msg.presentPlayerIds?.length) {
+      writer.writePackedInt32(3, msg.presentPlayerIds);
+    }
+    if (msg.ownerId) {
+      writer.writeString(4, msg.ownerId);
+    }
+    if (msg.progress?.length) {
+      writer.writeRepeatedMessage(
+        5,
+        msg.progress,
+        PantheonTournamentProgress._writeMessage
+      );
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.eventId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.seatingId = reader.readString();
+          break;
+        }
+        case 3: {
+          if (reader.isDelimited()) {
+            msg.presentPlayerIds.push(...reader.readPackedInt32());
+          } else {
+            msg.presentPlayerIds.push(reader.readInt32());
+          }
+          break;
+        }
+        case 4: {
+          msg.ownerId = reader.readString();
+          break;
+        }
+        case 5: {
+          const m = PantheonTournamentProgress.initialize();
+          reader.readMessage(m, PantheonTournamentProgress._readMessage);
+          msg.progress.push(m);
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const PantheonTournamentProgress = {
+  /**
+   * Serializes PantheonTournamentProgress to protobuf.
+   */
+  encode: function(msg) {
+    return PantheonTournamentProgress._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes PantheonTournamentProgress from protobuf.
+   */
+  decode: function(bytes) {
+    return PantheonTournamentProgress._readMessage(
+      PantheonTournamentProgress.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes PantheonTournamentProgress with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      matchId: "",
+      roundIndex: 0,
+      honbaCount: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.matchId) {
+      writer.writeString(1, msg.matchId);
+    }
+    if (msg.roundIndex) {
+      writer.writeInt32(2, msg.roundIndex);
+    }
+    if (msg.honbaCount) {
+      writer.writeInt32(3, msg.honbaCount);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.matchId = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.roundIndex = reader.readInt32();
+          break;
+        }
+        case 3: {
+          msg.honbaCount = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const PantheonTournamentDisconnectPayload = {
+  /**
+   * Serializes PantheonTournamentDisconnectPayload to protobuf.
+   */
+  encode: function(msg) {
+    return PantheonTournamentDisconnectPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes PantheonTournamentDisconnectPayload from protobuf.
+   */
+  decode: function(bytes) {
+    return PantheonTournamentDisconnectPayload._readMessage(
+      PantheonTournamentDisconnectPayload.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes PantheonTournamentDisconnectPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      matchId: "",
+      playerId: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.eventId) {
+      writer.writeInt32(1, msg.eventId);
+    }
+    if (msg.matchId) {
+      writer.writeString(2, msg.matchId);
+    }
+    if (msg.playerId) {
+      writer.writeInt32(3, msg.playerId);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.eventId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.matchId = reader.readString();
+          break;
+        }
+        case 3: {
+          msg.playerId = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const GamingPlacementJSON = {
+  /**
+   * Serializes GamingPlacement to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(GamingPlacementJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes GamingPlacement from JSON.
+   */
+  decode: function(json) {
+    return GamingPlacementJSON._readMessage(
+      GamingPlacementJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes GamingPlacement with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      matchId: "",
+      number: 0,
+      place: 0,
+      score: 0,
+      finishedAt: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.matchId) {
+      json["matchId"] = msg.matchId;
+    }
+    if (msg.number) {
+      json["number"] = msg.number;
+    }
+    if (msg.place) {
+      json["place"] = msg.place;
+    }
+    if (msg.score) {
+      json["score"] = msg.score;
+    }
+    if (msg.finishedAt) {
+      json["finishedAt"] = msg.finishedAt;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _matchId_ = json["matchId"] ?? json["match_id"];
+    if (_matchId_) {
+      msg.matchId = _matchId_;
+    }
+    const _number_ = json["number"];
+    if (_number_) {
+      msg.number = protoscript.parseNumber(_number_);
+    }
+    const _place_ = json["place"];
+    if (_place_) {
+      msg.place = protoscript.parseNumber(_place_);
+    }
+    const _score_ = json["score"];
+    if (_score_) {
+      msg.score = protoscript.parseNumber(_score_);
+    }
+    const _finishedAt_ = json["finishedAt"] ?? json["finished_at"];
+    if (_finishedAt_) {
+      msg.finishedAt = _finishedAt_;
+    }
+    return msg;
+  }
+};
+export const GamingAchievementJSON = {
+  /**
+   * Serializes GamingAchievement to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(GamingAchievementJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes GamingAchievement from JSON.
+   */
+  decode: function(json) {
+    return GamingAchievementJSON._readMessage(
+      GamingAchievementJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes GamingAchievement with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      id: "",
+      title: "",
+      category: "",
+      progress: 0,
+      target: 0,
+      unlockedAt: void 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.id) {
+      json["id"] = msg.id;
+    }
+    if (msg.title) {
+      json["title"] = msg.title;
+    }
+    if (msg.category) {
+      json["category"] = msg.category;
+    }
+    if (msg.progress) {
+      json["progress"] = msg.progress;
+    }
+    if (msg.target) {
+      json["target"] = msg.target;
+    }
+    if (msg.unlockedAt != void 0) {
+      json["unlockedAt"] = msg.unlockedAt;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _id_ = json["id"];
+    if (_id_) {
+      msg.id = _id_;
+    }
+    const _title_ = json["title"];
+    if (_title_) {
+      msg.title = _title_;
+    }
+    const _category_ = json["category"];
+    if (_category_) {
+      msg.category = _category_;
+    }
+    const _progress_ = json["progress"];
+    if (_progress_) {
+      msg.progress = protoscript.parseNumber(_progress_);
+    }
+    const _target_ = json["target"];
+    if (_target_) {
+      msg.target = protoscript.parseNumber(_target_);
+    }
+    const _unlockedAt_ = json["unlockedAt"] ?? json["unlocked_at"];
+    if (_unlockedAt_) {
+      msg.unlockedAt = _unlockedAt_;
+    }
+    return msg;
+  }
+};
+export const GamingProfileJSON = {
+  /**
+   * Serializes GamingProfile to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(GamingProfileJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes GamingProfile from JSON.
+   */
+  decode: function(json) {
+    return GamingProfileJSON._readMessage(
+      GamingProfileJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes GamingProfile with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      rating: protoFrey.OnlineRatingJSON.initialize(),
+      rankMin: 0,
+      rankMax: void 0,
+      matches: 0,
+      placements: [],
+      bestHand: void 0,
+      riichiWins: 0,
+      openWins: 0,
+      damatenWins: 0,
+      places: [],
+      windWins: [],
+      achievements: [],
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.rating) {
+      const _rating_ = protoFrey.OnlineRatingJSON._writeMessage(msg.rating);
+      if (Object.keys(_rating_).length > 0) {
+        json["rating"] = _rating_;
+      }
+    }
+    if (msg.rankMin) {
+      json["rankMin"] = msg.rankMin;
+    }
+    if (msg.rankMax != void 0) {
+      json["rankMax"] = msg.rankMax;
+    }
+    if (msg.matches) {
+      json["matches"] = msg.matches;
+    }
+    if (msg.placements?.length) {
+      json["placements"] = msg.placements.map(
+        GamingPlacementJSON._writeMessage
+      );
+    }
+    if (msg.bestHand != void 0) {
+      json["bestHand"] = msg.bestHand;
+    }
+    if (msg.riichiWins) {
+      json["riichiWins"] = msg.riichiWins;
+    }
+    if (msg.openWins) {
+      json["openWins"] = msg.openWins;
+    }
+    if (msg.damatenWins) {
+      json["damatenWins"] = msg.damatenWins;
+    }
+    if (msg.places?.length) {
+      json["places"] = msg.places;
+    }
+    if (msg.windWins?.length) {
+      json["windWins"] = msg.windWins;
+    }
+    if (msg.achievements?.length) {
+      json["achievements"] = msg.achievements.map(
+        GamingAchievementJSON._writeMessage
+      );
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _rating_ = json["rating"];
+    if (_rating_) {
+      protoFrey.OnlineRatingJSON._readMessage(msg.rating, _rating_);
+    }
+    const _rankMin_ = json["rankMin"] ?? json["rank_min"];
+    if (_rankMin_) {
+      msg.rankMin = protoscript.parseDouble(_rankMin_);
+    }
+    const _rankMax_ = json["rankMax"] ?? json["rank_max"];
+    if (_rankMax_) {
+      msg.rankMax = protoscript.parseDouble(_rankMax_);
+    }
+    const _matches_ = json["matches"];
+    if (_matches_) {
+      msg.matches = protoscript.parseNumber(_matches_);
+    }
+    const _placements_ = json["placements"];
+    if (_placements_) {
+      for (const item of _placements_) {
+        const m = GamingPlacementJSON.initialize();
+        GamingPlacementJSON._readMessage(m, item);
+        msg.placements.push(m);
+      }
+    }
+    const _bestHand_ = json["bestHand"] ?? json["best_hand"];
+    if (_bestHand_) {
+      msg.bestHand = _bestHand_;
+    }
+    const _riichiWins_ = json["riichiWins"] ?? json["riichi_wins"];
+    if (_riichiWins_) {
+      msg.riichiWins = protoscript.parseNumber(_riichiWins_);
+    }
+    const _openWins_ = json["openWins"] ?? json["open_wins"];
+    if (_openWins_) {
+      msg.openWins = protoscript.parseNumber(_openWins_);
+    }
+    const _damatenWins_ = json["damatenWins"] ?? json["damaten_wins"];
+    if (_damatenWins_) {
+      msg.damatenWins = protoscript.parseNumber(_damatenWins_);
+    }
+    const _places_ = json["places"];
+    if (_places_) {
+      msg.places = _places_.map(protoscript.parseNumber);
+    }
+    const _windWins_ = json["windWins"] ?? json["wind_wins"];
+    if (_windWins_) {
+      msg.windWins = _windWins_.map(protoscript.parseNumber);
+    }
+    const _achievements_ = json["achievements"];
+    if (_achievements_) {
+      for (const item of _achievements_) {
+        const m = GamingAchievementJSON.initialize();
+        GamingAchievementJSON._readMessage(m, item);
+        msg.achievements.push(m);
+      }
+    }
+    return msg;
+  }
+};
+export const PantheonEventConfigPayloadJSON = {
+  /**
+   * Serializes PantheonEventConfigPayload to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(PantheonEventConfigPayloadJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes PantheonEventConfigPayload from JSON.
+   */
+  decode: function(json) {
+    return PantheonEventConfigPayloadJSON._readMessage(
+      PantheonEventConfigPayloadJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes PantheonEventConfigPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      playerIds: [],
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.eventId) {
+      json["eventId"] = msg.eventId;
+    }
+    if (msg.playerIds?.length) {
+      json["playerIds"] = msg.playerIds;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _eventId_ = json["eventId"] ?? json["event_id"];
+    if (_eventId_) {
+      msg.eventId = protoscript.parseNumber(_eventId_);
+    }
+    const _playerIds_ = json["playerIds"] ?? json["player_ids"];
+    if (_playerIds_) {
+      msg.playerIds = _playerIds_.map(protoscript.parseNumber);
+    }
+    return msg;
+  }
+};
+export const PantheonEventConfigResponseJSON = {
+  /**
+   * Serializes PantheonEventConfigResponse to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(PantheonEventConfigResponseJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes PantheonEventConfigResponse from JSON.
+   */
+  decode: function(json) {
+    return PantheonEventConfigResponseJSON._readMessage(
+      PantheonEventConfigResponseJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes PantheonEventConfigResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      ruleset: protoAtoms.RulesetConfigJSON.initialize(),
+      spectatorDelaySeconds: void 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.ruleset) {
+      const _ruleset_ = protoAtoms.RulesetConfigJSON._writeMessage(msg.ruleset);
+      if (Object.keys(_ruleset_).length > 0) {
+        json["ruleset"] = _ruleset_;
+      }
+    }
+    if (msg.spectatorDelaySeconds != void 0) {
+      json["spectatorDelaySeconds"] = msg.spectatorDelaySeconds;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _ruleset_ = json["ruleset"];
+    if (_ruleset_) {
+      protoAtoms.RulesetConfigJSON._readMessage(msg.ruleset, _ruleset_);
+    }
+    const _spectatorDelaySeconds_ = json["spectatorDelaySeconds"] ?? json["spectator_delay_seconds"];
+    if (_spectatorDelaySeconds_) {
+      msg.spectatorDelaySeconds = protoscript.parseNumber(
+        _spectatorDelaySeconds_
+      );
+    }
+    return msg;
+  }
+};
+export const PantheonSessionRoundJSON = {
+  /**
+   * Serializes PantheonSessionRound to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(PantheonSessionRoundJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes PantheonSessionRound from JSON.
+   */
+  decode: function(json) {
+    return PantheonSessionRoundJSON._readMessage(
+      PantheonSessionRoundJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes PantheonSessionRound with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      outcome: protoAtoms.RoundJSON.initialize(),
+      scoresBefore: {},
+      scoresAfter: {},
+      riichiBefore: 0,
+      riichiAfter: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.outcome) {
+      const _outcome_ = protoAtoms.RoundJSON._writeMessage(msg.outcome);
+      if (Object.keys(_outcome_).length > 0) {
+        json["outcome"] = _outcome_;
+      }
+    }
+    if (msg.scoresBefore) {
+      const _scoresBefore_ = Object.fromEntries(
+        Object.entries(msg.scoresBefore).map(([key, value]) => ({ key, value })).map(PantheonSessionRoundJSON.ScoresBefore._writeMessage).map(({ key, value }) => [key, value])
+      );
+      if (Object.keys(_scoresBefore_).length > 0) {
+        json["scoresBefore"] = _scoresBefore_;
+      }
+    }
+    if (msg.scoresAfter) {
+      const _scoresAfter_ = Object.fromEntries(
+        Object.entries(msg.scoresAfter).map(([key, value]) => ({ key, value })).map(PantheonSessionRoundJSON.ScoresAfter._writeMessage).map(({ key, value }) => [key, value])
+      );
+      if (Object.keys(_scoresAfter_).length > 0) {
+        json["scoresAfter"] = _scoresAfter_;
+      }
+    }
+    if (msg.riichiBefore) {
+      json["riichiBefore"] = msg.riichiBefore;
+    }
+    if (msg.riichiAfter) {
+      json["riichiAfter"] = msg.riichiAfter;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _outcome_ = json["outcome"];
+    if (_outcome_) {
+      protoAtoms.RoundJSON._readMessage(msg.outcome, _outcome_);
+    }
+    const _scoresBefore_ = json["scoresBefore"] ?? json["scores_before"];
+    if (_scoresBefore_) {
+      msg.scoresBefore = Object.fromEntries(
+        Object.entries(_scoresBefore_).map(([key, value]) => ({ key, value })).map(PantheonSessionRoundJSON.ScoresBefore._readMessage).map(({ key, value }) => [key, value])
+      );
+    }
+    const _scoresAfter_ = json["scoresAfter"] ?? json["scores_after"];
+    if (_scoresAfter_) {
+      msg.scoresAfter = Object.fromEntries(
+        Object.entries(_scoresAfter_).map(([key, value]) => ({ key, value })).map(PantheonSessionRoundJSON.ScoresAfter._readMessage).map(({ key, value }) => [key, value])
+      );
+    }
+    const _riichiBefore_ = json["riichiBefore"] ?? json["riichi_before"];
+    if (_riichiBefore_) {
+      msg.riichiBefore = protoscript.parseNumber(_riichiBefore_);
+    }
+    const _riichiAfter_ = json["riichiAfter"] ?? json["riichi_after"];
+    if (_riichiAfter_) {
+      msg.riichiAfter = protoscript.parseNumber(_riichiAfter_);
+    }
+    return msg;
+  },
+  ScoresBefore: {
+    /**
+     * @private
+     */
+    _writeMessage: function(msg) {
+      const json = {};
+      if (msg.key) {
+        json["key"] = msg.key;
+      }
+      if (msg.value) {
+        json["value"] = msg.value;
+      }
+      return json;
+    },
+    /**
+     * @private
+     */
+    _readMessage: function(msg, json) {
+      const _key_ = json["key"];
+      if (_key_) {
+        msg.key = protoscript.parseNumber(_key_);
+      }
+      const _value_ = json["value"];
+      if (_value_) {
+        msg.value = protoscript.parseNumber(_value_);
+      }
+      return msg;
+    }
+  },
+  ScoresAfter: {
+    /**
+     * @private
+     */
+    _writeMessage: function(msg) {
+      const json = {};
+      if (msg.key) {
+        json["key"] = msg.key;
+      }
+      if (msg.value) {
+        json["value"] = msg.value;
+      }
+      return json;
+    },
+    /**
+     * @private
+     */
+    _readMessage: function(msg, json) {
+      const _key_ = json["key"];
+      if (_key_) {
+        msg.key = protoscript.parseNumber(_key_);
+      }
+      const _value_ = json["value"];
+      if (_value_) {
+        msg.value = protoscript.parseNumber(_value_);
+      }
+      return msg;
+    }
+  }
+};
+export const PantheonSessionPayloadJSON = {
+  /**
+   * Serializes PantheonSessionPayload to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(PantheonSessionPayloadJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes PantheonSessionPayload from JSON.
+   */
+  decode: function(json) {
+    return PantheonSessionPayloadJSON._readMessage(
+      PantheonSessionPayloadJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes PantheonSessionPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      matchId: "",
+      playerIds: [],
+      rounds: [],
+      history: "",
+      startedAt: "",
+      finishedAt: "",
+      startingPoints: 0,
+      replayLink: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.eventId) {
+      json["eventId"] = msg.eventId;
+    }
+    if (msg.matchId) {
+      json["matchId"] = msg.matchId;
+    }
+    if (msg.playerIds?.length) {
+      json["playerIds"] = msg.playerIds;
+    }
+    if (msg.rounds?.length) {
+      json["rounds"] = msg.rounds.map(PantheonSessionRoundJSON._writeMessage);
+    }
+    if (msg.history) {
+      json["history"] = msg.history;
+    }
+    if (msg.startedAt) {
+      json["startedAt"] = msg.startedAt;
+    }
+    if (msg.finishedAt) {
+      json["finishedAt"] = msg.finishedAt;
+    }
+    if (msg.startingPoints) {
+      json["startingPoints"] = msg.startingPoints;
+    }
+    if (msg.replayLink) {
+      json["replayLink"] = msg.replayLink;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _eventId_ = json["eventId"] ?? json["event_id"];
+    if (_eventId_) {
+      msg.eventId = protoscript.parseNumber(_eventId_);
+    }
+    const _matchId_ = json["matchId"] ?? json["match_id"];
+    if (_matchId_) {
+      msg.matchId = _matchId_;
+    }
+    const _playerIds_ = json["playerIds"] ?? json["player_ids"];
+    if (_playerIds_) {
+      msg.playerIds = _playerIds_.map(protoscript.parseNumber);
+    }
+    const _rounds_ = json["rounds"];
+    if (_rounds_) {
+      for (const item of _rounds_) {
+        const m = PantheonSessionRoundJSON.initialize();
+        PantheonSessionRoundJSON._readMessage(m, item);
+        msg.rounds.push(m);
+      }
+    }
+    const _history_ = json["history"];
+    if (_history_) {
+      msg.history = _history_;
+    }
+    const _startedAt_ = json["startedAt"] ?? json["started_at"];
+    if (_startedAt_) {
+      msg.startedAt = _startedAt_;
+    }
+    const _finishedAt_ = json["finishedAt"] ?? json["finished_at"];
+    if (_finishedAt_) {
+      msg.finishedAt = _finishedAt_;
+    }
+    const _startingPoints_ = json["startingPoints"] ?? json["starting_points"];
+    if (_startingPoints_) {
+      msg.startingPoints = protoscript.parseNumber(_startingPoints_);
+    }
+    const _replayLink_ = json["replayLink"] ?? json["replay_link"];
+    if (_replayLink_) {
+      msg.replayLink = _replayLink_;
+    }
+    return msg;
+  }
+};
+export const PantheonSessionHistoryResponseJSON = {
+  /**
+   * Serializes PantheonSessionHistoryResponse to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(
+      PantheonSessionHistoryResponseJSON._writeMessage(msg)
+    );
+  },
+  /**
+   * Deserializes PantheonSessionHistoryResponse from JSON.
+   */
+  decode: function(json) {
+    return PantheonSessionHistoryResponseJSON._readMessage(
+      PantheonSessionHistoryResponseJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes PantheonSessionHistoryResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      history: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.history) {
+      json["history"] = msg.history;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _history_ = json["history"];
+    if (_history_) {
+      msg.history = _history_;
+    }
+    return msg;
+  }
+};
 export const EventsGetRulesetsPayloadJSON = {
   /**
    * Serializes EventsGetRulesetsPayload to JSON.
@@ -13251,6 +15850,540 @@ export const ChomboResponseJSON = {
         protoAtoms.PlayerJSON._readMessage(m, item);
         msg.players.push(m);
       }
+    }
+    return msg;
+  }
+};
+export const PantheonTournamentTableJSON = {
+  /**
+   * Serializes PantheonTournamentTable to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(PantheonTournamentTableJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes PantheonTournamentTable from JSON.
+   */
+  decode: function(json) {
+    return PantheonTournamentTableJSON._readMessage(
+      PantheonTournamentTableJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes PantheonTournamentTable with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      sessionId: 0,
+      tableIndex: 0,
+      matchId: "",
+      playerIds: [],
+      botPlayerIds: [],
+      finished: void 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.sessionId) {
+      json["sessionId"] = msg.sessionId;
+    }
+    if (msg.tableIndex) {
+      json["tableIndex"] = msg.tableIndex;
+    }
+    if (msg.matchId) {
+      json["matchId"] = msg.matchId;
+    }
+    if (msg.playerIds?.length) {
+      json["playerIds"] = msg.playerIds;
+    }
+    if (msg.botPlayerIds?.length) {
+      json["botPlayerIds"] = msg.botPlayerIds;
+    }
+    if (msg.finished != void 0) {
+      json["finished"] = msg.finished;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _sessionId_ = json["sessionId"] ?? json["session_id"];
+    if (_sessionId_) {
+      msg.sessionId = protoscript.parseNumber(_sessionId_);
+    }
+    const _tableIndex_ = json["tableIndex"] ?? json["table_index"];
+    if (_tableIndex_) {
+      msg.tableIndex = protoscript.parseNumber(_tableIndex_);
+    }
+    const _matchId_ = json["matchId"] ?? json["match_id"];
+    if (_matchId_) {
+      msg.matchId = _matchId_;
+    }
+    const _playerIds_ = json["playerIds"] ?? json["player_ids"];
+    if (_playerIds_) {
+      msg.playerIds = _playerIds_.map(protoscript.parseNumber);
+    }
+    const _botPlayerIds_ = json["botPlayerIds"] ?? json["bot_player_ids"];
+    if (_botPlayerIds_) {
+      msg.botPlayerIds = _botPlayerIds_.map(protoscript.parseNumber);
+    }
+    const _finished_ = json["finished"];
+    if (_finished_) {
+      msg.finished = _finished_;
+    }
+    return msg;
+  }
+};
+export const PantheonTournamentStateJSON = {
+  /**
+   * Serializes PantheonTournamentState to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(PantheonTournamentStateJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes PantheonTournamentState from JSON.
+   */
+  decode: function(json) {
+    return PantheonTournamentStateJSON._readMessage(
+      PantheonTournamentStateJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes PantheonTournamentState with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      isTournament: false,
+      seatingId: "",
+      phase: "",
+      readyDeadline: 0,
+      tables: [],
+      readyPlayerIds: [],
+      players: [],
+      dispatchOwner: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.eventId) {
+      json["eventId"] = msg.eventId;
+    }
+    if (msg.isTournament) {
+      json["isTournament"] = msg.isTournament;
+    }
+    if (msg.seatingId) {
+      json["seatingId"] = msg.seatingId;
+    }
+    if (msg.phase) {
+      json["phase"] = msg.phase;
+    }
+    if (msg.readyDeadline) {
+      json["readyDeadline"] = msg.readyDeadline;
+    }
+    if (msg.tables?.length) {
+      json["tables"] = msg.tables.map(
+        PantheonTournamentTableJSON._writeMessage
+      );
+    }
+    if (msg.readyPlayerIds?.length) {
+      json["readyPlayerIds"] = msg.readyPlayerIds;
+    }
+    if (msg.players?.length) {
+      json["players"] = msg.players.map(protoAtoms.PlayerJSON._writeMessage);
+    }
+    if (msg.dispatchOwner) {
+      json["dispatchOwner"] = msg.dispatchOwner;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _eventId_ = json["eventId"] ?? json["event_id"];
+    if (_eventId_) {
+      msg.eventId = protoscript.parseNumber(_eventId_);
+    }
+    const _isTournament_ = json["isTournament"] ?? json["is_tournament"];
+    if (_isTournament_) {
+      msg.isTournament = _isTournament_;
+    }
+    const _seatingId_ = json["seatingId"] ?? json["seating_id"];
+    if (_seatingId_) {
+      msg.seatingId = _seatingId_;
+    }
+    const _phase_ = json["phase"];
+    if (_phase_) {
+      msg.phase = _phase_;
+    }
+    const _readyDeadline_ = json["readyDeadline"] ?? json["ready_deadline"];
+    if (_readyDeadline_) {
+      msg.readyDeadline = protoscript.parseDouble(_readyDeadline_);
+    }
+    const _tables_ = json["tables"];
+    if (_tables_) {
+      for (const item of _tables_) {
+        const m = PantheonTournamentTableJSON.initialize();
+        PantheonTournamentTableJSON._readMessage(m, item);
+        msg.tables.push(m);
+      }
+    }
+    const _readyPlayerIds_ = json["readyPlayerIds"] ?? json["ready_player_ids"];
+    if (_readyPlayerIds_) {
+      msg.readyPlayerIds = _readyPlayerIds_.map(protoscript.parseNumber);
+    }
+    const _players_ = json["players"];
+    if (_players_) {
+      for (const item of _players_) {
+        const m = protoAtoms.PlayerJSON.initialize();
+        protoAtoms.PlayerJSON._readMessage(m, item);
+        msg.players.push(m);
+      }
+    }
+    const _dispatchOwner_ = json["dispatchOwner"] ?? json["dispatch_owner"];
+    if (_dispatchOwner_) {
+      msg.dispatchOwner = _dispatchOwner_;
+    }
+    return msg;
+  }
+};
+export const PantheonTournamentsResponseJSON = {
+  /**
+   * Serializes PantheonTournamentsResponse to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(PantheonTournamentsResponseJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes PantheonTournamentsResponse from JSON.
+   */
+  decode: function(json) {
+    return PantheonTournamentsResponseJSON._readMessage(
+      PantheonTournamentsResponseJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes PantheonTournamentsResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      tournaments: [],
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.tournaments?.length) {
+      json["tournaments"] = msg.tournaments.map(
+        PantheonTournamentStateJSON._writeMessage
+      );
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _tournaments_ = json["tournaments"];
+    if (_tournaments_) {
+      for (const item of _tournaments_) {
+        const m = PantheonTournamentStateJSON.initialize();
+        PantheonTournamentStateJSON._readMessage(m, item);
+        msg.tournaments.push(m);
+      }
+    }
+    return msg;
+  }
+};
+export const PantheonTournamentPlayerPayloadJSON = {
+  /**
+   * Serializes PantheonTournamentPlayerPayload to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(
+      PantheonTournamentPlayerPayloadJSON._writeMessage(msg)
+    );
+  },
+  /**
+   * Deserializes PantheonTournamentPlayerPayload from JSON.
+   */
+  decode: function(json) {
+    return PantheonTournamentPlayerPayloadJSON._readMessage(
+      PantheonTournamentPlayerPayloadJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes PantheonTournamentPlayerPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      playerId: 0,
+      seatingId: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.eventId) {
+      json["eventId"] = msg.eventId;
+    }
+    if (msg.playerId) {
+      json["playerId"] = msg.playerId;
+    }
+    if (msg.seatingId) {
+      json["seatingId"] = msg.seatingId;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _eventId_ = json["eventId"] ?? json["event_id"];
+    if (_eventId_) {
+      msg.eventId = protoscript.parseNumber(_eventId_);
+    }
+    const _playerId_ = json["playerId"] ?? json["player_id"];
+    if (_playerId_) {
+      msg.playerId = protoscript.parseNumber(_playerId_);
+    }
+    const _seatingId_ = json["seatingId"] ?? json["seating_id"];
+    if (_seatingId_) {
+      msg.seatingId = _seatingId_;
+    }
+    return msg;
+  }
+};
+export const PantheonTournamentAdvancePayloadJSON = {
+  /**
+   * Serializes PantheonTournamentAdvancePayload to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(
+      PantheonTournamentAdvancePayloadJSON._writeMessage(msg)
+    );
+  },
+  /**
+   * Deserializes PantheonTournamentAdvancePayload from JSON.
+   */
+  decode: function(json) {
+    return PantheonTournamentAdvancePayloadJSON._readMessage(
+      PantheonTournamentAdvancePayloadJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes PantheonTournamentAdvancePayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      seatingId: "",
+      presentPlayerIds: [],
+      ownerId: "",
+      progress: [],
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.eventId) {
+      json["eventId"] = msg.eventId;
+    }
+    if (msg.seatingId) {
+      json["seatingId"] = msg.seatingId;
+    }
+    if (msg.presentPlayerIds?.length) {
+      json["presentPlayerIds"] = msg.presentPlayerIds;
+    }
+    if (msg.ownerId) {
+      json["ownerId"] = msg.ownerId;
+    }
+    if (msg.progress?.length) {
+      json["progress"] = msg.progress.map(
+        PantheonTournamentProgressJSON._writeMessage
+      );
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _eventId_ = json["eventId"] ?? json["event_id"];
+    if (_eventId_) {
+      msg.eventId = protoscript.parseNumber(_eventId_);
+    }
+    const _seatingId_ = json["seatingId"] ?? json["seating_id"];
+    if (_seatingId_) {
+      msg.seatingId = _seatingId_;
+    }
+    const _presentPlayerIds_ = json["presentPlayerIds"] ?? json["present_player_ids"];
+    if (_presentPlayerIds_) {
+      msg.presentPlayerIds = _presentPlayerIds_.map(protoscript.parseNumber);
+    }
+    const _ownerId_ = json["ownerId"] ?? json["owner_id"];
+    if (_ownerId_) {
+      msg.ownerId = _ownerId_;
+    }
+    const _progress_ = json["progress"];
+    if (_progress_) {
+      for (const item of _progress_) {
+        const m = PantheonTournamentProgressJSON.initialize();
+        PantheonTournamentProgressJSON._readMessage(m, item);
+        msg.progress.push(m);
+      }
+    }
+    return msg;
+  }
+};
+export const PantheonTournamentProgressJSON = {
+  /**
+   * Serializes PantheonTournamentProgress to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(PantheonTournamentProgressJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes PantheonTournamentProgress from JSON.
+   */
+  decode: function(json) {
+    return PantheonTournamentProgressJSON._readMessage(
+      PantheonTournamentProgressJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes PantheonTournamentProgress with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      matchId: "",
+      roundIndex: 0,
+      honbaCount: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.matchId) {
+      json["matchId"] = msg.matchId;
+    }
+    if (msg.roundIndex) {
+      json["roundIndex"] = msg.roundIndex;
+    }
+    if (msg.honbaCount) {
+      json["honbaCount"] = msg.honbaCount;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _matchId_ = json["matchId"] ?? json["match_id"];
+    if (_matchId_) {
+      msg.matchId = _matchId_;
+    }
+    const _roundIndex_ = json["roundIndex"] ?? json["round_index"];
+    if (_roundIndex_) {
+      msg.roundIndex = protoscript.parseNumber(_roundIndex_);
+    }
+    const _honbaCount_ = json["honbaCount"] ?? json["honba_count"];
+    if (_honbaCount_) {
+      msg.honbaCount = protoscript.parseNumber(_honbaCount_);
+    }
+    return msg;
+  }
+};
+export const PantheonTournamentDisconnectPayloadJSON = {
+  /**
+   * Serializes PantheonTournamentDisconnectPayload to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(
+      PantheonTournamentDisconnectPayloadJSON._writeMessage(msg)
+    );
+  },
+  /**
+   * Deserializes PantheonTournamentDisconnectPayload from JSON.
+   */
+  decode: function(json) {
+    return PantheonTournamentDisconnectPayloadJSON._readMessage(
+      PantheonTournamentDisconnectPayloadJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes PantheonTournamentDisconnectPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      matchId: "",
+      playerId: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.eventId) {
+      json["eventId"] = msg.eventId;
+    }
+    if (msg.matchId) {
+      json["matchId"] = msg.matchId;
+    }
+    if (msg.playerId) {
+      json["playerId"] = msg.playerId;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _eventId_ = json["eventId"] ?? json["event_id"];
+    if (_eventId_) {
+      msg.eventId = protoscript.parseNumber(_eventId_);
+    }
+    const _matchId_ = json["matchId"] ?? json["match_id"];
+    if (_matchId_) {
+      msg.matchId = _matchId_;
+    }
+    const _playerId_ = json["playerId"] ?? json["player_id"];
+    if (_playerId_) {
+      msg.playerId = protoscript.parseNumber(_playerId_);
     }
     return msg;
   }

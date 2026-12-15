@@ -1,3 +1,4 @@
+import { usePantheonAddon } from '../../hooks/pantheonAddon';
 /*  Forseti: personal area & event control panel
  *  Copyright (C) 2023  o.klimenko aka ctizen
  *
@@ -16,6 +17,7 @@
  */
 
 import * as React from 'react';
+import { isOnlineTournament } from '../../../../Common/pantheonTournament';
 import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { authCtx } from '../../hooks/auth';
 import { useApi } from '../../hooks/api';
@@ -34,6 +36,7 @@ import { Container, LoadingOverlay } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { nprogress } from '@mantine/nprogress';
 import { GamesList } from './GamesList';
+import { OnlineSessions } from './OnlineSessions';
 import { TournamentControls } from './TournamentControls';
 import { TopActionButton } from '../../components/TopActionButton';
 import { IconRefresh } from '@tabler/icons-react';
@@ -48,6 +51,7 @@ const DEFAULT_SECS_UNTIL_RELOAD = 60;
 export const GamesControl: React.FC<{ params: { id?: string } }> = ({ params: { id } }) => {
   const { isLoggedIn } = useContext(authCtx);
   const api = useApi();
+  const addonEnabled = usePantheonAddon();
   const i18n = useI18n();
   const storage = useStorage();
   const eventId = parseInt(id ?? '0', 10);
@@ -63,7 +67,13 @@ export const GamesControl: React.FC<{ params: { id?: string } }> = ({ params: { 
   const [tablesState, setTablesState] = useState<TableState[]>([]);
   const [players, setPlayers] = useState<RegisteredPlayer[]>([]);
   const [secsUntilReload, setSecsUntilReload] = useState(DEFAULT_SECS_UNTIL_RELOAD);
+  const reloadSeconds =
+    addonEnabled && isOnlineTournament(eventConfig ?? {}) ? 5 : DEFAULT_SECS_UNTIL_RELOAD;
   api.setEventId(eventId);
+
+  useEffect(() => {
+    setSecsUntilReload(reloadSeconds);
+  }, [eventId, reloadSeconds]);
 
   usePageTitle(i18n._t('Games management'));
 
@@ -399,12 +409,12 @@ export const GamesControl: React.FC<{ params: { id?: string } }> = ({ params: { 
         if (!cancelled) errHandler(err);
       })
       .finally(() => {
-        if (!cancelled) setSecsUntilReload(DEFAULT_SECS_UNTIL_RELOAD);
+        if (!cancelled) setSecsUntilReload(reloadSeconds);
       });
     return () => {
       cancelled = true;
     };
-  }, [isLoggedIn, id, secsUntilReload, doReloadConfigAndTables, errHandler]);
+  }, [isLoggedIn, id, secsUntilReload, doReloadConfigAndTables, errHandler, reloadSeconds]);
 
   if (!storage.getPersonId()) {
     return <Redirect to='/profile/login' />;
@@ -432,18 +442,22 @@ export const GamesControl: React.FC<{ params: { id?: string } }> = ({ params: { 
           resetSeating={onResetSeating}
         />
       )}
-      <GamesList
-        tablesState={tablesState}
-        eventConfig={eventConfig}
-        platformId={platformId}
-        timerState={timerState}
-        onCancelLastRound={onCancelRound}
-        onDefinalizeGame={eventConfig?.syncStart ? undefined : onDefinalize}
-        onRemoveGame={eventConfig?.syncStart ? undefined : onRemoveGame}
-        onForceFinish={eventConfig?.syncStart ? undefined : onForceFinish}
-        onAddExtraTime={onAddExtraTimeForTable}
-        onSeatingCorrected={() => doReloadTablesOnly().catch(errHandler)}
-      />
+      {addonEnabled && isOnlineTournament(eventConfig ?? {}) ? (
+        <OnlineSessions tables={tablesState} />
+      ) : (
+        <GamesList
+          tablesState={tablesState}
+          eventConfig={eventConfig}
+          platformId={platformId}
+          timerState={timerState}
+          onCancelLastRound={onCancelRound}
+          onDefinalizeGame={eventConfig?.syncStart ? undefined : onDefinalize}
+          onRemoveGame={eventConfig?.syncStart ? undefined : onRemoveGame}
+          onForceFinish={eventConfig?.syncStart ? undefined : onForceFinish}
+          onAddExtraTime={onAddExtraTimeForTable}
+          onSeatingCorrected={() => doReloadTablesOnly().catch(errHandler)}
+        />
+      )}
       <TopActionButton
         testId='forseti-games-control-save'
         color='green'
@@ -453,7 +467,7 @@ export const GamesControl: React.FC<{ params: { id?: string } }> = ({ params: { 
         onClick={() => {
           doReloadConfigAndTables()
             .then(() => {
-              setSecsUntilReload(DEFAULT_SECS_UNTIL_RELOAD);
+              setSecsUntilReload(reloadSeconds);
             })
             .catch(errHandler);
         }}

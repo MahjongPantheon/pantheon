@@ -183,6 +183,10 @@ export function createSsrHandler(render, template, env = {}) {
 }
 
 export async function createServer(app, env) {
+  // dotenv/source launches and image launches must give SSR the same flags as the browser.
+  globalThis.__PANTHEON_ENV__ = Object.fromEntries(
+    Object.entries({ ...process.env, ...env }).filter(([key]) => key.startsWith('VITE_'))
+  );
   const resolve = (p) => path.resolve(__dirname, p);
 
   let gameApi;

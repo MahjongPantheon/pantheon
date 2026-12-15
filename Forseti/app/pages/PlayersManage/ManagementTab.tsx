@@ -1,3 +1,5 @@
+import { eventTypeForPresentation } from '../../../../Common/onlineRules';
+import { usePantheonAddon } from '../../hooks/pantheonAddon';
 /*  Forseti: personal area & event control panel
  *  Copyright (C) 2023  o.klimenko aka ctizen
  *
@@ -37,6 +39,7 @@ import {
   rem,
   Space,
   Stack,
+  Button,
   useMantineColorScheme,
   useMantineTheme,
 } from '@mantine/core';
@@ -48,6 +51,7 @@ import { PlayerAvatar } from '../../components/PlayerAvatar';
 import { authCtx, PrivilegesLevel } from '../../hooks/auth';
 import { canChangeSeating } from '../../helpers/canChangeSeating';
 import { notifications } from '@mantine/notifications';
+import { BOT_REPLACEMENT_ID, isOnlineTournament } from '../../../../Common/pantheonTournament';
 
 export const ManagementTab: React.FC<{
   eventId: number;
@@ -58,12 +62,16 @@ export const ManagementTab: React.FC<{
   tables?: TableState[];
 }> = ({ eventId, players, setPlayers, config, event, tables }) => {
   const api = useApi();
+  const addonEnabled = usePantheonAddon();
+  const visibleEventType = eventTypeForPresentation(event?.type, addonEnabled);
   const i18n = useI18n();
   const { privilegesLevel } = useContext(authCtx);
   const [replacementDlgOpened, replacementDlgCtrl] = useDisclosure(false);
   const [replPlayerData, setReplPlayerData] = useState<RegisteredPlayer | null>(null);
   const [includeSeatingLoading, setIncludeSeatingLoading] = useState<Record<number, boolean>>({});
   const [unregisterLoading, setUnregisterLoading] = useState<Record<number, boolean>>({});
+  const [botsLoading, setBotsLoading] = useState(false);
+  const onlineTournament = addonEnabled && isOnlineTournament(config ?? {});
   const theme = useMantineTheme();
   const isDark = useMantineColorScheme().colorScheme === 'dark';
 
@@ -106,41 +114,78 @@ export const ManagementTab: React.FC<{
 
   const updateReplacement = (
     player: RegisteredPlayer | null,
-    replacement: RegisteredPlayer | null
+    replacement: Pick<RegisteredPlayer, 'id' | 'title' | 'hasAvatar' | 'lastUpdate'> | null
   ) => {
     if (!player) {
       return;
     }
     const playerIdx = players.findIndex((p) => p.id === player.id);
-    api.updatePlayerReplacement(player.id, eventId, replacement ? replacement.id : -1).then((r) => {
-      if (r) {
-        setPlayers([
-          ...players.slice(0, playerIdx),
-          {
-            ...players[playerIdx],
-            replacedBy: replacement
-              ? {
-                  id: replacement.id,
-                  title: replacement.title,
-                  hasAvatar: replacement.hasAvatar,
-                  lastUpdate: replacement.lastUpdate,
-                }
-              : null,
-          },
-          ...players.slice(playerIdx + 1),
-        ]);
-      }
-    });
+    api
+      .updatePlayerReplacement(player.id, eventId, replacement ? replacement.id : -1)
+      .then((r) => {
+        if (r) {
+          setPlayers([
+            ...players.slice(0, playerIdx),
+            {
+              ...players[playerIdx],
+              replacedBy: replacement
+                ? {
+                    id: replacement.id,
+                    title: replacement.title,
+                    hasAvatar: replacement.hasAvatar,
+                    lastUpdate: replacement.lastUpdate,
+                  }
+                : null,
+            },
+            ...players.slice(playerIdx + 1),
+          ]);
+        }
+      })
+      .catch((err: Error) =>
+        notifications.show({
+          title: i18n._t('Error has occurred'),
+          message: err.message,
+          color: 'red',
+        })
+      );
   };
 
   const showAddRemove = !event?.tournamentStarted && privilegesLevel >= PrivilegesLevel.ADMIN;
-  const showReplace = event?.type !== EventType.EVENT_TYPE_LOCAL;
+  const showReplace = visibleEventType !== EventType.EVENT_TYPE_LOCAL;
   const mayUseSeatingIgnore =
-    (config?.syncStart === true || event?.type === EventType.EVENT_TYPE_ONLINE) &&
+    (config?.syncStart === true ||
+      visibleEventType === EventType.EVENT_TYPE_ONLINE ||
+      (addonEnabled && visibleEventType === EventType.EVENT_TYPE_PANTHEON)) &&
     !config?.isPrescripted;
 
   return (
     <>
+      {onlineTournament && privilegesLevel >= PrivilegesLevel.ADMIN && (
+        <Button
+          data-testid='forseti-players-add-tournament-bots'
+          loading={botsLoading}
+          disabled={
+            !canChangeSeating(config, event, tables) ||
+            players.filter((p) => !p.ignoreSeating).length % 4 === 0
+          }
+          onClick={() => {
+            setBotsLoading(true);
+            api
+              .addTournamentBots(eventId)
+              .then(async () => setPlayers(await api.getAllPlayers(eventId)))
+              .catch((err: Error) =>
+                notifications.show({
+                  title: i18n._t('Error has occurred'),
+                  message: err.message,
+                  color: 'red',
+                })
+              )
+              .finally(() => setBotsLoading(false));
+          }}
+        >
+          {i18n._t('Fill empty seats with bot players')}
+        </Button>
+      )}
       <Modal
         data-testid='forseti-players-replacement-modal'
         centered
@@ -150,6 +195,7 @@ export const ManagementTab: React.FC<{
       >
         <PlayerSelector
           testId='forseti-players-replacement-selector'
+          includeCodeAccounts={addonEnabled && !!config?.isOnline}
           eventId={eventId}
           excludePlayers={players.map((p) => p.id)}
           placeholder={i18n._t('Find replacement player by name or ID...')}
@@ -167,6 +213,7 @@ export const ManagementTab: React.FC<{
             <Group grow>
               <PlayerSelector
                 testId='forseti-players-add-selector'
+                includeCodeAccounts={addonEnabled && !!config?.isOnline}
                 eventId={eventId}
                 excludePlayers={players.map((p) => p.id)}
                 placeholder={i18n._t('Find and add player by name or ID...')}
@@ -213,6 +260,15 @@ export const ManagementTab: React.FC<{
                     size='lg'
                     color='indigo'
                     onClick={() => {
+                      if (onlineTournament) {
+                        updateReplacement(p, {
+                          id: BOT_REPLACEMENT_ID,
+                          title: i18n._t('Smart bot'),
+                          hasAvatar: false,
+                          lastUpdate: '',
+                        });
+                        return;
+                      }
                       setReplPlayerData(p);
                       replacementDlgCtrl.open();
                     }}

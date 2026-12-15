@@ -12,7 +12,7 @@ export function configure(service, root = '/var/www/html', environment = process
   if (existsSync(join(client, 'index.html'))) {
     writeFileSync(
       join(client, 'runtime-env.js'),
-      `globalThis.__PANTHEON_ENV__ = ${JSON.stringify(publicEnvironment(environment)).replaceAll('<', '\\u003c')};\n`
+      `globalThis.__PANTHEON_ENV__ = ${JSON.stringify(publicEnvironment(environment)).replaceAll('<', '\\u003c')};\nglobalThis.dispatchEvent?.(new Event('pantheon:environment'));\n`
     );
   }
 }

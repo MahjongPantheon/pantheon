@@ -1,5 +1,5 @@
 import { GHOST_PLAYER_ID } from '../../../Common/constants.js';
-import { TransactionPropagation } from '@mikro-orm/core';
+import { LockMode, TransactionPropagation } from '@mikro-orm/core';
 import { EventRegisteredPlayersEntity } from '../entities/EventRegisteredPlayers.entity.js';
 import { Model } from './Model.js';
 import { EventEntity } from '../entities/Event.entity.js';
@@ -34,8 +34,11 @@ import { PenaltyModel } from './PenaltyModel.js';
 import { EventPrescriptEntity } from '../entities/EventPrescript.entity.js';
 import { unpackScript } from '../helpers/eventPrescript.js';
 import { SessionPlayerEntity } from '../entities/SessionPlayer.entity.js';
+import { SessionEntity } from '../entities/Session.entity.js';
 import { randomInt, randomSign } from '../helpers/crypto.js';
 import { PlayerHistoryEntity } from '../entities/PlayerHistory.entity.js';
+import { PantheonTournamentModel } from './PantheonTournamentModel.js';
+import { isOnlineTournament } from '../../../Common/pantheonTournament.js';
 
 export class SeatingModel extends Model {
   public async getCurrentSeating(eventId: number): Promise<EventsGetCurrentSeatingResponse> {
@@ -154,6 +157,7 @@ export class SeatingModel extends Model {
       async () => {
         const { eventId, windShuffleMode } = payload;
         const event = await this.repo.em.findOneOrFail(EventEntity, eventId);
+        await this.requirePreviousSession(event);
         const seed = randomInt(999999);
         const seatingGetter = (
           playersMap: Array<[number, number]>,
@@ -186,6 +190,7 @@ export class SeatingModel extends Model {
       async () => {
         const { eventId, step, windShuffleMode } = payload;
         const event = await this.repo.em.findOneOrFail(EventEntity, eventId);
+        await this.requirePreviousSession(event);
         const seed = randomInt(999999);
         const seatingGetter = (
           playersMap: Array<[number, number]>,
@@ -266,6 +271,12 @@ export class SeatingModel extends Model {
     return this.repo.em.transactional(
       async () => {
         await this._ensureActionAllowed(eventId);
+        const lockedEvent = await this.repo.em.findOneOrFail(EventEntity, eventId, {
+          lockMode: LockMode.PESSIMISTIC_WRITE,
+          refresh: true,
+        });
+        if (isOnlineTournament(lockedEvent))
+          await this.getModel(PantheonTournamentModel).reset(eventId);
         const event = await this.repo.em.findOne(EventEntity, eventId);
         if (
           !event ||
@@ -334,7 +345,7 @@ export class SeatingModel extends Model {
         if (payload.substituteReplacementPlayers) {
           for (const table of chunks) {
             for (const idx in table) {
-              if (replacements[table[idx]]) {
+              if (replacements[table[idx]] > 0) {
                 table[idx] = replacements[table[idx]];
               }
             }
@@ -383,7 +394,7 @@ export class SeatingModel extends Model {
       throw new Error('Cannot make seating without players');
     }
 
-    if (event.useTimer) {
+    if (event.useTimer || isOnlineTournament(event)) {
       event.gamesStatus = TournamentGamesStatus.TOURNAMENT_GAMES_STATUS_SEATING_READY;
       this.repo.em.persist(event);
     }
@@ -416,7 +427,10 @@ export class SeatingModel extends Model {
     windShuffleMode?: WindShuffleMode
   ): Promise<GenericSuccessResponse> {
     const sessionModel = this.getModel(SessionModel);
-    const event = await this.repo.em.findOne(EventEntity, eventId);
+    const event = await this.repo.em.findOne(EventEntity, eventId, {
+      lockMode: LockMode.PESSIMISTIC_WRITE,
+      refresh: true,
+    });
     if (!event) {
       throw new Error(`Event #${eventId} not found`);
     }
@@ -428,10 +442,11 @@ export class SeatingModel extends Model {
     );
     let tableIndex = 1;
     const promises = [];
+    const sessions = [];
     for (const table of chunks) {
-      sessionModel.startSession(event, table, tableIndex);
+      sessions.push(sessionModel.startSession(event, table, tableIndex));
 
-      const notificationPlayers = table.map((id) => replacements[id] ?? id);
+      const notificationPlayers = table.map((id) => (replacements[id] > 0 ? replacements[id] : id));
       promises.push(
         this.repo.skirnir.messageSeatingReady(notificationPlayers, tableIndex, eventId)
       );
@@ -439,8 +454,20 @@ export class SeatingModel extends Model {
     }
 
     await Promise.all(promises);
+    await this.getModel(PantheonTournamentModel).publishSeating(event, sessions);
 
     return { success: true };
+  }
+
+  private async requirePreviousSession(event: EventEntity) {
+    if (
+      isOnlineTournament(event) &&
+      !(await this.repo.em.count(SessionEntity, {
+        event: event.id,
+        status: SessionStatus.SESSION_STATUS_FINISHED,
+      }))
+    )
+      throw new Error('The first online tournament session requires random seating');
   }
 
   private async _getNextPrescriptedSeating(

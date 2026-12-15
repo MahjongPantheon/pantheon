@@ -87,12 +87,15 @@ import { RulesetEntity } from './entities/Ruleset.entity.js';
 import { Context } from './context.js';
 import { EventModel } from './models/EventModel.js';
 import { Model } from './models/Model.js';
+import { GamingModel } from './models/GamingModel.js';
 import { IdempotencyModel } from './models/IdempotencyModel.js';
 import { SessionModel } from './models/SessionModel.js';
 import { PlayerModel } from './models/PlayerModel.js';
 import { EventGameSeriesModel } from './models/EventGameSeriesModel.js';
 import { PlayerStatsModel } from './models/PlayerStatsModel.js';
 import { OnlineSessionModel } from './models/OnlineSessionModel.js';
+import { PantheonSessionModel } from './models/PantheonSessionModel.js';
+import { PantheonTournamentModel } from './models/PantheonTournamentModel.js';
 import { SessionResultsModel } from './models/SessionResultsModel.js';
 import { PlayerInSessionModel } from './models/PlayerInSessionModel.js';
 import { EventRegistrationModel } from './models/EventRegistrationModel.js';
@@ -102,6 +105,31 @@ import { AchievementsModel } from './models/AchievementsModel.js';
 import { SeatingModel } from './models/SeatingModel.js';
 
 export const mimirServer: Mimir<Context> = {
+  AddPantheonTournamentBots: (data, context) =>
+    Model.getModel(context.repository, PantheonTournamentModel).addBots(data.eventId),
+  ListPantheonTournaments: (_data, context) =>
+    Model.getModel(context.repository, PantheonTournamentModel).list(),
+  GetPantheonTournamentLobby: (data, context) =>
+    Model.getModel(context.repository, PantheonTournamentModel).lobby(data),
+  SetPantheonTournamentReady: (data, context) =>
+    Model.getModel(context.repository, PantheonTournamentModel).ready(data),
+  UnsetPantheonTournamentReady: (data, context) =>
+    Model.getModel(context.repository, PantheonTournamentModel).unready(data),
+  AdvancePantheonTournament: (data, context) =>
+    Model.getModel(context.repository, PantheonTournamentModel).advance(data),
+  ReportPantheonTournamentDisconnect: (data, context) =>
+    Model.getModel(context.repository, PantheonTournamentModel).disconnected(data),
+  GetGamingRatings: (data, context) =>
+    Model.getModel(context.repository, GamingModel).ratings(data),
+  GetGamingProfile: (_data, context) => Model.getModel(context.repository, GamingModel).profile(),
+  RecordGamingSession: (data, context) =>
+    Model.getModel(context.repository, GamingModel).record(data),
+  GetPantheonEventConfig: (data, context) =>
+    Model.getModel(context.repository, PantheonSessionModel).getConfig(data),
+  RecordPantheonSession: (data, context) =>
+    Model.getModel(context.repository, PantheonSessionModel).record(data),
+  GetPantheonSessionHistory: (data, context) =>
+    Model.getModel(context.repository, PantheonSessionModel).getHistory(data.sessionHash),
   GetRulesets: function (): EventsGetRulesetsResponse {
     return [
       RulesetEntity.createRuleset('ema'),
@@ -111,6 +139,7 @@ export const mimirServer: Mimir<Context> = {
       RulesetEntity.createRuleset('tenhounet'),
       RulesetEntity.createRuleset('rrc'),
       RulesetEntity.createRuleset('sanma'),
+      RulesetEntity.createRuleset('pantheon'),
     ].reduce(
       (acc, r) => {
         acc.rulesets.push(r.rules);

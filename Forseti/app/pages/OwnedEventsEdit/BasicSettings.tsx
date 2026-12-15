@@ -1,3 +1,5 @@
+import { eventTypeForPresentation } from '../../../../Common/onlineRules';
+import { usePantheonAddon } from '../../hooks/pantheonAddon';
 /*  Forseti: personal area & event control panel
  *  Copyright (C) 2023  o.klimenko aka ctizen
  *
@@ -20,7 +22,7 @@ import * as React from 'react';
 import { Text, Select, Stack, Textarea, TextInput, Radio, Group, Checkbox } from '@mantine/core';
 import { IconAbc, IconChecklist, IconMap2 } from '@tabler/icons-react';
 import { EventCustom, FormHandle } from './types';
-import { EventType, RulesetConfig } from 'tsclients/proto/atoms.pb';
+import { EventType, RulesetConfig, PlatformType } from 'tsclients/proto/atoms.pb';
 
 type BasicSettingsProps = {
   form: FormHandle;
@@ -39,11 +41,17 @@ export const BasicSettings: React.FC<BasicSettingsProps> = ({
   i18n,
   setFormValues,
 }) => {
-  const eventType = form.useWatchValue('event.type');
+  const addonEnabled = usePantheonAddon();
+  const eventType = eventTypeForPresentation(
+    form.useWatchValue('event.type') ?? EventType.EVENT_TYPE_LOCAL,
+    addonEnabled
+  );
   const typeMap: Record<EventType, string> = {
     [EventType.EVENT_TYPE_UNSPECIFIED]: '',
     [EventType.EVENT_TYPE_LOCAL]: i18n._t('Local rating'),
     [EventType.EVENT_TYPE_ONLINE]: i18n._t('Online event'),
+    [EventType.EVENT_TYPE_PANTHEON]: i18n._t('Pantheon online game'),
+    [EventType.EVENT_TYPE_ONLINE_TOURNAMENT]: i18n._t('Online tournament'),
     [EventType.EVENT_TYPE_TOURNAMENT]: i18n._t('Tournament'),
   };
   return (
@@ -57,8 +65,30 @@ export const BasicSettings: React.FC<BasicSettingsProps> = ({
               label={i18n._t('Select event type')}
               key={form.key('event.type')}
               {...form.getInputProps('event.type')}
+              value={eventType}
               onChange={(value) => {
                 form.setFieldValue('event.type', value as EventType);
+                if (
+                  value === EventType.EVENT_TYPE_PANTHEON ||
+                  value === EventType.EVENT_TYPE_ONLINE_TOURNAMENT
+                ) {
+                  const preset = rulesets.find((r) => r.value === 'pantheon');
+                  if (preset)
+                    setFormValues(
+                      {
+                        ...form.getValues().event,
+                        type: value as EventType,
+                        platformId: PlatformType.PLATFORM_TYPE_PANTHEON,
+                        lobbyId: 0,
+                        allowManualAddReplay: false,
+                      },
+                      preset.rules
+                    );
+                } else if (
+                  form.getValues().event.platformId === PlatformType.PLATFORM_TYPE_PANTHEON
+                ) {
+                  form.setFieldValue('event.platformId', PlatformType.PLATFORM_TYPE_TENHOUNET);
+                }
                 form.setFieldValue(
                   'ruleset.useAggregatedYakuhai',
                   value === EventType.EVENT_TYPE_TOURNAMENT
@@ -67,7 +97,13 @@ export const BasicSettings: React.FC<BasicSettingsProps> = ({
             >
               <Group mt='xs'>
                 {(Object.keys(typeMap) as EventType[])
-                  .filter((v) => v !== EventType.EVENT_TYPE_UNSPECIFIED)
+                  .filter(
+                    (v) =>
+                      v !== EventType.EVENT_TYPE_UNSPECIFIED &&
+                      (addonEnabled ||
+                        (v !== EventType.EVENT_TYPE_PANTHEON &&
+                          v !== EventType.EVENT_TYPE_ONLINE_TOURNAMENT))
+                  )
                   .map((k, idx) => (
                     <Radio
                       data-testid={`forseti-event-settings-event-type-${k}`}
@@ -91,31 +127,34 @@ export const BasicSettings: React.FC<BasicSettingsProps> = ({
           key={form.key('event.title')}
           {...form.getInputProps('event.title')}
         />
-        {newEvent && (
-          <Select
-            leftSection={<IconChecklist size='1rem' />}
-            label={i18n._t('Basic ruleset')}
-            description={i18n._t(
-              'Ruleset to be used as a template for the event. Fine tuning is available in adjacent tabs. Please note that all ruleset settings will be reset when you select another ruleset here.'
-            )}
-            data={rulesets}
-            data-testid='forseti-event-settings-basic-settings-event-ruleset'
-            key={form.key('event.ruleset')}
-            {...form.getInputProps('event.ruleset')}
-            onChange={(v) => {
-              if (v) {
-                form.setFieldValue('event.ruleset', v);
-                const rules = rulesets.find((r) => r.value === v)?.rules;
-                if (rules) {
-                  setFormValues(form.getTransformedValues().event, {
-                    ...rules,
-                    useAggregatedYakuhai: form.getValues().ruleset.useAggregatedYakuhai,
-                  });
+        {newEvent &&
+          (!addonEnabled ||
+            (eventType !== EventType.EVENT_TYPE_PANTHEON &&
+              eventType !== EventType.EVENT_TYPE_ONLINE_TOURNAMENT)) && (
+            <Select
+              leftSection={<IconChecklist size='1rem' />}
+              label={i18n._t('Basic ruleset')}
+              description={i18n._t(
+                'Ruleset to be used as a template for the event. Fine tuning is available in adjacent tabs. Please note that all ruleset settings will be reset when you select another ruleset here.'
+              )}
+              data={rulesets.filter((r) => r.value !== 'pantheon')}
+              data-testid='forseti-event-settings-basic-settings-event-ruleset'
+              key={form.key('event.ruleset')}
+              {...form.getInputProps('event.ruleset')}
+              onChange={(v) => {
+                if (v) {
+                  form.setFieldValue('event.ruleset', v);
+                  const rules = rulesets.find((r) => r.value === v)?.rules;
+                  if (rules) {
+                    setFormValues(form.getTransformedValues().event, {
+                      ...rules,
+                      useAggregatedYakuhai: form.getValues().ruleset.useAggregatedYakuhai,
+                    });
+                  }
                 }
-              }
-            }}
-          />
-        )}
+              }}
+            />
+          )}
         <Select
           leftSection={<IconMap2 size='1rem' />}
           label={i18n._t('Primary timezone for event')}

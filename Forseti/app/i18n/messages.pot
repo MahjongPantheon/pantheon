@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 19:39+0100\n"
+"POT-Creation-Date: 2026-12-15 02:44+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -38,138 +38,138 @@ msgstr ""
 msgid "Select an avatar"
 msgstr ""
 
-#: app/components/MainMenu.tsx:83:22
+#: app/components/MainMenu.tsx:85:22
 msgid "Event: %1"
 msgstr ""
 
-#: app/components/MainMenu.tsx:91:21
+#: app/components/MainMenu.tsx:93:21
 msgid "Open event page"
 msgstr ""
 
-#: app/components/MainMenu.tsx:99:23
-#: app/pages/OwnedEvents.tsx:416:37
+#: app/components/MainMenu.tsx:101:23
+#: app/pages/OwnedEvents.tsx:427:37
 msgid "Settings"
 msgstr ""
 
-#: app/components/MainMenu.tsx:108:23
+#: app/components/MainMenu.tsx:110:23
 #: app/pages/RefereeNotes.tsx:14:16
 msgid "Referee notes"
 msgstr ""
 
-#: app/components/MainMenu.tsx:119:27
-#: app/pages/OwnedEvents.tsx:425:37
+#: app/components/MainMenu.tsx:121:27
+#: app/pages/OwnedEvents.tsx:436:37
 msgid "Manage privileges"
 msgstr ""
 
-#: app/components/MainMenu.tsx:128:27
-#: app/pages/OwnedEvents.tsx:431:36
-#: app/pages/OwnedEvents.tsx:433:35
+#: app/components/MainMenu.tsx:130:27
+#: app/pages/OwnedEvents.tsx:442:36
+#: app/pages/OwnedEvents.tsx:444:35
 msgid "Manage players"
 msgstr ""
 
-#: app/components/MainMenu.tsx:138:29
-#: app/pages/OwnedEvents.tsx:440:35
+#: app/components/MainMenu.tsx:141:31
+#: app/pages/OwnedEvents.tsx:451:35
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:234:25
 msgid "Penalties"
 msgstr ""
 
-#: app/components/MainMenu.tsx:145:29
-#: app/pages/OwnedEvents.tsx:447:35
+#: app/components/MainMenu.tsx:148:31
+#: app/pages/OwnedEvents.tsx:458:35
 msgid "Manage games"
 msgstr ""
 
-#: app/components/MainMenu.tsx:155:27
-#: app/pages/OwnedEvents.tsx:455:37
+#: app/components/MainMenu.tsx:158:27
+#: app/pages/OwnedEvents.tsx:466:37
 msgid "Predefined seating"
 msgstr ""
 
-#: app/components/MainMenu.tsx:166:24
-#: app/pages/OwnedEvents.tsx:461:44
-#: app/pages/ProfileManage.tsx:317:29
+#: app/components/MainMenu.tsx:169:24
+#: app/pages/OwnedEvents.tsx:472:44
+#: app/pages/ProfileManage.tsx:348:29
 msgid "Danger zone"
 msgstr ""
 
-#: app/components/MainMenu.tsx:173:24
-#: app/pages/OwnedEvents.tsx:465:42
-#: app/pages/OwnedEvents.tsx:470:36
+#: app/components/MainMenu.tsx:176:24
+#: app/pages/OwnedEvents.tsx:476:42
+#: app/pages/OwnedEvents.tsx:481:36
 msgid "Rebuild scoring"
 msgstr ""
 
-#: app/components/MainMenu.tsx:185:24
+#: app/components/MainMenu.tsx:188:24
 msgid "Recalculate achievements"
 msgstr ""
 
-#: app/components/MainMenu.tsx:201:24
+#: app/components/MainMenu.tsx:204:24
 msgid "Recalculate players stats"
 msgstr ""
 
-#: app/components/MainMenu.tsx:217:24
-#: app/pages/OwnedEvents.tsx:476:40
-#: app/pages/OwnedEvents.tsx:484:34
+#: app/components/MainMenu.tsx:220:24
+#: app/pages/OwnedEvents.tsx:487:40
+#: app/pages/OwnedEvents.tsx:495:34
 msgid "Finish event"
 msgstr ""
 
-#: app/components/MainMenu.tsx:236:18
+#: app/components/MainMenu.tsx:239:18
 msgid "Common actions"
 msgstr ""
 
-#: app/components/MainMenu.tsx:244:17
+#: app/components/MainMenu.tsx:247:17
 msgid "All events"
 msgstr ""
 
-#: app/components/MainMenu.tsx:252:19
+#: app/components/MainMenu.tsx:255:19
 msgid "My events"
 msgstr ""
 
-#: app/components/MainMenu.tsx:261:19
+#: app/components/MainMenu.tsx:264:19
 msgid "Create new event"
 msgstr ""
 
-#: app/components/MainMenu.tsx:270:19
+#: app/components/MainMenu.tsx:273:19
 msgid "Sign in"
 msgstr ""
 
-#: app/components/MainMenu.tsx:279:19
+#: app/components/MainMenu.tsx:282:19
 msgid "Sign up"
 msgstr ""
 
-#: app/components/MainMenu.tsx:288:19
-#: app/pages/ProfileManageAdmin.tsx:347:21
+#: app/components/MainMenu.tsx:291:19
+#: app/pages/ProfileManageAdmin.tsx:375:21
 msgid "Register player"
 msgstr ""
 
-#: app/components/MainMenu.tsx:297:19
+#: app/components/MainMenu.tsx:300:19
 #: app/pages/SystemStats.tsx:104:16
 msgid "System stats"
 msgstr ""
 
-#: app/components/MainMenu.tsx:306:19
+#: app/components/MainMenu.tsx:309:19
 msgid "Edit profile"
 msgstr ""
 
-#: app/components/MainMenu.tsx:315:19
+#: app/components/MainMenu.tsx:318:19
 msgid "Notifications"
 msgstr ""
 
-#: app/components/MainMenu.tsx:324:19
+#: app/components/MainMenu.tsx:327:19
 msgid "Sign out"
 msgstr ""
 
-#: app/components/MainMenu.tsx:333:17
+#: app/components/MainMenu.tsx:336:17
 msgid "Open assistant"
 msgstr ""
 
-#: app/components/MainMenu.tsx:342:18
+#: app/components/MainMenu.tsx:345:18
 #: app/services/i18n.be.test.ts:35:12
 #: app/services/i18n.selection.test.ts:23:10
 msgid "Language"
 msgstr ""
 
-#: app/components/MainMenu.tsx:416:18
+#: app/components/MainMenu.tsx:419:18
 msgid "Toggle dimmed colors"
 msgstr ""
 
-#: app/components/MainMenu.tsx:426:18
+#: app/components/MainMenu.tsx:429:18
 msgid "Toggle color scheme"
 msgstr ""
 
@@ -200,7 +200,7 @@ msgstr ""
 #: app/components/RecalcPlayerStatsModal.tsx:54:12
 #: app/components/StopEventModal.tsx:41:12
 #: app/pages/GamesControl/SeatingCorrection.tsx:123:16
-#: app/pages/OwnedEvents.tsx:259:14
+#: app/pages/OwnedEvents.tsx:261:14
 msgid "Cancel"
 msgstr ""
 
@@ -270,12 +270,12 @@ msgid "Author: %1"
 msgstr ""
 
 #: app/components/StopEventModal.tsx:30:10
-#: app/pages/OwnedEvents.tsx:248:12
+#: app/pages/OwnedEvents.tsx:250:12
 msgid "Stop event \"%1\" (id #%2)? This action can't be undone!"
 msgstr ""
 
 #: app/components/StopEventModal.tsx:52:12
-#: app/pages/OwnedEvents.tsx:270:14
+#: app/pages/OwnedEvents.tsx:272:14
 msgid "Stop event"
 msgstr ""
 
@@ -594,22 +594,130 @@ msgstr ""
 msgid "Game & profile management - Forseti"
 msgstr ""
 
+#: app/pages/EmbeddedLogin.tsx:116:16
+#: app/pages/ProfileLogin.tsx:49:63
+#: app/pages/ProfileManageAdmin.tsx:90:63
+#: app/pages/ProfileResetPassword.tsx:42:63
+#: app/pages/ProfileSignup.tsx:60:63
+msgid "Invalid email"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:120:16
+#: app/pages/ProfileLogin.tsx:50:66
+msgid "Please enter password"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:124:16
+msgid "Please enter your code phrase."
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:128:16
+#: app/pages/EmbeddedLogin.tsx:284:22
+msgid "Choose a unique username (up to 12 characters)"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:147:15
+msgid "This username is already taken. Choose another one."
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:148:15
+msgid "Unable to register. Use a unique username of up to 12 characters."
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:150:15
+msgid "Unable to log in. Check your code phrase."
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:151:15
+#: app/pages/ProfileLogin.tsx:69:13
+msgid "Failed to authorize. Please check your email and password."
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:164:16
+msgid "Select and copy your code phrase."
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:168:15
+#: app/services/i18n.selection.test.ts:52:10
+#: app/services/i18n.selection.test.ts:57:10
+msgid "Log in with email"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:169:14
+msgid "Log in with code phrase"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:170:18
+msgid "Register"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:194:69
+#: app/pages/EmbeddedLogin.tsx:305:62
+msgid "Log in"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:225:16
+msgid "Save this code phrase somewhere safe. It is your login and will never be shown again."
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:231:27
+msgid "Your code phrase"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:237:16
+msgid "Copy code phrase"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:242:18
+msgid "I saved my code phrase. Continue"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:254:33
+#: app/pages/EmbeddedLogin.tsx:255:34
+msgid "Email"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:264:33
+#: app/pages/EmbeddedLogin.tsx:265:34
+msgid "Password"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:275:31
+msgid "Code phrase"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:289:33
+msgid "Username"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:305:41
+#: app/pages/GamesControl/Confirmation.tsx:85:20
+#: app/pages/Penalties/CancelConfirmation.tsx:93:14
+msgid "Confirm"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:323:12
+msgid "Play anonymously"
+msgstr ""
+
 #: app/pages/EventPrescript.tsx:72:16
 msgid "Predefined seating configuration"
 msgstr ""
 
 #: app/pages/EventPrescript.tsx:84:18
 #: app/pages/EventPrescript.tsx:124:18
-#: app/pages/GamesControl/index.tsx:100:18
-#: app/pages/GamesControl/index.tsx:120:16
-#: app/pages/OwnedEvents.tsx:96:16
-#: app/pages/OwnedEventsEdit/index.tsx:271:18
-#: app/pages/OwnedEventsEdit/index.tsx:310:18
+#: app/pages/GamesControl/index.tsx:110:18
+#: app/pages/GamesControl/index.tsx:130:16
+#: app/pages/OwnedEvents.tsx:98:16
+#: app/pages/OwnedEventsEdit/index.tsx:291:18
+#: app/pages/OwnedEventsEdit/index.tsx:330:18
 #: app/pages/Penalties.tsx:103:18
 #: app/pages/Penalties/PenaltyForm.tsx:93:18
 #: app/pages/PlayersManage/index.tsx:89:18
 #: app/pages/PlayersManage/LocalIdsTab.tsx:74:18
-#: app/pages/PlayersManage/ManagementTab.tsx:86:18
+#: app/pages/PlayersManage/ManagementTab.tsx:92:18
+#: app/pages/PlayersManage/ManagementTab.tsx:144:18
+#: app/pages/PlayersManage/ManagementTab.tsx:176:26
 #: app/pages/PlayersManage/TeamNamesTab.tsx:74:18
 #: app/pages/PrivilegesManage/index.tsx:60:18
 #: app/pages/PrivilegesManage/ManagementTab.tsx:65:18
@@ -680,16 +788,13 @@ msgstr ""
 msgid "Update script"
 msgstr ""
 
-#: app/pages/GamesControl/Confirmation.tsx:85:20
-#: app/pages/Penalties/CancelConfirmation.tsx:93:14
-msgid "Confirm"
-msgstr ""
-
 #: app/pages/GamesControl/GamesList.tsx:126:30
+#: app/pages/GamesControl/OnlineSessions.tsx:29:30
 msgid "Table # %1"
 msgstr ""
 
 #: app/pages/GamesControl/GamesList.tsx:142:30
+#: app/pages/GamesControl/OnlineSessions.tsx:31:16
 msgid "Current round"
 msgstr ""
 
@@ -702,43 +807,43 @@ msgid "Add extra time for this table"
 msgstr ""
 
 #: app/pages/GamesControl/GamesList.tsx:230:29
-#: app/pages/GamesControl/TournamentControls.tsx:304:22
-#: app/pages/GamesControl/TournamentControls.tsx:305:21
+#: app/pages/GamesControl/TournamentControls.tsx:322:24
+#: app/pages/GamesControl/TournamentControls.tsx:323:23
 msgid "Add extra time"
 msgstr ""
 
 #: app/pages/GamesControl/GamesList.tsx:235:36
-#: app/pages/GamesControl/TournamentControls.tsx:310:28
+#: app/pages/GamesControl/TournamentControls.tsx:328:30
 msgid "Select extra time"
 msgstr ""
 
 #: app/pages/GamesControl/GamesList.tsx:239:53
-#: app/pages/GamesControl/TournamentControls.tsx:314:45
+#: app/pages/GamesControl/TournamentControls.tsx:332:47
 msgid "1 minute"
 msgstr ""
 
 #: app/pages/GamesControl/GamesList.tsx:240:54
-#: app/pages/GamesControl/TournamentControls.tsx:315:46
+#: app/pages/GamesControl/TournamentControls.tsx:333:48
 msgid "2 minutes"
 msgstr ""
 
 #: app/pages/GamesControl/GamesList.tsx:241:54
-#: app/pages/GamesControl/TournamentControls.tsx:316:46
+#: app/pages/GamesControl/TournamentControls.tsx:334:48
 msgid "3 minutes"
 msgstr ""
 
 #: app/pages/GamesControl/GamesList.tsx:242:54
-#: app/pages/GamesControl/TournamentControls.tsx:317:46
+#: app/pages/GamesControl/TournamentControls.tsx:335:48
 msgid "4 minutes"
 msgstr ""
 
 #: app/pages/GamesControl/GamesList.tsx:243:54
-#: app/pages/GamesControl/TournamentControls.tsx:318:46
+#: app/pages/GamesControl/TournamentControls.tsx:336:48
 msgid "5 minutes"
 msgstr ""
 
 #: app/pages/GamesControl/GamesList.tsx:244:54
-#: app/pages/GamesControl/TournamentControls.tsx:319:46
+#: app/pages/GamesControl/TournamentControls.tsx:337:48
 msgid "7 minutes"
 msgstr ""
 
@@ -815,70 +920,78 @@ msgstr ""
 msgid "Session is scheduled"
 msgstr ""
 
-#: app/pages/GamesControl/index.tsx:68:16
+#: app/pages/GamesControl/index.tsx:78:16
 msgid "Games management"
 msgstr ""
 
-#: app/pages/GamesControl/index.tsx:167:35
+#: app/pages/GamesControl/index.tsx:177:35
 msgid "Failed to cancel round"
 msgstr ""
 
-#: app/pages/GamesControl/index.tsx:181:35
+#: app/pages/GamesControl/index.tsx:191:35
 msgid "Failed to definalize game"
 msgstr ""
 
-#: app/pages/GamesControl/index.tsx:195:35
+#: app/pages/GamesControl/index.tsx:205:35
 msgid "Failed to cancel game"
 msgstr ""
 
-#: app/pages/GamesControl/index.tsx:208:27
+#: app/pages/GamesControl/index.tsx:218:27
 msgid "Failed to start timer"
 msgstr ""
 
-#: app/pages/GamesControl/index.tsx:224:29
-#: app/pages/GamesControl/index.tsx:239:29
+#: app/pages/GamesControl/index.tsx:234:29
+#: app/pages/GamesControl/index.tsx:249:29
 msgid "Failed to add extra time"
 msgstr ""
 
-#: app/pages/GamesControl/index.tsx:253:27
+#: app/pages/GamesControl/index.tsx:263:27
 msgid "Failed to notify players"
 msgstr ""
 
-#: app/pages/GamesControl/index.tsx:264:27
-#: app/pages/OwnedEvents.tsx:193:27
+#: app/pages/GamesControl/index.tsx:274:27
+#: app/pages/OwnedEvents.tsx:195:27
 msgid "Failed to toggle results visibility"
 msgstr ""
 
-#: app/pages/GamesControl/index.tsx:276:27
+#: app/pages/GamesControl/index.tsx:286:27
 msgid "Failed to approve session results"
 msgstr ""
 
-#: app/pages/GamesControl/index.tsx:290:29
+#: app/pages/GamesControl/index.tsx:300:29
 msgid "Failed to generate interval seating"
 msgstr ""
 
-#: app/pages/GamesControl/index.tsx:309:29
+#: app/pages/GamesControl/index.tsx:319:29
 msgid "Failed to generate random seating"
 msgstr ""
 
-#: app/pages/GamesControl/index.tsx:328:29
+#: app/pages/GamesControl/index.tsx:338:29
 msgid "Failed to generate swiss seating"
 msgstr ""
 
-#: app/pages/GamesControl/index.tsx:347:29
+#: app/pages/GamesControl/index.tsx:357:29
 msgid "Failed to generate prescripted seating"
 msgstr ""
 
-#: app/pages/GamesControl/index.tsx:364:27
+#: app/pages/GamesControl/index.tsx:374:27
 msgid "Failed to reset seating"
 msgstr ""
 
-#: app/pages/GamesControl/index.tsx:377:29
+#: app/pages/GamesControl/index.tsx:387:29
 msgid "Failed to finish the game"
 msgstr ""
 
-#: app/pages/GamesControl/index.tsx:450:16
+#: app/pages/GamesControl/index.tsx:464:16
 msgid "Refresh data [%1]"
+msgstr ""
+
+#: app/pages/GamesControl/OnlineSessions.tsx:20:24
+msgid "Unfinished sessions: %1"
+msgstr ""
+
+#: app/pages/GamesControl/OnlineSessions.tsx:32:16
+msgid "Honba: %1"
 msgstr ""
 
 #: app/pages/GamesControl/SeatingCorrection.tsx:29:50
@@ -1008,14 +1121,14 @@ msgid "Use swiss seating for next session?"
 msgstr ""
 
 #: app/pages/GamesControl/TournamentControls.tsx:221:19
-#: app/pages/GamesControl/TournamentControls.tsx:336:19
-#: app/pages/GamesControl/TournamentControls.tsx:362:19
+#: app/pages/GamesControl/TournamentControls.tsx:355:19
+#: app/pages/GamesControl/TournamentControls.tsx:381:19
 msgid "Show results table"
 msgstr ""
 
 #: app/pages/GamesControl/TournamentControls.tsx:222:19
-#: app/pages/GamesControl/TournamentControls.tsx:337:19
-#: app/pages/GamesControl/TournamentControls.tsx:363:19
+#: app/pages/GamesControl/TournamentControls.tsx:356:19
+#: app/pages/GamesControl/TournamentControls.tsx:382:19
 msgid "Hide results table"
 msgstr ""
 
@@ -1063,343 +1176,480 @@ msgstr ""
 msgid "Notify all subscribed players to come to their tables? This will send a message through notification service."
 msgstr ""
 
-#: app/pages/GamesControl/TournamentControls.tsx:289:22
+#: app/pages/GamesControl/TournamentControls.tsx:291:21
+msgid "Start the session ready check"
+msgstr ""
+
+#: app/pages/GamesControl/TournamentControls.tsx:292:21
 msgid "Start timer and sessions"
 msgstr ""
 
-#: app/pages/GamesControl/TournamentControls.tsx:290:21
+#: app/pages/GamesControl/TournamentControls.tsx:294:45
+msgid "Start session"
+msgstr ""
+
+#: app/pages/GamesControl/TournamentControls.tsx:294:72
 msgid "Start timer"
 msgstr ""
 
-#: app/pages/GamesControl/TournamentControls.tsx:291:24
+#: app/pages/GamesControl/TournamentControls.tsx:297:21
+msgid "Start the three-minute ready check? Missing players will be replaced by bots, and all tables will start together."
+msgstr ""
+
+#: app/pages/GamesControl/TournamentControls.tsx:300:21
 msgid "Start timer and game sessions?"
 msgstr ""
 
-#: app/pages/GamesControl/TournamentControls.tsx:323:26
+#: app/pages/GamesControl/TournamentControls.tsx:312:18
+msgid "Sessions start together after the ready check. Players missing its three-minute deadline are replaced by bots."
+msgstr ""
+
+#: app/pages/GamesControl/TournamentControls.tsx:341:28
 msgid "Add selected amount of extra time for all tables?"
 msgstr ""
 
-#: app/pages/GamesControl/TournamentControls.tsx:347:22
+#: app/pages/GamesControl/TournamentControls.tsx:366:22
 msgid "Approve session results and go on to next session"
 msgstr ""
 
-#: app/pages/GamesControl/TournamentControls.tsx:348:21
+#: app/pages/GamesControl/TournamentControls.tsx:367:21
 msgid "Approve sessions"
 msgstr ""
 
-#: app/pages/GamesControl/TournamentControls.tsx:349:24
+#: app/pages/GamesControl/TournamentControls.tsx:368:24
 msgid "You won't be able to cancel last round after the results are approved. Approve session results?"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:91:16
+#: app/pages/OwnedEvents.tsx:93:16
 msgid "Manage my events"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:213:27
+#: app/pages/OwnedEvents.tsx:215:27
 msgid "Failed to toggle achievements visibility"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:293:14
+#: app/pages/OwnedEvents.tsx:295:14
 msgid "Only ongoing events"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:307:14
+#: app/pages/OwnedEvents.tsx:309:14
 msgid "All my events"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:333:30
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:45:35
+#: app/pages/OwnedEvents.tsx:335:30
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:47:35
 msgid "Local rating"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:346:30
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:47:40
+#: app/pages/OwnedEvents.tsx:348:30
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:51:40
 msgid "Tournament"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:359:30
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:46:36
+#: app/pages/OwnedEvents.tsx:366:29
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:50:47
+msgid "Online tournament"
+msgstr ""
+
+#: app/pages/OwnedEvents.tsx:368:31
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:49:38
+msgid "Pantheon online game"
+msgstr ""
+
+#: app/pages/OwnedEvents.tsx:369:31
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:48:36
 msgid "Online event"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:378:30
+#: app/pages/OwnedEvents.tsx:389:30
 msgid "Open event page in new tab"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:391:24
+#: app/pages/OwnedEvents.tsx:402:24
 msgid "Event finished"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:397:26
+#: app/pages/OwnedEvents.tsx:408:26
 msgid "Actions"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:401:36
+#: app/pages/OwnedEvents.tsx:412:36
 msgid "Event management"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:406:31
+#: app/pages/OwnedEvents.tsx:417:31
 msgid "Copy event"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:414:38
+#: app/pages/OwnedEvents.tsx:425:38
 msgid "Edit event settings"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:423:38
+#: app/pages/OwnedEvents.tsx:434:38
 msgid "Manage administrators and referees in event"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:438:36
+#: app/pages/OwnedEvents.tsx:449:36
 #: app/pages/Penalties.tsx:48:16
 msgid "Manage penalties"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:445:36
+#: app/pages/OwnedEvents.tsx:456:36
 msgid "Manage current games"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:453:38
+#: app/pages/OwnedEvents.tsx:464:38
 msgid "Manage predefined seating"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:497:32
+#: app/pages/OwnedEvents.tsx:508:32
 msgid "Visibility"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:511:36
+#: app/pages/OwnedEvents.tsx:522:36
 msgid "Visibility management"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:515:34
+#: app/pages/OwnedEvents.tsx:526:34
 msgid "Toggle visibility in ratings global list"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:519:28
+#: app/pages/OwnedEvents.tsx:530:28
 msgid "Event visible in global list"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:524:32
+#: app/pages/OwnedEvents.tsx:535:32
 msgid "Toggle visibility of rating table"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:530:26
+#: app/pages/OwnedEvents.tsx:541:26
 msgid "Rating table visible"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:534:32
+#: app/pages/OwnedEvents.tsx:545:32
 msgid "Toggle visibility of achievements"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:540:26
+#: app/pages/OwnedEvents.tsx:551:26
 msgid "Achievements visible"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:57:22
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:61:22
 msgid "Select event type"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:86:18
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:117:18
 msgid "Event title"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:87:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:118:24
 msgid "Please include a \"TEST\" word if you make a test tournament. Events that have \"TEST\" in title do not send any notifications to players."
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:97:20
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:131:22
 msgid "Basic ruleset"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:98:26
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:132:28
 msgid "Ruleset to be used as a template for the event. Fine tuning is available in adjacent tabs. Please note that all ruleset settings will be reset when you select another ruleset here."
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:121:18
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:155:18
 msgid "Primary timezone for event"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:122:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:156:24
 msgid "All dates and time will be displayed according to the selected timezone."
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:126:32
-#: app/pages/ProfileManage.tsx:244:36
-#: app/pages/ProfileManageAdmin.tsx:266:34
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:160:32
+#: app/pages/ProfileManage.tsx:275:36
+#: app/pages/ProfileManageAdmin.tsx:294:34
 msgid "Nothing found"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:135:18
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:169:18
 msgid "Brief description"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:136:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:170:24
 msgid "Multiline. Markdown syntax supported."
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:143:18
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:177:18
 msgid "Show in ratings global list"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:144:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:178:24
 msgid "If checked, the event will be publicly visible on main page of ratings subsystem. If unchecked, event will not be visible in the list, but still will be accessible via particular link"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:152:18
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:186:18
 msgid "Show rating table for everyone"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:153:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:187:24
 msgid "If checked, the rating table will be shown for everyone, otherwise only for event administrators"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:161:18
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:195:18
 msgid "Show achievements for everyone"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:162:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:196:24
 msgid "If checked, achievements will be shown for everyone, otherwise only for event administrators"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:170:18
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:204:18
 msgid "Allow viewing of other tables during ongoing game"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:171:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:205:24
 msgid "If checked, players will be able to see other tables state even if they are currently in game. It is strongly recommended to keep this checkbox disabled for all tournament events."
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/index.tsx:77:21
+#: app/pages/OwnedEventsEdit/index.tsx:80:21
 msgid "Edit event :: %1"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/index.tsx:77:64
+#: app/pages/OwnedEventsEdit/index.tsx:80:64
 msgid "New event"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/index.tsx:169:15
+#: app/pages/OwnedEventsEdit/index.tsx:171:15
+msgid "Spectator delay must be between 0 and 900 seconds"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/index.tsx:181:15
+msgid "Starting points must be a positive multiple of 100"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/index.tsx:185:15
 msgid "Goal score must be at least the initial points"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/index.tsx:252:29
-#: app/pages/OwnedEventsEdit/index.tsx:263:29
+#: app/pages/OwnedEventsEdit/index.tsx:272:29
+#: app/pages/OwnedEventsEdit/index.tsx:283:29
 msgid "Failed to fetch event data"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/index.tsx:305:27
+#: app/pages/OwnedEventsEdit/index.tsx:325:27
 msgid "Failed to save event: server error or network unreachable"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/index.tsx:384:32
+#: app/pages/OwnedEventsEdit/index.tsx:415:32
 #: app/pages/PlayersManage/LocalIdsTab.tsx:115:28
 #: app/pages/PlayersManage/TeamNamesTab.tsx:116:28
-#: app/pages/ProfileManage.tsx:328:32
-#: app/pages/ProfileManageAdmin.tsx:343:21
+#: app/pages/ProfileManage.tsx:359:32
+#: app/pages/ProfileManageAdmin.tsx:371:21
 msgid "Changes saved!"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/index.tsx:384:60
+#: app/pages/OwnedEventsEdit/index.tsx:415:60
 #: app/pages/PlayersManage/LocalIdsTab.tsx:115:56
 #: app/pages/PlayersManage/TeamNamesTab.tsx:116:56
-#: app/pages/ProfileManage.tsx:328:60
+#: app/pages/ProfileManage.tsx:359:60
 msgid "Save changes"
 msgstr ""
 
 #: app/pages/OwnedEventsEdit/LocalSettings.tsx:38:16
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:129:16
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:142:16
 msgid "Series length"
 msgstr ""
 
 #: app/pages/OwnedEventsEdit/LocalSettings.tsx:39:22
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:130:22
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:143:22
 msgid "Count of session in game series. Set to 0 to disable series functionality."
 msgstr ""
 
 #: app/pages/OwnedEventsEdit/LocalSettings.tsx:50:16
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:141:16
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:154:16
 msgid "Minimal games count"
 msgstr ""
 
 #: app/pages/OwnedEventsEdit/LocalSettings.tsx:51:22
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:142:22
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:155:22
 msgid "Minimal count of games the player should play to get into the rating table."
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:46:10
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:55:10
 msgid "Please note: you should set up the rating accordingly to tournament settings in game platform, otherwise expect errors on replay submit!"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:53:18
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:62:18
 msgid "Event platform"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:54:24
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:63:24
 msgid "External gaming platform for the tournament"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:58:22
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:67:22
 msgid "Not selected"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:81:16
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:94:16
 msgid "Lobby ID"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:87:16
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:100:16
 #: app/pages/OwnedEventsEdit/TournamentSettings.tsx:87:16
 msgid "Team tournament"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:93:16
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:106:16
 msgid "Allow adding of replays manually"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:94:22
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:107:22
 msgid "If checked, any player participating in event will be able to add new replays through user interface. Disable this if you have any external tool which adds replays automatically."
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:106:16
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:119:16
 msgid "Game expiration time (in hours)"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:107:22
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:120:22
 msgid "Interval of time when played online game is still considered valid and can be added to the rating. Set to 0 to disable expiration."
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:117:16
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:130:16
 msgid "Chips value"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:118:22
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:131:22
 msgid "Amount of points given for each chip. Chips should be set up in tournament settings in Tenhou.net. Set to 0 to disable chips."
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:153:16
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:166:16
 #: app/pages/OwnedEventsEdit/TournamentSettings.tsx:139:16
 msgid "Fixed score applied to replacement player"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:154:22
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:167:22
 #: app/pages/OwnedEventsEdit/TournamentSettings.tsx:140:22
 msgid "Fixed amount of result score applied for each replacement player regardless of session results."
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:164:16
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:177:16
 #: app/pages/OwnedEventsEdit/TournamentSettings.tsx:150:16
 msgid "Fixed uma for replacement player"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:165:22
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:178:22
 #: app/pages/OwnedEventsEdit/TournamentSettings.tsx:151:22
 msgid "Fixed amount of rank penalty applied for each replacement player regardless of session results."
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/RoundOutcomeSettings.tsx:20:25
-msgid "Round outcomes"
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:15:16
+msgid "Spectator delay (seconds)"
 msgstr ""
 
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:16:22
+msgid "Delay broadcasts by 0–900 seconds. Changes apply to new games only. Default: 300 seconds."
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:27:16
+#: app/pages/OwnedEventsEdit/RulesetSettings.tsx:62:16
+msgid "Initial points"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:35:16
+#: app/pages/OwnedEventsEdit/RulesetSettings.tsx:107:16
+msgid "Tonpuusen"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:36:22
+msgid "Play East 1 to East 4 only."
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:42:16
+#: app/pages/OwnedEventsEdit/RulesetSettings.tsx:114:16
+msgid "Agariyame"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:43:22
+msgid "End the session when the final dealer wins or is tenpai after a draw and is the sole score leader."
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:51:16
+msgid "Bankruptcy"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:52:22
+msgid "End the session below zero points. Riichi requires at least 1,000 points."
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:60:16
 #: app/pages/OwnedEventsEdit/RoundOutcomeSettings.tsx:22:16
 msgid "Atamahane"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:61:22
+msgid "Only the closest winner after the discarder in turn order receives a ron win."
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:69:16
+#: app/pages/OwnedEventsEdit/RulesetSettings.tsx:191:16
+msgid "Kazoe yakuman"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:70:22
+msgid "Count 13 or more han as yakuman; otherwise cap hands at sanbaiman."
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:76:16
+#: app/pages/OwnedEventsEdit/RulesetSettings.tsx:198:16
+msgid "Kiriage mangan"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:77:22
+msgid "Round 4 han 30 fu and 3 han 60 fu up to mangan."
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:83:16
+#: app/pages/OwnedEventsEdit/YakuSettings.tsx:41:16
+msgid "Kuitan"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:84:22
+msgid "Allow tanyao on open hands."
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:90:16
+msgid "Akadora"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:91:22
+msgid "Use one red five in each suit."
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:97:16
+msgid "Dora highlights"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:98:22
+msgid "Highlight dora tiles during play. Changes apply to new games only."
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:108:16
+msgid "Wait popups"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:109:22
+msgid "Show waits and hand values for tenpai hands. Changes apply to new games only."
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:121:16
+msgid "Turn duration"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:122:22
+msgid "Reserve seconds per round + seconds per decision. The reserve resets each round."
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/RoundOutcomeSettings.tsx:20:25
+msgid "Round outcomes"
 msgstr ""
 
 #: app/pages/OwnedEventsEdit/RoundOutcomeSettings.tsx:23:22
@@ -1442,10 +1692,6 @@ msgstr ""
 msgid "Score given to all players in the beginning of the rating"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/RulesetSettings.tsx:62:16
-msgid "Initial points"
-msgstr ""
-
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:63:22
 msgid "Amount of points given to every player in the beginning of every session"
 msgstr ""
@@ -1483,16 +1729,8 @@ msgstr ""
 msgid "Game duration"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/RulesetSettings.tsx:107:16
-msgid "Tonpuusen"
-msgstr ""
-
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:108:22
 msgid "Play only east rounds"
-msgstr ""
-
-#: app/pages/OwnedEventsEdit/RulesetSettings.tsx:114:16
-msgid "Agariyame"
 msgstr ""
 
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:115:22
@@ -1564,16 +1802,8 @@ msgstr ""
 msgid "Payments and scores"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/RulesetSettings.tsx:191:16
-msgid "Kazoe yakuman"
-msgstr ""
-
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:192:22
 msgid "13+ han hands are considered yakuman, not sanbaiman."
-msgstr ""
-
-#: app/pages/OwnedEventsEdit/RulesetSettings.tsx:198:16
-msgid "Kiriage mangan"
 msgstr ""
 
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:199:22
@@ -1648,27 +1878,27 @@ msgstr ""
 msgid "Amount of penalty applied to those who didn't win once in game."
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/TabsList.tsx:46:10
+#: app/pages/OwnedEventsEdit/TabsList.tsx:48:10
 msgid "Basic settings"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/TabsList.tsx:54:12
+#: app/pages/OwnedEventsEdit/TabsList.tsx:56:12
 msgid "Local event settings"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/TabsList.tsx:63:12
+#: app/pages/OwnedEventsEdit/TabsList.tsx:65:12
 msgid "Tournament settings"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/TabsList.tsx:72:12
+#: app/pages/OwnedEventsEdit/TabsList.tsx:77:12
 msgid "Online event settings"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/TabsList.tsx:80:10
+#: app/pages/OwnedEventsEdit/TabsList.tsx:88:12
 msgid "Ruleset tuning"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/TabsList.tsx:88:10
+#: app/pages/OwnedEventsEdit/TabsList.tsx:100:12
 msgid "Yaku settings"
 msgstr ""
 
@@ -1806,10 +2036,6 @@ msgstr ""
 
 #: app/pages/OwnedEventsEdit/UmaSelect.tsx:170:20
 msgid "Otherwise"
-msgstr ""
-
-#: app/pages/OwnedEventsEdit/YakuSettings.tsx:41:16
-msgid "Kuitan"
 msgstr ""
 
 #: app/pages/OwnedEventsEdit/YakuSettings.tsx:42:22
@@ -1998,40 +2224,48 @@ msgstr ""
 msgid "Local ID"
 msgstr ""
 
-#: app/pages/PlayersManage/ManagementTab.tsx:149:16
+#: app/pages/PlayersManage/ManagementTab.tsx:184:12
+msgid "Fill empty seats with bot players"
+msgstr ""
+
+#: app/pages/PlayersManage/ManagementTab.tsx:192:16
 msgid "Select replacement player for %1"
 msgstr ""
 
-#: app/pages/PlayersManage/ManagementTab.tsx:155:24
+#: app/pages/PlayersManage/ManagementTab.tsx:199:24
 msgid "Find replacement player by name or ID..."
 msgstr ""
 
-#: app/pages/PlayersManage/ManagementTab.tsx:172:30
+#: app/pages/PlayersManage/ManagementTab.tsx:217:30
 msgid "Find and add player by name or ID..."
 msgstr ""
 
-#: app/pages/PlayersManage/ManagementTab.tsx:211:28
+#: app/pages/PlayersManage/ManagementTab.tsx:256:28
 msgid "Replace player with someone else"
 msgstr ""
 
-#: app/pages/PlayersManage/ManagementTab.tsx:227:28
+#: app/pages/PlayersManage/ManagementTab.tsx:264:34
+msgid "Smart bot"
+msgstr ""
+
+#: app/pages/PlayersManage/ManagementTab.tsx:281:28
 msgid "Replaced by %1"
 msgstr ""
 
-#: app/pages/PlayersManage/ManagementTab.tsx:235:37
-#: app/pages/PlayersManage/ManagementTab.tsx:236:32
+#: app/pages/PlayersManage/ManagementTab.tsx:289:37
+#: app/pages/PlayersManage/ManagementTab.tsx:290:32
 msgid "Remove replacement"
 msgstr ""
 
-#: app/pages/PlayersManage/ManagementTab.tsx:255:27
+#: app/pages/PlayersManage/ManagementTab.tsx:309:27
 msgid "Player is excluded from next seating. Click to include"
 msgstr ""
 
-#: app/pages/PlayersManage/ManagementTab.tsx:256:27
+#: app/pages/PlayersManage/ManagementTab.tsx:310:27
 msgid "Player is included in next seating. Click to exclude"
 msgstr ""
 
-#: app/pages/PlayersManage/ManagementTab.tsx:271:28
+#: app/pages/PlayersManage/ManagementTab.tsx:325:28
 msgid "Remove player from event"
 msgstr ""
 
@@ -2115,69 +2349,60 @@ msgstr ""
 msgid "Privileges are updated with delay of up to 10 minutes, so be careful with it as privileges assigned by mistake won't be revoked for 10 minutes."
 msgstr ""
 
-#: app/pages/ProfileConfirm.tsx:33:16
+#: app/pages/ProfileConfirm.tsx:36:16
 msgid "Confirm your email"
 msgstr ""
 
-#: app/pages/ProfileConfirm.tsx:66:16
+#: app/pages/ProfileConfirm.tsx:71:16
 msgid "Email confirmation failed"
 msgstr ""
 
-#: app/pages/ProfileConfirm.tsx:69:10
+#: app/pages/ProfileConfirm.tsx:74:10
 msgid "Failed to confirm your email. Probably the link you followed has been expired or already used. Please try registering again."
 msgstr ""
 
-#: app/pages/ProfileConfirm.tsx:77:14
+#: app/pages/ProfileConfirm.tsx:82:24
+#: app/pages/ProfileSignup.tsx:44:26
+#: app/pages/ProfileSignup.tsx:156:25
+msgid "Complete registration"
+msgstr ""
+
+#: app/pages/ProfileConfirm.tsx:82:59
 msgid "Go to Signup page"
 msgstr ""
 
-#: app/pages/ProfileConfirm.tsx:91:16
+#: app/pages/ProfileConfirm.tsx:96:16
 msgid "Email confirmed"
 msgstr ""
 
-#: app/pages/ProfileConfirm.tsx:94:10
+#: app/pages/ProfileConfirm.tsx:99:10
 msgid "Your email has been successfully confirmed. Now you can proceed to login page."
 msgstr ""
 
-#: app/pages/ProfileConfirm.tsx:100:14
+#: app/pages/ProfileConfirm.tsx:105:14
 #: app/pages/ProfileResetPasswordConfirm.tsx:240:14
 msgid "Go to Login page"
 msgstr ""
 
-#: app/pages/ProfileLogin.tsx:36:16
+#: app/pages/ProfileLogin.tsx:39:16
 msgid "Login to your account"
 msgstr ""
 
-#: app/pages/ProfileLogin.tsx:46:63
-#: app/pages/ProfileManageAdmin.tsx:86:63
-#: app/pages/ProfileResetPassword.tsx:42:63
-#: app/pages/ProfileSignup.tsx:58:63
-msgid "Invalid email"
-msgstr ""
-
-#: app/pages/ProfileLogin.tsx:47:66
-msgid "Please enter password"
-msgstr ""
-
-#: app/pages/ProfileLogin.tsx:65:13
-msgid "Failed to authorize. Please check your email and password."
-msgstr ""
-
-#: app/pages/ProfileLogin.tsx:82:24
-#: app/pages/ProfileManage.tsx:214:22
+#: app/pages/ProfileLogin.tsx:86:24
+#: app/pages/ProfileManage.tsx:229:22
 #: app/pages/ProfileResetPassword.tsx:85:26
 msgid "Your e-mail address"
 msgstr ""
 
-#: app/pages/ProfileLogin.tsx:88:24
+#: app/pages/ProfileLogin.tsx:92:24
 msgid "Your password"
 msgstr ""
 
-#: app/pages/ProfileLogin.tsx:95:16
+#: app/pages/ProfileLogin.tsx:100:18
 msgid "Forgot your password?"
 msgstr ""
 
-#: app/pages/ProfileLogin.tsx:99:14
+#: app/pages/ProfileLogin.tsx:105:14
 msgid "Proceed with sign in"
 msgstr ""
 
@@ -2185,195 +2410,215 @@ msgstr ""
 msgid "Logout"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:63:16
+#: app/pages/ProfileManage.tsx:66:16
 msgid "Manage your account"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:94:70
-#: app/pages/ProfileManageAdmin.tsx:87:70
-#: app/pages/ProfileSignup.tsx:59:70
+#: app/pages/ProfileManage.tsx:98:70
+#: app/pages/ProfileManageAdmin.tsx:91:70
+#: app/pages/ProfileSignup.tsx:61:70
 msgid "Invalid title"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:97:13
+#: app/pages/ProfileManage.tsx:101:13
+#: app/pages/ProfileManageAdmin.tsx:94:13
+msgid "Nickname cannot be longer than 12 characters"
+msgstr ""
+
+#: app/pages/ProfileManage.tsx:105:13
 msgid "Tenhou.net usernames can't be longer than 8 symbols. If you provided a login string instead, please note that you should NEVER do this again, in any service other than tenhou.net."
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:157:43
-#: app/pages/ProfileManageAdmin.tsx:93:37
+#: app/pages/ProfileManage.tsx:167:44
+#: app/pages/ProfileManageAdmin.tsx:101:38
+msgid "This nickname is already taken"
+msgstr ""
+
+#: app/pages/ProfileManage.tsx:171:43
+#: app/pages/ProfileManageAdmin.tsx:103:37
 msgid "This Ronin nickname is already taken"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:162:22
+#: app/pages/ProfileManage.tsx:176:22
 msgid "Failed to update profile. Is your connection stable?"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:215:28
+#: app/pages/ProfileManage.tsx:230:28
 msgid "Your e-mail will not be shared with anyone else and will not be visible anywhere. If you want to change your address, contact chief administrator."
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:224:22
+#: app/pages/ProfileManage.tsx:239:22
 msgid "Player title"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:225:28
-#: app/pages/ProfileSignup.tsx:133:26
+#: app/pages/ProfileManage.tsx:240:28
+#: app/pages/ProfileSignup.tsx:175:26
 msgid "This is a title that will be shown in rating table and in mobile assistant, also event administrators will use this title to find you and add to the event. Please don't use your single name here, as it's not unique enough. Name and surname is fine."
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:235:22
+#: app/pages/ProfileManage.tsx:251:26
+#: app/pages/ProfileManageAdmin.tsx:267:24
+msgid "Pantheon nickname"
+msgstr ""
+
+#: app/pages/ProfileManage.tsx:252:32
+#: app/pages/ProfileManageAdmin.tsx:268:30
+msgid "Shown in online games and chat. Up to 12 characters, unique ignoring case. Leave empty to use NoName."
+msgstr ""
+
+#: app/pages/ProfileManage.tsx:266:22
 msgid "System ID"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:236:28
+#: app/pages/ProfileManage.tsx:267:28
 msgid "Numerical identifier of your user profile."
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:242:22
-#: app/pages/ProfileManageAdmin.tsx:264:20
+#: app/pages/ProfileManage.tsx:273:22
+#: app/pages/ProfileManageAdmin.tsx:292:20
 msgid "Country"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:253:22
+#: app/pages/ProfileManage.tsx:284:22
 msgid "City"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:260:22
+#: app/pages/ProfileManage.tsx:291:22
 msgid "Phone number"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:267:22
-#: app/pages/ProfileManageAdmin.tsx:289:26
+#: app/pages/ProfileManage.tsx:298:22
+#: app/pages/ProfileManageAdmin.tsx:317:26
 msgid "Tenhou nickname"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:274:22
-#: app/pages/ProfileManageAdmin.tsx:296:26
+#: app/pages/ProfileManage.tsx:305:22
+#: app/pages/ProfileManageAdmin.tsx:324:26
 msgid "Ronin nickname"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:280:22
-#: app/pages/ProfileManageAdmin.tsx:302:20
+#: app/pages/ProfileManage.tsx:311:22
+#: app/pages/ProfileManageAdmin.tsx:330:20
 msgid "Show user avatar"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:281:28
-#: app/pages/ProfileManageAdmin.tsx:303:26
+#: app/pages/ProfileManage.tsx:312:28
+#: app/pages/ProfileManageAdmin.tsx:331:26
 msgid "If checked, uploaded avatar will be shown instead of default circle with initials. If no avatar is uploaded, the default circle will be shown."
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:310:20
-#: app/pages/ProfileManageAdmin.tsx:332:18
+#: app/pages/ProfileManage.tsx:341:20
+#: app/pages/ProfileManageAdmin.tsx:360:18
 msgid "Avatar should be an image file. It's recommended to upload a square-sized image, otherwise it will be cropped to center square. File size should not be more than 256 KB."
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:324:16
-#: app/pages/ProfileManage.tsx:386:14
+#: app/pages/ProfileManage.tsx:355:16
+#: app/pages/ProfileManage.tsx:417:14
 msgid "Remove my account"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:341:18
+#: app/pages/ProfileManage.tsx:372:18
 msgid "Please confirm account removal"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:345:14
+#: app/pages/ProfileManage.tsx:376:14
 msgid "You are about to delete your account data from the system. Please confirm the action. You can close the window to cancel."
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:350:18
+#: app/pages/ProfileManage.tsx:381:18
 msgid "What will be deleted:"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:353:16
+#: app/pages/ProfileManage.tsx:384:16
 msgid "All your personal data including e-mail address, tenhou ID, name and surname"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:357:18
+#: app/pages/ProfileManage.tsx:388:18
 msgid "Your login credentials. YOU WON'T BE ABLE TO LOG IN AGAIN"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:359:16
+#: app/pages/ProfileManage.tsx:390:16
 msgid "Server administrator will also be unable to restore your access to your removed account."
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:364:18
+#: app/pages/ProfileManage.tsx:395:18
 msgid "What will NOT be deleted:"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:366:18
+#: app/pages/ProfileManage.tsx:397:18
 msgid "All your played games and events"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:367:18
+#: app/pages/ProfileManage.tsx:398:18
 msgid "All player stats and achievements"
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:370:14
+#: app/pages/ProfileManage.tsx:401:14
 msgid "The player name will be replaced with [Deleted account ####] everywhere."
 msgstr ""
 
-#: app/pages/ProfileManage.tsx:376:20
+#: app/pages/ProfileManage.tsx:407:20
 msgid "Please type in your title to proceed with removal"
 msgstr ""
 
-#: app/pages/ProfileManageAdmin.tsx:58:21
+#: app/pages/ProfileManageAdmin.tsx:61:21
 msgid "Update player account"
 msgstr ""
 
-#: app/pages/ProfileManageAdmin.tsx:58:56
-#: app/pages/ProfileSignup.tsx:43:16
-#: app/pages/ProfileSignup.tsx:159:16
+#: app/pages/ProfileManageAdmin.tsx:61:56
+#: app/pages/ProfileSignup.tsx:44:61
+#: app/pages/ProfileSignup.tsx:205:63
 msgid "Register new account"
 msgstr ""
 
-#: app/pages/ProfileManageAdmin.tsx:129:24
-#: app/pages/ProfileManageAdmin.tsx:164:24
-#: app/pages/ProfileSignup.tsx:109:20
+#: app/pages/ProfileManageAdmin.tsx:141:24
+#: app/pages/ProfileManageAdmin.tsx:177:24
+#: app/pages/ProfileSignup.tsx:135:20
 msgid "Success"
 msgstr ""
 
-#: app/pages/ProfileManageAdmin.tsx:130:26
+#: app/pages/ProfileManageAdmin.tsx:142:26
 msgid "Player was successfully registered"
 msgstr ""
 
-#: app/pages/ProfileManageAdmin.tsx:140:32
+#: app/pages/ProfileManageAdmin.tsx:152:32
 msgid "Failed to register player. Is your connection stable?"
 msgstr ""
 
-#: app/pages/ProfileManageAdmin.tsx:165:26
+#: app/pages/ProfileManageAdmin.tsx:178:26
 msgid "Player details were successfully saved"
 msgstr ""
 
-#: app/pages/ProfileManageAdmin.tsx:179:15
+#: app/pages/ProfileManageAdmin.tsx:192:15
 msgid "Failed to update player details. Is your connection stable?"
 msgstr ""
 
-#: app/pages/ProfileManageAdmin.tsx:235:26
+#: app/pages/ProfileManageAdmin.tsx:248:26
 msgid "Enter player's e-mail address"
 msgstr ""
 
-#: app/pages/ProfileManageAdmin.tsx:243:26
+#: app/pages/ProfileManageAdmin.tsx:256:26
 msgid "This is a title that will be shown in rating table and in mobile assistant. Please select some unique title, like nickname or name+surname."
 msgstr ""
 
-#: app/pages/ProfileManageAdmin.tsx:254:30
-#: app/pages/ProfileSignup.tsx:141:26
+#: app/pages/ProfileManageAdmin.tsx:282:30
+#: app/pages/ProfileSignup.tsx:185:26
 msgid "Enter strong password"
 msgstr ""
 
-#: app/pages/ProfileManageAdmin.tsx:274:26
+#: app/pages/ProfileManageAdmin.tsx:302:26
 msgid "Enter city of the player"
 msgstr ""
 
-#: app/pages/ProfileManageAdmin.tsx:281:26
+#: app/pages/ProfileManageAdmin.tsx:309:26
 msgid "Enter player's phone"
 msgstr ""
 
-#: app/pages/ProfileManageAdmin.tsx:344:21
+#: app/pages/ProfileManageAdmin.tsx:372:21
 msgid "Registration done!"
 msgstr ""
 
-#: app/pages/ProfileManageAdmin.tsx:346:21
+#: app/pages/ProfileManageAdmin.tsx:374:21
 msgid "Update player"
 msgstr ""
 
@@ -2480,7 +2725,7 @@ msgid "Reset my password"
 msgstr ""
 
 #: app/pages/ProfileResetPasswordConfirm.tsx:152:13
-#: app/pages/ProfileSignup.tsx:63:13
+#: app/pages/ProfileSignup.tsx:65:13
 msgid "Your password is too weak. Please enter stronger password."
 msgstr ""
 
@@ -2520,31 +2765,47 @@ msgstr ""
 msgid "Your password has been successfully reset. Now you can proceed to login page."
 msgstr ""
 
-#: app/pages/ProfileSignup.tsx:65:24
+#: app/pages/ProfileSignup.tsx:67:24
 msgid "You should read and accept the Privacy Policy"
 msgstr ""
 
-#: app/pages/ProfileSignup.tsx:93:13
+#: app/pages/ProfileSignup.tsx:113:15
+msgid "This email is already registered. Use another email."
+msgstr ""
+
+#: app/pages/ProfileSignup.tsx:119:13
 msgid "Failed to request registration. Is your connection stable?"
 msgstr ""
 
-#: app/pages/ProfileSignup.tsx:112:14
+#: app/pages/ProfileSignup.tsx:138:14
 msgid "Please check your mailbox for the verification email."
 msgstr ""
 
-#: app/pages/ProfileSignup.tsx:126:26
+#: app/pages/ProfileSignup.tsx:141:18
+msgid "Your code phrase will keep working until you confirm your email. Then use your new email and password to log in."
+msgstr ""
+
+#: app/pages/ProfileSignup.tsx:157:14
+msgid "Add an email and password to your current account. Your ID, characters and game progress will be kept."
+msgstr ""
+
+#: app/pages/ProfileSignup.tsx:168:26
 msgid "Enter your e-mail address"
 msgstr ""
 
-#: app/pages/ProfileSignup.tsx:149:20
+#: app/pages/ProfileSignup.tsx:193:20
 msgid "I've read the privacy policy listed below and accept its terms"
 msgstr ""
 
-#: app/pages/ProfileSignup.tsx:155:18
+#: app/pages/ProfileSignup.tsx:200:20
 msgid "Already registered?"
 msgstr ""
 
-#: app/pages/ProfileSignup.tsx:174:14
+#: app/pages/ProfileSignup.tsx:205:26
+msgid "Send confirmation email"
+msgstr ""
+
+#: app/pages/ProfileSignup.tsx:220:14
 msgid "show / hide"
 msgstr ""
 

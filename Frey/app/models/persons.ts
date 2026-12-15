@@ -23,8 +23,8 @@ import { Database } from '../database/db';
 import { Context } from '../context';
 import { GenericSuccessResponse } from 'tsclients/proto/atoms.pb';
 import { env } from '../helpers/env';
-import { sql } from 'kysely';
-import { RowMajsoulPlatformAccount, RowPerson } from '../database/schema';
+import { sql, type Updateable } from 'kysely';
+import { RowMajsoulPlatformAccount, type Person } from '../database/schema';
 import { Rights } from '../helpers/rights';
 import { IRedisClient } from '../helpers/cache/RedisClient';
 import { getNotificationSettingsCacheKey, getPersonalInfoCacheKey } from '../helpers/cache/schema';
@@ -44,6 +44,17 @@ import {
 } from '../helpers/errors';
 import { clearStatCache } from '../helpers/mimir';
 import { uploadAvatar } from '../helpers/avatars';
+import { assertEmailAvailable } from '../helpers/accountEmail';
+
+export function normalizeNickname(value: string) {
+  const nickname = value.trim().normalize('NFC');
+  if ([...nickname].length > 12 || /\p{Cc}/u.test(nickname)) {
+    throw new DataMalformedError(
+      'Nickname must be at most 12 characters without control characters'
+    );
+  }
+  return nickname.toLowerCase() === 'noname' ? '' : nickname;
+}
 
 export async function createAccount(
   db: Database,
@@ -99,13 +110,17 @@ export async function createAccount(
     ronin_id:
       personsCreateAccountPayload.roninId === '' ? null : personsCreateAccountPayload.roninId,
     title: personsCreateAccountPayload.title,
+    nickname: normalizeNickname(personsCreateAccountPayload.nickname ?? ''),
   };
-  const result = await db
-    .insertInto('person')
-    .values(value)
-    .returning('id')
-    .execute()
-    .catch(rethrowRoninIdTaken);
+  const result = await db.transaction().execute(async (transaction) => {
+    await assertEmailAvailable(transaction, personsCreateAccountPayload.email);
+    return transaction
+      .insertInto('person')
+      .values(value)
+      .returning('id')
+      .execute()
+      .catch(rethrowProfileIdentifierTaken);
+  });
 
   if (env.development) {
     await writeFile(
@@ -204,6 +219,7 @@ export async function depersonalizeAccount(
         city,
         title,
         tenhou_id: '',
+        nickname: '',
         ronin_id: null,
         phone,
         has_avatar: 0,
@@ -306,6 +322,8 @@ function toPersonInfo(r: PersonProfile, withPrivateData: boolean) {
     city: r.city ?? '',
     tenhouId: r.tenhou_id ?? '',
     title: r.title,
+    nickname: r.online_nickname || undefined,
+    codeAccount: r.code_account,
     country: r.country,
     email: withPrivateData ? r.email : '',
     phone: withPrivateData ? (r.phone ?? '') : '',
@@ -361,6 +379,7 @@ export async function findByTitle(
 ): Promise<PersonsFindByTitleResponse> {
   const persons = await db
     .selectFrom('person')
+    .$if(!payload.includeCodeAccounts, (query) => query.where('code_account', '=', false))
     .where((eb) =>
       eb(
         sql`to_tsvector('simple', coalesce(title, ''))`,
@@ -373,7 +392,16 @@ export async function findByTitle(
         )})`
       )
     )
-    .select(['id', 'city', 'tenhou_id', 'ronin_id', 'title', 'has_avatar', 'last_update'])
+    .select([
+      'id',
+      'city',
+      'tenhou_id',
+      'ronin_id',
+      'title',
+      'nickname',
+      'has_avatar',
+      'last_update',
+    ])
     .limit(10)
     .execute();
 
@@ -383,6 +411,7 @@ export async function findByTitle(
       city: r.city ?? '',
       tenhouId: r.tenhou_id ?? '',
       title: r.title,
+      nickname: r.nickname || undefined,
       hasAvatar: r.has_avatar === 1,
       lastUpdate: (r.last_update ? new Date(r.last_update) : new Date()).toISOString(),
       roninId: r.ronin_id ?? '',
@@ -513,13 +542,20 @@ export async function setNotificationsSettings(
   return { success: true };
 }
 
-function rethrowRoninIdTaken(error: unknown): never {
+function rethrowProfileIdentifierTaken(error: unknown): never {
   if (
     error instanceof Error &&
     'constraint' in error &&
     error.constraint === 'person_ronin_id_lower'
   ) {
     throw new ExistsError('Ronin ID is already taken');
+  }
+  if (
+    error instanceof Error &&
+    'constraint' in error &&
+    error.constraint === 'person_nickname_lower'
+  ) {
+    throw new ExistsError('Nickname is already taken');
   }
   throw error;
 }
@@ -564,11 +600,21 @@ export async function updatePersonalInfo(
   if (payload.roninId) {
     await assertRoninIdFree(db, payload.id, payload.roninId);
   }
+  const nickname = payload.nickname == null ? undefined : normalizeNickname(payload.nickname);
+  if (nickname) {
+    const owner = await db
+      .selectFrom('person')
+      .where('id', '!=', payload.id)
+      .where((eb) => eb(eb.fn('lower', ['nickname']), '=', eb.fn('lower', [eb.val(nickname)])))
+      .select('id')
+      .executeTakeFirst();
+    if (owner) throw new ExistsError('Nickname is already taken');
+  }
 
   // Do not persist a successful profile update until storage has accepted the image.
   await uploadAvatar(env.gullveigUrl, payload.id, payload.avatarData, env.internalQuerySecret);
 
-  const value: Partial<RowPerson> = {
+  const value: Updateable<Person> = {
     city: payload.city,
     country: payload.country,
     has_avatar: payload.hasAvatar ? 1 : 0,
@@ -580,6 +626,9 @@ export async function updatePersonalInfo(
   if (payload.roninId !== undefined) {
     value.ronin_id = payload.roninId === '' ? null : payload.roninId;
   }
+  if (nickname !== undefined) {
+    value.nickname = nickname;
+  }
 
   if (isSuperadmin) {
     // allow superadmin to change emails of users
@@ -588,12 +637,23 @@ export async function updatePersonalInfo(
     value.auth_reset_expires_at = null;
   }
 
-  await db
-    .updateTable('person')
-    .set(value)
-    .where('id', '=', payload.id)
-    .execute()
-    .catch(rethrowRoninIdTaken);
+  await db.transaction().execute(async (transaction) => {
+    if (isSuperadmin) {
+      await transaction
+        .selectFrom('person')
+        .select('id')
+        .where('id', '=', payload.id)
+        .forUpdate()
+        .execute();
+      await assertEmailAvailable(transaction, payload.email, payload.id);
+    }
+    await transaction
+      .updateTable('person')
+      .set(value)
+      .where('id', '=', payload.id)
+      .execute()
+      .catch(rethrowProfileIdentifierTaken);
+  });
 
   const promises = [];
   if (env.userinfoHook) {

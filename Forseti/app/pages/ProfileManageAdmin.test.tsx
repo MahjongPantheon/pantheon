@@ -67,12 +67,14 @@ function fieldText(testId: string) {
 }
 
 beforeEach(() => {
+  vi.stubEnv('VITE_ENABLE_PANTHEON_ADDON', 'true');
   vi.resetAllMocks();
   api.getCountries.mockResolvedValue({ countries: [] });
   api.getPersonalInfo.mockResolvedValue({
     id: 9,
     email: 'a@b.test',
     title: 'Alice',
+    nickname: 'AliceOnline',
     city: '',
     country: 'DE',
     phone: '',
@@ -83,6 +85,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   act(() => root.unmount());
   container.remove();
 });
@@ -128,6 +131,43 @@ it('confirms saved player details', async () => {
 
   expect(show).toHaveBeenCalledWith(expect.objectContaining({ color: 'green' }));
   expect(input('forseti-profile-manage-admin-ronin-id').value).toBe('alice');
+  expect(api.updatePersonalInfo.mock.calls[0][13]).toBe('AliceOnline');
+});
+
+it('reports a taken nickname on the field when editing a player', async () => {
+  api.updatePersonalInfo.mockRejectedValue({
+    code: 'already_exists',
+    msg: 'Nickname is already taken',
+  });
+  await render('9');
+  await save();
+  expect(fieldText('forseti-profile-manage-admin-nickname')).toContain(
+    'This nickname is already taken'
+  );
+  expect(show).not.toHaveBeenCalled();
+});
+
+it('sends a Unicode nickname when creating a player and reports duplicates', async () => {
+  api.createAccount.mockRejectedValue({ code: 'already_exists', msg: 'Nickname is already taken' });
+  await render();
+  await type('forseti-profile-manage-admin-email', 'b@c.test');
+  await type('forseti-profile-manage-admin-title', 'Bob');
+  await type('forseti-profile-manage-admin-nickname', ' 雀士 ');
+  await save();
+  expect(api.createAccount.mock.calls[0][8]).toBe('雀士');
+  expect(fieldText('forseti-profile-manage-admin-nickname')).toContain(
+    'This nickname is already taken'
+  );
+});
+
+it('rejects more than twelve Unicode characters when editing a nickname', async () => {
+  await render('9');
+  await type('forseti-profile-manage-admin-nickname', '😀'.repeat(13));
+  await save();
+  expect(api.updatePersonalInfo).not.toHaveBeenCalled();
+  expect(fieldText('forseti-profile-manage-admin-nickname')).toContain(
+    'Nickname cannot be longer than 12 characters'
+  );
 });
 
 it('confirms a registered player and clears the form', async () => {

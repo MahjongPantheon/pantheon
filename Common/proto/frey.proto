@@ -19,9 +19,42 @@ package common;
 import "proto/atoms.proto";
 
 service Frey {
+  rpc GetOnlineRatings(GetOnlineRatingsPayload) returns (GetOnlineRatingsResponse);
+  // Authenticated player's persistent common-lobby account.
+  rpc GetOnlineAccount(OnlineAccountPayload) returns (OnlineAccount);
+  rpc RefillOnlineCoins(OnlineAccountPayload) returns (OnlineAccount);
+  rpc GetOnlineShop(OnlineAccountPayload) returns (OnlineShopCollection);
+  rpc BuyOnlineShopItem(BuyOnlineShopItemPayload) returns (OnlineShopCollection);
+  rpc BuyOnlineMagicTool(BuyOnlineMagicToolPayload) returns (OnlineMagicToolResult);
+  rpc SelectOnlineShopItems(SelectOnlineShopItemsPayload) returns (OnlineShopCollection);
+  rpc GetOnlineCharacters(OnlineAccountPayload) returns (OnlineCharacterCollection);
+  // Internal only: non-login identities for tournament filler seats.
+  rpc GetTournamentBotPlayers(OnlineAccountPayload)
+      returns (TournamentBotPlayersResponse);
+  rpc GetPlayerCharacters(GetOnlineRatingsPayload) returns (GetPlayerCharactersResponse);
+  rpc BuyOnlineTicket(OnlineTicketRequest) returns (OnlineTicketResult);
+  rpc SpendOnlineTicket(OnlineTicketRequest) returns (OnlineTicketResult);
+  rpc DeclineOnlineCharacterChallenge(OnlineCharacterChallengeRequest) returns (OnlineCharacterChallenge);
+  rpc AcknowledgeOnlineCharacterChallenge(OnlineCharacterChallengeRequest) returns (GenericSuccessResponse);
+  // Internal Njord owner only. Clients cannot submit scores or grant characters.
+  rpc StartOnlineCharacterChallenge(StartOnlineCharacterChallengePayload) returns (OnlineCharacterChallenge);
+  rpc FinishOnlineCharacterChallenge(FinishOnlineCharacterChallengePayload) returns (OnlineCharacterChallenge);
+  rpc SelectOnlineCharacter(SelectOnlineCharacterPayload) returns (OnlineCharacterCollection);
+  rpc UnlockOnlineOutfit(SelectOnlineCharacterPayload) returns (OnlineCharacterCollection);
+  rpc ContributeOnlineOutfit(ContributeOnlineOutfitPayload) returns (OnlineCharacterCollection);
+  rpc SelectOnlineOutfit(SelectOnlineOutfitPayload) returns (OnlineCharacterCollection);
+  // Trusted Njord completion only; idempotent by match_id.
+  rpc RecordOnlineSession(RecordOnlineSessionPayload) returns (RecordOnlineSessionResponse);
+  // Internal migration freezes the old rating before Mimir starts writing it.
+  rpc ClaimGamingAccounts(GamingAccountsClaimPayload) returns (GamingAccountsClaimResponse);
+  rpc RecordGamingCoins(RecordOnlineSessionPayload) returns (RecordOnlineSessionResponse);
   rpc RequestRegistration(AuthRequestRegistrationPayload) returns (AuthRequestRegistrationResponse);
   rpc ApproveRegistration(AuthApproveRegistrationPayload) returns (AuthApproveRegistrationResponse);
   rpc Authorize(AuthAuthorizePayload) returns (AuthAuthorizeResponse);
+  rpc RegisterCodeAccount(CodeAccountRegisterPayload) returns (CodeAccountRegisterResponse);
+  rpc AuthorizeCodePhrase(CodePhraseAuthorizePayload) returns (AuthAuthorizeResponse);
+  rpc RequestAccountUpgrade(AuthRequestRegistrationPayload) returns (AuthRequestRegistrationResponse);
+  rpc ApproveAccountUpgrade(AuthApproveRegistrationPayload) returns (AuthApproveRegistrationResponse);
   rpc QuickAuthorize(AuthQuickAuthorizePayload) returns (AuthQuickAuthorizeResponse);
   rpc Me(AuthMePayload) returns (AuthMeResponse);
   rpc DepersonalizeAccount(DepersonalizePayload) returns (GenericSuccessResponse);
@@ -56,6 +89,179 @@ service Frey {
   rpc E2eUnregisterPlayers(E2eEventPlayersPayload)
       returns (GenericSuccessResponse);
 }
+
+enum OnlineRank {
+  NOVICE = 0;
+  ROOKIE = 1;
+  ADVANCED = 2;
+  EXPERT = 3;
+  MASTER = 4;
+  GRANDMASTER = 5;
+}
+
+message OnlineRating {
+  int32 person_id = 1;
+  double rating = 2;
+  OnlineRank rank = 3;
+}
+
+message GetOnlineRatingsPayload { repeated int32 person_ids = 1; }
+message GetOnlineRatingsResponse { repeated OnlineRating ratings = 1; }
+
+message OnlineAccountPayload {}
+message OnlineAccount {
+  OnlineRating rating = 1;
+  int32 coins = 2;
+  // Unix milliseconds; zero if no refill has ever been requested.
+  double next_coin_refill_at = 3;
+  bool can_refill_coins = 4;
+  int32 silver_tickets = 5;
+  int32 gold_tickets = 6;
+}
+
+enum OnlineTicketType {
+  SILVER = 0;
+  GOLD = 1;
+}
+
+message OnlineCharacter {
+  // Stable asset identity; display names and histories are server-owned content.
+  string id = 1;
+  string name = 2;
+  string history = 3;
+}
+message OnlineTicketOffer {
+  OnlineTicketType type = 1;
+  int32 price = 2;
+  int32 success_percent = 3;
+}
+message OnlineCharacterCollection {
+  repeated OnlineCharacter characters = 1;
+  repeated string owned_character_ids = 2;
+  string selected_character_id = 3;
+  repeated OnlineTicketOffer ticket_offers = 4;
+  int32 gems = 5;
+  int32 outfit_price = 6;
+  repeated string unlocked_bond_character_ids = 7;
+  repeated string active_bond_character_ids = 8;
+  repeated OnlineOutfitProgress outfit_progress = 9;
+  optional OnlineCharacterChallenge character_challenge = 10;
+}
+enum OnlineChallengeStatus {
+  OFFERED = 0;
+  PLAYING = 1;
+  WON = 2;
+  LOST = 3;
+  DECLINED = 4;
+}
+message OnlineCharacterChallenge {
+  string id = 1;
+  string character_id = 2;
+  OnlineChallengeStatus status = 3;
+  string match_id = 4;
+  int32 player_score = 5;
+  int32 target_score = 6;
+  int32 awarded_gems = 7;
+  string character_name = 8;
+}
+message OnlineCharacterChallengeRequest { string challenge_id = 1; }
+message StartOnlineCharacterChallengePayload {
+  string challenge_id = 1;
+  int32 person_id = 2;
+  string match_id = 3;
+}
+message FinishOnlineCharacterChallengePayload {
+  string challenge_id = 1;
+  int32 person_id = 2;
+  string match_id = 3;
+  int32 player_score = 4;
+  int32 target_score = 5;
+  bool forfeited = 6;
+}
+message OnlineOutfitProgress {
+  string character_id = 1;
+  int32 spent_gems = 2;
+}
+message ContributeOnlineOutfitPayload {
+  string character_id = 1;
+  int32 amount = 2;
+  // Reuse when retrying the same permanent contribution.
+  string request_id = 3;
+}
+message OnlinePlayerCharacter {
+  int32 person_id = 1;
+  string character_id = 2;
+  bool bond_outfit = 3;
+  bool bond_unlocked = 4;
+}
+message GetPlayerCharactersResponse { repeated OnlinePlayerCharacter players = 1; }
+message OnlineTicketRequest {
+  OnlineTicketType type = 1;
+  // Reuse for retries of the same purchase or draw; scoped to the authenticated player.
+  string request_id = 2;
+}
+message OnlineTicketResult {
+  OnlineAccount account = 1;
+  OnlineCharacterCollection collection = 2;
+  optional string acquired_character_id = 3;
+  int32 awarded_gems = 4;
+  optional OnlineCharacterChallenge character_challenge = 5;
+}
+message SelectOnlineCharacterPayload { string character_id = 1; }
+message TournamentBotPlayersResponse {
+  repeated int32 person_ids = 1;
+}
+message SelectOnlineOutfitPayload {
+  string character_id = 1;
+  bool bond_outfit = 2;
+}
+
+message OnlineSessionPlayer {
+  int32 person_id = 1;
+  int32 starting_score = 2;
+  int32 final_score = 3;
+  // Match-local pool bot: display-only starting balances, never a Frey person.
+  optional OnlineSessionBot bot = 4;
+}
+
+message OnlineSessionBot {
+  double rating = 1;
+  OnlineRank rank = 2;
+  int32 coins = 3;
+}
+
+message RecordOnlineSessionPayload {
+  string match_id = 1;
+  int32 lobby_id = 2;
+  // Initial seat order breaks ties. Four seats; explicit AI practice and event games are excluded.
+  repeated OnlineSessionPlayer players = 3;
+  // Authoritative completed ReplayGame, supplied by Njord for new gaming statistics.
+  optional string game = 4;
+}
+
+message GamingAccountsClaimPayload {
+  repeated int32 person_ids = 1;
+  optional string match_id = 2;
+}
+message GamingAccountsClaimResponse {
+  repeated OnlineRating ratings = 1;
+  optional string legacy_fingerprint = 2;
+  repeated OnlineRatingChange legacy_changes = 3;
+}
+
+message OnlineRatingChange {
+  int32 person_id = 1;
+  double before = 2;
+  double after = 3;
+  OnlineRank rank_before = 4;
+  OnlineRank rank_after = 5;
+  int32 place = 6;
+  // Absent on historical sessions recorded before coins were introduced.
+  optional int32 coins_before = 7;
+  optional int32 coins_after = 8;
+}
+
+message RecordOnlineSessionResponse { repeated OnlineRatingChange changes = 1; }
 
 message E2eCreateAccountsPayload {
   repeated PersonsCreateAccountPayload people = 1;
@@ -98,6 +304,15 @@ message AuthAuthorizeResponse {
   string auth_token = 2;
 }
 
+message CodeAccountRegisterPayload { string username = 1; }
+message CodeAccountRegisterResponse {
+  int32 person_id = 1;
+  string auth_token = 2;
+  // Returned only at creation; never stored as plaintext.
+  string passphrase = 3;
+}
+message CodePhraseAuthorizePayload { string passphrase = 1; }
+
 message AuthQuickAuthorizePayload {
   int32 person_id = 1;
   string auth_token = 2;
@@ -120,6 +335,7 @@ message AuthMeResponse {
   bool has_avatar = 9;
   string last_update = 10;
   string ronin_id = 11;
+  bool code_account = 12;
 }
 
 message AuthChangePasswordPayload {
@@ -205,6 +421,7 @@ message PersonsCreateAccountPayload {
   string tenhou_id = 6;
   string country = 7;
   optional string ronin_id = 8;
+  optional string nickname = 9;
 }
 
 message PersonsCreateAccountResponse {
@@ -225,6 +442,7 @@ message PersonsUpdatePersonalInfoPayload {
   optional int32 ms_friend_id = 11;
   optional int32 ms_account_id = 12;
   optional string ronin_id = 13;
+  optional string nickname = 14;
 }
 
 message PersonsGetPersonalInfoPayload {
@@ -253,6 +471,8 @@ message PersonsFindByTenhouIdsResponse {
 
 message PersonsFindByTitlePayload {
   string query = 1;
+  // Offline player selectors exclude code accounts unless explicitly requested.
+  optional bool include_code_accounts = 2;
 }
 
 message PersonsFindByTitleResponse {
@@ -282,4 +502,37 @@ message PersonsSetNotificationsSettingsPayload {
   int32 person_id = 1;
   string telegram_id = 2;
   string notifications = 3;
+}
+
+// Purchases are permanent and repeatable without charging twice for an owned item.
+message OnlineShopItem {
+  string id = 1;
+  string kind = 2;
+  uint32 price = 3;
+}
+message OnlineShopCollection {
+  repeated OnlineShopItem items = 1;
+  repeated string owned_item_ids = 2;
+  repeated string selected_item_ids = 3;
+  uint32 gems = 4;
+  repeated OnlineMagicToolOffer magic_tool_offers = 5;
+}
+message OnlineMagicToolOffer {
+  string id = 1;
+  uint32 price = 2;
+}
+message BuyOnlineMagicToolPayload {
+  string item_id = 1;
+  // Reuse for retries of this purchase, including after a lost response.
+  string request_id = 2;
+}
+message OnlineMagicToolResult {
+  OnlineAccount account = 1;
+  OnlineCharacterCollection collection = 2;
+}
+message BuyOnlineShopItemPayload { string item_id = 1; }
+// Replace the selection of one category; backgrounds allow zero or more items.
+message SelectOnlineShopItemsPayload {
+  string kind = 1;
+  repeated string item_ids = 2;
 }

@@ -1,12 +1,28 @@
 import { Embeddable, Property } from '@mikro-orm/decorators/legacy';
 
 import { Yaku, yakuListExcept } from '../../src/helpers/yaku.js';
-import { ComplexUma, EndingPolicy, RulesetConfig, Uma, UmaType } from 'tsclients/proto/atoms.pb.js';
+import {
+  ComplexUma,
+  EndingPolicy,
+  RulesetConfig,
+  TurnDuration,
+  Uma,
+  UmaType,
+} from 'tsclients/proto/atoms.pb.js';
 
 @Embeddable()
 export class RulesetEntity {
   @Property()
-  baseRuleset!: 'ema' | 'ema2025' | 'wrc' | 'jpmlA' | 'tenhounet' | 'rrc' | 'sanma' | 'custom';
+  baseRuleset!:
+    | 'ema'
+    | 'ema2025'
+    | 'wrc'
+    | 'jpmlA'
+    | 'tenhounet'
+    | 'rrc'
+    | 'sanma'
+    | 'pantheon'
+    | 'custom';
 
   @Property()
   title!: string;
@@ -15,7 +31,16 @@ export class RulesetEntity {
   rules!: RulesetConfig;
 
   constructor(
-    baseRuleset: 'ema' | 'ema2025' | 'wrc' | 'jpmlA' | 'tenhounet' | 'rrc' | 'sanma' | 'custom',
+    baseRuleset:
+      | 'ema'
+      | 'ema2025'
+      | 'wrc'
+      | 'jpmlA'
+      | 'tenhounet'
+      | 'rrc'
+      | 'sanma'
+      | 'pantheon'
+      | 'custom',
     title: string,
     rules: RulesetConfig
   ) {
@@ -75,6 +100,8 @@ export class RulesetEntity {
           chomboCountsAsHand: false,
           honbaValuePerPlayer: 100,
           doubleYakuman: [],
+          withAkadora: true,
+          turnDuration: TurnDuration.TURN_DURATION_20_5,
           withSanma: false,
           sanmaDrawPayments: 0,
           sanmaChomboPayments: 0,
@@ -156,6 +183,8 @@ export class RulesetEntity {
           chomboCountsAsHand: false,
           honbaValuePerPlayer: 100,
           doubleYakuman: [],
+          withAkadora: true,
+          turnDuration: TurnDuration.TURN_DURATION_20_5,
           withSanma: false,
           sanmaDrawPayments: 0,
           sanmaChomboPayments: 0,
@@ -209,6 +238,8 @@ export class RulesetEntity {
           chomboCountsAsHand: false,
           honbaValuePerPlayer: 100,
           doubleYakuman: [],
+          withAkadora: true,
+          turnDuration: TurnDuration.TURN_DURATION_20_5,
           withSanma: false,
           sanmaDrawPayments: 0,
           sanmaChomboPayments: 0,
@@ -257,6 +288,8 @@ export class RulesetEntity {
           chomboCountsAsHand: false,
           honbaValuePerPlayer: 100,
           doubleYakuman: [],
+          withAkadora: true,
+          turnDuration: TurnDuration.TURN_DURATION_20_5,
           withSanma: false,
           sanmaDrawPayments: 0,
           sanmaChomboPayments: 0,
@@ -310,10 +343,23 @@ export class RulesetEntity {
           chomboCountsAsHand: true,
           honbaValuePerPlayer: 100,
           doubleYakuman: [],
+          withAkadora: true,
+          turnDuration: TurnDuration.TURN_DURATION_20_5,
           withSanma: false,
           sanmaDrawPayments: 0,
           sanmaChomboPayments: 0,
         });
+      case 'pantheon': {
+        const rules = RulesetEntity.createRuleset('tenhounet').rules;
+        return new RulesetEntity(baseRuleset, 'Pantheon online game', {
+          ...rules,
+          playAdditionalRounds: false,
+          withTobi: false,
+          withLeadingDealerGameOver: false,
+          withNagashiMangan: false,
+          gameExpirationTime: 0,
+        });
+      }
       case 'sanma': {
         const rules = RulesetEntity.createRuleset('ema').rules;
         return new RulesetEntity(baseRuleset, 'Three-player riichi (sanma) rules', {
