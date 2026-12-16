@@ -133,7 +133,11 @@ export const HandOfPlayer = (props: IProps) => {
   return (
     <div className={styles.wrapper} data-testid={`tyr-hand-player-${props.playerId}`}>
       <div className={clsx(styles.beforeYaku, topShadowDisabled ? styles.noShadow : null)}></div>
-      <div className={styles.yakuList} onScroll={onScroll}>
+      <div
+        className={styles.yakuList}
+        onScroll={onScroll}
+        data-testid={`tyr-hand-player-${props.playerId}-list`}
+      >
         {props.yaku.map((y) => {
           if (!yakuhaiButtons.includes(y)) return renderYakuButton(y);
           if (y !== firstYakuhai) return null;

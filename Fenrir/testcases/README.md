@@ -2,6 +2,9 @@
 
 [UI-006](ui-006-addon-rollout.md) checks default-off controls and late runtime configuration using only public services.
 
+[UI-007](ui-007-tyr-yaku-safe-areas.md) checks Tyr yaku-list scrolling and visible
+navigation with emulated iPhone PWA safe areas in portrait and landscape.
+
 Describe one user outcome per case using [template.md](template.md). Keep a complete journey, such as sign-up, email confirmation, and login, together when those stages prove one outcome.
 
 Use a stable ID and one Markdown file per case, named `<lowercase-id>-<scenario>.md`. Start every Playwright test title with `<ID>: ` so descriptions and reports can be matched. Before implementing a supplied case, search the specs for its ID and check this index for equivalent coverage. Update an existing matching test instead of recreating it. Preserve established IDs and assign an unused ID only to a new case.

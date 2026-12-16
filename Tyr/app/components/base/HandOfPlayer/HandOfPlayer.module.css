@@ -8,11 +8,13 @@
   margin: 10px;
   margin-bottom: 0;
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-wrap: wrap;
   justify-content: stretch;
   gap: 4px;
   overflow-y: scroll;
+  overscroll-behavior-y: contain;
   scrollbar-width: none;
 }
 
@@ -99,6 +101,7 @@
 }
 
 .other {
+  flex-shrink: 0;
   padding: 10px;
   display: flex;
   flex-direction: column;

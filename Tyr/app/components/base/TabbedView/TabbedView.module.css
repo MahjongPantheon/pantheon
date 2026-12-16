@@ -1,11 +1,14 @@
 .tabWrapper {
   width: 100%;
+  height: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
 }
 
 .tabHeadScroller {
   display: flex;
+  flex-shrink: 0;
   justify-content: space-between;
   gap: 10px;
   border-bottom: 2px solid var(--border-color);
@@ -24,7 +27,14 @@
 }
 
 .tabContentView {
+  flex: 1;
+  min-height: 0;
   background-color: var(--page-bg);
+
+  & .tabViewport,
+  & .tabContainer {
+    height: 100%;
+  }
 }
 
 .tabHeadStrip {
@@ -32,7 +42,7 @@
 }
 
 .tabContent {
-  height: calc(100svh - 126px);
+  height: 100%;
   position: relative;
   flex: 0 0 100%;
   min-width: 0;
