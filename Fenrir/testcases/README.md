@@ -2,8 +2,9 @@
 
 [UI-006](ui-006-addon-rollout.md) checks default-off controls and late runtime configuration using only public services.
 
-[UI-007](ui-007-tyr-yaku-safe-areas.md) checks Tyr yaku-list scrolling and visible
-navigation with emulated iPhone PWA safe areas in portrait and landscape.
+[UI-007](ui-007-tyr-yaku-safe-areas.md) checks Tyr yaku-list scrolling, horizontal
+overflow, and visible navigation for tsumo and single/double/triple ron with
+emulated iPhone PWA safe areas in portrait and landscape.
 
 Describe one user outcome per case using [template.md](template.md). Keep a complete journey, such as sign-up, email confirmation, and login, together when those stages prove one outcome.
 

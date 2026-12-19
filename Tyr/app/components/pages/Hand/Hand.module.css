@@ -1,6 +1,8 @@
 .wrapper {
   /* Use the app's safe-area height and keep navigation outside the scrolling list. */
   display: grid;
+  /* Winner tabs must shrink to the viewport instead of widening the grid. */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto;
   height: 100%;
 }
