@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
+import { renderToString } from 'react-dom/server';
 import { act, cleanup, render } from '@testing-library/react';
-import { afterEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { Layout } from './Layout';
 
 const { analytics, storage } = vi.hoisted(() => ({
@@ -29,21 +30,24 @@ vi.mock('./components/AppHeader', () => ({ AppHeader: () => null }));
 vi.mock('./components/AppFooter', () => ({ AppFooter: () => null }));
 vi.mock('./components/MainMenu', () => ({ MainMenu: () => null }));
 vi.mock('./components/AddOnlineReplayModal', () => ({ AddOnlineReplayModal: () => null }));
-vi.mock('./Main', () => ({ Main: ({ children }: React.PropsWithChildren) => children }));
 vi.mock('./helpers/fontLoader', () => ({ fontLoader: vi.fn() }));
 vi.mock('wouter', () => ({ useRoute: () => [false, null] }));
 
-afterEach(() => {
-  cleanup();
-  vi.unstubAllGlobals();
-});
-
-it('registers each navigation listener once in StrictMode and removes it on unmount', () => {
+beforeEach(() => {
   vi.stubGlobal('matchMedia', () => ({
     matches: false,
     addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
   }));
+});
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+it('registers each navigation listener once in StrictMode and removes it on unmount', () => {
   const view = render(
     <StrictMode>
       <Layout>
@@ -60,4 +64,30 @@ it('registers each navigation listener once in StrictMode and removes it on unmo
   for (const type of ['popstate', 'pushState', 'replaceState'])
     window.dispatchEvent(new Event(type));
   expect(analytics.trackView).not.toHaveBeenCalled();
+});
+
+it.each([
+  { date: new Date(2026, 11, 20, 12), decorated: false },
+  { date: new Date(2026, 11, 21, 12), decorated: true },
+  { date: new Date(2026, 11, 31, 12), decorated: true },
+  { date: new Date(2027, 0, 1, 12), decorated: true },
+  { date: new Date(2027, 0, 9, 12), decorated: true },
+  { date: new Date(2027, 0, 10, 12), decorated: false },
+  { date: new Date(2027, 5, 25, 12), decorated: false },
+])('uses the current holiday date in SSR and the browser ($date)', ({ date, decorated }) => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(date);
+  const layout = (
+    <Layout>
+      <div>Content</div>
+    </Layout>
+  );
+
+  // Render the same imported Layout at different dates, as a long-lived SSR worker does.
+  const server = document.createElement('div');
+  server.innerHTML = renderToString(layout);
+  expect(server.querySelector('main')!.classList.contains('newyear')).toBe(decorated);
+
+  const view = render(layout);
+  expect(view.getByRole('main').classList.contains('newyear')).toBe(decorated);
 });

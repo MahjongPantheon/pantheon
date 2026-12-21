@@ -40,11 +40,6 @@ import { useRoute } from 'wouter';
 import { fontLoader } from './helpers/fontLoader';
 import './App.css';
 
-const curDate = new Date();
-const haveNySpecs =
-  (curDate.getMonth() === 11 && curDate.getDate() > 20) ||
-  (curDate.getMonth() === 0 && curDate.getDate() < 10);
-
 export function Layout({
   children,
   emotionCache,
@@ -52,6 +47,11 @@ export function Layout({
   children: ReactNode;
   emotionCache?: EmotionCache;
 }) {
+  // SSR workers can stay running across the holiday boundaries.
+  const curDate = new Date();
+  const haveNySpecs =
+    (curDate.getMonth() === 11 && curDate.getDate() > 20) ||
+    (curDate.getMonth() === 0 && curDate.getDate() < 10);
   const storage = useStorage();
   const i18n = useI18n();
   const [useDimmed, setUseDimmed] = useState<boolean>(storage.getDimmed());
