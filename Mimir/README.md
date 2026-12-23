@@ -111,15 +111,20 @@ failure semantics; database idempotency does not make remote calls transactional
 Supervisor runs the compiled `cron.js` in production and `cron/cron.ts` in development,
 a scheduler with no database or Redis connections. The production API and workers
 use generated ORM metadata; TypeScript reflection is confined to source tools and builds.
-Every minute it launches a separate Node process for each of `achievements`,
-`playerStats`, `scoring`, and `metrics`. Each process initializes its own services, executes
+Every minute it starts a cycle of `achievements`, `playerStats`, `metrics`, and
+`scoring`, launching one separate Node process at a time with a five-second pause
+between workers. Each process initializes its own services, executes
 one bounded batch, closes its services, and exits. Business handlers accept a
 repository; `cron/runner.ts` owns initialization, transactions, and cleanup.
 
 The scheduler skips a job type while its previous child is still running. A
 PostgreSQL transaction advisory lock also excludes workers of the same type
 across scheduler processes and containers. Lock identifiers in `cron/jobs.ts`
-must remain stable across deployments. Different job types can run concurrently.
+must remain stable across deployments. Scheduled job types run sequentially within
+a scheduler. If a cycle takes longer than a minute, intervening ticks are skipped
+rather than queued. A failed job is logged and the cycle continues with the next
+type; shutdown cancels pauses.
+Advisory locks remain per type across containers.
 Results and completed queue entries commit together. Failed batches remain queued
 for the next tick; all started operations settle before rollback begins.
 
@@ -144,9 +149,10 @@ stops scheduling and terminates active children. PostgreSQL releases their locks
 when their transactions end or their connections close. Supervisor allows fifteen
 seconds for shutdown and terminates the process group as a fallback.
 
-Workers log JSON records with job name, status, processed count, and duration;
-the scheduler also logs child exit codes, signals, and timeouts. Missed ticks are
-skipped, not replayed; queued rebuilds remain in PostgreSQL. Metrics requests have
+Workers log JSON records with job name, status, processed count, duration,
+process CPU milliseconds (user/system), and peak RSS in KiB. CPU and RSS include
+process startup and exclude final service cleanup; the scheduler also logs child
+exit codes, signals, and timeouts. Missed ticks are skipped, not replayed; queued rebuilds remain in PostgreSQL. Metrics requests have
 a thirty-second HTTP timeout. To run one execution manually from Mimir:
 `pnpm exec tsx cron/worker.ts achievements` (use the normal environment; this
 processes queued jobs in its configured database).

@@ -241,6 +241,22 @@ Please note that one-liner will rollback both mimir and frey databases!
 Please note that backups will consume quite much disk space. To clean up some space you may consider deleting the `/var/lib/postgresql/backup/.git` directory
 and changing the `BACKUP_GIT_REMOTE` variable, followed by containers restart.
 
+### Container healthcheck cost
+
+Application healthchecks inspect Supervisor through its configured local XML-RPC
+endpoint and check every required TCP listener. They retain startup failure
+markers and include cron processes and development watchers. Probes do not spawn
+`supervisorctl`/Python or call application RPCs, databases, or Redis.
+
+All three execution modes probe every 30 seconds in steady state, with five-second
+startup probes during the 60-second start period. Three failures mark a running
+container unhealthy (roughly 90 seconds); initial readiness still becomes healthy
+as soon as a probe succeeds. Image deployments need updated images and recreated
+containers to use the new probe and cadence.
+
+See [the load-average investigation](docs/technical/load-average.md) for measurements,
+cron scheduling changes, validation, and production follow-up.
+
 ### Development environment
 
 Pantheon developer environment works on *nix hosts (mac, linux, *bsd). Windows-based systems

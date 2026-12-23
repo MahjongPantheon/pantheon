@@ -11,6 +11,62 @@ function createChild() {
 
 afterEach(() => vi.useRealTimers());
 
+it('runs a cycle serially with pauses, skips overlapping ticks, and continues after failure', async () => {
+  vi.useFakeTimers();
+  const children = [createChild(), createChild(), createChild()];
+  const launch = vi
+    .fn<(name: string) => ChildProcess>()
+    .mockReturnValueOnce(children[0])
+    .mockReturnValueOnce(children[1])
+    .mockReturnValueOnce(children[2]);
+  const scheduler = new JobScheduler(1000, 100, launch, 5000);
+  const names = ['achievements', 'playerStats', 'metrics'] as const;
+  const cycle = scheduler.runCycle(names);
+  expect(launch.mock.calls).toEqual([['achievements']]);
+  await scheduler.runCycle(names);
+  children[0].emit('exit', 0, null);
+  expect(launch).toHaveBeenCalledTimes(1);
+  children[0].emit('close', 0, null);
+  await vi.advanceTimersByTimeAsync(4999);
+  expect(launch).toHaveBeenCalledTimes(1);
+  await vi.advanceTimersByTimeAsync(1);
+  expect(launch.mock.calls).toEqual([['achievements'], ['playerStats']]);
+  children[1].emit('close', 1, null);
+  await vi.advanceTimersByTimeAsync(5000);
+  expect(launch.mock.calls).toEqual([['achievements'], ['playerStats'], ['metrics']]);
+  children[2].emit('close', 0, null);
+  await cycle;
+  expect(vi.getTimerCount()).toBe(0);
+  await scheduler.runCycle([]);
+});
+
+it('cancels a cycle pause immediately on shutdown and never launches its remaining jobs', async () => {
+  vi.useFakeTimers();
+  const child = createChild();
+  const launch = vi.fn<() => ChildProcess>().mockReturnValue(child);
+  const scheduler = new JobScheduler(1000, 100, launch, 5000);
+  const cycle = scheduler.runCycle(['achievements', 'metrics']);
+  child.emit('close', 0, null);
+  await vi.advanceTimersByTimeAsync(0);
+  await scheduler.stop();
+  await cycle;
+  await scheduler.runCycle(['metrics']);
+  expect(launch).toHaveBeenCalledTimes(1);
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+it('terminates and reaps the active cycle child before completing shutdown', async () => {
+  const child = createChild();
+  const launch = vi.fn<() => ChildProcess>().mockReturnValue(child);
+  const scheduler = new JobScheduler(1000, 100, launch);
+  const cycle = scheduler.runCycle(['achievements', 'metrics']);
+  const stopping = scheduler.stop();
+  expect(child.kill).toHaveBeenCalledWith('SIGTERM');
+  child.emit('close', null, 'SIGTERM');
+  await Promise.all([stopping, cycle]);
+  expect(launch).toHaveBeenCalledTimes(1);
+});
+
 it('skips duplicate executions until the child closes, while allowing other job types', async () => {
   const children = [createChild(), createChild(), createChild()];
   const launch = vi

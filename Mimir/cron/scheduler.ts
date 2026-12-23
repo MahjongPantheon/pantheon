@@ -14,12 +14,50 @@ export class JobScheduler {
   private readonly running = new Map<JobName, Promise<void>>();
   private readonly terminators = new Set<() => void>();
   private stopping = false;
+  private cycle?: Promise<void>;
+  private resume?: () => void;
 
   constructor(
     private readonly timeoutMs = 300_000,
     private readonly graceMs = 5_000,
-    private readonly launch: (name: JobName) => ChildProcess = launchWorker
+    private readonly launch: (name: JobName) => ChildProcess = launchWorker,
+    private readonly pauseMs = 5_000
   ) {}
+
+  async runCycle(names: readonly JobName[]) {
+    // Skip ticks rather than accumulating a backlog when a cycle takes a minute.
+    if (this.stopping || this.cycle) return;
+    this.cycle = this.executeCycle(names);
+    try {
+      await this.cycle;
+    } finally {
+      this.cycle = undefined;
+    }
+  }
+
+  private async executeCycle(names: readonly JobName[]) {
+    for (const [index, name] of names.entries()) {
+      if (this.stopping) break;
+      try {
+        await this.run(name);
+      } catch (error) {
+        console.error(JSON.stringify({ job: name, status: 'failed', error: String(error) }));
+      }
+      if (!this.stopping && index < names.length - 1) {
+        await new Promise<void>((resolve) => {
+          const timer = setTimeout(() => {
+            this.resume = undefined;
+            resolve();
+          }, this.pauseMs);
+          this.resume = () => {
+            clearTimeout(timer);
+            this.resume = undefined;
+            resolve();
+          };
+        });
+      }
+    }
+  }
 
   async run(name: JobName) {
     if (this.stopping || this.running.has(name)) {
@@ -37,8 +75,10 @@ export class JobScheduler {
 
   async stop() {
     this.stopping = true;
+    this.resume?.();
     this.terminators.forEach((terminate) => terminate());
     await Promise.allSettled(this.running.values());
+    await this.cycle;
   }
 
   private execute(name: JobName) {

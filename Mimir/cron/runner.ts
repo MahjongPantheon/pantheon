@@ -42,7 +42,17 @@ export async function runWorker(name: JobName, config: Options) {
   try {
     await repo.cache.connect();
     const result = await runJob(repo, name);
-    console.log(JSON.stringify({ job: name, ...result, durationMs: Date.now() - startedAt }));
+    const usage = process.resourceUsage();
+    console.log(
+      JSON.stringify({
+        job: name,
+        ...result,
+        durationMs: Date.now() - startedAt,
+        cpuUserMs: usage.userCPUTime / 1000,
+        cpuSystemMs: usage.systemCPUTime / 1000,
+        maxRssKiB: usage.maxRSS,
+      })
+    );
   } finally {
     await repo.destroy();
   }

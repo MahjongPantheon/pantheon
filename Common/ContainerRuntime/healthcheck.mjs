@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { createConnection } from 'node:net';
 import { pathToFileURL } from 'node:url';
 import { startupStatus } from './startup-status.mjs';
+import { supervisorHealth } from './supervisor-health.mjs';
 
 const range = (start, count) => Array.from({ length: count }, (_, index) => start + index);
 export const servicePorts = {
@@ -47,9 +48,13 @@ export function listening(port) {
 
 export async function healthy(
   service,
-  { readyPath = '/run/pantheon-ready', probe = listening, supervisor } = {}
+  { readyPath = '/run/pantheon-ready', probe = listening, supervisor = supervisorHealth } = {}
 ) {
-  if (startupStatus(service, { readyPath, supervisor }) !== 'ready' || !servicePorts[service]) {
+  if (
+    !servicePorts[service] ||
+    startupStatus(service, { readyPath, supervisor: () => 'ready' }) !== 'ready' ||
+    (await supervisor(service)) !== 'ready'
+  ) {
     return false;
   }
   const ports =

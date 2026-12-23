@@ -72,6 +72,10 @@ for (const mode of ['dev', 'source', 'image']) {
       const service = data.services[`${name}.pantheon.internal`];
       if (mode === 'dev') assert.equal(service.restart ?? 'no', 'no', `${mode}: ${name}`);
       assert.equal(service.labels['io.pantheon.mode'], mode);
+      assert.equal(service.healthcheck.interval, '30s', `${mode}: ${name} health cadence`);
+      assert.equal(service.healthcheck.start_interval, '5s');
+      assert.equal(service.healthcheck.start_period, '1m0s');
+      assert.equal(service.healthcheck.retries, 3);
       const sources = (service.volumes ?? []).filter(
         (mount) => mount.type === 'bind' && mount.target.startsWith('/var/www/html/')
       );

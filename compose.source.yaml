@@ -55,7 +55,9 @@ services:
       - node
       - /var/www/html/Common/ContainerRuntime/healthcheck.mjs
       - Tyr
-      interval: 5s
+      interval: 30s
+      start_interval: 5s
+      start_period: 60s
       timeout: 3s
       retries: 3
   forseti.pantheon.internal:
@@ -93,7 +95,9 @@ services:
       - node
       - /var/www/html/Common/ContainerRuntime/healthcheck.mjs
       - Forseti
-      interval: 5s
+      interval: 30s
+      start_interval: 5s
+      start_period: 60s
       timeout: 3s
       retries: 3
   sigrun.pantheon.internal:
@@ -131,7 +135,9 @@ services:
       - node
       - /var/www/html/Common/ContainerRuntime/healthcheck.mjs
       - Sigrun
-      interval: 5s
+      interval: 30s
+      start_interval: 5s
+      start_period: 60s
       timeout: 3s
       retries: 3
   bragi.pantheon.internal:
@@ -169,7 +175,9 @@ services:
       - node
       - /var/www/html/Common/ContainerRuntime/healthcheck.mjs
       - Bragi
-      interval: 5s
+      interval: 30s
+      start_interval: 5s
+      start_period: 60s
       timeout: 3s
       retries: 3
   frey.pantheon.internal:
@@ -209,7 +217,9 @@ services:
       - node
       - /var/www/html/Common/ContainerRuntime/healthcheck.mjs
       - Frey
-      interval: 5s
+      interval: 30s
+      start_interval: 5s
+      start_period: 60s
       timeout: 3s
       retries: 3
   mimir.pantheon.internal:
@@ -249,7 +259,9 @@ services:
       - node
       - /var/www/html/Common/ContainerRuntime/healthcheck.mjs
       - Mimir
-      interval: 5s
+      interval: 30s
+      start_interval: 5s
+      start_period: 60s
       timeout: 3s
       retries: 3
   hugin.pantheon.internal:
@@ -289,7 +301,9 @@ services:
       - node
       - /var/www/html/Common/ContainerRuntime/healthcheck.mjs
       - Hugin
-      interval: 5s
+      interval: 30s
+      start_interval: 5s
+      start_period: 60s
       timeout: 3s
       retries: 3
   gullveig.pantheon.internal:
@@ -327,7 +341,9 @@ services:
       - node
       - /var/www/html/Common/ContainerRuntime/healthcheck.mjs
       - Gullveig
-      interval: 5s
+      interval: 30s
+      start_interval: 5s
+      start_period: 60s
       timeout: 3s
       retries: 3
   meili.pantheon.internal:
@@ -365,7 +381,9 @@ services:
       - node
       - /var/www/html/Common/ContainerRuntime/healthcheck.mjs
       - Meili
-      interval: 5s
+      interval: 30s
+      start_interval: 5s
+      start_period: 60s
       timeout: 3s
       retries: 3
   hermod.pantheon.internal:
@@ -403,7 +421,9 @@ services:
       - node
       - /var/www/html/Common/ContainerRuntime/healthcheck.mjs
       - Hermod
-      interval: 5s
+      interval: 30s
+      start_interval: 5s
+      start_period: 60s
       timeout: 3s
       retries: 3
   skirnir.pantheon.internal:
@@ -441,6 +461,8 @@ services:
       - node
       - /var/www/html/Common/ContainerRuntime/healthcheck.mjs
       - Skirnir
-      interval: 5s
+      interval: 30s
+      start_interval: 5s
+      start_period: 60s
       timeout: 3s
       retries: 3
