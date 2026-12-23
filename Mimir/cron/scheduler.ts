@@ -21,7 +21,7 @@ export class JobScheduler {
     private readonly timeoutMs = 300_000,
     private readonly graceMs = 5_000,
     private readonly launch: (name: JobName) => ChildProcess = launchWorker,
-    private readonly pauseMs = 5_000
+    private readonly pauseMs = 1_000
   ) {}
 
   async runCycle(names: readonly JobName[]) {

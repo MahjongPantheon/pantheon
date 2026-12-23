@@ -112,7 +112,7 @@ Supervisor runs the compiled `cron.js` in production and `cron/cron.ts` in devel
 a scheduler with no database or Redis connections. The production API and workers
 use generated ORM metadata; TypeScript reflection is confined to source tools and builds.
 Every minute it starts a cycle of `achievements`, `playerStats`, `metrics`, and
-`scoring`, launching one separate Node process at a time with a five-second pause
+`scoring`, launching one separate Node process at a time with a one-second pause
 between workers. Each process initializes its own services, executes
 one bounded batch, closes its services, and exits. Business handlers accept a
 repository; `cron/runner.ts` owns initialization, transactions, and cleanup.

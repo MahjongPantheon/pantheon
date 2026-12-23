@@ -19,7 +19,7 @@ it('runs a cycle serially with pauses, skips overlapping ticks, and continues af
     .mockReturnValueOnce(children[0])
     .mockReturnValueOnce(children[1])
     .mockReturnValueOnce(children[2]);
-  const scheduler = new JobScheduler(1000, 100, launch, 5000);
+  const scheduler = new JobScheduler(1000, 100, launch);
   const names = ['achievements', 'playerStats', 'metrics'] as const;
   const cycle = scheduler.runCycle(names);
   expect(launch.mock.calls).toEqual([['achievements']]);
@@ -27,12 +27,12 @@ it('runs a cycle serially with pauses, skips overlapping ticks, and continues af
   children[0].emit('exit', 0, null);
   expect(launch).toHaveBeenCalledTimes(1);
   children[0].emit('close', 0, null);
-  await vi.advanceTimersByTimeAsync(4999);
+  await vi.advanceTimersByTimeAsync(999);
   expect(launch).toHaveBeenCalledTimes(1);
   await vi.advanceTimersByTimeAsync(1);
   expect(launch.mock.calls).toEqual([['achievements'], ['playerStats']]);
   children[1].emit('close', 1, null);
-  await vi.advanceTimersByTimeAsync(5000);
+  await vi.advanceTimersByTimeAsync(1000);
   expect(launch.mock.calls).toEqual([['achievements'], ['playerStats'], ['metrics']]);
   children[2].emit('close', 0, null);
   await cycle;
@@ -44,7 +44,7 @@ it('cancels a cycle pause immediately on shutdown and never launches its remaini
   vi.useFakeTimers();
   const child = createChild();
   const launch = vi.fn<() => ChildProcess>().mockReturnValue(child);
-  const scheduler = new JobScheduler(1000, 100, launch, 5000);
+  const scheduler = new JobScheduler(1000, 100, launch);
   const cycle = scheduler.runCycle(['achievements', 'metrics']);
   child.emit('close', 0, null);
   await vi.advanceTimersByTimeAsync(0);

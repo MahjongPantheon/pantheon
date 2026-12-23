@@ -12,7 +12,7 @@ All three Compose modes now use a 30-second steady interval, with five-second st
 
 **Mimir cron startup was synchronized.** Four job types launched at the same minute boundary, each importing the worker bundle and initializing ORM/Redis independently, including when its queue was empty. Existing per-type exclusion did not prevent different job types competing with each other.
 
-The scheduler now runs one worker at a time, waiting five seconds after child closure before the next type. A busy cycle skips subsequent minute ticks; it does not accumulate pending cycles. Job failures allow subsequent types to run. Shutdown cancels pending pauses and reaps active children. Existing transaction locks, batch sizes, per-job concurrency, deadlines, and queue semantics are retained. Longer cycles can delay derived statistics and metrics. The change smooths overlapping work; it does not promise to reduce total rebuild CPU.
+The scheduler now runs one worker at a time, waiting one second after child closure before the next type. A busy cycle skips subsequent minute ticks; it does not accumulate pending cycles. Job failures allow subsequent types to run. Shutdown cancels pending pauses and reaps active children. Existing transaction locks, batch sizes, per-job concurrency, deadlines, and queue semantics are retained. Longer cycles can delay derived statistics and metrics. The change smooths overlapping work; it does not promise to reduce total rebuild CPU.
 
 Worker completion records now include `cpuUserMs`, `cpuSystemMs`, and `maxRssKiB`. These are process totals, including module startup and excluding final service cleanup, so they can identify jobs responsible for the remaining instance peaks.
 
@@ -38,7 +38,7 @@ Measured inside the same local Mimir development container, using the production
 
 The measured per-invocation CPU reduction is **49%**. Combining that with the sixfold interval increase projects **91.5% less steady probe CPU** for this Mimir container. This is not a measured reduction in whole-host CPU or load average; other services, production hardware, and production traffic will differ.
 
-A separate compiled-worker startup experiment held all four advisory locks in the test database, so workers initialized and exited without processing or mutating jobs. Four simultaneous workers used 5,912 CPU-ms in 1,215 elapsed ms, with four workers active at once. The serial comparison with five-second pauses used 5,247 CPU-ms over 19,290 elapsed ms, with one active worker at a time. This single paired experiment confirms the overlapping startup burst; cache/order effects mean the CPU-total difference is not a reliable improvement estimate. The compiled scheduler smoke test separately verified the actual production artifacts.
+A separate compiled-worker startup experiment held all four advisory locks in the test database, so workers initialized and exited without processing or mutating jobs. Four simultaneous workers used 5,912 CPU-ms in 1,215 elapsed ms, with four workers active at once. The original serial comparison with five-second pauses used 5,247 CPU-ms over 19,290 elapsed ms, with one active worker at a time. This single paired experiment confirms the overlapping startup burst; cache/order effects mean the CPU-total difference is not a reliable improvement estimate. These experiment timings predate the subsequent change to a one-second pause. The compiled scheduler smoke test separately verified the production artifacts at the time of the experiment.
 
 ## Validation
 
