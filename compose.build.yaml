@@ -86,9 +86,6 @@ services:
   njord.pantheon.internal:
     build:
       context: .
-      additional_contexts:
-        riichi_node: ../riichi-rs/release/node
-        mahjong_bot_node: ../rs-mahjong-bot/release/node
       dockerfile: Njord/Dockerfile
       target: production
       args:
@@ -96,8 +93,6 @@ services:
   skadi.pantheon.internal:
     build:
       context: .
-      additional_contexts:
-        riichi_bundlers: ../riichi-rs/release/bundlers
       dockerfile: Skadi/Dockerfile
       target: production
       args:

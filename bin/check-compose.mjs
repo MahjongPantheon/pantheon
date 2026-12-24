@@ -26,6 +26,18 @@ const load = (name) => JSON.parse(read(`${name}.json`));
 const applications =
   'tyr forseti sigrun bragi frey mimir hugin gullveig meili hermod skirnir njord skadi'.split(' ');
 const infrastructure = 'db redis pgadmin cadvisor dbwatcher grafana dozzle'.split(' ');
+const assertRegistryPackages = (data, label) => {
+  for (const [name, service] of Object.entries(data.services)) {
+    if (['njord.pantheon.internal', 'skadi.pantheon.internal'].includes(name))
+      assert.equal(service.build?.additional_contexts, undefined, `${label}: ${name}`);
+    for (const mount of service.volumes ?? []) {
+      assert.ok(
+        !/^\/var\/www\/(riichi-rs|rs-mahjong-bot|mahjong-seatings-rs)\//.test(mount.target),
+        `${label}: ${name} must install published packages without neighboring checkouts`
+      );
+    }
+  }
+};
 const assertLogRotation = (data, label) => {
   for (const [name, service] of Object.entries(data.services)) {
     assert.deepEqual(
@@ -77,6 +89,7 @@ for (const mode of ['dev', 'source', 'image']) {
   for (const arch of ['amd64', 'arm64']) {
     const data = load(`${mode}-${arch}`);
     assert.equal(data.name, 'pantheon');
+    assertRegistryPackages(data, `${mode}-${arch}`);
     assertLogRotation(data, `${mode}-${arch}`);
     const benchmark = data.services['njord-benchmark'];
     assert.deepEqual(benchmark.profiles, ['benchmark']);
@@ -89,7 +102,7 @@ for (const mode of ['dev', 'source', 'image']) {
     assert.equal(benchmark.depends_on, undefined);
     assert.deepEqual(Object.keys(benchmark.networks), ['internal_net']);
     assert.ok(benchmark.tmpfs.includes('/tmp'));
-    for (const target of ['/var/www/html/Njord', '/var/www/html/Common', '/var/www/riichi-rs/release/node']) {
+    for (const target of ['/var/www/html/Njord', '/var/www/html/Common']) {
       const mount = benchmark.volumes.find((volume) => volume.target === target);
       assert.equal(mount?.type, 'bind');
       assert.equal(mount?.read_only, true);
@@ -130,9 +143,6 @@ for (const mode of ['dev', 'source', 'image']) {
         assert.equal(service.environment.PANTHEON_DEV_WATCH, mode === 'dev' ? 'true' : 'false');
       }
     }
-    const botPackage = (data.services['njord.pantheon.internal'].volumes ?? []).find(
-      (mount) => mount.target === '/var/www/rs-mahjong-bot/release/node'
-    );
     const replayMounts = ['njord', 'skadi', 'db'].map((name) =>
       data.services[`${name}.pantheon.internal`].volumes.find(
         (mount) => mount.target === '/var/lib/pantheon/replays'
@@ -147,26 +157,6 @@ for (const mode of ['dev', 'source', 'image']) {
     assert.equal(data.services['skadi-rust.pantheon.internal'], undefined);
     if (mode !== 'image')
       assert.ok(data.services['skadi.pantheon.internal'].build.dockerfile.endsWith('Skadi/Dockerfile'));
-    if (mode === 'image') assert.equal(botPackage, undefined);
-    else {
-      assert.equal(botPackage?.type, 'bind');
-      assert.equal(botPackage?.read_only, true);
-      assert.ok(botPackage.source.endsWith('/rs-mahjong-bot/release/node'));
-    }
-    for (const [service, target] of [
-      ['njord', 'node'],
-      ['skadi', 'bundlers'],
-    ]) {
-      const scoring = (data.services[`${service}.pantheon.internal`].volumes ?? []).find(
-        (mount) => mount.target === `/var/www/riichi-rs/release/${target}`
-      );
-      if (mode === 'image') assert.equal(scoring, undefined);
-      else {
-        assert.equal(scoring?.type, 'bind');
-        assert.equal(scoring?.read_only, true);
-        assert.ok(scoring.source.endsWith(`/riichi-rs/release/${target}`));
-      }
-    }
     for (const name of [
       'datavolume02',
       'backupvolume01',
@@ -194,19 +184,8 @@ for (const mode of ['dev', 'source', 'image']) {
     `${mode}: architecture drift`
   );
 }
-assert.ok(
-  load('local').services['njord.pantheon.internal'].build.additional_contexts.mahjong_bot_node.endsWith(
-    '/rs-mahjong-bot/release/node'
-  )
-);
-for (const [service, target] of [['njord', 'node'], ['skadi', 'bundlers']]) {
-  assert.ok(
-    load('local').services[`${service}.pantheon.internal`].build.additional_contexts[
-      `riichi_${target}`
-    ].endsWith(`/riichi-rs/release/${target}`)
-  );
-}
 for (const name of ['source-production', 'local', 'production-compatibility']) {
+  assertRegistryPackages(load(name), name);
   assertRestartPolicies(load(name), name);
   assertLogRotation(load(name), name);
 }

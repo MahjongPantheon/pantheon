@@ -42,15 +42,15 @@ the owner; crash recovery is not added.
 ## Rust AI integration (22 November 2026)
 
 Explicit `withAi: true` matches now create three `app/players/RustBotWorker`
-participants through `BotMatch`. They use the neighboring bot's `release/node`
+participants through `BotMatch`. They use the published `rs-mahjong-bot-node`
 package, preserve separate caller-owned policy context and reset it on each deal.
 `LiveMatch` accepts the common `BotWorker` interface and supplies only one concealed
 hand plus public table data. Physical dora indicators come from the round manager;
 rules match the current engine ruleset. Bot reactions pass the same response-window
 validator as human reactions. `BasicBotWorker` retains its simple replacement policy;
 this change does not complete the older disconnected-player replacement queues.
-The service README documents the temporary file dependency, read-only source mounts
-and production BuildKit context. Earlier descriptions of practice tsumogiri bots
+The service README documents the npm dependency used in every build mode.
+Earlier descriptions of practice tsumogiri bots
 below are historical.
 
 ## Multiplayer follow-up (20 November 2026)

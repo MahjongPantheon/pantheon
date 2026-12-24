@@ -39,6 +39,9 @@ return to the main screen with the player’s currently selected teammate on the
 ## Development
 
 Use the root runner with the development stack described in [README](../README.md).
+The scoring types come from the published npm package `riichi-rs-bundlers` 2.2.0,
+pinned in Skadi's manifest and lockfile. All build modes install it from the registry
+without a neighboring `riichi-rs` checkout or an additional BuildKit context.
 Skadi's development image includes Rust 1.100.0, the Wasm target, wasm-pack,
 wasm-bindgen, Node and the regular Pantheon frontend tools. Production images
 contain the static game and Nginx without the Rust toolchain.

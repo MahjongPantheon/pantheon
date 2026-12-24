@@ -49,7 +49,6 @@ COPY Skadi /var/www/html/Skadi
 
 FROM development AS compiled
 ARG TARGETARCH
-COPY --from=riichi_bundlers . /var/www/riichi-rs/release/bundlers
 RUN --mount=type=cache,id=skadi-cargo-${TARGETARCH},target=/home/user/.cargo \
     --mount=type=cache,id=skadi-target-${TARGETARCH},target=/var/www/html/Skadi/target \
     --mount=type=cache,target=/root/.local/share/pnpm/store \

@@ -43,7 +43,7 @@ service README's recorded assumptions/questions and the architecture updates.
 ## Rust AI integration (22 November 2026)
 
 Explicit AI matchmaking now uses three `RustBotWorker` participants backed by the
-neighboring `rs-mahjong-bot/release/node` package. Each bot sees only its own hand
+published `rs-mahjong-bot-node` npm package. Each bot sees only its own hand
 and public table information and keeps separate policy context, reset each deal.
 `BasicBotWorker` remains the simple replacement implementation. The service README
 describes local-package installation and Compose/build setup. Earlier notes about

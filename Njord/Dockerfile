@@ -37,9 +37,6 @@ ENV PANTHEON_DEV_WATCH=false
 RUN mkdir -p /etc/supervisor.d && printf '\n[include]\nfiles = /etc/supervisor.d/*.conf\n' >> /etc/supervisord.conf
 
 FROM development AS production
-COPY --from=riichi_node . /var/www/riichi-rs/release/node
-# Temporary local package dependency, supplied as a separate BuildKit context.
-COPY --from=mahjong_bot_node . /var/www/rs-mahjong-bot/release/node
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
     --mount=type=cache,target=/root/.cache/pnpm \
     /bin/sh /var/www/html/Common/ContainerRuntime/build.sh Njord

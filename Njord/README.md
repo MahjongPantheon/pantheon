@@ -105,8 +105,7 @@ create Frey people or persistent bot wallets.
 and `lookahead` (1 for first-draw evaluation, 2 for the normal two-draw policy).
 Positive danger adjustments are more aggressive; negative adjustments fold earlier.
 `responseDelayMs: { min, max }` controls reaction timing within 0..5,000 ms.
-These options require the neighboring `rs-mahjong-bot` policy API introduced in
-commit `d2a5bec`; rebuild its Node package and refresh Njord's file dependency.
+These options use the policy API in the published `rs-mahjong-bot-node` 0.1.0 package.
 
 Each human request receives one random 30–60 second deadline, retained across worker
 changes. Expiry fills only vacant seats; waiting humans and pending human requests
@@ -408,16 +407,11 @@ the current snapshot and pending request without replenishing time.
 See `app/mocked_worker/README.md` for ownership and recovery limits. Practice and regular
 four-human matches share LiveMatch; practice supplies three RustBotWorker participants.
 
-The temporary dependency is `file:../../rs-mahjong-bot/release/node`, relative to
-this service. Keep the `rs-mahjong-bot` checkout beside `pantheon` and run its
-`./build.sh node` before installing Njord dependencies. Development and source
-Compose modes mount that package read-only; production image builds copy it through
-the `mahjong_bot_node` BuildKit context. No Rust toolchain is needed inside Njord.
-Direct Docker/CI image builds must supply that context too. The current GitHub
-release workflow does not fetch this unpublished neighboring package; publishing
-it or providing its build artifact remains necessary before release CI can build Njord.
-After rebuilding the local package, reinstall it with
-`./run task Njord dev-deps --force` from the repository root and restart the worker.
+Njord installs `rs-mahjong-bot-node` 0.1.0 and `riichi-rs-node` 2.2.0 from npm,
+pinned by its manifest and lockfile. Development, source, benchmark and production
+image builds use the same published packages. No neighboring checkout, extra
+BuildKit context or Rust toolchain is needed inside Njord. Install dependencies
+through `./run task Njord deps` from the repository root.
 
 The bot tests execute the real WASM package, including a complete seeded session,
 per-player context isolation/reset, competing calls and preservation of the basic policy.

@@ -99,11 +99,11 @@ Compose publishes Mimir 4201/4301/4401/4501 and Frey 4204/4404/4504 on all host 
 
 Njord uses sticky Socket.IO routing inside its server cluster. Both server and game-consumer clusters honor `NJORD_WORKERS` (default at most four per cluster). Its game consumers have no HTTP listener and are checked through Supervisor.
 
-Njord's local AI package adds no listener or port. Development/source modes mount
-`../rs-mahjong-bot/release/node` read-only at `/var/www/rs-mahjong-bot/release/node`,
-matching the service's relative file dependency. Production builds supply the same
-package through `compose.build.yaml`'s `mahjong_bot_node` BuildKit context and copy
-it into the image; image runtime does not need the neighboring checkout.
+Njord's AI and scoring packages (`rs-mahjong-bot-node`, `riichi-rs-node`), Mimir's
+`mahjong-seatings-rs-node` and Skadi's `riichi-rs-bundlers` install from npm using
+the owning service's manifest and lockfile. Development, source, image and benchmark
+modes use these installed packages without neighboring checkouts or extra BuildKit
+contexts. They add no listeners or ports.
 
 ## Disposable multiplayer test listener
 

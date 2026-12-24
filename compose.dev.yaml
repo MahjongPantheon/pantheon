@@ -491,8 +491,6 @@ services:
       PANTHEON_PREPARE_DEVELOPMENT: 'true'
       PANTHEON_DEV_WATCH: 'true'
     volumes:
-    - ../rs-mahjong-bot/release/node:/var/www/rs-mahjong-bot/release/node:ro
-    - ../riichi-rs/release/node:/var/www/riichi-rs/release/node:ro
     - ./Njord:/var/www/html/Njord
     - ./Njord-dist:/var/www/html/Njord-dist
     - ./Common:/var/www/html/Common
@@ -532,7 +530,6 @@ services:
       PANTHEON_PREPARE_DEVELOPMENT: 'true'
       PANTHEON_DEV_WATCH: 'true'
     volumes:
-    - ../riichi-rs/release/bundlers:/var/www/riichi-rs/release/bundlers:ro
     - ./Skadi:/var/www/html/Skadi
     - ./Skadi-dist:/var/www/html/Skadi-dist
     - ./Common:/var/www/html/Common

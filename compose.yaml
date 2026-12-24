@@ -48,7 +48,6 @@ services:
     # Reuse installed source dependencies without installing or changing them.
     - ./Njord:/var/www/html/Njord:ro
     - ./Common:/var/www/html/Common:ro
-    - ../riichi-rs/release/node:/var/www/riichi-rs/release/node:ro
     - ./Njord/benchmark.local:/var/www/html/Njord/benchmark.local
     networks:
     - internal_net
