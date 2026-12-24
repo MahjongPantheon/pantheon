@@ -1,5 +1,8 @@
 # Gameplay customization — 26 November 2026
 
+The optional game controls require `VITE_ENABLE_PANTHEON_ADDON=true`; see the
+[public rollout guide](../technical/optional-online-addon.md).
+
 Pantheon online games now have a separate API event type (`EVENT_TYPE_PANTHEON`).
 Mimir retains its existing online event storage and platform ID, so existing
 Pantheon events appear under the new type without moving registrations or history.
@@ -35,9 +38,20 @@ actions, Draw announcements and required hand reveals retain their behavior.
 
 RulesetConfig stores the optional negative flags `disable_dora_highlights` and
 `disable_wait_popups`; absent or false means enabled. Mimir's existing rules JSON
-stores them without a database migration. The optional game service captures them for each new match and applies them to
-its participant, broadcast and replay presentations. Deploy matching regenerated
-protocol clients with the consuming services.
+stores them without a database migration. Njord captures them for each new match,
+skips disabled hint calculations, and sends positive `doraHighlights`/`waitPopups`
+flags in participant snapshots, delayed broadcasts and replay metadata. Skadi
+defaults older snapshots and external replays to enabled. Deploy the regenerated
+protocol clients with Forseti, Mimir, Njord and Skadi.
+
+Validation: repository-wide container lint/format/type checks passed. The Skadi,
+Njord, Mimir and Forseti unit suites passed (2,979 tests; Mimir retains 12 existing
+skips). Tests cover independent flags, legacy defaults, persisted edits, private
+snapshots, reconnects, delayed broadcasts, recorded replay metadata and mandatory
+tenpai hand reveals with hints disabled. SKADI-011 passed with four real players
+and both aids disabled; SKADI-108 passed for enabled and disabled replay aids.
+Both Zen browser checks also passed, including reload confirmation/cancellation
+and the absence of the switch during gameplay.
 
 ## Assumptions and questions for review
 
@@ -71,14 +85,62 @@ protocol clients with the consuming services.
   if the organizer has changed that setting meanwhile. Event-level rating rules
   continue to apply when results are recorded.
 
-## Deployment and validation
+## Scoring library and development setup
 
-These controls are part of the optional online-game integration and remain hidden
-unless `VITE_ENABLE_PANTHEON_ADDON=true`. See [the rollout guide](../technical/optional-online-addon.md).
-Apply Mimir migration `20261126000000` before deploying the supporting backend.
-The public installation does not need a local game engine, Rust/WASM packages or
-game containers. The optional add-on supplies its own runtime and game validation.
+The neighboring `riichi-rust` checkout now supports `allow_kazoe_yakuman`, default
+true for compatibility. False caps ordinary 13+ han hands at sanbaiman, while
+natural yakuman remain unaffected. High han calculations avoid integer overflow.
+`riichi-rs` uses that local Rust checkout, exposes the option in both wrappers and
+TypeScript declarations, and builds both WASM packages.
 
-Use the public Forseti/Sigrun tests for control visibility, independent flags and
-server rendering; Mimir tests cover validation and persisted rules. The shared
-protocol sources and regenerated clients remain the integration contract.
+Build the packages before installing Njord/Skadi dependencies:
+
+```sh
+cd ../riichi-rs
+./build.sh
+cd ../pantheon
+./run deps --update Njord Skadi
+```
+
+After rebuilding the WASM packages while development containers are running,
+refresh pnpm's installed copies and restart the watchers:
+
+```sh
+./run exec Njord pnpm install --force --frozen-lockfile
+./run exec Skadi pnpm install --force --frozen-lockfile
+./run restart-watcher Njord
+./run restart-watcher Skadi
+```
+
+Njord uses `../riichi-rs/release/node` and Skadi uses
+`../riichi-rs/release/bundlers`. Development/source Compose mounts them read-only;
+production Compose builds supply matching BuildKit contexts. The wrapper build
+script preserves these release directories so rebuilding does not invalidate
+existing bind mounts. Production images
+include the packages and need no neighboring checkout at runtime. The three
+repositories must be delivered together; the scoring changes are local and have
+not been published. Direct Docker image builds must supply `riichi_node` or
+`riichi_bundlers` (and Njord's existing `mahjong_bot_node`) contexts. The existing
+GitHub image workflow does not yet provision these neighboring local packages.
+
+Apply Mimir migration `20261126000000` before deploying. No service ports changed.
+
+## Validation
+
+- All twelve root service unit suites were exercised. Forseti's new event-type
+  branches were covered to retain its 85% coverage gate. Random live-wall and kan
+  replacement draws in two old Njord meld fixtures were stabilized after exposing
+  duplicate physical tiles in their manually supplied hands.
+- Repository-wide lint, formatting and type checks passed; the affected services
+  were checked again after the final contract change.
+- Infrastructure regression checks passed for shared dev/source/image modes and
+  both architectures, including the new read-only scoring-package mounts.
+- The Rust scorer passed 44 native tests; both WASM packages were rebuilt.
+- SKADI-011 exercised a real four-player event with 35,000 starting points,
+  akadora disabled and 60+20 clocks, including persisted Forseti settings and the
+  Sigrun preview. SKADI-031 completed and recorded a customized 35,000-point
+  tonpuusen session with 30+10 clocks, checked the archived rules and confirmed
+  common-lobby games remain unrecorded. Both browser flows passed.
+- The existing protocol linter still reports pre-existing formatting violations
+  in the schemas, including unchanged atoms.proto line 480 and existing Frey/Mimir
+  declarations. None of its reported violations concern the added fields.

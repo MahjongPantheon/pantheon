@@ -1,4 +1,3 @@
-import { usePantheonAddon } from './hooks/pantheonAddon';
 /*  Forseti: personal area & event control panel
  *  Copyright (C) 2023  o.klimenko aka ctizen
  *
@@ -35,16 +34,17 @@ import { EventPrescript } from './pages/EventPrescript';
 import { ProfileImpersonate } from './pages/ProfileImpersonate';
 import { ProfileManageAdmin } from './pages/ProfileManageAdmin';
 import { SystemStats } from './pages/SystemStats';
+import { Messages } from './pages/Messages';
 import './App.css';
 import { ProfileNotifications } from './pages/ProfileNotifications';
 import { PrivilegesManage } from './pages/PrivilegesManage';
 
 export const App = () => {
-  const addonEnabled = usePantheonAddon();
   return (
     <Switch>
       <Route path='/' component={OwnedEvents} />
       <Route path='/stats' component={SystemStats} />
+      <Route path='/messages' component={Messages} />
       <Route path='/stats/:period' component={SystemStats} />
 
       <Route path='/profile/login'>
@@ -53,16 +53,12 @@ export const App = () => {
       <Route path='/profile/signup'>
         <ProfileSignup />
       </Route>
-      {addonEnabled && (
-        <Route path='/profile/complete'>
-          <ProfileSignup upgrade />
-        </Route>
-      )}
-      {addonEnabled && (
-        <Route path='/profile/complete/confirm/:code'>
-          {(params) => <ProfileConfirm params={{ code: params.code }} upgrade />}
-        </Route>
-      )}
+      <Route path='/profile/complete'>
+        <ProfileSignup upgrade />
+      </Route>
+      <Route path='/profile/complete/confirm/:code'>
+        {(params) => <ProfileConfirm params={{ code: params.code }} upgrade />}
+      </Route>
       <Route path='/profile/confirm/:code' component={ProfileConfirm} />
       <Route path='/profile/resetPassword' component={ProfileResetPassword} />
       <Route path='/profile/resetPasswordConfirm/:code' component={ProfileResetPasswordConfirm} />

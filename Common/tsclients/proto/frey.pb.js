@@ -2,6 +2,54 @@ import * as protoscript from "protoscript";
 import { JSONrequest, PBrequest } from "twirpscript";
 export { MIN_SUPPORTED_VERSION_0_0_56 } from "twirpscript";
 import * as protoAtoms from "./atoms.pb";
+export async function GetOnlineMessages(onlineMessagesPayload, config) {
+  const response = await PBrequest(
+    "/common.Frey/GetOnlineMessages",
+    OnlineMessagesPayload.encode(onlineMessagesPayload),
+    config
+  );
+  return OnlineMessagesResponse.decode(response);
+}
+export async function GetOnlineUnreadCount(onlineAccountPayload, config) {
+  const response = await PBrequest(
+    "/common.Frey/GetOnlineUnreadCount",
+    OnlineAccountPayload.encode(onlineAccountPayload),
+    config
+  );
+  return OnlineUnreadCount.decode(response);
+}
+export async function OpenOnlineMessage(onlineMessageRequest, config) {
+  const response = await PBrequest(
+    "/common.Frey/OpenOnlineMessage",
+    OnlineMessageRequest.encode(onlineMessageRequest),
+    config
+  );
+  return OnlineMessage.decode(response);
+}
+export async function ClaimOnlineMessage(onlineMessageRequest, config) {
+  const response = await PBrequest(
+    "/common.Frey/ClaimOnlineMessage",
+    OnlineMessageRequest.encode(onlineMessageRequest),
+    config
+  );
+  return OnlineMessage.decode(response);
+}
+export async function SendOnlineMessage(sendOnlineMessagePayload, config) {
+  const response = await PBrequest(
+    "/common.Frey/SendOnlineMessage",
+    SendOnlineMessagePayload.encode(sendOnlineMessagePayload),
+    config
+  );
+  return OnlineMessage.decode(response);
+}
+export async function GetSentOnlineMessages(onlineMessagesPayload, config) {
+  const response = await PBrequest(
+    "/common.Frey/GetSentOnlineMessages",
+    OnlineMessagesPayload.encode(onlineMessagesPayload),
+    config
+  );
+  return OnlineMessagesResponse.decode(response);
+}
 export async function GetOnlineRatings(getOnlineRatingsPayload, config) {
   const response = await PBrequest(
     "/common.Frey/GetOnlineRatings",
@@ -17,6 +65,14 @@ export async function GetOnlineAccount(onlineAccountPayload, config) {
     config
   );
   return OnlineAccount.decode(response);
+}
+export async function CompleteOnlineWelcome(onlineAccountPayload, config) {
+  const response = await PBrequest(
+    "/common.Frey/CompleteOnlineWelcome",
+    OnlineAccountPayload.encode(onlineAccountPayload),
+    config
+  );
+  return protoAtoms.GenericSuccessResponse.decode(response);
 }
 export async function RefillOnlineCoins(onlineAccountPayload, config) {
   const response = await PBrequest(
@@ -182,6 +238,14 @@ export async function ClaimGamingAccounts(gamingAccountsClaimPayload, config) {
   );
   return GamingAccountsClaimResponse.decode(response);
 }
+export async function CreditGamingAchievement(creditGamingAchievementPayload, config) {
+  const response = await PBrequest(
+    "/common.Frey/CreditGamingAchievement",
+    CreditGamingAchievementPayload.encode(creditGamingAchievementPayload),
+    config
+  );
+  return CreditGamingAchievementResponse.decode(response);
+}
 export async function RecordGamingCoins(recordOnlineSessionPayload, config) {
   const response = await PBrequest(
     "/common.Frey/RecordGamingCoins",
@@ -261,6 +325,14 @@ export async function Me(authMePayload, config) {
     config
   );
   return AuthMeResponse.decode(response);
+}
+export async function UpdateOnlineNickname(updateOnlineNicknamePayload, config) {
+  const response = await PBrequest(
+    "/common.Frey/UpdateOnlineNickname",
+    UpdateOnlineNicknamePayload.encode(updateOnlineNicknamePayload),
+    config
+  );
+  return protoAtoms.GenericSuccessResponse.decode(response);
 }
 export async function DepersonalizeAccount(depersonalizePayload, config) {
   const response = await PBrequest(
@@ -450,6 +522,54 @@ export async function E2eUnregisterPlayers(e2eEventPlayersPayload, config) {
   );
   return protoAtoms.GenericSuccessResponse.decode(response);
 }
+export async function GetOnlineMessagesJSON(onlineMessagesPayload, config) {
+  const response = await JSONrequest(
+    "/common.Frey/GetOnlineMessages",
+    OnlineMessagesPayloadJSON.encode(onlineMessagesPayload),
+    config
+  );
+  return OnlineMessagesResponseJSON.decode(response);
+}
+export async function GetOnlineUnreadCountJSON(onlineAccountPayload, config) {
+  const response = await JSONrequest(
+    "/common.Frey/GetOnlineUnreadCount",
+    OnlineAccountPayloadJSON.encode(onlineAccountPayload),
+    config
+  );
+  return OnlineUnreadCountJSON.decode(response);
+}
+export async function OpenOnlineMessageJSON(onlineMessageRequest, config) {
+  const response = await JSONrequest(
+    "/common.Frey/OpenOnlineMessage",
+    OnlineMessageRequestJSON.encode(onlineMessageRequest),
+    config
+  );
+  return OnlineMessageJSON.decode(response);
+}
+export async function ClaimOnlineMessageJSON(onlineMessageRequest, config) {
+  const response = await JSONrequest(
+    "/common.Frey/ClaimOnlineMessage",
+    OnlineMessageRequestJSON.encode(onlineMessageRequest),
+    config
+  );
+  return OnlineMessageJSON.decode(response);
+}
+export async function SendOnlineMessageJSON(sendOnlineMessagePayload, config) {
+  const response = await JSONrequest(
+    "/common.Frey/SendOnlineMessage",
+    SendOnlineMessagePayloadJSON.encode(sendOnlineMessagePayload),
+    config
+  );
+  return OnlineMessageJSON.decode(response);
+}
+export async function GetSentOnlineMessagesJSON(onlineMessagesPayload, config) {
+  const response = await JSONrequest(
+    "/common.Frey/GetSentOnlineMessages",
+    OnlineMessagesPayloadJSON.encode(onlineMessagesPayload),
+    config
+  );
+  return OnlineMessagesResponseJSON.decode(response);
+}
 export async function GetOnlineRatingsJSON(getOnlineRatingsPayload, config) {
   const response = await JSONrequest(
     "/common.Frey/GetOnlineRatings",
@@ -465,6 +585,14 @@ export async function GetOnlineAccountJSON(onlineAccountPayload, config) {
     config
   );
   return OnlineAccountJSON.decode(response);
+}
+export async function CompleteOnlineWelcomeJSON(onlineAccountPayload, config) {
+  const response = await JSONrequest(
+    "/common.Frey/CompleteOnlineWelcome",
+    OnlineAccountPayloadJSON.encode(onlineAccountPayload),
+    config
+  );
+  return protoAtoms.GenericSuccessResponseJSON.decode(response);
 }
 export async function RefillOnlineCoinsJSON(onlineAccountPayload, config) {
   const response = await JSONrequest(
@@ -630,6 +758,14 @@ export async function ClaimGamingAccountsJSON(gamingAccountsClaimPayload, config
   );
   return GamingAccountsClaimResponseJSON.decode(response);
 }
+export async function CreditGamingAchievementJSON(creditGamingAchievementPayload, config) {
+  const response = await JSONrequest(
+    "/common.Frey/CreditGamingAchievement",
+    CreditGamingAchievementPayloadJSON.encode(creditGamingAchievementPayload),
+    config
+  );
+  return CreditGamingAchievementResponseJSON.decode(response);
+}
 export async function RecordGamingCoinsJSON(recordOnlineSessionPayload, config) {
   const response = await JSONrequest(
     "/common.Frey/RecordGamingCoins",
@@ -709,6 +845,14 @@ export async function MeJSON(authMePayload, config) {
     config
   );
   return AuthMeResponseJSON.decode(response);
+}
+export async function UpdateOnlineNicknameJSON(updateOnlineNicknamePayload, config) {
+  const response = await JSONrequest(
+    "/common.Frey/UpdateOnlineNickname",
+    UpdateOnlineNicknamePayloadJSON.encode(updateOnlineNicknamePayload),
+    config
+  );
+  return protoAtoms.GenericSuccessResponseJSON.decode(response);
 }
 export async function DepersonalizeAccountJSON(depersonalizePayload, config) {
   const response = await JSONrequest(
@@ -908,6 +1052,66 @@ export function createFrey(service) {
   return {
     name: "common.Frey",
     methods: {
+      GetOnlineMessages: {
+        name: "GetOnlineMessages",
+        handler: service.GetOnlineMessages,
+        input: {
+          protobuf: OnlineMessagesPayload,
+          json: OnlineMessagesPayloadJSON
+        },
+        output: {
+          protobuf: OnlineMessagesResponse,
+          json: OnlineMessagesResponseJSON
+        }
+      },
+      GetOnlineUnreadCount: {
+        name: "GetOnlineUnreadCount",
+        handler: service.GetOnlineUnreadCount,
+        input: {
+          protobuf: OnlineAccountPayload,
+          json: OnlineAccountPayloadJSON
+        },
+        output: { protobuf: OnlineUnreadCount, json: OnlineUnreadCountJSON }
+      },
+      OpenOnlineMessage: {
+        name: "OpenOnlineMessage",
+        handler: service.OpenOnlineMessage,
+        input: {
+          protobuf: OnlineMessageRequest,
+          json: OnlineMessageRequestJSON
+        },
+        output: { protobuf: OnlineMessage, json: OnlineMessageJSON }
+      },
+      ClaimOnlineMessage: {
+        name: "ClaimOnlineMessage",
+        handler: service.ClaimOnlineMessage,
+        input: {
+          protobuf: OnlineMessageRequest,
+          json: OnlineMessageRequestJSON
+        },
+        output: { protobuf: OnlineMessage, json: OnlineMessageJSON }
+      },
+      SendOnlineMessage: {
+        name: "SendOnlineMessage",
+        handler: service.SendOnlineMessage,
+        input: {
+          protobuf: SendOnlineMessagePayload,
+          json: SendOnlineMessagePayloadJSON
+        },
+        output: { protobuf: OnlineMessage, json: OnlineMessageJSON }
+      },
+      GetSentOnlineMessages: {
+        name: "GetSentOnlineMessages",
+        handler: service.GetSentOnlineMessages,
+        input: {
+          protobuf: OnlineMessagesPayload,
+          json: OnlineMessagesPayloadJSON
+        },
+        output: {
+          protobuf: OnlineMessagesResponse,
+          json: OnlineMessagesResponseJSON
+        }
+      },
       GetOnlineRatings: {
         name: "GetOnlineRatings",
         handler: service.GetOnlineRatings,
@@ -928,6 +1132,18 @@ export function createFrey(service) {
           json: OnlineAccountPayloadJSON
         },
         output: { protobuf: OnlineAccount, json: OnlineAccountJSON }
+      },
+      CompleteOnlineWelcome: {
+        name: "CompleteOnlineWelcome",
+        handler: service.CompleteOnlineWelcome,
+        input: {
+          protobuf: OnlineAccountPayload,
+          json: OnlineAccountPayloadJSON
+        },
+        output: {
+          protobuf: protoAtoms.GenericSuccessResponse,
+          json: protoAtoms.GenericSuccessResponseJSON
+        }
       },
       RefillOnlineCoins: {
         name: "RefillOnlineCoins",
@@ -1154,6 +1370,18 @@ export function createFrey(service) {
           json: GamingAccountsClaimResponseJSON
         }
       },
+      CreditGamingAchievement: {
+        name: "CreditGamingAchievement",
+        handler: service.CreditGamingAchievement,
+        input: {
+          protobuf: CreditGamingAchievementPayload,
+          json: CreditGamingAchievementPayloadJSON
+        },
+        output: {
+          protobuf: CreditGamingAchievementResponse,
+          json: CreditGamingAchievementResponseJSON
+        }
+      },
       RecordGamingCoins: {
         name: "RecordGamingCoins",
         handler: service.RecordGamingCoins,
@@ -1267,6 +1495,18 @@ export function createFrey(service) {
         handler: service.Me,
         input: { protobuf: AuthMePayload, json: AuthMePayloadJSON },
         output: { protobuf: AuthMeResponse, json: AuthMeResponseJSON }
+      },
+      UpdateOnlineNickname: {
+        name: "UpdateOnlineNickname",
+        handler: service.UpdateOnlineNickname,
+        input: {
+          protobuf: UpdateOnlineNicknamePayload,
+          json: UpdateOnlineNicknamePayloadJSON
+        },
+        output: {
+          protobuf: protoAtoms.GenericSuccessResponse,
+          json: protoAtoms.GenericSuccessResponseJSON
+        }
       },
       DepersonalizeAccount: {
         name: "DepersonalizeAccount",
@@ -1907,6 +2147,63 @@ export const GetOnlineRatingsResponse = {
     return msg;
   }
 };
+export const UpdateOnlineNicknamePayload = {
+  /**
+   * Serializes UpdateOnlineNicknamePayload to protobuf.
+   */
+  encode: function(msg) {
+    return UpdateOnlineNicknamePayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes UpdateOnlineNicknamePayload from protobuf.
+   */
+  decode: function(bytes) {
+    return UpdateOnlineNicknamePayload._readMessage(
+      UpdateOnlineNicknamePayload.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes UpdateOnlineNicknamePayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      nickname: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.nickname) {
+      writer.writeString(1, msg.nickname);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.nickname = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
 export const OnlineAccountPayload = {
   /**
    * Serializes OnlineAccountPayload to protobuf.
@@ -1971,6 +2268,7 @@ export const OnlineAccount = {
       canRefillCoins: false,
       silverTickets: 0,
       goldTickets: 0,
+      welcomeCompleted: false,
       ...msg
     };
   },
@@ -1995,6 +2293,9 @@ export const OnlineAccount = {
     }
     if (msg.goldTickets) {
       writer.writeInt32(6, msg.goldTickets);
+    }
+    if (msg.welcomeCompleted) {
+      writer.writeBool(7, msg.welcomeCompleted);
     }
     return writer;
   },
@@ -2027,6 +2328,10 @@ export const OnlineAccount = {
         }
         case 6: {
           msg.goldTickets = reader.readInt32();
+          break;
+        }
+        case 7: {
+          msg.welcomeCompleted = reader.readBool();
           break;
         }
         default: {
@@ -2063,8 +2368,6 @@ export const OnlineCharacter = {
   initialize: function(msg) {
     return {
       id: "",
-      name: "",
-      history: "",
       ...msg
     };
   },
@@ -2074,12 +2377,6 @@ export const OnlineCharacter = {
   _writeMessage: function(msg, writer) {
     if (msg.id) {
       writer.writeString(1, msg.id);
-    }
-    if (msg.name) {
-      writer.writeString(2, msg.name);
-    }
-    if (msg.history) {
-      writer.writeString(3, msg.history);
     }
     return writer;
   },
@@ -2092,14 +2389,6 @@ export const OnlineCharacter = {
       switch (field) {
         case 1: {
           msg.id = reader.readString();
-          break;
-        }
-        case 2: {
-          msg.name = reader.readString();
-          break;
-        }
-        case 3: {
-          msg.history = reader.readString();
           break;
         }
         default: {
@@ -2370,7 +2659,6 @@ export const OnlineCharacterChallenge = {
       playerScore: 0,
       targetScore: 0,
       awardedGems: 0,
-      characterName: "",
       ...msg
     };
   },
@@ -2398,9 +2686,6 @@ export const OnlineCharacterChallenge = {
     }
     if (msg.awardedGems) {
       writer.writeInt32(7, msg.awardedGems);
-    }
-    if (msg.characterName) {
-      writer.writeString(8, msg.characterName);
     }
     return writer;
   },
@@ -2437,10 +2722,6 @@ export const OnlineCharacterChallenge = {
         }
         case 7: {
           msg.awardedGems = reader.readInt32();
-          break;
-        }
-        case 8: {
-          msg.characterName = reader.readString();
           break;
         }
         default: {
@@ -3613,6 +3894,136 @@ export const GamingAccountsClaimPayload = {
         }
         case 2: {
           msg.matchId = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const CreditGamingAchievementPayload = {
+  /**
+   * Serializes CreditGamingAchievementPayload to protobuf.
+   */
+  encode: function(msg) {
+    return CreditGamingAchievementPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes CreditGamingAchievementPayload from protobuf.
+   */
+  decode: function(bytes) {
+    return CreditGamingAchievementPayload._readMessage(
+      CreditGamingAchievementPayload.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes CreditGamingAchievementPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      personId: 0,
+      achievementId: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.personId) {
+      writer.writeInt32(1, msg.personId);
+    }
+    if (msg.achievementId) {
+      writer.writeString(2, msg.achievementId);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.personId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.achievementId = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const CreditGamingAchievementResponse = {
+  /**
+   * Serializes CreditGamingAchievementResponse to protobuf.
+   */
+  encode: function(msg) {
+    return CreditGamingAchievementResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes CreditGamingAchievementResponse from protobuf.
+   */
+  decode: function(bytes) {
+    return CreditGamingAchievementResponse._readMessage(
+      CreditGamingAchievementResponse.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes CreditGamingAchievementResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      account: OnlineAccount.initialize(),
+      claimedAt: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.account) {
+      writer.writeMessage(1, msg.account, OnlineAccount._writeMessage);
+    }
+    if (msg.claimedAt) {
+      writer.writeString(2, msg.claimedAt);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          reader.readMessage(msg.account, OnlineAccount._readMessage);
+          break;
+        }
+        case 2: {
+          msg.claimedAt = reader.readString();
           break;
         }
         default: {
@@ -7647,6 +8058,561 @@ export const SelectOnlineShopItemsPayload = {
     return msg;
   }
 };
+export const OnlineMessageResources = {
+  /**
+   * Serializes OnlineMessageResources to protobuf.
+   */
+  encode: function(msg) {
+    return OnlineMessageResources._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes OnlineMessageResources from protobuf.
+   */
+  decode: function(bytes) {
+    return OnlineMessageResources._readMessage(
+      OnlineMessageResources.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes OnlineMessageResources with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      coins: 0,
+      gems: 0,
+      silverTickets: 0,
+      goldTickets: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.coins) {
+      writer.writeUint32(1, msg.coins);
+    }
+    if (msg.gems) {
+      writer.writeUint32(2, msg.gems);
+    }
+    if (msg.silverTickets) {
+      writer.writeUint32(3, msg.silverTickets);
+    }
+    if (msg.goldTickets) {
+      writer.writeUint32(4, msg.goldTickets);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.coins = reader.readUint32();
+          break;
+        }
+        case 2: {
+          msg.gems = reader.readUint32();
+          break;
+        }
+        case 3: {
+          msg.silverTickets = reader.readUint32();
+          break;
+        }
+        case 4: {
+          msg.goldTickets = reader.readUint32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const OnlineMessage = {
+  /**
+   * Serializes OnlineMessage to protobuf.
+   */
+  encode: function(msg) {
+    return OnlineMessage._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes OnlineMessage from protobuf.
+   */
+  decode: function(bytes) {
+    return OnlineMessage._readMessage(
+      OnlineMessage.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes OnlineMessage with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      id: 0,
+      subject: "",
+      body: "",
+      sentAt: "",
+      resources: OnlineMessageResources.initialize(),
+      read: false,
+      claimed: false,
+      recipientCount: 0,
+      preview: "",
+      expiresAt: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.id) {
+      writer.writeInt32(1, msg.id);
+    }
+    if (msg.subject) {
+      writer.writeString(2, msg.subject);
+    }
+    if (msg.body) {
+      writer.writeString(3, msg.body);
+    }
+    if (msg.sentAt) {
+      writer.writeString(4, msg.sentAt);
+    }
+    if (msg.resources) {
+      writer.writeMessage(
+        5,
+        msg.resources,
+        OnlineMessageResources._writeMessage
+      );
+    }
+    if (msg.read) {
+      writer.writeBool(6, msg.read);
+    }
+    if (msg.claimed) {
+      writer.writeBool(7, msg.claimed);
+    }
+    if (msg.recipientCount) {
+      writer.writeUint32(8, msg.recipientCount);
+    }
+    if (msg.preview) {
+      writer.writeString(9, msg.preview);
+    }
+    if (msg.expiresAt) {
+      writer.writeString(10, msg.expiresAt);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.id = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.subject = reader.readString();
+          break;
+        }
+        case 3: {
+          msg.body = reader.readString();
+          break;
+        }
+        case 4: {
+          msg.sentAt = reader.readString();
+          break;
+        }
+        case 5: {
+          reader.readMessage(
+            msg.resources,
+            OnlineMessageResources._readMessage
+          );
+          break;
+        }
+        case 6: {
+          msg.read = reader.readBool();
+          break;
+        }
+        case 7: {
+          msg.claimed = reader.readBool();
+          break;
+        }
+        case 8: {
+          msg.recipientCount = reader.readUint32();
+          break;
+        }
+        case 9: {
+          msg.preview = reader.readString();
+          break;
+        }
+        case 10: {
+          msg.expiresAt = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const OnlineMessageRequest = {
+  /**
+   * Serializes OnlineMessageRequest to protobuf.
+   */
+  encode: function(msg) {
+    return OnlineMessageRequest._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes OnlineMessageRequest from protobuf.
+   */
+  decode: function(bytes) {
+    return OnlineMessageRequest._readMessage(
+      OnlineMessageRequest.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes OnlineMessageRequest with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      messageId: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.messageId) {
+      writer.writeInt32(1, msg.messageId);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.messageId = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const OnlineMessagesPayload = {
+  /**
+   * Serializes OnlineMessagesPayload to protobuf.
+   */
+  encode: function(msg) {
+    return OnlineMessagesPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes OnlineMessagesPayload from protobuf.
+   */
+  decode: function(bytes) {
+    return OnlineMessagesPayload._readMessage(
+      OnlineMessagesPayload.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes OnlineMessagesPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      beforeId: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.beforeId) {
+      writer.writeInt32(1, msg.beforeId);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.beforeId = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const OnlineMessagesResponse = {
+  /**
+   * Serializes OnlineMessagesResponse to protobuf.
+   */
+  encode: function(msg) {
+    return OnlineMessagesResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes OnlineMessagesResponse from protobuf.
+   */
+  decode: function(bytes) {
+    return OnlineMessagesResponse._readMessage(
+      OnlineMessagesResponse.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes OnlineMessagesResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      messages: [],
+      nextBeforeId: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.messages?.length) {
+      writer.writeRepeatedMessage(
+        1,
+        msg.messages,
+        OnlineMessage._writeMessage
+      );
+    }
+    if (msg.nextBeforeId) {
+      writer.writeInt32(2, msg.nextBeforeId);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          const m = OnlineMessage.initialize();
+          reader.readMessage(m, OnlineMessage._readMessage);
+          msg.messages.push(m);
+          break;
+        }
+        case 2: {
+          msg.nextBeforeId = reader.readInt32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const OnlineUnreadCount = {
+  /**
+   * Serializes OnlineUnreadCount to protobuf.
+   */
+  encode: function(msg) {
+    return OnlineUnreadCount._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes OnlineUnreadCount from protobuf.
+   */
+  decode: function(bytes) {
+    return OnlineUnreadCount._readMessage(
+      OnlineUnreadCount.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes OnlineUnreadCount with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      count: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.count) {
+      writer.writeUint32(1, msg.count);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.count = reader.readUint32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const SendOnlineMessagePayload = {
+  /**
+   * Serializes SendOnlineMessagePayload to protobuf.
+   */
+  encode: function(msg) {
+    return SendOnlineMessagePayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes SendOnlineMessagePayload from protobuf.
+   */
+  decode: function(bytes) {
+    return SendOnlineMessagePayload._readMessage(
+      SendOnlineMessagePayload.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes SendOnlineMessagePayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      requestId: "",
+      subject: "",
+      body: "",
+      resources: OnlineMessageResources.initialize(),
+      expiresInDays: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.requestId) {
+      writer.writeString(1, msg.requestId);
+    }
+    if (msg.subject) {
+      writer.writeString(2, msg.subject);
+    }
+    if (msg.body) {
+      writer.writeString(3, msg.body);
+    }
+    if (msg.resources) {
+      writer.writeMessage(
+        4,
+        msg.resources,
+        OnlineMessageResources._writeMessage
+      );
+    }
+    if (msg.expiresInDays) {
+      writer.writeUint32(5, msg.expiresInDays);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.requestId = reader.readString();
+          break;
+        }
+        case 2: {
+          msg.subject = reader.readString();
+          break;
+        }
+        case 3: {
+          msg.body = reader.readString();
+          break;
+        }
+        case 4: {
+          reader.readMessage(
+            msg.resources,
+            OnlineMessageResources._readMessage
+          );
+          break;
+        }
+        case 5: {
+          msg.expiresInDays = reader.readUint32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
 export const OnlineRankJSON = {
   NOVICE: "NOVICE",
   ROOKIE: "ROOKIE",
@@ -7968,6 +8934,52 @@ export const GetOnlineRatingsResponseJSON = {
     return msg;
   }
 };
+export const UpdateOnlineNicknamePayloadJSON = {
+  /**
+   * Serializes UpdateOnlineNicknamePayload to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(UpdateOnlineNicknamePayloadJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes UpdateOnlineNicknamePayload from JSON.
+   */
+  decode: function(json) {
+    return UpdateOnlineNicknamePayloadJSON._readMessage(
+      UpdateOnlineNicknamePayloadJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes UpdateOnlineNicknamePayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      nickname: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.nickname) {
+      json["nickname"] = msg.nickname;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _nickname_ = json["nickname"];
+    if (_nickname_) {
+      msg.nickname = _nickname_;
+    }
+    return msg;
+  }
+};
 export const OnlineAccountPayloadJSON = {
   /**
    * Serializes OnlineAccountPayload to JSON.
@@ -8029,6 +9041,7 @@ export const OnlineAccountJSON = {
       canRefillCoins: false,
       silverTickets: 0,
       goldTickets: 0,
+      welcomeCompleted: false,
       ...msg
     };
   },
@@ -8057,6 +9070,9 @@ export const OnlineAccountJSON = {
     }
     if (msg.goldTickets) {
       json["goldTickets"] = msg.goldTickets;
+    }
+    if (msg.welcomeCompleted) {
+      json["welcomeCompleted"] = msg.welcomeCompleted;
     }
     return json;
   },
@@ -8088,6 +9104,10 @@ export const OnlineAccountJSON = {
     if (_goldTickets_) {
       msg.goldTickets = protoscript.parseNumber(_goldTickets_);
     }
+    const _welcomeCompleted_ = json["welcomeCompleted"] ?? json["welcome_completed"];
+    if (_welcomeCompleted_) {
+      msg.welcomeCompleted = _welcomeCompleted_;
+    }
     return msg;
   }
 };
@@ -8113,8 +9133,6 @@ export const OnlineCharacterJSON = {
   initialize: function(msg) {
     return {
       id: "",
-      name: "",
-      history: "",
       ...msg
     };
   },
@@ -8126,12 +9144,6 @@ export const OnlineCharacterJSON = {
     if (msg.id) {
       json["id"] = msg.id;
     }
-    if (msg.name) {
-      json["name"] = msg.name;
-    }
-    if (msg.history) {
-      json["history"] = msg.history;
-    }
     return json;
   },
   /**
@@ -8141,14 +9153,6 @@ export const OnlineCharacterJSON = {
     const _id_ = json["id"];
     if (_id_) {
       msg.id = _id_;
-    }
-    const _name_ = json["name"];
-    if (_name_) {
-      msg.name = _name_;
-    }
-    const _history_ = json["history"];
-    if (_history_) {
-      msg.history = _history_;
     }
     return msg;
   }
@@ -8386,7 +9390,6 @@ export const OnlineCharacterChallengeJSON = {
       playerScore: 0,
       targetScore: 0,
       awardedGems: 0,
-      characterName: "",
       ...msg
     };
   },
@@ -8415,9 +9418,6 @@ export const OnlineCharacterChallengeJSON = {
     }
     if (msg.awardedGems) {
       json["awardedGems"] = msg.awardedGems;
-    }
-    if (msg.characterName) {
-      json["characterName"] = msg.characterName;
     }
     return json;
   },
@@ -8452,10 +9452,6 @@ export const OnlineCharacterChallengeJSON = {
     const _awardedGems_ = json["awardedGems"] ?? json["awarded_gems"];
     if (_awardedGems_) {
       msg.awardedGems = protoscript.parseNumber(_awardedGems_);
-    }
-    const _characterName_ = json["characterName"] ?? json["character_name"];
-    if (_characterName_) {
-      msg.characterName = _characterName_;
     }
     return msg;
   }
@@ -9449,6 +10445,121 @@ export const GamingAccountsClaimPayloadJSON = {
     const _matchId_ = json["matchId"] ?? json["match_id"];
     if (_matchId_) {
       msg.matchId = _matchId_;
+    }
+    return msg;
+  }
+};
+export const CreditGamingAchievementPayloadJSON = {
+  /**
+   * Serializes CreditGamingAchievementPayload to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(
+      CreditGamingAchievementPayloadJSON._writeMessage(msg)
+    );
+  },
+  /**
+   * Deserializes CreditGamingAchievementPayload from JSON.
+   */
+  decode: function(json) {
+    return CreditGamingAchievementPayloadJSON._readMessage(
+      CreditGamingAchievementPayloadJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes CreditGamingAchievementPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      personId: 0,
+      achievementId: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.personId) {
+      json["personId"] = msg.personId;
+    }
+    if (msg.achievementId) {
+      json["achievementId"] = msg.achievementId;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _personId_ = json["personId"] ?? json["person_id"];
+    if (_personId_) {
+      msg.personId = protoscript.parseNumber(_personId_);
+    }
+    const _achievementId_ = json["achievementId"] ?? json["achievement_id"];
+    if (_achievementId_) {
+      msg.achievementId = _achievementId_;
+    }
+    return msg;
+  }
+};
+export const CreditGamingAchievementResponseJSON = {
+  /**
+   * Serializes CreditGamingAchievementResponse to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(
+      CreditGamingAchievementResponseJSON._writeMessage(msg)
+    );
+  },
+  /**
+   * Deserializes CreditGamingAchievementResponse from JSON.
+   */
+  decode: function(json) {
+    return CreditGamingAchievementResponseJSON._readMessage(
+      CreditGamingAchievementResponseJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes CreditGamingAchievementResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      account: OnlineAccountJSON.initialize(),
+      claimedAt: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.account) {
+      const _account_ = OnlineAccountJSON._writeMessage(msg.account);
+      if (Object.keys(_account_).length > 0) {
+        json["account"] = _account_;
+      }
+    }
+    if (msg.claimedAt) {
+      json["claimedAt"] = msg.claimedAt;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _account_ = json["account"];
+    if (_account_) {
+      OnlineAccountJSON._readMessage(msg.account, _account_);
+    }
+    const _claimedAt_ = json["claimedAt"] ?? json["claimed_at"];
+    if (_claimedAt_) {
+      msg.claimedAt = _claimedAt_;
     }
     return msg;
   }
@@ -12845,6 +13956,478 @@ export const SelectOnlineShopItemsPayloadJSON = {
     const _itemIds_ = json["itemIds"] ?? json["item_ids"];
     if (_itemIds_) {
       msg.itemIds = _itemIds_;
+    }
+    return msg;
+  }
+};
+export const OnlineMessageResourcesJSON = {
+  /**
+   * Serializes OnlineMessageResources to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(OnlineMessageResourcesJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes OnlineMessageResources from JSON.
+   */
+  decode: function(json) {
+    return OnlineMessageResourcesJSON._readMessage(
+      OnlineMessageResourcesJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes OnlineMessageResources with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      coins: 0,
+      gems: 0,
+      silverTickets: 0,
+      goldTickets: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.coins) {
+      json["coins"] = msg.coins;
+    }
+    if (msg.gems) {
+      json["gems"] = msg.gems;
+    }
+    if (msg.silverTickets) {
+      json["silverTickets"] = msg.silverTickets;
+    }
+    if (msg.goldTickets) {
+      json["goldTickets"] = msg.goldTickets;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _coins_ = json["coins"];
+    if (_coins_) {
+      msg.coins = protoscript.parseNumber(_coins_);
+    }
+    const _gems_ = json["gems"];
+    if (_gems_) {
+      msg.gems = protoscript.parseNumber(_gems_);
+    }
+    const _silverTickets_ = json["silverTickets"] ?? json["silver_tickets"];
+    if (_silverTickets_) {
+      msg.silverTickets = protoscript.parseNumber(_silverTickets_);
+    }
+    const _goldTickets_ = json["goldTickets"] ?? json["gold_tickets"];
+    if (_goldTickets_) {
+      msg.goldTickets = protoscript.parseNumber(_goldTickets_);
+    }
+    return msg;
+  }
+};
+export const OnlineMessageJSON = {
+  /**
+   * Serializes OnlineMessage to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(OnlineMessageJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes OnlineMessage from JSON.
+   */
+  decode: function(json) {
+    return OnlineMessageJSON._readMessage(
+      OnlineMessageJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes OnlineMessage with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      id: 0,
+      subject: "",
+      body: "",
+      sentAt: "",
+      resources: OnlineMessageResourcesJSON.initialize(),
+      read: false,
+      claimed: false,
+      recipientCount: 0,
+      preview: "",
+      expiresAt: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.id) {
+      json["id"] = msg.id;
+    }
+    if (msg.subject) {
+      json["subject"] = msg.subject;
+    }
+    if (msg.body) {
+      json["body"] = msg.body;
+    }
+    if (msg.sentAt) {
+      json["sentAt"] = msg.sentAt;
+    }
+    if (msg.resources) {
+      const _resources_ = OnlineMessageResourcesJSON._writeMessage(
+        msg.resources
+      );
+      if (Object.keys(_resources_).length > 0) {
+        json["resources"] = _resources_;
+      }
+    }
+    if (msg.read) {
+      json["read"] = msg.read;
+    }
+    if (msg.claimed) {
+      json["claimed"] = msg.claimed;
+    }
+    if (msg.recipientCount) {
+      json["recipientCount"] = msg.recipientCount;
+    }
+    if (msg.preview) {
+      json["preview"] = msg.preview;
+    }
+    if (msg.expiresAt) {
+      json["expiresAt"] = msg.expiresAt;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _id_ = json["id"];
+    if (_id_) {
+      msg.id = protoscript.parseNumber(_id_);
+    }
+    const _subject_ = json["subject"];
+    if (_subject_) {
+      msg.subject = _subject_;
+    }
+    const _body_ = json["body"];
+    if (_body_) {
+      msg.body = _body_;
+    }
+    const _sentAt_ = json["sentAt"] ?? json["sent_at"];
+    if (_sentAt_) {
+      msg.sentAt = _sentAt_;
+    }
+    const _resources_ = json["resources"];
+    if (_resources_) {
+      OnlineMessageResourcesJSON._readMessage(msg.resources, _resources_);
+    }
+    const _read_ = json["read"];
+    if (_read_) {
+      msg.read = _read_;
+    }
+    const _claimed_ = json["claimed"];
+    if (_claimed_) {
+      msg.claimed = _claimed_;
+    }
+    const _recipientCount_ = json["recipientCount"] ?? json["recipient_count"];
+    if (_recipientCount_) {
+      msg.recipientCount = protoscript.parseNumber(_recipientCount_);
+    }
+    const _preview_ = json["preview"];
+    if (_preview_) {
+      msg.preview = _preview_;
+    }
+    const _expiresAt_ = json["expiresAt"] ?? json["expires_at"];
+    if (_expiresAt_) {
+      msg.expiresAt = _expiresAt_;
+    }
+    return msg;
+  }
+};
+export const OnlineMessageRequestJSON = {
+  /**
+   * Serializes OnlineMessageRequest to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(OnlineMessageRequestJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes OnlineMessageRequest from JSON.
+   */
+  decode: function(json) {
+    return OnlineMessageRequestJSON._readMessage(
+      OnlineMessageRequestJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes OnlineMessageRequest with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      messageId: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.messageId) {
+      json["messageId"] = msg.messageId;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _messageId_ = json["messageId"] ?? json["message_id"];
+    if (_messageId_) {
+      msg.messageId = protoscript.parseNumber(_messageId_);
+    }
+    return msg;
+  }
+};
+export const OnlineMessagesPayloadJSON = {
+  /**
+   * Serializes OnlineMessagesPayload to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(OnlineMessagesPayloadJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes OnlineMessagesPayload from JSON.
+   */
+  decode: function(json) {
+    return OnlineMessagesPayloadJSON._readMessage(
+      OnlineMessagesPayloadJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes OnlineMessagesPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      beforeId: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.beforeId) {
+      json["beforeId"] = msg.beforeId;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _beforeId_ = json["beforeId"] ?? json["before_id"];
+    if (_beforeId_) {
+      msg.beforeId = protoscript.parseNumber(_beforeId_);
+    }
+    return msg;
+  }
+};
+export const OnlineMessagesResponseJSON = {
+  /**
+   * Serializes OnlineMessagesResponse to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(OnlineMessagesResponseJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes OnlineMessagesResponse from JSON.
+   */
+  decode: function(json) {
+    return OnlineMessagesResponseJSON._readMessage(
+      OnlineMessagesResponseJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes OnlineMessagesResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      messages: [],
+      nextBeforeId: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.messages?.length) {
+      json["messages"] = msg.messages.map(OnlineMessageJSON._writeMessage);
+    }
+    if (msg.nextBeforeId) {
+      json["nextBeforeId"] = msg.nextBeforeId;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _messages_ = json["messages"];
+    if (_messages_) {
+      for (const item of _messages_) {
+        const m = OnlineMessageJSON.initialize();
+        OnlineMessageJSON._readMessage(m, item);
+        msg.messages.push(m);
+      }
+    }
+    const _nextBeforeId_ = json["nextBeforeId"] ?? json["next_before_id"];
+    if (_nextBeforeId_) {
+      msg.nextBeforeId = protoscript.parseNumber(_nextBeforeId_);
+    }
+    return msg;
+  }
+};
+export const OnlineUnreadCountJSON = {
+  /**
+   * Serializes OnlineUnreadCount to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(OnlineUnreadCountJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes OnlineUnreadCount from JSON.
+   */
+  decode: function(json) {
+    return OnlineUnreadCountJSON._readMessage(
+      OnlineUnreadCountJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes OnlineUnreadCount with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      count: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.count) {
+      json["count"] = msg.count;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _count_ = json["count"];
+    if (_count_) {
+      msg.count = protoscript.parseNumber(_count_);
+    }
+    return msg;
+  }
+};
+export const SendOnlineMessagePayloadJSON = {
+  /**
+   * Serializes SendOnlineMessagePayload to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(SendOnlineMessagePayloadJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes SendOnlineMessagePayload from JSON.
+   */
+  decode: function(json) {
+    return SendOnlineMessagePayloadJSON._readMessage(
+      SendOnlineMessagePayloadJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes SendOnlineMessagePayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      requestId: "",
+      subject: "",
+      body: "",
+      resources: OnlineMessageResourcesJSON.initialize(),
+      expiresInDays: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.requestId) {
+      json["requestId"] = msg.requestId;
+    }
+    if (msg.subject) {
+      json["subject"] = msg.subject;
+    }
+    if (msg.body) {
+      json["body"] = msg.body;
+    }
+    if (msg.resources) {
+      const _resources_ = OnlineMessageResourcesJSON._writeMessage(
+        msg.resources
+      );
+      if (Object.keys(_resources_).length > 0) {
+        json["resources"] = _resources_;
+      }
+    }
+    if (msg.expiresInDays) {
+      json["expiresInDays"] = msg.expiresInDays;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _requestId_ = json["requestId"] ?? json["request_id"];
+    if (_requestId_) {
+      msg.requestId = _requestId_;
+    }
+    const _subject_ = json["subject"];
+    if (_subject_) {
+      msg.subject = _subject_;
+    }
+    const _body_ = json["body"];
+    if (_body_) {
+      msg.body = _body_;
+    }
+    const _resources_ = json["resources"];
+    if (_resources_) {
+      OnlineMessageResourcesJSON._readMessage(msg.resources, _resources_);
+    }
+    const _expiresInDays_ = json["expiresInDays"] ?? json["expires_in_days"];
+    if (_expiresInDays_) {
+      msg.expiresInDays = protoscript.parseNumber(_expiresInDays_);
     }
     return msg;
   }

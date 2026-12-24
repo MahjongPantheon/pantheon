@@ -1,3 +1,20 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import { existsSync } from 'node:fs';
 import { createConnection } from 'node:net';
 import { pathToFileURL } from 'node:url';
@@ -7,6 +24,8 @@ import { supervisorHealth } from './supervisor-health.mjs';
 const range = (start, count) => Array.from({ length: count }, (_, index) => start + index);
 export const servicePorts = {
   Tyr: [80],
+  Skadi: [80],
+  Njord: [80, 41131],
   Forseti: [80],
   Frey: [80, ...range(41041, 8)],
   Mimir: [80, ...range(41011, 6)],
@@ -21,6 +40,8 @@ export const servicePorts = {
 
 export const developmentPorts = {
   Tyr: 4003,
+  Skadi: 4014,
+  Njord: 4013,
   Forseti: 4007,
   Frey: 4004,
   Mimir: 4001,

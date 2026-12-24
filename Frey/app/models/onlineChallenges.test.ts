@@ -1,3 +1,20 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import { randomUUID } from 'node:crypto';
 import type { Context } from '../context';
 import { createDbConstructor } from '../database/db';
@@ -64,6 +81,7 @@ async function offer() {
 it('persists a challenge without ownership and deduplicates rolls before allowing selection', async () => {
   const { request, rolled, challenge } = await offer();
   expect(challenge).toMatchObject({ characterId: 'female3', status: 'OFFERED', awardedGems: 0 });
+  expect(challenge).not.toHaveProperty('characterName');
   expect((await getOnlineCharacters(context())).characterChallenge).toEqual(challenge);
   expect(rolled.collection.ownedCharacterIds).toEqual(['female1', 'female2']);
   await expect(

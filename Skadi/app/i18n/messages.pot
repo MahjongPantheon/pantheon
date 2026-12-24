@@ -1,0 +1,2595 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 01:43+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: i18n-json2po\n"
+
+#: app/backend/store/reducers.ts:309:56
+msgid "Login failed"
+msgstr ""
+
+#: app/backend/store/reducers.ts:330:27
+msgid "Failed to request matchmaking"
+msgstr ""
+
+#: app/backend/store/reducers.ts:407:26
+msgid "Failed to enter lobby"
+msgstr ""
+
+#: app/backend/store/reducers.ts:412:25
+msgid "Failed to exit lobby"
+msgstr ""
+
+#: app/backend/store/reducers.ts:417:25
+msgid "Failed to send chat message to lobby"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:29:26
+msgid "Gaming profile"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:42:15
+msgid "Games"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:43:22
+msgid "Achievements"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:103:7
+#: app/gui/application/MenuView.ts:631:11 app/gui/application/MenuView.ts:715:9
+#: app/gui/application/MenuView.ts:1473:9
+#: app/gui/application/MessagesView.ts:164:9
+#: app/gui/application/ShopView.ts:230:9
+msgid "Retry"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:113:36
+msgid "Loading gaming profile…"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:142:13
+msgid "Achieved yakumans"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:144:15
+msgid "Games and hand wins"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:145:15
+#: app/gui/overlay/components/sessionResults.ts:131:43
+#: app/gui/overlay/components/sessionResults.ts:169:54
+msgid "Game results"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:158:40
+msgid "No yakuman achieved yet."
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:188:15
+msgid "Unlocked · %1"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:257:26
+msgid "Rank progress: %1 RP, minimum %2, %3"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:261:9 app/gui/kit/data.ts:107:27
+msgid "maximum rank"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:262:9
+msgid "next rank at %1"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:268:31 app/gui/kit/data.ts:133:37
+#: app/gui/kit/data.ts:157:27
+msgid "Maximum rank"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:276:34
+msgid "Placements · Last 50 games"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:306:7
+#: app/gui/application/GamingProfileView.ts:317:7
+msgid "Game %1"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:330:7
+msgid "Your first completed game at Little Sparrow will appear here."
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:339:5
+msgid "Best winning hand · Last 100 games"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:351:9
+#: app/gui/overlay/components/roundResults.ts:141:13
+msgid "%1 han · %2 fu"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:355:41
+#: app/i18n/achievements.ts:17:48
+msgid "Counted yakuman"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:378:27
+#: app/gui/overlay/components/roundResults.ts:614:35
+#: app/gui/overlay/components/roundYaku.ts:166:12
+msgid "Dora"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:378:45
+msgid "Ura"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:408:7
+msgid "No winning hands in your recent games yet."
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:418:5
+msgid "Winning hands · Last 100 games"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:429:5
+msgid "Hand wins by seat wind · All games"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:441:9
+msgid "Winning hands"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:443:20
+#: app/gui/overlay/components/hudActions.ts:22:14
+#: app/gui/overlay/components/roundYaku.ts:115:12
+msgid "Riichi"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:444:20
+msgid "Open"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:445:20
+msgid "Damaten"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:459:9
+msgid "Hand wins by seat wind"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:460:10
+#: app/gui/overlay/components/greeting.ts:28:22
+#: app/gui/overlay/components/waitPanel.ts:18:9 app/i18n/achievements.ts:11:21
+#: app/replay/roundEntries.ts:8:12
+msgid "East"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:460:27
+#: app/gui/overlay/components/greeting.ts:28:39
+#: app/gui/overlay/components/waitPanel.ts:19:9 app/i18n/achievements.ts:11:38
+#: app/replay/roundEntries.ts:11:12
+msgid "South"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:460:45
+#: app/gui/overlay/components/greeting.ts:28:57
+#: app/gui/overlay/components/waitPanel.ts:20:9 app/i18n/achievements.ts:11:56
+#: app/replay/roundEntries.ts:14:12
+msgid "West"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:460:62
+#: app/gui/overlay/components/greeting.ts:28:74
+#: app/gui/overlay/components/waitPanel.ts:21:9 app/i18n/achievements.ts:11:73
+#: app/replay/roundEntries.ts:17:12
+msgid "North"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:474:34
+msgid "Places · All games"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:480:7
+msgid "Place %1: %2"
+msgstr ""
+
+#: app/gui/application/GamingProfileView.ts:500:7
+msgid "%1 game"
+msgid_plural "%1 games"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/gui/application/LoginFrame.ts:80:44
+#: app/gui/application/LoginFrame.ts:82:44
+#: app/gui/application/LoginFrame.ts:133:25
+#: app/gui/application/MenuView.ts:592:31
+msgid "Log in"
+msgstr ""
+
+#: app/gui/application/LoginFrame.ts:81:47
+#: app/gui/application/MenuView.ts:726:9
+#: app/gui/application/PortraitLoadingIndicator.ts:28:46
+#: app/gui/helpers/loadingScreen.ts:270:19 app/index.ts:11:41
+msgid "Loading…"
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:146:33
+msgid "Unable to load messages. Please try again."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:183:33
+msgid "Unable to open the message. Please try again."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:232:11
+msgid "Unable to claim gifts. Retry safely to recover your resources."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:370:33
+msgid "Please log in again to watch games."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:386:31
+msgid "Unable to load ongoing games. Retrying…"
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:487:13
+msgid "Unable to log in. Check your code phrase."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:488:13
+msgid "Unable to log in. Check your email and password."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:516:26
+msgid "Unable to enter the game. Please try again."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:560:13
+msgid "This username is already taken. Choose another one."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:561:13
+msgid "Unable to register. Use a unique username of up to 12 characters."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts
+msgid "A ticket request is pending. Retry to recover its result."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:725:35
+msgid "Unable to load your balance. Please try again."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to load your team. Please try again."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:763:32
+msgid "Unable to load the shop. Please try again."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:798:30
+msgid "Unable to update this item. Please try again."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:843:30
+msgid "Unable to complete the purchase. Please try again."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:879:34
+msgid "Unable to load event lobbies. Please try again."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:1108:35
+msgid "Unable to load gaming profile. Please try again."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:1141:11
+msgid "Unable to paste the passphrase. Check clipboard access and try again."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:1170:28
+msgid "Unable to log in. Please try again."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:1188:33
+msgid "Unable to refill coins. Please try again."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to select this teammate. Please try again."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:1253:26
+msgid "Unable to update this outfit. Please try again."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to confirm your wishing crystal. Retry to recover its result."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:1384:26
+msgid "Unable to start the challenge. Please try again."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:1413:26
+msgid "Unable to update the challenge. Please try again."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts
+msgid "%1 joined your team!"
+msgstr ""
+
+#: src/menu.rs app/gui/application/MenuModel.ts
+msgid "A new teammate"
+msgstr ""
+
+#: app/gui/application/MenuModel.ts
+msgid "No one answered that earlier invitation."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to confirm the ticket request. Retry to recover its result."
+msgstr ""
+
+#: app/gui/application/MenuView.ts:435:36
+msgid "Unable to load artwork. Please try again."
+msgstr ""
+
+#: app/gui/application/MenuView.ts:497:45
+#: app/gui/application/MenuView.ts:501:29
+msgid "Back"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:527:33
+msgid "Landscape orientation required"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:531:7
+msgid "Rotate your device"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:544:7
+msgid "Turn your screen to landscape to continue."
+msgstr ""
+
+#: app/gui/application/MenuView.ts:558:9
+msgid "Use landscape"
+msgstr ""
+
+#: src/menu.rs
+msgid "Common lobby"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:593:32
+#: app/gui/application/MenuView.ts:692:50
+msgid "Event lobbies"
+msgstr ""
+
+#: src/menu.rs
+msgid "Recover ticket result"
+msgstr ""
+
+msgid "Reload team"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:793:21
+msgid ""
+"Unable to enter this lobby. Event access requires an active registration."
+msgstr ""
+
+#: app/gui/application/MenuView.ts:822:9
+msgid "Event lobby"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:886:7
+msgid "Ongoing games · %1 tables playing"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:896:9
+msgid "Play with AI"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:906:13
+msgid "Replaced by bot"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:908:15
+msgid "Ready ✓"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:909:15
+#: app/gui/application/MenuView.ts:1096:61
+msgid "Ready"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:927:19 app/gui/audio/AudioControls.ts:136:33
+msgid "Cancel"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:927:39
+msgid "Join match"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:942:33
+msgid "Lobby chat"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:948:30
+msgid "Service message"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1052:15
+msgid "Your table · %1"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1096:29
+msgid "Bot"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1096:80
+msgid "Waiting"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1104:49
+msgid "Ongoing games"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1112:29
+msgid "No ongoing games in this lobby."
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1155:9
+msgid "Watch"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1166:9
+#: app/gui/overlay/components/sessionResults.ts:109:66
+#: app/gui/overlay/components/sessionResults.ts:165:59
+#: app/gui/overlay/components/sessionResults.ts:283:23
+msgid "Copy link"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1174:31
+msgid "Watch link copied"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1178:34
+msgid "Unable to copy the link. Open the game and copy its URL."
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1189:9
+msgid "Open in new tab"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1205:33
+msgid "Player information"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1279:23
+msgid "Register"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1279:45
+msgid "Complete registration"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1303:9
+#: app/gui/application/MessagesView.ts:61:26
+#: app/gui/application/MessagesView.ts:64:15
+msgid "Messages"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1345:33
+msgid "Your café tab"
+msgstr ""
+
+#: src/menu.rs
+msgid "Silver tickets: %1"
+msgstr ""
+
+#: src/menu.rs
+msgid "Gold tickets: %1"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1395:14
+#: app/gui/overlay/components/sessionResults.ts:240:11
+msgid "Coins: %1"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1405:9
+msgid "Refill 1,000 coins"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1416:53
+msgid "Refill"
+msgstr ""
+
+#: src/menu.rs
+msgid "My team"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1444:7
+#: app/gui/application/ShopView.ts:207:26
+msgid "Shop"
+msgstr ""
+
+#: src/menu.rs
+msgid "Wishing crystals: %1"
+msgstr ""
+
+#: src/menu.rs
+msgid "Your team"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1536:36
+#: app/gui/application/PortraitViewer.ts:70:46
+#: app/gui/application/PortraitViewer.ts:109:29
+msgid "View outfit"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1592:37 app/gui/kit/avatars.ts:105:57
+msgid "Play as %1"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:1639:32
+msgid "Change outfit"
+msgstr ""
+
+#: src/menu.rs
+msgid "Character story"
+msgstr ""
+
+#: src/menu.rs
+msgid "Retry ticket request"
+msgstr ""
+
+#: src/menu.rs
+msgid "Silver lucky ticket"
+msgstr ""
+
+#: src/menu.rs
+msgid "Gold lucky ticket"
+msgstr ""
+
+#: src/menu.rs
+msgid "You can fold the ticket and whisper a magic phrase to it, and something unusual will happen. Maybe, a new acquaintance will hear you calling and come to play with you."
+msgstr ""
+
+#: src/menu.rs
+msgid "Buy silver ticket · %1 coins"
+msgstr ""
+
+#: src/menu.rs
+msgid "Buy gold ticket · %1 coins"
+msgstr ""
+
+#: src/menu.rs
+msgid "Buy"
+msgstr ""
+
+#: src/menu.rs
+msgid "Fold ticket"
+msgstr ""
+
+msgid "You need %1 more coins to buy this ticket."
+msgstr ""
+
+#: src/menu.rs
+msgid "Meet your teammate"
+msgstr ""
+
+#: src/menu.rs
+msgid "Invitation at Little Sparrow"
+msgstr ""
+
+#: src/menu.rs
+msgid "Wishing crystals"
+msgstr ""
+
+#: src/menu.rs
+msgid "A new teammate!"
+msgstr ""
+
+#: src/menu.rs
+msgid "A wishing crystal!"
+msgstr ""
+
+#: src/menu.rs
+msgid "An unanswered invitation"
+msgstr ""
+
+#: src/menu.rs
+msgid "No one replied"
+msgstr ""
+
+#: src/menu.rs
+msgid "Resume challenge"
+msgstr ""
+
+#: src/menu.rs
+msgid "Play challenge"
+msgstr ""
+
+#: src/menu.rs
+msgid "Decline"
+msgstr ""
+
+#: src/menu.rs
+msgid "Go to team"
+msgstr ""
+
+#: app/gui/application/MenuView.ts:2145:7
+msgid "Go back"
+msgstr ""
+
+#: app/gui/application/MessagesView.ts:144:31
+msgid "No messages yet."
+msgstr ""
+
+#: app/gui/application/MessagesView.ts:178:34
+msgid "Opening message…"
+msgstr ""
+
+#: app/gui/application/MessagesView.ts:199:67
+msgid "Coins"
+msgstr ""
+
+#: app/gui/application/MessagesView.ts:200:64
+msgid "Gems"
+msgstr ""
+
+#: app/gui/application/MessagesView.ts:205:20
+msgid "Silver tickets"
+msgstr ""
+
+#: app/gui/application/MessagesView.ts:207:72
+msgid "Gold tickets"
+msgstr ""
+
+#: app/gui/application/MessagesView.ts:235:7
+msgid "Expires %1"
+msgstr ""
+
+#: app/gui/application/MessagesView.ts:315:26
+msgid "Gifts claimed"
+msgstr ""
+
+#: app/gui/application/MessagesView.ts:315:53
+msgid "Claim all gifts"
+msgstr ""
+
+#: src/menu.rs
+msgid "%1 / %2 wishing crystals · %3 left"
+msgstr ""
+
+#: app/gui/application/PortraitViewer.ts:103:46
+msgid "Outfit zoom"
+msgstr ""
+
+#: app/gui/application/PortraitViewer.ts:105:22
+msgid ""
+"Drag to explore the outfit. Scroll or use the slider to zoom. Press Escape "
+"to close."
+msgstr ""
+
+#: app/gui/application/PortraitViewer.ts:110:34
+msgid "Close portrait"
+msgstr ""
+
+#: app/gui/application/RenderSurface.ts:62:11
+msgid "Mahjong table and game controls"
+msgstr ""
+
+#: app/gui/application/RenderSurface.ts:63:11
+msgid "Little Sparrow mahjong café"
+msgstr ""
+
+#: app/gui/application/ShopView.ts:22:14
+#: app/gui/overlay/components/roundResults.ts:152:15
+msgid "Riichi sticks"
+msgstr ""
+
+#: app/gui/application/ShopView.ts:24:14
+msgid "Tile backs"
+msgstr ""
+
+#: app/gui/application/ShopView.ts:26:14
+msgid "Backgrounds"
+msgstr ""
+
+#: app/gui/application/ShopView.ts:28:14
+msgid "Table surfaces"
+msgstr ""
+
+#: app/gui/application/ShopView.ts:30:14
+msgid "Magic tools"
+msgstr ""
+
+#: src/menu.rs
+msgid "Wishing crystal"
+msgstr ""
+
+#: src/menu.rs
+msgid "Buy a wishing crystal · %1 coins"
+msgstr ""
+
+#: app/gui/application/ShopView.ts:153:7
+msgid "Retry purchase"
+msgstr ""
+
+#: app/gui/application/ShopView.ts:288:28 app/gui/kit/avatars.ts:76:13
+msgid "View %1"
+msgstr ""
+
+#: app/gui/application/ShopView.ts:312:23
+#: app/gui/settings/TableSurfaceSelector.ts:25:38
+msgid "Use %1"
+msgstr ""
+
+#: src/menu.rs
+msgid "Buy %1 for %2 wishing crystals"
+msgstr ""
+
+#: app/gui/application/widgets.ts:329:14
+msgid "Email"
+msgstr ""
+
+#: app/gui/application/widgets.ts:330:17
+msgid "Password"
+msgstr ""
+
+#: app/gui/application/widgets.ts:331:16
+msgid "Message"
+msgstr ""
+
+#: app/gui/application/widgets.ts:332:17
+msgid "Username"
+msgstr ""
+
+#: app/gui/application/widgets.ts:333:22
+msgid "Code phrase"
+msgstr ""
+
+#: app/gui/application/widgets.ts:334:27
+msgid "Your code phrase"
+msgstr ""
+
+#: app/gui/audio/AudioControls.ts:81:7
+msgid "Settings"
+msgstr ""
+
+#: app/gui/audio/AudioControls.ts:104:53 app/gui/audio/AudioControls.ts:113:36
+msgid "Game settings"
+msgstr ""
+
+#: app/gui/audio/AudioControls.ts:121:54 app/gui/audio/AudioControls.ts:123:33
+msgid "Reload to change Zen mode?"
+msgstr ""
+
+#: app/gui/audio/AudioControls.ts:128:9
+msgid "Changing Zen mode requires reloading the page."
+msgstr ""
+
+#: app/gui/audio/AudioControls.ts:139:34
+msgid "Reload"
+msgstr ""
+
+#: app/gui/audio/AudioControls.ts:152:7
+msgid "Close settings"
+msgstr ""
+
+#: app/gui/audio/AudioControls.ts:160:14
+msgid "Music"
+msgstr ""
+
+#: app/gui/audio/AudioControls.ts:161:16
+msgid "Effects"
+msgstr ""
+
+#: app/gui/audio/AudioControls.ts:162:15
+msgid "Character voices"
+msgstr ""
+
+#: app/gui/audio/AudioControls.ts:192:50
+msgid "%1 volume"
+msgstr ""
+
+#: src/ui.rs
+msgid "Right-click"
+msgstr ""
+
+#: src/ui.rs
+msgid "Double-click"
+msgstr ""
+
+#: app/gui/audio/AudioControls.ts:210:7
+msgid "Zen mode"
+msgstr ""
+
+#: app/gui/audio/AudioControls.ts:229:38
+msgid "%1: on"
+msgstr ""
+
+#: app/gui/audio/AudioControls.ts:229:67
+msgid "%1: off"
+msgstr ""
+
+#: app/gui/audio/AudioControls.ts:240:51
+#: app/gui/settings/LanguageSelector.ts:31:50
+msgid "Language"
+msgstr ""
+
+#: app/gui/helpers/loadingProgressBar.ts:23:51
+#: app/gui/helpers/loadingProgressBar.ts:57:27
+msgid "Loading resources: %1%"
+msgstr ""
+
+#: app/gui/kit/avatars.ts:75:13
+msgid "View %1, locked"
+msgstr ""
+
+#: app/gui/kit/data.ts:103:14
+msgid "Progress: %1%2, minimum %3, %4"
+msgstr ""
+
+#: app/gui/kit/data.ts:107:53
+msgid "maximum %1"
+msgstr ""
+
+#: app/gui/kit/data.ts:189:14
+msgid "Placements, oldest to newest: %1"
+msgstr ""
+
+#: app/gui/kit/data.ts:191:26
+msgid "session %1: place %2"
+msgstr ""
+
+#: app/gui/kit/data.ts:207:9
+msgid "Your first completed session at Little Sparrow will appear here."
+msgstr ""
+
+#: app/gui/kit/data.ts:259:24 app/gui/kit/data.ts:262:9
+msgid "Session %1"
+msgstr ""
+
+#: app/gui/kit/expandable.ts:178:40
+msgid "Collapse automatic play controls"
+msgstr ""
+
+#: app/gui/kit/expandable.ts:179:38
+msgid "Expand automatic play controls"
+msgstr ""
+
+#: app/gui/kit/pieChart.ts:61:24
+msgid "No wins yet"
+msgstr ""
+
+#: app/gui/overlay/characters/DeclarationTitle.ts:44:74
+#: app/gui/overlay/components/hudActions.ts:50:14 app/gui/overlay/hud.ts:152:70
+#: app/gui/overlay/hud.ts:232:60
+msgid "Draw"
+msgstr ""
+
+#: app/gui/overlay/components/automationControls.ts:10:12
+msgid "Automatic sorting"
+msgstr ""
+
+#: app/gui/overlay/components/automationControls.ts:13:12
+msgid "Automatic winning"
+msgstr ""
+
+#: app/gui/overlay/components/automationControls.ts:16:12
+msgid "Automatic pass of melds"
+msgstr ""
+
+#: app/gui/overlay/components/automationControls.ts:19:12
+msgid "Automatic draw and discard"
+msgstr ""
+
+#: app/gui/overlay/components/automationControls.ts:40:22
+msgid "Sort"
+msgstr ""
+
+#: app/gui/overlay/components/automationControls.ts:40:39
+msgid "Win"
+msgstr ""
+
+#: app/gui/overlay/components/automationControls.ts:40:55
+#: app/gui/overlay/components/hudActions.ts:57:14
+msgid "Pass"
+msgstr ""
+
+#: app/gui/overlay/components/automationControls.ts:40:72
+msgid "Discard"
+msgstr ""
+
+#: app/gui/overlay/components/drawWaits.ts:51:15
+#: app/gui/overlay/components/roundResults.ts:84:15
+#: app/gui/overlay/hud.ts:369:43 app/gui/overlay/hud.ts:546:48
+msgid "You"
+msgstr ""
+
+#: app/gui/overlay/components/drawWaits.ts:52:36
+msgid "%1 waits"
+msgstr ""
+
+#: app/gui/overlay/components/gameStatus.ts:32:9
+msgid "Next round in %1s"
+msgstr ""
+
+#: app/gui/overlay/components/gameStatus.ts:43:50
+msgid "Disconnected"
+msgstr ""
+
+#: app/gui/overlay/components/gameStatus.ts:45:29
+msgid "Measuring connection…"
+msgstr ""
+
+#: app/gui/overlay/components/gameStatus.ts:47:29
+msgid "Connection unstable"
+msgstr ""
+
+#: app/gui/overlay/components/gameStatus.ts:50:24
+msgid "%1 ms"
+msgstr ""
+
+#: app/gui/overlay/components/gameStatus.ts:61:5
+msgid "Automatic draw and discard until this game ends"
+msgstr ""
+
+#: app/gui/overlay/components/gameStatus.ts:63:59
+msgid "Furiten · Ron unavailable"
+msgstr ""
+
+#: app/gui/overlay/components/gameStatus.ts:148:59
+msgid "Furiten: Ron unavailable"
+msgstr ""
+
+#: app/gui/overlay/components/gameStatus.ts:149:51
+msgid "Decision time"
+msgstr ""
+
+#: app/gui/overlay/components/gameStatus.ts:212:54
+msgid "Connection: %1"
+msgstr ""
+
+#: app/gui/overlay/components/greeting.ts:86:66
+#: app/gui/overlay/components/roundResults.ts:85:15
+#: app/gui/overlay/components/sessionResults.ts:54:68
+#: app/replay/roundEntries.ts:24:60
+msgid "Player %1"
+msgstr ""
+
+#: app/gui/overlay/components/greeting.ts:129:64
+#: app/gui/overlay/components/greeting.ts:157:59
+#: app/gui/overlay/components/greeting.ts:240:9
+msgid "Ready to play"
+msgstr ""
+
+#: app/gui/overlay/components/greeting.ts:174:54
+msgid "Welcome to the table"
+msgstr ""
+
+#: app/gui/overlay/components/greeting.ts:175:55
+msgid "Welcome countdown"
+msgstr ""
+
+#: app/gui/overlay/components/greeting.ts:239:9
+#: app/gui/overlay/components/roundResults.ts:439:9
+msgid "Waiting for other players…"
+msgstr ""
+
+#: app/gui/overlay/components/hudActions.ts:8:14
+msgid "Pon"
+msgstr ""
+
+#: app/gui/overlay/components/hudActions.ts:15:14
+msgid "Chi"
+msgstr ""
+
+#: app/gui/overlay/components/hudActions.ts:29:14
+#: app/gui/overlay/components/roundResults.ts:59:12
+#: app/replay/roundEntries.ts:34:14
+msgid "Ron"
+msgstr ""
+
+#: app/gui/overlay/components/hudActions.ts:36:14
+#: app/gui/overlay/components/roundResults.ts:62:12
+#: app/replay/roundEntries.ts:35:16
+msgid "Tsumo"
+msgstr ""
+
+#: app/gui/overlay/components/hudActions.ts:43:14
+msgid "Kan"
+msgstr ""
+
+#: app/gui/overlay/components/onlineRank.ts:14:3
+msgid "Novice"
+msgstr ""
+
+#: app/gui/overlay/components/onlineRank.ts:15:3
+msgid "Rookie"
+msgstr ""
+
+#: app/gui/overlay/components/onlineRank.ts:16:3
+msgid "Advanced"
+msgstr ""
+
+#: app/gui/overlay/components/onlineRank.ts:17:3
+msgid "Expert"
+msgstr ""
+
+#: app/gui/overlay/components/onlineRank.ts:18:3
+msgid "Master"
+msgstr ""
+
+#: app/gui/overlay/components/onlineRank.ts:19:3
+msgid "Grandmaster"
+msgstr ""
+
+#: app/gui/overlay/components/onlineRank.ts:24:20
+msgid "Unranked"
+msgstr ""
+
+#: app/gui/overlay/components/roundResults.ts:65:12
+#: app/replay/roundEntries.ts:36:15
+msgid "Exhaustive draw"
+msgstr ""
+
+#: app/gui/overlay/components/roundResults.ts:68:12
+#: app/replay/roundEntries.ts:37:23
+msgid "Abortive draw"
+msgstr ""
+
+#: app/gui/overlay/components/roundResults.ts:122:63
+#: app/replay/roundEntries.ts:32:14
+msgid "%1 honba"
+msgstr ""
+
+#: app/gui/overlay/components/roundResults.ts:204:60
+#: app/gui/overlay/components/roundResults.ts:253:55
+#: app/gui/overlay/components/roundResults.ts:435:9
+msgid "Continue"
+msgstr ""
+
+#: app/gui/overlay/components/roundResults.ts:264:54
+msgid "Round results"
+msgstr ""
+
+#: app/gui/overlay/components/roundResults.ts:266:55
+msgid "Results confirmation time"
+msgstr ""
+
+#: app/gui/overlay/components/roundResults.ts:433:11
+msgid "Continue to results"
+msgstr ""
+
+#: app/gui/overlay/components/roundResults.ts:434:11
+msgid "Continue to next round"
+msgstr ""
+
+#: app/gui/overlay/components/roundResults.ts:441:11
+msgid "Settling payments…"
+msgstr ""
+
+#: app/gui/overlay/components/roundResults.ts:443:13
+msgid "Confirm when you are ready to continue"
+msgstr ""
+
+#: app/gui/overlay/components/roundResults.ts:444:13
+msgid "Winning hand %1 of %2"
+msgstr ""
+
+#: app/gui/overlay/components/roundResults.ts:450:27
+msgid "Confirm in %1s%2"
+msgstr ""
+
+#: app/gui/overlay/components/roundResults.ts:616:36
+#: app/gui/overlay/components/roundYaku.ts:169:12
+msgid "Ura dora"
+msgstr ""
+
+#: app/gui/overlay/components/roundResults.ts:664:7
+msgid "Hand payment"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:7:12
+msgid "Kokushi musou (13-sided)"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:10:12
+msgid "Kokushi musou"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:13:12
+msgid "Chuuren poutou (9-sided)"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:16:12
+msgid "Chuuren poutou"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:19:12
+msgid "Suuankou tanki"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:22:12
+msgid "Suuankou"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:25:12
+msgid "Daisuushii"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:28:12
+msgid "Shousuushii"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:31:12
+msgid "Daisangen"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:34:12
+msgid "Tsuuiisou"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:37:12
+msgid "Ryuuiisou"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:40:12
+msgid "Chinroutou"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:43:12
+msgid "Suukantsu"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:46:12
+msgid "Tenhou"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:49:12
+msgid "Chiihou"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:52:12
+msgid "Renhou"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:55:12
+msgid "Daisharin"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:58:12
+msgid "Chinitsu"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:61:12
+msgid "Honitsu"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:64:12
+msgid "Ryanpeikou"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:67:12
+msgid "Junchan"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:70:12
+msgid "Chanta"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:73:12
+msgid "Toitoi"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:76:12
+msgid "Honroutou"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:79:12
+msgid "Sankantsu"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:82:12
+msgid "Shousangen"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:85:12
+msgid "Sanshoku doukou"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:88:12
+msgid "Sanankou"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:91:12
+msgid "Chiitoitsu"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:94:12
+msgid "Double riichi"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:97:12
+msgid "Ittsu"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:100:12
+msgid "Sanshoku"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:103:12
+msgid "Tanyao"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:106:12
+msgid "Pinfu"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:109:12
+msgid "Iipeikou"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:112:12
+msgid "Menzentsumo"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:118:12
+msgid "Ippatsu"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:121:12
+msgid "Rinshan kaihou"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:124:12
+msgid "Chankan"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:127:12
+msgid "Haitei"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:130:12
+msgid "Houtei"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:133:12
+msgid "East round wind"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:136:12
+msgid "South round wind"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:139:12
+msgid "West round wind"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:142:12
+msgid "North round wind"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:145:12
+msgid "East seat wind"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:148:12
+msgid "South seat wind"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:151:12
+msgid "West seat wind"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:154:12
+msgid "North seat wind"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:157:12
+msgid "Haku"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:160:12
+msgid "Hatsu"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:163:12
+msgid "Chun"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:172:12
+msgid "Aka dora"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:177:44
+msgid "Yaku %1"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:205:9
+#: app/gui/overlay/components/waitPanel.ts:10:33
+msgid "Yakuman"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:206:9
+msgid "%1 × yakuman"
+msgstr ""
+
+#: app/gui/overlay/components/roundYaku.ts:207:7
+#: app/gui/overlay/components/waitPanel.ts:11:21
+msgid "%1 han"
+msgstr ""
+
+#: app/gui/overlay/components/scoreDifferences.ts:39:11
+msgid "Show scores"
+msgstr ""
+
+#: app/gui/overlay/components/scoreDifferences.ts:40:11
+msgid "Show score differences"
+msgstr ""
+
+#: app/gui/overlay/components/sessionResults.ts:139:59
+msgid "Replay link"
+msgstr ""
+
+#: app/gui/overlay/components/sessionResults.ts:142:59
+msgid "Open replay"
+msgstr ""
+
+#: app/gui/overlay/components/sessionResults.ts:164:34
+msgid "Copied"
+msgstr ""
+
+#: app/gui/overlay/components/sessionResults.ts:164:54
+#: app/gui/overlay/components/watchLinkButton.ts:47:48
+msgid "Copy unavailable"
+msgstr ""
+
+#: app/gui/overlay/components/sessionResults.ts:225:11
+msgid "Rating: %1"
+msgstr ""
+
+#: app/gui/overlay/components/waitPanel.ts:10:54
+msgid "%1× Yakuman"
+msgstr ""
+
+#: app/gui/overlay/components/waitPanel.ts:11:53
+msgid "No yaku"
+msgstr ""
+
+#: app/gui/overlay/components/waitPanel.ts:16:29
+msgid "man"
+msgstr ""
+
+#: app/gui/overlay/components/waitPanel.ts:16:45
+msgid "pin"
+msgstr ""
+
+#: app/gui/overlay/components/waitPanel.ts:16:61
+msgid "sou"
+msgstr ""
+
+#: app/gui/overlay/components/waitPanel.ts:22:9
+msgid "White dragon"
+msgstr ""
+
+#: app/gui/overlay/components/waitPanel.ts:23:9
+msgid "Green dragon"
+msgstr ""
+
+#: app/gui/overlay/components/waitPanel.ts:24:9
+msgid "Red dragon"
+msgstr ""
+
+#: app/gui/overlay/components/waitPanel.ts:69:13
+msgid "Ron waits"
+msgstr ""
+
+#: app/gui/overlay/components/waitPanel.ts:99:47
+msgid "%1 wait"
+msgstr ""
+
+#: app/gui/overlay/components/waitPanel.ts:111:9
+msgid "%1 left"
+msgid_plural "%1 left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/gui/overlay/components/watchLinkButton.ts:25:46
+msgid "Copy watch link"
+msgstr ""
+
+#: app/gui/overlay/components/watchLinkButton.ts:47:23
+msgid "Link copied"
+msgstr ""
+
+#: app/gui/overlay/hud.ts:178:24
+msgid "Forfeit challenge · +5 crystals"
+msgstr ""
+
+#: app/gui/overlay/hud.ts:758:13 app/gui/overlay/hud.ts:767:38
+msgid "Return to lobby"
+msgstr ""
+
+#: app/gui/overlay/hud.ts:873:20
+msgid "Declare %1"
+msgstr ""
+
+#: app/gui/overlay/stickers.ts:84:53
+msgid "Stickers"
+msgstr ""
+
+#: app/gui/overlay/stickers.ts:202:18
+msgid "Send sticker"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:11:14
+msgid "A moon small enough to hold"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:13:14
+msgid "Above the cloudline"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:15:14
+msgid "After the town falls asleep"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:17:14
+msgid "An encore in the ginkgo grove"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:19:14
+msgid "Before the break"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:21:14
+msgid "Before the lilies close"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:23:14
+msgid "Breakfast at the glaziers"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:25:14
+msgid "Dont turn it yet"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:27:14
+msgid "Knees above the sill"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:29:14
+msgid "Last chair up"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:31:14
+msgid "Late tea by the glass"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:33:14
+msgid "Laundry weather"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:35:14
+msgid "Lemon on the house"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:37:14
+msgid "Listen after the bell"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:39:14
+msgid "Midnight in the fountain"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:41:14
+msgid "Moths at the window"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:43:14
+msgid "No seat like the front"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:45:14
+msgid "One for the album"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:47:14
+msgid "One more stop for tea"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:49:14
+msgid "One more take"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:51:14
+msgid "One step onto the quay"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:53:14
+msgid "Rain after the last curtain"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:55:14
+msgid "Rain on the downbeat"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:57:14
+msgid "Rain over the ferry market"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:59:14
+msgid "Storm in a teacup"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:61:14
+msgid "Sunday by the inland sea"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:63:14
+msgid "The apple in the way"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:65:14
+msgid "The bamboo rehearsal"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:67:14
+msgid "The brass fish"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:69:14
+msgid "The bridge over lilies"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:71:14
+msgid "The door that listens"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:73:14
+msgid "The dragons midnight visit"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:75:14
+msgid "The fifth sparrow"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:77:14
+msgid "The first crack"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:79:14
+msgid "The first glide"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:81:14
+msgid "The lantern fleet"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:83:14
+msgid "The last local"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:85:14
+msgid "The last look back"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:87:14
+msgid "The last pear"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:89:14
+msgid "The loose thread"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:91:14
+msgid "The moon delivery"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:93:14
+msgid "The noodle carriers"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:95:14
+msgid "The plum swing"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:97:14
+msgid "The precious cargo"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:99:14
+msgid "The red balloon follows"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:101:14
+msgid "The second sunset"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:103:14
+msgid "The steps before breakfast"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:105:14
+msgid "The stone lions secret"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:107:14
+msgid "The umbrella exchange"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:109:14
+msgid "The watching tile"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:111:14
+msgid "The whistle test"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:113:14
+msgid "The wind up waltz"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:115:14
+msgid "Thunder on cue"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:117:14
+msgid "Twist at Little Sparrow"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:119:14
+msgid "Waiting with a leaf"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:121:14
+msgid "When the curtain sticks"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:123:14
+msgid "Where the chart runs out"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:125:14
+msgid "White on white"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:127:14
+msgid "Wind on the orchard bank"
+msgstr ""
+
+#: app/gui/settings/backgroundCatalog.ts:129:14
+msgid "Winter wait"
+msgstr ""
+
+#: app/gui/settings/cosmeticCatalog.ts:11:14
+msgid "Classic"
+msgstr ""
+
+#: app/gui/settings/cosmeticCatalog.ts:13:14
+msgid "Obsidian mosaic"
+msgstr ""
+
+#: app/gui/settings/cosmeticCatalog.ts:15:14
+msgid "Golden cedar"
+msgstr ""
+
+#: app/gui/settings/cosmeticCatalog.ts:17:14
+msgid "Glacier glass"
+msgstr ""
+
+#: app/gui/settings/cosmeticCatalog.ts:19:14
+msgid "Ember basalt"
+msgstr ""
+
+#: app/gui/settings/cosmeticCatalog.ts:21:14
+msgid "Porcelain bloom"
+msgstr ""
+
+#: app/gui/settings/cosmeticCatalog.ts:23:14
+msgid "Jade fish"
+msgstr ""
+
+#: app/gui/settings/cosmeticCatalog.ts:25:14
+msgid "Star wand"
+msgstr ""
+
+#: app/gui/settings/cosmeticCatalog.ts:27:14
+msgid "Moon feather"
+msgstr ""
+
+#: app/gui/settings/cosmeticCatalog.ts:29:14
+msgid "Drumstick"
+msgstr ""
+
+#: app/gui/settings/tableSurface.ts:13:14
+msgid "Teal weave"
+msgstr ""
+
+#: app/gui/settings/tableSurface.ts:20:14
+msgid "Linen"
+msgstr ""
+
+#: app/gui/settings/tableSurface.ts:27:14
+msgid "Brown felt"
+msgstr ""
+
+#: app/gui/settings/tableSurface.ts:34:14
+msgid "Herringbone"
+msgstr ""
+
+#: app/gui/settings/tableSurface.ts:41:14
+msgid "Jade velvet"
+msgstr ""
+
+#: app/gui/settings/tableSurface.ts:48:14
+msgid "Blue felt"
+msgstr ""
+
+#: app/gui/settings/TableSurfaceSelector.ts:24:37
+msgid "Select %1"
+msgstr ""
+
+#: app/i18n/achievements.ts:8:27
+msgid "Play %1 game"
+msgid_plural "Play %1 games"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/i18n/achievements.ts:9:24
+msgid "Win %1 game"
+msgid_plural "Win %1 games"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/i18n/achievements.ts:12:14
+msgid "Win %1 hand as %2"
+msgid_plural "Win %1 hands as %2"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/i18n/achievements.ts:14:25
+msgid "Collect %1 dora"
+msgstr ""
+
+#: app/i18n/achievements.ts:15:26
+msgid "Finish above %1 points %2 time"
+msgid_plural "Finish above %1 points %2 times"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/i18n/achievements.ts:16:57
+msgid "Win with %1 dora"
+msgstr ""
+
+#: app/i18n/characters.ts:28:17
+msgid "Haruka Saeki"
+msgstr ""
+
+#: app/i18n/characters.ts:29:20
+msgid ""
+"Between lessons at the Mahjong Academy, Haruka serves tea at Little Sparrow. "
+"On your second morning in Eastern Harbour she leaned across the counter and "
+"asked, “The usual?” There was the blue cup you’d admired yesterday, with the "
+"chipped saucer and two lumps of sugar. You’d been in town for twenty hours "
+"and already you were a regular."
+msgstr ""
+
+#: app/i18n/characters.ts:30:20
+msgid "Teammates can challenge each other, can’t they? I challenge you!"
+msgstr ""
+
+#: app/i18n/characters.ts:31:19
+msgid "You beat me! I’m so glad we’re usually on the same side."
+msgstr ""
+
+#: app/i18n/characters.ts:32:21
+msgid "Let’s leave it for another day. Your usual?"
+msgstr ""
+
+#: app/i18n/characters.ts:35:17
+msgid "Midori Hayase"
+msgstr ""
+
+#: app/i18n/characters.ts:36:20
+msgid ""
+"On your first free afternoon in Eastern Harbour, Midori took you along on "
+"her delivery round. By teatime you knew how to get from the quay to the "
+"theatre in four minutes, where to oil a bicycle chain for nothing and which "
+"of the eleven stone lions along the canal would purr if you scratched it "
+"under the chin."
+msgstr ""
+
+#: app/i18n/characters.ts:37:20
+msgid "Race you to the end of East! Higher score wins."
+msgstr ""
+
+#: app/i18n/characters.ts:38:19
+msgid "You got me! Good thing I ride for your team."
+msgstr ""
+
+#: app/i18n/characters.ts:39:21
+msgid "Another day, then. Give me a shout when I ride past!"
+msgstr ""
+
+#: app/i18n/characters.ts:42:17
+msgid "Hiyori Umezawa"
+msgstr ""
+
+#: app/i18n/characters.ts:43:20
+msgid ""
+"Hiyori’s cat ears stand straight up whenever she draws a tile she likes. "
+"She spent a whole winter practising in front of a mirror until she could "
+"draw a red five without so much as a twitch. Then, at the spring "
+"tournament, somebody asked what the purring sound was."
+msgstr ""
+
+#: app/i18n/characters.ts:44:20
+msgid "I’ve put the good tea on. Let’s see which of us forgets to drink it."
+msgstr ""
+
+#: app/i18n/characters.ts:45:19
+msgid "I did purr, didn’t I? Well, that’s a team secret now."
+msgstr ""
+
+#: app/i18n/characters.ts:46:21
+msgid "Stay for a cup if you like. I always warm two."
+msgstr ""
+
+#: app/i18n/characters.ts:49:17
+msgid "Aoi Mizushiro"
+msgstr ""
+
+#: app/i18n/characters.ts:50:20
+msgid ""
+"The woman who charted the coasts of all seven worlds keeps a little book of "
+"her defeats at Little Sparrow. After each game Aoi sketches the hand that "
+"cost her the most, with a dotted line for her intended course. “And the "
+"shipwreck?” you asked her once. “That’s where I decided the five of bamboo "
+"was safe.”"
+msgstr ""
+
+#: app/i18n/characters.ts:51:20
+msgid "This little book? Every game I’ve lost here. Care to give me a fresh page?"
+msgstr ""
+
+#: app/i18n/characters.ts:52:19
+msgid "I keep a map of my defeats. Would you sign by the little shipwreck?"
+msgstr ""
+
+#: app/i18n/characters.ts:53:21
+msgid "Would you mark your favourite table on here? I’d like to know where to find you."
+msgstr ""
+
+#: app/i18n/characters.ts:56:17
+msgid "Liora Asterveil"
+msgstr ""
+
+#: app/i18n/characters.ts:57:20
+msgid ""
+"Since word got round that an astronomer in Eastern Harbour was looking for a "
+"lost constellation, drawings of the night sky have reached Liora from all "
+"seven worlds. She keeps one square of plain grey paper in its envelope. On "
+"the envelope, in a child’s careful hand, are the words “I’m sorry about the "
+"weather. I’ll try again tomorrow.”"
+msgstr ""
+
+#: app/i18n/characters.ts:58:20
+msgid "I’d love a game. If you outscore me, may I join your team?"
+msgstr ""
+
+#: app/i18n/characters.ts:59:19
+msgid "I meant to look up when the first star came out. You had my whole attention."
+msgstr ""
+
+#: app/i18n/characters.ts:60:21
+msgid "Oh, there’s no hurry. I once waited six weeks for a gap in the clouds."
+msgstr ""
+
+#: app/i18n/characters.ts:63:17
+msgid "Shizune Ayukawa"
+msgstr ""
+
+#: app/i18n/characters.ts:64:20
+msgid ""
+"Shizune counts the travellers who pass between worlds by listening to the "
+"bells of the Moon Gate. One morning a woman stepped through alone with a "
+"basket of clean linen on her arm. The bells rang twice. Shizune lifted a "
+"corner of the top sheet. A striped paw reached up and very deliberately "
+"pulled it down again."
+msgstr ""
+
+#: app/i18n/characters.ts:65:20
+msgid "It’s quiet here. Shall we play?"
+msgstr ""
+
+#: app/i18n/characters.ts:66:19
+msgid "Put my name by yours."
+msgstr ""
+
+#: app/i18n/characters.ts:67:21
+msgid "Wave if you pass the Moon Gate. I’ll see you."
+msgstr ""
+
+#: app/i18n/characters.ts:70:17
+msgid "Akane Kurosawa"
+msgstr ""
+
+#: app/i18n/characters.ts:71:20
+msgid ""
+"Akane’s band rehearses above a mahjong parlour. The first time she brought "
+"her guitar to the Academy, a nervous student asked her to keep playing until "
+"he made his first discard. She learnt three very long songs that week."
+msgstr ""
+
+#: app/i18n/characters.ts:72:20
+msgid "Beat me and I’m in. Fair warning, I hate losing."
+msgstr ""
+
+#: app/i18n/characters.ts:73:19
+msgid "That deserves a guitar solo. Lucky for you, you’ve just recruited a guitarist."
+msgstr ""
+
+#: app/i18n/characters.ts:74:21
+msgid "Catch you another night. I’ll be ready!"
+msgstr ""
+
+#: app/i18n/characters.ts:77:17
+msgid "Natsumi Minato"
+msgstr ""
+
+#: app/i18n/characters.ts:78:20
+msgid ""
+"Natsumi learnt mahjong from sailors waiting for the tide at her family’s "
+"café. For years she thought the player in last place had to leave halfway "
+"through the game and run down the quay. Then she played her first full game "
+"at the Academy and discovered just how good a comeback feels."
+msgstr ""
+
+#: app/i18n/characters.ts:79:20
+msgid "Outscore me and I’ll join your crew. Deal?"
+msgstr ""
+
+#: app/i18n/characters.ts:80:19
+msgid "I was still plotting my comeback when they put up the scores! Got room for a captain?"
+msgstr ""
+
+#: app/i18n/characters.ts:81:21
+msgid "Catch me between crossings. I’m always up for a game."
+msgstr ""
+
+#: app/i18n/characters.ts:84:17
+msgid "Yui Asahina"
+msgstr ""
+
+#: app/i18n/characters.ts:85:20
+msgid ""
+"Yui was the first at Little Sparrow to notice how often newcomers turned "
+"the wooden sparrow towards the room, waited a minute, then turned it back "
+"and slipped away. Now she eats lunch by the door. As soon as the bird "
+"squeaks on its peg, she looks up. “Are you free? We need a fourth.”"
+msgstr ""
+
+#: app/i18n/characters.ts:86:20
+msgid "I was just about to turn the little bird round. Would you be our fourth?"
+msgstr ""
+
+#: app/i18n/characters.ts:87:19
+msgid "You did it! Can I tell everyone I’m on your team now?"
+msgstr ""
+
+#: app/i18n/characters.ts:88:21
+msgid "I’m glad we met. Give me a wave next time you come in."
+msgstr ""
+
+#: app/i18n/characters.ts:91:17
+msgid "Hina Otonashi"
+msgstr ""
+
+#: app/i18n/characters.ts:92:20
+msgid ""
+"Hina records Eastern Harbour for her radio show. This term she asked the "
+"night class for the sound of home. Between a kettle and a distant "
+"thunderstorm you can hear four pairs of hands mixing tiles. It was the only "
+"recording everyone recognised."
+msgstr ""
+
+#: app/i18n/characters.ts:93:20
+msgid "Hear that little squeak? That’s me pulling out a chair for you. Fancy a game?"
+msgstr ""
+
+#: app/i18n/characters.ts:94:19
+msgid "Did you hear that tiny ‘yes’? That was me when I saw your score."
+msgstr ""
+
+#: app/i18n/characters.ts:95:21
+msgid "I’m off to catch the boat whistles. You can hear three at once from the bridge."
+msgstr ""
+
+#: app/i18n/characters.ts:98:17
+msgid "Seraphine Vesper"
+msgstr ""
+
+#: app/i18n/characters.ts:99:20
+msgid ""
+"Years after leaving the Violet Watch, Seraphine still insists on walking "
+"the last person home from Little Sparrow. One evening the regulars quietly "
+"agreed that for once they’d see her home. They made three complete circuits "
+"of Eastern Harbour before somebody suggested breakfast."
+msgstr ""
+
+#: app/i18n/characters.ts:100:20
+msgid "Shall we play? I take a friendly contest quite seriously."
+msgstr ""
+
+#: app/i18n/characters.ts:101:19
+msgid "A fair victory. I am at your service."
+msgstr ""
+
+#: app/i18n/characters.ts:102:21
+msgid "Until we meet again. It was a pleasure to be invited."
+msgstr ""
+
+#: app/i18n/characters.ts:105:17
+msgid "Reika Tsukishiro"
+msgstr ""
+
+#: app/i18n/characters.ts:106:20
+msgid ""
+"Reika has looked after the theatre dolls for longer than the Academy has "
+"kept attendance records. Every autumn she joins the beginners’ class. By "
+"now the caretaker knows to cover the mirror before her first lesson. One "
+"year he forgot. Reika spent the whole evening teaching him mahjong so he’d "
+"have something else to look at."
+msgstr ""
+
+#: app/i18n/characters.ts:107:20
+msgid "I’m in the beginners’ class. Have been for years. Care for a game?"
+msgstr ""
+
+#: app/i18n/characters.ts:108:19
+msgid "I shall have to introduce you to the dolls. They like to know who I’m working with."
+msgstr ""
+
+#: app/i18n/characters.ts:109:21
+msgid "Another time, perhaps. I’m rather good at making a second entrance."
+msgstr ""
+
+#: app/i18n/characters.ts:112:17
+msgid "Akari Ryuzen"
+msgstr ""
+
+#: app/i18n/characters.ts:113:20
+msgid ""
+"On bitter winter mornings Akari takes live coals from the fire she tends at "
+"the mountain shrine to anyone whose hearth has gone cold overnight. She "
+"carries the coals in an iron pot and her little dragon on her sleeve. At the "
+"last house the children always ask, “Could we have a light from him instead?”"
+msgstr ""
+
+#: app/i18n/characters.ts:114:20
+msgid "He wants to play too. I told him he can sit on my sleeve and keep score. You in?"
+msgstr ""
+
+#: app/i18n/characters.ts:115:19
+msgid "We’re both in! He signs with a paw print. Mind the ink."
+msgstr ""
+
+#: app/i18n/characters.ts:116:21
+msgid "I’m putting the kettle on. You can stay if you like. I’m getting quite good at tea."
+msgstr ""
+
+#: app/i18n/characters.ts:119:17
+msgid "Eirlys Snowfeather"
+msgstr ""
+
+#: app/i18n/characters.ts:120:20
+msgid ""
+"Eirlys had learnt to keep a perfectly straight face while waiting for her "
+"winning tile. It took her rather longer to discover why Hiyori kept "
+"glancing at her tea. The little cloud of steam above the cup had begun to "
+"snow. The next evening Hiyori brought Eirlys a cup with a lid. Eirlys, "
+"who’d noticed a thing or two herself, brought Hiyori a woolly hat big "
+"enough to hide both ears."
+msgstr ""
+
+#: app/i18n/characters.ts:121:20
+msgid "Hear the tiles at the next table? Let’s see if we can play along."
+msgstr ""
+
+#: app/i18n/characters.ts:122:19
+msgid "I’ve been tapping my foot under the table. I think our team has a tune already."
+msgstr ""
+
+#: app/i18n/characters.ts:123:21
+msgid "You’ll find me by the quay. If you hear humming, you’re close."
+msgstr ""
+
+#: app/i18n/characters.ts:126:17
+msgid "Ren Kisaragi"
+msgstr ""
+
+#: app/i18n/characters.ts:127:20
+msgid ""
+"When the theatre’s clockwork conjuror stopped pulling rabbits out of his "
+"hat, Reika took him up the hill to Ren. The inventor found the broken spring "
+"and replaced it in ten minutes. At midnight, knee-deep in rabbits, he was "
+"still turning the little brass key, trying to see where the next one came "
+"from."
+msgstr ""
+
+#: app/i18n/characters.ts:128:20
+msgid "Beat my score and I’m in. Don’t worry about beating the Eidolons. I rarely do."
+msgstr ""
+
+#: app/i18n/characters.ts:129:19
+msgid "You beat me. Excellent! Can we repeat the experiment at practice?"
+msgstr ""
+
+#: app/i18n/characters.ts:130:21
+msgid "Another time, then. I’ll bring a sharper pencil."
+msgstr ""
+
+#: app/i18n/characters.ts:133:17
+msgid "Masato Saionji"
+msgstr ""
+
+#: app/i18n/characters.ts:134:20
+msgid ""
+"Halfway through her audition at the old harbour hotel, the young pianist "
+"lost her place. “I once played the same eight bars eleven times,” said "
+"Masato from the doorway. “Did they let you stay?” “For forty years.” He drew "
+"up a chair. “I own the place now. I’d rather like to hear how that piece "
+"ends.”"
+msgstr ""
+
+#: app/i18n/characters.ts:135:20
+msgid "A match, then? Finish ahead of me and I’ll gladly join you."
+msgstr ""
+
+#: app/i18n/characters.ts:136:19
+msgid "‘Our team.’ I do like the sound of that. Would you say it once more?"
+msgstr ""
+
+#: app/i18n/characters.ts:137:21
+msgid "If you pass the hotel, do look in. I’m at the desk these days."
+msgstr ""
+
+#: app/i18n/characters.ts:140:17
+msgid "Takumi Shirogane"
+msgstr ""
+
+#: app/i18n/characters.ts:141:20
+msgid ""
+"At the old inn, Takumi can tell by the way a guest folds a napkin whether to "
+"offer a second helping. At Little Sparrow you can tell by what the head "
+"waiter does with his white gloves how long you’ll be playing. If he lays "
+"them neatly beside his tea, an hour. If he tucks them in his pocket, order "
+"breakfast."
+msgstr ""
+
+#: app/i18n/characters.ts:142:20
+msgid "You’ve invited me to sit down. How delightful. How very unwise."
+msgstr ""
+
+#: app/i18n/characters.ts:143:19
+msgid "You have my congratulations. And, as promised, a new teammate."
+msgstr ""
+
+#: app/i18n/characters.ts:144:21
+msgid "Another occasion, then. Thank you for thinking of me."
+msgstr ""
+
+#: app/i18n/characters.ts:147:17
+msgid "Genshu Takamine"
+msgstr ""
+
+#: app/i18n/characters.ts:148:20
+msgid ""
+"At Little Sparrow a girl was taking her time over a discard. Her father drew "
+"breath. “I taught you to play, too,” Genshu whispered, laying a hand on his "
+"sleeve. “I know what you’d do.” She put out the three of bamboo. The old "
+"teacher pulled up a chair. “Now that,” he said with delight, “you’ll have to "
+"explain to me.”"
+msgstr ""
+
+#: app/i18n/characters.ts:149:20
+msgid "Beat this old teacher’s score and you’ll have him on your team. How’s that?"
+msgstr ""
+
+#: app/i18n/characters.ts:150:19
+msgid "Splendid. I’ve joined your team just in time for my first lesson. You’re teaching."
+msgstr ""
+
+#: app/i18n/characters.ts:151:21
+msgid "Another day will do nicely. I know the way now."
+msgstr ""
+
+#: app/replay/application.ts:33:23
+msgid "Replay URL must use HTTP or HTTPS"
+msgstr ""
+
+#: app/replay/application.ts:36:50 app/replay/application.ts:135:36
+msgid "Invalid replay link"
+msgstr ""
+
+#: app/replay/application.ts:53:5 app/replay/ReplayToolbar.ts:141:51
+msgid "Exit replay"
+msgstr ""
+
+#: app/replay/application.ts:57:21 app/replay/application.ts:115:23
+msgid "Loading replay…"
+msgstr ""
+
+#: app/replay/application.ts:83:25
+msgid "Rotate your device to landscape to view the replay."
+msgstr ""
+
+#: app/replay/application.ts:100:48
+msgid "Retry loading"
+msgstr ""
+
+#: app/replay/application.ts:101:45
+msgid "Retry loading replay"
+msgstr ""
+
+#: app/replay/application.ts:143:15
+msgid ""
+"Replay not found. A newly completed game may still be saving; try again "
+"shortly."
+msgstr ""
+
+#: app/replay/application.ts:146:15
+msgid "Unable to load replay (HTTP %1)."
+msgstr ""
+
+#: app/replay/application.ts:149:62
+msgid "Replay file is too large"
+msgstr ""
+
+#: app/replay/application.ts:192:15
+msgid "Unable to load replay. Check the URL and cross-origin access."
+msgstr ""
+
+#: app/replay/ReplayToolbar.ts:52:18
+msgid "Hands"
+msgstr ""
+
+#: app/replay/ReplayToolbar.ts:53:17
+msgid "Show all hands"
+msgstr ""
+
+#: app/replay/ReplayToolbar.ts:60:18
+msgid "Wall"
+msgstr ""
+
+#: app/replay/ReplayToolbar.ts:61:17 app/replay/ReplayToolbar.ts:264:50
+msgid "Show wall"
+msgstr ""
+
+#: app/replay/ReplayToolbar.ts:67:9
+msgid "Expand watch controls"
+msgstr ""
+
+#: app/replay/ReplayToolbar.ts:68:9
+msgid "Expand replay controls"
+msgstr ""
+
+#: app/replay/ReplayToolbar.ts:70:9
+msgid "Collapse watch controls"
+msgstr ""
+
+#: app/replay/ReplayToolbar.ts:71:9
+msgid "Collapse replay controls"
+msgstr ""
+
+#: app/replay/ReplayToolbar.ts:117:25
+msgid "Previous round"
+msgstr ""
+
+#: app/replay/ReplayToolbar.ts:118:20
+msgid "Previous turn"
+msgstr ""
+
+#: app/replay/ReplayToolbar.ts:119:16 app/replay/ReplayToolbar.ts:292:69
+msgid "Play"
+msgstr ""
+
+#: app/replay/ReplayToolbar.ts:120:16
+msgid "Next turn"
+msgstr ""
+
+#: app/replay/ReplayToolbar.ts:121:21
+msgid "Next round"
+msgstr ""
+
+#: app/replay/ReplayToolbar.ts:132:9 app/replay/RoundList.ts:26:49
+#: app/replay/RoundList.ts:39:51
+msgid "Played rounds"
+msgstr ""
+
+#: app/replay/ReplayToolbar.ts:141:27 app/watch/application.ts:48:59
+msgid "Exit watch"
+msgstr ""
+
+#: app/replay/ReplayToolbar.ts:151:9
+msgid "View player"
+msgstr ""
+
+#: app/replay/ReplayToolbar.ts:264:27
+msgid "Hide wall"
+msgstr ""
+
+#: app/replay/ReplayToolbar.ts:284:33
+msgid "View as %1"
+msgstr ""
+
+#: app/replay/ReplayToolbar.ts:292:50
+msgid "Pause"
+msgstr ""
+
+#: app/replay/roundEntries.ts:40:30
+msgid "Winner: %1"
+msgstr ""
+
+#: app/replay/roundEntries.ts:41:38
+msgid "Discarder: %1"
+msgstr ""
+
+#: app/replay/roundEntries.ts:42:33
+msgid "No winner"
+msgstr ""
+
+#: app/replay/RoundList.ts:43:9
+msgid "Select a round to return to its opening deal."
+msgstr ""
+
+#: app/replay/RoundList.ts:54:7
+msgid "Close round list"
+msgstr ""
+
+#: app/replay/RoundList.ts:62:8
+msgid "Round"
+msgstr ""
+
+#: app/replay/RoundList.ts:63:8
+msgid "Outcome / players"
+msgstr ""
+
+#: app/replay/RoundList.ts:64:8
+msgid "Yaku"
+msgstr ""
+
+#: app/replay/WallStrip.ts:76:55
+msgid "Wall scroll"
+msgstr ""
+
+#: app/testing/screenPreview.ts:312:13 app/watch/application.ts:75:24
+#: app/watch/application.ts:80:7
+msgid "Wait for the game start"
+msgstr ""
+
+#: app/testing/screenPreview.ts:313:13 app/watch/application.ts:81:7
+msgid "Starting in %1:%2"
+msgstr ""
+
+#: app/watch/application.ts:49:27 app/watch/application.ts:284:29
+msgid "Connecting to broadcast…"
+msgstr ""
+
+#: app/watch/application.ts:62:31 app/watch/application.ts:224:17
+msgid "Game interrupted"
+msgstr ""
+
+#: app/watch/application.ts:75:60
+msgid "Waiting for players…"
+msgstr ""
+
+#: app/watch/application.ts:94:31
+msgid "Rotate your device to landscape to watch the game."
+msgstr ""
+
+#: app/watch/application.ts:222:15
+msgid "Game already ended"
+msgstr ""
+
+#: app/watch/application.ts:225:17 app/watch/application.ts:286:34
+msgid "Game unavailable"
+msgstr ""
+
+#: app/watch/application.ts:259:29
+msgid "Broadcast connection interrupted. Reconnecting…"
+msgstr ""
+
+#: app/watch/application.ts:264:29
+msgid "Unable to connect. Retrying…"
+msgstr ""
+
+#: src/seasonal_settings.rs:25
+msgid "Snow effect"
+msgstr ""
+
+#: src/seasonal_settings.rs:26
+msgid "Sakura effect"
+msgstr ""
+
+#: src/profile.rs
+msgid "Game history"
+msgstr ""
+
+#: src/profile.rs
+msgid "Place: %1"
+msgstr ""
+
+#: src/profile.rs
+msgid "Score: %1"
+msgstr ""
+
+#: src/table.rs
+msgid "Furiten"
+msgstr ""
+
+#: src/replay_wall.rs
+msgid "Exit game"
+msgstr ""
+
+#: src/menu.rs
+msgid "Use ticket · +2 crystals"
+msgstr ""
+
+msgid "Claim %1 coins"
+msgstr ""
+
+msgid "Reward claimed"
+msgstr ""
+
+msgid "Unable to claim the achievement reward. Please try again."
+msgstr ""
+
+msgid "Claim"
+msgstr ""
+
+msgid "Change nickname"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Online players"
+msgstr ""
+
+msgid "Mute"
+msgstr ""
+
+msgid "Unmute"
+msgstr ""
+
+msgid "Mute %1"
+msgstr ""
+
+msgid "Unmute %1"
+msgstr ""
+
+msgid "No players online."
+msgstr ""
+
+msgid "Only event administrators can moderate this lobby."
+msgstr ""
+
+msgid "Unable to load online players. Please try again."
+msgstr ""
+
+msgid "Unable to update the chat mute. Please try again."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:157:28
+msgid "Unable to save your welcome story. Click to try again."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:1083:37
+msgid "Unable to load your welcome story. Please try again."
+msgstr ""
+
+#: app/gui/application/welcome.ts:24:10
+msgid "Welcome to Little Sparrow"
+msgstr ""
+
+#: app/gui/application/welcome.ts:25:11
+msgid "Click to reveal the message"
+msgstr ""
+
+#: app/gui/application/welcome.ts:26:9
+msgid "Click to continue"
+msgstr ""
+
+#: app/gui/application/welcome.ts:27:10
+msgid "Click to enter"
+msgstr ""
+
+#: app/gui/application/welcome.ts:28:10
+msgid "Click to try again"
+msgstr ""
+
+#: app/gui/application/welcome.ts:35:7
+msgid "...the door creaked, and a small bell chimed. You look around the small café, trying to spot a waiter. Your gaze is drawn to several automatic mahjong tables, where a couple of young women are chatting pleasantly at one of them. They notice you, and one of them walks over to greet the new arrival."
+msgstr ""
+
+#: app/gui/application/welcome.ts:38:7
+msgid "Welcome to Little Sparrow! It’s not often that we see new faces here in Eastern Harbour, tee-hee! I’m Haruka, and that’s my friend Midori over at the table. Nice to meet you! Would you like some tea?"
+msgstr ""
+
+#: app/gui/application/welcome.ts:41:7
+msgid "As a new visitor, you’re entitled to some bonus coins that you can exchange for \"lucky tickets\" — and I’ll throw in three extra tickets just for you, free of charge! Pretty great, right? You can earn more coins by playing the game — you do know how to play Riichi, don’t you?"
+msgstr ""
+
+#: app/gui/application/MenuModel.ts
+msgid "Your balance was refilled. You can refill your coins only once a day and only if your balance reaches zero"
+msgstr ""
+
+#: app/gui/application/MenuModel.ts
+msgid "You have already used your free refill today. Come back tomorrow or try getting coins by playing!"
+msgstr ""
+
+#: src/menu.rs
+msgid "New acquaintance!"
+msgstr ""
+
+#: src/menu.rs
+msgid "Offer a present"
+msgstr ""
+
+#: src/ui.rs
+msgid "Sounds & music"
+msgstr ""
+
+#: src/ui.rs
+msgid "Skip & tsumogiri"
+msgstr ""
+
+#: src/ui.rs
+msgid "Other"
+msgstr ""
+
+#: app/i18n/matchmaking.ts:21
+msgid "Matchmaking in progress"
+msgstr ""
+
+#: app/i18n/matchmaking.ts:22
+msgid "Matchmaking will be cancelled if you leave the lobby, do you want to continue?"
+msgstr ""
+
+#: app/i18n/matchmaking.ts:23
+msgid "Stay in lobby"
+msgstr ""
+
+#: app/i18n/matchmaking.ts:24
+msgid "Leave lobby"
+msgstr ""
+
+#: app/pwaInstall.ts
+msgid "Install application"
+msgstr ""
+
+#: app/pwaInstall.ts
+msgid "Open your browser’s Share or main menu, then choose “Add to Home Screen” or “Install app”."
+msgstr ""

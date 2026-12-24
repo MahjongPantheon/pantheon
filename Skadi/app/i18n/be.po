@@ -1,0 +1,3572 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Skadi 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 01:43+0100\n"
+"PO-Revision-Date: 2026-12-01 00:00+0300\n"
+"Language: be\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#: src/menu.rs
+msgid "%1 / %2 wishing crystals · %3 left"
+msgstr "Крышталі жаданняў: %1 / %2 · засталося %3"
+
+#: app/gui/application/GamingProfileView.ts:500:7
+msgid "%1 game"
+msgid_plural "%1 games"
+msgstr[0] "%1 гульня"
+msgstr[1] "%1 гульні"
+msgstr[2] "%1 гульняў"
+
+#: app/gui/overlay/components/roundYaku.ts:207:7
+#: app/gui/overlay/components/waitPanel.ts:11:21
+msgid "%1 han"
+msgstr "%1 хан"
+
+#: app/gui/application/GamingProfileView.ts:351:9
+#: app/gui/overlay/components/roundResults.ts:141:13
+msgid "%1 han · %2 fu"
+msgstr "%1 хан · %2 фу"
+
+#: app/gui/overlay/components/roundResults.ts:122:63
+#: app/replay/roundEntries.ts:32:14
+msgid "%1 honba"
+msgstr "%1 хонба"
+
+#: app/gui/application/MenuModel.ts
+msgid "%1 joined your team!"
+msgstr "З вамі цяпер гуляе %1!"
+
+#: app/gui/overlay/components/waitPanel.ts:111:9
+msgid "%1 left"
+msgid_plural "%1 left"
+msgstr[0] "Засталася %1"
+msgstr[1] "Засталося %1"
+msgstr[2] "Засталося %1"
+
+#: app/gui/overlay/components/gameStatus.ts:50:24
+msgid "%1 ms"
+msgstr "%1 мс"
+
+#: app/gui/audio/AudioControls.ts:192:50
+msgid "%1 volume"
+msgstr "Гучнасць: %1"
+
+#: app/gui/overlay/components/waitPanel.ts:99:47
+msgid "%1 wait"
+msgstr "Чаканне: %1"
+
+#: app/gui/overlay/components/drawWaits.ts:52:36
+msgid "%1 waits"
+msgstr "Чаканні: %1"
+
+#: app/gui/overlay/components/roundYaku.ts:206:9
+msgid "%1 × yakuman"
+msgstr "%1 × якуман"
+
+#: app/gui/audio/AudioControls.ts:229:67
+msgid "%1: off"
+msgstr "%1: выкл."
+
+#: app/gui/audio/AudioControls.ts:229:38
+msgid "%1: on"
+msgstr "%1: укл."
+
+#: app/gui/overlay/components/waitPanel.ts:10:54
+msgid "%1× Yakuman"
+msgstr "%1× Якуман"
+
+#: app/gui/settings/backgroundCatalog.ts:11:14
+msgid "A moon small enough to hold"
+msgstr "Месяц на далоні"
+
+#: src/menu.rs app/gui/application/MenuModel.ts
+msgid "A new teammate"
+msgstr "Новы ўдзельнік"
+
+#: src/menu.rs
+msgid "A new teammate!"
+msgstr "У камандзе папаўненне!"
+
+#: app/gui/application/MenuModel.ts
+msgid "A ticket request is pending. Retry to recover its result."
+msgstr ""
+"Запыт па білеце яшчэ апрацоўваецца. Паўтарыце запыт, каб атрымаць вынік."
+
+#: src/menu.rs
+msgid "A wishing crystal!"
+msgstr "Крышталь жаданняў!"
+
+#: app/gui/overlay/components/roundResults.ts:68:12
+#: app/replay/roundEntries.ts:37:23
+msgid "Abortive draw"
+msgstr "Абартыўная нічыя"
+
+#: app/gui/settings/backgroundCatalog.ts:13:14
+msgid "Above the cloudline"
+msgstr "Вышэй за аблокі"
+
+#: app/gui/application/GamingProfileView.ts:142:13
+msgid "Achieved yakumans"
+msgstr "Атрыманыя якуманы"
+
+#: app/gui/application/GamingProfileView.ts:43:22
+msgid "Achievements"
+msgstr "Намінацыі"
+
+#: app/gui/overlay/components/onlineRank.ts:16:3
+msgid "Advanced"
+msgstr "Дасведчаны"
+
+#: app/gui/settings/backgroundCatalog.ts:15:14
+msgid "After the town falls asleep"
+msgstr "Калі горад засынае"
+
+#: app/gui/overlay/components/roundYaku.ts:172:12
+msgid "Aka dora"
+msgstr "Ака дора"
+
+#: app/i18n/characters.ts:70:17
+msgid "Akane Kurosawa"
+msgstr "Аканэ Курасава"
+
+#: app/i18n/characters.ts:71:20
+msgid ""
+"Akane’s band rehearses above a mahjong parlour. The first time she brought "
+"her guitar to the Academy, a nervous student asked her to keep playing until "
+"he made his first discard. She learnt three very long songs that week."
+msgstr ""
+"Гурт Аканэ рэпетуе над залай маджонга. Калі яна ўпершыню прынесла ў Акадэмію "
+"гітару, адзін нясмелы студэнт папрасіў яе паграць, пакуль ён наважыцца на "
+"першы скід. За той тыдзень Аканэ вывучыла тры вельмі доўгія песні."
+
+#: app/i18n/characters.ts:112:17
+msgid "Akari Ryuzen"
+msgstr "Акары Рюдзэн"
+
+#: app/i18n/characters.ts:113:20
+msgid ""
+"On bitter winter mornings Akari takes live coals from the fire she tends at "
+"the mountain shrine to anyone whose hearth has gone cold overnight. She "
+"carries the coals in an iron pot and her little dragon on her sleeve. At the "
+"last house the children always ask, “Could we have a light from him instead?”"
+msgstr ""
+"У лютыя маразы Акары штораніцы разносіць жар тым, у каго за ноч выстыла печ. "
+"Бярэ яго з агню, які падтрымлівае ў горным свяцілішчы. У руцэ нясе жалезны "
+"кацялок з жарам, на рукаве — дракончыка. У апошняй хаце дзеці штораз "
+"просяць: «А можна нам агеньчыку ад яго?»"
+
+#: app/gui/settings/backgroundCatalog.ts:17:14
+msgid "An encore in the ginkgo grove"
+msgstr "На біс у гаі гінкга"
+
+#: src/menu.rs
+msgid "An unanswered invitation"
+msgstr "Запрашэнне без адказу"
+
+#: app/i18n/characters.ts:151:21
+msgid "Another day will do nicely. I know the way now."
+msgstr "Можна і ў іншы дзень. Дарогу я цяпер ведаю."
+
+#: app/i18n/characters.ts:39:21
+msgid "Another day, then. Give me a shout when I ride past!"
+msgstr "Тады іншым разам. Убачыш, як я еду міма, — гукні!"
+
+#: app/i18n/characters.ts:144:21
+msgid "Another occasion, then. Thank you for thinking of me."
+msgstr "Тады іншым разам. Дзякуй, што згадалі пра мяне."
+
+#: app/i18n/characters.ts:109:21
+msgid "Another time, perhaps. I’m rather good at making a second entrance."
+msgstr "Можа, іншым разам. Другі выхад на сцэну мне асабліва ўдаецца."
+
+#: app/i18n/characters.ts:130:21
+msgid "Another time, then. I’ll bring a sharper pencil."
+msgstr "Тады іншым разам. Прынясу вастрэйшы аловак."
+
+#: app/i18n/characters.ts:49:17
+msgid "Aoi Mizushiro"
+msgstr "Аоі Мідзусіра"
+
+#: app/i18n/characters.ts:50:20
+msgid ""
+"The woman who charted the coasts of all seven worlds keeps a little book of "
+"her defeats at Little Sparrow. After each game Aoi sketches the hand that "
+"cost her the most, with a dotted line for her intended course. “And the "
+"shipwreck?” you asked her once. “That’s where I decided the five of bamboo "
+"was safe.”"
+msgstr ""
+"У Аоі, якая нанесла на карту берагі ўсіх сямі светаў, ёсць кніжачка, куды "
+"яна запісвае свае паражэнні ў «Верабейцы». Пасля кожнай партыі яна "
+"замалёўвае раздачу, што каштавала ёй найдаражэй, і пункцірам пазначае курс, "
+"якім збіралася ісці. «А тут карабель разбіўся?» — спыталі вы аднойчы. «Вось "
+"тут я вырашыла, што пяцёрку бамбукаў можна смела скідаць»."
+
+#: app/i18n/characters.ts:51:20
+msgid ""
+"This little book? Every game I’ve lost here. Care to give me a fresh page?"
+msgstr "Гэтая кніжачка? Тут усе мае тутэйшыя паразы. Дапаможаш пачаць новую старонку?"
+
+#: app/gui/overlay/components/automationControls.ts:19:12
+msgid "Automatic draw and discard"
+msgstr "Аўтаматычнае ўзяцце і скід"
+
+#: app/gui/overlay/components/gameStatus.ts:61:5
+msgid "Automatic draw and discard until this game ends"
+msgstr "Аўтаматычнае ўзяцце і скід да канца гульні"
+
+#: app/gui/overlay/components/automationControls.ts:16:12
+msgid "Automatic pass of melds"
+msgstr "Аўтаматычны пропуск абвяшчэнняў"
+
+#: app/gui/overlay/components/automationControls.ts:10:12
+msgid "Automatic sorting"
+msgstr "Аўтаматычнае сартаванне"
+
+#: app/gui/overlay/components/automationControls.ts:13:12
+msgid "Automatic winning"
+msgstr "Аўтаматычная перамога"
+
+#: app/gui/application/MenuView.ts:497:45
+#: app/gui/application/MenuView.ts:501:29
+msgid "Back"
+msgstr "Назад"
+
+#: app/gui/application/ShopView.ts:26:14
+msgid "Backgrounds"
+msgstr "Фоны"
+
+#: app/i18n/characters.ts:72:20
+msgid "Beat me and I’m in. Fair warning, I hate losing."
+msgstr "Абыграеш мяне — я з вамі. Адразу папярэджваю, цярпець не магу прайграваць."
+
+#: app/i18n/characters.ts:128:20
+msgid ""
+"Beat my score and I’m in. Don’t worry about beating the Eidolons. I rarely "
+"do."
+msgstr "Абгані мяне па ачках — і я ў камандзе. Робатаў Eidolon абыгрываць неабавязкова. Мне самому рэдка ўдаецца."
+
+#: app/i18n/characters.ts:149:20
+msgid ""
+"Beat this old teacher’s score and you’ll have him on your team. How’s that?"
+msgstr "Набяры больш ачкоў за гэтага старога настаўніка, і ён у тваёй камандзе. Як табе такая ўмова?"
+
+#: app/gui/settings/backgroundCatalog.ts:19:14
+msgid "Before the break"
+msgstr "Перад перапынкам"
+
+#: app/gui/settings/backgroundCatalog.ts:21:14
+msgid "Before the lilies close"
+msgstr "Пакуль лілеі не закрыліся"
+
+#: app/gui/application/GamingProfileView.ts:339:5
+msgid "Best winning hand · Last 100 games"
+msgstr "Найлепшая пераможная рука · Апошнія 100 гульняў"
+
+#: app/gui/application/welcome.ts:35:7
+msgid "...the door creaked, and a small bell chimed. You look around the small café, trying to spot a waiter. Your gaze is drawn to several automatic mahjong tables, where a couple of young women are chatting pleasantly at one of them. They notice you, and one of them walks over to greet the new arrival."
+msgstr "...дзверы рыпнулі, і ціха звякнуў маленькі званочак. Вы аглядаеце невялікае кафэ, спрабуючы знайсці афіцыянта. Вашу ўвагу прыцягваюць некалькі аўтаматычных сталоў для маджонга. За адным з іх дзве дзяўчыны міла размаўляюць. Яны заўважаюць вас, і адна з іх падыходзіць павітаць новага госця."
+
+#: app/i18n/characters.ts:101:19
+msgid "A fair victory. I am at your service."
+msgstr "Сумленная перамога. Я да вашых паслуг."
+
+#: app/i18n/characters.ts:135:20
+msgid "A match, then? Finish ahead of me and I’ll gladly join you."
+msgstr "Дык згуляем? Набераце больш за мяне — з радасцю да вас далучуся."
+
+#: app/gui/settings/tableSurface.ts:48:14
+msgid "Blue felt"
+msgstr "Сіні фетр"
+
+#: app/gui/application/MenuView.ts:1096:29
+msgid "Bot"
+msgstr "Бот"
+
+#: app/gui/settings/backgroundCatalog.ts:23:14
+msgid "Breakfast at the glaziers"
+msgstr "Сняданак у шкляра"
+
+#: app/watch/application.ts:259:29
+msgid "Broadcast connection interrupted. Reconnecting…"
+msgstr "Сувязь з трансляцыяй перарваная. Перападключэнне…"
+
+#: app/gui/settings/tableSurface.ts:27:14
+msgid "Brown felt"
+msgstr "Карычневы фетр"
+
+#: src/menu.rs
+msgid "Buy %1 for %2 wishing crystals"
+msgstr "Купіць %1 за %2 крышталяў жаданняў"
+
+#: src/menu.rs
+msgid "Buy a wishing crystal · %1 coins"
+msgstr "Купіць крышталь жадання · %1 манет"
+
+#: src/menu.rs
+msgid "Buy gold ticket · %1 coins"
+msgstr "Купіць залаты білет · %1 манет"
+
+#: src/menu.rs
+msgid "Buy silver ticket · %1 coins"
+msgstr "Купіць сярэбраны білет · %1 манет"
+
+#: app/gui/application/MenuView.ts:927:19 app/gui/audio/AudioControls.ts:136:33
+msgid "Cancel"
+msgstr "Скасаваць"
+
+#: app/i18n/characters.ts:81:21
+msgid "Catch me between crossings. I’m always up for a game."
+msgstr "Лаві мяне паміж рэйсамі. Я заўжды за тое, каб згуляць."
+
+#: app/i18n/characters.ts:74:21
+msgid "Catch you another night. I’ll be ready!"
+msgstr "Убачымся іншым вечарам. Я буду гатовая!"
+
+msgid "Change nickname"
+msgstr "Змяніць нікнэйм"
+
+#: app/gui/application/MenuView.ts:1639:32
+msgid "Change outfit"
+msgstr "Змяніць убранне"
+
+#: app/gui/audio/AudioControls.ts:128:9
+msgid "Changing Zen mode requires reloading the page."
+msgstr "Каб змяніць рэжым дзэн, трэба перазагрузіць старонку."
+
+#: app/gui/overlay/components/roundYaku.ts:124:12
+msgid "Chankan"
+msgstr "Чанкан"
+
+#: app/gui/overlay/components/roundYaku.ts:70:12
+msgid "Chanta"
+msgstr "Чанта"
+
+#: src/menu.rs
+msgid "Character story"
+msgstr "Гісторыя персанажа"
+
+#: app/gui/audio/AudioControls.ts:162:15
+msgid "Character voices"
+msgstr "Галасы персанажаў"
+
+#: app/gui/overlay/components/hudActions.ts:15:14
+msgid "Chi"
+msgstr "Чы"
+
+#: app/gui/overlay/components/roundYaku.ts:49:12
+msgid "Chiihou"
+msgstr "Чыхо"
+
+#: app/gui/overlay/components/roundYaku.ts:91:12
+msgid "Chiitoitsu"
+msgstr "Чыітойцу"
+
+#: app/gui/overlay/components/roundYaku.ts:58:12
+msgid "Chinitsu"
+msgstr "Чыніцу"
+
+#: app/gui/overlay/components/roundYaku.ts:40:12
+msgid "Chinroutou"
+msgstr "Чынрота"
+
+#: app/gui/overlay/components/roundYaku.ts:163:12
+msgid "Chun"
+msgstr "Чун"
+
+#: app/gui/overlay/components/roundYaku.ts:16:12
+msgid "Chuuren poutou"
+msgstr "Чуурэн путо"
+
+#: app/gui/overlay/components/roundYaku.ts:13:12
+msgid "Chuuren poutou (9-sided)"
+msgstr "Чуурэн поўтоў (9 бакоў)"
+
+msgid "Claim"
+msgstr "Атрымаць"
+
+msgid "Claim %1 coins"
+msgstr "Атрымаць %1 манет"
+
+#: app/gui/application/MessagesView.ts:315:53
+msgid "Claim all gifts"
+msgstr "Забраць усе падарункі"
+
+#: app/gui/settings/cosmeticCatalog.ts:11:14
+msgid "Classic"
+msgstr "Класіка"
+
+#: app/gui/application/welcome.ts:26:9
+msgid "Click to continue"
+msgstr "Націсніце, каб працягнуць"
+
+#: app/gui/application/welcome.ts:27:10
+msgid "Click to enter"
+msgstr "Націсніце, каб увайсці"
+
+#: app/gui/application/welcome.ts:25:11
+msgid "Click to reveal the message"
+msgstr "Націсніце, каб паказаць паведамленне"
+
+#: app/gui/application/welcome.ts:28:10
+msgid "Click to try again"
+msgstr "Націсніце, каб паўтарыць"
+
+msgid "Close"
+msgstr "Закрыць"
+
+#: app/gui/application/PortraitViewer.ts:110:34
+msgid "Close portrait"
+msgstr "Закрыць партрэт"
+
+#: app/replay/RoundList.ts:54:7
+msgid "Close round list"
+msgstr "Закрыць спіс раздач"
+
+#: app/gui/audio/AudioControls.ts:152:7
+msgid "Close settings"
+msgstr "Закрыць налады"
+
+#: app/gui/application/widgets.ts:333:22
+msgid "Code phrase"
+msgstr "Кодавая фраза"
+
+#: app/gui/application/MessagesView.ts:199:67
+msgid "Coins"
+msgstr "Манеты"
+
+#: app/gui/application/MenuView.ts:1395:14
+#: app/gui/overlay/components/sessionResults.ts:240:11
+msgid "Coins: %1"
+msgstr "Манеты: %1"
+
+#: app/gui/kit/expandable.ts:178:40
+msgid "Collapse automatic play controls"
+msgstr "Згарнуць налады аўтагульні"
+
+#: app/replay/ReplayToolbar.ts:71:9
+msgid "Collapse replay controls"
+msgstr "Згарнуць кіраванне паўторам"
+
+#: app/replay/ReplayToolbar.ts:70:9
+msgid "Collapse watch controls"
+msgstr "Згарнуць кіраванне праглядам"
+
+#: app/i18n/achievements.ts:14:25
+msgid "Collect %1 dora"
+msgstr "Сабраць %1 дора"
+
+#: src/menu.rs
+msgid "Common lobby"
+msgstr "Агульнае лобі"
+
+#: app/gui/application/MenuView.ts:1279:45
+msgid "Complete registration"
+msgstr "Завяршыць рэгістрацыю"
+
+#: app/gui/overlay/components/roundResults.ts:450:27
+msgid "Confirm in %1s%2"
+msgstr "Пацвердзіце за %1 с%2"
+
+#: app/gui/overlay/components/roundResults.ts:443:13
+msgid "Confirm when you are ready to continue"
+msgstr "Пацвердзіце гатоўнасць працягнуць"
+
+#: app/watch/application.ts:49:27 app/watch/application.ts:284:29
+msgid "Connecting to broadcast…"
+msgstr "Падключэнне да трансляцыі…"
+
+#: app/gui/overlay/components/gameStatus.ts:47:29
+msgid "Connection unstable"
+msgstr "Нестабільнае злучэнне"
+
+#: app/gui/overlay/components/gameStatus.ts:212:54
+msgid "Connection: %1"
+msgstr "Злучэнне: %1"
+
+#: app/gui/overlay/components/roundResults.ts:204:60
+#: app/gui/overlay/components/roundResults.ts:253:55
+#: app/gui/overlay/components/roundResults.ts:435:9
+msgid "Continue"
+msgstr "Працягнуць"
+
+#: app/gui/overlay/components/roundResults.ts:434:11
+msgid "Continue to next round"
+msgstr "Да наступнай раздачы"
+
+#: app/gui/overlay/components/roundResults.ts:433:11
+msgid "Continue to results"
+msgstr "Да выніковых вынікаў"
+
+#: app/gui/overlay/components/sessionResults.ts:164:34
+msgid "Copied"
+msgstr "Скапіравана"
+
+#: app/gui/application/MenuView.ts:1166:9
+#: app/gui/overlay/components/sessionResults.ts:109:66
+#: app/gui/overlay/components/sessionResults.ts:165:59
+#: app/gui/overlay/components/sessionResults.ts:283:23
+msgid "Copy link"
+msgstr "Скапіраваць спасылку"
+
+#: app/gui/overlay/components/sessionResults.ts:164:54
+#: app/gui/overlay/components/watchLinkButton.ts:47:48
+msgid "Copy unavailable"
+msgstr "Капіраванне недаступнае"
+
+#: app/gui/overlay/components/watchLinkButton.ts:25:46
+msgid "Copy watch link"
+msgstr "Скапіраваць спасылку на прагляд"
+
+#: app/gui/application/GamingProfileView.ts:355:41
+#: app/i18n/achievements.ts:17:48
+msgid "Counted yakuman"
+msgstr "Кадзоэ якуман"
+
+#: app/gui/overlay/components/roundYaku.ts:31:12
+msgid "Daisangen"
+msgstr "Дайсангэн"
+
+#: app/gui/overlay/components/roundYaku.ts:55:12
+msgid "Daisharin"
+msgstr "Дайсярын"
+
+#: app/gui/overlay/components/roundYaku.ts:25:12
+msgid "Daisuushii"
+msgstr "Дайсусі"
+
+#: app/gui/application/GamingProfileView.ts:445:20
+msgid "Damaten"
+msgstr "Даматэн"
+
+#: app/gui/overlay/components/gameStatus.ts:149:51
+msgid "Decision time"
+msgstr "Час на рашэнне"
+
+#: app/gui/overlay/hud.ts:873:20
+msgid "Declare %1"
+msgstr "Абвясціць %1"
+
+#: src/menu.rs
+msgid "Decline"
+msgstr "Адмовіцца"
+
+#: app/i18n/characters.ts:94:19
+msgid "Did you hear that tiny ‘yes’? That was me when I saw your score."
+msgstr "Чуеш гэтае ціхенькае «так»? Гэта я, калі ўбачыла твой лік."
+
+#: app/gui/overlay/components/automationControls.ts:40:72
+msgid "Discard"
+msgstr "Скінуць"
+
+#: app/replay/roundEntries.ts:41:38
+msgid "Discarder: %1"
+msgstr "Скінуў: %1"
+
+#: app/gui/overlay/components/gameStatus.ts:43:50
+msgid "Disconnected"
+msgstr "Няма злучэння"
+
+#: app/gui/settings/backgroundCatalog.ts:25:14
+msgid "Dont turn it yet"
+msgstr "Пакуль не пераварочвай"
+
+#: app/gui/application/GamingProfileView.ts:378:27
+#: app/gui/overlay/components/roundResults.ts:614:35
+#: app/gui/overlay/components/roundYaku.ts:166:12
+msgid "Dora"
+msgstr "Дора"
+
+#: app/gui/overlay/components/roundYaku.ts:94:12
+msgid "Double riichi"
+msgstr "Дабл рыічы"
+
+#: src/ui.rs
+msgid "Double-click"
+msgstr "Падвойная пстрычка"
+
+#: app/gui/application/PortraitViewer.ts:105:22
+msgid ""
+"Drag to explore the outfit. Scroll or use the slider to zoom. Press Escape "
+"to close."
+msgstr ""
+"Перацягвайце, каб разгледзець убранне. Пракручвайце або выкарыстоўвайце "
+"паўзунок для маштабавання. Націсніце Escape, каб закрыць."
+
+#: app/gui/overlay/characters/DeclarationTitle.ts:44:74
+#: app/gui/overlay/components/hudActions.ts:50:14 app/gui/overlay/hud.ts:152:70
+#: app/gui/overlay/hud.ts:232:60
+msgid "Draw"
+msgstr "Нічыя"
+
+#: app/gui/settings/cosmeticCatalog.ts:29:14
+msgid "Drumstick"
+msgstr "Курыная ножка"
+
+#: app/gui/application/GamingProfileView.ts:460:10
+#: app/gui/overlay/components/greeting.ts:28:22
+#: app/gui/overlay/components/waitPanel.ts:18:9 app/i18n/achievements.ts:11:21
+#: app/replay/roundEntries.ts:8:12
+msgid "East"
+msgstr "Усход"
+
+#: app/gui/overlay/components/roundYaku.ts:133:12
+msgid "East round wind"
+msgstr "Вецер раўнда: Усход"
+
+#: app/gui/overlay/components/roundYaku.ts:145:12
+msgid "East seat wind"
+msgstr "Вецер месца: Усход"
+
+#: app/gui/audio/AudioControls.ts:161:16
+msgid "Effects"
+msgstr "Эфекты"
+
+#: app/i18n/characters.ts:119:17
+msgid "Eirlys Snowfeather"
+msgstr "Эйрліс Сноўфэзер"
+
+#: app/i18n/characters.ts:120:20
+msgid ""
+"Eirlys had learnt to keep a perfectly straight face while waiting for her "
+"winning tile. It took her rather longer to discover why Hiyori kept "
+"glancing at her tea. The little cloud of steam above the cup had begun to "
+"snow. The next evening Hiyori brought Eirlys a cup with a lid. Eirlys, "
+"who’d noticed a thing or two herself, brought Hiyori a woolly hat big "
+"enough to hide both ears."
+msgstr ""
+"Эйрліс навучылася і вокам не міргнуць, чакаючы выйгрышнага тайла. Куды "
+"больш часу ёй спатрэбілася, каб зразумець, чаму Хіёры раз-пораз пазірае на"
+" яе гарбату. З аблачынкі пары над кубкам пайшоў снег. На наступны вечар "
+"Хіёры прынесла Эйрліс кубак з накрыўкай. А Эйрліс, якая і сама сёе-тое "
+"заўважыла, прынесла Хіёры ваўняную шапку, пад якой можна было схаваць "
+"абодва вушкі."
+
+#: app/gui/application/widgets.ts:329:14
+msgid "Email"
+msgstr "Электронная пошта"
+
+#: app/gui/settings/cosmeticCatalog.ts:19:14
+msgid "Ember basalt"
+msgstr "Тлеючы базальт"
+
+#: app/gui/application/MenuView.ts:593:32
+#: app/gui/application/MenuView.ts:692:50
+msgid "Event lobbies"
+msgstr "Лобі падзей"
+
+#: app/gui/application/MenuView.ts:822:9
+msgid "Event lobby"
+msgstr "Лобі падзеі"
+
+#: src/menu.rs
+msgid "You can fold the ticket and whisper a magic phrase to it, and something unusual will happen. Maybe, a new acquaintance will hear you calling and come to play with you."
+msgstr "Вы можаце скласці білет і прашаптаць яму чароўную фразу, і здарыцца нешта незвычайнае. Магчыма, новы знаёмы пачуе ваш покліч і прыйдзе згуляць з вамі."
+
+#: app/gui/overlay/components/roundResults.ts:65:12
+#: app/replay/roundEntries.ts:36:15
+msgid "Exhaustive draw"
+msgstr "Нічыя"
+
+#: src/replay_wall.rs
+msgid "Exit game"
+msgstr "Выйсці з гульні"
+
+#: app/replay/application.ts:53:5 app/replay/ReplayToolbar.ts:141:51
+msgid "Exit replay"
+msgstr "Выйсці з паўтору"
+
+#: app/replay/ReplayToolbar.ts:141:27 app/watch/application.ts:48:59
+msgid "Exit watch"
+msgstr "Выйсці з прагляду"
+
+#: app/gui/kit/expandable.ts:179:38
+msgid "Expand automatic play controls"
+msgstr "Разгарнуць налады аўтагульні"
+
+#: app/replay/ReplayToolbar.ts:68:9
+msgid "Expand replay controls"
+msgstr "Разгарнуць кіраванне паўторам"
+
+#: app/replay/ReplayToolbar.ts:67:9
+msgid "Expand watch controls"
+msgstr "Разгарнуць кіраванне праглядам"
+
+#: app/gui/overlay/components/onlineRank.ts:17:3
+msgid "Expert"
+msgstr "Эксперт"
+
+#: app/gui/application/MessagesView.ts:235:7
+msgid "Expires %1"
+msgstr "Дзейнічае да %1"
+
+#: app/backend/store/reducers.ts:407:26
+msgid "Failed to enter lobby"
+msgstr "Не ўдалося ўвайсці ў лобі"
+
+#: app/backend/store/reducers.ts:412:25
+msgid "Failed to exit lobby"
+msgstr "Не ўдалося выйсці з лобі"
+
+#: app/backend/store/reducers.ts:330:27
+msgid "Failed to request matchmaking"
+msgstr "Не ўдалося пачаць пошук гульні"
+
+#: app/backend/store/reducers.ts:417:25
+msgid "Failed to send chat message to lobby"
+msgstr "Не ўдалося даслаць паведамленне ў лобі"
+
+#: app/i18n/achievements.ts:15:26
+msgid "Finish above %1 points %2 time"
+msgid_plural "Finish above %1 points %2 times"
+msgstr[0] "Завяршыць гульню з больш чым %1 ачкамі %2 раз"
+msgstr[1] "Завяршыць гульню з больш чым %1 ачкамі %2 разы"
+msgstr[2] "Завяршыць гульню з больш чым %1 ачкамі %2 разоў"
+
+#: app/gui/overlay/hud.ts:178:24
+msgid "Forfeit challenge · +5 crystals"
+msgstr "Здацца · +5 крышталёў"
+
+#: src/table.rs
+msgid "Furiten"
+msgstr "Фурытэн"
+
+#: app/gui/overlay/components/gameStatus.ts:63:59
+msgid "Furiten · Ron unavailable"
+msgstr "Фурытэн · Рон недаступны"
+
+#: app/gui/overlay/components/gameStatus.ts:148:59
+msgid "Furiten: Ron unavailable"
+msgstr "Фурытэн: рон недаступны"
+
+#: app/gui/application/GamingProfileView.ts:306:7
+#: app/gui/application/GamingProfileView.ts:317:7
+msgid "Game %1"
+msgstr "Гульня %1"
+
+#: app/watch/application.ts:222:15
+msgid "Game already ended"
+msgstr "Гульня ўжо завершаная"
+
+#: src/profile.rs
+msgid "Game history"
+msgstr "Гісторыя гульняў"
+
+#: app/watch/application.ts:62:31 app/watch/application.ts:224:17
+msgid "Game interrupted"
+msgstr "Гульня перарваная"
+
+#: app/gui/application/GamingProfileView.ts:145:15
+#: app/gui/overlay/components/sessionResults.ts:131:43
+#: app/gui/overlay/components/sessionResults.ts:169:54
+msgid "Game results"
+msgstr "Вынікі гульні"
+
+#: app/gui/audio/AudioControls.ts:104:53 app/gui/audio/AudioControls.ts:113:36
+msgid "Game settings"
+msgstr "Налады гульні"
+
+#: app/watch/application.ts:225:17 app/watch/application.ts:286:34
+msgid "Game unavailable"
+msgstr "Гульня недаступная"
+
+#: app/gui/application/GamingProfileView.ts:42:15
+msgid "Games"
+msgstr "Гульні"
+
+#: app/gui/application/GamingProfileView.ts:144:15
+msgid "Games and hand wins"
+msgstr "Гульні і пераможныя раздачы"
+
+#: app/gui/application/GamingProfileView.ts:29:26
+msgid "Gaming profile"
+msgstr "Гульнявы профіль"
+
+#: app/gui/application/MessagesView.ts:200:64
+msgid "Gems"
+msgstr "Крышталі"
+
+#: app/i18n/characters.ts:147:17
+msgid "Genshu Takamine"
+msgstr "Гэнсю Такамінэ"
+
+#: app/i18n/characters.ts:148:20
+msgid ""
+"At Little Sparrow a girl was taking her time over a discard. Her father drew "
+"breath. “I taught you to play, too,” Genshu whispered, laying a hand on his "
+"sleeve. “I know what you’d do.” She put out the three of bamboo. The old "
+"teacher pulled up a chair. “Now that,” he said with delight, “you’ll have to "
+"explain to me.”"
+msgstr ""
+"У «Верабейцы» дзяўчынка няспешна выбірала, які тайл скінуць. Бацька ўжо "
+"набраў у грудзі паветра. «Я ж і вас вучыў гуляць, — шапнуў Гэнсю, лёгенька "
+"крануўшы яго за рукаў. — Ведаю, што б вы скінулі». Дзяўчынка выклала тройку "
+"бамбукаў. Стары настаўнік прысунуў крэсла. «А вось гэта, — узрадаваўся ён, — "
+"ты мне, калі ласка, растлумач»."
+
+#: app/gui/application/MessagesView.ts:315:26
+msgid "Gifts claimed"
+msgstr "Падарункі атрыманы"
+
+#: app/gui/settings/cosmeticCatalog.ts:17:14
+msgid "Glacier glass"
+msgstr "Ледавіковае шкло"
+
+#: app/gui/application/MenuView.ts:2145:7
+msgid "Go back"
+msgstr "Вярнуцца"
+
+#: src/menu.rs
+msgid "Go to team"
+msgstr "Да каманды"
+
+#: src/menu.rs
+msgid "Gold lucky ticket"
+msgstr "Залаты шчаслівы білет"
+
+#: app/gui/application/MessagesView.ts:207:72
+msgid "Gold tickets"
+msgstr "Залатыя білеты"
+
+#: src/menu.rs
+msgid "Gold tickets: %1"
+msgstr "Залатыя білеты: %1"
+
+#: app/gui/settings/cosmeticCatalog.ts:15:14
+msgid "Golden cedar"
+msgstr "Залаты кедр"
+
+#: app/gui/overlay/components/onlineRank.ts:19:3
+msgid "Grandmaster"
+msgstr "Гросмайстар"
+
+#: app/gui/overlay/components/waitPanel.ts:23:9
+msgid "Green dragon"
+msgstr "Зялёны цмок"
+
+#: app/gui/overlay/components/roundYaku.ts:127:12
+msgid "Haitei"
+msgstr "Хайтэй"
+
+#: app/gui/overlay/components/roundYaku.ts:157:12
+msgid "Haku"
+msgstr "Хаку"
+
+#: app/gui/overlay/components/roundResults.ts:664:7
+msgid "Hand payment"
+msgstr "Выплата за руку"
+
+#: app/gui/application/GamingProfileView.ts:459:9
+msgid "Hand wins by seat wind"
+msgstr "Пераможныя раздачы паводле ветру месца"
+
+#: app/gui/application/GamingProfileView.ts:429:5
+msgid "Hand wins by seat wind · All games"
+msgstr "Пераможныя раздачы паводле ветру месца · Усе гульні"
+
+#: app/replay/ReplayToolbar.ts:52:18
+msgid "Hands"
+msgstr "Рукі"
+
+#: app/i18n/characters.ts:28:17
+msgid "Haruka Saeki"
+msgstr "Харука Саэкі"
+
+#: app/i18n/characters.ts:29:20
+msgid ""
+"Between lessons at the Mahjong Academy, Haruka serves tea at Little Sparrow. "
+"On your second morning in Eastern Harbour she leaned across the counter and "
+"asked, “The usual?” There was the blue cup you’d admired yesterday, with the "
+"chipped saucer and two lumps of sugar. You’d been in town for twenty hours "
+"and already you were a regular."
+msgstr ""
+"Паміж заняткамі ў Акадэміі маджонга Харука разлівае гарбату ў «Верабейцы». "
+"На другую раніцу ва Усходняй Гавані яна перахілілася цераз прылавак і "
+"спытала: «Вам як заўсёды?» Перад вамі стаяў той самы сіні кубак, што так "
+"упадабаўся вам учора. І надшчэрблены сподачак, і два кавалачкі цукру. Усяго "
+"дваццаць гадзін у горадзе, а вы ўжо заўсёднік."
+
+#: app/gui/overlay/components/roundYaku.ts:160:12
+msgid "Hatsu"
+msgstr "Хацу"
+
+#: app/i18n/characters.ts:114:20
+msgid ""
+"He wants to play too. I told him he can sit on my sleeve and keep score. You "
+"in?"
+msgstr "Ён таксама хоча гуляць. Я дазволіла яму сядзець у мяне на рукаве і весці лік. Гуляеш?"
+
+#: app/i18n/characters.ts:93:20
+msgid ""
+"Hear that little squeak? That’s me pulling out a chair for you. Fancy a game?"
+msgstr "Чуеш, як рыпнула? Гэта я табе крэсла адсунула. Згуляем?"
+
+#: app/i18n/characters.ts:121:20
+msgid "Hear the tiles at the next table? Let’s see if we can play along."
+msgstr "Чуеш стук тайлаў за суседнім сталом? Паспрабуем ім падыграць?"
+
+#: app/gui/settings/tableSurface.ts:34:14
+msgid "Herringbone"
+msgstr "Ялінка"
+
+#: app/replay/ReplayToolbar.ts:264:27
+msgid "Hide wall"
+msgstr "Схаваць сцяну"
+
+#: app/i18n/characters.ts:91:17
+msgid "Hina Otonashi"
+msgstr "Хіна Атанасі"
+
+#: app/i18n/characters.ts:92:20
+msgid ""
+"Hina records Eastern Harbour for her radio show. This term she asked the "
+"night class for the sound of home. Between a kettle and a distant "
+"thunderstorm you can hear four pairs of hands mixing tiles. It was the only "
+"recording everyone recognised."
+msgstr ""
+"Хіна запісвае гукі Усходняй Гавані для сваёй радыёперадачы. У гэтым семестры "
+"яна папрасіла начную групу прынесці гук дому. Паміж свістам чайніка і "
+"далёкай навальніцай чутно, як чатыры пары рук мяшаюць тайлы. Толькі гэты "
+"запіс пазналі ўсе."
+
+#: app/i18n/characters.ts:42:17
+msgid "Hiyori Umezawa"
+msgstr "Хіёры Умэдзава"
+
+#: app/i18n/characters.ts:43:20
+msgid ""
+"Hiyori’s cat ears stand straight up whenever she draws a tile she likes. She "
+"spent a whole winter practising in front of a mirror until she could draw a "
+"red five without so much as a twitch. Then, at the spring tournament, "
+"somebody asked what the purring sound was."
+msgstr ""
+"Варта Хіёры выцягнуць добры тайл, як яе каціныя вушкі становяцца тырчком. "
+"Усю зіму яна трэніравалася перад люстэркам і пад вясну магла выцягнуць "
+"чырвоную пяцёрку, нават вухам не павёўшы. А на вясновым турніры нехта "
+"спытаў, хто гэта тут варкоча."
+
+#: app/gui/overlay/components/roundYaku.ts:61:12
+msgid "Honitsu"
+msgstr "Ханіцу"
+
+#: app/gui/overlay/components/roundYaku.ts:76:12
+msgid "Honroutou"
+msgstr "Ханрота"
+
+#: app/gui/overlay/components/roundYaku.ts:130:12
+msgid "Houtei"
+msgstr "Хотэй"
+
+#: app/i18n/characters.ts:45:19
+msgid "I did purr, didn’t I? Well, that’s a team secret now."
+msgstr "Я ж усё-такі замуркала, так? Што ж, цяпер гэта таямніца нашай каманды."
+
+#: app/i18n/characters.ts:52:19
+msgid "I keep a map of my defeats. Would you sign by the little shipwreck?"
+msgstr "Я пазначаю свае паразы на мапе. Распішашся каля патанулага карабліка?"
+
+#: app/i18n/characters.ts:59:19
+msgid ""
+"I meant to look up when the first star came out. You had my whole attention."
+msgstr "Я збіралася глянуць на неба, як толькі ўзыдзе першая зорка. А сама вачэй ад тваёй гульні не адвяла."
+
+#: app/i18n/characters.ts:108:19
+msgid ""
+"I shall have to introduce you to the dolls. They like to know who I’m "
+"working with."
+msgstr "Давядзецца пазнаёміць вас з лялькамі. Яны любяць ведаць, з кім я працую."
+
+#: app/i18n/characters.ts:86:20
+msgid ""
+"I was just about to turn the little bird round. Would you be our fourth?"
+msgstr "Я якраз збіралася павярнуць верабейку. Будзеш чацвёртым гульцом?"
+
+#: app/i18n/characters.ts:80:19
+msgid ""
+"I was still plotting my comeback when they put up the scores! Got room for a "
+"captain?"
+msgstr "Ужо вывесілі вынікі, а я ўсё яшчэ меркавала, як адыграцца! Для капітана месца знойдзецца?"
+
+#: app/i18n/characters.ts:137:21
+msgid "If you pass the hotel, do look in. I’m at the desk these days."
+msgstr "Будзеце праходзіць міма гасцініцы, зазірніце. Я цяпер за стойкай."
+
+#: app/gui/overlay/components/roundYaku.ts:109:12
+msgid "Iipeikou"
+msgstr "Ііпэйко"
+
+#: app/replay/application.ts:36:50 app/replay/application.ts:135:36
+msgid "Invalid replay link"
+msgstr "Няправільная спасылка на паўтор"
+
+#: src/menu.rs
+msgid "Invitation at Little Sparrow"
+msgstr "Запрашэнне ў «Верабейку»"
+
+#: app/gui/overlay/components/roundYaku.ts:118:12
+msgid "Ippatsu"
+msgstr "Іппацу"
+
+#: app/gui/overlay/components/roundYaku.ts:97:12
+msgid "Ittsu"
+msgstr "Іццу"
+
+#: app/i18n/characters.ts:65:20
+msgid "It’s quiet here. Shall we play?"
+msgstr "Тут ціха. Згуляем?"
+
+#: app/i18n/characters.ts:58:20
+msgid "I’d love a game. If you outscore me, may I join your team?"
+msgstr "З ахвотай згуляю. Калі набярэш больш ачкоў за мяне, возьмеш мяне ў каманду?"
+
+#: app/i18n/characters.ts:88:21
+msgid "I’m glad we met. Give me a wave next time you come in."
+msgstr "Рада знаёмству. Як зойдзеш наступным разам, памахай мне."
+
+#: app/i18n/characters.ts:107:20
+msgid "I’m in the beginners’ class. Have been for years. Care for a game?"
+msgstr "Я хаджу ў групу для пачаткоўцаў. Ужо шмат гадоў. Можа, згуляем?"
+
+#: app/i18n/characters.ts:95:21
+msgid ""
+"I’m off to catch the boat whistles. You can hear three at once from the "
+"bridge."
+msgstr "Пайду лавіць гудкі параходаў. З моста можна пачуць адразу тры."
+
+#: app/i18n/characters.ts:116:21
+msgid ""
+"I’m putting the kettle on. You can stay if you like. I’m getting quite good "
+"at tea."
+msgstr "Стаўлю чайнік. Хочаш, заставайся. У мяне ўжо няблага атрымліваецца заварваць гарбату."
+
+#: app/i18n/characters.ts:122:19
+msgid ""
+"I’ve been tapping my foot under the table. I think our team has a tune "
+"already."
+msgstr "Я ўсю партыю адбівала такт нагой пад сталом. У нашай каманды, здаецца, ужо ёсць свая мелодыя."
+
+#: app/i18n/characters.ts:44:20
+msgid "I’ve put the good tea on. Let’s see which of us forgets to drink it."
+msgstr "Я заварыла найлепшую гарбату. Паглядзім, хто з нас забудзецца яе выпіць."
+
+#: app/gui/settings/cosmeticCatalog.ts:23:14
+msgid "Jade fish"
+msgstr "Нефрытавая рыба"
+
+#: app/gui/settings/tableSurface.ts:41:14
+msgid "Jade velvet"
+msgstr "Нефрытавы аксаміт"
+
+#: app/gui/application/MenuView.ts:927:39
+msgid "Join match"
+msgstr "Знайсці гульню"
+
+#: app/gui/overlay/components/roundYaku.ts:67:12
+msgid "Junchan"
+msgstr "Джунчан"
+
+#: app/gui/overlay/components/hudActions.ts:43:14
+msgid "Kan"
+msgstr "Кан"
+
+#: app/gui/settings/backgroundCatalog.ts:27:14
+msgid "Knees above the sill"
+msgstr "Калені над падаконнікам"
+
+#: app/gui/overlay/components/roundYaku.ts:10:12
+msgid "Kokushi musou"
+msgstr "Кокусі мусо"
+
+#: app/gui/overlay/components/roundYaku.ts:7:12
+msgid "Kokushi musou (13-sided)"
+msgstr "Кокушы мусо (13 бакоў)"
+
+#: app/gui/application/MenuView.ts:527:33
+msgid "Landscape orientation required"
+msgstr "Патрэбная альбомная арыентацыя"
+
+#: app/gui/audio/AudioControls.ts:240:51
+#: app/gui/settings/LanguageSelector.ts:31:50
+msgid "Language"
+msgstr "Мова"
+
+#: app/gui/settings/backgroundCatalog.ts:29:14
+msgid "Last chair up"
+msgstr "Апошняе крэсла"
+
+#: app/gui/settings/backgroundCatalog.ts:31:14
+msgid "Late tea by the glass"
+msgstr "Позняя гарбата ля акна"
+
+#: app/gui/settings/backgroundCatalog.ts:33:14
+msgid "Laundry weather"
+msgstr "Надвор’е для мыцця"
+
+#: app/gui/settings/backgroundCatalog.ts:35:14
+msgid "Lemon on the house"
+msgstr "Лімон за кошт кавярні"
+
+#: app/i18n/characters.ts:32:21
+msgid "Let’s leave it for another day. Your usual?"
+msgstr "Пакінем на іншы дзень. Табе як звычайна?"
+
+#: app/gui/settings/tableSurface.ts:20:14
+msgid "Linen"
+msgstr "Лён"
+
+#: app/gui/overlay/components/watchLinkButton.ts:47:23
+msgid "Link copied"
+msgstr "Спасылка скапіраваная"
+
+#: app/i18n/characters.ts:56:17
+msgid "Liora Asterveil"
+msgstr "Ліёра Астэрвейл"
+
+#: app/i18n/characters.ts:57:20
+msgid "Since word got round that an astronomer in Eastern Harbour was looking for a lost constellation, drawings of the night sky have reached Liora from all seven worlds. She keeps one square of plain grey paper in its envelope. On the envelope, in a child’s careful hand, are the words “I’m sorry about the weather. I’ll try again tomorrow.”"
+msgstr "Як толькі пайшла пагалоска, што ва Усходняй Гавані астраном шукае зніклае сузор’е, Ліёры з усіх сямі светаў сталі дасылаць малюнкі начнога неба. Адзін квадрацік шэрай паперы, зусім чысты, яна так і захоўвае ў канверце. На канверце дзіцячай рукой старанна выведзена: «Вы ўжо прабачце за такое надвор’е. Заўтра паспрабую яшчэ раз»."
+
+#: app/gui/settings/backgroundCatalog.ts:37:14
+msgid "Listen after the bell"
+msgstr "Прыслухайся пасля званка"
+
+#: app/gui/application/RenderSurface.ts:63:11
+msgid "Little Sparrow mahjong café"
+msgstr "Маджонг-кавярня «Верабейка»"
+
+#: app/gui/application/GamingProfileView.ts:113:36
+msgid "Loading gaming profile…"
+msgstr "Загрузка гульнявога профілю…"
+
+#: app/replay/application.ts:57:21 app/replay/application.ts:115:23
+msgid "Loading replay…"
+msgstr "Загрузка паўтору…"
+
+#: app/gui/helpers/loadingProgressBar.ts:23:51
+#: app/gui/helpers/loadingProgressBar.ts:57:27
+msgid "Loading resources: %1%"
+msgstr "Загрузка рэсурсаў: %1%"
+
+#: app/gui/application/LoginFrame.ts:81:47
+#: app/gui/application/MenuView.ts:726:9
+#: app/gui/application/PortraitLoadingIndicator.ts:28:46
+#: app/gui/helpers/loadingScreen.ts:270:19 app/index.ts:11:41
+msgid "Loading…"
+msgstr "Загрузка…"
+
+#: app/gui/application/MenuView.ts:942:33
+msgid "Lobby chat"
+msgstr "Чат лобі"
+
+#: app/gui/application/LoginFrame.ts:80:44
+#: app/gui/application/LoginFrame.ts:82:44
+#: app/gui/application/LoginFrame.ts:133:25
+#: app/gui/application/MenuView.ts:592:31
+msgid "Log in"
+msgstr "Увайсці"
+
+#: app/backend/store/reducers.ts:309:56
+msgid "Login failed"
+msgstr "Не ўдалося ўвайсці"
+
+#: app/gui/application/ShopView.ts:30:14
+msgid "Magic tools"
+msgstr "Чароўныя прылады"
+
+#: app/gui/application/RenderSurface.ts:62:11
+msgid "Mahjong table and game controls"
+msgstr "Маджонг-стол і кіраванне гульнёй"
+
+#: app/i18n/characters.ts:133:17
+msgid "Masato Saionji"
+msgstr "Масата Сайёндзі"
+
+#: app/i18n/characters.ts:134:20
+msgid ""
+"Halfway through her audition at the old harbour hotel, the young pianist "
+"lost her place. “I once played the same eight bars eleven times,” said "
+"Masato from the doorway. “Did they let you stay?” “For forty years.” He drew "
+"up a chair. “I own the place now. I’d rather like to hear how that piece "
+"ends.”"
+msgstr ""
+"На праслухоўванні ў старым гатэлі ля гавані юная піяністка збілася на "
+"сярэдзіне п’есы. «Я аднойчы сыграў адны і тыя ж восем тактаў адзінаццаць "
+"разоў запар», — азваўся ад дзвярэй Масата. «І вас пакінулі?» — «На сорак "
+"гадоў». Ён прысунуў крэсла. «Цяпер гэты гатэль мой. І мне дужа хочацца "
+"даслухаць гэтую п’есу да канца»."
+
+#: app/gui/overlay/components/onlineRank.ts:18:3
+msgid "Master"
+msgstr "Майстар"
+
+#: app/gui/application/GamingProfileView.ts:268:31 app/gui/kit/data.ts:133:37
+#: app/gui/kit/data.ts:157:27
+msgid "Maximum rank"
+msgstr "Найвышэйшы ранг"
+
+#: app/gui/overlay/components/gameStatus.ts:45:29
+msgid "Measuring connection…"
+msgstr "Праверка злучэння…"
+
+#: src/menu.rs
+msgid "Meet your teammate"
+msgstr "Пазнаёміцца бліжэй"
+
+#: app/gui/overlay/components/roundYaku.ts:112:12
+msgid "Menzentsumo"
+msgstr "Мэндзэнцумо"
+
+#: app/gui/application/widgets.ts:331:16
+msgid "Message"
+msgstr "Паведамленне"
+
+#: app/gui/application/MenuView.ts:1303:9
+#: app/gui/application/MessagesView.ts:61:26
+#: app/gui/application/MessagesView.ts:64:15
+msgid "Messages"
+msgstr "Паведамленні"
+
+#: app/gui/settings/backgroundCatalog.ts:39:14
+msgid "Midnight in the fountain"
+msgstr "Поўнач ля фантана"
+
+#: app/i18n/characters.ts:35:17
+msgid "Midori Hayase"
+msgstr "Мідоры Хаясэ"
+
+#: app/gui/application/welcome.ts:41:7
+msgid "As a new visitor, you’re entitled to some bonus coins that you can exchange for \"lucky tickets\" — and I’ll throw in three extra tickets just for you, free of charge! Pretty great, right? You can earn more coins by playing the game — you do know how to play Riichi, don’t you?"
+msgstr "Як новаму госцю, вам належаць бонусныя манеты, якія можна абмяняць на «шчаслівыя білеты», — а ад сябе я падару вам яшчэ тры білеты цалкам бясплатна! Цудоўна, праўда? Манеты можна зарабляць, гуляючы, — вы ж умееце гуляць у рыічы-маджонг?"
+
+#: app/i18n/characters.ts:36:20
+msgid ""
+"On your first free afternoon in Eastern Harbour, Midori took you along on "
+"her delivery round. By teatime you knew how to get from the quay to the "
+"theatre in four minutes, where to oil a bicycle chain for nothing and which "
+"of the eleven stone lions along the canal would purr if you scratched it "
+"under the chin."
+msgstr ""
+"У ваш першы вольны дзень ва Усходняй Гавані Мідоры паклікала вас з сабою "
+"развозіць замовы. Да падвячорка вы ўжо ведалі, як за чатыры хвіліны дабрацца "
+"ад прыстані да тэатра, дзе задарма змазаць веласіпедны ланцуг і каторы з "
+"адзінаццаці каменных львоў уздоўж канала заваркоча, калі пачухаць яму пад "
+"падбародкам."
+
+#: app/gui/settings/cosmeticCatalog.ts:27:14
+msgid "Moon feather"
+msgstr "Месяцовае пяро"
+
+#: app/gui/settings/backgroundCatalog.ts:41:14
+msgid "Moths at the window"
+msgstr "Матылькі ля акна"
+
+#: app/gui/audio/AudioControls.ts:160:14
+msgid "Music"
+msgstr "Музыка"
+
+msgid "Mute"
+msgstr "Заглушыць"
+
+msgid "Mute %1"
+msgstr "Заглушыць %1"
+
+#: src/menu.rs
+msgid "My team"
+msgstr "Мая каманда"
+
+#: app/i18n/characters.ts:77:17
+msgid "Natsumi Minato"
+msgstr "Нацумі Міната"
+
+#: app/i18n/characters.ts:78:20
+msgid ""
+"Natsumi learnt mahjong from sailors waiting for the tide at her family’s "
+"café. For years she thought the player in last place had to leave halfway "
+"through the game and run down the quay. Then she played her first full game "
+"at the Academy and discovered just how good a comeback feels."
+msgstr ""
+"Нацумі навучылі маджонгу маракі, што чакалі прыліву ў кавярні яе сям’і. Шмат "
+"гадоў яна думала, што той, хто на апошнім месцы, мусіць пасярод гульні "
+"ўстаць і пабегчы на прыстань. А ў Акадэміі яна ўпершыню дагуляла партыю да "
+"канца і даведалася, як жа прыемна адыграцца."
+
+#: app/replay/ReplayToolbar.ts:121:21
+msgid "Next round"
+msgstr "Наступная раздача"
+
+#: app/gui/overlay/components/gameStatus.ts:32:9
+msgid "Next round in %1s"
+msgstr "Наступная раздача праз %1 с"
+
+#: app/replay/ReplayToolbar.ts:120:16
+msgid "Next turn"
+msgstr "Наступны ход"
+
+#: app/gui/application/MessagesView.ts:144:31
+msgid "No messages yet."
+msgstr "Паведамленняў пакуль няма."
+
+#: app/gui/application/MenuModel.ts
+msgid "No one answered that earlier invitation."
+msgstr "На тое запрашэнне ніхто не адказаў."
+
+#: src/menu.rs
+msgid "No one replied"
+msgstr "Ніхто не адгукнуўся"
+
+#: app/gui/application/MenuView.ts:1112:29
+msgid "No ongoing games in this lobby."
+msgstr "У гэтым лобі няма бягучых гульняў."
+
+msgid "No players online."
+msgstr "Няма гульцоў анлайн."
+
+#: app/gui/settings/backgroundCatalog.ts:43:14
+msgid "No seat like the front"
+msgstr "Найлепшае месца — наперадзе"
+
+#: app/replay/roundEntries.ts:42:33
+msgid "No winner"
+msgstr "Няма пераможцы"
+
+#: app/gui/application/GamingProfileView.ts:408:7
+msgid "No winning hands in your recent games yet."
+msgstr "У апошніх гульнях пакуль няма пераможных рук."
+
+#: app/gui/kit/pieChart.ts:61:24
+msgid "No wins yet"
+msgstr "Перамог пакуль няма"
+
+#: app/gui/overlay/components/waitPanel.ts:11:53
+msgid "No yaku"
+msgstr "Няма яку"
+
+#: app/gui/application/GamingProfileView.ts:158:40
+msgid "No yakuman achieved yet."
+msgstr "Якуманы пакуль не атрыманыя."
+
+#: app/gui/application/GamingProfileView.ts:460:62
+#: app/gui/overlay/components/greeting.ts:28:74
+#: app/gui/overlay/components/waitPanel.ts:21:9 app/i18n/achievements.ts:11:73
+#: app/replay/roundEntries.ts:17:12
+msgid "North"
+msgstr "Поўнач"
+
+#: app/gui/overlay/components/roundYaku.ts:142:12
+msgid "North round wind"
+msgstr "Вецер раўнда: Поўнач"
+
+#: app/gui/overlay/components/roundYaku.ts:154:12
+msgid "North seat wind"
+msgstr "Вецер месца: Поўнач"
+
+#: app/gui/overlay/components/onlineRank.ts:14:3
+msgid "Novice"
+msgstr "Пачатковец"
+
+#: app/gui/settings/cosmeticCatalog.ts:13:14
+msgid "Obsidian mosaic"
+msgstr "Абсідыянавая мазаіка"
+
+#: app/i18n/characters.ts:60:21
+msgid "Oh, there’s no hurry. I once waited six weeks for a gap in the clouds."
+msgstr "Куды спяшацца? Я аднойчы шэсць тыдняў чакала прасвету ў аблоках."
+
+#: app/gui/settings/backgroundCatalog.ts:45:14
+msgid "One for the album"
+msgstr "На памяць у альбом"
+
+#: app/gui/settings/backgroundCatalog.ts:47:14
+msgid "One more stop for tea"
+msgstr "Яшчэ адзін прыпынак на гарбату"
+
+#: app/gui/settings/backgroundCatalog.ts:49:14
+msgid "One more take"
+msgstr "Яшчэ адзін дубль"
+
+#: app/gui/settings/backgroundCatalog.ts:51:14
+msgid "One step onto the quay"
+msgstr "Крок на набярэжную"
+
+#: app/gui/application/MenuView.ts:1104:49
+msgid "Ongoing games"
+msgstr "Бягучыя гульні"
+
+#: app/gui/application/MenuView.ts:886:7
+msgid "Ongoing games · %1 tables playing"
+msgstr "Бягучыя гульні · Гуляе сталоў: %1"
+
+msgid "Online players"
+msgstr "Гульцы анлайн"
+
+msgid "Only event administrators can moderate this lobby."
+msgstr "Мадэрацыя гэтага лобі даступная толькі адміністратарам падзеі."
+
+#: app/gui/application/GamingProfileView.ts:444:20
+msgid "Open"
+msgstr "Адкрытая рука"
+
+#: app/gui/application/MenuView.ts:1189:9
+msgid "Open in new tab"
+msgstr "Адкрыць у новай укладцы"
+
+#: app/gui/overlay/components/sessionResults.ts:142:59
+msgid "Open replay"
+msgstr "Адкрыць паўтор"
+
+#: app/gui/application/MessagesView.ts:178:34
+msgid "Opening message…"
+msgstr "Адкрыццё паведамлення…"
+
+#: app/replay/RoundList.ts:63:8
+msgid "Outcome / players"
+msgstr "Вынік / гульцы"
+
+#: app/gui/application/PortraitViewer.ts:103:46
+msgid "Outfit zoom"
+msgstr "Маштаб убрання"
+
+#: app/i18n/characters.ts:79:20
+msgid "Outscore me and I’ll join your crew. Deal?"
+msgstr "Набярэш больш за мяне — пайду да цябе ў каманду. Дамовіліся?"
+
+#: app/gui/overlay/components/automationControls.ts:40:55
+#: app/gui/overlay/components/hudActions.ts:57:14
+msgid "Pass"
+msgstr "Прапусціць"
+
+#: app/gui/application/widgets.ts:330:17
+msgid "Password"
+msgstr "Пароль"
+
+#: app/replay/ReplayToolbar.ts:292:50
+msgid "Pause"
+msgstr "Паўза"
+
+#: app/gui/overlay/components/roundYaku.ts:106:12
+msgid "Pinfu"
+msgstr "Пін-фу"
+
+#: app/gui/application/GamingProfileView.ts:480:7
+msgid "Place %1: %2"
+msgstr "Месца %1: %2"
+
+#: src/profile.rs
+msgid "Place: %1"
+msgstr "Месца: %1"
+
+#: app/gui/application/GamingProfileView.ts:276:34
+msgid "Placements · Last 50 games"
+msgstr "Занятыя месцы · Апошнія 50 гульняў"
+
+#: app/gui/kit/data.ts:189:14
+msgid "Placements, oldest to newest: %1"
+msgstr "Занятыя месцы, ад старых да новых: %1"
+
+#: app/gui/application/GamingProfileView.ts:474:34
+msgid "Places · All games"
+msgstr "Месцы · Усе гульні"
+
+#: app/replay/ReplayToolbar.ts:119:16 app/replay/ReplayToolbar.ts:292:69
+msgid "Play"
+msgstr "Прайграць"
+
+#: app/i18n/achievements.ts:8:27
+msgid "Play %1 game"
+msgid_plural "Play %1 games"
+msgstr[0] "Згуляць %1 гульню"
+msgstr[1] "Згуляць %1 гульні"
+msgstr[2] "Згуляць %1 гульняў"
+
+#: app/gui/application/MenuView.ts:1592:37 app/gui/kit/avatars.ts:105:57
+msgid "Play as %1"
+msgstr "Гуляць за %1"
+
+#: src/menu.rs
+msgid "Play challenge"
+msgstr "Пачаць выпрабаванне"
+
+#: app/gui/application/MenuView.ts:896:9
+msgid "Play with AI"
+msgstr "Гуляць з ШІ"
+
+#: app/replay/ReplayToolbar.ts:132:9 app/replay/RoundList.ts:26:49
+#: app/replay/RoundList.ts:39:51
+msgid "Played rounds"
+msgstr "Згуляныя раздачы"
+
+#: app/gui/overlay/components/greeting.ts:86:66
+#: app/gui/overlay/components/roundResults.ts:85:15
+#: app/gui/overlay/components/sessionResults.ts:54:68
+#: app/replay/roundEntries.ts:24:60
+msgid "Player %1"
+msgstr "Гулец %1"
+
+#: app/gui/application/MenuView.ts:1205:33
+msgid "Player information"
+msgstr "Інфармацыя пра гульца"
+
+#: app/gui/application/MenuModel.ts:370:33
+msgid "Please log in again to watch games."
+msgstr "Увайдзіце зноў, каб глядзець гульні."
+
+#: app/gui/overlay/components/hudActions.ts:8:14
+msgid "Pon"
+msgstr "Пон"
+
+#: app/gui/settings/cosmeticCatalog.ts:21:14
+msgid "Porcelain bloom"
+msgstr "Фарфоравае красаванне"
+
+#: app/replay/ReplayToolbar.ts:117:25
+msgid "Previous round"
+msgstr "Папярэдняя раздача"
+
+#: app/replay/ReplayToolbar.ts:118:20
+msgid "Previous turn"
+msgstr "Папярэдні ход"
+
+#: app/gui/kit/data.ts:103:14
+msgid "Progress: %1%2, minimum %3, %4"
+msgstr "Прагрэс: %1%2, мінімум %3, %4"
+
+#: app/i18n/characters.ts:66:19
+msgid "Put my name by yours."
+msgstr "Упішы маё імя побач са сваім."
+
+#: app/i18n/characters.ts:37:20
+msgid "Race you to the end of East! Higher score wins."
+msgstr "Навыперадкі да канца ўсходняга раўнда! У каго больш ачкоў, той і перамог."
+
+#: app/gui/settings/backgroundCatalog.ts:53:14
+msgid "Rain after the last curtain"
+msgstr "Дождж пасля апошняй заслоны"
+
+#: app/gui/settings/backgroundCatalog.ts:55:14
+msgid "Rain on the downbeat"
+msgstr "Дождж на моцную долю"
+
+#: app/gui/settings/backgroundCatalog.ts:57:14
+msgid "Rain over the ferry market"
+msgstr "Дождж над рынкам ля парома"
+
+#: app/gui/application/GamingProfileView.ts:257:26
+msgid "Rank progress: %1 RP, minimum %2, %3"
+msgstr "Прагрэс рангу: %1 RP, мінімум %2, %3"
+
+#: app/gui/overlay/components/sessionResults.ts:225:11
+msgid "Rating: %1"
+msgstr "Рэйтынг: %1"
+
+#: app/gui/application/MenuView.ts:909:15
+#: app/gui/application/MenuView.ts:1096:61
+msgid "Ready"
+msgstr "Гатовы"
+
+#: app/gui/overlay/components/greeting.ts:129:64
+#: app/gui/overlay/components/greeting.ts:157:59
+#: app/gui/overlay/components/greeting.ts:240:9
+msgid "Ready to play"
+msgstr "Гатовы да гульні"
+
+#: app/gui/application/MenuView.ts:908:15
+msgid "Ready ✓"
+msgstr "Гатовы ✓"
+
+#: src/menu.rs
+msgid "Recover ticket result"
+msgstr "Аднавіць вынік па білеце"
+
+#: app/gui/overlay/components/waitPanel.ts:24:9
+msgid "Red dragon"
+msgstr "Чырвоны цмок"
+
+#: app/gui/application/MenuView.ts:1416:53
+msgid "Refill"
+msgstr "Папоўніць"
+
+#: app/gui/application/MenuView.ts:1405:9
+msgid "Refill 1,000 coins"
+msgstr "Папоўніць 1 000 манет"
+
+#: app/gui/application/MenuView.ts:1279:23
+msgid "Register"
+msgstr "Зарэгістравацца"
+
+#: app/i18n/characters.ts:105:17
+msgid "Reika Tsukishiro"
+msgstr "Рэйка Цукісіра"
+
+#: app/i18n/characters.ts:106:20
+msgid ""
+"Reika has looked after the theatre dolls for longer than the Academy has "
+"kept attendance records. Every autumn she joins the beginners’ class. By now "
+"the caretaker knows to cover the mirror before her first lesson. One year he "
+"forgot. Reika spent the whole evening teaching him mahjong so he’d have "
+"something else to look at."
+msgstr ""
+"Рэйка даглядае тэатральных лялек даўжэй, чым у Акадэміі вядуць журнал "
+"наведванняў. Штовосень яна запісваецца ў групу для пачаткоўцаў. Даглядчык "
+"даўно ведае, што перад яе першым заняткам трэба завесіць люстэрка. Аднойчы "
+"ён забыўся. Увесь вечар Рэйка вучыла яго гуляць у маджонг, каб яму было на "
+"што глядзець, апроч люстэрка."
+
+#: app/gui/audio/AudioControls.ts:139:34
+msgid "Reload"
+msgstr "Перазагрузіць"
+
+msgid "Reload team"
+msgstr "Абнавіць каманду"
+
+#: app/gui/audio/AudioControls.ts:121:54 app/gui/audio/AudioControls.ts:123:33
+msgid "Reload to change Zen mode?"
+msgstr "Перазагрузіць, каб змяніць рэжым дзэн?"
+
+#: app/i18n/characters.ts:126:17
+msgid "Ren Kisaragi"
+msgstr "Рэн Кісарагі"
+
+#: app/i18n/characters.ts:127:20
+msgid ""
+"When the theatre’s clockwork conjuror stopped pulling rabbits out of his "
+"hat, Reika took him up the hill to Ren. The inventor found the broken spring "
+"and replaced it in ten minutes. At midnight, knee-deep in rabbits, he was "
+"still turning the little brass key, trying to see where the next one came "
+"from."
+msgstr ""
+"Калі завадны штукар у тэатры перастаў даставаць з капелюша трусоў, Рэйка "
+"занесла яго да Рэна ў майстэрню на ўзгорку. За дзесяць хвілін вынаходнік "
+"знайшоў і замяніў зламаную спружыну. Апоўначы трусоў было ўжо па калена, а "
+"Рэн усё круціў латунны ключык, каб угледзець, адкуль жа возьмецца наступны."
+
+#: app/gui/overlay/components/roundYaku.ts:52:12
+msgid "Renhou"
+msgstr "Рэнхо"
+
+#: app/gui/application/MenuView.ts:906:13
+msgid "Replaced by bot"
+msgstr "Заменены ботам"
+
+#: app/replay/application.ts:33:23
+msgid "Replay URL must use HTTP or HTTPS"
+msgstr "Спасылка на паўтор павінна выкарыстоўваць HTTP або HTTPS"
+
+#: app/replay/application.ts:149:62
+msgid "Replay file is too large"
+msgstr "Файл паўтору занадта вялікі"
+
+#: app/gui/overlay/components/sessionResults.ts:139:59
+msgid "Replay link"
+msgstr "Спасылка на паўтор"
+
+#: app/replay/application.ts:143:15
+msgid ""
+"Replay not found. A newly completed game may still be saving; try again "
+"shortly."
+msgstr ""
+"Паўтор не знойдзены. Нядаўна завершаная гульня можа яшчэ захоўвацца; "
+"паспрабуйце крыху пазней."
+
+#: app/gui/overlay/components/roundResults.ts:266:55
+msgid "Results confirmation time"
+msgstr "Час пацверджання вынікаў"
+
+#: src/menu.rs
+msgid "Resume challenge"
+msgstr "Працягнуць выпрабаванне"
+
+#: app/gui/application/GamingProfileView.ts:103:7
+#: app/gui/application/MenuView.ts:631:11 app/gui/application/MenuView.ts:715:9
+#: app/gui/application/MenuView.ts:1473:9
+#: app/gui/application/MessagesView.ts:164:9
+#: app/gui/application/ShopView.ts:230:9
+msgid "Retry"
+msgstr "Паўтарыць"
+
+#: app/replay/application.ts:100:48
+msgid "Retry loading"
+msgstr "Паўтарыць загрузку"
+
+#: app/replay/application.ts:101:45
+msgid "Retry loading replay"
+msgstr "Паўтарыць загрузку паўтору"
+
+#: app/gui/application/ShopView.ts:153:7
+msgid "Retry purchase"
+msgstr "Паўтарыць пакупку"
+
+#: src/menu.rs
+msgid "Retry ticket request"
+msgstr "Паўтарыць запыт па білеце"
+
+#: app/gui/overlay/hud.ts:758:13 app/gui/overlay/hud.ts:767:38
+msgid "Return to lobby"
+msgstr "Вярнуцца ў лобі"
+
+msgid "Reward claimed"
+msgstr "Узнагарода атрыманая"
+
+#: src/ui.rs
+msgid "Right-click"
+msgstr "Правая кнопка мышы"
+
+#: app/gui/application/GamingProfileView.ts:443:20
+#: app/gui/overlay/components/hudActions.ts:22:14
+#: app/gui/overlay/components/roundYaku.ts:115:12
+msgid "Riichi"
+msgstr "Рыічы"
+
+#: app/gui/application/ShopView.ts:22:14
+#: app/gui/overlay/components/roundResults.ts:152:15
+msgid "Riichi sticks"
+msgstr "Палачкі рыічы"
+
+#: app/gui/overlay/components/roundYaku.ts:121:12
+msgid "Rinshan kaihou"
+msgstr "Рыншан кайхо"
+
+#: app/gui/overlay/components/hudActions.ts:29:14
+#: app/gui/overlay/components/roundResults.ts:59:12
+#: app/replay/roundEntries.ts:34:14
+msgid "Ron"
+msgstr "Рон"
+
+#: app/gui/overlay/components/waitPanel.ts:69:13
+msgid "Ron waits"
+msgstr "Чаканні рона"
+
+#: app/gui/overlay/components/onlineRank.ts:15:3
+msgid "Rookie"
+msgstr "Навічок"
+
+#: app/gui/application/MenuView.ts:531:7
+msgid "Rotate your device"
+msgstr "Павярніце прыладу"
+
+#: app/replay/application.ts:83:25
+msgid "Rotate your device to landscape to view the replay."
+msgstr "Павярніце прыладу гарызантальна для прагляду паўтору."
+
+#: app/watch/application.ts:94:31
+msgid "Rotate your device to landscape to watch the game."
+msgstr "Павярніце прыладу гарызантальна для прагляду гульні."
+
+#: app/replay/RoundList.ts:62:8
+msgid "Round"
+msgstr "Раздача"
+
+#: app/gui/overlay/components/roundResults.ts:264:54
+msgid "Round results"
+msgstr "Вынікі раздачы"
+
+#: app/gui/overlay/components/roundYaku.ts:64:12
+msgid "Ryanpeikou"
+msgstr "Раянпэйко"
+
+#: app/gui/overlay/components/roundYaku.ts:37:12
+msgid "Ryuuiisou"
+msgstr "Руіса"
+
+#: src/seasonal_settings.rs:26
+msgid "Sakura effect"
+msgstr "Эфект сакуры"
+
+#: app/gui/overlay/components/roundYaku.ts:88:12
+msgid "Sanankou"
+msgstr "Сананко"
+
+#: app/gui/overlay/components/roundYaku.ts:79:12
+msgid "Sankantsu"
+msgstr "Санканцу"
+
+#: app/gui/overlay/components/roundYaku.ts:100:12
+msgid "Sanshoku"
+msgstr "Сансёку"
+
+#: app/gui/overlay/components/roundYaku.ts:85:12
+msgid "Sanshoku doukou"
+msgstr "Сансёку дока"
+
+#: src/profile.rs
+msgid "Score: %1"
+msgstr "Ачкі: %1"
+
+#: app/gui/settings/TableSurfaceSelector.ts:24:37
+msgid "Select %1"
+msgstr "Выбраць %1"
+
+#: app/replay/RoundList.ts:43:9
+msgid "Select a round to return to its opening deal."
+msgstr "Выберыце раздачу, каб вярнуцца да яе пачатку."
+
+#: src/menu.rs
+msgid "Buy"
+msgstr "Купіць"
+
+#: src/menu.rs
+msgid "Fold ticket"
+msgstr "Скласці білет"
+
+#: app/gui/overlay/stickers.ts:202:18
+msgid "Send sticker"
+msgstr "Адправіць стыкер"
+
+#: app/i18n/characters.ts:98:17
+msgid "Seraphine Vesper"
+msgstr "Серафіна Веспер"
+
+#: app/i18n/characters.ts:99:20
+msgid ""
+"Years after leaving the Violet Watch, Seraphine still insists on walking the "
+"last person home from Little Sparrow. One evening the regulars quietly "
+"agreed that for once they’d see her home. They made three complete circuits "
+"of Eastern Harbour before somebody suggested breakfast."
+msgstr ""
+"Серафіна даўно пакінула Фіялетавую варту, але дагэтуль абавязкова праводзіць "
+"дадому таго, хто апошнім сыходзіць з «Верабейкі». Аднойчы ўвечары заўсёднікі "
+"ўпотай дамовіліся хоць раз правесці яе саму. Яны паспелі тройчы абысці ўсю "
+"Усходнюю Гавань, пакуль нехта не прапанаваў паснедаць."
+
+#: app/gui/application/MenuView.ts:948:30
+msgid "Service message"
+msgstr "Службовае паведамленне"
+
+#: app/gui/kit/data.ts:259:24 app/gui/kit/data.ts:262:9
+msgid "Session %1"
+msgstr "Сесія %1"
+
+#: app/gui/audio/AudioControls.ts:81:7
+msgid "Settings"
+msgstr "Налады"
+
+#: app/gui/overlay/components/roundResults.ts:441:11
+msgid "Settling payments…"
+msgstr "Разлік выплат…"
+
+#: app/i18n/characters.ts:100:20
+msgid "Shall we play? I take a friendly contest quite seriously."
+msgstr "Згуляем? Нават да сяброўскай партыі я стаўлюся з усёй сур’ёзнасцю."
+
+#: app/i18n/characters.ts:63:17
+msgid "Shizune Ayukawa"
+msgstr "Сідзунэ Аюкава"
+
+#: app/i18n/characters.ts:64:20
+msgid ""
+"Shizune counts the travellers who pass between worlds by listening to the "
+"bells of the Moon Gate. One morning a woman stepped through alone with a "
+"basket of clean linen on her arm. The bells rang twice. Shizune lifted a "
+"corner of the top sheet. A striped paw reached up and very deliberately "
+"pulled it down again."
+msgstr ""
+"Сідзунэ слухае, як звоняць званы Месяцовай брамы, і лічыць падарожнікаў, што "
+"пераходзяць са свету ў свет. Аднойчы раніцай праз браму прайшла жанчына з "
+"кошыкам чыстай бялізны на руцэ. Ішла яна адна. Званы ўдарылі двойчы. Сідзунэ "
+"прыпадняла ражок верхняй прасціны. З-пад яе высунулася паласатая лапка і не "
+"спяшаючыся пацягнула ражок назад."
+
+#: app/gui/application/MenuView.ts:1444:7
+#: app/gui/application/ShopView.ts:207:26
+msgid "Shop"
+msgstr "Крама"
+
+#: app/gui/overlay/components/roundYaku.ts:82:12
+msgid "Shousangen"
+msgstr "Сёсангэн"
+
+#: app/gui/overlay/components/roundYaku.ts:28:12
+msgid "Shousuushii"
+msgstr "Сёсусі"
+
+#: app/replay/ReplayToolbar.ts:53:17
+msgid "Show all hands"
+msgstr "Паказаць усе рукі"
+
+#: app/gui/overlay/components/scoreDifferences.ts:40:11
+msgid "Show score differences"
+msgstr "Паказаць розніцу ачкоў"
+
+#: app/gui/overlay/components/scoreDifferences.ts:39:11
+msgid "Show scores"
+msgstr "Паказаць ачкі"
+
+#: app/replay/ReplayToolbar.ts:61:17 app/replay/ReplayToolbar.ts:264:50
+msgid "Show wall"
+msgstr "Паказаць сцяну"
+
+#: src/menu.rs
+msgid "Silver lucky ticket"
+msgstr "Сярэбраны шчаслівы білет"
+
+#: app/gui/application/MessagesView.ts:205:20
+msgid "Silver tickets"
+msgstr "Сярэбраныя білеты"
+
+#: src/menu.rs
+msgid "Silver tickets: %1"
+msgstr "Сярэбраныя білеты: %1"
+
+#: src/seasonal_settings.rs:25
+msgid "Snow effect"
+msgstr "Эфект снегу"
+
+#: app/gui/overlay/components/automationControls.ts:40:22
+msgid "Sort"
+msgstr "Сартаваць"
+
+#: app/gui/application/GamingProfileView.ts:460:27
+#: app/gui/overlay/components/greeting.ts:28:39
+#: app/gui/overlay/components/waitPanel.ts:19:9 app/i18n/achievements.ts:11:38
+#: app/replay/roundEntries.ts:11:12
+msgid "South"
+msgstr "Поўдзень"
+
+#: app/gui/overlay/components/roundYaku.ts:136:12
+msgid "South round wind"
+msgstr "Вецер раўнда: Поўдзень"
+
+#: app/gui/overlay/components/roundYaku.ts:148:12
+msgid "South seat wind"
+msgstr "Вецер месца: Поўдзень"
+
+#: app/i18n/characters.ts:150:19
+msgid ""
+"Splendid. I’ve joined your team just in time for my first lesson. You’re "
+"teaching."
+msgstr "Цудоўна! Я трапіў у тваю каманду акурат да першага ўрока. Праводзіш яго ты."
+
+#: app/gui/settings/cosmeticCatalog.ts:25:14
+msgid "Star wand"
+msgstr "Зорная палачка"
+
+#: app/testing/screenPreview.ts:313:13 app/watch/application.ts:81:7
+msgid "Starting in %1:%2"
+msgstr "Пачатак праз %1:%2"
+
+#: app/i18n/characters.ts:46:21
+msgid "Stay for a cup if you like. I always warm two."
+msgstr "Хочаш, заставайся на кубачак. Я заўсёды выграваю два."
+
+#: app/gui/overlay/stickers.ts:84:53
+msgid "Stickers"
+msgstr "Стыкеры"
+
+#: app/gui/settings/backgroundCatalog.ts:59:14
+msgid "Storm in a teacup"
+msgstr "Бура ў гарбатным кубку"
+
+#: app/gui/settings/backgroundCatalog.ts:61:14
+msgid "Sunday by the inland sea"
+msgstr "Нядзеля ля ўнутранага мора"
+
+#: app/gui/overlay/components/roundYaku.ts:22:12
+msgid "Suuankou"
+msgstr "Суанко"
+
+#: app/gui/overlay/components/roundYaku.ts:19:12
+msgid "Suuankou tanki"
+msgstr "Сууанко танкі"
+
+#: app/gui/overlay/components/roundYaku.ts:43:12
+msgid "Suukantsu"
+msgstr "Суканцу"
+
+#: app/gui/application/ShopView.ts:28:14
+msgid "Table surfaces"
+msgstr "Паверхні стала"
+
+#: app/i18n/characters.ts:140:17
+msgid "Takumi Shirogane"
+msgstr "Такумі Сіраганэ"
+
+#: app/i18n/characters.ts:141:20
+msgid ""
+"At the old inn, Takumi can tell by the way a guest folds a napkin whether to "
+"offer a second helping. At Little Sparrow you can tell by what the head "
+"waiter does with his white gloves how long you’ll be playing. If he lays "
+"them neatly beside his tea, an hour. If he tucks them in his pocket, order "
+"breakfast."
+msgstr ""
+"На старым заезным двары Такумі па тым, як госць складвае сурвэтку, бачыць, "
+"ці прапанаваць яму дабаўкі. А ў «Верабейцы» па белых пальчатках старшага "
+"афіцыянта можна здагадацца, ці доўга вы будзеце гуляць. Акуратна паклаў іх "
+"побач з кубкам гарбаты — з гадзінку. Схаваў у кішэню — заказвайце сняданак."
+
+#: app/gui/overlay/components/roundYaku.ts:103:12
+msgid "Tanyao"
+msgstr "Тан-яо"
+
+#: app/gui/settings/tableSurface.ts:13:14
+msgid "Teal weave"
+msgstr "Бірузовае пляценне"
+
+#: app/i18n/characters.ts:30:20
+msgid "Teammates can challenge each other, can’t they? I challenge you!"
+msgstr "Сябры па камандзе могуць выклікаць адно аднаго на паядынак? Тады я цябе выклікаю!"
+
+#: app/gui/overlay/components/roundYaku.ts:46:12
+msgid "Tenhou"
+msgstr "Тэнхо"
+
+#: app/i18n/characters.ts:73:19
+msgid ""
+"That deserves a guitar solo. Lucky for you, you’ve just recruited a "
+"guitarist."
+msgstr "Тут варта сыграць сола на гітары. Табе пашанцавала, у тваёй камандзе якраз з’явілася гітарыстка."
+
+#: app/gui/settings/backgroundCatalog.ts:63:14
+msgid "The apple in the way"
+msgstr "Яблык на шляху"
+
+#: app/gui/settings/backgroundCatalog.ts:65:14
+msgid "The bamboo rehearsal"
+msgstr "Рэпетыцыя ў бамбуку"
+
+#: app/gui/settings/backgroundCatalog.ts:67:14
+msgid "The brass fish"
+msgstr "Латуневая рыбка"
+
+#: app/gui/settings/backgroundCatalog.ts:69:14
+msgid "The bridge over lilies"
+msgstr "Мост над лілеямі"
+
+#: app/gui/settings/backgroundCatalog.ts:71:14
+msgid "The door that listens"
+msgstr "Дзверы, што слухаюць"
+
+#: app/gui/settings/backgroundCatalog.ts:73:14
+msgid "The dragons midnight visit"
+msgstr "Паўночны візіт цмока"
+
+#: app/gui/settings/backgroundCatalog.ts:75:14
+msgid "The fifth sparrow"
+msgstr "Пяты верабей"
+
+#: app/gui/settings/backgroundCatalog.ts:77:14
+msgid "The first crack"
+msgstr "Першая трэшчына"
+
+#: app/gui/settings/backgroundCatalog.ts:79:14
+msgid "The first glide"
+msgstr "Першае слізганне"
+
+#: app/gui/settings/backgroundCatalog.ts:81:14
+msgid "The lantern fleet"
+msgstr "Флот ліхтарыкаў"
+
+#: app/gui/settings/backgroundCatalog.ts:83:14
+msgid "The last local"
+msgstr "Апошняя электрычка"
+
+#: app/gui/settings/backgroundCatalog.ts:85:14
+msgid "The last look back"
+msgstr "Апошні позірк назад"
+
+#: app/gui/settings/backgroundCatalog.ts:87:14
+msgid "The last pear"
+msgstr "Апошняя груша"
+
+#: app/gui/settings/backgroundCatalog.ts:89:14
+msgid "The loose thread"
+msgstr "Распушчаная нітка"
+
+#: app/gui/settings/backgroundCatalog.ts:91:14
+msgid "The moon delivery"
+msgstr "Дастаўка месяца"
+
+#: app/gui/settings/backgroundCatalog.ts:93:14
+msgid "The noodle carriers"
+msgstr "Носьбіты локшыны"
+
+#: app/gui/settings/backgroundCatalog.ts:95:14
+msgid "The plum swing"
+msgstr "Калыханка на сліве"
+
+#: app/gui/settings/backgroundCatalog.ts:97:14
+msgid "The precious cargo"
+msgstr "Каштоўны груз"
+
+#: app/gui/settings/backgroundCatalog.ts:99:14
+msgid "The red balloon follows"
+msgstr "Чырвоны шарык ідзе следам"
+
+#: app/gui/settings/backgroundCatalog.ts:101:14
+msgid "The second sunset"
+msgstr "Другі захад сонца"
+
+#: app/gui/settings/backgroundCatalog.ts:103:14
+msgid "The steps before breakfast"
+msgstr "Прыступкі перад сняданкам"
+
+#: app/gui/settings/backgroundCatalog.ts:105:14
+msgid "The stone lions secret"
+msgstr "Таямніца каменнага льва"
+
+#: app/gui/settings/backgroundCatalog.ts:107:14
+msgid "The umbrella exchange"
+msgstr "Абмен парасонамі"
+
+#: app/gui/settings/backgroundCatalog.ts:109:14
+msgid "The watching tile"
+msgstr "Тайл-назіральнік"
+
+#: app/gui/settings/backgroundCatalog.ts:111:14
+msgid "The whistle test"
+msgstr "Праверка свістка"
+
+#: app/gui/settings/backgroundCatalog.ts:113:14
+msgid "The wind up waltz"
+msgstr "Завадны вальс"
+
+#: app/gui/application/MenuModel.ts:560:13
+msgid "This username is already taken. Choose another one."
+msgstr "Гэтае імя карыстальніка ўжо занятае. Выберыце іншае."
+
+#: app/gui/settings/backgroundCatalog.ts:115:14
+msgid "Thunder on cue"
+msgstr "Гром па сігнале"
+
+#: app/gui/application/ShopView.ts:24:14
+msgid "Tile backs"
+msgstr "Кашулі тайлаў"
+
+#: app/gui/overlay/components/roundYaku.ts:73:12
+msgid "Toitoi"
+msgstr "Той-той"
+
+#: app/gui/overlay/components/hudActions.ts:36:14
+#: app/gui/overlay/components/roundResults.ts:62:12
+#: app/replay/roundEntries.ts:35:16
+msgid "Tsumo"
+msgstr "Цумо"
+
+#: app/gui/overlay/components/roundYaku.ts:34:12
+msgid "Tsuuiisou"
+msgstr "Цуіса"
+
+#: app/gui/application/MenuView.ts:544:7
+msgid "Turn your screen to landscape to continue."
+msgstr "Павярніце экран гарызантальна, каб працягнуць."
+
+#: app/gui/settings/backgroundCatalog.ts:117:14
+msgid "Twist at Little Sparrow"
+msgstr "Твіст у «Верабейцы»"
+
+#: app/gui/application/MenuModel.ts:232:11
+msgid "Unable to claim gifts. Retry safely to recover your resources."
+msgstr ""
+"Не ўдалося атрымаць падарункі. Паўтарыце спробу: рэсурсы не будуць выдадзены "
+"двойчы."
+
+msgid "Unable to claim the achievement reward. Please try again."
+msgstr "Не атрымалася атрымаць узнагароду за дасягненне. Паспрабуйце яшчэ раз."
+
+#: app/gui/application/MenuModel.ts:843:30
+msgid "Unable to complete the purchase. Please try again."
+msgstr "Не ўдалося завяршыць пакупку. Паспрабуйце яшчэ раз."
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to confirm the ticket request. Retry to recover its result."
+msgstr ""
+"Не ўдалося пацвердзіць запыт па білеце. Паўтарыце запыт, каб атрымаць вынік."
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to confirm your wishing crystal. Retry to recover its result."
+msgstr ""
+"Не ўдалося пацвердзіць перадачу крышталя жаданняў. Паўтарыце запыт, каб "
+"даведацца вынік."
+
+#: app/watch/application.ts:264:29
+msgid "Unable to connect. Retrying…"
+msgstr "Не ўдалося падключыцца. Паўторная спроба…"
+
+#: app/gui/application/MenuView.ts:1178:34
+msgid "Unable to copy the link. Open the game and copy its URL."
+msgstr ""
+"Не ўдалося скапіраваць спасылку. Адкрыйце гульню і скапіруйце яе адрас."
+
+#: app/gui/application/MenuModel.ts:516:26
+msgid "Unable to enter the game. Please try again."
+msgstr "Не ўдалося ўвайсці ў гульню. Паспрабуйце яшчэ раз."
+
+#: app/gui/application/MenuView.ts:793:21
+msgid ""
+"Unable to enter this lobby. Event access requires an active registration."
+msgstr ""
+"Не ўдалося ўвайсці ў лобі. Для доступу да падзеі патрэбная дзейная "
+"рэгістрацыя."
+
+#: app/gui/application/MenuView.ts:435:36
+msgid "Unable to load artwork. Please try again."
+msgstr "Не ўдалося загрузіць выяву. Паспрабуйце яшчэ раз."
+
+#: app/gui/application/MenuModel.ts:879:34
+msgid "Unable to load event lobbies. Please try again."
+msgstr "Не ўдалося загрузіць лобі падзей. Паспрабуйце зноў."
+
+#: app/gui/application/MenuModel.ts:1108:35
+msgid "Unable to load gaming profile. Please try again."
+msgstr "Не ўдалося загрузіць гульнявы профіль. Паспрабуйце зноў."
+
+#: app/gui/application/MenuModel.ts:146:33
+msgid "Unable to load messages. Please try again."
+msgstr "Не ўдалося загрузіць паведамленні. Паспрабуйце яшчэ раз."
+
+#: app/gui/application/MenuModel.ts:386:31
+msgid "Unable to load ongoing games. Retrying…"
+msgstr "Не ўдалося загрузіць бягучыя гульні. Паўторная спроба…"
+
+msgid "Unable to load online players. Please try again."
+msgstr "Не атрымалася загрузіць спіс гульцоў. Паспрабуйце яшчэ раз."
+
+#: app/replay/application.ts:146:15
+msgid "Unable to load replay (HTTP %1)."
+msgstr "Не ўдалося загрузіць паўтор (HTTP %1)."
+
+#: app/replay/application.ts:192:15
+msgid "Unable to load replay. Check the URL and cross-origin access."
+msgstr ""
+"Не ўдалося загрузіць паўтор. Праверце адрас і дазвол доступу з іншых сайтаў."
+
+#: app/gui/application/MenuModel.ts:763:32
+msgid "Unable to load the shop. Please try again."
+msgstr "Не ўдалося загрузіць краму. Паспрабуйце яшчэ раз."
+
+#: app/gui/application/MenuModel.ts:725:35
+msgid "Unable to load your balance. Please try again."
+msgstr "Не ўдалося загрузіць баланс. Паспрабуйце зноў."
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to load your team. Please try again."
+msgstr "Не ўдалося загрузіць каманду. Паспрабуйце яшчэ раз."
+
+#: app/gui/application/MenuModel.ts:1083:37
+msgid "Unable to load your welcome story. Please try again."
+msgstr "Не ўдалося загрузіць уступ. Паспрабуйце яшчэ раз."
+
+#: app/gui/application/MenuModel.ts:487:13
+msgid "Unable to log in. Check your code phrase."
+msgstr "Не ўдалося ўвайсці. Праверце кодавую фразу."
+
+#: app/gui/application/MenuModel.ts:488:13
+msgid "Unable to log in. Check your email and password."
+msgstr "Не ўдалося ўвайсці. Праверце пошту і пароль."
+
+#: app/gui/application/MenuModel.ts:1170:28
+msgid "Unable to log in. Please try again."
+msgstr "Не ўдалося ўвайсці. Паспрабуйце зноў."
+
+#: app/gui/application/MenuModel.ts:183:33
+msgid "Unable to open the message. Please try again."
+msgstr "Не ўдалося адкрыць паведамленне. Паспрабуйце яшчэ раз."
+
+#: app/gui/application/MenuModel.ts:1141:11
+msgid "Unable to paste the passphrase. Check clipboard access and try again."
+msgstr ""
+"Не ўдалося ўставіць кодавую фразу. Праверце доступ да буфера абмену і "
+"паспрабуйце зноў."
+
+#: app/gui/application/MenuModel.ts:1188:33
+msgid "Unable to refill coins. Please try again."
+msgstr "Не ўдалося папоўніць манеты. Паспрабуйце зноў."
+
+#: app/gui/application/MenuModel.ts:561:13
+msgid "Unable to register. Use a unique username of up to 12 characters."
+msgstr ""
+"Не ўдалося зарэгістравацца. Выберыце ўнікальнае імя карыстальніка даўжынёй "
+"да 12 сімвалаў."
+
+#: app/gui/application/MenuModel.ts:157:28
+msgid "Unable to save your welcome story. Click to try again."
+msgstr "Не ўдалося захаваць прагляд уступу. Націсніце, каб паўтарыць."
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to select this teammate. Please try again."
+msgstr "Не ўдалося выбраць гэтага ўдзельніка каманды. Паспрабуйце яшчэ раз."
+
+#: app/gui/application/MenuModel.ts:1384:26
+msgid "Unable to start the challenge. Please try again."
+msgstr "Не ўдалося пачаць выпрабаванне. Паспрабуйце яшчэ раз."
+
+#: app/gui/application/MenuModel.ts:1413:26
+msgid "Unable to update the challenge. Please try again."
+msgstr "Не ўдалося абнавіць выпрабаванне. Паспрабуйце яшчэ раз."
+
+msgid "Unable to update the chat mute. Please try again."
+msgstr "Не атрымалася змяніць заглушэнне чата. Паспрабуйце яшчэ раз."
+
+#: app/gui/application/MenuModel.ts:798:30
+msgid "Unable to update this item. Please try again."
+msgstr "Не ўдалося абнавіць прадмет. Паспрабуйце яшчэ раз."
+
+#: app/gui/application/MenuModel.ts:1253:26
+msgid "Unable to update this outfit. Please try again."
+msgstr "Не ўдалося змяніць убранне. Паспрабуйце зноў."
+
+#: app/gui/application/GamingProfileView.ts:188:15
+msgid "Unlocked · %1"
+msgstr "Адкрыта · %1"
+
+msgid "Unmute"
+msgstr "Адмяніць заглушэнне"
+
+msgid "Unmute %1"
+msgstr "Адмяніць заглушэнне %1"
+
+#: app/gui/overlay/components/onlineRank.ts:24:20
+msgid "Unranked"
+msgstr "Без рангу"
+
+#: app/i18n/characters.ts:102:21
+msgid "Until we meet again. It was a pleasure to be invited."
+msgstr "Да новай сустрэчы. Дзякуй за запрашэнне."
+
+#: app/gui/application/GamingProfileView.ts:378:45
+msgid "Ura"
+msgstr "Ура"
+
+#: app/gui/overlay/components/roundResults.ts:616:36
+#: app/gui/overlay/components/roundYaku.ts:169:12
+msgid "Ura dora"
+msgstr "Ура дора"
+
+#: app/gui/application/ShopView.ts:312:23
+#: app/gui/settings/TableSurfaceSelector.ts:25:38
+msgid "Use %1"
+msgstr "Выкарыстаць %1"
+
+#: app/gui/application/MenuView.ts:558:9
+msgid "Use landscape"
+msgstr "Альбомная арыентацыя"
+
+#: src/menu.rs
+msgid "Use ticket · +2 crystals"
+msgstr "Выкарыстаць білет · +2 крышталі"
+
+#: app/gui/application/widgets.ts:332:17
+msgid "Username"
+msgstr "Імя карыстальніка"
+
+#: app/gui/application/ShopView.ts:288:28 app/gui/kit/avatars.ts:76:13
+msgid "View %1"
+msgstr "Прагледзець %1"
+
+#: app/gui/kit/avatars.ts:75:13
+msgid "View %1, locked"
+msgstr "Прагледзець %1, не адкрыты"
+
+#: app/replay/ReplayToolbar.ts:284:33
+msgid "View as %1"
+msgstr "Глядзець ад імя %1"
+
+#: app/gui/application/MenuView.ts:1536:36
+#: app/gui/application/PortraitViewer.ts:70:46
+#: app/gui/application/PortraitViewer.ts:109:29
+msgid "View outfit"
+msgstr "Разгледзець убранне"
+
+#: app/replay/ReplayToolbar.ts:151:9
+msgid "View player"
+msgstr "Глядзець ад імя гульца"
+
+#: app/testing/screenPreview.ts:312:13 app/watch/application.ts:75:24
+#: app/watch/application.ts:80:7
+msgid "Wait for the game start"
+msgstr "Чакайце пачатку гульні"
+
+#: app/gui/application/MenuView.ts:1096:80
+msgid "Waiting"
+msgstr "Чаканне"
+
+#: app/gui/overlay/components/greeting.ts:239:9
+#: app/gui/overlay/components/roundResults.ts:439:9
+msgid "Waiting for other players…"
+msgstr "Чаканне іншых гульцоў…"
+
+#: app/watch/application.ts:75:60
+msgid "Waiting for players…"
+msgstr "Чаканне гульцоў…"
+
+#: app/gui/settings/backgroundCatalog.ts:119:14
+msgid "Waiting with a leaf"
+msgstr "Чаканне з лісточкам"
+
+#: app/replay/ReplayToolbar.ts:60:18
+msgid "Wall"
+msgstr "Сцяна"
+
+#: app/replay/WallStrip.ts:76:55
+msgid "Wall scroll"
+msgstr "Пракрутка сцяны"
+
+#: app/gui/application/MenuView.ts:1155:9
+msgid "Watch"
+msgstr "Глядзець"
+
+#: app/gui/application/MenuView.ts:1174:31
+msgid "Watch link copied"
+msgstr "Спасылка на прагляд скапіраваная"
+
+#: app/i18n/characters.ts:67:21
+msgid "Wave if you pass the Moon Gate. I’ll see you."
+msgstr "Будзеш каля Месяцовай брамы, памахай. Я ўбачу."
+
+#: app/gui/overlay/components/greeting.ts:175:55
+msgid "Welcome countdown"
+msgstr "Адлік да гатоўнасці"
+
+#: app/gui/application/welcome.ts:24:10
+msgid "Welcome to Little Sparrow"
+msgstr "Сардэчна запрашаем у «Верабейку»"
+
+#: app/gui/application/welcome.ts:38:7
+msgid "Welcome to Little Sparrow! It’s not often that we see new faces here in Eastern Harbour, tee-hee! I’m Haruka, and that’s my friend Midori over at the table. Nice to meet you! Would you like some tea?"
+msgstr "Сардэчна запрашаем у «Верабейку»! У нас ва Усходняй Гавані нячаста ўбачыш новыя твары, хі-хі! Я Харука, а за сталом сядзіць мая сяброўка Мідоры. Рада пазнаёміцца! Хочаце гарбаты?"
+
+#: app/gui/overlay/components/greeting.ts:174:54
+msgid "Welcome to the table"
+msgstr "Вітаем за сталом"
+
+#: app/gui/application/GamingProfileView.ts:460:45
+#: app/gui/overlay/components/greeting.ts:28:57
+#: app/gui/overlay/components/waitPanel.ts:20:9 app/i18n/achievements.ts:11:56
+#: app/replay/roundEntries.ts:14:12
+msgid "West"
+msgstr "Захад"
+
+#: app/gui/overlay/components/roundYaku.ts:139:12
+msgid "West round wind"
+msgstr "Вецер раўнда: Захад"
+
+#: app/gui/overlay/components/roundYaku.ts:151:12
+msgid "West seat wind"
+msgstr "Вецер месца: Захад"
+
+#: app/i18n/characters.ts:115:19
+msgid "We’re both in! He signs with a paw print. Mind the ink."
+msgstr "Мы абодва з вамі! Ён распісваецца лапкай. Асцярожна, чарніла!"
+
+#: app/gui/settings/backgroundCatalog.ts:121:14
+msgid "When the curtain sticks"
+msgstr "Калі закліноўвае заслону"
+
+#: app/gui/settings/backgroundCatalog.ts:123:14
+msgid "Where the chart runs out"
+msgstr "Там, дзе канчаецца карта"
+
+#: app/gui/overlay/components/waitPanel.ts:22:9
+msgid "White dragon"
+msgstr "Белы цмок"
+
+#: app/gui/settings/backgroundCatalog.ts:125:14
+msgid "White on white"
+msgstr "Белае на белым"
+
+#: app/gui/overlay/components/automationControls.ts:40:39
+msgid "Win"
+msgstr "Перамагчы"
+
+#: app/i18n/achievements.ts:9:24
+msgid "Win %1 game"
+msgid_plural "Win %1 games"
+msgstr[0] "Выйграць %1 гульню"
+msgstr[1] "Выйграць %1 гульні"
+msgstr[2] "Выйграць %1 гульняў"
+
+#: app/i18n/achievements.ts:12:14
+msgid "Win %1 hand as %2"
+msgid_plural "Win %1 hands as %2"
+msgstr[0] "Выйграць %1 раздачу на месцы %2"
+msgstr[1] "Выйграць %1 раздачы на месцы %2"
+msgstr[2] "Выйграць %1 раздач на месцы %2"
+
+#: app/i18n/achievements.ts:16:57
+msgid "Win with %1 dora"
+msgstr "Выйграць з %1 дора"
+
+#: app/gui/settings/backgroundCatalog.ts:127:14
+msgid "Wind on the orchard bank"
+msgstr "Вецер ля саду на беразе"
+
+#: app/replay/roundEntries.ts:40:30
+msgid "Winner: %1"
+msgstr "Пераможца: %1"
+
+#: app/gui/overlay/components/roundResults.ts:444:13
+msgid "Winning hand %1 of %2"
+msgstr "Пераможная рука %1 з %2"
+
+#: app/gui/application/GamingProfileView.ts:441:9
+msgid "Winning hands"
+msgstr "Пераможныя рукі"
+
+#: app/gui/application/GamingProfileView.ts:418:5
+msgid "Winning hands · Last 100 games"
+msgstr "Пераможныя рукі · Апошнія 100 гульняў"
+
+#: app/gui/settings/backgroundCatalog.ts:129:14
+msgid "Winter wait"
+msgstr "Зімовае чаканне"
+
+#: src/menu.rs
+msgid "Wishing crystal"
+msgstr "Крышталь жадання"
+
+#: src/menu.rs
+msgid "Wishing crystals"
+msgstr "Крышталі жаданняў"
+
+#: src/menu.rs
+msgid "Wishing crystals: %1"
+msgstr "Крышталі жаданняў: %1"
+
+#: app/i18n/characters.ts:53:21
+msgid ""
+"Would you mark your favourite table on here? I’d like to know where to find "
+"you."
+msgstr "Пакажаш тут свой улюбёны столік? Хачу ведаць, дзе цябе шукаць."
+
+#: app/replay/RoundList.ts:64:8
+msgid "Yaku"
+msgstr "Яку"
+
+#: app/gui/overlay/components/roundYaku.ts:177:44
+msgid "Yaku %1"
+msgstr "Яку %1"
+
+#: app/gui/overlay/components/roundYaku.ts:205:9
+#: app/gui/overlay/components/waitPanel.ts:10:33
+msgid "Yakuman"
+msgstr "Якуман"
+
+#: app/gui/overlay/components/drawWaits.ts:51:15
+#: app/gui/overlay/components/roundResults.ts:84:15
+#: app/gui/overlay/hud.ts:369:43 app/gui/overlay/hud.ts:546:48
+msgid "You"
+msgstr "Вы"
+
+#: app/i18n/characters.ts:31:19
+msgid "You beat me! I’m so glad we’re usually on the same side."
+msgstr "Перамога за табой! Як жа добра, што мы звычайна на адным баку."
+
+#: app/i18n/characters.ts:129:19
+msgid "You beat me. Excellent! Can we repeat the experiment at practice?"
+msgstr "Перамога за табой. Выдатна! Паўторым дослед на трэніроўцы?"
+
+#: app/i18n/characters.ts:87:19
+msgid "You did it! Can I tell everyone I’m on your team now?"
+msgstr "Атрымалася! Можна я ўсім раскажу, што цяпер у тваёй камандзе?"
+
+#: app/i18n/characters.ts:38:19
+msgid "You got me! Good thing I ride for your team."
+msgstr "Ну ўсё, твая ўзяла! Добра, што я ў тваёй камандзе."
+
+#: app/i18n/characters.ts:143:19
+msgid "You have my congratulations. And, as promised, a new teammate."
+msgstr "Прыміце мае віншаванні. А заадно, як і абяцаў, новага таварыша па камандзе."
+
+msgid "You need %1 more coins to buy this ticket."
+msgstr "Для пакупкі білета трэба яшчэ %1 манет."
+
+#: app/gui/application/MenuView.ts:1345:33
+msgid "Your café tab"
+msgstr "Ваш рахунак у кавярні"
+
+#: app/gui/application/widgets.ts:334:27
+msgid "Your code phrase"
+msgstr "Ваша кодавая фраза"
+
+#: app/gui/application/GamingProfileView.ts:330:7
+msgid "Your first completed game at Little Sparrow will appear here."
+msgstr "Тут з'явіцца ваша першая завершаная гульня ў «Верабейцы»."
+
+#: app/gui/kit/data.ts:207:9
+msgid "Your first completed session at Little Sparrow will appear here."
+msgstr "Тут з'явіцца ваша першая завершаная сесія ў «Верабейцы»."
+
+#: app/gui/application/MenuView.ts:1052:15
+msgid "Your table · %1"
+msgstr "Ваш стол · %1"
+
+#: src/menu.rs
+msgid "Your team"
+msgstr "Ваша каманда"
+
+#: app/i18n/characters.ts:123:21
+msgid "You’ll find me by the quay. If you hear humming, you’re close."
+msgstr "Шукай мяне ля прыстані. Як пачуеш, што нехта напявае, дык ты ўжо блізка."
+
+#: app/i18n/characters.ts:142:20
+msgid "You’ve invited me to sit down. How delightful. How very unwise."
+msgstr "Вы прапанавалі мне прысесці. Як міла. І як неабачліва."
+
+#: app/i18n/characters.ts:84:17
+msgid "Yui Asahina"
+msgstr "Юі Асахіна"
+
+#: app/i18n/characters.ts:85:20
+msgid ""
+"Yui was the first at Little Sparrow to notice how often newcomers turned the "
+"wooden sparrow towards the room, waited a minute, then turned it back and "
+"slipped away. Now she eats lunch by the door. As soon as the bird squeaks on "
+"its peg, she looks up. “Are you free? We need a fourth.”"
+msgstr ""
+"Юі першай у «Верабейцы» заўважыла, як часта пачаткоўцы паварочваюць "
+"драўлянага верабейку да залы, чакаюць з хвіліну, а потым паварочваюць яго "
+"назад і ціхенька сыходзяць. Цяпер яна абедае ля дзвярэй. Ледзь верабейка "
+"рыпне на сваім калку, як Юі ўжо ўздымае вочы. «Вы вольныя? А то нам якраз "
+"чацвёртага не стае»."
+
+#: app/gui/audio/AudioControls.ts:210:7
+msgid "Zen mode"
+msgstr "Дзэн-рэжым"
+
+#: app/gui/overlay/components/waitPanel.ts:16:29
+msgid "man"
+msgstr "ман"
+
+#: app/gui/kit/data.ts:107:53
+msgid "maximum %1"
+msgstr "максімум %1"
+
+#: app/gui/application/GamingProfileView.ts:261:9 app/gui/kit/data.ts:107:27
+msgid "maximum rank"
+msgstr "найвышэйшы ранг"
+
+#: app/gui/application/GamingProfileView.ts:262:9
+msgid "next rank at %1"
+msgstr "наступны ранг пры %1"
+
+#: app/gui/overlay/components/waitPanel.ts:16:45
+msgid "pin"
+msgstr "пін"
+
+#: app/gui/kit/data.ts:191:26
+msgid "session %1: place %2"
+msgstr "сесія %1: месца %2"
+
+#: app/gui/overlay/components/waitPanel.ts:16:61
+msgid "sou"
+msgstr "со"
+
+#: app/i18n/characters.ts:136:19
+msgid "‘Our team.’ I do like the sound of that. Would you say it once more?"
+msgstr "«Наша каманда». Як прыемна гучыць. Скажыце яшчэ раз, калі ласка."
+
+#~ msgid "%1 / %2 gems · %3 left"
+#~ msgstr "%1 / %2 самацветаў · засталося %3"
+
+#~ msgid "%1 gold ticket"
+#~ msgid_plural "%1 gold tickets"
+#~ msgstr[0] "%1 залаты білет"
+#~ msgstr[1] "%1 залатыя білеты"
+#~ msgstr[2] "%1 залатых білетаў"
+
+#~ msgid "%1 has joined your collection!"
+#~ msgstr "%1 цяпер у вашай калекцыі!"
+
+#~ msgid "%1 of %2 characters owned"
+#~ msgstr "Адкрыта персанажаў: %1 з %2"
+
+#~ msgid "%1 silver ticket"
+#~ msgid_plural "%1 silver tickets"
+#~ msgstr[0] "%1 срэбны білет"
+#~ msgstr[1] "%1 срэбныя білеты"
+#~ msgstr[2] "%1 срэбных білетаў"
+
+#~ msgid "%1 · Gaming profile"
+#~ msgstr "%1 · Гульнявы профіль"
+
+#~ msgid "+%1 gems"
+#~ msgstr "+%1 самацветаў"
+
+#~ msgid ""
+#~ "A bicycle courier with an uncanny memory for side streets, Midori learned "
+#~ "mahjong during rainy afternoons at the dispatch office. She treats every "
+#~ "hand like a route through the city: stay flexible, watch the "
+#~ "intersections, and always leave another way home."
+#~ msgstr ""
+#~ "Велакур'ер Мідоры выдатна памятае завулкі. Яна навучылася маджонгу ў "
+#~ "дажджлівыя дні ў дыспетчарскай. Кожная рука для яе — шлях па горадзе: "
+#~ "будзь гнуткай, сачы за скрыжаваннямі і заўсёды пакідай запасную дарогу "
+#~ "дадому."
+
+#~ msgid ""
+#~ "A knight of the Violet Watch, Seraphine once guarded a royal road that no "
+#~ "longer appears on any map. She now escorts wandering scholars through the "
+#~ "borderlands, carrying her old oath with her and seeking worthy rivals "
+#~ "whenever the company stops for the night."
+#~ msgstr ""
+#~ "Рыцарка Фіялетавай варты Серафіна калісьці ахоўвала каралеўскую дарогу, "
+#~ "якой больш няма на картах. Цяпер яна суправаджае вандроўных вучоных у "
+#~ "памежжы, захоўваючы вернасць старой клятве і шукаючы годных супернікаў на "
+#~ "начных прывалах."
+
+#~ msgid "A new character"
+#~ msgstr "Новы персанаж"
+
+#~ msgid ""
+#~ "A previous ticket request needs to be completed. Retry to recover its "
+#~ "result."
+#~ msgstr ""
+#~ "Папярэдні запыт білета не завершаны. Паўтарыце яго, каб атрымаць вынік."
+
+#~ msgid ""
+#~ "Akane plays guitar in the theater pit. After years of teasing Seraphine "
+#~ "about a squeaky sleeve, she asks to learn the last costume change. If she "
+#~ "can get six fiddly hooks undone in the dark, her friend can finally go "
+#~ "out and take a bow."
+#~ msgstr ""
+#~ "Аканэ грае на гітары ў тэатральным аркестры. Гадамі яна паджартоўвала з "
+#~ "Серафіны праз рыпучы рукаў, а цяпер просіць навучыць яе апошняму "
+#~ "пераапрананню. Калі здолее навобмацак расшпіліць шэсць упартых гаплікаў, "
+#~ "сяброўка нарэшце выйдзе з усімі на паклон."
+
+#~ msgid ""
+#~ "Akari and her little dragon fire the cups that Yui paints. The dragon "
+#~ "likes the warm kiln so much that Akari carries him home asleep in a "
+#~ "shovel. Eirlys keeps a patch of ice by their door for the days he wakes "
+#~ "up wanting to skate."
+#~ msgstr ""
+#~ "Акары з цмочкам абпальваюць кубкі, якія распісвае Юі. Цмочку так добра ў "
+#~ "цяпле каля печы, што Акары нясе яго дадому на саўку, пакуль ён спіць. "
+#~ "Каля іх дзвярэй Эйрліс пакідае палоску лёду на выпадак, калі ён прачнецца "
+#~ "і захоча пакатацца."
+
+#~ msgid "All characters"
+#~ msgstr "Усе персанажы"
+
+#~ msgid ""
+#~ "Aoi catalogs old maps in a seaside archive, restoring lost journeys one "
+#~ "faded line at a time. Her red glasses are usually balanced over a puzzle "
+#~ "book, but at the mahjong table she studies people as closely as patterns."
+#~ msgstr ""
+#~ "Аоі складае каталог старых карт у прыморскім архіве, аднаўляючы забытыя "
+#~ "шляхі па выцвілых лініях. Звычайна за чырвонымі акулярамі схаваная кніга "
+#~ "галаваломак, але за маджонг-сталом яна вывучае людзей гэтак жа ўважліва, "
+#~ "як узоры."
+
+#~ msgid "Astral seal"
+#~ msgstr "Астральная пячатка"
+
+#~ msgid ""
+#~ "At Little Sparrow, Haruka writes your name beside your tea order and "
+#~ "signs your first saucer. Her goldfish mug barely fits on the shelf. When "
+#~ "Midori cycles up for lunch, Haruka serves soup in a bowl that takes both "
+#~ "hands. Her oldest friend finally sits down."
+#~ msgstr ""
+#~ "У кавярні «Верабейка» Харука запісвае тваё імя і любімую гарбату ды "
+#~ "падпісвае для цябе першы сподачак. Яе кубак з залатымі рыбкамі ледзь "
+#~ "змяшчаецца на паліцы. Калі Мідоры пад'язджае па абед, Харука налівае ёй "
+#~ "суп у міску, якую трэба трымаць абедзвюма рукамі. І даўняя сяброўка "
+#~ "нарэшце сядае побач."
+
+#~ msgid "Aurora veil"
+#~ msgstr "Вэлюм ззяння"
+
+#~ msgid "Back to login"
+#~ msgstr "Назад да ўваходу"
+
+#~ msgid "Bamboo ivory"
+#~ msgstr "Бамбук на слановай косці"
+
+#~ msgid ""
+#~ "Behind her red glasses, Aoi draws her corner of The Manyfold as its "
+#~ "people walk it. The coast road kept vanishing from her map until the "
+#~ "hotelier took her to see his sister. Now a small pencil note beside the "
+#~ "sea reads: Wednesdays."
+#~ msgstr ""
+#~ "Аоі папраўляе чырвоныя акуляры і наносіць на карту свой куток "
+#~ "Шматскладдзя, сцежку за сцежкай услед за гараджанамі. Дарога да ўзбярэжжа "
+#~ "ўвесь час знікала, пакуль гаспадар гасцініцы не ўзяў яе з сабой у госці "
+#~ "да сястры. Цяпер каля самага мора алоўкам прыпісана: «Па серадах»."
+
+#~ msgid ""
+#~ "Behind her red glasses, Aoi draws the town as its people walk it. The "
+#~ "coast road kept vanishing from her map until the hotelier took her to see "
+#~ "his sister. Now a small pencil note beside the sea reads: Wednesdays."
+#~ msgstr ""
+#~ "Аоі папраўляе чырвоныя акуляры і наносіць на карту сцежкі, якімі ходзяць "
+#~ "гараджане. Дарога да ўзбярэжжа ўвесь час знікала, пакуль гаспадар "
+#~ "гасцініцы не ўзяў яе з сабой у госці да сястры. Цяпер каля самага мора "
+#~ "алоўкам прыпісана: «Па серадах»."
+
+#~ msgid "Broadcast delay: %1:%2"
+#~ msgstr "Затрымка трансляцыі: %1:%2"
+
+#~ msgid "Celestial covenant"
+#~ msgstr "Нябесны запавет"
+
+#~ msgid "Celestial eclipse"
+#~ msgstr "Нябеснае зацьменне"
+
+#~ msgid "Challenge failed"
+#~ msgstr "Выпрабаванне не пройдзена"
+
+#~ msgid "Character challenge"
+#~ msgstr "Выпрабаванне персанажа"
+
+#~ msgid "Character collection"
+#~ msgstr "Калекцыя персанажаў"
+
+#~ msgid "Character history"
+#~ msgstr "Гісторыя персанажа"
+
+#~ msgid "Characters"
+#~ msgstr "Персанажы"
+
+#~ msgid "Choose a unique username (up to 12 characters)"
+#~ msgstr "Выберыце ўнікальнае імя карыстальніка (да 12 сімвалаў)"
+
+#~ msgid "Clockwork orbit"
+#~ msgstr "Арбіта гадзіннікавага механізма"
+
+#~ msgid "Close login form"
+#~ msgstr "Закрыць форму ўваходу"
+
+#~ msgid "Close stickers"
+#~ msgstr "Закрыць стыкеры"
+
+#~ msgid "Common lobby · %1 completed games · Four human players"
+#~ msgstr "Агульнае лобі · Завершана гульняў: %1 · Чатыры чалавекі"
+
+#~ msgid "Confirm"
+#~ msgstr "Пацвердзіць"
+
+#~ msgid "Congratulations!"
+#~ msgstr "Віншуем!"
+
+#~ msgid "Contribute gems"
+#~ msgstr "Унесці самацветы"
+
+#~ msgid "Copy code phrase"
+#~ msgstr "Скапіяваць кодавую фразу"
+
+#~ msgid "Crimson ink"
+#~ msgstr "Пунсовае чарніла"
+
+#~ msgid "Crystal lotus"
+#~ msgstr "Крыштальны лотас"
+
+#~ msgid "Customization"
+#~ msgstr "Афармленне"
+
+#~ msgid "Decline · +2 gems"
+#~ msgstr "Адмовіцца · +2 самацветы"
+
+#~ msgid "Disabled"
+#~ msgstr "Выключана"
+
+#~ msgid "Done"
+#~ msgstr "Гатова"
+
+#~ msgid "Drag to explore the outfit. Press Escape to close."
+#~ msgstr ""
+#~ "Перацягвайце, каб разгледзець убранне. Націсніце Escape, каб закрыць."
+
+#~ msgid ""
+#~ "Each ticket gives a %1% chance to challenge a character you do not own."
+#~ msgstr ""
+#~ "Кожны білет дае %1% шанец выклікаць на гульню персанажа, якога ў вас яшчэ "
+#~ "няма."
+
+#~ msgid ""
+#~ "Each ticket gives a %1% chance to receive a character you do not own."
+#~ msgstr "Кожны білет дае %1% шанец атрымаць новага персанажа."
+
+#~ msgid ""
+#~ "Eirlys dances on the frozen canal. Her person across the water ties a "
+#~ "child's skate laces with the same double knot. On Thursdays Eirlys "
+#~ "teaches a little dragon to glide. He makes it three feet before his belly "
+#~ "warms the ice, a personal best."
+#~ msgstr ""
+#~ "Эйрліс танцуе на замерзлым канале. Яе чалавек па той бок вады завязвае "
+#~ "дзіцяці шнуркі на каньках такім самым двайным вузлом. Па чацвяргах Эйрліс "
+#~ "вучыць цмочка коўзацца. Ён паспявае праехаць амаль метр, пакуль пад "
+#~ "цёплым жывоцікам растане лёд. Асабісты рэкорд!"
+
+#~ msgid "Email and password"
+#~ msgstr "Пошта і пароль"
+
+#~ msgid "Emerald vortex"
+#~ msgstr "Смарагдавы віхор"
+
+#~ msgid "Enter"
+#~ msgstr "Увод"
+
+#~ msgid ""
+#~ "Every draw uses one ticket. If no new character appears, you receive a "
+#~ "gem. Unlock an outfit for 20 gems on the characters page."
+#~ msgstr ""
+#~ "Кожная спроба траціць адзін білет. Калі новы персанаж не выпаў, вы "
+#~ "атрымліваеце самацвет. На старонцы персанажаў можна адкрыць убранне за 20 "
+#~ "самацветаў."
+
+#~ msgid ""
+#~ "Every draw uses one ticket. Win the character challenge to unlock them, "
+#~ "or decline for 2 gems. A lost challenge grants 5 gems. Other draws grant "
+#~ "1 gem."
+#~ msgstr ""
+#~ "Кожная спроба траціць адзін білет. Прайдзіце выпрабаванне, каб адкрыць "
+#~ "персанажа, або адмоўцеся за 2 самацветы. За пройгрыш вы атрымаеце 5 "
+#~ "самацветаў. Астатнія спробы даюць 1 самацвет."
+
+#~ msgid "Forfeit challenge · +5 gems"
+#~ msgstr "Здацца · +5 самацветаў"
+
+#~ msgid "Fortune bloom"
+#~ msgstr "Квітненне ўдачы"
+
+#~ msgid ""
+#~ "Forty years at a hotel desk taught Masato how shoes sound when someone is "
+#~ "late or trying very hard to be quiet. Hina records his footsteps for the "
+#~ "theater. On Wednesdays he walks to the coast to see his sister, keeping a "
+#~ "road open for the whole town."
+#~ msgstr ""
+#~ "За сорак гадоў пры гасцінічнай стойцы Масата вывучыў, як гучаць крокі, "
+#~ "калі нехта спазняецца ці з усіх сіл намагаецца ісці ціха. Хіна запісвае "
+#~ "яго крокі для тэатра. Па серадах Масата ходзіць на ўзбярэжжа да сястры, і "
+#~ "дзякуючы гэтым шпацырам увесь горад мае дарогу да мора."
+
+#~ msgid ""
+#~ "From under her captain's cap, Natsumi watches the lights on the inland "
+#~ "sea. A window in another world stays perfectly still when her ferry goes "
+#~ "by. She once took Eirlys out after dark to look. They spent the crossing "
+#~ "waving, just in case."
+#~ msgstr ""
+#~ "З-пад казырка капітанскай фуражкі Нацумі сочыць за агнямі на ўнутраным "
+#~ "моры. Калі праплывае яе паром, водбліск акна з іншага свету нават не "
+#~ "варухнецца. Аднойчы яна ўзяла Эйрліс зірнуць на агні пасля змяркання. На "
+#~ "ўсякі выпадак яны махалі рукамі ўсю дарогу."
+
+#~ msgid "Frost crown"
+#~ msgstr "Ледзяная карона"
+
+#~ msgid "Gems to contribute"
+#~ msgstr "Самацветаў для ўнёску"
+
+#~ msgid "Gems: %1"
+#~ msgstr "Самацветы: %1"
+
+#~ msgid ""
+#~ "Genshu carries a folding fan and the village school's teaching tiles. Ask "
+#~ "him how to count pairs and he will tell you about the six children who "
+#~ "took each other's hands. He still gives them full marks. These days the "
+#~ "children take turns carrying his heavy box."
+#~ msgstr ""
+#~ "Гэнсю носіць з сабой складны веер і вучэбныя косці з вясковай школы. "
+#~ "Спытай, як лічыць пары, і ён раскажа пра шасцярых дзяцей, якія ў адказ "
+#~ "узяліся за рукі. Ён дагэтуль ставіць ім найвышэйшы бал. Цяпер дзеці па "
+#~ "чарзе носяць яго цяжкую скрыню."
+
+#~ msgid "Give a gem"
+#~ msgstr "Падарыць самацвет"
+
+#~ msgid "Give gems"
+#~ msgstr "Падарыць самацветы"
+
+#~ msgid "Go to characters"
+#~ msgstr "Да персанажаў"
+
+#~ msgid "Gold ticket added. You can use it whenever you like."
+#~ msgstr "Залаты білет дададзены. Выкарыстоўвайце яго ў любы час."
+
+#~ msgid "Golden fireworks"
+#~ msgstr "Залаты феерверк"
+
+#~ msgid "Golden supernova"
+#~ msgstr "Залатая звышновая"
+
+#~ msgid "Gravity well"
+#~ msgstr "Гравітацыйны калодзеж"
+
+#~ msgid "Harmonic prelude"
+#~ msgstr "Гарманічная прэлюдыя"
+
+#~ msgid ""
+#~ "Haruka rebuilt her academy's forgotten mahjong club with a borrowed table "
+#~ "and a notebook full of practice hands. A careful planner behind her "
+#~ "immaculate blazer, she now travels between clubs to find opponents who "
+#~ "can surprise her."
+#~ msgstr ""
+#~ "Харука адрадзіла забыты маджонг-клуб сваёй акадэміі з пазычаным сталом і "
+#~ "сшыткам трэніровачных рук. За бездакорным пінжаком хаваецца ўдумлівы "
+#~ "стратэг. Цяпер яна ездзіць па клубах у пошуках супернікаў, здольных яе "
+#~ "здзівіць."
+
+#~ msgid ""
+#~ "Hina makes sound effects for the theater. Her headphones once caught a "
+#~ "midnight guest sneaking a dog upstairs. That was Masato, alone with a "
+#~ "tray of loose floorboards. She has brought him supper on rehearsal nights "
+#~ "ever since."
+#~ msgstr ""
+#~ "Хіна запісвае гукі для тэатра. Аднойчы апоўначы яна пачула ў навушніках, "
+#~ "як госць употай вядзе сабаку наверх. Гэта быў Масата, адзін з падносам "
+#~ "хісткіх масніц. З таго часу ў дні рэпетыцый Хіна прыносіць яму вячэру."
+
+#~ msgid ""
+#~ "Hiyori can hear plums drop on the bathhouse roof from her favorite seat "
+#~ "at Little Sparrow. The first ripe one always goes to the gardener whose "
+#~ "hands she dreams of across the worlds. The rest make a very sticky "
+#~ "afternoon for whoever lends her a ladder."
+#~ msgstr ""
+#~ "Са свайго любімага месца ў «Верабейку» Хіёры чуе, як слівы падаюць на дах "
+#~ "лазні. Першую спелую сліву яна беражэ для садоўніка, чые рукі бачыць у "
+#~ "сне па той бок светаў. А таму, хто пазычыць ёй драбіны, да вечара "
+#~ "давядзецца адмываць рукі ад салодкага соку."
+
+#~ msgid "Honba"
+#~ msgstr "Хонба"
+
+#~ msgid "I saved my code phrase. Continue"
+#~ msgstr "Я захаваў кодавую фразу. Працягнуць"
+
+#~ msgid "Jade geometry"
+#~ msgstr "Нефрытавая геаметрыя"
+
+#~ msgid "Jade prism"
+#~ msgstr "Нефрытавая прызма"
+
+#~ msgid "Just take me to the game"
+#~ msgstr "Проста пусціце мяне ў гульню"
+
+#~ msgid "Keep your code phrase"
+#~ msgstr "Захавайце кодавую фразу"
+
+#~ msgid ""
+#~ "Koharu keeps a little tea house where the mountain road disappears into "
+#~ "mist. Travelers come for warm tea and stay for her playful games; only "
+#~ "the most observant notice that her cat ears twitch whenever she spots an "
+#~ "interesting discard."
+#~ msgstr ""
+#~ "Кахару трымае маленькую чайную там, дзе горная дарога губляецца ў тумане. "
+#~ "Падарожнікі прыходзяць па гарачую гарбату і застаюцца дзеля яе вясёлых "
+#~ "гульняў. Толькі самыя ўважлівыя заўважаюць, як тузаюцца яе каціныя вушы "
+#~ "пры цікавым скідзе."
+
+#~ msgid ""
+#~ "Liora lights the ferry steps with a glow cupped in her palm. Across the "
+#~ "water, her person sets a lamp in a sickroom window. Both like to read on "
+#~ "night duty. This month the ferryman has caught her three times trying to "
+#~ "finish the same chapter."
+#~ msgstr ""
+#~ "Агеньчыкам у далоні Ліёра асвятляе прыступкі каля парома. Па той бок вады "
+#~ "яе чалавек запальвае лямпу ў акне ля хворага. Абедзве любяць чытаць у "
+#~ "начную змену. За гэты месяц паромшчык ужо тройчы заспяваў Ліёру за "
+#~ "спробай дачытаць усё той самы раздзел."
+
+#~ msgid "Load more"
+#~ msgstr "Загрузіць яшчэ"
+
+#~ msgid "Log in with code phrase"
+#~ msgstr "Увайсці па кодавай фразе"
+
+#~ msgid "Log in with email"
+#~ msgstr "Увайсці праз электронную пошту"
+
+#~ msgid "Logging in…"
+#~ msgstr "Уваход…"
+
+#~ msgid "Mahjong café interface"
+#~ msgstr "Інтэрфейс маджонг-кавярні"
+
+#~ msgid ""
+#~ "Masato spent decades playing piano in a grand hotel, listening to the "
+#~ "ambitions and disappointments of its passing guests. Now retired, he "
+#~ "brings the same unhurried courtesy to mahjong, along with a walking cane "
+#~ "and an inexhaustible collection of improbable travel stories."
+#~ msgstr ""
+#~ "Масата дзесяцігоддзямі граў на раялі ў раскошным гатэлі, слухаючы пра "
+#~ "надзеі і расчараванні гасцей. На пенсіі ён прынёс за маджонг-стол тую ж "
+#~ "нетаропкую ветлівасць, кій і невычэрпны запас неверагодных гісторый пра "
+#~ "падарожжы."
+
+#~ msgid "Meteor trail"
+#~ msgstr "След метэора"
+
+#~ msgid "Midnight gold"
+#~ msgstr "Паўночнае золата"
+
+#~ msgid ""
+#~ "Midori signed your other saucer before setting off on her bicycle. Years "
+#~ "of taking supper to the theater wore a shortcut into the Near Shore. She "
+#~ "still takes the long way back when Haruka closes early and comes along on "
+#~ "foot."
+#~ msgstr ""
+#~ "Мідоры падпісала для цябе другі сподачак, перш чым ускочыць на ровар. "
+#~ "Столькі гадоў яна вазіла ў тэатр вячэру, што на Блізкім беразе з'явілася "
+#~ "кароткая дарога. А назад яна па-ранейшаму едзе доўгім шляхам, калі Харука "
+#~ "раней зачыняе кавярню і ідзе з ёй пешшу."
+
+#~ msgid "Moonlit tide"
+#~ msgstr "Месяцовы прыліў"
+
+#~ msgid ""
+#~ "Natsumi grew up helping at her family's harbor cafe, where sailors taught "
+#~ "her mahjong while waiting for the tide. She dreams of captaining a "
+#~ "coastal ferry, and keeps a captain's cap as a promise to herself to see "
+#~ "every port on the map."
+#~ msgstr ""
+#~ "Нацумі з дзяцінства дапамагала ў сямейнай кавярні каля гавані, дзе маракі "
+#~ "навучылі яе маджонгу, чакаючы прыліву. Яна марыць стаць капітанам "
+#~ "прыбярэжнага парома і захоўвае капітанскую фуражку як абяцанне сабе "
+#~ "пабываць у кожным порце на карце."
+
+#~ msgid "New character!"
+#~ msgstr "Новы персанаж!"
+
+#~ msgid "No new character"
+#~ msgstr "Новы персанаж не выпаў"
+
+#~ msgid "No new character in this earlier draw."
+#~ msgstr "У гэтай папярэдняй спробе новы персанаж не выпаў."
+
+#~ msgid "Ocean waves"
+#~ msgstr "Марскія хвалі"
+
+#~ msgid "Open login form"
+#~ msgstr "Адкрыць форму ўваходу"
+
+#~ msgid "Other players see your selected riichi stick."
+#~ msgstr "Іншыя гульцы бачаць выбраную вамі палачку рыічы."
+
+#~ msgid "Other players see your selected stick and declaration effects."
+#~ msgstr ""
+#~ "Іншыя гульцы бачаць выбраную вамі палачку рыічы і эфекты абвяшчэнняў."
+
+#~ msgid ""
+#~ "Outscore %1 in an East-only session against them and two Eidolons. No "
+#~ "coins or RP are awarded."
+#~ msgstr ""
+#~ "Набярыце больш ачкоў, чым %1, ва ўсходняй гульні супраць гэтага персанажа "
+#~ "і двух робатаў Eidolon. Манеты і RP не налічваюцца."
+
+#~ msgid "Owned characters"
+#~ msgstr "Адкрытыя персанажы"
+
+#~ msgid "Paste passphrase"
+#~ msgstr "Уставіць кодавую фразу"
+
+#~ msgid "Phoenix wings"
+#~ msgstr "Крылы фенікса"
+
+#~ msgid "Play again"
+#~ msgstr "Паўтарыць"
+
+#~ msgid "Play anonymously"
+#~ msgstr "Гуляць ананімна"
+
+#~ msgid "Prismatic break"
+#~ msgstr "Раскол прызмы"
+
+#~ msgid "Ready check · %1s remaining"
+#~ msgstr "Праверка гатоўнасці · Засталося %1 с"
+
+#~ msgid "Ready in %1s"
+#~ msgstr "Гатоўнасць праз %1 с"
+
+#~ msgid ""
+#~ "Reconnect within 10 minutes after a disconnect. Leaving or timing out "
+#~ "counts as failure and grants 5 gems."
+#~ msgstr ""
+#~ "Пасля адключэння вярніцеся на працягу 10 хвілін. Выхад або заканчэнне "
+#~ "тэрміну лічыцца паражэннем і дае 5 самацветаў."
+
+#~ msgid "Recover ticket request"
+#~ msgstr "Аднавіць запыт білета"
+
+#~ msgid "Refresh"
+#~ msgstr "Абнавіць"
+
+#~ msgid "Registering…"
+#~ msgstr "Рэгістрацыя…"
+
+#~ msgid ""
+#~ "Reika tends the theater's puppets. She wears black lace so the audience "
+#~ "can follow a white paper moth across a dark stage. Back at Little Sparrow "
+#~ "a child once asked for the moth's autograph. Reika spent the evening "
+#~ "carving a stamp small enough for its foot."
+#~ msgstr ""
+#~ "Рэйка даглядае тэатральных лялек. У чорных карунках яе амаль не відаць на "
+#~ "цёмнай сцэне, і гледачы сочаць за белым папяровым матыльком. Неяк у "
+#~ "«Верабейку» дзіця папрасіла ў матылька аўтограф. Увесь вечар Рэйка "
+#~ "выразала пячатку пад яго маленькую лапку."
+
+#~ msgid "Reload characters"
+#~ msgstr "Перазагрузіць персанажаў"
+
+#~ msgid ""
+#~ "Ren repairs radios above the last tram stop. His person is learning the "
+#~ "piano somewhere across the worlds. One rainy night he hears her finally "
+#~ "land a chord she has missed for weeks. Everyone at Little Sparrow hears "
+#~ "him cheer from three streets away."
+#~ msgstr ""
+#~ "Рэн рамантуе радыёпрыёмнікі над канцавым трамвайным прыпынкам. Яго "
+#~ "чалавек недзе па той бок светаў вучыцца граць на піяніна. Адной "
+#~ "дажджлівай ноччу Рэн чуе, як ёй нарэшце ўдаецца акорд, які яна тыднямі "
+#~ "брала няправільна. У «Верабейку», за тры вуліцы адтуль, усе чуюць яго "
+#~ "радасны крык."
+
+#~ msgid "Replay link copied"
+#~ msgstr "Спасылка на паўтор скапіраваная"
+
+#~ msgid "Replay saving…"
+#~ msgstr "Захаванне паўтору…"
+
+#~ msgid "Retry contribution"
+#~ msgstr "Паўтарыць унёсак"
+
+#~ msgid "Riichi effects"
+#~ msgstr "Эфекты рыічы"
+
+#~ msgid "Riichi pool"
+#~ msgstr "Рыічы-дэпазіты"
+
+#~ msgid "Sakura silk"
+#~ msgstr "Шоўк сакуры"
+
+#~ msgid ""
+#~ "Save this code phrase somewhere safe. It is your login and will never be "
+#~ "shown again."
+#~ msgstr ""
+#~ "Захавайце гэтую кодавую фразу ў надзейным месцы. Яна патрэбная для "
+#~ "ўваходу і больш не будзе паказана."
+
+#~ msgid "Seating ready · Confirm you are ready to play"
+#~ msgstr "Рассадка гатовая · Пацвердзіце гатоўнасць да гульні"
+
+#~ msgid "Select a message to read it."
+#~ msgstr "Выберыце паведамленне, каб прачытаць яго."
+
+#~ msgid ""
+#~ "Select several backgrounds to shuffle every 10 seconds while loading. "
+#~ "With none selected, the café is shown."
+#~ msgstr ""
+#~ "Выберыце некалькі фонаў: пры загрузцы яны будуць змяняцца ў выпадковым "
+#~ "парадку кожныя 10 секунд. Калі нічога не выбрана, паказваецца кавярня."
+
+#~ msgid ""
+#~ "Seraphine keeps a thimble under one purple gauntlet. Her person sews "
+#~ "costumes in another world, and either can thread a needle in poor light. "
+#~ "When the awning at Little Sparrow tore in the rain, Seraphine had a "
+#~ "needle handy and just one scrap of gold brocade."
+#~ msgstr ""
+#~ "Пад адной з фіялетавых латных рукавіц Серафіна хавае напарстак. Яе "
+#~ "чалавек шые строі ў іншым свеце, і абедзве могуць усунуць нітку ў іголку "
+#~ "нават у паўзмроку. Калі дождж падраў навес «Верабейкі», у Серафіны "
+#~ "знайшліся іголка і адзін-адзіны шматок залатой парчы."
+
+#~ msgid "Session in progress"
+#~ msgstr "Сесія ідзе"
+
+#~ msgid "Shift"
+#~ msgstr "Рэгістр"
+
+#~ msgid ""
+#~ "Shizuka has cared for an old theater's dolls and lace costumes for more "
+#~ "generations than she cares to count. Her mahjong guests arrive after "
+#~ "sunset, welcomed with dry wit and the occasional glimpse of a fang. Ask "
+#~ "about the covered mirrors, and she will smile and suggest another round."
+#~ msgstr ""
+#~ "Сідзука клапоціцца пра лялек і карункавыя касцюмы старога тэатра ўжо "
+#~ "столькі пакаленняў, што не хоча лічыць. Госці прыходзяць гуляць пасля "
+#~ "заходу; яна сустракае іх сухімі жартамі і часам мільганулым іклом. "
+#~ "Спытайце пра завешаныя люстэркі — яна ўсміхнецца і прапануе яшчэ раздачу."
+
+#~ msgid ""
+#~ "Shizune rings the little bell above the bathhouse when the evening steam "
+#~ "is ready. Sometimes another bell answers from her person's bicycle in a "
+#~ "distant city. She can tell when it needs oiling. Getting an oilcan across "
+#~ "the water is another matter."
+#~ msgstr ""
+#~ "Калі ў лазні гатовая пара, Сідзунэ звоніць у званочак над уваходам. Часам "
+#~ "ёй адказвае з далёкага горада роварны званок яе чалавека. Сідзунэ чуе, "
+#~ "калі яго пара змазаць. Вось бы яшчэ пераправіць праз ваду маслёнку."
+
+#~ msgid "Sign up"
+#~ msgstr "Зарэгістравацца"
+
+#~ msgid "Silver ticket added. You can use it whenever you like."
+#~ msgstr "Срэбны білет дададзены. Выкарыстоўвайце яго ў любы час."
+
+#~ msgid "Space"
+#~ msgstr "Прабел"
+
+#~ msgid "Spend %1 gems"
+#~ msgstr "Выдаткаваць %1 самацветаў"
+
+#~ msgid "Spent gems cannot be refunded or moved to another character."
+#~ msgstr ""
+#~ "Выдаткаваныя самацветы нельга вярнуць або перанесці іншаму персанажу."
+
+#~ msgid "Starfall ripple"
+#~ msgstr "Рабізна зоркападу"
+
+#~ msgid "Table surface"
+#~ msgstr "Пакрыццё стала"
+
+#~ msgid "Table surfaces change only your view of the table."
+#~ msgstr "Паверхні стала змяняюць толькі ваш выгляд стала."
+
+#~ msgid ""
+#~ "Takumi can lay a table on a moving tram without rattling a spoon. His "
+#~ "person waits tables on a sleeper train. At Little Sparrow he is learning "
+#~ "to leave his own place set and sit down while the tea is hot. Masato "
+#~ "saves him the chair by the ducks."
+#~ msgstr ""
+#~ "Такумі можа накрыць стол у трамваі на хаду так, што ніводная лыжка не "
+#~ "звякне. Яго чалавек працуе афіцыянтам у начным цягніку. У «Верабейку» "
+#~ "Такумі вучыцца накрываць і на сябе ды сядаць з усімі, пакуль гарбата "
+#~ "гарачая. Масата займае яму крэсла, з якога відаць качак."
+
+#~ msgid "The challenge ended without an unlock. You received 5 gems."
+#~ msgstr ""
+#~ "Выпрабаванне скончылася без адкрыцця персанажа. Вы атрымалі 5 самацветаў."
+
+#~ msgid "Thunder seal"
+#~ msgstr "Грамавая пячатка"
+
+#~ msgid "Thunder wreath"
+#~ msgstr "Навальнічны вянок"
+
+#~ msgid "Ticket result"
+#~ msgstr "Вынік білета"
+
+#~ msgid "Ticket reward"
+#~ msgstr "Узнагарода за білет"
+
+#~ msgid "Tile backs change only your view of the table."
+#~ msgstr "Кашулі тайлаў змяняюцца толькі ў вашым адлюстраванні стала."
+
+#~ msgid ""
+#~ "Tsukiyo tends the Moon Gate, a shrine whose bells can be heard only after "
+#~ "midnight. When the road between the spirit world and the town grows "
+#~ "quiet, she visits human tables, trading old riddles for stories of the "
+#~ "changing world."
+#~ msgstr ""
+#~ "Цукіё даглядае Месячную браму — свяцілішча, чые званы чутныя толькі пасля "
+#~ "поўначы. Калі дарога паміж светам духаў і горадам сціхае, яна прыходзіць "
+#~ "за людскія сталы, абменьваючы старажытныя загадкі на гісторыі свету, які "
+#~ "змяняецца."
+
+#~ msgid "Unable to complete the ticket request. Retry to recover its result."
+#~ msgstr ""
+#~ "Не ўдалося завяршыць запыт білета. Паўтарыце яго, каб атрымаць вынік."
+
+#~ msgid "Unable to confirm the gem contribution. Retry to recover its result."
+#~ msgstr ""
+#~ "Не ўдалося пацвердзіць унёсак самацветаў. Паўтарыце запыт, каб аднавіць "
+#~ "вынік."
+
+#~ msgid "Unable to copy replay link"
+#~ msgstr "Не ўдалося скапіраваць спасылку на паўтор"
+
+#~ msgid "Unable to load characters. Please try again."
+#~ msgstr "Не ўдалося загрузіць персанажаў. Паспрабуйце зноў."
+
+#~ msgid "Unable to select this character. Please try again."
+#~ msgstr "Не ўдалося выбраць персанажа. Паспрабуйце зноў."
+
+#~ msgid "Unlock outfit · %1 gems"
+#~ msgstr "Адкрыць убранне · %1 самацветаў"
+
+#~ msgid "Use"
+#~ msgstr "Выкарыстоўваць"
+
+#~ msgid "Use gold ticket"
+#~ msgstr "Выкарыстаць залаты білет"
+
+#~ msgid "Use silver ticket"
+#~ msgstr "Выкарыстаць срэбны білет"
+
+#~ msgid "View new character"
+#~ msgstr "Прагледзець новага персанажа"
+
+#~ msgid "Waiting for the next seating"
+#~ msgstr "Чаканне наступнай рассадкі"
+
+#~ msgid ""
+#~ "Welcome to the Near Shore, a town between worlds. The familiars at Little "
+#~ "Sparrow play mahjong for people on the other side."
+#~ msgstr ""
+#~ "Вітаем на Блізкім беразе, у мястэчку паміж светамі. Тут, у «Верабейку», "
+#~ "фамільяры гуляюць у маджонг за людзей па той бок."
+
+#~ msgid "Win effects"
+#~ msgstr "Эфекты перамогі"
+
+#~ msgid "You declined the challenge and received 2 gems."
+#~ msgstr "Вы адмовіліся ад выпрабавання і атрымалі 2 самацветы."
+
+#~ msgid "You have no event lobbies."
+#~ msgstr "У вас няма лобі падзей."
+
+#~ msgid "You received a gem!"
+#~ msgstr "Вы атрымалі самацвет!"
+
+#~ msgid "You received a gem! Collect 20 gems to unlock a new outfit."
+#~ msgstr "Вы атрымалі самацвет! Збярыце 20, каб адкрыць новае ўбранне."
+
+#~ msgid "You received gems!"
+#~ msgstr "Вы атрымалі самацветы!"
+
+#~ msgid "Your character collection is complete. Each ticket now gives a gem."
+#~ msgstr "Ваша калекцыя персанажаў поўная. Кожны білет цяпер дае самацвет."
+
+#~ msgid "Your common-lobby account"
+#~ msgstr "Ваш акаўнт агульнага лобі"
+
+#~ msgid "Your first completed common-lobby game will appear here."
+#~ msgstr "Тут з'явіцца ваша першая завершаная гульня ў агульным лобі."
+
+#~ msgid "Your first completed common-lobby session will appear here."
+#~ msgstr "Тут з'явіцца ваша першая завершаная сесія ў агульным лобі."
+
+#~ msgid ""
+#~ "Yui paints the saucers at Little Sparrow. She practices her tiniest "
+#~ "brushstrokes underneath the counter, where the cats now stretch from end "
+#~ "to end. Someone has been adding a fish ahead of each one. The hotelier "
+#~ "arrives for tea with blue paint on his cuff."
+#~ msgstr ""
+#~ "Юі распісвае сподачкі для «Верабейкі». Найтонкія мазкі яна выпрабоўвае на "
+#~ "ніжнім баку стойкі, дзе ўжо выцягнуўся цэлы шэраг катоў. Хтосьці пачаў "
+#~ "дамалёўваць перад кожным рыбку. А гаспадар гасцініцы прыходзіць на "
+#~ "гарбату з сіняй фарбай на манжэце."
+
+#~ msgid "+%1 wishing crystals"
+#~ msgstr "Крышталі жаданняў: +%1"
+
+#~ msgid "A new acquaintance challenges you!"
+#~ msgstr "Новы знаёмы прапануе згуляць!"
+
+#~ msgid ""
+#~ "After a disconnect, you have 10 minutes to return. Leaving or timing out "
+#~ "forfeits the game and grants 5 wishing crystals."
+#~ msgstr ""
+#~ "Пасля разрыву сувязі ў вас ёсць 10 хвілін, каб вярнуцца. Выхад ці заканчэнне "
+#~ "тэрміну азначаюць паразу і даюць 5 крышталёў жаданняў."
+
+#~ msgid "Challenge lost"
+#~ msgstr "Параза ў выпрабаванні"
+
+#~ msgid "Decline · +2 crystals"
+#~ msgstr "Адмовіцца · +2 крышталі"
+
+#~ msgid "Maybe next time. You received 5 wishing crystals."
+#~ msgstr "Можа, іншым разам. Вы атрымалі 5 крышталяў жаданняў."
+
+#~ msgid ""
+#~ "Outscore %1 in an East-only match with two Eidolons to recruit them. No "
+#~ "coins or RP are awarded."
+#~ msgstr ""
+#~ "Каб прыняць у каманду %1, набярыце больш ачкоў за саперніка ва ўсходняй "
+#~ "гульні з двума робатамі Eidolon. Манеты і RP не налічваюцца."
+
+#~ msgid "Welcome to the team!"
+#~ msgstr "Вітаем у камандзе!"
+
+#~ msgid "You declined the match and received 2 wishing crystals."
+#~ msgstr "Вы адмовіліся ад гульні і атрымалі 2 крышталі жаданняў."
+
+#~ msgid "Your score: %1 · Opponent: %2"
+#~ msgstr "Ваш лік: %1 · Сапернік: %2"
+
+#~ msgid ""
+#~ "Everyone has joined your team. Each ticket you use now turns into 2 wishing "
+#~ "crystals."
+#~ msgstr ""
+#~ "Усе ўжо ў вашай камандзе. Цяпер пры выкарыстанні кожны білет ператвараецца ў "
+#~ "2 крышталі жаданняў."
+
+#~ msgid ""
+#~ "Fold this lucky ticket into a sparrow. It has a %1% chance of bringing a new "
+#~ "acquaintance to your table."
+#~ msgstr ""
+#~ "Складзіце са шчаслівага білета вераб’я. З імавернасцю %1% ён прывядзе за ваш "
+#~ "стол новага знаёмага."
+
+#~ msgid ""
+#~ "Win their challenge and they join your team. Earn 1 wishing crystal for no "
+#~ "reply, 2 for declining or 5 for a loss or tie."
+#~ msgstr ""
+#~ "Перамажыце ў выпрабаванні, і сапернік далучыцца да каманды. Крышталі "
+#~ "жаданняў за запрашэнне без адказу — 1, за адмову — 2, за пройгрыш ці нічыю — "
+#~ "5."
+
+#~ msgid "Send invitation"
+#~ msgstr "Даслаць запрашэнне"
+
+#~ msgid "Your gold lucky ticket is ready."
+#~ msgstr "Залаты шчаслівы білет гатовы."
+
+#~ msgid "Your silver lucky ticket is ready."
+#~ msgstr "Сярэбраны шчаслівы білет гатовы."
+
+#~ msgid ""
+#~ "Your sparrow brought back a wishing crystal. Give a teammate 20 to unlock an "
+#~ "outfit."
+#~ msgstr ""
+#~ "Ваш верабей прынёс крышталь жаданняў. Падарыце ўдзельніку каманды 20 "
+#~ "крышталяў, каб адкрыць убор."
+
+#~ msgid "Your ticket turned into 2 wishing crystals."
+#~ msgstr "Ваш білет ператварыўся ў 2 крышталі жаданняў."
+
+#: app/gui/application/MenuModel.ts
+msgid "Your balance was refilled. You can refill your coins only once a day and only if your balance reaches zero"
+msgstr "Ваш баланс папоўнены. Папоўніць запас манет можна толькі раз на дзень і толькі калі баланс роўны нулю"
+
+#: app/gui/application/MenuModel.ts
+msgid "You have already used your free refill today. Come back tomorrow or try getting coins by playing!"
+msgstr "Сёння вы ўжо скарысталіся бясплатным папаўненнем. Вяртайцеся заўтра або паспрабуйце зарабіць манеты ў гульні!"
+
+#: src/menu.rs
+msgid "New acquaintance!"
+msgstr "Новае знаёмства!"
+
+#~ msgid "Give a crystal"
+#~ msgstr "Даць крышталь"
+
+#: src/menu.rs
+msgid "Offer a present"
+msgstr "Паднесці падарунак"
+
+#: src/ui.rs
+msgid "Sounds & music"
+msgstr "Гукі і музыка"
+
+#: src/ui.rs
+msgid "Skip & tsumogiri"
+msgstr "Пропуск і цумогіры"
+
+#: src/ui.rs
+msgid "Other"
+msgstr "Іншае"
+
+#: app/i18n/matchmaking.ts:21
+msgid "Matchmaking in progress"
+msgstr "Ідзе пошук гульні"
+
+#: app/i18n/matchmaking.ts:22
+msgid "Matchmaking will be cancelled if you leave the lobby, do you want to continue?"
+msgstr "Калі вы пакінеце лобі, пошук гульні будзе скасаваны. Працягнуць?"
+
+#: app/i18n/matchmaking.ts:23
+msgid "Stay in lobby"
+msgstr "Застацца ў лобі"
+
+#: app/i18n/matchmaking.ts:24
+msgid "Leave lobby"
+msgstr "Пакінуць лобі"
+
+#: app/pwaInstall.ts
+msgid "Install application"
+msgstr "Усталяваць праграму"
+
+#: app/pwaInstall.ts
+msgid "Open your browser’s Share or main menu, then choose “Add to Home Screen” or “Install app”."
+msgstr "Адкрыйце меню «Падзяліцца» або галоўнае меню браўзера і выберыце «На галоўны экран» або «Усталяваць праграму»."

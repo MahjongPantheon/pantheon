@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "lib": ["es2022"],
+    "target": "ES2022",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "outDir": "dist",
+    "rootDir": "..",
+    "sourceMap": true,
+    "skipLibCheck": true,
+    "types": ["node", "vitest/globals"],
+    "esModuleInterop": true
+  },
+  "include": ["app", "server.ts", "worker.ts", "types"],
+  "exclude": []
+}

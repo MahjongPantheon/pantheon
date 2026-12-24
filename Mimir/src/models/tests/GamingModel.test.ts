@@ -1,3 +1,20 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import { init } from '../../tests/initOrm.js';
 import { createWorkerRepository } from '../../tests/workerRepository.js';
 import { gamingFixture } from '../../tests/gamingFixture.js';
@@ -24,6 +41,7 @@ const model = Model.getModel(repo, GamingModel);
 const internal = vi.spyOn(repo.meta, 'isInternalQuery', 'get');
 const claim = vi.spyOn(repo.frey, 'ClaimGamingAccounts');
 const coins = vi.spyOn(repo.frey, 'RecordGamingCoins');
+const reward = vi.spyOn(repo.frey, 'CreditGamingAchievement');
 const payload = (id = 'gaming-test'): RecordOnlineSessionPayload => {
   const game = gamingFixture(id);
   return {
@@ -42,6 +60,18 @@ beforeAll(async () => {
 });
 beforeEach(async () => {
   internal.mockReturnValue(true);
+  reward.mockReset().mockResolvedValue({
+    claimedAt: '2026-12-21T12:00:00.000Z',
+    account: {
+      rating: { personId: 2, rank: 'NOVICE', rating: 0 },
+      coins: 5000,
+      silverTickets: 0,
+      goldTickets: 0,
+      welcomeCompleted: false,
+      nextCoinRefillAt: 0,
+      canRefillCoins: false,
+    },
+  });
   claim.mockReset().mockImplementation(async ({ personIds }) => ({
     ratings: personIds.map((personId) => ({ personId, rating: 432.125, rank: 'ROOKIE' })),
     legacyChanges: [],
@@ -63,6 +93,66 @@ beforeEach(async () => {
   await repo.em.nativeDelete(GamingSessionEntity, {});
   await repo.em.nativeDelete(GamingPlayerEntity, {});
   repo.em.clear();
+});
+
+it('only claims an achievement unlocked by the authenticated player', async () => {
+  await expect(model.claimAchievement({ achievementId: 'played-1' })).rejects.toMatchObject({
+    code: 'permission_denied',
+  });
+  const earned = new GamingAchievementEntity();
+  earned.playerId = 2;
+  earned.achievementId = 'played-1';
+  earned.unlockedAt = new Date('2026-12-20T12:00:00Z');
+  repo.em.persist(earned);
+  await repo.em.flush();
+  await expect(model.claimAchievement({ achievementId: 'played-10' })).rejects.toMatchObject({
+    code: 'permission_denied',
+  });
+  internal.mockReturnValue(false);
+  const auth = vi.spyOn(repo.frey, 'QuickAuthorize').mockResolvedValueOnce({ authSuccess: false });
+  await expect(model.claimAchievement({ achievementId: 'played-1' })).rejects.toMatchObject({
+    code: 'unauthenticated',
+  });
+  auth.mockRestore();
+  expect(reward).not.toHaveBeenCalled();
+  internal.mockReturnValue(true);
+  const result = await model.claimAchievement({ achievementId: 'played-1' });
+  expect(reward).toHaveBeenCalledWith({ personId: 2, achievementId: 'played-1' });
+  expect(result.account).toMatchObject({
+    coins: 5000,
+    rating: { personId: 2, rank: 'ROOKIE', rating: 432.125 },
+  });
+  expect(result.profile.achievements.find((item) => item.id === 'played-1')).toMatchObject({
+    claimedAt: '2026-12-21T12:00:00.000Z',
+  });
+  repo.em.clear();
+  expect(
+    (await model.profile()).achievements.find((item) => item.id === 'played-1')?.claimedAt
+  ).toBe('2026-12-21T12:00:00.000Z');
+  expect(await model.claimAchievement({ achievementId: 'played-1' })).toEqual(result);
+});
+
+it('recovers a wallet payout whose response was lost without marking a failed claim complete', async () => {
+  await model.ratings({ personIds: [2] });
+  const earned = new GamingAchievementEntity();
+  earned.playerId = 2;
+  earned.achievementId = 'played-1';
+  earned.unlockedAt = new Date();
+  repo.em.persist(earned);
+  await repo.em.flush();
+  reward.mockRejectedValueOnce(new Error('Response lost after wallet commit'));
+  await expect(model.claimAchievement({ achievementId: 'played-1' })).rejects.toThrow(
+    'Response lost'
+  );
+  repo.em.clear();
+  expect(
+    (await model.profile()).achievements.find((item) => item.id === 'played-1')?.claimedAt
+  ).toBeUndefined();
+  const result = await model.claimAchievement({ achievementId: 'played-1' });
+  expect(result.account.coins).toBe(5000);
+  expect(result.profile.achievements.find((item) => item.id === 'played-1')?.claimedAt).toBe(
+    '2026-12-21T12:00:00.000Z'
+  );
 });
 afterAll(async () => {
   await repo.destroy();

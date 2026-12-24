@@ -1,0 +1,132 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+import { TranslationController, TranslationProvider } from 'i18n-dialect';
+import type { IStorage } from '../../Common/storage';
+import { storage } from './storage';
+import ru from './i18n/ru.json';
+import be from './i18n/be.json';
+import de from './i18n/de.json';
+import ko from './i18n/ko.json';
+import jp from './i18n/jp.json';
+import cn from './i18n/cn.json';
+import ema from './i18n/ema.json';
+
+export const supportedLanguages = ['en', 'ru', 'de', 'ko', 'jp', 'cn', 'ema', 'be'] as const;
+export type Language = (typeof supportedLanguages)[number];
+const catalogs = { ru, be, de, ko, jp, cn, ema };
+export const localeTags: Record<Language, string> = {
+  en: 'en',
+  ru: 'ru',
+  de: 'de',
+  ko: 'ko',
+  jp: 'ja',
+  cn: 'zh-CN',
+  ema: 'en-150',
+  be: 'be',
+};
+export const isLanguage = (value: unknown): value is Language =>
+  supportedLanguages.some((language) => language === value);
+
+export class I18nService {
+  private readonly controller: TranslationController;
+  private readonly provider: TranslationProvider;
+  private readonly listeners = new Set<() => void>();
+  language: Language = 'en';
+
+  constructor(
+    private readonly credentials: Pick<IStorage, 'getLang' | 'setLang' | 'deleteLang'>,
+    private readonly browserLanguages: readonly string[] = navigator.languages
+  ) {
+    this.controller = new TranslationController(
+      (name, ready) => {
+        const catalog =
+          !isLanguage(name) || name === 'en'
+            ? {
+                meta: { language: 'en', pluralForms: 'nplurals=2; plural=(n != 1);' },
+                items: [],
+              }
+            : catalogs[name];
+        ready(name, JSON.stringify(catalog));
+      },
+      (message, substitutions) => console.error('Failed i18n substitution', message, substitutions),
+      (factor) => (factor === 1 ? 0 : 1)
+    );
+    this.provider = new TranslationProvider(this.controller);
+    this.sync();
+  }
+
+  private preferred(): Language {
+    const saved = this.credentials.getLang();
+    if (isLanguage(saved)) return saved;
+    if (saved) this.credentials.deleteLang();
+    for (const language of this.browserLanguages) {
+      const base = language.toLowerCase().split('-')[0];
+      const candidate = base === 'ja' ? 'jp' : base === 'zh' ? 'cn' : base;
+      if (isLanguage(candidate)) return candidate;
+    }
+    return 'en';
+  }
+
+  sync() {
+    this.activate(this.preferred());
+  }
+  select(language: Language) {
+    if (!isLanguage(language)) return;
+    this.credentials.setLang(language);
+    this.activate(language);
+  }
+  private activate(language: Language) {
+    const changed = language !== this.language;
+    this.controller.setLocale(
+      language,
+      () => {
+        this.language = language;
+        if (changed)
+          for (const listener of [...this.listeners]) if (this.listeners.has(listener)) listener();
+      },
+      (error) => {
+        console.error('Unable to load language', language, error);
+        // A failed switch otherwise leaves the previous language's dictionary active.
+        if (language !== 'en') this.activate('en');
+      }
+    );
+  }
+  subscribe(listener: () => void) {
+    this.listeners.add(listener);
+    return () => {
+      this.listeners.delete(listener);
+    };
+  }
+  get locale() {
+    return localeTags[this.language];
+  }
+  get translate() {
+    return this.provider._t;
+  }
+  get _t() {
+    return this.provider._t;
+  }
+  get _nt() {
+    return this.provider._nt;
+  }
+  get _gg() {
+    return this.provider._gg;
+  }
+}
+
+export const i18n = new I18nService(storage);

@@ -1,3 +1,20 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import { randomUUID } from 'node:crypto';
 import type { Context } from '../context';
 import { createDbConstructor } from '../database/db';
@@ -54,16 +71,17 @@ describe('Persistent character tickets and selection', () => {
     await db.destroy();
   });
 
-  it('grants exactly female1 and female2, selects female1, and exposes all 18 human characters', async () => {
+  it('starts with the first two characters, selects the first and lists all 18 IDs', async () => {
     const initial = await getOnlineCharacters(context());
     expect(initial.ownedCharacterIds).toEqual(['female1', 'female2']);
+    expect(initial.characters.slice(0, 2)).toEqual([{ id: 'female1' }, { id: 'female2' }]);
     expect(initial.selectedCharacterId).toBe('female1');
     expect(initial.characters).toHaveLength(18);
     expect(new Set(initial.characters.map((item) => item.id)).size).toBe(18);
     expect(initial.characters.some((item) => item.id === 'charbot')).toBe(false);
     expect(initial.ticketOffers).toEqual([
-      { type: 'SILVER', price: 5000, successPercent: 15 },
-      { type: 'GOLD', price: 7500, successPercent: 25 },
+      { type: 'SILVER', price: 12000, successPercent: 15 },
+      { type: 'GOLD', price: 18000, successPercent: 25 },
     ]);
     expect(await getPlayerCharacters(context(), { personIds: [credentials.personId] })).toEqual({
       players: [
@@ -84,13 +102,13 @@ describe('Persistent character tickets and selection', () => {
   });
 
   it('charges the exact price, keeps separate counters, and deduplicates concurrent purchase retries', async () => {
-    await setBalance(12500);
+    await setBalance(30000);
     const silver = request();
     const result = await Promise.all([
       transactOnlineTicket(context(), silver, 'buy'),
       transactOnlineTicket(context(), silver, 'buy'),
     ]);
-    expect(result[0].account).toMatchObject({ coins: 7500, silverTickets: 1, goldTickets: 0 });
+    expect(result[0].account).toMatchObject({ coins: 18000, silverTickets: 1, goldTickets: 0 });
     expect(result[1]).toEqual(result[0]);
     const gold = await transactOnlineTicket(context(), request('GOLD'), 'buy');
     expect(gold.account).toMatchObject({ coins: 0, silverTickets: 1, goldTickets: 1 });
@@ -197,7 +215,7 @@ describe('Persistent character tickets and selection', () => {
   });
 
   it('serializes purchases against refills without overwriting coins or tickets', async () => {
-    await setBalance(5000);
+    await setBalance(12000);
     const result = await Promise.allSettled([
       transactOnlineTicket(context(), request(), 'buy'),
       refillOnlineCoins(context()),
@@ -406,7 +424,7 @@ describe('Persistent character tickets and selection', () => {
     }
   });
 
-  it('allows buying tickets and guarantees a gem when the collection is complete', async () => {
+  it('converts each silver or gold ticket into two gems exactly once with a full team', async () => {
     await setBalance(20000, 1, 1);
     await db
       .updateTable('online_rating')
@@ -417,14 +435,22 @@ describe('Persistent character tickets and selection', () => {
     const random = vi.fn(() => {
       throw new Error('No missing characters to roll');
     });
-    const result = await transactOnlineTicket(context(), request(), 'spend', random);
+    const silver = request();
+    const result = await transactOnlineTicket(context(), silver, 'spend', random);
+    expect(result.awardedGems).toBe(2);
+    expect(result.collection.gems).toBe(2);
+    expect(result.characterChallenge).toBeUndefined();
+    const gold = await transactOnlineTicket(context(), request('GOLD'), 'spend', random);
+    expect(gold.awardedGems).toBe(2);
+    expect(gold.collection.gems).toBe(4);
+    const retry = await transactOnlineTicket(context(), silver, 'spend', random);
+    expect(retry.awardedGems).toBe(2);
+    expect(retry.collection.gems).toBe(4);
     expect(random).not.toHaveBeenCalled();
-    expect(result.awardedGems).toBe(1);
-    expect(result.collection.gems).toBe(1);
     expect(await getOnlineAccount(context())).toMatchObject({
-      coins: 15000,
+      coins: 8000,
       silverTickets: 1,
-      goldTickets: 1,
+      goldTickets: 0,
     });
   });
 
@@ -481,7 +507,7 @@ describe('Persistent character tickets and selection', () => {
       getPlayerCharacters(context(), { personIds: Array.from({ length: 251 }, (_, i) => i + 1) })
     ).rejects.toBeInstanceOf(DataMalformedError);
     expect(await getPlayerCharacters(context(), { personIds: [] })).toEqual({ players: [] });
-    await setBalance(5000);
+    await setBalance(12000);
     const buy = request();
     expect((await client.BuyOnlineTicket(buy, { headers })).account.coins).toBe(0);
     await expect(client.SpendOnlineTicket(buy, { headers })).rejects.toMatchObject({

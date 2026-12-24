@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="edge">
+      <stop stop-color="#AC4A19"/>
+      <stop offset=".18" stop-color="#F59525"/>
+      <stop offset=".32" stop-color="#FFF391"/>
+      <stop offset=".49" stop-color="#FFB62E"/>
+      <stop offset=".75" stop-color="#BB4817"/>
+      <stop offset=".91" stop-color="#FFAC34"/>
+      <stop offset="1" stop-color="#FFF09E"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="20%" y1="0%" x2="75%" y2="100%">
+      <stop stop-color="#FFFBDC"/>
+      <stop offset=".17" stop-color="#FFDC5A"/>
+      <stop offset=".39" stop-color="#FFAE1F"/>
+      <stop offset=".59" stop-color="#FFF6A3"/>
+      <stop offset=".8" stop-color="#FFCB3D"/>
+      <stop offset="1" stop-color="#E97C16"/>
+    </linearGradient>
+    <radialGradient id="field" cx=".49" cy=".87" r=".9">
+      <stop stop-color="#FFDA50"/>
+      <stop offset=".62" stop-color="#F99518"/>
+      <stop offset="1" stop-color="#B84F18"/>
+    </radialGradient>
+    <path id="star" d="M0-29 9-9 29 0 9 9 0 29-9 9-29 0-9-9Z"/>
+  </defs>
+  <g transform="rotate(-27 48 48)" stroke-linejoin="round">
+    <path d="M4 42V54a44 36 0 0 0 88 0V42Z" fill="url(#edge)" stroke="#82391D" stroke-width="2.5"/>
+    <path d="M6 48v15m4-8v15m6-9v16m7-11v16m9-12v16m10-14v16m11-16v16m10-18v16m9-20v17m8-22v16m6-21v15m4-23v16"
+      fill="none" stroke="#923C17" stroke-opacity=".65" stroke-width="2.5"/>
+    <ellipse cx="48" cy="42" rx="44" ry="36" fill="url(#rim)" stroke="#FFF2A5" stroke-width="2.5"/>
+    <ellipse cx="48" cy="43" rx="36" ry="29" fill="url(#field)" stroke="#FFF6A9" stroke-width="2"/>
+    <path d="M12 43a36 29 0 0 1 72 0C77 10 20 9 12 43" fill="#9E4014"/>
+    <g transform="translate(48 42) scale(1 .81) rotate(12)">
+      <use href="#star" y="3" fill="#A14017" stroke="#A14017" stroke-width="4"/>
+      <use href="#star" fill="#FFF6A2" stroke="#B55810" stroke-width="2"/>
+      <path d="M0 0V-29L9-9 29 0ZM0 0V29L-9 9-29 0Z" fill="#FFCD33"/>
+      <path d="M0 0H29L9 9 0 29Z" fill="#EE8613"/>
+      <path d="M0 0-9-9 0-29Z" fill="#FFFFEC"/>
+      <use href="#star" fill="none" stroke="#FFF6AE" stroke-width="1.7"/>
+    </g>
+    <path d="M10 25Q24 1 63 9Q29 8 10 25" fill="#FFFFEE"/>
+  </g>
+  <path d="M22 18Q23 29 32 30Q23 31 22 42Q21 31 12 30Q21 29 22 18" fill="white"/>
+</svg>

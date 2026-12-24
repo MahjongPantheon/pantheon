@@ -13,20 +13,34 @@ The production environment template contains:
 VITE_ENABLE_PANTHEON_ADDON=false
 ```
 
-Keep this value in `Env/.env.production` until the add-on is deployed. Only the exact
-string `true` enables the new interface. Missing, empty and false values keep it off;
+Keep this value in `Env/.env.production` until the public controls should appear.
+Only the exact string `true` enables the new interface. Missing, empty and false values keep it off;
 the code defaults to off independently of the environment template.
 
 When disabled, Forseti retains its existing event choices, online-event form,
 navigation and profile layout. Pantheon nicknames, new event types, game settings,
-bot controls, embedded authentication and account-completion routes are hidden.
+bot controls and links to the new standalone pages are hidden.
 Sigrun retains its existing event icons, navigation and rules views. Hidden profile
 fields are omitted from updates rather than cleared.
+
+Direct routes needed by the separately deployed game remain available with either
+flag value: embedded login and nickname editing, code-account completion and its
+confirmation link, and the superadmin message composer. They add no navigation
+links to the legacy interfaces. Existing authentication, referrer/nonce checks and
+backend permissions still apply. This lets Skadi sign users in before the public
+interfaces advertise the add-on.
 
 When enabled, the supported online-game controls become available. Backend
 permissions and authentication still apply; this is a presentation flag, not an
 authorization mechanism. The new backend API contracts remain available with either
 flag value so the optional services can be deployed separately.
+
+Mimir also uses this flag to enable tournament-change notifications to Njord,
+including recovery after startup. With it off in Mimir, common-lobby and practice
+play remain available, but committed tournament edits do not trigger discovery
+refreshes in a running Njord. Testing live tournament management requires enabling
+the flag in Mimir's own environment. The frontend services can keep their flag off
+while these backend notifications are enabled.
 
 ## Configuration delivery
 

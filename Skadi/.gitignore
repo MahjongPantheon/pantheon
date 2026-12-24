@@ -1,0 +1,8 @@
+/target/
+/pkg/
+/dist/
+/node_modules/
+/.vite/
+/test-results/
+
+/generated/

@@ -37,6 +37,7 @@ service Mimir {
   // Common-lobby gaming data is independent of event records and event ratings.
   rpc GetGamingRatings(GetOnlineRatingsPayload) returns (GetOnlineRatingsResponse);
   rpc GetGamingProfile(OnlineAccountPayload) returns (GamingProfile);
+  rpc ClaimGamingAchievement(ClaimGamingAchievementPayload) returns (ClaimGamingAchievementResponse);
   rpc RecordGamingSession(RecordOnlineSessionPayload) returns (RecordOnlineSessionResponse);
   rpc GetPantheonEventConfig(PantheonEventConfigPayload)
       returns (PantheonEventConfigResponse);
@@ -136,6 +137,12 @@ message GamingAchievement {
   int32 progress = 4;
   int32 target = 5;
   optional string unlocked_at = 6;
+  optional string claimed_at = 7;
+}
+message ClaimGamingAchievementPayload { string achievement_id = 1; }
+message ClaimGamingAchievementResponse {
+  GamingProfile profile = 1;
+  OnlineAccount account = 2;
 }
 message GamingProfile {
   OnlineRating rating = 1;

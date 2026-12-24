@@ -14,6 +14,7 @@
 **/test-results
 **/playwright-report
 **/blob-report
+**/benchmark.local
 **/*.log
 **/*.tsbuildinfo
 **/.env*
@@ -21,4 +22,8 @@ Env
 *-dist
 Hermod/opendkim_keys
 Database/export*
+data/replays
 **/.well-known
+
+**/target
+**/pkg

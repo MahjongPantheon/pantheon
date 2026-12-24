@@ -1,3 +1,20 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import type { ColumnType, JSONColumnType } from 'kysely';
 import type { OnlineRank, OnlineRatingChange } from 'tsclients/proto/frey.pb';
 
@@ -88,6 +105,28 @@ export interface Registrant {
 export type RowRegistrant = Omit<Registrant, 'id'>;
 
 export interface Database {
+  online_achievement_reward: {
+    person_id: number;
+    achievement_id: string;
+    claimed_at: Generated<Date>;
+  };
+  online_message: {
+    id: Generated<number>;
+    request_id: string;
+    sender_id: number | null;
+    subject: string;
+    body: string;
+    sent_at: Generated<Date>;
+    expires_at: Date | null;
+    resources: JSONColumnType<import('tsclients/proto/frey.pb').OnlineMessageResources>;
+    recipient_count: Generated<number>;
+  };
+  online_message_recipient: {
+    message_id: number;
+    person_id: number;
+    read: Generated<boolean>;
+    claimed: Generated<boolean>;
+  };
   online_character_challenge: {
     id: string;
     person_id: number;
@@ -113,6 +152,7 @@ export interface Database {
   };
   tournament_bot: { slot: number; person_id: number };
   online_rating: {
+    welcome_completed: Generated<boolean>;
     gaming_claimed: Generated<boolean>;
     person_id: number;
     points: number;

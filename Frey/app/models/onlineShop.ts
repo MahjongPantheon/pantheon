@@ -1,19 +1,66 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import type { Selectable } from 'kysely';
 import type {
   BuyOnlineShopItemPayload,
   OnlineShopCollection,
   SelectOnlineShopItemsPayload,
 } from 'tsclients/proto/frey.pb';
-import { defaultShopItems, shopItems, shopKinds, type ShopKind } from '../../../Common/shop';
+import {
+  backgroundCharacters,
+  defaultShopItems,
+  initialBackgroundIds,
+  shopItems,
+  shopKinds,
+  type BackgroundId,
+  type ShopKind,
+} from '../../../Common/shop';
 import type { Context } from '../context';
-import type { Database } from '../database/schema';
+import type { Database } from '../database/db';
+import type { Database as Schema } from '../database/schema';
 import { ActionNotAllowedError, DataMalformedError } from '../helpers/errors';
 import { ensureOnlineAccount } from './onlineCoins';
 import { onlineMagicToolOffers } from './onlineCharacterCatalog';
 
-function collection(row: Selectable<Database['online_rating']>): OnlineShopCollection {
+type Account = Selectable<Schema['online_rating']>;
+
+async function availableShopItems(db: Database, row: Account) {
+  const wins = await db
+    .selectFrom('online_character_challenge')
+    .select('character_id')
+    .distinct()
+    .where('person_id', '=', row.person_id)
+    .where('status', '=', 'WON')
+    .execute();
+  const achievedCharacters = new Set(wins.map((win) => win.character_id));
+  return shopItems.filter((item) => {
+    if (item.kind !== 'background' || row.owned_shop_items.includes(item.id)) return true;
+    const id = item.id.slice('background:'.length) as BackgroundId;
+    return (
+      initialBackgroundIds.includes(id) ||
+      backgroundCharacters[id].some((character) => achievedCharacters.has(character))
+    );
+  });
+}
+
+function collection(row: Account, items: typeof shopItems): OnlineShopCollection {
   return {
-    items: shopItems,
+    items,
     ownedItemIds: [...defaultShopItems, ...row.owned_shop_items],
     // Older accounts predate the tile-back category and use its free default.
     selectedItemIds: row.selected_shop_items.some((id) => id.startsWith('back:'))
@@ -26,13 +73,12 @@ function collection(row: Selectable<Database['online_rating']>): OnlineShopColle
 
 export async function getOnlineShop(context: Context): Promise<OnlineShopCollection> {
   const personId = await ensureOnlineAccount(context);
-  return collection(
-    await context.db
-      .selectFrom('online_rating')
-      .selectAll()
-      .where('person_id', '=', personId)
-      .executeTakeFirstOrThrow()
-  );
+  const row = await context.db
+    .selectFrom('online_rating')
+    .selectAll()
+    .where('person_id', '=', personId)
+    .executeTakeFirstOrThrow();
+  return collection(row, await availableShopItems(context.db, row));
 }
 
 /** The wallet row lock also serializes purchases with outfit funding and rewards. */
@@ -50,8 +96,13 @@ export async function buyOnlineShopItem(
       .where('person_id', '=', personId)
       .forUpdate()
       .executeTakeFirstOrThrow();
+    const items = await availableShopItems(db, row);
     if (defaultShopItems.includes(item.id) || row.owned_shop_items.includes(item.id))
-      return collection(row);
+      return collection(row, items);
+    if (!items.some((available) => available.id === item.id))
+      throw new ActionNotAllowedError(
+        'Win a challenge with a character from this background first'
+      );
     if (row.gems < item.price) throw new ActionNotAllowedError('Not enough gems for this item');
     return collection(
       await db
@@ -62,7 +113,8 @@ export async function buyOnlineShopItem(
         })
         .where('person_id', '=', personId)
         .returningAll()
-        .executeTakeFirstOrThrow()
+        .executeTakeFirstOrThrow(),
+      items
     );
   });
 }
@@ -100,7 +152,8 @@ export async function selectOnlineShopItems(
         })
         .where('person_id', '=', personId)
         .returningAll()
-        .executeTakeFirstOrThrow()
+        .executeTakeFirstOrThrow(),
+      await availableShopItems(db, row)
     );
   });
 }

@@ -1,0 +1,6 @@
+=== ASSETS LICENSING ===
+
+- All 3D models were prepared by Pantheon developers using Blender software and are distrubuted under GPL v3 license.
+- Tile art taken from https://github.com/WarL0ckNet/tile-art
+- Characters are drawn by DALL-E 3 and refined by Pantheon Developers.
+- Font used in project is free open source Alice font (https://github.com/cyrealtype/Alice)

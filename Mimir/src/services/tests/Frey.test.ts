@@ -1,3 +1,20 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import { vi } from 'vitest';
 import * as Pb from 'tsclients/proto/frey.pb.js';
 import * as Atoms from 'tsclients/proto/atoms.pb.js';
@@ -297,6 +314,30 @@ describe('Frey transport', () => {
     config
   );
   afterEach(() => vi.restoreAllMocks());
+
+  it('credits achievement rewards through the internal authenticated contract', async () => {
+    const payload = { personId: 12, achievementId: 'played-1' };
+    const result = Pb.CreditGamingAchievementResponse.initialize({
+      claimedAt: '2026-12-21T12:00:00Z',
+    });
+    const transport = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValue(
+        new Response(Uint8Array.from(Pb.CreditGamingAchievementResponse.encode(result)).buffer)
+      );
+    await expect(new FreyService(config, meta).CreditGamingAchievement(payload)).resolves.toEqual(
+      result
+    );
+    const [url, options] = transport.mock.calls[0];
+    expect(url).toBe(`${config.freyUrl}/v2/common.Frey/CreditGamingAchievement`);
+    expect(
+      Pb.CreditGamingAchievementPayload.decode(new Uint8Array(options?.body as Uint8Array))
+    ).toEqual(payload);
+    expect(new Headers(options?.headers).get('X-Internal-Query-Secret')).toBe(
+      config.internalQuerySecret
+    );
+    expect(new Headers(options?.headers).get('X-Auth-Token')).toBeNull();
+  });
 
   it.each(requests)(
     'sends $name to its Twirp endpoint with authentication and protobuf data',

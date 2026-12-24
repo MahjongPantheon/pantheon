@@ -1,4 +1,29 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import { getOnlineShop, buyOnlineShopItem, selectOnlineShopItems } from './models/onlineShop';
+import {
+  getOnlineMessages,
+  getOnlineUnreadCount,
+  openOnlineMessage,
+  claimOnlineMessage,
+  sendOnlineMessage,
+  getSentOnlineMessages,
+} from './models/onlineMessages';
 import { GenericSuccessResponse } from 'tsclients/proto/atoms.pb';
 import {
   AccessAddRuleForPersonPayload,
@@ -81,12 +106,14 @@ import {
   getPersonalInfo,
   setNotificationsSettings,
   updatePersonalInfo,
+  updateOnlineNickname,
 } from './models/persons';
 import { wrapError } from './helpers/errors';
 import { e2eCreateAccounts, e2eRegisterPlayers, e2eUnregisterPlayers } from './models/e2e';
 import { getOnlineRatings, recordOnlineSession } from './models/onlineRatings';
 import { claimGamingAccounts } from './models/gamingMigration';
-import { getOnlineAccount, refillOnlineCoins } from './models/onlineCoins';
+import { creditGamingAchievement } from './models/achievementRewards';
+import { completeOnlineWelcome, getOnlineAccount, refillOnlineCoins } from './models/onlineCoins';
 import {
   getOnlineCharacters,
   getPlayerCharacters,
@@ -112,6 +139,16 @@ import {
 } from './models/onlineChallenges';
 
 export const freyClient: Frey<Context> = {
+  UpdateOnlineNickname: (payload, context) =>
+    wrapError(updateOnlineNickname(context.db, context.redisClient, payload, context)),
+  CreditGamingAchievement: (payload, context) =>
+    wrapError(creditGamingAchievement(context, payload)),
+  GetOnlineMessages: (payload, context) => wrapError(getOnlineMessages(context, payload)),
+  GetOnlineUnreadCount: (_payload, context) => wrapError(getOnlineUnreadCount(context)),
+  OpenOnlineMessage: (payload, context) => wrapError(openOnlineMessage(context, payload)),
+  ClaimOnlineMessage: (payload, context) => wrapError(claimOnlineMessage(context, payload)),
+  SendOnlineMessage: (payload, context) => wrapError(sendOnlineMessage(context, payload)),
+  GetSentOnlineMessages: (payload, context) => wrapError(getSentOnlineMessages(context, payload)),
   DeclineOnlineCharacterChallenge(payload, context) {
     return wrapError(declineOnlineChallenge(context, payload));
   },
@@ -177,6 +214,9 @@ export const freyClient: Frey<Context> = {
   },
   GetOnlineAccount(_payload, context) {
     return wrapError(getOnlineAccount(context));
+  },
+  CompleteOnlineWelcome(_payload, context) {
+    return wrapError(completeOnlineWelcome(context));
   },
   RefillOnlineCoins(_payload, context) {
     return wrapError(refillOnlineCoins(context));

@@ -1,0 +1,192 @@
+{
+  "description": "Visible face centers, excluding hair, ears, hats and other accessories; source pixels: center X, center Y, square crop side.",
+  "output_size": 200,
+  "background": "Preserved transparency with transparent padding outside the source.",
+  "faces": {
+    "female1": [
+      386,
+      216,
+      300
+    ],
+    "female2": [
+      438,
+      196,
+      290
+    ],
+    "female3": [
+      398,
+      239,
+      300
+    ],
+    "female4": [
+      498,
+      264,
+      280
+    ],
+    "female5": [
+      375,
+      177,
+      230
+    ],
+    "female6": [
+      212,
+      292,
+      260
+    ],
+    "female7": [
+      584,
+      161,
+      280
+    ],
+    "female8": [
+      299,
+      250,
+      300
+    ],
+    "female9": [
+      383,
+      225,
+      300
+    ],
+    "female10": [
+      354,
+      233,
+      290
+    ],
+    "female11": [
+      363,
+      234,
+      230
+    ],
+    "female12": [
+      496,
+      230,
+      296
+    ],
+    "female13": [
+      403,
+      224,
+      284
+    ],
+    "female14": [
+      312,
+      221,
+      270
+    ],
+    "male1": [
+      298,
+      254,
+      300
+    ],
+    "male2": [
+      340,
+      207,
+      300
+    ],
+    "male3": [
+      380,
+      300,
+      290
+    ],
+    "male4": [
+      223,
+      214,
+      300
+    ],
+    "charbot": [
+      330,
+      234,
+      300
+    ],
+    "female1_bond": [
+      498,
+      224,
+      280
+    ],
+    "female2_bond": [
+      468,
+      230,
+      270
+    ],
+    "female3_bond": [
+      323,
+      241,
+      270
+    ],
+    "female4_bond": [
+      518,
+      192,
+      270
+    ],
+    "female5_bond": [
+      379,
+      247,
+      240
+    ],
+    "female6_bond": [
+      227,
+      138,
+      230
+    ],
+    "female7_bond": [
+      429,
+      234,
+      270
+    ],
+    "female8_bond": [
+      224,
+      221,
+      270
+    ],
+    "female9_bond": [
+      369,
+      199,
+      270
+    ],
+    "female10_bond": [
+      281,
+      144,
+      230
+    ],
+    "female11_bond": [
+      201,
+      170,
+      230
+    ],
+    "female12_bond": [
+      463,
+      278,
+      250
+    ],
+    "female13_bond": [
+      428,
+      320,
+      318
+    ],
+    "female14_bond": [
+      346,
+      248,
+      240
+    ],
+    "male1_bond": [
+      348,
+      259,
+      300
+    ],
+    "male2_bond": [
+      376,
+      194,
+      280
+    ],
+    "male3_bond": [
+      510,
+      163,
+      260
+    ],
+    "male4_bond": [
+      578,
+      151,
+      270
+    ]
+  }
+}

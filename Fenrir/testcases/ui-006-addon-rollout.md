@@ -1,6 +1,7 @@
 # UI-006: Optional online-game rollout
 
-An ordinary administrator signs in using Frey and Forseti. With no opt-in, their
+An ordinary administrator signs in using Frey and Forseti. The fixture explicitly
+disables the initial opt-in, including on opted-in development stacks. Their
 profile has no Pantheon nickname field and event creation offers exactly the
 existing local, online and tournament choices. A late public runtime configuration
 enables the additional game/tournament choices and their rules controls without

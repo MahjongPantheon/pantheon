@@ -1,14 +1,25 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import { onlineCharacters } from './onlineCharacterCatalog';
 
-it('provides unique familiar names and complete stories for all 18 portrait IDs', () => {
-  expect(onlineCharacters.map((character) => character.id)).toEqual([
-    ...Array.from({ length: 14 }, (_, index) => `female${index + 1}`),
-    ...Array.from({ length: 4 }, (_, index) => `male${index + 1}`),
+it('provides only stable IDs for the 18 playable characters in catalogue order', () => {
+  expect(onlineCharacters).toStrictEqual([
+    ...Array.from({ length: 14 }, (_, index) => ({ id: `female${index + 1}` })),
+    ...Array.from({ length: 4 }, (_, index) => ({ id: `male${index + 1}` })),
   ]);
-  expect(new Set(onlineCharacters.map((character) => character.name)).size).toBe(18);
-  for (const character of onlineCharacters) {
-    expect(character.name.trim()).not.toBe('');
-    expect(character.history.length).toBeGreaterThan(120);
-    expect(character.history.length).toBeLessThan(450);
-  }
 });

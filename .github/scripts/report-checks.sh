@@ -1,12 +1,27 @@
 #!/usr/bin/env bash
+# This file is part of Pantheon.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+
 # Run from the repository root, sharing the already prepared CI containers.
 set -uo pipefail
 
 report_dir=${CI_REPORT_DIR:-.ci-results}
 pantheon_command=${PANTHEON_COMMAND:-bin/pantheon}
 coverage_root=${COVERAGE_ROOT_DIR:-.}
-services=(Bragi Forseti Frey Gullveig Hermod Hugin Meili Mimir Sigrun Skirnir Tyr)
-test_services=(Tyr Frey Mimir Gullveig Meili Hermod Hugin Forseti Sigrun Bragi)
+services=(Bragi Forseti Frey Gullveig Hermod Hugin Meili Mimir Sigrun Skirnir Tyr Njord Skadi)
+test_services=(Tyr Frey Mimir Gullveig Meili Hermod Hugin Forseti Sigrun Bragi Njord Skadi)
 mkdir -p "$report_dir"
 failed=0
 

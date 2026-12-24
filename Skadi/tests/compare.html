@@ -1,0 +1,170 @@
+<!doctype html>
+<!--
+This file is part of Pantheon.
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+-->
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skadi · Renderer comparison</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font: 16px system-ui;
+        color: #eee7de;
+        background: #14101b;
+      }
+      body {
+        margin: auto;
+        padding: 3vw;
+        max-width: 1920px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+      }
+      h1 {
+        font:
+          2rem Georgia,
+          serif;
+        margin: 0 auto 0 0;
+        color: #f1d398;
+      }
+      select,
+      button {
+        border: 1px solid #6b5876;
+        background: #282133;
+        color: inherit;
+        font: inherit;
+        padding: 0.6rem 1rem;
+        border-radius: 4px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr));
+        gap: 1rem;
+      }
+      figure {
+        margin: 0;
+      }
+      figcaption {
+        color: #f1d398;
+        margin: 1.6rem 0 0.65rem;
+      }
+      img {
+        width: 100%;
+        display: block;
+        aspect-ratio: 5 / 3;
+      }
+      main.overlay {
+        display: block;
+        position: relative;
+        margin: 1.6rem auto 0;
+        max-width: min(100%, 118vh);
+      }
+      .overlay figure + figure {
+        position: absolute;
+        inset: 0;
+        clip-path: inset(0 0 0 var(--split, 50%));
+      }
+      .overlay figcaption {
+        display: none;
+      }
+      .overlay:after {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 var(--split, 50%);
+        border-left: 2px solid #f1d398;
+      }
+      input {
+        display: block;
+        width: 100%;
+        margin: 1.2rem 0 0;
+        accent-color: #f1d398;
+      }
+      [hidden] {
+        display: none;
+      }
+      p {
+        color: #beb2c9;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Skadi · Renderer comparison</h1>
+      <select aria-label="Scene"></select>
+      <button type="button" aria-pressed="false">Overlay</button>
+    </header>
+    <main>
+      <figure>
+        <figcaption>Original · Fenrir reference</figcaption>
+        <img alt="Skadi reference" />
+      </figure>
+      <figure>
+        <figcaption>Rust · Local capture</figcaption>
+        <img alt="Run ./Skadi/tasks.sh browser to capture this scene" />
+      </figure>
+    </main>
+    <input
+      type="range"
+      min="0"
+      max="100"
+      value="50"
+      hidden
+      aria-label="Original on the left, Rust on the right"
+    />
+    <p>
+      Original on the left, Rust on the right. Both captures are 960 × 576. Player names, portraits,
+      scores and animation timing can differ between fixtures.
+    </p>
+    <script type="module">
+      const scenes = [
+        ['Opening hand', 'initial-deal', 'initial-deal'],
+        ['Next round', 'round-reset', 'round-reset'],
+        ['Welcome', 'interface-welcome', 'greeting'],
+        ['Declaration', 'character-self', 'declaration'],
+        ['Ron', 'round-results-ron', 'ron'],
+        ['Payments', 'round-payments-ron', 'settlement'],
+        ['Standings', 'interface-session-results', 'session'],
+      ];
+      const menu = document.querySelector('select');
+      const [reference, capture] = document.images;
+      const main = document.querySelector('main');
+      const slider = document.querySelector('input');
+      const button = document.querySelector('button');
+      scenes.forEach(([title], i) => menu.add(new Option(title, i)));
+      menu.onchange = () => {
+        const [, baseline, local] = scenes[menu.selectedIndex];
+        reference.src =
+          '../../Fenrir/tests/skadi-scene.spec.ts-snapshots/' + baseline + '-chromium-linux.png';
+        capture.src = '../test-results/' + local + '.png';
+      };
+      menu.onchange();
+      button.onclick = () => {
+        const overlay = main.classList.toggle('overlay');
+        button.setAttribute('aria-pressed', String(overlay));
+        button.textContent = overlay ? 'Side by side' : 'Overlay';
+        slider.hidden = !overlay;
+      };
+      slider.oninput = () => main.style.setProperty('--split', slider.value + '%');
+    </script>
+  </body>
+</html>

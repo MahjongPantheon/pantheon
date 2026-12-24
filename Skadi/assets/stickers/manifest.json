@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "stickerWidth": 256,
+  "stickerHeight": 256,
+  "opaque": false,
+  "count": 346,
+  "characters": [
+    {
+      "characterId": "female1",
+      "name": "Haruka Saeki",
+      "count": 21,
+      "manifest": "female1/manifest.json",
+      "image": "female1/atlas.avif",
+      "sha256": "978e6d03c471377249cdfff0282796aa12b7f0534a16792f6cf6d1de3c62df33",
+      "bytes": 328062
+    },
+    {
+      "characterId": "female2",
+      "name": "Midori Hayase",
+      "count": 19,
+      "manifest": "female2/manifest.json",
+      "image": "female2/atlas.avif",
+      "sha256": "642dc662720b3d4bfe9cd8410a29277720a3eed5f8803ed692965b1c8638524c",
+      "bytes": 290751
+    },
+    {
+      "characterId": "female3",
+      "name": "Hiyori Umezawa",
+      "count": 17,
+      "manifest": "female3/manifest.json",
+      "image": "female3/atlas.avif",
+      "sha256": "30fea0798f30f280eeb7cbbddc6800d400aa48a714872be3b68a449f23ea5729",
+      "bytes": 243197
+    },
+    {
+      "characterId": "female4",
+      "name": "Aoi Mizushiro",
+      "count": 16,
+      "manifest": "female4/manifest.json",
+      "image": "female4/atlas.avif",
+      "sha256": "94e536ef7591a4695f5602c656c9d6237a5a98b471235fa6cb2e3e3b381a7f81",
+      "bytes": 252552
+    },
+    {
+      "characterId": "female5",
+      "name": "Liora Asterveil",
+      "count": 21,
+      "manifest": "female5/manifest.json",
+      "image": "female5/atlas.avif",
+      "sha256": "582176d56e74a00470a414edb48ccfb9c2baa87ff74561ce9b6ffba424fe7ce8",
+      "bytes": 351800
+    },
+    {
+      "characterId": "female6",
+      "name": "Shizune Ayukawa",
+      "count": 18,
+      "manifest": "female6/manifest.json",
+      "image": "female6/atlas.avif",
+      "sha256": "6393e9b4ed9744be135818123dfd0e5317fbfee514816d6bd5c3d86dee27d552",
+      "bytes": 301383
+    },
+    {
+      "characterId": "female7",
+      "name": "Akane Kurosawa",
+      "count": 24,
+      "manifest": "female7/manifest.json",
+      "image": "female7/atlas.avif",
+      "sha256": "42f0a3b4297580dbd300a72ede32c4592ae1831d2cb930548d90b6e45df36612",
+      "bytes": 336837
+    },
+    {
+      "characterId": "female8",
+      "name": "Natsumi Minato",
+      "count": 17,
+      "manifest": "female8/manifest.json",
+      "image": "female8/atlas.avif",
+      "sha256": "81abc1b11412cd6470a8c70839650cecd481c5cabccc8803861a8ec7f81e684d",
+      "bytes": 247664
+    },
+    {
+      "characterId": "female9",
+      "name": "Yui Asahina",
+      "count": 16,
+      "manifest": "female9/manifest.json",
+      "image": "female9/atlas.avif",
+      "sha256": "9efd3be3a818bb53099de255e0637c545da384a0b4e581badf63d3e37a1161fe",
+      "bytes": 229582
+    },
+    {
+      "characterId": "female10",
+      "name": "Hina Otonashi",
+      "count": 17,
+      "manifest": "female10/manifest.json",
+      "image": "female10/atlas.avif",
+      "sha256": "8174bd649fad7324845f6679d8645bfc219bc44530fcb21836b4838fb56b9f5f",
+      "bytes": 284295
+    },
+    {
+      "characterId": "female11",
+      "name": "Seraphine Vesper",
+      "count": 19,
+      "manifest": "female11/manifest.json",
+      "image": "female11/atlas.avif",
+      "sha256": "7efc37dca0fb940507a5b369c1765ad3dde96321cc5f090cc11619bf150abec1",
+      "bytes": 293884
+    },
+    {
+      "characterId": "female12",
+      "name": "Reika Tsukishiro",
+      "count": 23,
+      "manifest": "female12/manifest.json",
+      "image": "female12/atlas.avif",
+      "sha256": "7383eeb7f34b6d147a1473e34643e797291c48755c5f632f9584035153f2514e",
+      "bytes": 295611
+    },
+    {
+      "characterId": "female13",
+      "name": "Akari Ryuzen",
+      "count": 20,
+      "manifest": "female13/manifest.json",
+      "image": "female13/atlas.avif",
+      "sha256": "cace1cbbc68b581f194391aee9d6081fda3144b10063a5ad469911e64a804a73",
+      "bytes": 354953
+    },
+    {
+      "characterId": "female14",
+      "name": "Eirlys Snowfeather",
+      "count": 15,
+      "manifest": "female14/manifest.json",
+      "image": "female14/atlas.avif",
+      "sha256": "2c7ffa795de1a44eb6f011c35b185ad5df54492e96f9789a15845f9a757bc73e",
+      "bytes": 248205
+    },
+    {
+      "characterId": "male1",
+      "name": "Ren Kisaragi",
+      "count": 18,
+      "manifest": "male1/manifest.json",
+      "image": "male1/atlas.avif",
+      "sha256": "42369cfec9b47c0bfd5994bd084131d99158f4dd012af05919c150f0915d6c79",
+      "bytes": 292831
+    },
+    {
+      "characterId": "male2",
+      "name": "Masato Saionji",
+      "count": 18,
+      "manifest": "male2/manifest.json",
+      "image": "male2/atlas.avif",
+      "sha256": "3ea21d0e3cbe577fd2da391804c862234e8888127e0cb1ed674743969c5766a7",
+      "bytes": 270048
+    },
+    {
+      "characterId": "male3",
+      "name": "Takumi Shirogane",
+      "count": 17,
+      "manifest": "male3/manifest.json",
+      "image": "male3/atlas.avif",
+      "sha256": "1aba47fc671125246b82a7ba8a33917bf9d9fe178003f9ffada951fdd14a8d06",
+      "bytes": 246956
+    },
+    {
+      "characterId": "male4",
+      "name": "Genshu Takamine",
+      "count": 17,
+      "manifest": "male4/manifest.json",
+      "image": "male4/atlas.avif",
+      "sha256": "83a5a199bc6c0247c59988a785bf7e6283542c874e86715b8e70d942c094676d",
+      "bytes": 236302
+    },
+    {
+      "characterId": "charbot",
+      "name": "Eidolon",
+      "count": 13,
+      "manifest": "charbot/manifest.json",
+      "image": "charbot/atlas.avif",
+      "sha256": "ca76ecec68c1654ddc965d3f5f9632d5c51e9f632f1dcd62a7771de18fbfdd2b",
+      "bytes": 201326
+    }
+  ]
+}

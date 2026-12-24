@@ -1,0 +1,98 @@
+<!doctype html>
+<!--
+This file is part of Pantheon.
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+-->
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      performance.setResourceTimingBufferSize(2000);
+      try {
+        document.documentElement.dataset.zenMode = String(
+          localStorage.getItem('skadi.zenMode') === 'true'
+        );
+      } catch {
+        document.documentElement.dataset.zenMode = 'false';
+      }
+    </script>
+    <title>Little Sparrow</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="preload" href="./assets/alice.woff2" as="font" crossorigin="anonymous" />
+    <style id="skadi-bootstrap-style">
+      #skadi-bootstrap {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        background: #171021;
+      }
+      #skadi-bootstrap .loading-frame {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: min(100vw, calc(100dvh * 5 / 3));
+        aspect-ratio: 5 / 3;
+      }
+      #skadi-bootstrap .loading-logo {
+        position: absolute;
+        left: 1.875%;
+        top: 3.125%;
+        width: 7.65625%;
+        height: auto;
+        filter: drop-shadow(3px 5px 8px rgb(0 0 0 / 80%));
+      }
+      #skadi-bootstrap .spinner {
+        width: 36px;
+        height: 36px;
+        border: 3px solid #554460;
+        border-top-color: #f1d398;
+        border-radius: 50%;
+        animation: skadi-bootstrap-spin 1s linear infinite;
+      }
+      @keyframes skadi-bootstrap-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      html[data-zen-mode='true'] #skadi-bootstrap .spinner {
+        animation: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #skadi-bootstrap .spinner {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="skadi-root" class="gameScreen">
+      <div class="gameTable"></div>
+    </div>
+    <div id="skadi-bootstrap" role="status" aria-label="Loading…" aria-busy="true">
+      <div class="loading-frame">
+        <img class="loading-logo" src="./assets/tile-perch.png" alt="" width="280" height="320" />
+        <div class="spinner" aria-hidden="true"></div>
+      </div>
+    </div>
+    <script type="module" src="/web/main.ts"></script>
+  </body>
+</html>

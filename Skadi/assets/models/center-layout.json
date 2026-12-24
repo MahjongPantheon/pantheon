@@ -1,0 +1,31 @@
+{
+  "halfSize": 7.65,
+  "surfaceHeight": 1.1,
+  "displayHeight": 1.12,
+  "housing": { "bottomHeight": 0.22, "lowerHeight": 0.4, "shoulderHeight": 1.02, "rimHeight": 1.18 },
+  "score": { "normal": 4.8, "tangent": 1, "width": 6.3, "height": 1.5 },
+  "wind": { "normal": 4.8, "tangent": -3.25, "size": 1.5 },
+  "infoSize": 7.2,
+  "infoFontSizes": { "round": 180, "tiles": 285, "counter": 180 },
+  "infoCells": {
+    "round": { "x": 24, "y": 24, "width": 976, "height": 280 },
+    "tiles": { "x": 24, "y": 328, "width": 976, "height": 360 },
+    "riichi": { "x": 24, "y": 712, "width": 476, "height": 288 },
+    "honba": { "x": 524, "y": 712, "width": 476, "height": 288 }
+  },
+  "turn": { "normal": 5.85, "length": 7.1 },
+  "slot": { "normal": 6.65, "length": 8.15, "width": 1.05, "floorHeight": 0.87, "bevel": 0.1 },
+  "stick": { "height": 1.04, "scaling": [0.75, 1, 0.8] },
+  "colors": {
+    "frame": "#514956",
+    "side": "#302C36",
+    "face": "#302438",
+    "slot": "#211827",
+    "cellBorder": "#66536F",
+    "cellFace": "#211A2B",
+    "ink": "#F6EED8",
+    "negative": "#F0A5A8",
+    "positive": "#B0D8AD",
+    "winds": { "e": "#9B5558", "s": "#AA934B", "w": "#65835D", "n": "#526F8D" }
+  }
+}

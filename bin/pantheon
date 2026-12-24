@@ -1,4 +1,19 @@
 #!/usr/bin/env bash
+# This file is part of Pantheon.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+
 # Bash entry point for container lifecycle, checks and development helpers.
 set -euo pipefail
 caller_directory=$PWD
@@ -24,9 +39,14 @@ export CONTAINER_COMMAND="${runtime[*]}"
 export CONTAINER_ARCH=${CONTAINER_ARCH:-$(bash bin/get_arch.sh)}
 export COMPOSE_PROJECT_NAME=${COMPOSE_PROJECT_NAME:-pantheon}
 export PANTHEON_STACK_MODE=${PANTHEON_STACK_MODE:-dev}
-applications=(Tyr Forseti Sigrun Bragi Frey Mimir Hugin Gullveig Meili Hermod Skirnir)
-application_services=()
-for application in "${applications[@]}"; do application_services+=("${application,,}.pantheon.internal"); done
+base_applications=(Tyr Forseti Sigrun Bragi Frey Mimir Hugin Gullveig Meili Hermod Skirnir)
+set_applications() {
+  applications=("$@")
+  application_services=()
+  local application
+  for application in "${applications[@]}"; do application_services+=("${application,,}.pantheon.internal"); done
+}
+set_applications "${base_applications[@]}" Njord Skadi
 
 defaults() {
   case "$PANTHEON_STACK_MODE" in
@@ -73,7 +93,7 @@ service_exec() {
 prepare_env() {
   defaults
   local service
-  for service in Tyr Forseti Sigrun Bragi Frey Mimir Skirnir; do
+  for service in Tyr Forseti Sigrun Bragi Frey Mimir Skirnir Njord Skadi; do
     cp "Env/$ENV_FILENAME" "$service/$ENV_FILENAME"
     if [[ -f Env/$ENV_FILENAME.local ]]; then
       printf '\n' >> "$service/$ENV_FILENAME"
@@ -97,7 +117,7 @@ retire_legacy_proxy() {
   fi
 }
 wait_ready() {
-  /bin/sh Common/ContainerRuntime/wait-ready.sh "$root/bin/pantheon" compose
+  PANTHEON_APPLICATIONS="${applications[*],,}" /bin/sh Common/ContainerRuntime/wait-ready.sh "$root/bin/pantheon" compose
 }
 stop_development_readiness() {
   local pid
@@ -116,7 +136,7 @@ warmup() {
 }
 ensure_images() {
   local service image
-  for service in "${applications[@]}" Database Redis; do
+  for service in "$@"; do
     image="ghcr.io/mahjongpantheon/pantheon-${service,,}-$CONTAINER_ARCH:${IMAGE_TAG:-latest}"
     if ! "${runtime[@]}" image inspect "$image" >/dev/null 2>&1; then
       if [[ ${PANTHEON_IMAGE_SOURCE:-registry} == local ]]; then fail "Local image unavailable: $image. Build the complete stack first."; fi
@@ -128,15 +148,38 @@ build_images() {
   build_base
   COMPOSE_PARALLEL_LIMIT=${BUILD_JOBS:-2} PANTHEON_BUILD=true compose build "${application_services[@]}" db.pantheon.internal redis.pantheon.internal
 }
+select_deployment_services() {
+  local configured service
+  configured=$(compose "$@" config --services)
+  deployment_services=()
+  while IFS= read -r service; do
+    [[ -n $service ]] || continue
+    if [[ $command == prod && ( $service == njord.pantheon.internal || $service == skadi.pantheon.internal ) ]]; then
+      continue
+    fi
+    deployment_services+=("$service")
+  done <<< "$configured"
+  (( ${#deployment_services[@]} )) || fail 'No services selected for deployment.'
+}
 image_start() {
+  local operation=${1:-start}
   compose config --quiet
-  ensure_images
-  if [[ ${PANTHEON_LOCAL:-false} == true ]]; then
-    compose build reverse-proxy
-    retire_legacy_proxy
+  if [[ $operation == recreate ]]; then
+    ensure_images "${applications[@]}"
+  else
+    select_deployment_services
+    ensure_images "${applications[@]}" Database Redis
+    if [[ ${PANTHEON_LOCAL:-false} == true ]]; then
+      compose build reverse-proxy
+      retire_legacy_proxy
+    fi
   fi
   compose run --rm --no-deps dependencies-init
-  compose up -d --no-build "$@"
+  if [[ $operation == recreate ]]; then
+    compose up -d --no-build --no-deps --force-recreate "${application_services[@]}"
+  else
+    compose up -d --no-build "${deployment_services[@]}"
+  fi
   wait_ready
   warmup
 }
@@ -156,13 +199,13 @@ source_compile() {
   for service in "${applications[@]}"; do
     service_name "$service"
     service_exec "$service" env NODE_ENV=production HOME=/home/user su-exec user bash "$directory/tasks.sh" build
-    case "$service" in Tyr|Forseti|Sigrun|Bragi)
+    case "$service" in Tyr|Forseti|Sigrun|Bragi|Skadi)
       service_exec "$service" env HOME=/home/user su-exec user bash "$directory/tasks.sh" cleanup-prebuilts ;;
     esac
     service_exec "$service" env HOME=/home/user su-exec user bash "$directory/tasks.sh" prebuild
   done
   export SOURCE_RUNTIME_MODE=production SOURCE_NODE_ENV=production PANTHEON_PRODUCTION_WORKERS=true
-  compose up -d --no-build --force-recreate "${application_services[@]}"
+  compose up -d --no-build --no-deps --force-recreate "${application_services[@]}"
   wait_ready
   warmup
 }
@@ -207,7 +250,7 @@ case "$command" in
   i18n)
     case "${1:-}" in extract) target=i18n-extract ;; compile) target=i18n-update ;; *) fail 'Usage: i18n {extract|compile} [SERVICE...]' ;; esac
     shift
-    if (( $# )); then select_services "$@"; else selected=(Tyr Forseti Sigrun Bragi); fi
+    if (( $# )); then select_services "$@"; else selected=(Tyr Forseti Sigrun Bragi Skadi); fi
     for name in "${selected[@]}"; do service_task "$name" "$target"; done
     ;;
   proto-gen) service_task Frey proto-gen; refresh_dependencies ;;
@@ -237,6 +280,7 @@ case "$command" in
   backup) backup_command "$@" ;;
   maintenance) maintenance_command "$@" ;;
   infra-test) infra_test ;;
+  benchmark) run_njord_benchmark "$@" ;;
   restart-watcher) service_exec "${1:?Service required}" supervisorctl restart development ;;
   compose) PANTHEON_COMPOSE_EXEC=true compose "$@" ;;
   exec) (( $# >= 2 )) || fail 'Usage: exec SERVICE COMMAND [ARGS...]'; service_exec "$@" ;;
@@ -312,20 +356,24 @@ case "$command" in
     export PANTHEON_STACK_MODE=image ENV_FILENAME=${PROD_LOCAL_ENV:-.env.e2e} IMAGE_TAG=${1:-${PROD_LOCAL_TAG:-local-production}}
     build_images
     ;;
-  prod)
+  prod|prod_full)
     export PANTHEON_STACK_MODE=image ENV_FILENAME=${ENV_FILENAME:-.env.production}
+    if [[ $command == prod ]]; then set_applications "${base_applications[@]}"; fi
     action=${1:-start}; export IMAGE_TAG=${2:-${IMAGE_TAG:-latest}}
     case "$action" in
-      pull) compose pull ;;
+      pull) select_deployment_services; compose pull "${deployment_services[@]}" ;;
       start) image_start ;;
-      recreate) image_start --no-deps --force-recreate "${application_services[@]}" ;;
-      restart) compose restart "${application_services[@]}"; wait_ready; warmup ;;
-      update) compose pull; image_start --no-deps --force-recreate "${application_services[@]}" ;;
+      recreate) image_start recreate ;;
+      restart) compose restart --no-deps "${application_services[@]}"; wait_ready; warmup ;;
+      update) compose pull "${application_services[@]}"; image_start recreate ;;
       warmup) warmup ;;
       stop) compose stop "${application_services[@]}" ;;
-      down) compose --profile '*' down --remove-orphans ;;
-      status) compose ps ;;
-      logs) compose logs --follow --tail=100 ;;
+      down)
+        if [[ $command == prod_full ]]; then compose --profile '*' down --remove-orphans
+        else select_deployment_services --profile '*'; compose --profile '*' down "${deployment_services[@]}"; fi
+        ;;
+      status) select_deployment_services; compose ps "${deployment_services[@]}" ;;
+      logs) select_deployment_services; compose logs --follow --tail=100 "${deployment_services[@]}" ;;
       *) fail "Unknown production operation: $action" ;;
     esac
     ;;
@@ -365,7 +413,9 @@ Usage: bin/pantheon COMMAND
   local-prod build [TAG]             Build and start local production
   local-prod local [TAG]             Start a complete locally built image set
   build-images [TAG]                 Build production images without switching
-  prod OPERATION [TAG]               pull/start/recreate/restart/update/warmup/
+  prod OPERATION [TAG]               Base production services (without Njord/Skadi)
+  prod_full OPERATION [TAG]          Full production services (including Njord/Skadi)
+                                    pull/start/recreate/restart/update/warmup/
                                     stop/down/status/logs (server environment)
   source-prod OPERATION              start/compile/stop/status/logs
   lint [SERVICE...]                 Lint, format-check and typecheck; save logs
@@ -379,6 +429,7 @@ Usage: bin/pantheon COMMAND
   proto-gen                         Generate clients and refresh dependencies
   e2e {dev|prepare|run|ui} [ARGS...]  Development or compiled Playwright flows
   infra-test                        Runtime regressions and Compose invariants
+  benchmark [ARGS...]                Run Njord bots in a separate disposable container
   db {export|import} [FILE]          Database transfer (import confirms)
   backup {pubkey|history|restore COMMIT}
   maintenance OPERATION             reset/migrate-frey1/migrate-mimir1/release-tag

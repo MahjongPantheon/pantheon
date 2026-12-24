@@ -26,6 +26,32 @@ networks:
         gateway: 192.168.34.1
     attachable: true
 services:
+  njord-benchmark:
+    logging: *container-logging
+    image: ghcr.io/mahjongpantheon/pantheon-container-base-v4-${CONTAINER_ARCH:-amd64}:latest
+    profiles:
+    - benchmark
+    restart: 'no'
+    init: true
+    user: user
+    read_only: true
+    working_dir: /var/www/html/Njord
+    entrypoint:
+    - node
+    - --import
+    - tsx
+    - app/benchmark/main.ts
+    command: []
+    tmpfs:
+    - /tmp
+    volumes:
+    # Reuse installed source dependencies without installing or changing them.
+    - ./Njord:/var/www/html/Njord:ro
+    - ./Common:/var/www/html/Common:ro
+    - ../riichi-rs/release/node:/var/www/riichi-rs/release/node:ro
+    - ./Njord/benchmark.local:/var/www/html/Njord/benchmark.local
+    networks:
+    - internal_net
   hermod.pantheon.internal:
     logging: *container-logging
     cgroup: host
@@ -70,6 +96,7 @@ services:
     - datavolume02:/var/lib/postgresql/data
     - configvolume01:/var/lib/postgresql/.ssh
     - backupvolume01:/var/lib/postgresql/backup
+    - ${REPLAY_STORAGE_DIR:-./data/replays}:/var/lib/pantheon/replays:ro
     networks:
       internal_net:
         aliases:
@@ -416,3 +443,40 @@ services:
         - dozzle.pantheon.internal
     profiles:
     - monitoring
+  njord.pantheon.internal:
+    logging: *container-logging
+    cgroup: host
+    cap_add:
+    - ALL
+    image: ghcr.io/mahjongpantheon/pantheon-njord-${CONTAINER_ARCH:-amd64}:${IMAGE_TAG:-latest}
+    ports:
+    - 127.0.0.1:4013:80
+    environment:
+      SKADI_URL: ${SKADI_URL:-http://skadi.pantheon.local}
+    volumes:
+    - ${REPLAY_STORAGE_DIR:-./data/replays}:/var/lib/pantheon/replays
+    networks:
+      internal_net:
+        aliases:
+        - njord.pantheon.local
+        - njord.pantheon.internal
+    depends_on:
+      redis.pantheon.internal:
+        condition: service_started
+      frey.pantheon.internal:
+        condition: service_started
+  skadi.pantheon.internal:
+    logging: *container-logging
+    cgroup: host
+    cap_add:
+    - ALL
+    image: ghcr.io/mahjongpantheon/pantheon-skadi-${CONTAINER_ARCH:-amd64}:${IMAGE_TAG:-latest}
+    ports:
+    - 127.0.0.1:4014:80
+    volumes:
+    - ${REPLAY_STORAGE_DIR:-./data/replays}:/var/lib/pantheon/replays:ro
+    networks:
+      internal_net:
+        aliases:
+        - skadi.pantheon.local
+        - skadi.pantheon.internal

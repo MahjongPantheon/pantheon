@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="104" viewBox="0 0 86 26">
+  <defs>
+    <linearGradient id="gold" x1="5" y1="5" x2="18" y2="22" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF1C9"/>
+      <stop offset=".5" stop-color="#EDD09A"/>
+      <stop offset="1" stop-color="#D4A566"/>
+    </linearGradient>
+    <path id="outline" d="M13.9 2.4 15.5 9.1 22.4 9.9 17 14.6 18 21.8 12.2 18.2 6.1 21.8 7.8 14.6 3.1 9.9 10 9.1Z"/>
+    <g id="star" stroke-linejoin="round">
+      <use href="#outline" fill="url(#gold)" stroke="#503642" stroke-width="1.8"/>
+      <path d="M12.4 12.8 13.9 2.4 15.5 9.1Z" fill="#CCA36A"/>
+      <path d="M12.4 12.8 22.4 9.9 17 14.6Z" fill="#A87949"/>
+      <path d="M12.4 12.8 18 21.8 12.2 18.2Z" fill="#B78651"/>
+      <path d="M12.4 12.8 6.1 21.8 7.8 14.6Z" fill="#D5AB73"/>
+      <path d="M12.4 12.8 3.1 9.9 10 9.1Z" fill="#F9E4BB"/>
+      <use href="#outline" fill="none" stroke="#E4C38B" stroke-width=".55"/>
+    </g>
+  </defs>
+  <use href="#star" x="-1.5"/>
+  <use href="#star" x="11.1"/>
+  <use href="#star" x="23.7"/>
+  <use href="#star" x="36.3"/>
+  <use href="#star" x="48.9"/>
+  <use href="#star" x="61.5"/>
+</svg>

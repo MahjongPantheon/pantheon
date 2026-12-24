@@ -1,0 +1,3520 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Skadi 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 01:43+0100\n"
+"PO-Revision-Date: 2026-12-01 00:00+0300\n"
+"Language: jp\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/menu.rs
+msgid "%1 / %2 wishing crystals · %3 left"
+msgstr "願いの結晶 %1 / %2個・あと%3個"
+
+#: app/gui/application/GamingProfileView.ts:500:7
+msgid "%1 game"
+msgid_plural "%1 games"
+msgstr[0] "%1対局"
+
+#: app/gui/overlay/components/roundYaku.ts:207:7
+#: app/gui/overlay/components/waitPanel.ts:11:21
+msgid "%1 han"
+msgstr "%1 番"
+
+#: app/gui/application/GamingProfileView.ts:351:9
+#: app/gui/overlay/components/roundResults.ts:141:13
+msgid "%1 han · %2 fu"
+msgstr "%1翻・%2符"
+
+#: app/gui/overlay/components/roundResults.ts:122:63
+#: app/replay/roundEntries.ts:32:14
+msgid "%1 honba"
+msgstr "%1本場"
+
+#: app/gui/application/MenuModel.ts
+msgid "%1 joined your team!"
+msgstr "%1が仲間になりました！"
+
+#: app/gui/overlay/components/waitPanel.ts:111:9
+msgid "%1 left"
+msgid_plural "%1 left"
+msgstr[0] "残り%1枚"
+
+#: app/gui/overlay/components/gameStatus.ts:50:24
+msgid "%1 ms"
+msgstr "%1ミリ秒"
+
+#: app/gui/audio/AudioControls.ts:192:50
+msgid "%1 volume"
+msgstr "%1の音量"
+
+#: app/gui/overlay/components/waitPanel.ts:99:47
+msgid "%1 wait"
+msgstr "%1待ち"
+
+#: app/gui/overlay/components/drawWaits.ts:52:36
+msgid "%1 waits"
+msgstr "%1の待ち牌"
+
+#: app/gui/overlay/components/roundYaku.ts:206:9
+msgid "%1 × yakuman"
+msgstr "%1倍役満"
+
+#: app/gui/audio/AudioControls.ts:229:67
+msgid "%1: off"
+msgstr "%1：オフ"
+
+#: app/gui/audio/AudioControls.ts:229:38
+msgid "%1: on"
+msgstr "%1：オン"
+
+#: app/gui/overlay/components/waitPanel.ts:10:54
+msgid "%1× Yakuman"
+msgstr "%1倍役満"
+
+#: app/gui/settings/backgroundCatalog.ts:11:14
+msgid "A moon small enough to hold"
+msgstr "手に収まる月"
+
+#: src/menu.rs app/gui/application/MenuModel.ts
+msgid "A new teammate"
+msgstr "新しい仲間"
+
+#: src/menu.rs
+msgid "A new teammate!"
+msgstr "新しい仲間！"
+
+#: app/gui/application/MenuModel.ts
+msgid "A ticket request is pending. Retry to recover its result."
+msgstr "ラッキーチケットの処理中です。再試行して結果を取得してください。"
+
+#: src/menu.rs
+msgid "A wishing crystal!"
+msgstr "願いの結晶です！"
+
+#: app/gui/overlay/components/roundResults.ts:68:12
+#: app/replay/roundEntries.ts:37:23
+msgid "Abortive draw"
+msgstr "途中流局"
+
+#: app/gui/settings/backgroundCatalog.ts:13:14
+msgid "Above the cloudline"
+msgstr "雲の上で"
+
+#: app/gui/application/GamingProfileView.ts:142:13
+msgid "Achieved yakumans"
+msgstr "達成した役満"
+
+#: app/gui/application/GamingProfileView.ts:43:22
+msgid "Achievements"
+msgstr "実績"
+
+#: app/gui/overlay/components/onlineRank.ts:16:3
+msgid "Advanced"
+msgstr "上級者"
+
+#: app/gui/settings/backgroundCatalog.ts:15:14
+msgid "After the town falls asleep"
+msgstr "町が眠ったあと"
+
+#: app/gui/overlay/components/roundYaku.ts:172:12
+msgid "Aka dora"
+msgstr "赤ドラ"
+
+#: app/i18n/characters.ts:70:17
+msgid "Akane Kurosawa"
+msgstr "クロサワ アカネ"
+
+#: app/i18n/characters.ts:71:20
+msgid ""
+"Akane’s band rehearses above a mahjong parlour. The first time she brought "
+"her guitar to the Academy, a nervous student asked her to keep playing until "
+"he made his first discard. She learnt three very long songs that week."
+msgstr ""
+"アカネのバンドの練習場は雀荘の二階。初めて学院にギターを持ってきた日、緊張し"
+"た学生に一枚目を切るまで弾いていてほしいと頼まれた。その週、アカネはとても長"
+"い曲を三つ覚えた。"
+
+#: app/i18n/characters.ts:112:17
+msgid "Akari Ryuzen"
+msgstr "リュウゼン アカリ"
+
+#: app/i18n/characters.ts:113:20
+msgid ""
+"On bitter winter mornings Akari takes live coals from the fire she tends at "
+"the mountain shrine to anyone whose hearth has gone cold overnight. She "
+"carries the coals in an iron pot and her little dragon on her sleeve. At the "
+"last house the children always ask, “Could we have a light from him instead?”"
+msgstr ""
+"凍てつく冬の朝、アカリは山の社で守っている火から熾火を取って、夜のうちにかま"
+"どの火が消えた家々を回る。熾火は鉄の小鍋に入れ、小さな竜は袖に乗せて。最後の"
+"一軒に着くと、子どもたちは決まってこうねだる。「ねえ、うちはその子に火をつけ"
+"てもらってもいい？」"
+
+#: app/gui/settings/backgroundCatalog.ts:17:14
+msgid "An encore in the ginkgo grove"
+msgstr "銀杏の森のアンコール"
+
+#: src/menu.rs
+msgid "An unanswered invitation"
+msgstr "返事のない招待状"
+
+#: app/i18n/characters.ts:151:21
+msgid "Another day will do nicely. I know the way now."
+msgstr "別の日でも結構。もう道は覚えたからね。"
+
+#: app/i18n/characters.ts:39:21
+msgid "Another day, then. Give me a shout when I ride past!"
+msgstr "じゃ、またね。自転車で通りかかったら声かけて！"
+
+#: app/i18n/characters.ts:144:21
+msgid "Another occasion, then. Thank you for thinking of me."
+msgstr "では、またの機会に。お声がけいただき、ありがとうございます。"
+
+#: app/i18n/characters.ts:109:21
+msgid "Another time, perhaps. I’m rather good at making a second entrance."
+msgstr "では、またの機会に。二度目の登場は得意ですのよ。"
+
+#: app/i18n/characters.ts:130:21
+msgid "Another time, then. I’ll bring a sharper pencil."
+msgstr "じゃ、また今度。次はもっと鉛筆を尖らせてくるよ。"
+
+#: app/i18n/characters.ts:49:17
+msgid "Aoi Mizushiro"
+msgstr "ミズシロ アオイ"
+
+#: app/i18n/characters.ts:50:20
+msgid ""
+"The woman who charted the coasts of all seven worlds keeps a little book of "
+"her defeats at Little Sparrow. After each game Aoi sketches the hand that "
+"cost her the most, with a dotted line for her intended course. “And the "
+"shipwreck?” you asked her once. “That’s where I decided the five of bamboo "
+"was safe.”"
+msgstr ""
+"七つの世界の海岸線をすべて地図に収めたアオイには、リトルスパローでの負けっぷ"
+"りを記した小さな手帳がある。対局のたびに、いちばん高くついた一局の手牌を描"
+"き、たどるはずだった航路を点線で引く。「この沈没船は？」と、いつかあなたが尋"
+"ねた。「ここでね、五索は通ると思ったの」"
+
+#: app/i18n/characters.ts:51:20
+msgid ""
+"This little book? Every game I’ve lost here. Care to give me a fresh page?"
+msgstr "この手帳？ ここで負けた対局の記録、全部よ。新しいページを増やしてくれる？"
+
+#: app/gui/overlay/components/automationControls.ts:19:12
+msgid "Automatic draw and discard"
+msgstr "自動ツモ切り"
+
+#: app/gui/overlay/components/gameStatus.ts:61:5
+msgid "Automatic draw and discard until this game ends"
+msgstr "対局終了まで自動ツモ切り"
+
+#: app/gui/overlay/components/automationControls.ts:16:12
+msgid "Automatic pass of melds"
+msgstr "鳴きを自動パス"
+
+#: app/gui/overlay/components/automationControls.ts:10:12
+msgid "Automatic sorting"
+msgstr "自動理牌"
+
+#: app/gui/overlay/components/automationControls.ts:13:12
+msgid "Automatic winning"
+msgstr "自動和了"
+
+#: app/gui/application/MenuView.ts:497:45
+#: app/gui/application/MenuView.ts:501:29
+msgid "Back"
+msgstr "戻る"
+
+#: app/gui/application/ShopView.ts:26:14
+msgid "Backgrounds"
+msgstr "背景"
+
+#: app/i18n/characters.ts:72:20
+msgid "Beat me and I’m in. Fair warning, I hate losing."
+msgstr "あたしに勝ったら仲間になるよ。先に言っとくけど、負けるのは大っ嫌いだよ。"
+
+#: app/i18n/characters.ts:128:20
+msgid ""
+"Beat my score and I’m in. Don’t worry about beating the Eidolons. I rarely "
+"do."
+msgstr "僕より点を取れば仲間になるよ。Eidolonには勝てなくても大丈夫。僕だってめったに勝てないし。"
+
+#: app/i18n/characters.ts:149:20
+msgid ""
+"Beat this old teacher’s score and you’ll have him on your team. How’s that?"
+msgstr "この老いぼれ先生より点を取ったら、先生が仲間になる。どうかね？"
+
+#: app/gui/settings/backgroundCatalog.ts:19:14
+msgid "Before the break"
+msgstr "休憩の前に"
+
+#: app/gui/settings/backgroundCatalog.ts:21:14
+msgid "Before the lilies close"
+msgstr "百合が閉じる前に"
+
+#: app/gui/application/GamingProfileView.ts:339:5
+msgid "Best winning hand · Last 100 games"
+msgstr "最高の和了・直近100対局"
+
+#: app/gui/application/welcome.ts:35:7
+msgid "...the door creaked, and a small bell chimed. You look around the small café, trying to spot a waiter. Your gaze is drawn to several automatic mahjong tables, where a couple of young women are chatting pleasantly at one of them. They notice you, and one of them walks over to greet the new arrival."
+msgstr "...扉がきしみ、小さなベルが鳴りました。あなたは店員を探しながら、小さなカフェの中を見回します。いくつか並んだ全自動麻雀卓が目に留まりました。その一つで、二人の若い女性が楽しそうにおしゃべりしています。あなたに気づくと、一人が新しいお客さんを迎えに歩いてきました。"
+
+#: app/i18n/characters.ts:101:19
+msgid "A fair victory. I am at your service."
+msgstr "堂々たる勝利です。これよりお力添えいたします。"
+
+#: app/i18n/characters.ts:135:20
+msgid "A match, then? Finish ahead of me and I’ll gladly join you."
+msgstr "では、一戦いかがです？ 私より上なら、喜んで仲間に加えていただきますよ。"
+
+#: app/gui/settings/tableSurface.ts:48:14
+msgid "Blue felt"
+msgstr "青いフェルト"
+
+#: app/gui/application/MenuView.ts:1096:29
+msgid "Bot"
+msgstr "ボット"
+
+#: app/gui/settings/backgroundCatalog.ts:23:14
+msgid "Breakfast at the glaziers"
+msgstr "ガラス職人の朝食"
+
+#: app/watch/application.ts:259:29
+msgid "Broadcast connection interrupted. Reconnecting…"
+msgstr "配信接続が切断されました。再接続中…"
+
+#: app/gui/settings/tableSurface.ts:27:14
+msgid "Brown felt"
+msgstr "茶色のフェルト"
+
+#: src/menu.rs
+msgid "Buy %1 for %2 wishing crystals"
+msgstr "願いの結晶%2個で%1を購入"
+
+#: src/menu.rs
+msgid "Buy a wishing crystal · %1 coins"
+msgstr "願いの結晶を購入 · %1コイン"
+
+#: src/menu.rs
+msgid "Buy gold ticket · %1 coins"
+msgstr "金のラッキーチケットを購入 · %1コイン"
+
+#: src/menu.rs
+msgid "Buy silver ticket · %1 coins"
+msgstr "銀のラッキーチケットを購入 · %1コイン"
+
+#: app/gui/application/MenuView.ts:927:19 app/gui/audio/AudioControls.ts:136:33
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: app/i18n/characters.ts:81:21
+msgid "Catch me between crossings. I’m always up for a game."
+msgstr "次の便までの間に声かけてね。麻雀ならいつでも大歓迎！"
+
+#: app/i18n/characters.ts:74:21
+msgid "Catch you another night. I’ll be ready!"
+msgstr "また今度、夜に会おうよ。腕を鳴らして待ってるから！"
+
+msgid "Change nickname"
+msgstr "ニックネームを変更"
+
+#: app/gui/application/MenuView.ts:1639:32
+msgid "Change outfit"
+msgstr "衣装を変更"
+
+#: app/gui/audio/AudioControls.ts:128:9
+msgid "Changing Zen mode requires reloading the page."
+msgstr "Zenモードの変更にはページの再読み込みが必要です。"
+
+#: app/gui/overlay/components/roundYaku.ts:124:12
+msgid "Chankan"
+msgstr "槍槓"
+
+#: app/gui/overlay/components/roundYaku.ts:70:12
+msgid "Chanta"
+msgstr "混全帯幺九"
+
+#: src/menu.rs
+msgid "Character story"
+msgstr "人物紹介"
+
+#: app/gui/audio/AudioControls.ts:162:15
+msgid "Character voices"
+msgstr "キャラクターボイス"
+
+#: app/gui/overlay/components/hudActions.ts:15:14
+msgid "Chi"
+msgstr "チー"
+
+#: app/gui/overlay/components/roundYaku.ts:49:12
+msgid "Chiihou"
+msgstr "地和"
+
+#: app/gui/overlay/components/roundYaku.ts:91:12
+msgid "Chiitoitsu"
+msgstr "七対子"
+
+#: app/gui/overlay/components/roundYaku.ts:58:12
+msgid "Chinitsu"
+msgstr "清一色"
+
+#: app/gui/overlay/components/roundYaku.ts:40:12
+msgid "Chinroutou"
+msgstr "清老頭"
+
+#: app/gui/overlay/components/roundYaku.ts:163:12
+msgid "Chun"
+msgstr "中"
+
+#: app/gui/overlay/components/roundYaku.ts:16:12
+msgid "Chuuren poutou"
+msgstr "九蓮宝燈"
+
+#: app/gui/overlay/components/roundYaku.ts:13:12
+msgid "Chuuren poutou (9-sided)"
+msgstr "純正九蓮宝燈"
+
+msgid "Claim"
+msgstr "受け取る"
+
+msgid "Claim %1 coins"
+msgstr "%1コインを受け取る"
+
+#: app/gui/application/MessagesView.ts:315:53
+msgid "Claim all gifts"
+msgstr "すべてのギフトを受け取る"
+
+#: app/gui/settings/cosmeticCatalog.ts:11:14
+msgid "Classic"
+msgstr "クラシック"
+
+#: app/gui/application/welcome.ts:26:9
+msgid "Click to continue"
+msgstr "クリックで次へ"
+
+#: app/gui/application/welcome.ts:27:10
+msgid "Click to enter"
+msgstr "クリックで入店"
+
+#: app/gui/application/welcome.ts:25:11
+msgid "Click to reveal the message"
+msgstr "クリックでメッセージをすべて表示"
+
+#: app/gui/application/welcome.ts:28:10
+msgid "Click to try again"
+msgstr "クリックで再試行"
+
+msgid "Close"
+msgstr "閉じる"
+
+#: app/gui/application/PortraitViewer.ts:110:34
+msgid "Close portrait"
+msgstr "ポートレートを閉じる"
+
+#: app/replay/RoundList.ts:54:7
+msgid "Close round list"
+msgstr "局一覧を閉じる"
+
+#: app/gui/audio/AudioControls.ts:152:7
+msgid "Close settings"
+msgstr "設定を閉じる"
+
+#: app/gui/application/widgets.ts:333:22
+msgid "Code phrase"
+msgstr "ログインコード"
+
+#: app/gui/application/MessagesView.ts:199:67
+msgid "Coins"
+msgstr "コイン"
+
+#: app/gui/application/MenuView.ts:1395:14
+#: app/gui/overlay/components/sessionResults.ts:240:11
+msgid "Coins: %1"
+msgstr "コイン：%1"
+
+#: app/gui/kit/expandable.ts:178:40
+msgid "Collapse automatic play controls"
+msgstr "自動操作を折りたたむ"
+
+#: app/replay/ReplayToolbar.ts:71:9
+msgid "Collapse replay controls"
+msgstr "牌譜操作を折りたたむ"
+
+#: app/replay/ReplayToolbar.ts:70:9
+msgid "Collapse watch controls"
+msgstr "観戦操作を折りたたむ"
+
+#: app/i18n/achievements.ts:14:25
+msgid "Collect %1 dora"
+msgstr "ドラを%1枚集める"
+
+#: src/menu.rs
+msgid "Common lobby"
+msgstr "共通ロビー"
+
+#: app/gui/application/MenuView.ts:1279:45
+msgid "Complete registration"
+msgstr "登録を完了する"
+
+#: app/gui/overlay/components/roundResults.ts:450:27
+msgid "Confirm in %1s%2"
+msgstr "%1秒以内に確認%2"
+
+#: app/gui/overlay/components/roundResults.ts:443:13
+msgid "Confirm when you are ready to continue"
+msgstr "続ける準備ができたら確認してください"
+
+#: app/watch/application.ts:49:27 app/watch/application.ts:284:29
+msgid "Connecting to broadcast…"
+msgstr "配信に接続中…"
+
+#: app/gui/overlay/components/gameStatus.ts:47:29
+msgid "Connection unstable"
+msgstr "接続が不安定です"
+
+#: app/gui/overlay/components/gameStatus.ts:212:54
+msgid "Connection: %1"
+msgstr "接続：%1"
+
+#: app/gui/overlay/components/roundResults.ts:204:60
+#: app/gui/overlay/components/roundResults.ts:253:55
+#: app/gui/overlay/components/roundResults.ts:435:9
+msgid "Continue"
+msgstr "続ける"
+
+#: app/gui/overlay/components/roundResults.ts:434:11
+msgid "Continue to next round"
+msgstr "次の局へ"
+
+#: app/gui/overlay/components/roundResults.ts:433:11
+msgid "Continue to results"
+msgstr "最終結果へ"
+
+#: app/gui/overlay/components/sessionResults.ts:164:34
+msgid "Copied"
+msgstr "コピー済み"
+
+#: app/gui/application/MenuView.ts:1166:9
+#: app/gui/overlay/components/sessionResults.ts:109:66
+#: app/gui/overlay/components/sessionResults.ts:165:59
+#: app/gui/overlay/components/sessionResults.ts:283:23
+msgid "Copy link"
+msgstr "リンクをコピー"
+
+#: app/gui/overlay/components/sessionResults.ts:164:54
+#: app/gui/overlay/components/watchLinkButton.ts:47:48
+msgid "Copy unavailable"
+msgstr "コピーできません"
+
+#: app/gui/overlay/components/watchLinkButton.ts:25:46
+msgid "Copy watch link"
+msgstr "観戦リンクをコピー"
+
+#: app/gui/application/GamingProfileView.ts:355:41
+#: app/i18n/achievements.ts:17:48
+msgid "Counted yakuman"
+msgstr "数え役満"
+
+#: app/gui/overlay/components/roundYaku.ts:31:12
+msgid "Daisangen"
+msgstr "大三元"
+
+#: app/gui/overlay/components/roundYaku.ts:55:12
+msgid "Daisharin"
+msgstr "大車輪"
+
+#: app/gui/overlay/components/roundYaku.ts:25:12
+msgid "Daisuushii"
+msgstr "大四喜"
+
+#: app/gui/application/GamingProfileView.ts:445:20
+msgid "Damaten"
+msgstr "ダマテン"
+
+#: app/gui/overlay/components/gameStatus.ts:149:51
+msgid "Decision time"
+msgstr "持ち時間"
+
+#: app/gui/overlay/hud.ts:873:20
+msgid "Declare %1"
+msgstr "%1を宣言"
+
+#: src/menu.rs
+msgid "Decline"
+msgstr "断る"
+
+#: app/i18n/characters.ts:94:19
+msgid "Did you hear that tiny ‘yes’? That was me when I saw your score."
+msgstr "小さく「やった」って聞こえた？ あなたの点数を見たときの私の声。"
+
+#: app/gui/overlay/components/automationControls.ts:40:72
+msgid "Discard"
+msgstr "打牌"
+
+#: app/replay/roundEntries.ts:41:38
+msgid "Discarder: %1"
+msgstr "放銃者：%1"
+
+#: app/gui/overlay/components/gameStatus.ts:43:50
+msgid "Disconnected"
+msgstr "切断されました"
+
+#: app/gui/settings/backgroundCatalog.ts:25:14
+msgid "Dont turn it yet"
+msgstr "まだめくらないで"
+
+#: app/gui/application/GamingProfileView.ts:378:27
+#: app/gui/overlay/components/roundResults.ts:614:35
+#: app/gui/overlay/components/roundYaku.ts:166:12
+msgid "Dora"
+msgstr "ドラ"
+
+#: app/gui/overlay/components/roundYaku.ts:94:12
+msgid "Double riichi"
+msgstr "ダブル立直"
+
+#: src/ui.rs
+msgid "Double-click"
+msgstr "ダブルクリック"
+
+#: app/gui/application/PortraitViewer.ts:105:22
+msgid ""
+"Drag to explore the outfit. Scroll or use the slider to zoom. Press Escape "
+"to close."
+msgstr ""
+"ドラッグして衣装を詳しく見られます。スクロールまたはスライダーで拡大・縮小で"
+"きます。Escapeキーで閉じます。"
+
+#: app/gui/overlay/characters/DeclarationTitle.ts:44:74
+#: app/gui/overlay/components/hudActions.ts:50:14 app/gui/overlay/hud.ts:152:70
+#: app/gui/overlay/hud.ts:232:60
+msgid "Draw"
+msgstr "流局"
+
+#: app/gui/settings/cosmeticCatalog.ts:29:14
+msgid "Drumstick"
+msgstr "チキンレッグ"
+
+#: app/gui/application/GamingProfileView.ts:460:10
+#: app/gui/overlay/components/greeting.ts:28:22
+#: app/gui/overlay/components/waitPanel.ts:18:9 app/i18n/achievements.ts:11:21
+#: app/replay/roundEntries.ts:8:12
+msgid "East"
+msgstr "東"
+
+#: app/gui/overlay/components/roundYaku.ts:133:12
+msgid "East round wind"
+msgstr "場風：東"
+
+#: app/gui/overlay/components/roundYaku.ts:145:12
+msgid "East seat wind"
+msgstr "自風：東"
+
+#: app/gui/audio/AudioControls.ts:161:16
+msgid "Effects"
+msgstr "効果音"
+
+#: app/i18n/characters.ts:119:17
+msgid "Eirlys Snowfeather"
+msgstr "エイリス・スノーフェザー"
+
+#: app/i18n/characters.ts:120:20
+msgid ""
+"Eirlys had learnt to keep a perfectly straight face while waiting for her "
+"winning tile. It took her rather longer to discover why Hiyori kept "
+"glancing at her tea. The little cloud of steam above the cup had begun to "
+"snow. The next evening Hiyori brought Eirlys a cup with a lid. Eirlys, "
+"who’d noticed a thing or two herself, brought Hiyori a woolly hat big "
+"enough to hide both ears."
+msgstr ""
+"和了牌を待つ間も、エイリスは顔色ひとつ変えずにいられるようになった。ヒヨリがなぜちらちらと自分のお茶を見るのか、気づくまでにはもっと時間がかかった。"
+"湯呑みの上にぽっかり浮かぶ小さな湯気の雲から、雪が降り出していたのだ。翌晩、ヒヨリはエイリスに蓋付きの湯呑みを持ってきた。エイリスのほうも、ちょっと"
+"気づいたことがあったらしい。ヒヨリに持ってきたのは、両耳がすっぽり隠れる毛糸の帽子だった。"
+
+#: app/gui/application/widgets.ts:329:14
+msgid "Email"
+msgstr "メール"
+
+#: app/gui/settings/cosmeticCatalog.ts:19:14
+msgid "Ember basalt"
+msgstr "残り火の玄武岩"
+
+#: app/gui/application/MenuView.ts:593:32
+#: app/gui/application/MenuView.ts:692:50
+msgid "Event lobbies"
+msgstr "イベントロビー"
+
+#: app/gui/application/MenuView.ts:822:9
+msgid "Event lobby"
+msgstr "イベントロビー"
+
+#: src/menu.rs
+msgid "You can fold the ticket and whisper a magic phrase to it, and something unusual will happen. Maybe, a new acquaintance will hear you calling and come to play with you."
+msgstr "チケットを折って魔法の言葉をそっとささやくと、不思議なことが起こります。もしかすると、まだ見ぬ誰かがあなたの呼び声を聞いて、一緒に麻雀を打ちに来てくれるかもしれません。"
+
+#: app/gui/overlay/components/roundResults.ts:65:12
+#: app/replay/roundEntries.ts:36:15
+msgid "Exhaustive draw"
+msgstr "流局"
+
+#: src/replay_wall.rs
+msgid "Exit game"
+msgstr "対局を退出"
+
+#: app/replay/application.ts:53:5 app/replay/ReplayToolbar.ts:141:51
+msgid "Exit replay"
+msgstr "牌譜を閉じる"
+
+#: app/replay/ReplayToolbar.ts:141:27 app/watch/application.ts:48:59
+msgid "Exit watch"
+msgstr "観戦を終了"
+
+#: app/gui/kit/expandable.ts:179:38
+msgid "Expand automatic play controls"
+msgstr "自動操作を展開"
+
+#: app/replay/ReplayToolbar.ts:68:9
+msgid "Expand replay controls"
+msgstr "牌譜操作を展開"
+
+#: app/replay/ReplayToolbar.ts:67:9
+msgid "Expand watch controls"
+msgstr "観戦操作を展開"
+
+#: app/gui/overlay/components/onlineRank.ts:17:3
+msgid "Expert"
+msgstr "エキスパート"
+
+#: app/gui/application/MessagesView.ts:235:7
+msgid "Expires %1"
+msgstr "有効期限 %1"
+
+#: app/backend/store/reducers.ts:407:26
+msgid "Failed to enter lobby"
+msgstr "ロビーに入れませんでした"
+
+#: app/backend/store/reducers.ts:412:25
+msgid "Failed to exit lobby"
+msgstr "ロビーから退出できませんでした"
+
+#: app/backend/store/reducers.ts:330:27
+msgid "Failed to request matchmaking"
+msgstr "マッチングを開始できませんでした"
+
+#: app/backend/store/reducers.ts:417:25
+msgid "Failed to send chat message to lobby"
+msgstr "ロビーにメッセージを送信できませんでした"
+
+#: app/i18n/achievements.ts:15:26
+msgid "Finish above %1 points %2 time"
+msgid_plural "Finish above %1 points %2 times"
+msgstr[0] "%1点を超えて%2回対局を終える"
+
+#: app/gui/overlay/hud.ts:178:24
+msgid "Forfeit challenge · +5 crystals"
+msgstr "棄権・結晶+5個"
+
+#: src/table.rs
+msgid "Furiten"
+msgstr "フリテン"
+
+#: app/gui/overlay/components/gameStatus.ts:63:59
+msgid "Furiten · Ron unavailable"
+msgstr "フリテン・ロン不可"
+
+#: app/gui/overlay/components/gameStatus.ts:148:59
+msgid "Furiten: Ron unavailable"
+msgstr "フリテン：ロン不可"
+
+#: app/gui/application/GamingProfileView.ts:306:7
+#: app/gui/application/GamingProfileView.ts:317:7
+msgid "Game %1"
+msgstr "対局%1"
+
+#: app/watch/application.ts:222:15
+msgid "Game already ended"
+msgstr "対局は終了しています"
+
+#: src/profile.rs
+msgid "Game history"
+msgstr "対局履歴"
+
+#: app/watch/application.ts:62:31 app/watch/application.ts:224:17
+msgid "Game interrupted"
+msgstr "対局が中断されました"
+
+#: app/gui/application/GamingProfileView.ts:145:15
+#: app/gui/overlay/components/sessionResults.ts:131:43
+#: app/gui/overlay/components/sessionResults.ts:169:54
+msgid "Game results"
+msgstr "対局結果"
+
+#: app/gui/audio/AudioControls.ts:104:53 app/gui/audio/AudioControls.ts:113:36
+msgid "Game settings"
+msgstr "ゲーム設定"
+
+#: app/watch/application.ts:225:17 app/watch/application.ts:286:34
+msgid "Game unavailable"
+msgstr "対局を利用できません"
+
+#: app/gui/application/GamingProfileView.ts:42:15
+msgid "Games"
+msgstr "対局"
+
+#: app/gui/application/GamingProfileView.ts:144:15
+msgid "Games and hand wins"
+msgstr "対局と和了"
+
+#: app/gui/application/GamingProfileView.ts:29:26
+msgid "Gaming profile"
+msgstr "ゲームプロフィール"
+
+#: app/gui/application/MessagesView.ts:200:64
+msgid "Gems"
+msgstr "クリスタル"
+
+#: app/i18n/characters.ts:147:17
+msgid "Genshu Takamine"
+msgstr "タカミネ ゲンシュウ"
+
+#: app/i18n/characters.ts:148:20
+msgid ""
+"At Little Sparrow a girl was taking her time over a discard. Her father drew "
+"breath. “I taught you to play, too,” Genshu whispered, laying a hand on his "
+"sleeve. “I know what you’d do.” She put out the three of bamboo. The old "
+"teacher pulled up a chair. “Now that,” he said with delight, “you’ll have to "
+"explain to me.”"
+msgstr ""
+"リトルスパローで、女の子がどの牌を切ろうかじっくり考えていた。父親が口を開き"
+"かけると、ゲンシュウはその袖にそっと手を置いてささやいた。「君に麻雀を教えた"
+"のも私だよ。君なら何を切るかはわかってる」女の子が三索を切った。老先生はうれ"
+"しそうに椅子を引き寄せた。「ほう、これはひとつ、先生に教えてくれんかね」"
+
+#: app/gui/application/MessagesView.ts:315:26
+msgid "Gifts claimed"
+msgstr "ギフト受取済み"
+
+#: app/gui/settings/cosmeticCatalog.ts:17:14
+msgid "Glacier glass"
+msgstr "氷河ガラス"
+
+#: app/gui/application/MenuView.ts:2145:7
+msgid "Go back"
+msgstr "戻る"
+
+#: src/menu.rs
+msgid "Go to team"
+msgstr "チームへ"
+
+#: src/menu.rs
+msgid "Gold lucky ticket"
+msgstr "金のラッキーチケット"
+
+#: app/gui/application/MessagesView.ts:207:72
+msgid "Gold tickets"
+msgstr "金チケット"
+
+#: src/menu.rs
+msgid "Gold tickets: %1"
+msgstr "金のラッキーチケット：%1枚"
+
+#: app/gui/settings/cosmeticCatalog.ts:15:14
+msgid "Golden cedar"
+msgstr "黄金の杉"
+
+#: app/gui/overlay/components/onlineRank.ts:19:3
+msgid "Grandmaster"
+msgstr "グランドマスター"
+
+#: app/gui/overlay/components/waitPanel.ts:23:9
+msgid "Green dragon"
+msgstr "發"
+
+#: app/gui/overlay/components/roundYaku.ts:127:12
+msgid "Haitei"
+msgstr "海底摸月"
+
+#: app/gui/overlay/components/roundYaku.ts:157:12
+msgid "Haku"
+msgstr "白"
+
+#: app/gui/overlay/components/roundResults.ts:664:7
+msgid "Hand payment"
+msgstr "和了の支払い"
+
+#: app/gui/application/GamingProfileView.ts:459:9
+msgid "Hand wins by seat wind"
+msgstr "自風別の和了数"
+
+#: app/gui/application/GamingProfileView.ts:429:5
+msgid "Hand wins by seat wind · All games"
+msgstr "自風別の和了数・全対局"
+
+#: app/replay/ReplayToolbar.ts:52:18
+msgid "Hands"
+msgstr "手牌"
+
+#: app/i18n/characters.ts:28:17
+msgid "Haruka Saeki"
+msgstr "サエキ ハルカ"
+
+#: app/i18n/characters.ts:29:20
+msgid ""
+"Between lessons at the Mahjong Academy, Haruka serves tea at Little Sparrow. "
+"On your second morning in Eastern Harbour she leaned across the counter and "
+"asked, “The usual?” There was the blue cup you’d admired yesterday, with the "
+"chipped saucer and two lumps of sugar. You’d been in town for twenty hours "
+"and already you were a regular."
+msgstr ""
+"麻雀学院の授業の合間、ハルカはリトルスパローでお茶を出している。東港で迎えた"
+"二度目の朝、カウンターから身を乗り出して、ひと言。「いつもの？」目の前には、"
+"昨日あなたが見とれた青いカップ。縁の欠けた受け皿に、角砂糖が二つ。この町に来"
+"てまだ二十時間。あなたはもう常連だ。"
+
+#: app/gui/overlay/components/roundYaku.ts:160:12
+msgid "Hatsu"
+msgstr "發"
+
+#: app/i18n/characters.ts:114:20
+msgid ""
+"He wants to play too. I told him he can sit on my sleeve and keep score. You "
+"in?"
+msgstr "この子も打ちたいんだって。袖に乗って点を数える係ならいいよって言っといた。やる？"
+
+#: app/i18n/characters.ts:93:20
+msgid ""
+"Hear that little squeak? That’s me pulling out a chair for you. Fancy a game?"
+msgstr "今、キュッて聞こえた？ あなたの椅子を引いた音。一緒に打たない？"
+
+#: app/i18n/characters.ts:121:20
+msgid "Hear the tiles at the next table? Let’s see if we can play along."
+msgstr "隣の卓の牌の音、聞こえる？ 私たちも合わせてみましょうか。"
+
+#: app/gui/settings/tableSurface.ts:34:14
+msgid "Herringbone"
+msgstr "ヘリンボーン"
+
+#: app/replay/ReplayToolbar.ts:264:27
+msgid "Hide wall"
+msgstr "山を隠す"
+
+#: app/i18n/characters.ts:91:17
+msgid "Hina Otonashi"
+msgstr "オトナシ ヒナ"
+
+#: app/i18n/characters.ts:92:20
+msgid ""
+"Hina records Eastern Harbour for her radio show. This term she asked the "
+"night class for the sound of home. Between a kettle and a distant "
+"thunderstorm you can hear four pairs of hands mixing tiles. It was the only "
+"recording everyone recognised."
+msgstr ""
+"ラジオ番組のために東港の音を集めるヒナ。今学期は夜間部のみんなに故郷の音を頼"
+"んだ。やかんの音と遠雷の間に、四人で牌を混ぜる音がする。全員が何の音か分かっ"
+"たのは、その録音だけだった。"
+
+#: app/i18n/characters.ts:42:17
+msgid "Hiyori Umezawa"
+msgstr "ウメザワ ヒヨリ"
+
+#: app/i18n/characters.ts:43:20
+msgid ""
+"Hiyori’s cat ears stand straight up whenever she draws a tile she likes. She "
+"spent a whole winter practising in front of a mirror until she could draw a "
+"red five without so much as a twitch. Then, at the spring tournament, "
+"somebody asked what the purring sound was."
+msgstr ""
+"いい牌をツモると、ヒヨリの猫耳はぴんと立つ。ひと冬かけて鏡の前で特訓し、赤五"
+"を引いても耳ひとつ動かさずにいられるようになった。ところが春の大会で、誰かが"
+"尋ねた。「さっきからゴロゴロ喉を鳴らしてるの、誰？」"
+
+#: app/gui/overlay/components/roundYaku.ts:61:12
+msgid "Honitsu"
+msgstr "混一色"
+
+#: app/gui/overlay/components/roundYaku.ts:76:12
+msgid "Honroutou"
+msgstr "混老頭"
+
+#: app/gui/overlay/components/roundYaku.ts:130:12
+msgid "Houtei"
+msgstr "河底"
+
+#: app/i18n/characters.ts:45:19
+msgid "I did purr, didn’t I? Well, that’s a team secret now."
+msgstr "やっぱり喉、ゴロゴロ鳴ってた？ じゃ、今からチームの秘密ね。"
+
+#: app/i18n/characters.ts:52:19
+msgid "I keep a map of my defeats. Would you sign by the little shipwreck?"
+msgstr "負けた対局を地図にしてるの。この小さな沈没船の横にサインしてくれる？"
+
+#: app/i18n/characters.ts:59:19
+msgid ""
+"I meant to look up when the first star came out. You had my whole attention."
+msgstr "一番星が出たら空を見上げるつもりだったの。あなたの打ち方にすっかり見入っちゃった。"
+
+#: app/i18n/characters.ts:108:19
+msgid ""
+"I shall have to introduce you to the dolls. They like to know who I’m "
+"working with."
+msgstr "お人形たちにあなたを紹介しなくては。私が誰と組むのか、知りたがりますから。"
+
+#: app/i18n/characters.ts:86:20
+msgid ""
+"I was just about to turn the little bird round. Would you be our fourth?"
+msgstr "ちょうどスズメをこっちに向けようとしてたの。四人目、お願いできる？"
+
+#: app/i18n/characters.ts:80:19
+msgid ""
+"I was still plotting my comeback when they put up the scores! Got room for a "
+"captain?"
+msgstr "まだ逆転の手を考えてたのに、もう結果が出てたよ！ 船長の席、空いてる？"
+
+#: app/i18n/characters.ts:137:21
+msgid "If you pass the hotel, do look in. I’m at the desk these days."
+msgstr "ホテルの前を通ったらお寄りください。今は私がフロントにおりますので。"
+
+#: app/gui/overlay/components/roundYaku.ts:109:12
+msgid "Iipeikou"
+msgstr "一盃口"
+
+#: app/replay/application.ts:36:50 app/replay/application.ts:135:36
+msgid "Invalid replay link"
+msgstr "無効な牌譜リンクです"
+
+#: src/menu.rs
+msgid "Invitation at Little Sparrow"
+msgstr "リトルスパローへの招待"
+
+#: app/gui/overlay/components/roundYaku.ts:118:12
+msgid "Ippatsu"
+msgstr "一発"
+
+#: app/gui/overlay/components/roundYaku.ts:97:12
+msgid "Ittsu"
+msgstr "一気通貫"
+
+#: app/i18n/characters.ts:65:20
+msgid "It’s quiet here. Shall we play?"
+msgstr "ここは静かね。打つ？"
+
+#: app/i18n/characters.ts:58:20
+msgid "I’d love a game. If you outscore me, may I join your team?"
+msgstr "ぜひ一局。私よりたくさん点を取ったら、あなたのチームに入れてくれる？"
+
+#: app/i18n/characters.ts:88:21
+msgid "I’m glad we met. Give me a wave next time you come in."
+msgstr "会えてよかった。今度お店に来たら手を振ってね。"
+
+#: app/i18n/characters.ts:107:20
+msgid "I’m in the beginners’ class. Have been for years. Care for a game?"
+msgstr "初心者教室に通っておりますの。もう何年も。一局いかが？"
+
+#: app/i18n/characters.ts:95:21
+msgid ""
+"I’m off to catch the boat whistles. You can hear three at once from the "
+"bridge."
+msgstr "船の汽笛を録りに行ってくるね。橋の上だと三つ同時に聞こえるんだよ。"
+
+#: app/i18n/characters.ts:116:21
+msgid ""
+"I’m putting the kettle on. You can stay if you like. I’m getting quite good "
+"at tea."
+msgstr "お湯を沸かすよ。よかったらいてね。お茶、だいぶ上手に淹れられるようになったんだ。"
+
+#: app/i18n/characters.ts:122:19
+msgid ""
+"I’ve been tapping my foot under the table. I think our team has a tune "
+"already."
+msgstr "卓の下でずっと足で拍子を取ってたの。もう私たちのチームの曲ができたみたい。"
+
+#: app/i18n/characters.ts:44:20
+msgid "I’ve put the good tea on. Let’s see which of us forgets to drink it."
+msgstr "とっておきのお茶を淹れたよ。さて、飲むのを忘れるのはどっちかな？"
+
+#: app/gui/settings/cosmeticCatalog.ts:23:14
+msgid "Jade fish"
+msgstr "翡翠の魚"
+
+#: app/gui/settings/tableSurface.ts:41:14
+msgid "Jade velvet"
+msgstr "翡翠色のベルベット"
+
+#: app/gui/application/MenuView.ts:927:39
+msgid "Join match"
+msgstr "対局に参加"
+
+#: app/gui/overlay/components/roundYaku.ts:67:12
+msgid "Junchan"
+msgstr "純全帯幺九"
+
+#: app/gui/overlay/components/hudActions.ts:43:14
+msgid "Kan"
+msgstr "カン"
+
+#: app/gui/settings/backgroundCatalog.ts:27:14
+msgid "Knees above the sill"
+msgstr "窓辺に上げた膝"
+
+#: app/gui/overlay/components/roundYaku.ts:10:12
+msgid "Kokushi musou"
+msgstr "国士無双"
+
+#: app/gui/overlay/components/roundYaku.ts:7:12
+msgid "Kokushi musou (13-sided)"
+msgstr "国士無双十三面待ち"
+
+#: app/gui/application/MenuView.ts:527:33
+msgid "Landscape orientation required"
+msgstr "横向きにしてください"
+
+#: app/gui/audio/AudioControls.ts:240:51
+#: app/gui/settings/LanguageSelector.ts:31:50
+msgid "Language"
+msgstr "言語"
+
+#: app/gui/settings/backgroundCatalog.ts:29:14
+msgid "Last chair up"
+msgstr "最後の椅子"
+
+#: app/gui/settings/backgroundCatalog.ts:31:14
+msgid "Late tea by the glass"
+msgstr "窓辺の遅いお茶"
+
+#: app/gui/settings/backgroundCatalog.ts:33:14
+msgid "Laundry weather"
+msgstr "洗濯日和"
+
+#: app/gui/settings/backgroundCatalog.ts:35:14
+msgid "Lemon on the house"
+msgstr "レモンはお店のおごり"
+
+#: app/i18n/characters.ts:32:21
+msgid "Let’s leave it for another day. Your usual?"
+msgstr "また今度にしようね。いつものにする？"
+
+#: app/gui/settings/tableSurface.ts:20:14
+msgid "Linen"
+msgstr "リネン"
+
+#: app/gui/overlay/components/watchLinkButton.ts:47:23
+msgid "Link copied"
+msgstr "リンクをコピーしました"
+
+#: app/i18n/characters.ts:56:17
+msgid "Liora Asterveil"
+msgstr "リオラ・アスターヴェイル"
+
+#: app/i18n/characters.ts:57:20
+msgid ""
+"Since word got round that an astronomer in Eastern Harbour was looking for a "
+"lost constellation, drawings of the night sky have reached Liora from all "
+"seven worlds. She keeps one square of plain grey paper in its envelope. On "
+"the envelope, in a child’s careful hand, are the words “I’m sorry about the "
+"weather. I’ll try again tomorrow.”"
+msgstr ""
+"東港の天文学者が行方知れずの星座を探している。そんな噂が広まってから、リオラ"
+"のもとには七つの世界から夜空の絵が届く。何も描かれていない灰色の四角い紙が一"
+"枚、封筒に入れたまま大切にとってある。封筒には、子どものていねいな字で"
+"「お天気がわるくてごめんなさい。あしたまたやってみます」。"
+
+#: app/gui/settings/backgroundCatalog.ts:37:14
+msgid "Listen after the bell"
+msgstr "鐘のあとに耳を澄ませて"
+
+#: app/gui/application/RenderSurface.ts:63:11
+msgid "Little Sparrow mahjong café"
+msgstr "麻雀喫茶リトルスパロー"
+
+#: app/gui/application/GamingProfileView.ts:113:36
+msgid "Loading gaming profile…"
+msgstr "ゲームプロフィールを読み込み中…"
+
+#: app/replay/application.ts:57:21 app/replay/application.ts:115:23
+msgid "Loading replay…"
+msgstr "牌譜を読み込み中…"
+
+#: app/gui/helpers/loadingProgressBar.ts:23:51
+#: app/gui/helpers/loadingProgressBar.ts:57:27
+msgid "Loading resources: %1%"
+msgstr "リソースを読み込み中：%1%"
+
+#: app/gui/application/LoginFrame.ts:81:47
+#: app/gui/application/MenuView.ts:726:9
+#: app/gui/application/PortraitLoadingIndicator.ts:28:46
+#: app/gui/helpers/loadingScreen.ts:270:19 app/index.ts:11:41
+msgid "Loading…"
+msgstr "読み込み中…"
+
+#: app/gui/application/MenuView.ts:942:33
+msgid "Lobby chat"
+msgstr "ロビーチャット"
+
+#: app/gui/application/LoginFrame.ts:80:44
+#: app/gui/application/LoginFrame.ts:82:44
+#: app/gui/application/LoginFrame.ts:133:25
+#: app/gui/application/MenuView.ts:592:31
+msgid "Log in"
+msgstr "ログイン"
+
+#: app/backend/store/reducers.ts:309:56
+msgid "Login failed"
+msgstr "ログインに失敗しました"
+
+#: app/gui/application/ShopView.ts:30:14
+msgid "Magic tools"
+msgstr "魔法の道具"
+
+#: app/gui/application/RenderSurface.ts:62:11
+msgid "Mahjong table and game controls"
+msgstr "麻雀卓とゲーム操作"
+
+#: app/i18n/characters.ts:133:17
+msgid "Masato Saionji"
+msgstr "サイオンジ マサト"
+
+#: app/i18n/characters.ts:134:20
+msgid ""
+"Halfway through her audition at the old harbour hotel, the young pianist "
+"lost her place. “I once played the same eight bars eleven times,” said "
+"Masato from the doorway. “Did they let you stay?” “For forty years.” He drew "
+"up a chair. “I own the place now. I’d rather like to hear how that piece "
+"ends.”"
+msgstr ""
+"港の古いホテルでオーディションを受けていた若いピアニストが、曲の途中で譜面を"
+"見失った。「私なんか、同じ八小節を十一回も繰り返したことがあるよ」と、戸口か"
+"らマサトが声をかけた。「それでも雇ってもらえたんですか？」「四十年もね」椅子"
+"を引き寄せて、彼は続けた。「今じゃ私がここのオーナーだ。その曲の続き、ぜひ聴"
+"かせてほしいな」"
+
+#: app/gui/overlay/components/onlineRank.ts:18:3
+msgid "Master"
+msgstr "マスター"
+
+#: app/gui/application/GamingProfileView.ts:268:31 app/gui/kit/data.ts:133:37
+#: app/gui/kit/data.ts:157:27
+msgid "Maximum rank"
+msgstr "最高ランク"
+
+#: app/gui/overlay/components/gameStatus.ts:45:29
+msgid "Measuring connection…"
+msgstr "接続を測定中…"
+
+#: src/menu.rs
+msgid "Meet your teammate"
+msgstr "仲間に会う"
+
+#: app/gui/overlay/components/roundYaku.ts:112:12
+msgid "Menzentsumo"
+msgstr "門前清自摸和"
+
+#: app/gui/application/widgets.ts:331:16
+msgid "Message"
+msgstr "メッセージ"
+
+#: app/gui/application/MenuView.ts:1303:9
+#: app/gui/application/MessagesView.ts:61:26
+#: app/gui/application/MessagesView.ts:64:15
+msgid "Messages"
+msgstr "メッセージ"
+
+#: app/gui/settings/backgroundCatalog.ts:39:14
+msgid "Midnight in the fountain"
+msgstr "噴水の真夜中"
+
+#: app/i18n/characters.ts:35:17
+msgid "Midori Hayase"
+msgstr "ハヤセ ミドリ"
+
+#: app/gui/application/welcome.ts:41:7
+msgid "As a new visitor, you’re entitled to some bonus coins that you can exchange for \"lucky tickets\" — and I’ll throw in three extra tickets just for you, free of charge! Pretty great, right? You can earn more coins by playing the game — you do know how to play Riichi, don’t you?"
+msgstr "初めてのお客さんには、「ラッキーチケット」と交換できるボーナスコインをプレゼントします。それに、私から特別にチケットを三枚、無料でお付けしますね！なかなか素敵でしょう？コインはゲームを遊んでも増やせますよ。リーチ麻雀の遊び方は、ご存じですよね？"
+
+#: app/i18n/characters.ts:36:20
+msgid ""
+"On your first free afternoon in Eastern Harbour, Midori took you along on "
+"her delivery round. By teatime you knew how to get from the quay to the "
+"theatre in four minutes, where to oil a bicycle chain for nothing and which "
+"of the eleven stone lions along the canal would purr if you scratched it "
+"under the chin."
+msgstr ""
+"東港に来て初めて午後が丸ごと空いた日、ミドリが配達に連れ出してくれた。お茶の"
+"時間までには、波止場から劇場まで四分で行ける道も、自転車のチェーンにただで油"
+"を差してくれる店も、運河沿いに並ぶ十一頭の石の獅子のうち、あごの下をかいてや"
+"ると喉を鳴らすのがどの一頭かも、すっかり覚えていた。"
+
+#: app/gui/settings/cosmeticCatalog.ts:27:14
+msgid "Moon feather"
+msgstr "月の羽"
+
+#: app/gui/settings/backgroundCatalog.ts:41:14
+msgid "Moths at the window"
+msgstr "窓辺の蛾"
+
+#: app/gui/audio/AudioControls.ts:160:14
+msgid "Music"
+msgstr "音楽"
+
+msgid "Mute"
+msgstr "ミュート"
+
+msgid "Mute %1"
+msgstr "%1をミュート"
+
+#: src/menu.rs
+msgid "My team"
+msgstr "マイチーム"
+
+#: app/i18n/characters.ts:77:17
+msgid "Natsumi Minato"
+msgstr "ミナト ナツミ"
+
+#: app/i18n/characters.ts:78:20
+msgid ""
+"Natsumi learnt mahjong from sailors waiting for the tide at her family’s "
+"café. For years she thought the player in last place had to leave halfway "
+"through the game and run down the quay. Then she played her first full game "
+"at the Academy and discovered just how good a comeback feels."
+msgstr ""
+"ナツミに麻雀を教えたのは、実家の喫茶店で潮を待つ船乗りたちだ。何年もの間、最"
+"下位の人は対局の途中で席を立ち、波止場まで走らなければいけないのだと思ってい"
+"た。学院で初めて最後まで打ってみて、逆転ってこんなに気持ちいいんだと知った。"
+
+#: app/replay/ReplayToolbar.ts:121:21
+msgid "Next round"
+msgstr "次の局"
+
+#: app/gui/overlay/components/gameStatus.ts:32:9
+msgid "Next round in %1s"
+msgstr "次の局まで%1秒"
+
+#: app/replay/ReplayToolbar.ts:120:16
+msgid "Next turn"
+msgstr "次の手順"
+
+#: app/gui/application/MessagesView.ts:144:31
+msgid "No messages yet."
+msgstr "メッセージはまだありません。"
+
+#: app/gui/application/MenuModel.ts
+msgid "No one answered that earlier invitation."
+msgstr "前の招待状に返事はありませんでした。"
+
+#: src/menu.rs
+msgid "No one replied"
+msgstr "返事はありませんでした"
+
+#: app/gui/application/MenuView.ts:1112:29
+msgid "No ongoing games in this lobby."
+msgstr "このロビーには進行中の対局がありません。"
+
+msgid "No players online."
+msgstr "オンラインのプレイヤーはいません。"
+
+#: app/gui/settings/backgroundCatalog.ts:43:14
+msgid "No seat like the front"
+msgstr "やっぱり一番前の席"
+
+#: app/replay/roundEntries.ts:42:33
+msgid "No winner"
+msgstr "和了者なし"
+
+#: app/gui/application/GamingProfileView.ts:408:7
+msgid "No winning hands in your recent games yet."
+msgstr "最近の対局にはまだ和了がありません。"
+
+#: app/gui/kit/pieChart.ts:61:24
+msgid "No wins yet"
+msgstr "まだ和了がありません"
+
+#: app/gui/overlay/components/waitPanel.ts:11:53
+msgid "No yaku"
+msgstr "役なし"
+
+#: app/gui/application/GamingProfileView.ts:158:40
+msgid "No yakuman achieved yet."
+msgstr "まだ役満を達成していません。"
+
+#: app/gui/application/GamingProfileView.ts:460:62
+#: app/gui/overlay/components/greeting.ts:28:74
+#: app/gui/overlay/components/waitPanel.ts:21:9 app/i18n/achievements.ts:11:73
+#: app/replay/roundEntries.ts:17:12
+msgid "North"
+msgstr "北"
+
+#: app/gui/overlay/components/roundYaku.ts:142:12
+msgid "North round wind"
+msgstr "場風：北"
+
+#: app/gui/overlay/components/roundYaku.ts:154:12
+msgid "North seat wind"
+msgstr "自風：北"
+
+#: app/gui/overlay/components/onlineRank.ts:14:3
+msgid "Novice"
+msgstr "初心者"
+
+#: app/gui/settings/cosmeticCatalog.ts:13:14
+msgid "Obsidian mosaic"
+msgstr "黒曜石のモザイク"
+
+#: app/i18n/characters.ts:60:21
+msgid "Oh, there’s no hurry. I once waited six weeks for a gap in the clouds."
+msgstr "急がなくていいのよ。雲が切れるのを六週間待ったこともあるんだから。"
+
+#: app/gui/settings/backgroundCatalog.ts:45:14
+msgid "One for the album"
+msgstr "アルバムに一枚"
+
+#: app/gui/settings/backgroundCatalog.ts:47:14
+msgid "One more stop for tea"
+msgstr "もう一度お茶に立ち寄って"
+
+#: app/gui/settings/backgroundCatalog.ts:49:14
+msgid "One more take"
+msgstr "もうワンテイク"
+
+#: app/gui/settings/backgroundCatalog.ts:51:14
+msgid "One step onto the quay"
+msgstr "岸壁への一歩"
+
+#: app/gui/application/MenuView.ts:1104:49
+msgid "Ongoing games"
+msgstr "進行中の対局"
+
+#: app/gui/application/MenuView.ts:886:7
+msgid "Ongoing games · %1 tables playing"
+msgstr "進行中の対局・対局中の卓：%1"
+
+msgid "Online players"
+msgstr "オンラインプレイヤー"
+
+msgid "Only event administrators can moderate this lobby."
+msgstr "このロビーの管理はイベント管理者のみが行えます。"
+
+#: app/gui/application/GamingProfileView.ts:444:20
+msgid "Open"
+msgstr "副露"
+
+#: app/gui/application/MenuView.ts:1189:9
+msgid "Open in new tab"
+msgstr "新しいタブで開く"
+
+#: app/gui/overlay/components/sessionResults.ts:142:59
+msgid "Open replay"
+msgstr "牌譜を開く"
+
+#: app/gui/application/MessagesView.ts:178:34
+msgid "Opening message…"
+msgstr "メッセージを開いています…"
+
+#: app/replay/RoundList.ts:63:8
+msgid "Outcome / players"
+msgstr "結果／プレイヤー"
+
+#: app/gui/application/PortraitViewer.ts:103:46
+msgid "Outfit zoom"
+msgstr "衣装の拡大・縮小"
+
+#: app/i18n/characters.ts:79:20
+msgid "Outscore me and I’ll join your crew. Deal?"
+msgstr "私より点を取ったら、そっちの船に乗るよ。どう？"
+
+#: app/gui/overlay/components/automationControls.ts:40:55
+#: app/gui/overlay/components/hudActions.ts:57:14
+msgid "Pass"
+msgstr "パス"
+
+#: app/gui/application/widgets.ts:330:17
+msgid "Password"
+msgstr "パスワード"
+
+#: app/replay/ReplayToolbar.ts:292:50
+msgid "Pause"
+msgstr "一時停止"
+
+#: app/gui/overlay/components/roundYaku.ts:106:12
+msgid "Pinfu"
+msgstr "平和"
+
+#: app/gui/application/GamingProfileView.ts:480:7
+msgid "Place %1: %2"
+msgstr "%1位：%2"
+
+#: src/profile.rs
+msgid "Place: %1"
+msgstr "順位：%1"
+
+#: app/gui/application/GamingProfileView.ts:276:34
+msgid "Placements · Last 50 games"
+msgstr "順位・直近50対局"
+
+#: app/gui/kit/data.ts:189:14
+msgid "Placements, oldest to newest: %1"
+msgstr "順位（古い順）：%1"
+
+#: app/gui/application/GamingProfileView.ts:474:34
+msgid "Places · All games"
+msgstr "順位・全対局"
+
+#: app/replay/ReplayToolbar.ts:119:16 app/replay/ReplayToolbar.ts:292:69
+msgid "Play"
+msgstr "再生"
+
+#: app/i18n/achievements.ts:8:27
+msgid "Play %1 game"
+msgid_plural "Play %1 games"
+msgstr[0] "%1対局プレイする"
+
+#: app/gui/application/MenuView.ts:1592:37 app/gui/kit/avatars.ts:105:57
+msgid "Play as %1"
+msgstr "%1でプレイ"
+
+#: src/menu.rs
+msgid "Play challenge"
+msgstr "チャレンジ開始"
+
+#: app/gui/application/MenuView.ts:896:9
+msgid "Play with AI"
+msgstr "AIと対局"
+
+#: app/replay/ReplayToolbar.ts:132:9 app/replay/RoundList.ts:26:49
+#: app/replay/RoundList.ts:39:51
+msgid "Played rounds"
+msgstr "対局した局"
+
+#: app/gui/overlay/components/greeting.ts:86:66
+#: app/gui/overlay/components/roundResults.ts:85:15
+#: app/gui/overlay/components/sessionResults.ts:54:68
+#: app/replay/roundEntries.ts:24:60
+msgid "Player %1"
+msgstr "プレイヤー%1"
+
+#: app/gui/application/MenuView.ts:1205:33
+msgid "Player information"
+msgstr "プレイヤー情報"
+
+#: app/gui/application/MenuModel.ts:370:33
+msgid "Please log in again to watch games."
+msgstr "観戦するには再度ログインしてください。"
+
+#: app/gui/overlay/components/hudActions.ts:8:14
+msgid "Pon"
+msgstr "ポン"
+
+#: app/gui/settings/cosmeticCatalog.ts:21:14
+msgid "Porcelain bloom"
+msgstr "磁器の花"
+
+#: app/replay/ReplayToolbar.ts:117:25
+msgid "Previous round"
+msgstr "前の局"
+
+#: app/replay/ReplayToolbar.ts:118:20
+msgid "Previous turn"
+msgstr "前の手順"
+
+#: app/gui/kit/data.ts:103:14
+msgid "Progress: %1%2, minimum %3, %4"
+msgstr "進捗：%1%2、最低%3、%4"
+
+#: app/i18n/characters.ts:66:19
+msgid "Put my name by yours."
+msgstr "あなたの名前の隣に、私のも。"
+
+#: app/i18n/characters.ts:37:20
+msgid "Race you to the end of East! Higher score wins."
+msgstr "東場が終わるまで競争だよ！ 点が多いほうが勝ち！"
+
+#: app/gui/settings/backgroundCatalog.ts:53:14
+msgid "Rain after the last curtain"
+msgstr "最後の幕が下りたあとの雨"
+
+#: app/gui/settings/backgroundCatalog.ts:55:14
+msgid "Rain on the downbeat"
+msgstr "一拍目の雨"
+
+#: app/gui/settings/backgroundCatalog.ts:57:14
+msgid "Rain over the ferry market"
+msgstr "渡し場の市場に降る雨"
+
+#: app/gui/application/GamingProfileView.ts:257:26
+msgid "Rank progress: %1 RP, minimum %2, %3"
+msgstr "ランク進捗：%1 RP、最低%2、%3"
+
+#: app/gui/overlay/components/sessionResults.ts:225:11
+msgid "Rating: %1"
+msgstr "レーティング：%1"
+
+#: app/gui/application/MenuView.ts:909:15
+#: app/gui/application/MenuView.ts:1096:61
+msgid "Ready"
+msgstr "準備完了"
+
+#: app/gui/overlay/components/greeting.ts:129:64
+#: app/gui/overlay/components/greeting.ts:157:59
+#: app/gui/overlay/components/greeting.ts:240:9
+msgid "Ready to play"
+msgstr "対局の準備完了"
+
+#: app/gui/application/MenuView.ts:908:15
+msgid "Ready ✓"
+msgstr "準備完了 ✓"
+
+#: src/menu.rs
+msgid "Recover ticket result"
+msgstr "ラッキーチケットの結果を復元"
+
+#: app/gui/overlay/components/waitPanel.ts:24:9
+msgid "Red dragon"
+msgstr "中"
+
+#: app/gui/application/MenuView.ts:1416:53
+msgid "Refill"
+msgstr "補充"
+
+#: app/gui/application/MenuView.ts:1405:9
+msgid "Refill 1,000 coins"
+msgstr "1,000コインを補充"
+
+#: app/gui/application/MenuView.ts:1279:23
+msgid "Register"
+msgstr "新規登録"
+
+#: app/i18n/characters.ts:105:17
+msgid "Reika Tsukishiro"
+msgstr "ツキシロ レイカ"
+
+#: app/i18n/characters.ts:106:20
+msgid ""
+"Reika has looked after the theatre dolls for longer than the Academy has "
+"kept attendance records. Every autumn she joins the beginners’ class. By now "
+"the caretaker knows to cover the mirror before her first lesson. One year he "
+"forgot. Reika spent the whole evening teaching him mahjong so he’d have "
+"something else to look at."
+msgstr ""
+"学院に出席簿ができる前から劇場の人形の世話をしているレイカ。毎年秋になると初"
+"級クラスに入る。用務員のおじさんも、レイカの最初の授業の前には鏡に布を掛ける"
+"ものだと、もう心得ている。ある年、うっかり忘れてしまった。レイカはその晩ずっ"
+"と、おじさんに麻雀を教えた。ほかに目のやり場ができるように。"
+
+#: app/gui/audio/AudioControls.ts:139:34
+msgid "Reload"
+msgstr "再読み込み"
+
+msgid "Reload team"
+msgstr "チームを再読込"
+
+#: app/gui/audio/AudioControls.ts:121:54 app/gui/audio/AudioControls.ts:123:33
+msgid "Reload to change Zen mode?"
+msgstr "再読み込みしてZenモードを変更しますか？"
+
+#: app/i18n/characters.ts:126:17
+msgid "Ren Kisaragi"
+msgstr "キサラギ レン"
+
+#: app/i18n/characters.ts:127:20
+msgid ""
+"When the theatre’s clockwork conjuror stopped pulling rabbits out of his "
+"hat, Reika took him up the hill to Ren. The inventor found the broken spring "
+"and replaced it in ten minutes. At midnight, knee-deep in rabbits, he was "
+"still turning the little brass key, trying to see where the next one came "
+"from."
+msgstr ""
+"劇場のぜんまい仕掛けの手品師が帽子からウサギを出せなくなったので、レイカは丘"
+"の上のレンのもとへ連れていった。発明家が折れたばねを見つけて取り替えるまで、"
+"ものの十分。真夜中になっても、レンは膝までウサギに埋もれて、小さな真鍮の鍵を"
+"回していた。次の一匹がどこから出てくるのか、今度こそ見届けたくて。"
+
+#: app/gui/overlay/components/roundYaku.ts:52:12
+msgid "Renhou"
+msgstr "人和"
+
+#: app/gui/application/MenuView.ts:906:13
+msgid "Replaced by bot"
+msgstr "ボットに交代済み"
+
+#: app/replay/application.ts:33:23
+msgid "Replay URL must use HTTP or HTTPS"
+msgstr "牌譜URLにはHTTPまたはHTTPSを使用してください"
+
+#: app/replay/application.ts:149:62
+msgid "Replay file is too large"
+msgstr "牌譜ファイルが大きすぎます"
+
+#: app/gui/overlay/components/sessionResults.ts:139:59
+msgid "Replay link"
+msgstr "牌譜リンク"
+
+#: app/replay/application.ts:143:15
+msgid ""
+"Replay not found. A newly completed game may still be saving; try again "
+"shortly."
+msgstr ""
+"牌譜が見つかりません。終了直後の対局は保存中の可能性があります。しばらくして"
+"から再試行してください。"
+
+#: app/gui/overlay/components/roundResults.ts:266:55
+msgid "Results confirmation time"
+msgstr "結果確認の残り時間"
+
+#: src/menu.rs
+msgid "Resume challenge"
+msgstr "チャレンジ再開"
+
+#: app/gui/application/GamingProfileView.ts:103:7
+#: app/gui/application/MenuView.ts:631:11 app/gui/application/MenuView.ts:715:9
+#: app/gui/application/MenuView.ts:1473:9
+#: app/gui/application/MessagesView.ts:164:9
+#: app/gui/application/ShopView.ts:230:9
+msgid "Retry"
+msgstr "再試行"
+
+#: app/replay/application.ts:100:48
+msgid "Retry loading"
+msgstr "再読み込み"
+
+#: app/replay/application.ts:101:45
+msgid "Retry loading replay"
+msgstr "牌譜を再読み込み"
+
+#: app/gui/application/ShopView.ts:153:7
+msgid "Retry purchase"
+msgstr "購入を再試行"
+
+#: src/menu.rs
+msgid "Retry ticket request"
+msgstr "ラッキーチケットの処理を再試行"
+
+#: app/gui/overlay/hud.ts:758:13 app/gui/overlay/hud.ts:767:38
+msgid "Return to lobby"
+msgstr "ロビーに戻る"
+
+msgid "Reward claimed"
+msgstr "報酬受取済み"
+
+#: src/ui.rs
+msgid "Right-click"
+msgstr "右クリック"
+
+#: app/gui/application/GamingProfileView.ts:443:20
+#: app/gui/overlay/components/hudActions.ts:22:14
+#: app/gui/overlay/components/roundYaku.ts:115:12
+msgid "Riichi"
+msgstr "立直"
+
+#: app/gui/application/ShopView.ts:22:14
+#: app/gui/overlay/components/roundResults.ts:152:15
+msgid "Riichi sticks"
+msgstr "リーチ棒"
+
+#: app/gui/overlay/components/roundYaku.ts:121:12
+msgid "Rinshan kaihou"
+msgstr "嶺上開花"
+
+#: app/gui/overlay/components/hudActions.ts:29:14
+#: app/gui/overlay/components/roundResults.ts:59:12
+#: app/replay/roundEntries.ts:34:14
+msgid "Ron"
+msgstr "ロン"
+
+#: app/gui/overlay/components/waitPanel.ts:69:13
+msgid "Ron waits"
+msgstr "ロンの待ち牌"
+
+#: app/gui/overlay/components/onlineRank.ts:15:3
+msgid "Rookie"
+msgstr "初級者"
+
+#: app/gui/application/MenuView.ts:531:7
+msgid "Rotate your device"
+msgstr "端末を回転してください"
+
+#: app/replay/application.ts:83:25
+msgid "Rotate your device to landscape to view the replay."
+msgstr "牌譜を見るには端末を横向きにしてください。"
+
+#: app/watch/application.ts:94:31
+msgid "Rotate your device to landscape to watch the game."
+msgstr "観戦するには端末を横向きにしてください。"
+
+#: app/replay/RoundList.ts:62:8
+msgid "Round"
+msgstr "局"
+
+#: app/gui/overlay/components/roundResults.ts:264:54
+msgid "Round results"
+msgstr "局の結果"
+
+#: app/gui/overlay/components/roundYaku.ts:64:12
+msgid "Ryanpeikou"
+msgstr "二盃口"
+
+#: app/gui/overlay/components/roundYaku.ts:37:12
+msgid "Ryuuiisou"
+msgstr "緑一色"
+
+#: src/seasonal_settings.rs:26
+msgid "Sakura effect"
+msgstr "桜のエフェクト"
+
+#: app/gui/overlay/components/roundYaku.ts:88:12
+msgid "Sanankou"
+msgstr "三暗刻"
+
+#: app/gui/overlay/components/roundYaku.ts:79:12
+msgid "Sankantsu"
+msgstr "三槓子"
+
+#: app/gui/overlay/components/roundYaku.ts:100:12
+msgid "Sanshoku"
+msgstr "三色同顺"
+
+#: app/gui/overlay/components/roundYaku.ts:85:12
+msgid "Sanshoku doukou"
+msgstr "三色同刻"
+
+#: src/profile.rs
+msgid "Score: %1"
+msgstr "点数：%1"
+
+#: app/gui/settings/TableSurfaceSelector.ts:24:37
+msgid "Select %1"
+msgstr "%1を選択"
+
+#: app/replay/RoundList.ts:43:9
+msgid "Select a round to return to its opening deal."
+msgstr "局を選択すると配牌に戻ります。"
+
+#: src/menu.rs
+msgid "Buy"
+msgstr "購入"
+
+#: src/menu.rs
+msgid "Fold ticket"
+msgstr "チケットを折る"
+
+#: app/gui/overlay/stickers.ts:202:18
+msgid "Send sticker"
+msgstr "ステッカーを送信"
+
+#: app/i18n/characters.ts:98:17
+msgid "Seraphine Vesper"
+msgstr "セラフィーヌ・ヴェスパー"
+
+#: app/i18n/characters.ts:99:20
+msgid ""
+"Years after leaving the Violet Watch, Seraphine still insists on walking the "
+"last person home from Little Sparrow. One evening the regulars quietly "
+"agreed that for once they’d see her home. They made three complete circuits "
+"of Eastern Harbour before somebody suggested breakfast."
+msgstr ""
+"紫の衛士団を辞めて何年も経つのに、セラフィーヌは今でもリトルスパローを最後に"
+"出る人を必ず家まで送っていく。ある晩、たまにはこちらが彼女を送ろうと常連たち"
+"がこっそり申し合わせた。誰かが朝ごはんにしようと言い出すまでに、一行は東港の"
+"町を三周した。"
+
+#: app/gui/application/MenuView.ts:948:30
+msgid "Service message"
+msgstr "システムメッセージ"
+
+#: app/gui/kit/data.ts:259:24 app/gui/kit/data.ts:262:9
+msgid "Session %1"
+msgstr "対局%1"
+
+#: app/gui/audio/AudioControls.ts:81:7
+msgid "Settings"
+msgstr "設定"
+
+#: app/gui/overlay/components/roundResults.ts:441:11
+msgid "Settling payments…"
+msgstr "支払いを精算中…"
+
+#: app/i18n/characters.ts:100:20
+msgid "Shall we play? I take a friendly contest quite seriously."
+msgstr "一戦いかがですか？ 親善試合でも、私は真剣に参ります。"
+
+#: app/i18n/characters.ts:63:17
+msgid "Shizune Ayukawa"
+msgstr "アユカワ シズネ"
+
+#: app/i18n/characters.ts:64:20
+msgid ""
+"Shizune counts the travellers who pass between worlds by listening to the "
+"bells of the Moon Gate. One morning a woman stepped through alone with a "
+"basket of clean linen on her arm. The bells rang twice. Shizune lifted a "
+"corner of the top sheet. A striped paw reached up and very deliberately "
+"pulled it down again."
+msgstr ""
+"シズネは月の門の鐘の音を聞いて、世界と世界を行き来する旅人を数える。ある朝、"
+"洗濯を済ませたばかりの白い布を詰めたかごを腕に提げて、女の人が一人で門をく"
+"ぐった。鐘は二度鳴った。シズネがいちばん上のシーツの端をそっとめくると、縞模"
+"様の前足が伸びてきて、悠々とその端を引き戻した。"
+
+#: app/gui/application/MenuView.ts:1444:7
+#: app/gui/application/ShopView.ts:207:26
+msgid "Shop"
+msgstr "ショップ"
+
+#: app/gui/overlay/components/roundYaku.ts:82:12
+msgid "Shousangen"
+msgstr "小三元"
+
+#: app/gui/overlay/components/roundYaku.ts:28:12
+msgid "Shousuushii"
+msgstr "小四喜"
+
+#: app/replay/ReplayToolbar.ts:53:17
+msgid "Show all hands"
+msgstr "すべての手牌を表示"
+
+#: app/gui/overlay/components/scoreDifferences.ts:40:11
+msgid "Show score differences"
+msgstr "点差を表示"
+
+#: app/gui/overlay/components/scoreDifferences.ts:39:11
+msgid "Show scores"
+msgstr "点数を表示"
+
+#: app/replay/ReplayToolbar.ts:61:17 app/replay/ReplayToolbar.ts:264:50
+msgid "Show wall"
+msgstr "山を表示"
+
+#: src/menu.rs
+msgid "Silver lucky ticket"
+msgstr "銀のラッキーチケット"
+
+#: app/gui/application/MessagesView.ts:205:20
+msgid "Silver tickets"
+msgstr "銀チケット"
+
+#: src/menu.rs
+msgid "Silver tickets: %1"
+msgstr "銀のラッキーチケット：%1枚"
+
+#: src/seasonal_settings.rs:25
+msgid "Snow effect"
+msgstr "雪のエフェクト"
+
+#: app/gui/overlay/components/automationControls.ts:40:22
+msgid "Sort"
+msgstr "理牌"
+
+#: app/gui/application/GamingProfileView.ts:460:27
+#: app/gui/overlay/components/greeting.ts:28:39
+#: app/gui/overlay/components/waitPanel.ts:19:9 app/i18n/achievements.ts:11:38
+#: app/replay/roundEntries.ts:11:12
+msgid "South"
+msgstr "南"
+
+#: app/gui/overlay/components/roundYaku.ts:136:12
+msgid "South round wind"
+msgstr "場風：南"
+
+#: app/gui/overlay/components/roundYaku.ts:148:12
+msgid "South seat wind"
+msgstr "自風：南"
+
+#: app/i18n/characters.ts:150:19
+msgid ""
+"Splendid. I’ve joined your team just in time for my first lesson. You’re "
+"teaching."
+msgstr "こりゃいい！ 仲間入り早々、最初の授業に間に合った。先生は君だよ。"
+
+#: app/gui/settings/cosmeticCatalog.ts:25:14
+msgid "Star wand"
+msgstr "星の杖"
+
+#: app/testing/screenPreview.ts:313:13 app/watch/application.ts:81:7
+msgid "Starting in %1:%2"
+msgstr "開始まで%1:%2"
+
+#: app/i18n/characters.ts:46:21
+msgid "Stay for a cup if you like. I always warm two."
+msgstr "よかったら一杯どう？ 湯のみはいつも二つ温めてあるの。"
+
+#: app/gui/overlay/stickers.ts:84:53
+msgid "Stickers"
+msgstr "ステッカー"
+
+#: app/gui/settings/backgroundCatalog.ts:59:14
+msgid "Storm in a teacup"
+msgstr "ティーカップの嵐"
+
+#: app/gui/settings/backgroundCatalog.ts:61:14
+msgid "Sunday by the inland sea"
+msgstr "内海の日曜日"
+
+#: app/gui/overlay/components/roundYaku.ts:22:12
+msgid "Suuankou"
+msgstr "四暗刻"
+
+#: app/gui/overlay/components/roundYaku.ts:19:12
+msgid "Suuankou tanki"
+msgstr "四暗刻単騎"
+
+#: app/gui/overlay/components/roundYaku.ts:43:12
+msgid "Suukantsu"
+msgstr "四槓子"
+
+#: app/gui/application/ShopView.ts:28:14
+msgid "Table surfaces"
+msgstr "卓のマット"
+
+#: app/i18n/characters.ts:140:17
+msgid "Takumi Shirogane"
+msgstr "シロガネ タクミ"
+
+#: app/i18n/characters.ts:141:20
+msgid ""
+"At the old inn, Takumi can tell by the way a guest folds a napkin whether to "
+"offer a second helping. At Little Sparrow you can tell by what the head "
+"waiter does with his white gloves how long you’ll be playing. If he lays "
+"them neatly beside his tea, an hour. If he tucks them in his pocket, order "
+"breakfast."
+msgstr ""
+"老舗宿の給仕長を務めるタクミには、客のナプキンの畳み方ひとつで、おかわりを勧"
+"めていいかどうかがわかる。リトルスパローでは、タクミの白い手袋の行方を見れ"
+"ば、今夜どれだけ打つことになるかがわかる。きちんと湯のみの脇にそろえたら、一"
+"時間。ポケットにしまったら、朝ごはんを頼んでおこう。"
+
+#: app/gui/overlay/components/roundYaku.ts:103:12
+msgid "Tanyao"
+msgstr "断么九"
+
+#: app/gui/settings/tableSurface.ts:13:14
+msgid "Teal weave"
+msgstr "青緑の織物"
+
+#: app/i18n/characters.ts:30:20
+msgid "Teammates can challenge each other, can’t they? I challenge you!"
+msgstr "同じチームでも勝負を挑んでいいよね？ じゃあ、私と勝負！"
+
+#: app/gui/overlay/components/roundYaku.ts:46:12
+msgid "Tenhou"
+msgstr "天和"
+
+#: app/i18n/characters.ts:73:19
+msgid ""
+"That deserves a guitar solo. Lucky for you, you’ve just recruited a "
+"guitarist."
+msgstr "こりゃギターソロでお祝いだね。運がいいじゃん、たった今ギタリストが仲間になったよ！"
+
+#: app/gui/settings/backgroundCatalog.ts:63:14
+msgid "The apple in the way"
+msgstr "行く手のりんご"
+
+#: app/gui/settings/backgroundCatalog.ts:65:14
+msgid "The bamboo rehearsal"
+msgstr "竹林のリハーサル"
+
+#: app/gui/settings/backgroundCatalog.ts:67:14
+msgid "The brass fish"
+msgstr "真鍮の魚"
+
+#: app/gui/settings/backgroundCatalog.ts:69:14
+msgid "The bridge over lilies"
+msgstr "百合に架かる橋"
+
+#: app/gui/settings/backgroundCatalog.ts:71:14
+msgid "The door that listens"
+msgstr "耳を澄ます扉"
+
+#: app/gui/settings/backgroundCatalog.ts:73:14
+msgid "The dragons midnight visit"
+msgstr "竜の真夜中の訪問"
+
+#: app/gui/settings/backgroundCatalog.ts:75:14
+msgid "The fifth sparrow"
+msgstr "五羽目の雀"
+
+#: app/gui/settings/backgroundCatalog.ts:77:14
+msgid "The first crack"
+msgstr "最初のひび"
+
+#: app/gui/settings/backgroundCatalog.ts:79:14
+msgid "The first glide"
+msgstr "初めての滑空"
+
+#: app/gui/settings/backgroundCatalog.ts:81:14
+msgid "The lantern fleet"
+msgstr "灯籠の船団"
+
+#: app/gui/settings/backgroundCatalog.ts:83:14
+msgid "The last local"
+msgstr "最終の各駅停車"
+
+#: app/gui/settings/backgroundCatalog.ts:85:14
+msgid "The last look back"
+msgstr "最後の振り返り"
+
+#: app/gui/settings/backgroundCatalog.ts:87:14
+msgid "The last pear"
+msgstr "最後の梨"
+
+#: app/gui/settings/backgroundCatalog.ts:89:14
+msgid "The loose thread"
+msgstr "ほつれた糸"
+
+#: app/gui/settings/backgroundCatalog.ts:91:14
+msgid "The moon delivery"
+msgstr "月のお届け"
+
+#: app/gui/settings/backgroundCatalog.ts:93:14
+msgid "The noodle carriers"
+msgstr "麺を運ぶ人たち"
+
+#: app/gui/settings/backgroundCatalog.ts:95:14
+msgid "The plum swing"
+msgstr "梅の木のブランコ"
+
+#: app/gui/settings/backgroundCatalog.ts:97:14
+msgid "The precious cargo"
+msgstr "大切な荷物"
+
+#: app/gui/settings/backgroundCatalog.ts:99:14
+msgid "The red balloon follows"
+msgstr "ついてくる赤い風船"
+
+#: app/gui/settings/backgroundCatalog.ts:101:14
+msgid "The second sunset"
+msgstr "二度目の夕焼け"
+
+#: app/gui/settings/backgroundCatalog.ts:103:14
+msgid "The steps before breakfast"
+msgstr "朝食前の階段"
+
+#: app/gui/settings/backgroundCatalog.ts:105:14
+msgid "The stone lions secret"
+msgstr "石獅子の秘密"
+
+#: app/gui/settings/backgroundCatalog.ts:107:14
+msgid "The umbrella exchange"
+msgstr "傘の交換"
+
+#: app/gui/settings/backgroundCatalog.ts:109:14
+msgid "The watching tile"
+msgstr "見守る瓦"
+
+#: app/gui/settings/backgroundCatalog.ts:111:14
+msgid "The whistle test"
+msgstr "笛のテスト"
+
+#: app/gui/settings/backgroundCatalog.ts:113:14
+msgid "The wind up waltz"
+msgstr "ぜんまいのワルツ"
+
+#: app/gui/application/MenuModel.ts:560:13
+msgid "This username is already taken. Choose another one."
+msgstr "このユーザー名は使用済みです。別の名前を選んでください。"
+
+#: app/gui/settings/backgroundCatalog.ts:115:14
+msgid "Thunder on cue"
+msgstr "合図で鳴る雷"
+
+#: app/gui/application/ShopView.ts:24:14
+msgid "Tile backs"
+msgstr "牌の背面"
+
+#: app/gui/overlay/components/roundYaku.ts:73:12
+msgid "Toitoi"
+msgstr "対々和"
+
+#: app/gui/overlay/components/hudActions.ts:36:14
+#: app/gui/overlay/components/roundResults.ts:62:12
+#: app/replay/roundEntries.ts:35:16
+msgid "Tsumo"
+msgstr "ツモ"
+
+#: app/gui/overlay/components/roundYaku.ts:34:12
+msgid "Tsuuiisou"
+msgstr "字一色"
+
+#: app/gui/application/MenuView.ts:544:7
+msgid "Turn your screen to landscape to continue."
+msgstr "続けるには画面を横向きにしてください。"
+
+#: app/gui/settings/backgroundCatalog.ts:117:14
+msgid "Twist at Little Sparrow"
+msgstr "リトルスパローのツイスト"
+
+#: app/gui/application/MenuModel.ts:232:11
+msgid "Unable to claim gifts. Retry safely to recover your resources."
+msgstr ""
+"ギフトを受け取れませんでした。再試行してもリソースが重複して付与されることは"
+"ありません。"
+
+msgid "Unable to claim the achievement reward. Please try again."
+msgstr "実績の報酬を受け取れませんでした。もう一度お試しください。"
+
+#: app/gui/application/MenuModel.ts:843:30
+msgid "Unable to complete the purchase. Please try again."
+msgstr "購入を完了できませんでした。もう一度お試しください。"
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to confirm the ticket request. Retry to recover its result."
+msgstr "ラッキーチケットの処理を確認できません。再試行して結果を取得してください。"
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to confirm your wishing crystal. Retry to recover its result."
+msgstr ""
+"贈った願いの結晶を確認できませんでした。もう一度試して結果を確認してくださ"
+"い。"
+
+#: app/watch/application.ts:264:29
+msgid "Unable to connect. Retrying…"
+msgstr "接続できません。再試行中…"
+
+#: app/gui/application/MenuView.ts:1178:34
+msgid "Unable to copy the link. Open the game and copy its URL."
+msgstr "リンクをコピーできませんでした。対局を開いてURLをコピーしてください。"
+
+#: app/gui/application/MenuModel.ts:516:26
+msgid "Unable to enter the game. Please try again."
+msgstr "ゲームに接続できません。もう一度お試しください。"
+
+#: app/gui/application/MenuView.ts:793:21
+msgid ""
+"Unable to enter this lobby. Event access requires an active registration."
+msgstr "ロビーに入れませんでした。イベントには有効な参加登録が必要です。"
+
+#: app/gui/application/MenuView.ts:435:36
+msgid "Unable to load artwork. Please try again."
+msgstr "画像を読み込めませんでした。もう一度お試しください。"
+
+#: app/gui/application/MenuModel.ts:879:34
+msgid "Unable to load event lobbies. Please try again."
+msgstr "イベントロビーを読み込めませんでした。再試行してください。"
+
+#: app/gui/application/MenuModel.ts:1108:35
+msgid "Unable to load gaming profile. Please try again."
+msgstr "ゲームプロフィールを読み込めませんでした。再試行してください。"
+
+#: app/gui/application/MenuModel.ts:146:33
+msgid "Unable to load messages. Please try again."
+msgstr "メッセージを読み込めませんでした。もう一度お試しください。"
+
+#: app/gui/application/MenuModel.ts:386:31
+msgid "Unable to load ongoing games. Retrying…"
+msgstr "進行中の対局を読み込めません。再試行中…"
+
+msgid "Unable to load online players. Please try again."
+msgstr "オンラインプレイヤーを読み込めませんでした。もう一度お試しください。"
+
+#: app/replay/application.ts:146:15
+msgid "Unable to load replay (HTTP %1)."
+msgstr "牌譜を読み込めませんでした（HTTP %1）。"
+
+#: app/replay/application.ts:192:15
+msgid "Unable to load replay. Check the URL and cross-origin access."
+msgstr ""
+"牌譜を読み込めませんでした。URLとクロスオリジンアクセスの許可を確認してくださ"
+"い。"
+
+#: app/gui/application/MenuModel.ts:763:32
+msgid "Unable to load the shop. Please try again."
+msgstr "ショップを読み込めませんでした。もう一度お試しください。"
+
+#: app/gui/application/MenuModel.ts:725:35
+msgid "Unable to load your balance. Please try again."
+msgstr "残高を読み込めませんでした。再試行してください。"
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to load your team. Please try again."
+msgstr "チームを読み込めません。もう一度お試しください。"
+
+#: app/gui/application/MenuModel.ts:1083:37
+msgid "Unable to load your welcome story. Please try again."
+msgstr "歓迎の物語を読み込めませんでした。もう一度お試しください。"
+
+#: app/gui/application/MenuModel.ts:487:13
+msgid "Unable to log in. Check your code phrase."
+msgstr "ログインできません。ログインコードを確認してください。"
+
+#: app/gui/application/MenuModel.ts:488:13
+msgid "Unable to log in. Check your email and password."
+msgstr ""
+"ログインできませんでした。メールアドレスとパスワードを確認してください。"
+
+#: app/gui/application/MenuModel.ts:1170:28
+msgid "Unable to log in. Please try again."
+msgstr "ログインできません。もう一度お試しください。"
+
+#: app/gui/application/MenuModel.ts:183:33
+msgid "Unable to open the message. Please try again."
+msgstr "メッセージを開けませんでした。もう一度お試しください。"
+
+#: app/gui/application/MenuModel.ts:1141:11
+msgid "Unable to paste the passphrase. Check clipboard access and try again."
+msgstr ""
+"コードフレーズを貼り付けられません。クリップボードへのアクセスを確認して、も"
+"う一度お試しください。"
+
+#: app/gui/application/MenuModel.ts:1188:33
+msgid "Unable to refill coins. Please try again."
+msgstr "コインを補充できませんでした。再試行してください。"
+
+#: app/gui/application/MenuModel.ts:561:13
+msgid "Unable to register. Use a unique username of up to 12 characters."
+msgstr "登録できません。未使用のユーザー名を12文字以内で入力してください。"
+
+#: app/gui/application/MenuModel.ts:157:28
+msgid "Unable to save your welcome story. Click to try again."
+msgstr "歓迎の物語の完了を保存できませんでした。クリックして再試行してください。"
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to select this teammate. Please try again."
+msgstr "この仲間を選べません。もう一度お試しください。"
+
+#: app/gui/application/MenuModel.ts:1384:26
+msgid "Unable to start the challenge. Please try again."
+msgstr "チャレンジを開始できません。もう一度お試しください。"
+
+#: app/gui/application/MenuModel.ts:1413:26
+msgid "Unable to update the challenge. Please try again."
+msgstr "チャレンジを更新できません。もう一度お試しください。"
+
+msgid "Unable to update the chat mute. Please try again."
+msgstr "チャットのミュート状態を変更できませんでした。もう一度お試しください。"
+
+#: app/gui/application/MenuModel.ts:798:30
+msgid "Unable to update this item. Please try again."
+msgstr "アイテムを更新できませんでした。もう一度お試しください。"
+
+#: app/gui/application/MenuModel.ts:1253:26
+msgid "Unable to update this outfit. Please try again."
+msgstr "衣装を変更できませんでした。再試行してください。"
+
+#: app/gui/application/GamingProfileView.ts:188:15
+msgid "Unlocked · %1"
+msgstr "解放済み・%1"
+
+msgid "Unmute"
+msgstr "ミュート解除"
+
+msgid "Unmute %1"
+msgstr "%1のミュートを解除"
+
+#: app/gui/overlay/components/onlineRank.ts:24:20
+msgid "Unranked"
+msgstr "ランクなし"
+
+#: app/i18n/characters.ts:102:21
+msgid "Until we meet again. It was a pleasure to be invited."
+msgstr "またお会いしましょう。お招き、嬉しく存じます。"
+
+#: app/gui/application/GamingProfileView.ts:378:45
+msgid "Ura"
+msgstr "裏"
+
+#: app/gui/overlay/components/roundResults.ts:616:36
+#: app/gui/overlay/components/roundYaku.ts:169:12
+msgid "Ura dora"
+msgstr "裏ドラ"
+
+#: app/gui/application/ShopView.ts:312:23
+#: app/gui/settings/TableSurfaceSelector.ts:25:38
+msgid "Use %1"
+msgstr "%1を使用"
+
+#: app/gui/application/MenuView.ts:558:9
+msgid "Use landscape"
+msgstr "横向きにする"
+
+#: src/menu.rs
+msgid "Use ticket · +2 crystals"
+msgstr "ラッキーチケットを使う · 結晶+2個"
+
+#: app/gui/application/widgets.ts:332:17
+msgid "Username"
+msgstr "ユーザー名"
+
+#: app/gui/application/ShopView.ts:288:28 app/gui/kit/avatars.ts:76:13
+msgid "View %1"
+msgstr "%1を見る"
+
+#: app/gui/kit/avatars.ts:75:13
+msgid "View %1, locked"
+msgstr "%1を見る（未解放）"
+
+#: app/replay/ReplayToolbar.ts:284:33
+msgid "View as %1"
+msgstr "%1の視点で見る"
+
+#: app/gui/application/MenuView.ts:1536:36
+#: app/gui/application/PortraitViewer.ts:70:46
+#: app/gui/application/PortraitViewer.ts:109:29
+msgid "View outfit"
+msgstr "衣装を見る"
+
+#: app/replay/ReplayToolbar.ts:151:9
+msgid "View player"
+msgstr "プレイヤーの視点で見る"
+
+#: app/testing/screenPreview.ts:312:13 app/watch/application.ts:75:24
+#: app/watch/application.ts:80:7
+msgid "Wait for the game start"
+msgstr "対局開始をお待ちください"
+
+#: app/gui/application/MenuView.ts:1096:80
+msgid "Waiting"
+msgstr "待機中"
+
+#: app/gui/overlay/components/greeting.ts:239:9
+#: app/gui/overlay/components/roundResults.ts:439:9
+msgid "Waiting for other players…"
+msgstr "他のプレイヤーを待っています…"
+
+#: app/watch/application.ts:75:60
+msgid "Waiting for players…"
+msgstr "プレイヤーを待っています…"
+
+#: app/gui/settings/backgroundCatalog.ts:119:14
+msgid "Waiting with a leaf"
+msgstr "葉っぱと待ち合わせ"
+
+#: app/replay/ReplayToolbar.ts:60:18
+msgid "Wall"
+msgstr "山"
+
+#: app/replay/WallStrip.ts:76:55
+msgid "Wall scroll"
+msgstr "山のスクロール"
+
+#: app/gui/application/MenuView.ts:1155:9
+msgid "Watch"
+msgstr "観戦"
+
+#: app/gui/application/MenuView.ts:1174:31
+msgid "Watch link copied"
+msgstr "観戦リンクをコピーしました"
+
+#: app/i18n/characters.ts:67:21
+msgid "Wave if you pass the Moon Gate. I’ll see you."
+msgstr "月の門を通るときは手を振って。ちゃんと見えるから。"
+
+#: app/gui/overlay/components/greeting.ts:175:55
+msgid "Welcome countdown"
+msgstr "準備完了までのカウントダウン"
+
+#: app/gui/application/welcome.ts:24:10
+msgid "Welcome to Little Sparrow"
+msgstr "リトルスパローへようこそ"
+
+#: app/gui/application/welcome.ts:38:7
+msgid "Welcome to Little Sparrow! It’s not often that we see new faces here in Eastern Harbour, tee-hee! I’m Haruka, and that’s my friend Midori over at the table. Nice to meet you! Would you like some tea?"
+msgstr "リトルスパローへようこそ！ここ、東港では新しいお顔を見るのは珍しいんですよ、えへへ！私はハルカ。あそこの卓にいるのは友達のミドリです。お会いできてうれしいです！お茶はいかがですか？"
+
+#: app/gui/overlay/components/greeting.ts:174:54
+msgid "Welcome to the table"
+msgstr "卓へようこそ"
+
+#: app/gui/application/GamingProfileView.ts:460:45
+#: app/gui/overlay/components/greeting.ts:28:57
+#: app/gui/overlay/components/waitPanel.ts:20:9 app/i18n/achievements.ts:11:56
+#: app/replay/roundEntries.ts:14:12
+msgid "West"
+msgstr "西"
+
+#: app/gui/overlay/components/roundYaku.ts:139:12
+msgid "West round wind"
+msgstr "場風：西"
+
+#: app/gui/overlay/components/roundYaku.ts:151:12
+msgid "West seat wind"
+msgstr "自風：西"
+
+#: app/i18n/characters.ts:115:19
+msgid "We’re both in! He signs with a paw print. Mind the ink."
+msgstr "ふたりとも入るよ！ この子のサインは足形ね。墨に気をつけて！"
+
+#: app/gui/settings/backgroundCatalog.ts:121:14
+msgid "When the curtain sticks"
+msgstr "幕が引っかかったら"
+
+#: app/gui/settings/backgroundCatalog.ts:123:14
+msgid "Where the chart runs out"
+msgstr "海図の終わるところ"
+
+#: app/gui/overlay/components/waitPanel.ts:22:9
+msgid "White dragon"
+msgstr "白"
+
+#: app/gui/settings/backgroundCatalog.ts:125:14
+msgid "White on white"
+msgstr "白の上の白"
+
+#: app/gui/overlay/components/automationControls.ts:40:39
+msgid "Win"
+msgstr "和了"
+
+#: app/i18n/achievements.ts:9:24
+msgid "Win %1 game"
+msgid_plural "Win %1 games"
+msgstr[0] "%1対局で1位になる"
+
+#: app/i18n/achievements.ts:12:14
+msgid "Win %1 hand as %2"
+msgid_plural "Win %1 hands as %2"
+msgstr[0] "自風が%2のときに%1回和了する"
+
+#: app/i18n/achievements.ts:16:57
+msgid "Win with %1 dora"
+msgstr "ドラ%1枚で和了する"
+
+#: app/gui/settings/backgroundCatalog.ts:127:14
+msgid "Wind on the orchard bank"
+msgstr "果樹園の土手の風"
+
+#: app/replay/roundEntries.ts:40:30
+msgid "Winner: %1"
+msgstr "和了者：%1"
+
+#: app/gui/overlay/components/roundResults.ts:444:13
+msgid "Winning hand %1 of %2"
+msgstr "和了手%1 / %2"
+
+#: app/gui/application/GamingProfileView.ts:441:9
+msgid "Winning hands"
+msgstr "和了"
+
+#: app/gui/application/GamingProfileView.ts:418:5
+msgid "Winning hands · Last 100 games"
+msgstr "和了・直近100対局"
+
+#: app/gui/settings/backgroundCatalog.ts:129:14
+msgid "Winter wait"
+msgstr "冬の待ち時間"
+
+#: src/menu.rs
+msgid "Wishing crystal"
+msgstr "願いの結晶"
+
+#: src/menu.rs
+msgid "Wishing crystals"
+msgstr "願いの結晶"
+
+#: src/menu.rs
+msgid "Wishing crystals: %1"
+msgstr "願いの結晶：%1"
+
+#: app/i18n/characters.ts:53:21
+msgid ""
+"Would you mark your favourite table on here? I’d like to know where to find "
+"you."
+msgstr "お気に入りの卓に印をつけてくれる？ どこに行けば会えるか知っておきたいの。"
+
+#: app/replay/RoundList.ts:64:8
+msgid "Yaku"
+msgstr "役"
+
+#: app/gui/overlay/components/roundYaku.ts:177:44
+msgid "Yaku %1"
+msgstr "役%1"
+
+#: app/gui/overlay/components/roundYaku.ts:205:9
+#: app/gui/overlay/components/waitPanel.ts:10:33
+msgid "Yakuman"
+msgstr "役満"
+
+#: app/gui/overlay/components/drawWaits.ts:51:15
+#: app/gui/overlay/components/roundResults.ts:84:15
+#: app/gui/overlay/hud.ts:369:43 app/gui/overlay/hud.ts:546:48
+msgid "You"
+msgstr "あなた"
+
+#: app/i18n/characters.ts:31:19
+msgid "You beat me! I’m so glad we’re usually on the same side."
+msgstr "負けちゃった！ いつもは味方でほんとによかった。"
+
+#: app/i18n/characters.ts:129:19
+msgid "You beat me. Excellent! Can we repeat the experiment at practice?"
+msgstr "僕の負けだ。素晴らしい！ 練習でもう一度この実験をしていいかい？"
+
+#: app/i18n/characters.ts:87:19
+msgid "You did it! Can I tell everyone I’m on your team now?"
+msgstr "やったね！ 私、あなたのチームに入ったって、もうみんなに言っていい？"
+
+#: app/i18n/characters.ts:38:19
+msgid "You got me! Good thing I ride for your team."
+msgstr "やられた！ 同じチームで走れてよかったよ。"
+
+#: app/i18n/characters.ts:143:19
+msgid "You have my congratulations. And, as promised, a new teammate."
+msgstr "おめでとうございます。お約束どおり、私もチームに加わります。"
+
+msgid "You need %1 more coins to buy this ticket."
+msgstr "このラッキーチケットの購入にはあと%1コイン必要です。"
+
+#: app/gui/application/MenuView.ts:1345:33
+msgid "Your café tab"
+msgstr "カフェの帳簿"
+
+#: app/gui/application/widgets.ts:334:27
+msgid "Your code phrase"
+msgstr "あなたのログインコード"
+
+#: app/gui/application/GamingProfileView.ts:330:7
+msgid "Your first completed game at Little Sparrow will appear here."
+msgstr "リトルスパローで最初の対局を終えると、ここに表示されます。"
+
+#: app/gui/kit/data.ts:207:9
+msgid "Your first completed session at Little Sparrow will appear here."
+msgstr "リトルスパローで最初の対局を終えると、ここに記録されます。"
+
+#: app/gui/application/MenuView.ts:1052:15
+msgid "Your table · %1"
+msgstr "あなたの卓・%1"
+
+#: src/menu.rs
+msgid "Your team"
+msgstr "あなたのチーム"
+
+#: app/i18n/characters.ts:123:21
+msgid "You’ll find me by the quay. If you hear humming, you’re close."
+msgstr "波止場にいるわ。鼻歌が聞こえてきたら、もうすぐそこよ。"
+
+#: app/i18n/characters.ts:142:20
+msgid "You’ve invited me to sit down. How delightful. How very unwise."
+msgstr "私に席を勧めてくださるとは。なんとご親切な。そして、なんと無謀な。"
+
+#: app/i18n/characters.ts:84:17
+msgid "Yui Asahina"
+msgstr "アサヒナ ユイ"
+
+#: app/i18n/characters.ts:85:20
+msgid ""
+"Yui was the first at Little Sparrow to notice how often newcomers turned the "
+"wooden sparrow towards the room, waited a minute, then turned it back and "
+"slipped away. Now she eats lunch by the door. As soon as the bird squeaks on "
+"its peg, she looks up. “Are you free? We need a fourth.”"
+msgstr ""
+"リトルスパローに初めて来た人が、木のスズメを店の中に向け、少し待ってから元に"
+"戻し、そっと帰ってしまう。そんなことがよくあると最初に気づいたのはユイだっ"
+"た。今ではお昼を入口のそばで食べている。スズメの軸がきゅっと鳴るやいなや、ユ"
+"イは顔を上げる。「今、空いてる？　あと一人足りないの」"
+
+#: app/gui/audio/AudioControls.ts:210:7
+msgid "Zen mode"
+msgstr "禅モード"
+
+#: app/gui/overlay/components/waitPanel.ts:16:29
+msgid "man"
+msgstr "萬子"
+
+#: app/gui/kit/data.ts:107:53
+msgid "maximum %1"
+msgstr "最大%1"
+
+#: app/gui/application/GamingProfileView.ts:261:9 app/gui/kit/data.ts:107:27
+msgid "maximum rank"
+msgstr "最高ランク"
+
+#: app/gui/application/GamingProfileView.ts:262:9
+msgid "next rank at %1"
+msgstr "次のランクまで%1"
+
+#: app/gui/overlay/components/waitPanel.ts:16:45
+msgid "pin"
+msgstr "筒子"
+
+#: app/gui/kit/data.ts:191:26
+msgid "session %1: place %2"
+msgstr "対局%1：%2位"
+
+#: app/gui/overlay/components/waitPanel.ts:16:61
+msgid "sou"
+msgstr "索子"
+
+#: app/i18n/characters.ts:136:19
+msgid "‘Our team.’ I do like the sound of that. Would you say it once more?"
+msgstr "「私たちのチーム」。いい響きですね。もう一度言っていただけますか？"
+
+#~ msgid "%1 / %2 gems · %3 left"
+#~ msgstr "宝石 %1 / %2個・残り%3個"
+
+#~ msgid "%1 gold ticket"
+#~ msgid_plural "%1 gold tickets"
+#~ msgstr[0] "金チケット%1枚"
+
+#~ msgid "%1 has joined your collection!"
+#~ msgstr "%1が仲間になりました！"
+
+#~ msgid "%1 of %2 characters owned"
+#~ msgstr "キャラクター所持数：%1 / %2"
+
+#~ msgid "%1 silver ticket"
+#~ msgid_plural "%1 silver tickets"
+#~ msgstr[0] "銀チケット%1枚"
+
+#~ msgid "%1 · Gaming profile"
+#~ msgstr "%1・ゲームプロフィール"
+
+#~ msgid "+%1 gems"
+#~ msgstr "宝石+%1個"
+
+#~ msgid ""
+#~ "A bicycle courier with an uncanny memory for side streets, Midori learned "
+#~ "mahjong during rainy afternoons at the dispatch office. She treats every "
+#~ "hand like a route through the city: stay flexible, watch the "
+#~ "intersections, and always leave another way home."
+#~ msgstr ""
+#~ "路地を驚くほどよく覚えている自転車配達員のミドリは、雨の午後に配車事務所で"
+#~ "麻雀を覚えました。手牌は街を巡る道順と同じ。柔軟に動き、交差点を見極め、い"
+#~ "つも別の帰り道を残しておくのです。"
+
+#~ msgid ""
+#~ "A knight of the Violet Watch, Seraphine once guarded a royal road that no "
+#~ "longer appears on any map. She now escorts wandering scholars through the "
+#~ "borderlands, carrying her old oath with her and seeking worthy rivals "
+#~ "whenever the company stops for the night."
+#~ msgstr ""
+#~ "紫の衛士団の騎士セラフィーヌは、かつて地図から消えた王道を守っていました。"
+#~ "今は旅の学者を辺境へ護衛し、昔の誓いを胸に、夜の野営のたびに好敵手を探して"
+#~ "います。"
+
+#~ msgid "A new character"
+#~ msgstr "新しいキャラクター"
+
+#~ msgid ""
+#~ "A previous ticket request needs to be completed. Retry to recover its "
+#~ "result."
+#~ msgstr "以前のチケット処理が未完了です。再試行して結果を取得してください。"
+
+#~ msgid ""
+#~ "Akane plays guitar in the theater pit. After years of teasing Seraphine "
+#~ "about a squeaky sleeve, she asks to learn the last costume change. If she "
+#~ "can get six fiddly hooks undone in the dark, her friend can finally go "
+#~ "out and take a bow."
+#~ msgstr ""
+#~ "アカネは劇場の楽団でギターを弾く。衣装の袖がきいきい鳴ると長年セラフィーヌ"
+#~ "をからかってきたが、今度は最後の早替えを教えてほしいと頼み込んだ。暗がりで"
+#~ "あの厄介なホックを六つ外せるようになれば、友だちはやっと表舞台でお辞儀がで"
+#~ "きる。"
+
+#~ msgid ""
+#~ "Akari and her little dragon fire the cups that Yui paints. The dragon "
+#~ "likes the warm kiln so much that Akari carries him home asleep in a "
+#~ "shovel. Eirlys keeps a patch of ice by their door for the days he wakes "
+#~ "up wanting to skate."
+#~ msgstr ""
+#~ "アカリと小さな竜は、ユイが絵付けするカップを焼く。竜は暖かい窯が大好きで、"
+#~ "帰りはアカリが眠ったままの竜をシャベルに乗せて運ぶ。目を覚まして氷を滑りた"
+#~ "くなったときのために、エイリスが玄関先に小さな氷を張ってくれている。"
+
+#~ msgid "All characters"
+#~ msgstr "すべてのキャラクター"
+
+#~ msgid ""
+#~ "Aoi catalogs old maps in a seaside archive, restoring lost journeys one "
+#~ "faded line at a time. Her red glasses are usually balanced over a puzzle "
+#~ "book, but at the mahjong table she studies people as closely as patterns."
+#~ msgstr ""
+#~ "アオイは海辺の資料館で古い地図を整理し、色あせた線をたどって失われた旅路を"
+#~ "復元しています。普段は赤い眼鏡越しにパズル本を読んでいますが、麻雀卓では牌"
+#~ "の形と同じくらい人も注意深く観察します。"
+
+#~ msgid "Astral seal"
+#~ msgstr "星辰の封印"
+
+#~ msgid ""
+#~ "At Little Sparrow, Haruka writes your name beside your tea order and "
+#~ "signs your first saucer. Her goldfish mug barely fits on the shelf. When "
+#~ "Midori cycles up for lunch, Haruka serves soup in a bowl that takes both "
+#~ "hands. Her oldest friend finally sits down."
+#~ msgstr ""
+#~ "「リトルスパロー」では、ハルカが注文したお茶の横にあなたの名前を書き、最初"
+#~ "の受け皿にサインしてくれる。愛用の金魚柄のマグは棚にぎりぎり収まる大きさ"
+#~ "だ。昼どきにミドリが自転車で来ると、ハルカは両手で抱える器にスープをよそ"
+#~ "う。そうしてようやく、幼なじみが椅子に腰を下ろす。"
+
+#~ msgid "Aurora veil"
+#~ msgstr "極光のヴェール"
+
+#~ msgid "Back to login"
+#~ msgstr "ログインに戻る"
+
+#~ msgid "Bamboo ivory"
+#~ msgstr "象牙色の竹"
+
+#~ msgid ""
+#~ "Behind her red glasses, Aoi draws her corner of The Manyfold as its "
+#~ "people walk it. The coast road kept vanishing from her map until the "
+#~ "hotelier took her to see his sister. Now a small pencil note beside the "
+#~ "sea reads: Wednesdays."
+#~ msgstr ""
+#~ "アオイは赤い眼鏡越しに、人の足がつくった町の道を地図に写す。そこは千重の世"
+#~ "界のほんの片隅だ。海岸への道だけは、描いても描いても消えてしまった。ある"
+#~ "日、宿の主人が妹を訪ねるのについていって謎が解けた。いま地図の海辺には、鉛"
+#~ "筆で小さく「水曜日」とある。"
+
+#~ msgid ""
+#~ "Behind her red glasses, Aoi draws the town as its people walk it. The "
+#~ "coast road kept vanishing from her map until the hotelier took her to see "
+#~ "his sister. Now a small pencil note beside the sea reads: Wednesdays."
+#~ msgstr ""
+#~ "アオイは赤い眼鏡越しに、人の足がつくった町の道を地図に写す。海岸への道だけ"
+#~ "は、描いても描いても消えてしまった。ある日、宿の主人が妹を訪ねるのについて"
+#~ "いって謎が解けた。いま地図の海辺には、鉛筆で小さく「水曜日」とある。"
+
+#~ msgid "Broadcast delay: %1:%2"
+#~ msgstr "配信遅延：%1:%2"
+
+#~ msgid "Celestial covenant"
+#~ msgstr "天の盟約"
+
+#~ msgid "Celestial eclipse"
+#~ msgstr "天の蝕"
+
+#~ msgid "Challenge failed"
+#~ msgstr "チャレンジ失敗"
+
+#~ msgid "Character challenge"
+#~ msgstr "キャラクターチャレンジ"
+
+#~ msgid "Character collection"
+#~ msgstr "キャラクター一覧"
+
+#~ msgid "Character history"
+#~ msgstr "キャラクターの物語"
+
+#~ msgid "Characters"
+#~ msgstr "キャラクター"
+
+#~ msgid "Choose a unique username (up to 12 characters)"
+#~ msgstr "未使用のユーザー名を選んでください（12文字以内）"
+
+#~ msgid "Clockwork orbit"
+#~ msgstr "時計仕掛けの軌道"
+
+#~ msgid "Close login form"
+#~ msgstr "ログインフォームを閉じる"
+
+#~ msgid "Close stickers"
+#~ msgstr "ステッカーを閉じる"
+
+#~ msgid "Common lobby · %1 completed games · Four human players"
+#~ msgstr "共通ロビー・完了対局数：%1・人間4人"
+
+#~ msgid "Confirm"
+#~ msgstr "確認"
+
+#~ msgid "Congratulations!"
+#~ msgstr "おめでとうございます！"
+
+#~ msgid "Contribute gems"
+#~ msgstr "宝石を投入"
+
+#~ msgid "Copy code phrase"
+#~ msgstr "ログインコードをコピー"
+
+#~ msgid "Crimson ink"
+#~ msgstr "紅の墨"
+
+#~ msgid "Crystal lotus"
+#~ msgstr "水晶の蓮"
+
+#~ msgid "Customization"
+#~ msgstr "カスタマイズ"
+
+#~ msgid "Decline · +2 gems"
+#~ msgstr "辞退・宝石+2個"
+
+#~ msgid "Disabled"
+#~ msgstr "無効"
+
+#~ msgid "Done"
+#~ msgstr "完了"
+
+#~ msgid "Drag to explore the outfit. Press Escape to close."
+#~ msgstr "ドラッグして衣装を詳しく見られます。Escapeキーで閉じます。"
+
+#~ msgid ""
+#~ "Each ticket gives a %1% chance to challenge a character you do not own."
+#~ msgstr "各チケットで、未所持のキャラクターに挑戦できる確率は%1%です。"
+
+#~ msgid ""
+#~ "Each ticket gives a %1% chance to receive a character you do not own."
+#~ msgstr "チケット1枚につき%1%の確率で未所持のキャラクターを獲得できます。"
+
+#~ msgid ""
+#~ "Eirlys dances on the frozen canal. Her person across the water ties a "
+#~ "child's skate laces with the same double knot. On Thursdays Eirlys "
+#~ "teaches a little dragon to glide. He makes it three feet before his belly "
+#~ "warms the ice, a personal best."
+#~ msgstr ""
+#~ "エイリスは凍った運河で踊る。水の向こうでは、彼女と結ばれている人が、エイリ"
+#~ "スと同じ二重結びで子どものスケート靴の紐を結んでいる。木曜は小さな竜に滑り"
+#~ "方を教える日。お腹の熱で氷が温まるまでに、今日は一メートル近く滑れた。自己"
+#~ "新記録だ。"
+
+#~ msgid "Email and password"
+#~ msgstr "メールとパスワード"
+
+#~ msgid "Emerald vortex"
+#~ msgstr "翠の渦"
+
+#~ msgid "Enter"
+#~ msgstr "確定"
+
+#~ msgid ""
+#~ "Every draw uses one ticket. If no new character appears, you receive a "
+#~ "gem. Unlock an outfit for 20 gems on the characters page."
+#~ msgstr ""
+#~ "抽選ごとにチケットを1枚消費します。新しいキャラクターが出なかった場合は宝"
+#~ "石を獲得します。キャラクターページで宝石20個を使って衣装を解放できます。"
+
+#~ msgid ""
+#~ "Every draw uses one ticket. Win the character challenge to unlock them, "
+#~ "or decline for 2 gems. A lost challenge grants 5 gems. Other draws grant "
+#~ "1 gem."
+#~ msgstr ""
+#~ "抽選ごとにチケットを1枚使います。チャレンジに勝つとキャラクターを獲得で"
+#~ "き、辞退すると宝石2個を受け取れます。敗北すると宝石5個、それ以外の抽選では"
+#~ "宝石1個を受け取れます。"
+
+#~ msgid "Forfeit challenge · +5 gems"
+#~ msgstr "投了・宝石+5個"
+
+#~ msgid "Fortune bloom"
+#~ msgstr "幸運の開花"
+
+#~ msgid ""
+#~ "Forty years at a hotel desk taught Masato how shoes sound when someone is "
+#~ "late or trying very hard to be quiet. Hina records his footsteps for the "
+#~ "theater. On Wednesdays he walks to the coast to see his sister, keeping a "
+#~ "road open for the whole town."
+#~ msgstr ""
+#~ "宿の帳場で四十年。マサトは足音を聞くだけで、急いでいる客も忍び足の客も分か"
+#~ "る。ヒナは劇場で使う足音を彼に演じてもらって録音する。水曜には海辺で暮らす"
+#~ "妹を訪ねて歩く。そのおかげで、町の誰もが海へ続く道を通れる。"
+
+#~ msgid ""
+#~ "From under her captain's cap, Natsumi watches the lights on the inland "
+#~ "sea. A window in another world stays perfectly still when her ferry goes "
+#~ "by. She once took Eirlys out after dark to look. They spent the crossing "
+#~ "waving, just in case."
+#~ msgstr ""
+#~ "ナツミは船長帽のつばの下から内海の明かりを見守る。別の世界の窓なら、渡し船"
+#~ "が通っても光が少しも揺れない。ある晩、エイリスにも見せようと船に誘った。も"
+#~ "しかしたら向こうからも見えるかもしれない。二人は対岸に着くまでずっと手を"
+#~ "振った。"
+
+#~ msgid "Frost crown"
+#~ msgstr "霜の冠"
+
+#~ msgid "Gems to contribute"
+#~ msgstr "投入する宝石の数"
+
+#~ msgid "Gems: %1"
+#~ msgstr "宝石：%1"
+
+#~ msgid ""
+#~ "Genshu carries a folding fan and the village school's teaching tiles. Ask "
+#~ "him how to count pairs and he will tell you about the six children who "
+#~ "took each other's hands. He still gives them full marks. These days the "
+#~ "children take turns carrying his heavy box."
+#~ msgstr ""
+#~ "ゲンシュウの持ち物は扇子と、村の学校で教えるのに使う麻雀牌。対子の数え方を"
+#~ "尋ねると、六人の生徒が二人ずつ手をつないだ日の話をしてくれる。ゲンシュウに"
+#~ "言わせれば今でも満点の答えだ。最近は子どもたちが交代で、彼の重い牌箱を運ん"
+#~ "でいる。"
+
+#~ msgid "Give a gem"
+#~ msgstr "宝石を1個贈る"
+
+#~ msgid "Give gems"
+#~ msgstr "宝石を贈る"
+
+#~ msgid "Go to characters"
+#~ msgstr "キャラクター一覧へ"
+
+#~ msgid "Gold ticket added. You can use it whenever you like."
+#~ msgstr "金チケットを獲得しました。いつでも使用できます。"
+
+#~ msgid "Golden fireworks"
+#~ msgstr "黄金の花火"
+
+#~ msgid "Golden supernova"
+#~ msgstr "黄金の超新星"
+
+#~ msgid "Gravity well"
+#~ msgstr "重力の井戸"
+
+#~ msgid "Harmonic prelude"
+#~ msgstr "調和の前奏曲"
+
+#~ msgid ""
+#~ "Haruka rebuilt her academy's forgotten mahjong club with a borrowed table "
+#~ "and a notebook full of practice hands. A careful planner behind her "
+#~ "immaculate blazer, she now travels between clubs to find opponents who "
+#~ "can surprise her."
+#~ msgstr ""
+#~ "ハルカは借りた卓と練習手牌を書き込んだノートで、忘れられた学園の麻雀部を再"
+#~ "建しました。隙のないブレザーの奥には、慎重な計画家の顔があります。今は自分"
+#~ "を驚かせてくれる相手を求め、各地のクラブを巡っています。"
+
+#~ msgid ""
+#~ "Hina makes sound effects for the theater. Her headphones once caught a "
+#~ "midnight guest sneaking a dog upstairs. That was Masato, alone with a "
+#~ "tray of loose floorboards. She has brought him supper on rehearsal nights "
+#~ "ever since."
+#~ msgstr ""
+#~ "ヒナは劇場の効果音を作る。あるときヘッドホンに、真夜中にこっそり犬を連れて"
+#~ "階段を上る宿泊客の足音が入った。正体はマサト。床板の切れ端を載せたお盆ひと"
+#~ "つで演じていた。それ以来、稽古の晩にはヒナが夕飯を届けている。"
+
+#~ msgid ""
+#~ "Hiyori can hear plums drop on the bathhouse roof from her favorite seat "
+#~ "at Little Sparrow. The first ripe one always goes to the gardener whose "
+#~ "hands she dreams of across the worlds. The rest make a very sticky "
+#~ "afternoon for whoever lends her a ladder."
+#~ msgstr ""
+#~ "ヒヨリの定位置は「リトルスパロー」の、銭湯の屋根に梅の実が落ちる音まで聞こ"
+#~ "える席。最初に熟れた一粒は、いつも遠い世界の庭師に取っておく。ときおり夢に"
+#~ "見る、あの手の持ち主だ。残りの梅のおかげで、はしごを貸してくれた人は午後"
+#~ "じゅう手がべたべたになる。"
+
+#~ msgid "Honba"
+#~ msgstr "本場"
+
+#~ msgid "I saved my code phrase. Continue"
+#~ msgstr "コードを保存しました。続ける"
+
+#~ msgid "Jade geometry"
+#~ msgstr "翡翠の幾何学模様"
+
+#~ msgid "Jade prism"
+#~ msgstr "翡翠のプリズム"
+
+#~ msgid "Just take me to the game"
+#~ msgstr "すぐにゲームを始める"
+
+#~ msgid "Keep your code phrase"
+#~ msgstr "ログインコードを保管してください"
+
+#~ msgid ""
+#~ "Koharu keeps a little tea house where the mountain road disappears into "
+#~ "mist. Travelers come for warm tea and stay for her playful games; only "
+#~ "the most observant notice that her cat ears twitch whenever she spots an "
+#~ "interesting discard."
+#~ msgstr ""
+#~ "コハルは、山道が霧に消える場所で小さな茶屋を営んでいます。旅人は温かいお茶"
+#~ "を求めて訪れ、彼女の楽しい対局に引き留められます。面白い捨て牌を見つけると"
+#~ "猫耳がぴくりと動くことに、気づく人はわずかです。"
+
+#~ msgid ""
+#~ "Liora lights the ferry steps with a glow cupped in her palm. Across the "
+#~ "water, her person sets a lamp in a sickroom window. Both like to read on "
+#~ "night duty. This month the ferryman has caught her three times trying to "
+#~ "finish the same chapter."
+#~ msgstr ""
+#~ "リオラは手のひらに明かりを包んで、渡し場の階段を照らす。水の向こうで彼女と"
+#~ "結ばれている人は、病室の窓辺に明かりを置く。夜番の合間の読書が楽しみなのも"
+#~ "同じ。リオラが同じ章をなんとか読み終えようとする姿を、船頭は今月だけでも三"
+#~ "回見ている。"
+
+#~ msgid "Load more"
+#~ msgstr "さらに読み込む"
+
+#~ msgid "Log in with code phrase"
+#~ msgstr "コードでログイン"
+
+#~ msgid "Log in with email"
+#~ msgstr "メールでログイン"
+
+#~ msgid "Logging in…"
+#~ msgstr "ログイン中…"
+
+#~ msgid "Mahjong café interface"
+#~ msgstr "麻雀カフェ画面"
+
+#~ msgid ""
+#~ "Masato spent decades playing piano in a grand hotel, listening to the "
+#~ "ambitions and disappointments of its passing guests. Now retired, he "
+#~ "brings the same unhurried courtesy to mahjong, along with a walking cane "
+#~ "and an inexhaustible collection of improbable travel stories."
+#~ msgstr ""
+#~ "マサトは何十年もの間、高級ホテルでピアノを弾き、行き交う客の夢や失意に耳を"
+#~ "傾けてきました。引退した今も、麻雀卓で変わらぬ穏やかな礼儀を見せます。杖と"
+#~ "尽きることのない不思議な旅話も一緒です。"
+
+#~ msgid "Meteor trail"
+#~ msgstr "流星の軌跡"
+
+#~ msgid "Midnight gold"
+#~ msgstr "真夜中の金継ぎ"
+
+#~ msgid ""
+#~ "Midori signed your other saucer before setting off on her bicycle. Years "
+#~ "of taking supper to the theater wore a shortcut into the Near Shore. She "
+#~ "still takes the long way back when Haruka closes early and comes along on "
+#~ "foot."
+#~ msgstr ""
+#~ "ミドリはもう一枚の受け皿にサインすると、自転車で配達に出た。何年も劇場へ夕"
+#~ "飯を届けているうちに、近岸の町には近道が一本できた。ハルカが早じまいして歩"
+#~ "いてついてくる日は、今でも帰りにわざわざ遠回りをする。"
+
+#~ msgid "Moonlit tide"
+#~ msgstr "月光の潮"
+
+#~ msgid ""
+#~ "Natsumi grew up helping at her family's harbor cafe, where sailors taught "
+#~ "her mahjong while waiting for the tide. She dreams of captaining a "
+#~ "coastal ferry, and keeps a captain's cap as a promise to herself to see "
+#~ "every port on the map."
+#~ msgstr ""
+#~ "ナツミは家族の港のカフェを手伝って育ち、潮待ちの船乗りたちから麻雀を教わり"
+#~ "ました。沿岸フェリーの船長になるのが夢です。地図にあるすべての港を見るとい"
+#~ "う自分への約束として、船長帽を大切にしています。"
+
+#~ msgid "New character!"
+#~ msgstr "新しいキャラクター！"
+
+#~ msgid "No new character"
+#~ msgstr "新しいキャラクターなし"
+
+#~ msgid "No new character in this earlier draw."
+#~ msgstr "この以前の抽選では新しいキャラクターは出ませんでした。"
+
+#~ msgid "Ocean waves"
+#~ msgstr "青海波"
+
+#~ msgid "Open login form"
+#~ msgstr "ログインフォームを開く"
+
+#~ msgid "Other players see your selected riichi stick."
+#~ msgstr "選択したリーチ棒は他のプレイヤーにも表示されます。"
+
+#~ msgid "Other players see your selected stick and declaration effects."
+#~ msgstr "選んだリーチ棒と宣言エフェクトは、他のプレイヤーにも表示されます。"
+
+#~ msgid ""
+#~ "Outscore %1 in an East-only session against them and two Eidolons. No "
+#~ "coins or RP are awarded."
+#~ msgstr ""
+#~ "%1とEidolon2体を相手に東風戦を行い、そのキャラクターより高い点数を取"
+#~ "りましょう。コインやRPは獲得できません。"
+
+#~ msgid "Owned characters"
+#~ msgstr "所持キャラクター"
+
+#~ msgid "Paste passphrase"
+#~ msgstr "コードフレーズを貼り付け"
+
+#~ msgid "Phoenix wings"
+#~ msgstr "鳳凰の翼"
+
+#~ msgid "Play again"
+#~ msgstr "もう一度再生"
+
+#~ msgid "Play anonymously"
+#~ msgstr "匿名でプレイ"
+
+#~ msgid "Prismatic break"
+#~ msgstr "プリズムの破砕"
+
+#~ msgid "Ready check · %1s remaining"
+#~ msgstr "準備確認・残り%1秒"
+
+#~ msgid "Ready in %1s"
+#~ msgstr "%1秒後に準備完了"
+
+#~ msgid ""
+#~ "Reconnect within 10 minutes after a disconnect. Leaving or timing out "
+#~ "counts as failure and grants 5 gems."
+#~ msgstr ""
+#~ "切断後は10分以内に再接続してください。退出や時間切れは敗北となり、宝石5個"
+#~ "を受け取れます。"
+
+#~ msgid "Recover ticket request"
+#~ msgstr "チケット処理を復元"
+
+#~ msgid "Refresh"
+#~ msgstr "更新"
+
+#~ msgid "Registering…"
+#~ msgstr "登録中…"
+
+#~ msgid ""
+#~ "Reika tends the theater's puppets. She wears black lace so the audience "
+#~ "can follow a white paper moth across a dark stage. Back at Little Sparrow "
+#~ "a child once asked for the moth's autograph. Reika spent the evening "
+#~ "carving a stamp small enough for its foot."
+#~ msgstr ""
+#~ "レイカは劇場の操り人形を世話している。黒いレースをまとうのは、暗い舞台を渡"
+#~ "る白い紙の蛾が客席からよく見えるように。ある日「リトルスパロー」で、子ども"
+#~ "にその蛾のサインをねだられた。レイカは晩いっぱいかけて、蛾の足にも持てる小"
+#~ "さなはんこを彫った。"
+
+#~ msgid "Reload characters"
+#~ msgstr "キャラクターを再読み込み"
+
+#~ msgid ""
+#~ "Ren repairs radios above the last tram stop. His person is learning the "
+#~ "piano somewhere across the worlds. One rainy night he hears her finally "
+#~ "land a chord she has missed for weeks. Everyone at Little Sparrow hears "
+#~ "him cheer from three streets away."
+#~ msgstr ""
+#~ "レンは路面電車の終点の二階でラジオを直している。世界を隔てたどこかで、彼と"
+#~ "結ばれている人がピアノを習っている。ある雨の晩、何週間もつまずいていた和音"
+#~ "がようやくきれいに鳴った。レンの歓声は三本隣の通りにある「リトルスパロー」"
+#~ "まで届いた。"
+
+#~ msgid "Replay link copied"
+#~ msgstr "牌譜リンクをコピーしました"
+
+#~ msgid "Replay saving…"
+#~ msgstr "牌譜を保存中…"
+
+#~ msgid "Retry contribution"
+#~ msgstr "投入を再確認"
+
+#~ msgid "Riichi effects"
+#~ msgstr "リーチエフェクト"
+
+#~ msgid "Riichi pool"
+#~ msgstr "立直供託"
+
+#~ msgid "Sakura silk"
+#~ msgstr "桜の絹"
+
+#~ msgid ""
+#~ "Save this code phrase somewhere safe. It is your login and will never be "
+#~ "shown again."
+#~ msgstr ""
+#~ "このログインコードを安全な場所に保存してください。ログインに必要で、再表示"
+#~ "はできません。"
+
+#~ msgid "Seating ready · Confirm you are ready to play"
+#~ msgstr "席順が決まりました・対局の準備を確認してください"
+
+#~ msgid "Select a message to read it."
+#~ msgstr "読むメッセージを選択してください。"
+
+#~ msgid ""
+#~ "Select several backgrounds to shuffle every 10 seconds while loading. "
+#~ "With none selected, the café is shown."
+#~ msgstr ""
+#~ "複数の背景を選ぶと、読み込み中に10秒ごとにランダムに切り替わります。未選択"
+#~ "の場合はカフェが表示されます。"
+
+#~ msgid ""
+#~ "Seraphine keeps a thimble under one purple gauntlet. Her person sews "
+#~ "costumes in another world, and either can thread a needle in poor light. "
+#~ "When the awning at Little Sparrow tore in the rain, Seraphine had a "
+#~ "needle handy and just one scrap of gold brocade."
+#~ msgstr ""
+#~ "セラフィーヌは紫の籠手の片方に指ぬきを忍ばせている。別の世界で彼女と結ばれ"
+#~ "ている人は衣装を縫う。薄暗くても針に糸を通せるのは二人とも同じ。雨で「リト"
+#~ "ルスパロー」の日よけが裂けた日、セラフィーヌの手もとには針が一本と、金襴の"
+#~ "切れ端が一枚だけあった。"
+
+#~ msgid "Session in progress"
+#~ msgstr "対局中"
+
+#~ msgid "Shift"
+#~ msgstr "シフト"
+
+#~ msgid ""
+#~ "Shizuka has cared for an old theater's dolls and lace costumes for more "
+#~ "generations than she cares to count. Her mahjong guests arrive after "
+#~ "sunset, welcomed with dry wit and the occasional glimpse of a fang. Ask "
+#~ "about the covered mirrors, and she will smile and suggest another round."
+#~ msgstr ""
+#~ "シズカは数えるのも面倒なほど幾世代にもわたり、古い劇場の人形とレース衣装を"
+#~ "手入れしてきました。麻雀の客は日没後に訪れ、皮肉な冗談と時折のぞく牙に迎え"
+#~ "られます。覆われた鏡について尋ねると、彼女は微笑み、もう一局を勧めます。"
+
+#~ msgid ""
+#~ "Shizune rings the little bell above the bathhouse when the evening steam "
+#~ "is ready. Sometimes another bell answers from her person's bicycle in a "
+#~ "distant city. She can tell when it needs oiling. Getting an oilcan across "
+#~ "the water is another matter."
+#~ msgstr ""
+#~ "晩の湯気が十分に上がると、シズネは銭湯の小さな鐘を鳴らす。時折、遠い街から"
+#~ "自転車のベルが返事をする。向こうで暮らす相棒のものだ。音を聞けば、そろそろ"
+#~ "油を差す頃だと分かる。さて、油差しをどうやって水の向こうへ届けよう。"
+
+#~ msgid "Sign up"
+#~ msgstr "登録"
+
+#~ msgid "Silver ticket added. You can use it whenever you like."
+#~ msgstr "銀チケットを獲得しました。いつでも使用できます。"
+
+#~ msgid "Space"
+#~ msgstr "スペース"
+
+#~ msgid "Spend %1 gems"
+#~ msgstr "宝石を%1個使う"
+
+#~ msgid "Spent gems cannot be refunded or moved to another character."
+#~ msgstr "使用した宝石は返金したり、他のキャラクターに移したりできません。"
+
+#~ msgid "Starfall ripple"
+#~ msgstr "流星の波紋"
+
+#~ msgid "Table surface"
+#~ msgstr "卓のマット"
+
+#~ msgid "Table surfaces change only your view of the table."
+#~ msgstr "卓のマットは自分の画面にのみ反映されます。"
+
+#~ msgid ""
+#~ "Takumi can lay a table on a moving tram without rattling a spoon. His "
+#~ "person waits tables on a sleeper train. At Little Sparrow he is learning "
+#~ "to leave his own place set and sit down while the tea is hot. Masato "
+#~ "saves him the chair by the ducks."
+#~ msgstr ""
+#~ "タクミなら、走る路面電車の中で食卓を整えてもスプーンひとつ鳴らさない。向こ"
+#~ "うで彼と結ばれている人は寝台列車で給仕をしている。「リトルスパロー」での目"
+#~ "下の練習は、自分の分の食器を片づけず、お茶の熱いうちに腰を下ろすこと。マサ"
+#~ "トが鴨の見える席を取ってくれる。"
+
+#~ msgid "The challenge ended without an unlock. You received 5 gems."
+#~ msgstr "キャラクターを獲得できませんでした。宝石5個を受け取りました。"
+
+#~ msgid "Thunder seal"
+#~ msgstr "雷鳴の印"
+
+#~ msgid "Thunder wreath"
+#~ msgstr "雷の環"
+
+#~ msgid "Ticket result"
+#~ msgstr "チケットの結果"
+
+#~ msgid "Ticket reward"
+#~ msgstr "チケットの報酬"
+
+#~ msgid "Tile backs change only your view of the table."
+#~ msgstr "牌の背面は、自分の卓の表示だけに反映されます。"
+
+#~ msgid ""
+#~ "Tsukiyo tends the Moon Gate, a shrine whose bells can be heard only after "
+#~ "midnight. When the road between the spirit world and the town grows "
+#~ "quiet, she visits human tables, trading old riddles for stories of the "
+#~ "changing world."
+#~ msgstr ""
+#~ "ツキヨは、真夜中を過ぎてからしか鐘が聞こえない社「月の門」を守っています。"
+#~ "霊界と町を結ぶ道が静まると人間の卓を訪れ、古い謎かけと引き換えに移りゆく世"
+#~ "界の話を聞きます。"
+
+#~ msgid "Unable to complete the ticket request. Retry to recover its result."
+#~ msgstr ""
+#~ "チケット処理を完了できませんでした。再試行して結果を取得してください。"
+
+#~ msgid "Unable to confirm the gem contribution. Retry to recover its result."
+#~ msgstr ""
+#~ "宝石の投入を確認できませんでした。再試行して結果を確認してください。"
+
+#~ msgid "Unable to copy replay link"
+#~ msgstr "牌譜リンクをコピーできませんでした"
+
+#~ msgid "Unable to load characters. Please try again."
+#~ msgstr "キャラクターを読み込めませんでした。再試行してください。"
+
+#~ msgid "Unable to select this character. Please try again."
+#~ msgstr "キャラクターを選択できませんでした。再試行してください。"
+
+#~ msgid "Unlock outfit · %1 gems"
+#~ msgstr "衣装を解放・宝石%1個"
+
+#~ msgid "Use"
+#~ msgstr "使用"
+
+#~ msgid "Use gold ticket"
+#~ msgstr "金チケットを使う"
+
+#~ msgid "Use silver ticket"
+#~ msgstr "銀チケットを使う"
+
+#~ msgid "View new character"
+#~ msgstr "新しいキャラクターを見る"
+
+#~ msgid "Waiting for the next seating"
+#~ msgstr "次の席順を待っています"
+
+#~ msgid ""
+#~ "Welcome to the Near Shore, a town between worlds. The familiars at Little "
+#~ "Sparrow play mahjong for people on the other side."
+#~ msgstr ""
+#~ "世界のはざまの町、近岸へようこそ。リトルスパローに集う使い魔たちは、向こう"
+#~ "の世界の人々に代わって麻雀を打ちます。"
+
+#~ msgid "Win effects"
+#~ msgstr "和了エフェクト"
+
+#~ msgid "You declined the challenge and received 2 gems."
+#~ msgstr "チャレンジを辞退し、宝石2個を受け取りました。"
+
+#~ msgid "You have no event lobbies."
+#~ msgstr "参加中のイベントロビーはありません。"
+
+#~ msgid "You received a gem!"
+#~ msgstr "宝石を獲得しました！"
+
+#~ msgid "You received a gem! Collect 20 gems to unlock a new outfit."
+#~ msgstr "宝石を獲得しました！20個集めて新しい衣装を解放しましょう。"
+
+#~ msgid "You received gems!"
+#~ msgstr "宝石を受け取りました！"
+
+#~ msgid "Your character collection is complete. Each ticket now gives a gem."
+#~ msgstr ""
+#~ "キャラクターをすべて集めました。今後はチケットごとに宝石を獲得します。"
+
+#~ msgid "Your common-lobby account"
+#~ msgstr "共通ロビーのアカウント"
+
+#~ msgid "Your first completed common-lobby game will appear here."
+#~ msgstr "共通ロビーで最初に完了した対局がここに表示されます。"
+
+#~ msgid "Your first completed common-lobby session will appear here."
+#~ msgstr "共通ロビーで最初に完了した対局がここに表示されます。"
+
+#~ msgid ""
+#~ "Yui paints the saucers at Little Sparrow. She practices her tiniest "
+#~ "brushstrokes underneath the counter, where the cats now stretch from end "
+#~ "to end. Someone has been adding a fish ahead of each one. The hotelier "
+#~ "arrives for tea with blue paint on his cuff."
+#~ msgstr ""
+#~ "ユイは「リトルスパロー」の受け皿に絵を付ける。細かな筆使いの練習場所はカウ"
+#~ "ンターの裏。今では端から端まで小さな猫が並ぶ。いつの間にか一匹ずつの鼻先に"
+#~ "魚を描き足す人がいる。お茶を飲みに来た宿の主人の袖口には、青い絵の具が付い"
+#~ "ていた。"
+
+#~ msgid "+%1 wishing crystals"
+#~ msgstr "願いの結晶+%1個"
+
+#~ msgid "A new acquaintance challenges you!"
+#~ msgstr "新しい知り合いからの挑戦！"
+
+#~ msgid ""
+#~ "After a disconnect, you have 10 minutes to return. Leaving or timing out "
+#~ "forfeits the game and grants 5 wishing crystals."
+#~ msgstr ""
+#~ "切断後は10分以内に復帰できます。退出または時間切れは棄権となり、願いの結晶を5"
+#~ "個受け取ります。"
+
+#~ msgid "Challenge lost"
+#~ msgstr "対戦に負けました"
+
+#~ msgid "Decline · +2 crystals"
+#~ msgstr "断る・結晶+2個"
+
+#~ msgid "Maybe next time. You received 5 wishing crystals."
+#~ msgstr "また今度。願いの結晶を5個受け取りました。"
+
+#~ msgid ""
+#~ "Outscore %1 in an East-only match with two Eidolons to recruit them. No "
+#~ "coins or RP are awarded."
+#~ msgstr ""
+#~ "2体のEidolonを交えた東風戦で%1より高い点数を取ると仲間になります。コインや"
+#~ "RPは獲得できません。"
+
+#~ msgid "Welcome to the team!"
+#~ msgstr "チームへようこそ！"
+
+#~ msgid "You declined the match and received 2 wishing crystals."
+#~ msgstr "対局を断り、願いの結晶を2個受け取りました。"
+
+#~ msgid "Your score: %1 · Opponent: %2"
+#~ msgstr "あなたの点数：%1・相手：%2"
+
+#~ msgid ""
+#~ "Everyone has joined your team. Each ticket you use now turns into 2 wishing "
+#~ "crystals."
+#~ msgstr ""
+#~ "全員が仲間になりました。これからはラッキーチケットを1枚使うと願いの結晶2個に変わりま"
+#~ "す。"
+
+#~ msgid ""
+#~ "Fold this lucky ticket into a sparrow. It has a %1% chance of bringing a new "
+#~ "acquaintance to your table."
+#~ msgstr ""
+#~ "ラッキーチケットをスズメに折ると、%1%の確率で新しい知り合いを卓に連れてきます。"
+
+#~ msgid ""
+#~ "Win their challenge and they join your team. Earn 1 wishing crystal for no "
+#~ "reply, 2 for declining or 5 for a loss or tie."
+#~ msgstr ""
+#~ "挑戦に勝つと仲間になります。願いの結晶は返事がなければ1個、断ると2個、負けか"
+#~ "引き分けで5個もらえます。"
+
+#~ msgid "Send invitation"
+#~ msgstr "招待状を送る"
+
+#~ msgid "Your gold lucky ticket is ready."
+#~ msgstr "金のラッキーチケットを用意しました。"
+
+#~ msgid "Your silver lucky ticket is ready."
+#~ msgstr "銀のラッキーチケットを用意しました。"
+
+#~ msgid ""
+#~ "Your sparrow brought back a wishing crystal. Give a teammate 20 to unlock an "
+#~ "outfit."
+#~ msgstr ""
+#~ "スズメが願いの結晶を1個持ち帰りました。仲間に20個贈ると衣装が解放されます。"
+
+#~ msgid "Your ticket turned into 2 wishing crystals."
+#~ msgstr "ラッキーチケットが願いの結晶2個に変わりました。"
+
+#: app/gui/application/MenuModel.ts
+msgid "Your balance was refilled. You can refill your coins only once a day and only if your balance reaches zero"
+msgstr "コイン残高が補充されました。補充できるのは1日1回、残高がゼロになったときだけです"
+
+#: app/gui/application/MenuModel.ts
+msgid "You have already used your free refill today. Come back tomorrow or try getting coins by playing!"
+msgstr "今日の無料補充はすでに利用済みです。明日また来るか、対局でコインを獲得してみましょう！"
+
+#: src/menu.rs
+msgid "New acquaintance!"
+msgstr "新しい出会い！"
+
+#~ msgid "Give a crystal"
+#~ msgstr "結晶をひとつ贈る"
+
+#: src/menu.rs
+msgid "Offer a present"
+msgstr "プレゼントを贈る"
+
+#: src/ui.rs
+msgid "Sounds & music"
+msgstr "サウンドと音楽"
+
+#: src/ui.rs
+msgid "Skip & tsumogiri"
+msgstr "スキップ・ツモ切り"
+
+#: src/ui.rs
+msgid "Other"
+msgstr "その他"
+
+#: app/i18n/matchmaking.ts:21
+msgid "Matchmaking in progress"
+msgstr "マッチング中"
+
+#: app/i18n/matchmaking.ts:22
+msgid "Matchmaking will be cancelled if you leave the lobby, do you want to continue?"
+msgstr "ロビーを退出するとマッチングがキャンセルされます。続けますか？"
+
+#: app/i18n/matchmaking.ts:23
+msgid "Stay in lobby"
+msgstr "ロビーに留まる"
+
+#: app/i18n/matchmaking.ts:24
+msgid "Leave lobby"
+msgstr "ロビーを退出"
+
+#: app/pwaInstall.ts
+msgid "Install application"
+msgstr "アプリをインストール"
+
+#: app/pwaInstall.ts
+msgid "Open your browser’s Share or main menu, then choose “Add to Home Screen” or “Install app”."
+msgstr "ブラウザーの共有メニューまたはメインメニューから、「ホーム画面に追加」または「アプリをインストール」を選んでください。"

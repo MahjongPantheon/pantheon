@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 02:44+0100\n"
+"POT-Creation-Date: 2026-12-21 22:56+0100\n"
 "PO-Revision-Date: 2026-10-20 00:34+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -13,6 +13,11 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: i18n-json2po\n"
 "X-Generator: Poedit 3.4.2\n"
+
+#: app/pages/Messages.tsx:159:24
+msgid "%1 day"
+msgid_plural "%1 days"
+msgstr[0] "%1日"
 
 #: app/helpers/lastRound.ts:78:13
 msgid "%1 han"
@@ -99,6 +104,10 @@ msgstr ""
 "パスワード再設定の確認リンクを入力されたメールアドレスに送信しました。メール"
 "をご確認のうえ、本文のリンクを開いてください。"
 
+#: app/pages/EmbeddedNickname.tsx:63:31
+msgid "A confirmed email account is required."
+msgstr "メール認証済みのアカウントが必要です。"
+
 #: app/pages/Penalties/PenaltyForm.tsx:69:38
 msgid "A reason for penalty is mandatory"
 msgstr "ペナルティの理由を入力してください"
@@ -111,7 +120,7 @@ msgstr "途中流局、立直：%1"
 msgid "Abortive draws"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:551:26
+#: app/pages/OwnedEvents.tsx:553:26
 msgid "Achievements visible"
 msgstr "実績を公開"
 
@@ -119,7 +128,7 @@ msgstr "実績を公開"
 msgid "Action required"
 msgstr "操作が必要です"
 
-#: app/pages/OwnedEvents.tsx:408:26
+#: app/pages/OwnedEvents.tsx:410:26
 msgid "Actions"
 msgstr "操作"
 
@@ -174,12 +183,12 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:156:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:161:24
 msgid ""
 "All dates and time will be displayed according to the selected timezone."
 msgstr "すべての日時は選択したタイムゾーンで表示されます。"
 
-#: app/components/MainMenu.tsx:247:17
+#: app/components/MainMenu.tsx:250:17
 msgid "All events"
 msgstr "すべてのイベント"
 
@@ -187,7 +196,7 @@ msgstr "すべてのイベント"
 msgid "All except triple ron"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:309:14
+#: app/pages/OwnedEvents.tsx:310:14
 msgid "All my events"
 msgstr "自分のすべてのイベント"
 
@@ -229,7 +238,7 @@ msgstr "字一色＋大三元などの複合役満を認める"
 msgid "Allow tanyao on open hands."
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:204:18
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:209:18
 msgid "Allow viewing of other tables during ongoing game"
 msgstr "対局中に他のテーブルの閲覧を許可"
 
@@ -336,11 +345,11 @@ msgstr "座風を均等に割り当てる"
 msgid "Bankruptcy"
 msgstr "トビを有効にする"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:131:22
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:136:22
 msgid "Basic ruleset"
 msgstr "基本ルール"
 
-#: app/pages/OwnedEventsEdit/TabsList.tsx:48:10
+#: app/pages/OwnedEventsEdit/TabsList.tsx:52:10
 msgid "Basic settings"
 msgstr "基本設定"
 
@@ -348,7 +357,11 @@ msgstr "基本設定"
 msgid "Being late for a session"
 msgstr "対局への遅刻"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:169:18
+#: app/pages/Messages.tsx:169:14
+msgid "Bold"
+msgstr "太字"
+
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:174:18
 msgid "Brief description"
 msgstr "概要"
 
@@ -366,7 +379,7 @@ msgstr "座席表を生成できません：登録プレイヤー数が 4 の倍
 #: app/components/RecalcPlayerStatsModal.tsx:54:12
 #: app/components/StopEventModal.tsx:41:12
 #: app/pages/GamesControl/SeatingCorrection.tsx:123:16
-#: app/pages/OwnedEvents.tsx:261:14
+#: app/pages/OwnedEvents.tsx:262:14
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -394,7 +407,7 @@ msgstr "局を取り消す"
 msgid "Cancelled: "
 msgstr "取消済み： "
 
-#: app/pages/OwnedEventsEdit/index.tsx:415:32
+#: app/pages/OwnedEventsEdit/index.tsx:419:32
 #: app/pages/PlayersManage/LocalIdsTab.tsx:115:28
 #: app/pages/PlayersManage/TeamNamesTab.tsx:116:28
 #: app/pages/ProfileManage.tsx:359:32 app/pages/ProfileManageAdmin.tsx:371:21
@@ -469,11 +482,15 @@ msgstr "都市"
 msgid "Code phrase"
 msgstr "ログインコード"
 
+#: app/pages/Messages.tsx:122:15
+msgid "Coins"
+msgstr "コイン"
+
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:181:16
 msgid "Collect riichi bets by atamahane"
 msgstr "立直棒を頭ハネで配分"
 
-#: app/components/MainMenu.tsx:239:18
+#: app/components/MainMenu.tsx:242:18
 msgid "Common actions"
 msgstr "よく使う操作"
 
@@ -512,7 +529,7 @@ msgstr "メールアドレスを確認"
 msgid "Copy code phrase"
 msgstr "ログインコードをコピー"
 
-#: app/pages/OwnedEvents.tsx:417:31
+#: app/pages/OwnedEvents.tsx:419:31
 msgid "Copy event"
 msgstr "イベントをコピー"
 
@@ -539,7 +556,7 @@ msgstr "シリーズ内の対局数。0 にするとシリーズ機能を無効�
 msgid "Country"
 msgstr "国"
 
-#: app/components/MainMenu.tsx:264:19
+#: app/components/MainMenu.tsx:267:19
 msgid "Create new event"
 msgstr "新しいイベントを作成"
 
@@ -569,7 +586,7 @@ msgstr "大三元"
 msgid "Daisuushii"
 msgstr "大四喜"
 
-#: app/components/MainMenu.tsx:169:24 app/pages/OwnedEvents.tsx:472:44
+#: app/components/MainMenu.tsx:172:24 app/pages/OwnedEvents.tsx:474:44
 #: app/pages/ProfileManage.tsx:348:29
 msgid "Danger zone"
 msgstr "危険な操作"
@@ -628,15 +645,15 @@ msgstr "自風：東"
 msgid "East wind"
 msgstr "東風"
 
-#: app/pages/OwnedEventsEdit/index.tsx:80:21
+#: app/pages/OwnedEventsEdit/index.tsx:81:21
 msgid "Edit event :: %1"
 msgstr "イベントを編集 :: %1"
 
-#: app/pages/OwnedEvents.tsx:425:38
+#: app/pages/OwnedEvents.tsx:427:38
 msgid "Edit event settings"
 msgstr "イベント設定を編集"
 
-#: app/components/MainMenu.tsx:309:19
+#: app/components/MainMenu.tsx:321:19
 msgid "Edit profile"
 msgstr "プロフィールを編集"
 
@@ -709,15 +726,15 @@ msgstr "同点時にウマを均等にする"
 
 #: app/pages/EventPrescript.tsx:84:18 app/pages/EventPrescript.tsx:124:18
 #: app/pages/GamesControl/index.tsx:110:18
-#: app/pages/GamesControl/index.tsx:130:16 app/pages/OwnedEvents.tsx:98:16
-#: app/pages/OwnedEventsEdit/index.tsx:291:18
-#: app/pages/OwnedEventsEdit/index.tsx:330:18 app/pages/Penalties.tsx:103:18
+#: app/pages/GamesControl/index.tsx:130:16 app/pages/Messages.tsx:137:37
+#: app/pages/OwnedEvents.tsx:99:16 app/pages/OwnedEventsEdit/index.tsx:295:18
+#: app/pages/OwnedEventsEdit/index.tsx:334:18 app/pages/Penalties.tsx:103:18
 #: app/pages/Penalties/PenaltyForm.tsx:93:18
 #: app/pages/PlayersManage/index.tsx:89:18
 #: app/pages/PlayersManage/LocalIdsTab.tsx:74:18
-#: app/pages/PlayersManage/ManagementTab.tsx:92:18
-#: app/pages/PlayersManage/ManagementTab.tsx:144:18
-#: app/pages/PlayersManage/ManagementTab.tsx:176:26
+#: app/pages/PlayersManage/ManagementTab.tsx:94:18
+#: app/pages/PlayersManage/ManagementTab.tsx:146:18
+#: app/pages/PlayersManage/ManagementTab.tsx:178:26
 #: app/pages/PlayersManage/TeamNamesTab.tsx:74:18
 #: app/pages/PrivilegesManage/index.tsx:60:18
 #: app/pages/PrivilegesManage/ManagementTab.tsx:65:18
@@ -732,11 +749,11 @@ msgstr "エラーが発生しました"
 msgid "Event administrators list"
 msgstr "イベント管理者一覧"
 
-#: app/pages/OwnedEvents.tsx:402:24
+#: app/pages/OwnedEvents.tsx:404:24
 msgid "Event finished"
 msgstr "イベントが終了しました"
 
-#: app/pages/OwnedEvents.tsx:412:36
+#: app/pages/OwnedEvents.tsx:414:36
 msgid "Event management"
 msgstr "イベント管理"
 
@@ -756,11 +773,11 @@ msgstr "イベント進行表"
 msgid "Event script filling instruction"
 msgstr "イベント進行表の入力方法"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:117:18
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:122:18
 msgid "Event title"
 msgstr "イベント"
 
-#: app/pages/OwnedEvents.tsx:530:28
+#: app/pages/OwnedEvents.tsx:532:28
 msgid "Event visible in global list"
 msgstr "全体一覧でイベントを公開"
 
@@ -768,9 +785,13 @@ msgstr "全体一覧でイベントを公開"
 msgid "Event-wide note"
 msgstr ""
 
-#: app/components/MainMenu.tsx:85:22
+#: app/components/MainMenu.tsx:88:22
 msgid "Event: %1"
 msgstr "イベント：%1"
+
+#: app/pages/Messages.tsx:152:20 app/pages/Messages.tsx:273:19
+msgid "Expiration"
+msgstr "有効期限"
 
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:63:24
 msgid "External gaming platform for the tournament"
@@ -828,8 +849,8 @@ msgstr ""
 msgid "Failed to definalize game"
 msgstr "対局の終了を取り消せませんでした"
 
-#: app/pages/OwnedEventsEdit/index.tsx:272:29
-#: app/pages/OwnedEventsEdit/index.tsx:283:29
+#: app/pages/OwnedEventsEdit/index.tsx:276:29
+#: app/pages/OwnedEventsEdit/index.tsx:287:29
 msgid "Failed to fetch event data"
 msgstr "イベントデータを取得できませんでした"
 
@@ -889,7 +910,7 @@ msgstr ""
 "イベント進行表を保存できませんでした：サーバーエラー、またはネットワークに接"
 "続できません"
 
-#: app/pages/OwnedEventsEdit/index.tsx:325:27
+#: app/pages/OwnedEventsEdit/index.tsx:329:27
 msgid "Failed to save event: server error or network unreachable"
 msgstr ""
 "イベントを保存できませんでした：サーバーエラー、またはネットワークに接続でき"
@@ -907,11 +928,11 @@ msgstr "通知設定を保存できませんでした。"
 msgid "Failed to start timer"
 msgstr "タイマーを開始できませんでした"
 
-#: app/pages/OwnedEvents.tsx:215:27
+#: app/pages/OwnedEvents.tsx:216:27
 msgid "Failed to toggle achievements visibility"
 msgstr "実績の公開設定を切り替えられませんでした"
 
-#: app/pages/GamesControl/index.tsx:274:27 app/pages/OwnedEvents.tsx:195:27
+#: app/pages/GamesControl/index.tsx:274:27 app/pages/OwnedEvents.tsx:196:27
 msgid "Failed to toggle results visibility"
 msgstr "結果の公開設定を切り替えられませんでした"
 
@@ -927,7 +948,7 @@ msgstr "プロフィールを更新できませんでした。接続を確認し
 msgid "File is too big"
 msgstr "ファイルサイズが大きすぎます"
 
-#: app/pages/PlayersManage/ManagementTab.tsx:184:12
+#: app/pages/PlayersManage/ManagementTab.tsx:186:12
 msgid "Fill empty seats with bot players"
 msgstr ""
 
@@ -935,7 +956,7 @@ msgstr ""
 msgid "Find and add administrator by name..."
 msgstr "名前で管理者を検索して追加..."
 
-#: app/pages/PlayersManage/ManagementTab.tsx:217:30
+#: app/pages/PlayersManage/ManagementTab.tsx:219:30
 msgid "Find and add player by name or ID..."
 msgstr "名前またはIDでプレーヤーを検索して追加..."
 
@@ -943,12 +964,12 @@ msgstr "名前またはIDでプレーヤーを検索して追加..."
 msgid "Find and add referee by name..."
 msgstr "名前で審判を検索して追加..."
 
-#: app/pages/PlayersManage/ManagementTab.tsx:199:24
+#: app/pages/PlayersManage/ManagementTab.tsx:201:24
 msgid "Find replacement player by name or ID..."
 msgstr "名前またはIDで代替プレーヤーを検索..."
 
-#: app/components/MainMenu.tsx:220:24 app/pages/OwnedEvents.tsx:487:40
-#: app/pages/OwnedEvents.tsx:495:34
+#: app/components/MainMenu.tsx:223:24 app/pages/OwnedEvents.tsx:489:40
+#: app/pages/OwnedEvents.tsx:497:34
 msgid "Finish event"
 msgstr "イベントを終了"
 
@@ -1015,6 +1036,10 @@ msgstr "対局の有効期間（時間）"
 msgid "Games management"
 msgstr "対局管理"
 
+#: app/pages/Messages.tsx:123:14
+msgid "Gems"
+msgstr "クリスタル"
+
 #: app/pages/GamesControl/TournamentControls.tsx:236:24
 msgid "Generate seating for next session"
 msgstr "次の対局の座席表を生成"
@@ -1033,9 +1058,13 @@ msgstr "登録画面へ"
 msgid "Goal score"
 msgstr "目標点"
 
-#: app/pages/OwnedEventsEdit/index.tsx:185:15
+#: app/pages/OwnedEventsEdit/index.tsx:186:15
 msgid "Goal score must be at least the initial points"
 msgstr "目標点は開始点以上にしてください"
+
+#: app/pages/Messages.tsx:125:21
+msgid "Gold tickets"
+msgstr "金チケット"
 
 #: app/helpers/yaku.ts:305:34
 msgid "Green dragon"
@@ -1116,7 +1145,7 @@ msgstr "コードを保存しました。続ける"
 msgid "I've read the privacy policy listed below and accept its terms"
 msgstr "以下のプライバシーポリシーを読み、その内容に同意します"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:196:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:201:24
 msgid ""
 "If checked, achievements will be shown for everyone, otherwise only for "
 "event administrators"
@@ -1133,7 +1162,7 @@ msgstr ""
 "有効の場合、イベント参加者は誰でも画面から新しい牌譜を追加できます。外部ツー"
 "ルで牌譜を自動追加する場合は無効にしてください。"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:205:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:210:24
 msgid ""
 "If checked, players will be able to see other tables state even if they are "
 "currently in game. It is strongly recommended to keep this checkbox disabled "
@@ -1150,7 +1179,7 @@ msgstr ""
 "有効の場合、同点のプレイヤーにウマを均等に配分します。無効の場合、ウマは手番"
 "順に決まります。"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:178:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:183:24
 msgid ""
 "If checked, the event will be publicly visible on main page of ratings "
 "subsystem. If unchecked, event will not be visible in the list, but still "
@@ -1159,7 +1188,7 @@ msgstr ""
 "有効の場合、ランキングシステムのトップページでイベントを公開します。無効の場"
 "合、一覧には表示されませんが、専用リンクからアクセスできます"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:187:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:192:24
 msgid ""
 "If checked, the rating table will be shown for everyone, otherwise only for "
 "event administrators"
@@ -1211,6 +1240,10 @@ msgstr ""
 msgid "Iipeikou"
 msgstr "一盃口"
 
+#: app/pages/Messages.tsx:195:20
+msgid "Image URL"
+msgstr "画像URL"
+
 #: app/pages/EventPrescript.tsx:157:13
 msgid ""
 "In this example, two tables play two games with 3 players each (1-2-3). "
@@ -1236,6 +1269,10 @@ msgstr "開始点"
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:53:16
 msgid "Initial rating"
 msgstr "初期ランキング点"
+
+#: app/pages/Messages.tsx:208:14
+msgid "Insert image"
+msgstr "画像を挿入"
 
 #: app/pages/EventPrescript.tsx:187:18
 msgid "Instructions"
@@ -1272,6 +1309,10 @@ msgstr "名前が無効です"
 msgid "Ippatsu"
 msgstr "一発"
 
+#: app/pages/Messages.tsx:172:14
+msgid "Italic"
+msgstr "斜体"
+
 #: app/helpers/yaku.ts:141:34
 msgid "Ittsu"
 msgstr "一気通貫"
@@ -1303,7 +1344,7 @@ msgstr "国士無双十三面待ち"
 msgid "Kuitan"
 msgstr "喰いタン"
 
-#: app/components/MainMenu.tsx:345:18 app/services/i18n.be.test.ts:35:12
+#: app/components/MainMenu.tsx:357:18 app/services/i18n.be.test.ts:35:12
 #: app/services/i18n.selection.test.ts:23:10
 msgid "Language"
 msgstr "言語"
@@ -1328,6 +1369,10 @@ msgstr ""
 msgid "Linked player (optional)"
 msgstr ""
 
+#: app/pages/Messages.tsx:265:14
+msgid "Load more"
+msgstr "さらに読み込む"
+
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:94:16
 msgid "Lobby ID"
 msgstr "ロビー ID"
@@ -1340,12 +1385,12 @@ msgstr "ローカル ID"
 msgid "Local IDs"
 msgstr "ローカル ID"
 
-#: app/pages/OwnedEventsEdit/TabsList.tsx:56:12
+#: app/pages/OwnedEventsEdit/TabsList.tsx:60:12
 msgid "Local event settings"
 msgstr "ローカルイベント設定"
 
-#: app/pages/OwnedEvents.tsx:335:30
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:47:35
+#: app/pages/OwnedEvents.tsx:337:30
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:51:35
 msgid "Local rating"
 msgstr "ローカルランキング"
 
@@ -1370,7 +1415,7 @@ msgstr "アカウントにログイン"
 msgid "Logout"
 msgstr "ログアウト"
 
-#: app/pages/OwnedEvents.tsx:434:38
+#: app/pages/OwnedEvents.tsx:436:38
 msgid "Manage administrators and referees in event"
 msgstr "イベントの管理者と審判を管理"
 
@@ -1383,7 +1428,7 @@ msgstr ""
 "個別のペナルティの追加や取消を管理します。審判はモバイルアシスタントの「審判"
 "を呼ぶ」ボタンからのすべての通知も受け取ります。"
 
-#: app/pages/OwnedEvents.tsx:456:36
+#: app/pages/OwnedEvents.tsx:458:36
 msgid "Manage current games"
 msgstr "進行中の対局を管理"
 
@@ -1391,7 +1436,7 @@ msgstr "進行中の対局を管理"
 msgid "Manage event settings: rename event, change yaku settings, etc."
 msgstr "イベント名や役の設定など、イベント設定を管理します。"
 
-#: app/components/MainMenu.tsx:148:31 app/pages/OwnedEvents.tsx:458:35
+#: app/components/MainMenu.tsx:151:31 app/pages/OwnedEvents.tsx:460:35
 msgid "Manage games"
 msgstr "対局を管理"
 
@@ -1401,16 +1446,16 @@ msgid ""
 "games, control seatings."
 msgstr "大会タイマーの開始やリセット、局や対局の取消、座席表の管理を行います。"
 
-#: app/pages/OwnedEvents.tsx:93:16
+#: app/pages/OwnedEvents.tsx:94:16
 msgid "Manage my events"
 msgstr "自分のイベントを管理"
 
-#: app/pages/OwnedEvents.tsx:449:36 app/pages/Penalties.tsx:48:16
+#: app/pages/OwnedEvents.tsx:451:36 app/pages/Penalties.tsx:48:16
 msgid "Manage penalties"
 msgstr "ペナルティを管理"
 
-#: app/components/MainMenu.tsx:130:27 app/pages/OwnedEvents.tsx:442:36
-#: app/pages/OwnedEvents.tsx:444:35
+#: app/components/MainMenu.tsx:133:27 app/pages/OwnedEvents.tsx:444:36
+#: app/pages/OwnedEvents.tsx:446:35
 msgid "Manage players"
 msgstr "プレイヤーを管理"
 
@@ -1422,11 +1467,11 @@ msgstr "イベントのプレイヤーを管理"
 msgid "Manage players in event: add, remove and exclude for seating."
 msgstr "イベントのプレイヤーの追加、削除、座席割り当てからの除外を行います。"
 
-#: app/pages/OwnedEvents.tsx:464:38
+#: app/pages/OwnedEvents.tsx:466:38
 msgid "Manage predefined seating"
 msgstr "事前指定の座席表を管理"
 
-#: app/components/MainMenu.tsx:121:27 app/pages/OwnedEvents.tsx:436:37
+#: app/components/MainMenu.tsx:124:27 app/pages/OwnedEvents.tsx:438:37
 msgid "Manage privileges"
 msgstr "権限を管理"
 
@@ -1454,6 +1499,15 @@ msgstr "メニュー"
 msgid "Menzentsumo"
 msgstr "門前清自摸和"
 
+#: app/pages/Messages.tsx:180:18
+msgid "Message"
+msgstr "メッセージ"
+
+#: app/components/MainMenu.tsx:312:19 app/pages/Messages.tsx:35:16
+#: app/pages/Messages.tsx:130:27
+msgid "Messages"
+msgstr "メッセージ"
+
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:243:16
 msgid "Min arbitrary penalty score"
 msgstr "個別ペナルティの下限点"
@@ -1469,7 +1523,7 @@ msgstr "ランキング表に掲載されるために必要な最低対局数。
 msgid "Minimal games count"
 msgstr "最低対局数"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:170:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:175:24
 msgid "Multiline. Markdown syntax supported."
 msgstr "複数行入力と Markdown 記法に対応しています。"
 
@@ -1477,7 +1531,7 @@ msgstr "複数行入力と Markdown 記法に対応しています。"
 msgid "Multiple yakumans"
 msgstr "複合役満"
 
-#: app/components/MainMenu.tsx:255:19
+#: app/components/MainMenu.tsx:258:19
 msgid "My events"
 msgstr "自分のイベント"
 
@@ -1489,7 +1543,7 @@ msgstr "流し満貫"
 msgid "Nagashi mangan, nagashi: %1, tempai: %2, riichi: %3"
 msgstr "流し満貫：%1、聴牌：%2、立直：%3"
 
-#: app/pages/OwnedEventsEdit/index.tsx:80:64
+#: app/pages/OwnedEventsEdit/index.tsx:81:64
 msgid "New event"
 msgstr "新しいイベント"
 
@@ -1501,7 +1555,8 @@ msgstr "次の座席表"
 msgid "Next session index"
 msgstr "次の対局番号"
 
-#: app/pages/ProfileManage.tsx:101:13 app/pages/ProfileManageAdmin.tsx:94:13
+#: app/pages/EmbeddedNickname.tsx:123:16 app/pages/ProfileManage.tsx:101:13
+#: app/pages/ProfileManageAdmin.tsx:94:13
 msgid "Nickname cannot be longer than 12 characters"
 msgstr "ニックネームは12文字以内で入力してください"
 
@@ -1512,6 +1567,14 @@ msgstr "チョンボのペナルティはまだありません"
 #: app/pages/EventPrescript.tsx:200:37
 msgid "No errors found"
 msgstr "エラーはありません"
+
+#: app/pages/Messages.tsx:156:36 app/pages/Messages.tsx:274:19
+msgid "No expiration"
+msgstr "無期限"
+
+#: app/pages/Messages.tsx:251:44
+msgid "No messages yet."
+msgstr "メッセージはまだありません。"
 
 #: app/pages/GamesControl/TournamentControls.tsx:230:18
 msgid "No more prescripted sessions available"
@@ -1565,7 +1628,7 @@ msgstr ""
 msgid "Notes on privileges"
 msgstr "権限について"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:160:32
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:165:32
 #: app/pages/ProfileManage.tsx:275:36 app/pages/ProfileManageAdmin.tsx:294:34
 msgid "Nothing found"
 msgstr "見つかりませんでした"
@@ -1574,7 +1637,7 @@ msgstr "見つかりませんでした"
 msgid "Notice"
 msgstr "お知らせ"
 
-#: app/components/MainMenu.tsx:318:19
+#: app/components/MainMenu.tsx:330:19
 msgid "Notifications"
 msgstr "通知"
 
@@ -1652,17 +1715,17 @@ msgstr "プレイヤーのプロフィールの数値 ID。"
 msgid "Oka bonus"
 msgstr "オカ"
 
-#: app/pages/OwnedEvents.tsx:369:31
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:48:36
+#: app/pages/OwnedEvents.tsx:371:31
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:52:36
 msgid "Online event"
 msgstr "オンラインイベント"
 
-#: app/pages/OwnedEventsEdit/TabsList.tsx:77:12
+#: app/pages/OwnedEventsEdit/TabsList.tsx:81:12
 msgid "Online event settings"
 msgstr "オンラインイベント設定"
 
-#: app/pages/OwnedEvents.tsx:366:29
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:50:47
+#: app/pages/OwnedEvents.tsx:368:29
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:54:47
 msgid "Online tournament"
 msgstr ""
 
@@ -1679,7 +1742,7 @@ msgstr ""
 msgid "Only for prescripted events, just follow the script"
 msgstr "事前指定のイベント専用です。イベント進行表に従います"
 
-#: app/pages/OwnedEvents.tsx:295:14
+#: app/pages/OwnedEvents.tsx:296:14
 msgid "Only ongoing events"
 msgstr "進行中のイベントのみ"
 
@@ -1692,15 +1755,15 @@ msgstr ""
 msgid "Open Pantheon bot"
 msgstr "Pantheon ボットを開く"
 
-#: app/components/MainMenu.tsx:336:17
+#: app/components/MainMenu.tsx:348:17
 msgid "Open assistant"
 msgstr "アシスタントを開く"
 
-#: app/components/MainMenu.tsx:93:21
+#: app/components/MainMenu.tsx:96:21
 msgid "Open event page"
 msgstr "イベントページを開く"
 
-#: app/pages/OwnedEvents.tsx:389:30
+#: app/pages/OwnedEvents.tsx:391:30
 msgid "Open event page in new tab"
 msgstr "新しいタブでイベントページを開く"
 
@@ -1716,12 +1779,13 @@ msgstr "オープン立直"
 msgid "Otherwise"
 msgstr "それ以外"
 
-#: app/pages/ProfileManage.tsx:251:26 app/pages/ProfileManageAdmin.tsx:267:24
+#: app/pages/ProfileManage.tsx:251:26
+#: app/pages/ProfileManageAdmin.tsx:267:24
 msgid "Pantheon nickname"
 msgstr "Pantheonのニックネーム"
 
-#: app/pages/OwnedEvents.tsx:368:31
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:49:38
+#: app/pages/OwnedEvents.tsx:370:31
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:53:38
 msgid "Pantheon online game"
 msgstr ""
 
@@ -1761,7 +1825,7 @@ msgstr "本場の点数を頭ハネで配分"
 msgid "Payments and scores"
 msgstr "支払いと点数"
 
-#: app/components/MainMenu.tsx:141:31 app/pages/OwnedEvents.tsx:451:35
+#: app/components/MainMenu.tsx:144:31 app/pages/OwnedEvents.tsx:453:35
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:234:25
 msgid "Penalties"
 msgstr "ペナルティ"
@@ -1829,11 +1893,11 @@ msgstr "プレイヤー #%1"
 msgid "Player details were successfully saved"
 msgstr "プレイヤー情報を保存しました"
 
-#: app/pages/PlayersManage/ManagementTab.tsx:309:27
+#: app/pages/PlayersManage/ManagementTab.tsx:311:27
 msgid "Player is excluded from next seating. Click to include"
 msgstr "次の座席割り当てから除外されています。クリックして含める"
 
-#: app/pages/PlayersManage/ManagementTab.tsx:310:27
+#: app/pages/PlayersManage/ManagementTab.tsx:312:27
 msgid "Player is included in next seating. Click to exclude"
 msgstr "次の座席割り当てに含まれています。クリックして除外する"
 
@@ -1873,7 +1937,7 @@ msgstr "Telegram ID を入力してください"
 msgid "Please enter your code phrase."
 msgstr "コードフレーズを入力してください。"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:118:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:123:24
 msgid ""
 "Please include a \"TEST\" word if you make a test tournament. Events that "
 "have \"TEST\" in title do not send any notifications to players."
@@ -1917,7 +1981,7 @@ msgstr ""
 "ツモ時に各対戦相手が1本場につき支払う点数。ロン時は放銃者が全対戦相手分の合計"
 "を支払います。"
 
-#: app/components/MainMenu.tsx:158:27 app/pages/OwnedEvents.tsx:466:37
+#: app/components/MainMenu.tsx:161:27 app/pages/OwnedEvents.tsx:468:37
 msgid "Predefined seating"
 msgstr "事前指定の座席表"
 
@@ -1937,7 +2001,11 @@ msgstr ""
 msgid "Prescripted wind shuffle"
 msgstr "進行表に従って座風を割り当てる"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:155:18
+#: app/pages/Messages.tsx:226:27
+msgid "Preview"
+msgstr "プレビュー"
+
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:160:18
 msgid "Primary timezone for event"
 msgstr "イベントのタイムゾーン"
 
@@ -1961,7 +2029,7 @@ msgstr "ランダムな座席表"
 msgid "Random wind shuffle"
 msgstr "座風をランダムに割り当てる"
 
-#: app/pages/OwnedEvents.tsx:541:26
+#: app/pages/OwnedEvents.tsx:543:26
 msgid "Rating table visible"
 msgstr "ランキング表を公開"
 
@@ -1969,8 +2037,8 @@ msgstr "ランキング表を公開"
 msgid "Ready to approve"
 msgstr "承認待ち"
 
-#: app/components/MainMenu.tsx:176:24 app/pages/OwnedEvents.tsx:476:42
-#: app/pages/OwnedEvents.tsx:481:36
+#: app/components/MainMenu.tsx:179:24 app/pages/OwnedEvents.tsx:478:42
+#: app/pages/OwnedEvents.tsx:483:36
 msgid "Rebuild scoring"
 msgstr "得点を再計算"
 
@@ -1979,7 +2047,7 @@ msgstr "得点を再計算"
 msgid "Recalculate"
 msgstr "再計算"
 
-#: app/components/MainMenu.tsx:188:24
+#: app/components/MainMenu.tsx:191:24
 msgid "Recalculate achievements"
 msgstr "実績を再計算"
 
@@ -1995,7 +2063,7 @@ msgstr ""
 "イベント「%1」（ID #%2）の実績を再計算しますか？再計算を予約し、数分で完了し"
 "ます"
 
-#: app/components/MainMenu.tsx:204:24
+#: app/components/MainMenu.tsx:207:24
 msgid "Recalculate players stats"
 msgstr "プレイヤー統計を再計算"
 
@@ -2025,6 +2093,10 @@ msgstr "再計算を予約できませんでした"
 msgid "Recalculation scheduled"
 msgstr "再計算を予約しました"
 
+#: app/pages/Messages.tsx:260:14
+msgid "Recipients: %1"
+msgstr "受信者：%1"
+
 #: app/pages/GamesControl/SeatingCorrection.tsx:86:14
 msgid ""
 "Recorded outcomes stay attached to the named players. Scores and round "
@@ -2044,7 +2116,7 @@ msgstr "中"
 msgid "Referee note saved"
 msgstr ""
 
-#: app/components/MainMenu.tsx:110:23 app/pages/RefereeNotes.tsx:14:16
+#: app/components/MainMenu.tsx:113:23 app/pages/RefereeNotes.tsx:14:16
 msgid "Referee notes"
 msgstr ""
 
@@ -2055,6 +2127,10 @@ msgstr ""
 #: app/pages/PrivilegesManage/ManagementTab.tsx:250:14
 msgid "Referee privileges include:"
 msgstr "審判の権限："
+
+#: app/pages/Messages.tsx:248:14
+msgid "Refresh"
+msgstr "更新"
 
 #: app/pages/GamesControl/index.tsx:464:16
 msgid "Refresh data [%1]"
@@ -2073,7 +2149,7 @@ msgstr "新規登録"
 msgid "Register new account"
 msgstr "新しいアカウントを登録"
 
-#: app/components/MainMenu.tsx:291:19 app/pages/ProfileManageAdmin.tsx:375:21
+#: app/components/MainMenu.tsx:294:19 app/pages/ProfileManageAdmin.tsx:375:21
 msgid "Register player"
 msgstr "プレイヤーを登録"
 
@@ -2093,7 +2169,7 @@ msgstr "対局を削除"
 msgid "Remove my account"
 msgstr "自分のアカウントを削除"
 
-#: app/pages/PlayersManage/ManagementTab.tsx:325:28
+#: app/pages/PlayersManage/ManagementTab.tsx:327:28
 msgid "Remove player from event"
 msgstr "イベントからプレイヤーを削除"
 
@@ -2101,8 +2177,8 @@ msgstr "イベントからプレイヤーを削除"
 msgid "Remove referee from event"
 msgstr "イベントから審判を削除"
 
-#: app/pages/PlayersManage/ManagementTab.tsx:289:37
-#: app/pages/PlayersManage/ManagementTab.tsx:290:32
+#: app/pages/PlayersManage/ManagementTab.tsx:291:37
+#: app/pages/PlayersManage/ManagementTab.tsx:292:32
 msgid "Remove replacement"
 msgstr "代打を解除"
 
@@ -2114,11 +2190,11 @@ msgstr "対局をなかったことにして削除"
 msgid "Renhou"
 msgstr "人和"
 
-#: app/pages/PlayersManage/ManagementTab.tsx:256:28
+#: app/pages/PlayersManage/ManagementTab.tsx:258:28
 msgid "Replace player with someone else"
 msgstr "別のプレイヤーと交代"
 
-#: app/pages/PlayersManage/ManagementTab.tsx:281:28
+#: app/pages/PlayersManage/ManagementTab.tsx:283:28
 msgid "Replaced by %1"
 msgstr "%1 が代打"
 
@@ -2151,6 +2227,10 @@ msgstr "座席表をリセット"
 #: app/pages/ProfileResetPasswordConfirm.tsx:51:16
 msgid "Reset your password"
 msgstr "パスワードを再設定"
+
+#: app/pages/Messages.tsx:243:20
+msgid "Retry sending"
+msgstr "送信を再試行"
 
 #: app/helpers/yaku.ts:85:34
 msgid "Riichi"
@@ -2191,7 +2271,7 @@ msgstr "4 番 30 符と 3 番 60 符を満貫に切り上げます。"
 msgid "Round outcomes"
 msgstr "局の結果"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:132:28
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:137:28
 msgid ""
 "Ruleset to be used as a template for the event. Fine tuning is available in "
 "adjacent tabs. Please note that all ruleset settings will be reset when you "
@@ -2200,7 +2280,7 @@ msgstr ""
 "イベントのテンプレートにするルールです。隣のタブで詳細を調整できます。別の"
 "ルールを選ぶと、すべてのルール設定がリセットされます。"
 
-#: app/pages/OwnedEventsEdit/TabsList.tsx:88:12
+#: app/pages/OwnedEventsEdit/TabsList.tsx:92:12
 msgid "Ruleset tuning"
 msgstr "ルールの詳細設定"
 
@@ -2228,7 +2308,11 @@ msgstr "三色同顺"
 msgid "Sanshoku doukou"
 msgstr "三色同刻"
 
-#: app/pages/OwnedEventsEdit/index.tsx:415:60
+#: app/pages/EmbeddedNickname.tsx:164:18
+msgid "Save"
+msgstr "保存"
+
+#: app/pages/OwnedEventsEdit/index.tsx:419:60
 #: app/pages/PlayersManage/LocalIdsTab.tsx:115:56
 #: app/pages/PlayersManage/TeamNamesTab.tsx:116:56
 #: app/pages/ProfileManage.tsx:359:60
@@ -2271,7 +2355,7 @@ msgstr "アバターを選択"
 msgid "Select and copy your code phrase."
 msgstr "コードフレーズを選択してコピーしてください。"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:61:22
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:65:22
 msgid "Select event type"
 msgstr "イベントの種類を選択"
 
@@ -2288,7 +2372,7 @@ msgstr "期間を選択"
 msgid "Select player"
 msgstr "プレイヤーを選ぶ"
 
-#: app/pages/PlayersManage/ManagementTab.tsx:192:16
+#: app/pages/PlayersManage/ManagementTab.tsx:194:16
 msgid "Select replacement player for %1"
 msgstr "%1 の代打プレイヤーを選ぶ"
 
@@ -2300,10 +2384,30 @@ msgstr "ウマの種類を選択"
 msgid "Selected file is too big. Please select a file not bigger than 256KB"
 msgstr "選択したファイルが大きすぎます。256 KB 以下のファイルを選んでください"
 
+#: app/pages/Messages.tsx:132:12
+msgid ""
+"Send a system notification to all existing Skadi accounts. Players receive "
+"every attached gift together when they claim it."
+msgstr ""
+"既存のすべてのSkadiアカウントにシステム通知を送信します。プレイヤーが受け取る"
+"操作をすると、添付されたすべてのギフトがまとめて付与されます。"
+
 #: app/pages/ProfileSignup.tsx:205:26
 #, fuzzy
 msgid "Send confirmation email"
 msgstr "メールアドレスの確認に失敗しました"
+
+#: app/pages/Messages.tsx:243:47
+msgid "Send message"
+msgstr "メッセージを送信"
+
+#: app/pages/Messages.tsx:234:18
+msgid "Send to all existing Skadi accounts"
+msgstr "既存のすべてのSkadiアカウントに送信"
+
+#: app/pages/Messages.tsx:246:29
+msgid "Sent messages"
+msgstr "送信済みメッセージ"
 
 #: app/pages/OwnedEventsEdit/LocalSettings.tsx:38:16
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:142:16
@@ -2358,7 +2462,7 @@ msgid ""
 "minute deadline are replaced by bots."
 msgstr ""
 
-#: app/components/MainMenu.tsx:101:23 app/pages/OwnedEvents.tsx:427:37
+#: app/components/MainMenu.tsx:104:23 app/pages/OwnedEvents.tsx:429:37
 msgid "Settings"
 msgstr "設定"
 
@@ -2383,15 +2487,15 @@ msgstr "小三元"
 msgid "Shousuushii"
 msgstr "小四喜"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:195:18
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:200:18
 msgid "Show achievements for everyone"
 msgstr "全員に実績を公開"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:177:18
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:182:18
 msgid "Show in ratings global list"
 msgstr "全体のランキング一覧で公開"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:186:18
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:191:18
 msgid "Show rating table for everyone"
 msgstr "全員にランキング表を公開"
 
@@ -2428,23 +2532,27 @@ msgstr ""
 msgid "Shuffle players on the same table randomly"
 msgstr "同じテーブルのプレイヤーの座風をランダムに割り当てる"
 
-#: app/components/MainMenu.tsx:273:19
+#: app/components/MainMenu.tsx:276:19
 msgid "Sign in"
 msgstr "ログイン"
 
-#: app/components/MainMenu.tsx:327:19
+#: app/components/MainMenu.tsx:339:19
 msgid "Sign out"
 msgstr "ログアウト"
 
-#: app/components/MainMenu.tsx:282:19
+#: app/components/MainMenu.tsx:285:19
 msgid "Sign up"
 msgstr "登録"
+
+#: app/pages/Messages.tsx:124:23
+msgid "Silver tickets"
+msgstr "銀チケット"
 
 #: app/pages/OwnedEventsEdit/UmaSelect.tsx:45:20
 msgid "Simple rank-based"
 msgstr "順位別の簡易設定"
 
-#: app/pages/PlayersManage/ManagementTab.tsx:264:34
+#: app/pages/PlayersManage/ManagementTab.tsx:266:34
 msgid "Smart bot"
 msgstr ""
 
@@ -2473,7 +2581,7 @@ msgstr "南風"
 msgid "Spectator delay (seconds)"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/index.tsx:171:15
+#: app/pages/OwnedEventsEdit/index.tsx:172:15
 msgid "Spectator delay must be between 0 and 900 seconds"
 msgstr ""
 
@@ -2503,7 +2611,7 @@ msgstr "タイマーと対局を開始しますか？"
 msgid "Start timer and sessions"
 msgstr "タイマーと対局を開始"
 
-#: app/pages/OwnedEventsEdit/index.tsx:181:15
+#: app/pages/OwnedEventsEdit/index.tsx:182:15
 msgid "Starting points must be a positive multiple of 100"
 msgstr ""
 
@@ -2511,13 +2619,17 @@ msgstr ""
 msgid "Step of arbitrary penalty scores"
 msgstr "個別ペナルティ点の刻み幅"
 
-#: app/components/StopEventModal.tsx:52:12 app/pages/OwnedEvents.tsx:272:14
+#: app/components/StopEventModal.tsx:52:12 app/pages/OwnedEvents.tsx:273:14
 msgid "Stop event"
 msgstr "イベントを終了"
 
-#: app/components/StopEventModal.tsx:30:10 app/pages/OwnedEvents.tsx:250:12
+#: app/components/StopEventModal.tsx:30:10 app/pages/OwnedEvents.tsx:251:12
 msgid "Stop event \"%1\" (id #%2)? This action can't be undone!"
 msgstr "イベント「%1」（ID #%2）を終了しますか？この操作は取り消せません！"
+
+#: app/pages/Messages.tsx:143:20
+msgid "Subject"
+msgstr "件名"
 
 #: app/pages/SystemStats.tsx:182:18
 msgid "Subsystem"
@@ -2556,7 +2668,7 @@ msgstr "大会の最初の対局ではスイス式の座席表を使用できま
 msgid "System ID"
 msgstr "システム ID"
 
-#: app/components/MainMenu.tsx:300:19 app/pages/SystemStats.tsx:104:16
+#: app/components/MainMenu.tsx:303:19 app/pages/SystemStats.tsx:104:16
 msgid "System stats"
 msgstr "システム統計"
 
@@ -2677,7 +2789,8 @@ msgstr ""
 "次の対局の進行表番号です（1 から開始）。新しい対局の開始時に自動的に増加しま"
 "す。"
 
-#: app/pages/ProfileManage.tsx:167:44 app/pages/ProfileManageAdmin.tsx:101:38
+#: app/pages/EmbeddedNickname.tsx:135:13 app/pages/ProfileManage.tsx:167:44
+#: app/pages/ProfileManageAdmin.tsx:101:38
 msgid "This nickname is already taken"
 msgstr "このニックネームはすでに使用されています"
 
@@ -2707,23 +2820,23 @@ msgid ""
 msgstr ""
 "タイマーの初期値。時間が経過すると、下記の対局の終了ルールを適用します。"
 
-#: app/components/MainMenu.tsx:429:18
+#: app/components/MainMenu.tsx:441:18
 msgid "Toggle color scheme"
 msgstr "配色を切り替える"
 
-#: app/components/MainMenu.tsx:419:18
+#: app/components/MainMenu.tsx:431:18
 msgid "Toggle dimmed colors"
 msgstr "落ち着いた配色に切り替える"
 
-#: app/pages/OwnedEvents.tsx:526:34
+#: app/pages/OwnedEvents.tsx:528:34
 msgid "Toggle visibility in ratings global list"
 msgstr "全体のランキング一覧の公開設定を切り替える"
 
-#: app/pages/OwnedEvents.tsx:545:32
+#: app/pages/OwnedEvents.tsx:547:32
 msgid "Toggle visibility of achievements"
 msgstr "実績の公開設定を切り替える"
 
-#: app/pages/OwnedEvents.tsx:535:32
+#: app/pages/OwnedEvents.tsx:537:32
 msgid "Toggle visibility of rating table"
 msgstr "ランキング表の公開設定を切り替える"
 
@@ -2740,12 +2853,12 @@ msgstr "東風戦"
 msgid "Too much noise during the game"
 msgstr "対局中の過度な騒音"
 
-#: app/pages/OwnedEvents.tsx:348:30
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:51:40
+#: app/pages/OwnedEvents.tsx:350:30
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:55:40
 msgid "Tournament"
 msgstr "大会"
 
-#: app/pages/OwnedEventsEdit/TabsList.tsx:65:12
+#: app/pages/OwnedEventsEdit/TabsList.tsx:69:12
 msgid "Tournament settings"
 msgstr "大会設定"
 
@@ -2789,6 +2902,14 @@ msgstr "ログインできません。ログインコードを確認してくだ
 msgid "Unable to register. Use a unique username of up to 12 characters."
 msgstr "登録できません。未使用のユーザー名を12文字以内で入力してください。"
 
+#: app/pages/EmbeddedNickname.tsx:136:13
+msgid "Unable to update nickname. Please try again."
+msgstr "ニックネームを変更できませんでした。もう一度お試しください。"
+
+#: app/pages/Messages.tsx:175:14
+msgid "Underline"
+msgstr "下線"
+
 #: app/pages/GamesControl/OnlineSessions.tsx:20:24
 msgid "Unfinished sessions: %1"
 msgstr ""
@@ -2812,6 +2933,12 @@ msgstr "イベント進行表を更新"
 #: app/pages/ProfileNotifications.tsx:183:57
 msgid "Update settings"
 msgstr "設定を更新"
+
+#: app/pages/Messages.tsx:181:24
+msgid "Use **bold**, *italic*, __underline__. Put each image on its own line."
+msgstr ""
+"**太字**、*斜体*、__下線__が使えます。画像はそれぞれ独立した行に配置してくだ"
+"さい。"
 
 #: app/pages/GamesControl/TournamentControls.tsx:157:21
 msgid "Use interval seating for next session"
@@ -2849,11 +2976,11 @@ msgstr "焼き鳥ルールを有効にする"
 msgid "Username"
 msgstr "ユーザー名"
 
-#: app/pages/OwnedEvents.tsx:508:32
+#: app/pages/OwnedEvents.tsx:510:32
 msgid "Visibility"
 msgstr "公開設定"
 
-#: app/pages/OwnedEvents.tsx:522:36
+#: app/pages/OwnedEvents.tsx:524:36
 msgid "Visibility management"
 msgstr "公開設定の管理"
 
@@ -2939,7 +3066,7 @@ msgstr "焼き鳥のペナルティ"
 msgid "Yaku allowed"
 msgstr "有効な役"
 
-#: app/pages/OwnedEventsEdit/TabsList.tsx:100:12
+#: app/pages/OwnedEventsEdit/TabsList.tsx:104:12
 msgid "Yaku settings"
 msgstr "役の設定"
 
@@ -3097,3 +3224,7 @@ msgstr "役満！"
 
 #~ msgid "Yakuhai names"
 #~ msgstr "役牌の表示"
+
+#: app/pages/EmbeddedNickname.tsx:165:47
+msgid "How do we call you?"
+msgstr "何とお呼びすればいいですか？"

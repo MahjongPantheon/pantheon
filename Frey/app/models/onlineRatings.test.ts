@@ -1,3 +1,20 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import { randomUUID } from 'node:crypto';
 import type { Context } from '../context';
 import { createDbConstructor } from '../database/db';
@@ -39,6 +56,18 @@ describe('Persistent common-lobby ratings', () => {
   });
   beforeEach(async () => {
     await db.deleteFrom('online_rating').where('person_id', 'in', ids).execute();
+    await db
+      .insertInto('online_rating')
+      .values(
+        ids.map((person_id) => ({
+          person_id,
+          points: 0,
+          rank: 'NOVICE' as const,
+          coins: 3000,
+          welcome_completed: true,
+        }))
+      )
+      .execute();
   });
 
   it('settles registered players at their actual place in mixed guest games without creating guest wallets', async () => {
@@ -186,8 +215,9 @@ describe('Persistent common-lobby ratings', () => {
 
   it('serializes different sessions sharing players and uses initial seats to break score ties', async () => {
     await db
-      .insertInto('online_rating')
-      .values(ids.map((person_id) => ({ person_id, points: 400000, rank: 'ROOKIE' as const })))
+      .updateTable('online_rating')
+      .set({ points: 400000, rank: 'ROOKIE' })
+      .where('person_id', 'in', ids)
       .execute();
     const first = result();
     first.players.forEach((player) => {
@@ -250,6 +280,11 @@ describe('Persistent common-lobby ratings', () => {
   });
 
   it('rejects untrusted writes, event sessions, bots and missing people without partial updates', async () => {
+    const before = await db
+      .selectFrom('online_rating')
+      .selectAll()
+      .where('person_id', 'in', ids)
+      .execute();
     await expect(
       recordOnlineSession({ ...context(), isInternalQuery: false }, result())
     ).rejects.toBeInstanceOf(ActionNotAllowedError);
@@ -267,7 +302,7 @@ describe('Persistent common-lobby ratings', () => {
     );
     expect(
       await db.selectFrom('online_rating').selectAll().where('person_id', 'in', ids).execute()
-    ).toEqual([]);
+    ).toEqual(before);
     expect(
       await db
         .selectFrom('online_rating_session')

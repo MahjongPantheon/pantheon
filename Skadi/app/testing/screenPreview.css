@@ -1,0 +1,83 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+#skadi-root.screenPreview {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  color: #eee7f5;
+  background: #171021;
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+}
+.screenPreview-toolbar {
+  padding: 10px 16px;
+  background: #2b2038;
+  border-bottom: 1px solid #655371;
+}
+.screenPreview-toolbar strong {
+  font-size: 17px;
+  margin-right: 16px;
+}
+.screenPreview-note,
+.screenPreview-toolbar output {
+  color: #c9bad6;
+}
+.screenPreview-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+.screenPreview-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.screenPreview-controls select,
+.screenPreview-controls button,
+.screenPreview-controls a {
+  padding: 6px 9px;
+  border: 1px solid #85728f;
+  border-radius: 4px;
+  background: #3d2c4d;
+  color: #fff4dc;
+  font: inherit;
+}
+.screenPreview-controls button,
+.screenPreview-controls a {
+  cursor: pointer;
+}
+.screenPreview-controls :focus-visible {
+  outline: 2px solid #f1d398;
+  outline-offset: 2px;
+}
+.screenPreview-controls [hidden] {
+  display: none;
+}
+.screenPreview-stage {
+  min-height: 0;
+  background: #171021;
+}
+.screenPreview-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

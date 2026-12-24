@@ -1,3 +1,20 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import {
@@ -29,7 +46,7 @@ function run(args, options = {}) {
     'Common/ContainerRuntime/wait-ready.sh',
     'Env/.env.e2e',
     'Database/tasks.sh',
-    ...'Tyr Forseti Sigrun Bragi Frey Mimir Hugin Gullveig Meili Hermod Skirnir Fenrir'
+    ...'Tyr Forseti Sigrun Bragi Frey Mimir Hugin Gullveig Meili Hermod Skirnir Njord Skadi Fenrir'
       .split(' ')
       .map((service) => `${service}/tasks.sh`),
   ];
@@ -54,9 +71,17 @@ function run(args, options = {}) {
 import { appendFileSync, existsSync, readFileSync, writeFileSync, writeSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 const args = process.argv.slice(2);
+const benchmarkOverride = args.filter((value, index) => args[index - 1] === '-f')
+  .find(value => value.startsWith(process.env.TMPDIR + '/'));
 appendFileSync(process.env.TEST_LOG, JSON.stringify({ args, mode: process.env.PANTHEON_STACK_MODE,
-  env: process.env.ENV_FILENAME, tag: process.env.IMAGE_TAG, menu: process.env.COMPOSE_MENU }) + '\\n');
+  env: process.env.ENV_FILENAME, tag: process.env.IMAGE_TAG, menu: process.env.COMPOSE_MENU,
+  ...(benchmarkOverride ? { benchmarkOverride: JSON.parse(readFileSync(benchmarkOverride, 'utf8')) } : {}) }) + '\\n');
 if (process.env.TEST_FAIL && args.join(' ').includes(process.env.TEST_FAIL)) process.exit(23);
+if (args[0] === 'compose' && args.includes('config') && args.includes('--services') && process.env.TEST_EMPTY_SERVICES !== 'true') {
+  const services = 'dependencies-init db.pantheon.internal redis.pantheon.internal tyr.pantheon.internal forseti.pantheon.internal sigrun.pantheon.internal bragi.pantheon.internal frey.pantheon.internal mimir.pantheon.internal hugin.pantheon.internal gullveig.pantheon.internal meili.pantheon.internal hermod.pantheon.internal skirnir.pantheon.internal njord.pantheon.internal skadi.pantheon.internal'.split(' ');
+  if ((process.env.COMPOSE_PROFILES || '').split(',').includes('tools') || args.includes('*')) services.push('pgadmin.pantheon.internal');
+  console.log(services.join('\\n'));
+}
 if (args[0] === 'runtime' && args[1] === 'image' && args[2] === 'inspect' &&
   JSON.parse(process.env.TEST_MISSING).some(suffix => args.at(-1).endsWith(suffix))) process.exit(1);
 if (args[0] === 'runtime' && args[1] === 'inspect') {
@@ -72,11 +97,12 @@ if (args[0] === 'runtime' && args[1] === 'inspect') {
     const observed = existsSync(observations) ? JSON.parse(readFileSync(observations, 'utf8')) : {};
     observed[args.at(-1)] = state + ':' + health;
     writeFileSync(observations, JSON.stringify(observed));
-    if (args.at(-1).startsWith('skirnir.') && Object.keys(observed).length === 11 && Object.values(observed).every(value => value === 'running:healthy')) writeFileSync(process.env.TEST_LOG + '.healthy', '');
+    if (args.at(-1).startsWith('skadi.') && Object.keys(observed).length === 13 && Object.values(observed).every(value => value === 'running:healthy')) writeFileSync(process.env.TEST_LOG + '.healthy', '');
     console.log(state + ':' + health);
   }
 }
-if (args[0] === 'compose' && args.includes('ps') && args.includes('-q')) console.log(args.at(-1));
+if (args[0] === 'compose' && args.includes('ps') && args.includes('-q') &&
+  !JSON.parse(process.env.TEST_ABSENT).includes(args.at(-1))) console.log(args.at(-1));
 if (args.includes('/var/www/html/Common/ContainerRuntime/startup-status.mjs')) {
   console.log(process.env.TEST_PHASE);
   if (process.env.TEST_PHASE === 'failed') writeFileSync(process.env.TEST_LOG + '.failed', '');
@@ -93,6 +119,7 @@ if (args[0] === 'compose' && args.includes('up') && args.includes('--abort-on-co
 if (args[0] === 'compose' && args.includes('logs')) {
   writeSync(1, 'mimir: installing dependencies\\n');
   writeSync(2, 'mimir: registry retry\\n');
+  if (process.env.TEST_EXIT_LOGS === 'true') process.exit(0);
   if (process.env.TEST_NESTED === 'true') spawn(process.execPath, [process.argv[1], 'log-child'], { stdio: 'inherit' });
   process.on('SIGTERM', () => { writeFileSync(process.env.TEST_LOG + '.stopped', ''); process.exit(0); });
   setInterval(() => {}, 1000);
@@ -121,6 +148,10 @@ if (args[0] === 'log-child') {
     TEST_PENDING: String(options.pending ?? 0),
     TEST_NESTED: String(options.nested ?? false),
     TEST_ACTUAL_MODE: options.actualMode ?? 'source',
+    TEST_ABSENT: JSON.stringify(options.absent ?? []),
+    TEST_EXIT_LOGS: String(options.exitLogs ?? false),
+    TEST_EMPTY_SERVICES: String(options.emptyServices ?? false),
+    COMPOSE_PROFILES: options.profiles ?? '',
     COMPOSE_MENU: 'true',
     TMPDIR: temporary,
   };
@@ -157,6 +188,98 @@ if (args[0] === 'log-child') {
 const has = (commands, part) => commands.some(({ args }) => args.join(' ').includes(part));
 const index = (commands, part) => commands.findIndex(({ args }) => args.join(' ').includes(part));
 
+test('benchmark and its legacy task run isolated clients without starting or executing in Njord', () => {
+  const options = [
+    '--bots',
+    '200',
+    '--accounts',
+    'benchmark.local/test accounts.json',
+    '--think-min-ms',
+    '0',
+    '--think-max-ms',
+    '0',
+  ];
+  for (const prefix of [['benchmark'], ['task', 'Njord', 'benchmark']]) {
+    const result = run([...prefix, ...options]);
+    assert.equal(result.status, 0, result.stderr);
+    const invocation = result.commands.find(({ args }) => args.includes('njord-benchmark'));
+    assert.ok(invocation, JSON.stringify(result.commands));
+    const position = invocation.args.indexOf('njord-benchmark');
+    assert.deepEqual(invocation.args.slice(position + 1), options);
+    assert.ok(invocation.args.includes('--rm'));
+    assert.ok(invocation.args.includes('--no-deps'));
+    assert.ok(invocation.args.includes('-T'));
+    const userIndex = invocation.args.indexOf('--user');
+    assert.ok(userIndex >= 0);
+    assert.equal(invocation.args[userIndex + 1], `${process.getuid()}:${process.getgid()}`);
+    assert.ok(!has(result.commands, 'exec'));
+    assert.ok(!has(result.commands, 'up'));
+  }
+  const failed = run(['benchmark', '--bots', '200'], { fail: 'run --rm --no-deps' });
+  assert.equal(failed.status, 23, failed.stderr);
+});
+
+test('benchmark host overrides become Compose extra_hosts and are cleaned up on success or failure', () => {
+  for (const prefix of [['benchmark'], ['task', 'Njord', 'benchmark']]) {
+    for (const failure of ['', 'run --rm --no-deps']) {
+      const result = run(
+        [
+          ...prefix,
+          '--url',
+          'http://njord.pantheon.local',
+          '--add-host',
+          'njord.pantheon.local:192.0.2.10',
+          '--add-host=frey.pantheon.local=[2001:db8::10]',
+          '--bots',
+          '200',
+          '--accounts',
+          'benchmark.local/accounts.json',
+        ],
+        { fail: failure }
+      );
+      assert.equal(result.status, failure ? 23 : 0, result.stderr);
+      const invocation = result.commands.find(({ args }) => args.includes('njord-benchmark'));
+      assert.deepEqual(invocation.benchmarkOverride, {
+        services: {
+          'njord-benchmark': {
+            extra_hosts: {
+              'njord.pantheon.local': '192.0.2.10',
+              'frey.pantheon.local': '2001:db8::10',
+            },
+          },
+        },
+      });
+      assert.deepEqual(invocation.args.slice(invocation.args.indexOf('njord-benchmark') + 1), [
+        '--url',
+        'http://njord.pantheon.local',
+        '--bots',
+        '200',
+        '--accounts',
+        'benchmark.local/accounts.json',
+      ]);
+      assert.ok(!invocation.args.some((value) => value.startsWith('--add-host')));
+      assert.deepEqual(result.temporaryDirectories, []);
+    }
+  }
+});
+
+test('invalid benchmark host mappings fail before contacting containers', () => {
+  for (const args of [
+    ['--add-host'],
+    ['--add-host', 'missing-address'],
+    ['--add-host', 'bad"host=192.0.2.1'],
+    ['--add-host', 'njord=invalid-address'],
+    ['--add-host', 'njord=192.0.2.1\ninjected'],
+    ['--add-host', 'njord=192.0.2.1', '--add-host', 'njord=192.0.2.2'],
+  ]) {
+    const result = run(['benchmark', ...args]);
+    assert.equal(result.status, 1, result.stderr);
+    assert.match(result.stderr, /--add-host/);
+    assert.deepEqual(result.commands, []);
+    assert.deepEqual(result.temporaryDirectories, []);
+  }
+});
+
 test('infrastructure checks select the public environment and remove temporary renders on every exit', () => {
   for (const failure of ['', 'config --format json', 'config --images', 'runtime run']) {
     const result = run(['infra-test'], { withoutEnvironment: true, fail: failure });
@@ -181,7 +304,7 @@ test('release builds use all application production stages and build before swit
       args.includes('build') && args[0] === 'compose' && args.includes('frey.pantheon.internal')
   );
   assert.ok(build.args.includes('compose.build.yaml'));
-  assert.equal(build.args.filter((arg) => arg.endsWith('.pantheon.internal')).length, 13);
+  assert.equal(build.args.filter((arg) => arg.endsWith('.pantheon.internal')).length, 15);
   assert.ok(index(result.commands, 'build -t') < result.commands.indexOf(build));
   assert.ok(result.commands.indexOf(build) < index(result.commands, 'up -d'));
   const failed = run(['local-prod', 'build'], { fail: 'compose.build.yaml' });
@@ -257,6 +380,94 @@ test('restart keeps containers, while recreate adopts selected images', () => {
   }
 });
 
+const onlineServices = ['njord.pantheon.internal', 'skadi.pantheon.internal'];
+for (const shortcut of ['prod', 'prod_full']) {
+  const full = shortcut === 'prod_full';
+  test(`${shortcut} starts and waits for exactly its application scope`, () => {
+    const result = run([shortcut, 'start', 'scope-release']);
+    assert.equal(result.status, 0, result.stderr);
+    const startup = result.commands.find(({ args }) => args.includes('up'));
+    const inspected = result.commands
+      .filter(({ args }) => args.includes('ps') && args.includes('--all'))
+      .map(({ args }) => args.at(-1));
+    assert.equal(new Set(inspected).size, full ? 13 : 11);
+    for (const service of onlineServices) {
+      assert.equal(startup.args.includes(service), full);
+      assert.equal(inspected.includes(service), full);
+      assert.equal(
+        has(result.commands, `pantheon-${service.split('.')[0]}-arm64:scope-release`),
+        full
+      );
+    }
+    assert.ok(startup.args.includes('db.pantheon.internal'));
+    assert.ok(startup.args.includes('redis.pantheon.internal'));
+    const missing = run([shortcut, 'start'], { absent: onlineServices });
+    assert.equal(missing.status === 0, !full, missing.stderr);
+  });
+
+  test(`${shortcut} scopes pull, restart, stop, status and logs consistently`, () => {
+    for (const operation of ['pull', 'restart', 'stop', 'status', 'logs']) {
+      const result = run([shortcut, operation], { exitLogs: true });
+      assert.equal(result.status, 0, `${operation}: ${result.stderr}`);
+      const invocation = result.commands.find(({ args }) =>
+        args.includes(operation === 'status' ? 'ps' : operation)
+      );
+      assert.ok(invocation, operation);
+      for (const service of onlineServices)
+        assert.equal(invocation.args.includes(service), full, `${operation}: ${service}`);
+    }
+  });
+
+  test(`${shortcut} recreate and update never operate on Redis or database containers`, () => {
+    for (const operation of ['recreate', 'update']) {
+      const result = run([shortcut, operation, 'new-release'], {
+        missing: ['redis-arm64:new-release', 'database-arm64:new-release'],
+      });
+      assert.equal(result.status, 0, result.stderr);
+      const startup = result.commands.find(({ args }) => args.includes('up'));
+      assert.ok(startup.args.includes('--no-deps'));
+      assert.ok(startup.args.includes('--force-recreate'));
+      assert.equal(
+        startup.args.filter((arg) => arg.endsWith('.pantheon.internal')).length,
+        full ? 13 : 11
+      );
+      assert.ok(
+        !result.commands.some(({ args }) => args.some((arg) => /redis|database/i.test(arg)))
+      );
+      for (const service of onlineServices) assert.equal(startup.args.includes(service), full);
+    }
+  });
+}
+
+test('base startup excludes online images and keeps optional profile services', () => {
+  const result = run(['prod', 'start', 'base-release'], {
+    missing: ['njord-arm64:base-release', 'skadi-arm64:base-release'],
+    profiles: 'tools',
+  });
+  assert.equal(result.status, 0, result.stderr);
+  const startup = result.commands.find(({ args }) => args.includes('up'));
+  assert.ok(startup.args.includes('pgadmin.pantheon.internal'));
+  for (const service of onlineServices) assert.ok(!startup.args.includes(service));
+  for (const options of [{ emptyServices: true }, { fail: 'config --services' }]) {
+    const failed = run(['prod', 'start'], options);
+    assert.notEqual(failed.status, 0);
+    assert.ok(!has(failed.commands, 'up -d'));
+  }
+});
+
+test('base teardown selects its services while full teardown retains whole-stack cleanup', () => {
+  const base = run(['prod', 'down']);
+  assert.equal(base.status, 0, base.stderr);
+  const teardown = base.commands.find(({ args }) => args.includes('down'));
+  assert.ok(teardown.args.includes('frey.pantheon.internal'));
+  assert.ok(teardown.args.includes('redis.pantheon.internal'));
+  for (const service of onlineServices) assert.ok(!teardown.args.includes(service));
+  assert.ok(!teardown.args.includes('--remove-orphans'));
+  const full = run(['prod_full', 'down']);
+  assert.equal(full.status, 0, full.stderr);
+  assert.ok(has(full.commands, 'down --remove-orphans'));
+});
+
 test('waiter tolerates slow preparation, checks all services and cleans up nested log followers', () => {
   const result = run(['prod', 'start'], { pending: 1, nested: true });
   assert.equal(result.status, 0, result.stderr);
@@ -315,14 +526,18 @@ test('source compilation builds every application before recreating production w
   const prebuilts = result.commands.filter(({ args }) =>
     args.join(' ').includes('tasks.sh prebuild')
   );
-  assert.equal(builds.length, 11);
-  assert.equal(prebuilts.length, 11);
+  assert.equal(builds.length, 13);
+  assert.equal(prebuilts.length, 13);
   const installs = result.commands.filter(({ args }) =>
     args.includes('/var/www/html/Common/ContainerRuntime/install-development.sh')
   );
-  assert.equal(installs.length, 11);
+  assert.equal(installs.length, 13);
   assert.ok(result.commands.indexOf(installs.at(-1)) < result.commands.indexOf(builds[0]));
   assert.ok(result.commands.indexOf(prebuilts.at(-1)) < index(result.commands, 'up -d'));
+  const recreation = result.commands.find(({ args }) => args.includes('--force-recreate'));
+  assert.ok(recreation.args.includes('--no-deps'));
+  assert.ok(!recreation.args.includes('redis.pantheon.internal'));
+  assert.ok(!recreation.args.includes('db.pantheon.internal'));
   assert.ok(result.commands.every(({ mode }) => mode === 'source'));
   const failed = run(['source-prod', 'compile'], { fail: 'tasks.sh build' });
   assert.notEqual(failed.status, 0);
@@ -346,6 +561,22 @@ test('missing-container and command failures propagate through Bash tasks', () =
   assert.ok(has(result.commands, 'exec -T --workdir /var/www/html/Frey frey.pantheon.internal'));
 });
 
+test('Skadi builds use the canonical container and the retired service is rejected', () => {
+  const build = run(['task', 'Skadi', 'build', 'development']);
+  assert.equal(build.status, 0, build.stderr);
+  assert.ok(!has(build.commands, 'SkadiBabylon'));
+  assert.ok(has(build.commands, 'exec -T --workdir /var/www/html/Skadi skadi.pantheon.internal'));
+  for (const command of [
+    ['task', 'SkadiBabylon', 'build'],
+    ['test', 'SkadiBabylon'],
+  ]) {
+    const retired = run(command);
+    assert.notEqual(retired.status, 0);
+    assert.match(retired.stderr, /Unknown service/);
+    assert.ok(!has(retired.commands, 'exec -T'));
+  }
+});
+
 test('lint runs every check after failure and records the failing container output', () => {
   const result = run(['lint', 'Frey', 'Mimir'], { fail: '/Frey/tasks.sh oxlint' });
   assert.notEqual(result.status, 0);
@@ -364,7 +595,12 @@ test('unit orchestration continues after a failed suite and verbose selects the 
   assert.ok(has(result.commands, '/Mimir/tasks.sh test-verbose'));
   const all = run(['test']);
   assert.equal(all.status, 0, all.stderr);
-  assert.equal(all.commands.filter(({ args }) => args.at(-1) === 'test').length, 10);
+  assert.equal(all.commands.filter(({ args }) => args.at(-1) === 'test').length, 12);
+  assert.ok(
+    all.commands.some(
+      ({ args }) => args.includes('/var/www/html/Skadi/tasks.sh') && args.at(-1) === 'test'
+    )
+  );
 });
 
 test('check runs tests after failed lint and rejects unknown services before execution', () => {
@@ -428,10 +664,10 @@ test('development readiness waits through creation and preparation and prints al
       1,
       result.stdout
     );
-    for (const service of ['tyr', 'sigrun', 'forseti'])
+    for (const service of ['tyr', 'sigrun', 'forseti', 'skadi'])
       assert.ok(result.stdout.includes(`http://${service}.pantheon.local/`));
     const rows = result.stdout.split('\n').filter((line) => /^(\| |\+---)/.test(line));
-    assert.equal(rows.length, 7);
+    assert.equal(rows.length, 8);
     assert.ok(rows.every((line) => line.length === rows[0].length));
     assert.ok(result.commands.filter(({ args }) => args.includes('ps')).length > 11);
   }

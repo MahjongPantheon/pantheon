@@ -1,0 +1,146 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+import { test } from './utils/addon-test';
+import { expect } from '@playwright/test';
+
+test('live stickers bypass paused table playback and do not replay from queued packets', async ({
+  page,
+}) => {
+  await page.goto(new URL('/__scene-tests__', process.env.SKADI_URL).href);
+  await page.waitForFunction(() => (window as any).__skadiSceneTest);
+  await page.evaluate(() => (window as any).__skadiSceneTest.whenIdle());
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now() + 1000));
+  await page.evaluate(async () => {
+    const path = '/app/testing/sceneInspection.ts';
+    const catalogPath = '/@fs/var/www/html/Common/stickers.ts';
+    const { currentScene } = await import(path);
+    const { stickerCatalog } = await import(catalogPath);
+    const scene = currentScene();
+    const state = scene.state();
+    const player = state.players[0];
+    const image = stickerCatalog.find(
+      (entry: any) => entry.characterId === player.character.replace(/_bond$/, '')
+    );
+    scene.client.pause_presentation(true);
+    state.currentRound.tilesRemaining--;
+    scene.client.update(JSON.stringify(state), performance.now());
+    state.stickers = [{ id: 'live-while-paused', player: player.id, stickerId: image.id, image }];
+    scene.client.update(JSON.stringify(state), performance.now());
+  });
+  const stickers = () =>
+    page
+      .locator('.applicationCanvas')
+      .evaluate((canvas: any) =>
+        canvas.skadiControls().filter((c: any) => c.name.startsWith('player-sticker-'))
+      );
+  await page.clock.runFor(160);
+  expect(await stickers()).toHaveLength(1);
+  await page.clock.runFor(2300);
+  expect(await stickers()).toHaveLength(0);
+  await page.evaluate(async () => {
+    const path = '/app/testing/sceneInspection.ts';
+    const { currentScene } = await import(path);
+    currentScene().client.pause_presentation(false);
+  });
+  await page.clock.runFor(500);
+  expect(await stickers()).toHaveLength(0);
+});
+
+test('stickers ease in and out independently using cached GPU artwork', async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as any).__hudUploads = 0;
+    const upload = WebGL2RenderingContext.prototype.texImage2D;
+    WebGL2RenderingContext.prototype.texImage2D = function (...args: any[]) {
+      const source = args.at(-1);
+      if (
+        source instanceof HTMLCanvasElement &&
+        source.width === this.canvas.width &&
+        source.height === this.canvas.height
+      )
+        (window as any).__hudUploads++;
+      return (upload as any).apply(this, args);
+    };
+  });
+  await page.goto(new URL('/__scene-tests__', process.env.SKADI_URL).href);
+  await page.waitForFunction(() => (window as any).__skadiSceneTest);
+  await page.evaluate(() => (window as any).__skadiSceneTest.whenIdle());
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now() + 1000));
+  const send = (side: number) =>
+    page.evaluate(async (index) => {
+      const path = '/app/testing/sceneInspection.ts';
+      const catalogPath = '/@fs/var/www/html/Common/stickers.ts';
+      const { currentScene } = await import(path);
+      const { stickerCatalog } = await import(catalogPath);
+      const scene = currentScene();
+      const state = scene.state();
+      const player = state.players[index];
+      const image = stickerCatalog.find(
+        (entry: any) => entry.characterId === player.character.replace(/_bond$/, '')
+      );
+      state.stickers = [
+        ...(state.stickers ?? []).filter((entry: any) => entry.player !== player.id),
+        { id: 'motion-' + index, player: player.id, stickerId: image.id, image },
+      ];
+      scene.client.update(JSON.stringify(state), performance.now());
+    }, side);
+  const stickers = () =>
+    page
+      .locator('.applicationCanvas')
+      .evaluate((canvas: any) =>
+        canvas.skadiControls().filter((c: any) => c.name.startsWith('player-sticker-'))
+      );
+  await send(0);
+  await page.clock.runFor(64);
+  const [entering] = await stickers();
+  expect(entering.alpha).toBeGreaterThan(0);
+  expect(entering.alpha).toBeLessThan(1);
+  await page.clock.runFor(128);
+  const [held] = await stickers();
+  expect(held.alpha).toBe(1);
+  expect(held.bounds.width).toBeGreaterThan(entering.bounds.width);
+  const uploads = await page.evaluate(() => (window as any).__hudUploads);
+  await page.clock.runFor(800);
+  expect(await page.evaluate(() => (window as any).__hudUploads)).toBe(uploads);
+  await send(1);
+  await page.clock.runFor(1152);
+  const fading = await stickers();
+  expect(fading).toHaveLength(2);
+  expect(fading[0].alpha).toBeGreaterThan(0);
+  expect(fading[0].alpha).toBeLessThan(1);
+  expect(fading[1].alpha).toBe(1);
+  await page.clock.runFor(160);
+  expect(await stickers()).toHaveLength(1);
+  await page.clock.runFor(1100);
+  expect(await stickers()).toHaveLength(0);
+  await send(2);
+  await page.clock.runFor(160);
+  expect(await stickers()).toHaveLength(1);
+  // Clearing reactions at a round boundary releases their layers immediately.
+  await page.evaluate(async () => {
+    const path = '/app/testing/sceneInspection.ts';
+    const { currentScene } = await import(path);
+    const scene = currentScene();
+    const state = scene.state();
+    state.stickers = [];
+    scene.client.update(JSON.stringify(state), performance.now());
+  });
+  await page.clock.runFor(32);
+  expect(await stickers()).toHaveLength(0);
+});

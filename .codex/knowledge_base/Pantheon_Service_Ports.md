@@ -1,6 +1,6 @@
 # Pantheon service ports
 
-Checked against repository configuration on 2 November 2026. These are configured ports, not a snapshot of running listeners. Paths and source links are relative to this document. Consult this reference before applying changes, verify affected configuration, and update the tables when assignments change.
+Skadi entries checked against repository configuration after retiring the Babylon client; other entries were checked on 3 November 2026. These are configured ports, not a snapshot of running listeners. Paths and source links are relative to this document. Consult this reference before applying changes, verify affected configuration, and update the tables when assignments change.
 
 ## Network and host ports
 
@@ -22,6 +22,8 @@ The table follows [shared Compose](../../compose.yaml), the source of truth for 
 | Skirnir | `skirnir.pantheon.internal` | 80 | 4010 | Notification API via Nginx |
 | Fenrir | `fenrir.pantheon.internal` | 80 | 4011 | Playwright UI proxy; Compose `e2e` profile |
 | Meili | `meili.pantheon.internal` | 80 | 4012 | GeoIP API via Nginx |
+| Njord | `njord.pantheon.internal` | 80 | 4013 | Experimental Socket.IO game server |
+| Skadi | `skadi.pantheon.internal` | 80 | 4014 | Canonical Rust/WebAssembly game client via Nginx at `skadi.pantheon.local` |
 | PostgreSQL | `db.pantheon.internal` | 5432 | 5532 | Shared database server |
 | Redis | `redis.pantheon.internal` | 6379 | 6379 | Cache server |
 | pgAdmin | `pgadmin.pantheon.internal` / `pga.pantheon.internal` | 80 | 5632 | Database administration UI |
@@ -39,6 +41,8 @@ These ports are not separately host-published by Compose unless listed in the ne
 
 | Service | Development process port | Production process port(s) | Configuration sources |
 | --- | --- | --- | --- |
+| Njord | 4013 | 41131 | [Nginx](../../Njord/njord-container.nginx.conf), [Supervisor](../../Njord/supervisord.conf), [server](../../Njord/app/server/index.ts) |
+| Skadi | 4014 (Vite, Rust Wasm package built at startup) | Static files on Nginx port 80 | [Vite](../../Skadi/vite.config.mjs), [development proxy](../../Skadi/skadi-development.nginx.conf), [static Nginx](../../Skadi/skadi-container.nginx.conf) |
 | Mimir | 4001 | 41011–41016 | [Nginx](../../Mimir/mimir-container.nginx.conf), [Supervisor](../../Mimir/supervisord.conf), [server](../../Mimir/src/server.ts) |
 | Frey | 4004 | 41041–41048 | [Nginx](../../Frey/frey-container.nginx.conf), [Supervisor](../../Frey/supervisord.conf), [environment loader](../../Frey/app/helpers/env.ts) |
 | Sigrun | 4002 (Vite) | 41021–41026 (SSR) | [Vite](../../Sigrun/vite.config.ts), [Nginx](../../Sigrun/sigrun-container.nginx.conf), [Supervisor](../../Sigrun/supervisord.conf) |
@@ -70,6 +74,7 @@ Standalone SSR launchers default to Sigrun 4102 and Bragi 4108 when `PORT` is ab
 | Frey | 4304 | HTTP test server; no host publication | [Test server](../../Frey/app/tests/testserver.ts) |
 | Frey | 4404 | Test-server Node inspector; host-published at the same port | [tasks.sh](../../Frey/tasks.sh), [development Compose](../../compose.dev.yaml) |
 | Frey | 4504 | Published reservation; no corresponding listener found in current service launch commands | [development Compose](../../compose.dev.yaml) |
+| Njord | 30018 | Supervisor control bound to container localhost; supervises server and Redis game consumer clusters | [Supervisor](../../Njord/supervisord.conf) |
 | Mimir, Frey | 9001 | Supervisor HTTP control bound to container localhost; no host publication | Respective `supervisord.conf` |
 | Bragi | 30012 | Supervisor HTTP control bound to container localhost; no host publication | [Supervisor](../../Bragi/supervisord.conf) |
 | Skirnir | 30013 | Supervisor HTTP control bound to container localhost; no host publication | [Supervisor](../../Skirnir/supervisord.conf) |
@@ -91,3 +96,43 @@ Compose publishes Mimir 4201/4301/4401/4501 and Frey 4204/4404/4504 on all host 
 - Keep host ports, container ports, and container-local worker ports distinct. Reusing a number in separate containers is normal; reusing a listening port in one container can conflict.
 - Apply common mapping changes in `compose.yaml` and debugger changes in `compose.dev.yaml`. Run `./run infra-test` to render all three modes for both architectures and verify ports, source-mount boundaries, and persistent volume names. Update environment examples and reverse-proxy examples when affected, without copying secrets into this document.
 - Update this reference alongside configuration changes. Follow [root validation guidance](../../AGENTS.md); documentation checks alone do not establish runtime connectivity.
+
+Njord uses sticky Socket.IO routing inside its server cluster. Both server and game-consumer clusters honor `NJORD_WORKERS` (default at most four per cluster). Its game consumers have no HTTP listener and are checked through Supervisor.
+
+Njord's local AI package adds no listener or port. Development/source modes mount
+`../rs-mahjong-bot/release/node` read-only at `/var/www/rs-mahjong-bot/release/node`,
+matching the service's relative file dependency. Production builds supply the same
+package through `compose.build.yaml`'s `mahjong_bot_node` BuildKit context and copy
+it into the image; image runtime does not need the neighboring checkout.
+
+## Disposable multiplayer test listener
+
+Decision clocks and RTT probing use the existing Njord Socket.IO connection;
+they add no listener, publication, or proxy route. The multiplayer timing fixture
+continues to use the OS-assigned internal port described below.
+
+Skadi/tests/multiplayer.sh starts Njord/app/tests/multiplayerServer.ts inside the
+Njord development container. It binds port 0 and reports the OS-assigned internal
+port to Fenrir; no static port or host publication is added. It uses the configured
+Redis instance with a unique njord-test namespace and a fixture Frey authorizer.
+The fixture is a separate executable excluded from production builds. Shared
+Compose ports and debugger publications remain unchanged.
+
+Skadi/tests/pwa.sh also uses disposable listeners: Vite preview binds port 0 inside
+Skadi, and the Fenrir PWA test proxies it through an OS-assigned loopback port for
+a secure browser context. Both listeners stop after the check. This adds no
+static assignment, host publication, or proxy configuration.
+
+Pantheon event recording uses Njord → Mimir on the existing internal HTTP URL and `/v2` Twirp routes. No listener or published port was added. Mimir accepts completed history bodies up to 32 MiB in both HTTP proxy configurations.
+
+Skadi owns its assets, browser/controller modules and pnpm dependencies. Its
+development/source containers include a pinned Rust toolchain; production images
+ship only static output and the existing runtime. The retired Babylon service,
+its comparison hostname and source mounts have been removed from development.
+Skadi and Database retain read-only access to the shared replay directory; Database
+archives its prefix folders alongside the Git-backed database dumps. Skadi's host publication
+remains 4014 → 80; no other service's publication changed.
+
+Skadi selects its Nginx configuration in `entrypoint.sh`: an enabled development
+watcher uses the Vite proxy; otherwise the canonical local/internal hostnames serve the static
+bundle. This also keeps local/source production mode on static output.

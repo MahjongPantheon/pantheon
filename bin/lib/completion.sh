@@ -1,17 +1,32 @@
+# This file is part of Pantheon.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+
 # Shell completion is handled before runtime discovery: it never needs containers.
-completion_applications=(Tyr Forseti Sigrun Bragi Frey Mimir Hugin Gullveig Meili Hermod Skirnir)
+completion_applications=(Tyr Forseti Sigrun Bragi Frey Mimir Hugin Gullveig Meili Hermod Skirnir Njord Skadi)
 completion_words() { printf '%s\n' "$@"; }
 completion_candidates() {
   local command=${1:-} service candidate line actions file
   local position=$#
   if (( position == 0 )); then
-    completion_words dev local-prod build-images build-base prod source-prod lint test check format autofix deps migrate bootstrap-admin seed i18n proto-gen e2e infra-test db backup maintenance dump-users dump-last-mail restart-watcher task source-task exec shell compose runtime copy stop status logs completion help
+    completion_words dev local-prod build-images build-base prod prod_full source-prod lint test check format autofix deps migrate bootstrap-admin seed i18n proto-gen e2e infra-test benchmark db backup maintenance dump-users dump-last-mail restart-watcher task source-task exec shell compose runtime copy stop status logs completion help
     return
   fi
   case "$command" in
     dev) (( position != 1 )) || completion_words --detach ;;
     local-prod) (( position != 1 )) || completion_words registry build local ;;
-    prod) (( position != 1 )) || completion_words pull start recreate restart update warmup stop down status logs ;;
+    prod|prod_full) (( position != 1 )) || completion_words pull start recreate restart update warmup stop down status logs ;;
     source-prod) (( position != 1 )) || completion_words start compile stop status logs ;;
     completion)
       if (( position == 1 )); then completion_words bash zsh install
@@ -20,7 +35,7 @@ completion_candidates() {
     seed) (( position != 1 )) || completion_words default big-event tournament ;;
     i18n)
       if (( position == 1 )); then completion_words extract compile
-      else completion_words tyr forseti sigrun bragi; fi
+      else completion_words tyr forseti sigrun bragi skadi; fi
       ;;
     e2e) (( position != 1 )) || completion_words dev prepare run ui ;;
     db) (( position != 1 )) || completion_words export import create-frey2 create-mimir2 ensure-mimir-migrations-privileges ;;

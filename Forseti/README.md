@@ -21,6 +21,17 @@ Features:
 
 ### Technologies of Forseti
 
+With the optional add-on enabled, superadmins have a **Messages** page alongside
+system statistics. It sends system notifications to existing Skadi accounts,
+supports basic formatting and image URLs with a live preview, attaches coins,
+gems and silver/gold tickets, and lists sent broadcasts with recipient counts.
+Expiration defaults to **No expiration**. Superadmins can choose 1, 3, 7, 15
+or 30 days from sending. The sent history keeps each message and shows its
+deadline even after it leaves players' inboxes.
+Players claim all attached resources together in Skadi. Ambiguous send failures
+retain the submitted request for a safe retry. The Frey API enforces superadmin
+access independently of the page and menu guards.
+
 - Forseti is a single-page application (SPA).
 - Written in TypeScript and React 19.
 - Uses Mantine UI v9 with package stylesheets and CSS Modules.
@@ -52,6 +63,16 @@ height, registration locks and completion to the referrer-verified embedding ori
 Credentials never enter these messages. Skadi verifies the cookies before opening
 the lobby. A loading indicator covers iframe startup until the form and font are
 ready. The ordinary `/profile/login` page retains its navigation and recovery link.
+
+### Embedded nickname editor
+
+Skadi's gaming-profile name button and first-visit welcome embed `/profile/nickname/embedded` for
+email-confirmed accounts. This isolated page contains one nickname field and a
+save button, asking **How do we call you?** It calls Frey's self-only `UpdateOnlineNickname`, preserves the
+offline profile name, and shows duplicate-name errors inline for five seconds.
+Completion messages contain only the embedding nonce; Skadi verifies the
+message source and origin, closes its modal overlay, and reloads the online name.
+The development preview disables the form and makes no identity requests.
 
 ### Completing code-phrase registration
 
@@ -87,6 +108,8 @@ seconds, default 300. Changes apply to sessions whose first deal has not yet
 started. The common lobby always uses five minutes. Viewing requires sign-in but
 does not require event registration. See [spectator behavior and checks](../docs/reviews/spectator-mode.md).
 
-All online-game presentation changes default to off behind
-`VITE_ENABLE_PANTHEON_ADDON=false`. See [the rollout guide](../docs/technical/optional-online-addon.md)
+Online-game navigation links, profile fields and event controls default to off behind
+`VITE_ENABLE_PANTHEON_ADDON=false`. Embedded authentication, nickname editing,
+code-account completion and the superadmin message page remain available by direct
+URL so the game can be tested before announcement. See [the rollout guide](../docs/technical/optional-online-addon.md)
 for production configuration, late delivery and validation.

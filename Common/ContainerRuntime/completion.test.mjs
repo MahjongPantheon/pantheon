@@ -1,3 +1,20 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -42,7 +59,10 @@ test('completion suggests context-specific commands, services and owning tasks w
   workspace(({ cli }) => {
     for (const [args, expected] of [
       [[], 'completion'],
+      [[], 'benchmark'],
+      [[], 'prod_full'],
       [['prod'], 'recreate'],
+      [['prod_full'], 'recreate'],
       [['lint'], 'frey'],
       [['test'], '--verbose'],
       [['task', 'frey'], 'migrate-frey1'],
@@ -54,6 +74,7 @@ test('completion suggests context-specific commands, services and owning tasks w
       assert.ok(result.stdout.trim().split('\n').includes(expected), result.stdout);
     }
     assert.equal(cli(['candidates', 'task', 'unknown']).stdout, '');
+    assert.equal(cli(['candidates', 'prod']).stdout, cli(['candidates', 'prod_full']).stdout);
     assert.equal(cli(['fish']).status, 1);
   }));
 

@@ -30,12 +30,13 @@ import { AnalyticsProvider } from './hooks/analytics';
 import { I18nProvider } from './hooks/i18n';
 import { registerFrontErrorHandler } from './helpers/logFrontError';
 import { EmbeddedLogin } from './pages/EmbeddedLogin';
+import { EmbeddedNickname } from './pages/EmbeddedNickname';
+import { embeddedNicknamePath } from '../../Common/embeddedNickname';
 import { embeddedLoginPath } from '../../Common/embeddedLogin';
-import { usePantheonAddon } from './hooks/pantheonAddon';
 
 const Content = () => {
-  const addonEnabled = usePantheonAddon();
-  return addonEnabled && window.location.pathname === embeddedLoginPath ? (
+  if (window.location.pathname === embeddedNicknamePath) return <EmbeddedNickname />;
+  return window.location.pathname === embeddedLoginPath ? (
     <EmbeddedLogin />
   ) : (
     <Layout>

@@ -83,3 +83,22 @@ services:
   redis.pantheon.internal:
     build:
       context: ./Redis
+  njord.pantheon.internal:
+    build:
+      context: .
+      additional_contexts:
+        riichi_node: ../riichi-rs/release/node
+        mahjong_bot_node: ../rs-mahjong-bot/release/node
+      dockerfile: Njord/Dockerfile
+      target: production
+      args:
+        CONTAINER_ARCH: ${CONTAINER_ARCH:-amd64}
+  skadi.pantheon.internal:
+    build:
+      context: .
+      additional_contexts:
+        riichi_bundlers: ../riichi-rs/release/bundlers
+      dockerfile: Skadi/Dockerfile
+      target: production
+      args:
+        CONTAINER_ARCH: ${CONTAINER_ARCH:-amd64}

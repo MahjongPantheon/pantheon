@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="128" viewBox="0 0 192 128">
+  <defs>
+    <linearGradient id="edge">
+      <stop stop-color="#625E9F"/>
+      <stop offset=".18" stop-color="#E7FCFF"/>
+      <stop offset=".37" stop-color="#AAAADB"/>
+      <stop offset=".67" stop-color="#625E9F"/>
+      <stop offset=".86" stop-color="#AAAADB"/>
+      <stop offset="1" stop-color="#393663"/>
+    </linearGradient>
+    <linearGradient id="foil" x1="0%" y1="30%" x2="95%" y2="65%">
+      <stop stop-color="#C3CFF2"/>
+      <stop offset=".3" stop-color="#FFFFFF"/>
+      <stop offset=".31" stop-color="#DFE6FF"/>
+      <stop offset=".62" stop-color="#C3CFF2"/>
+      <stop offset=".63" stop-color="#DFE6FF"/>
+      <stop offset=".82" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#C3CFF2"/>
+    </linearGradient>
+    <path id="ticket" d="M0 9 9 0H155L164 9V25a15 15 0 0 0 0 30V71l-9 9H9L0 71V55a15 15 0 0 0 0-30Z"/>
+    <path id="inset" d="M7 12 12 7H152L157 12V19a22 22 0 0 0 0 42V68l-5 5H12L7 68V61a22 22 0 0 0 0-42Z"/>
+    <path id="star" d="M0-29 9-9 29 0 9 9 0 29-9 9-29 0-9-9Z"/>
+    <g id="stamp">
+      <use href="#star" y="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4"/>
+      <use href="#star" fill="#544B8D" stroke="#352950" stroke-width="2.5"/>
+      <path d="M0-29V0L-9-9ZM-29 0H0L-9 9ZM9 9 0 0H29Z" fill="#352950"/>
+      <path d="M9-9 0 0 29 0ZM0 0V29L-9 9Z" fill="#827DD0"/>
+    </g>
+  </defs>
+  <g transform="matrix(1 -.21 .25 1 4 36)" stroke-linejoin="round">
+    <use href="#ticket" x="-1" y="7" fill="url(#edge)" stroke="#393663" stroke-width="3"/>
+    <use href="#ticket" y="3" fill="url(#edge)" stroke="#6C71A3" stroke-width="2.5"/>
+    <use href="#ticket" fill="url(#foil)" stroke="#EFFCFF" stroke-width="3"/>
+    <path d="M120 0h35l9 9v16a15 15 0 0 0 0 30v16l-9 9h-35Z" fill="#AAAADB" opacity=".45"/>
+    <use href="#inset" y="1.5" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+    <use href="#inset" fill="none" stroke="#6C71A3" stroke-width="2.5"/>
+    <path d="M120 2V78" stroke="#352950" stroke-width="5" stroke-dasharray="12 9"/>
+    <use href="#stamp" x="65" y="40"/>
+    <path d="M9 0H111M0 25V9L9 0" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+    <path d="M8 80H155L164 71" fill="none" stroke="#AAAADB" stroke-width="2"/>
+  </g>
+  <path d="M44 16Q45 27 57 28Q45 29 44 40Q43 29 31 28Q43 27 44 16" fill="white"/>
+</svg>

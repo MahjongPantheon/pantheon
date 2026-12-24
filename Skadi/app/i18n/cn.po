@@ -1,0 +1,3445 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Skadi 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 01:43+0100\n"
+"PO-Revision-Date: 2026-12-01 00:00+0300\n"
+"Language: cn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/menu.rs
+msgid "%1 / %2 wishing crystals · %3 left"
+msgstr "心愿结晶 %1 / %2 · 还需 %3"
+
+#: app/gui/application/GamingProfileView.ts:500:7
+msgid "%1 game"
+msgid_plural "%1 games"
+msgstr[0] "%1场对局"
+
+#: app/gui/overlay/components/roundYaku.ts:207:7
+#: app/gui/overlay/components/waitPanel.ts:11:21
+msgid "%1 han"
+msgstr "%1 番"
+
+#: app/gui/application/GamingProfileView.ts:351:9
+#: app/gui/overlay/components/roundResults.ts:141:13
+msgid "%1 han · %2 fu"
+msgstr "%1番 · %2符"
+
+#: app/gui/overlay/components/roundResults.ts:122:63
+#: app/replay/roundEntries.ts:32:14
+msgid "%1 honba"
+msgstr "%1本场"
+
+#: app/gui/application/MenuModel.ts
+msgid "%1 joined your team!"
+msgstr "%1加入了你的队伍！"
+
+#: app/gui/overlay/components/waitPanel.ts:111:9
+msgid "%1 left"
+msgid_plural "%1 left"
+msgstr[0] "剩余%1张"
+
+#: app/gui/overlay/components/gameStatus.ts:50:24
+msgid "%1 ms"
+msgstr "%1毫秒"
+
+#: app/gui/audio/AudioControls.ts:192:50
+msgid "%1 volume"
+msgstr "%1音量"
+
+#: app/gui/overlay/components/waitPanel.ts:99:47
+msgid "%1 wait"
+msgstr "听%1"
+
+#: app/gui/overlay/components/drawWaits.ts:52:36
+msgid "%1 waits"
+msgstr "%1的听牌"
+
+#: app/gui/overlay/components/roundYaku.ts:206:9
+msgid "%1 × yakuman"
+msgstr "%1倍役满"
+
+#: app/gui/audio/AudioControls.ts:229:67
+msgid "%1: off"
+msgstr "%1：关"
+
+#: app/gui/audio/AudioControls.ts:229:38
+msgid "%1: on"
+msgstr "%1：开"
+
+#: app/gui/overlay/components/waitPanel.ts:10:54
+msgid "%1× Yakuman"
+msgstr "%1倍役满"
+
+#: app/gui/settings/backgroundCatalog.ts:11:14
+msgid "A moon small enough to hold"
+msgstr "掌心里的月亮"
+
+#: src/menu.rs app/gui/application/MenuModel.ts
+msgid "A new teammate"
+msgstr "新队友"
+
+#: src/menu.rs
+msgid "A new teammate!"
+msgstr "新队友！"
+
+#: app/gui/application/MenuModel.ts
+msgid "A ticket request is pending. Retry to recover its result."
+msgstr "幸运券请求处理中，请重试以获取结果。"
+
+#: src/menu.rs
+msgid "A wishing crystal!"
+msgstr "获得一颗心愿结晶！"
+
+#: app/gui/overlay/components/roundResults.ts:68:12
+#: app/replay/roundEntries.ts:37:23
+msgid "Abortive draw"
+msgstr "中途流局"
+
+#: app/gui/settings/backgroundCatalog.ts:13:14
+msgid "Above the cloudline"
+msgstr "云端之上"
+
+#: app/gui/application/GamingProfileView.ts:142:13
+msgid "Achieved yakumans"
+msgstr "已达成的役满"
+
+#: app/gui/application/GamingProfileView.ts:43:22
+msgid "Achievements"
+msgstr "成就"
+
+#: app/gui/overlay/components/onlineRank.ts:16:3
+msgid "Advanced"
+msgstr "进阶"
+
+#: app/gui/settings/backgroundCatalog.ts:15:14
+msgid "After the town falls asleep"
+msgstr "小镇入睡后"
+
+#: app/gui/overlay/components/roundYaku.ts:172:12
+msgid "Aka dora"
+msgstr "赤宝牌"
+
+#: app/i18n/characters.ts:70:17
+msgid "Akane Kurosawa"
+msgstr "黑泽茜"
+
+#: app/i18n/characters.ts:71:20
+msgid ""
+"Akane’s band rehearses above a mahjong parlour. The first time she brought "
+"her guitar to the Academy, a nervous student asked her to keep playing until "
+"he made his first discard. She learnt three very long songs that week."
+msgstr ""
+"茜的乐队在麻将馆楼上排练。她第一次带吉他去学院时，有个紧张的学生求她一直弹到"
+"自己打出第一张牌。那一周，她学会了三首特别长的歌。"
+
+#: app/i18n/characters.ts:112:17
+msgid "Akari Ryuzen"
+msgstr "龙禅明里"
+
+#: app/i18n/characters.ts:113:20
+msgid ""
+"On bitter winter mornings Akari takes live coals from the fire she tends at "
+"the mountain shrine to anyone whose hearth has gone cold overnight. She "
+"carries the coals in an iron pot and her little dragon on her sleeve. At the "
+"last house the children always ask, “Could we have a light from him instead?”"
+msgstr ""
+"明里在山里的神社看守炉火。隆冬的清晨，谁家的灶火夜里熄了，她就从炉里取些红炭"
+"送去。小铁锅里装着炭，袖子上趴着小龙。每到最后一家，孩子们总要央求她：“我们家"
+"能不能让它来点火呀？”"
+
+#: app/gui/settings/backgroundCatalog.ts:17:14
+msgid "An encore in the ginkgo grove"
+msgstr "银杏林中的返场"
+
+#: src/menu.rs
+msgid "An unanswered invitation"
+msgstr "没有回音的邀请"
+
+#: app/i18n/characters.ts:151:21
+msgid "Another day will do nicely. I know the way now."
+msgstr "换个日子也好。路我已经认得了。"
+
+#: app/i18n/characters.ts:39:21
+msgid "Another day, then. Give me a shout when I ride past!"
+msgstr "那就改天啦！看见我骑车经过，喊我一声！"
+
+#: app/i18n/characters.ts:144:21
+msgid "Another occasion, then. Thank you for thinking of me."
+msgstr "那就改日吧。多谢您还惦记着我。"
+
+#: app/i18n/characters.ts:109:21
+msgid "Another time, perhaps. I’m rather good at making a second entrance."
+msgstr "那就改日吧。第二次登场可是我的拿手好戏。"
+
+#: app/i18n/characters.ts:130:21
+msgid "Another time, then. I’ll bring a sharper pencil."
+msgstr "那就下次吧。我会带支削得更尖的铅笔来。"
+
+#: app/i18n/characters.ts:49:17
+msgid "Aoi Mizushiro"
+msgstr "水城葵"
+
+#: app/i18n/characters.ts:50:20
+msgid ""
+"The woman who charted the coasts of all seven worlds keeps a little book of "
+"her defeats at Little Sparrow. After each game Aoi sketches the hand that "
+"cost her the most, with a dotted line for her intended course. “And the "
+"shipwreck?” you asked her once. “That’s where I decided the five of bamboo "
+"was safe.”"
+msgstr ""
+"葵画过七个世界所有海岸的地图。她还有个小本子，专记自己在小麻雀吃的败仗。每打"
+"完一场，她就把输得最惨的那一局的手牌画下来，用虚线标出原定的航线。“那这艘沉船"
+"呢？”有一回你问她。“哦，到这儿，我以为打五索准没事。”"
+
+#: app/i18n/characters.ts:51:20
+msgid ""
+"This little book? Every game I’ve lost here. Care to give me a fresh page?"
+msgstr "这本小册子？我在这儿输过的每一场都记在里面。想帮我添一页吗？"
+
+#: app/gui/overlay/components/automationControls.ts:19:12
+msgid "Automatic draw and discard"
+msgstr "自动摸切"
+
+#: app/gui/overlay/components/gameStatus.ts:61:5
+msgid "Automatic draw and discard until this game ends"
+msgstr "自动摸切直到本场结束"
+
+#: app/gui/overlay/components/automationControls.ts:16:12
+msgid "Automatic pass of melds"
+msgstr "自动跳过鸣牌"
+
+#: app/gui/overlay/components/automationControls.ts:10:12
+msgid "Automatic sorting"
+msgstr "自动理牌"
+
+#: app/gui/overlay/components/automationControls.ts:13:12
+msgid "Automatic winning"
+msgstr "自动和牌"
+
+#: app/gui/application/MenuView.ts:497:45
+#: app/gui/application/MenuView.ts:501:29
+msgid "Back"
+msgstr "返回"
+
+#: app/gui/application/ShopView.ts:26:14
+msgid "Backgrounds"
+msgstr "背景"
+
+#: app/i18n/characters.ts:72:20
+msgid "Beat me and I’m in. Fair warning, I hate losing."
+msgstr "赢了我，我就入队。先说好，我最讨厌输啦。"
+
+#: app/i18n/characters.ts:128:20
+msgid ""
+"Beat my score and I’m in. Don’t worry about beating the Eidolons. I rarely "
+"do."
+msgstr "分数超过我，我就入队。不用费心赢过那两台 Eidolon，我自己也很少赢。"
+
+#: app/i18n/characters.ts:149:20
+msgid ""
+"Beat this old teacher’s score and you’ll have him on your team. How’s that?"
+msgstr "分数超过我这个老教书的，队里就多一位老师。怎么样？"
+
+#: app/gui/settings/backgroundCatalog.ts:19:14
+msgid "Before the break"
+msgstr "休息之前"
+
+#: app/gui/settings/backgroundCatalog.ts:21:14
+msgid "Before the lilies close"
+msgstr "百合合拢前"
+
+#: app/gui/application/GamingProfileView.ts:339:5
+msgid "Best winning hand · Last 100 games"
+msgstr "最佳和牌 · 最近100场"
+
+#: app/gui/application/welcome.ts:35:7
+msgid "...the door creaked, and a small bell chimed. You look around the small café, trying to spot a waiter. Your gaze is drawn to several automatic mahjong tables, where a couple of young women are chatting pleasantly at one of them. They notice you, and one of them walks over to greet the new arrival."
+msgstr "……门吱呀一声开了，小铃铛轻轻响起。你环顾这间小咖啡馆，想找一位服务员。几张全自动麻将桌吸引了你的目光。其中一张桌旁，两位年轻姑娘正愉快地聊着天。她们注意到了你，其中一位起身走来，迎接这位新客人。"
+
+#: app/i18n/characters.ts:101:19
+msgid "A fair victory. I am at your service."
+msgstr "您赢得光明正大。愿为您效劳。"
+
+#: app/i18n/characters.ts:135:20
+msgid "A match, then? Finish ahead of me and I’ll gladly join you."
+msgstr "那就来一场？结束时您的分数比我高，我就欣然入队。"
+
+#: app/gui/settings/tableSurface.ts:48:14
+msgid "Blue felt"
+msgstr "蓝色毛毡"
+
+#: app/gui/application/MenuView.ts:1096:29
+msgid "Bot"
+msgstr "机器人"
+
+#: app/gui/settings/backgroundCatalog.ts:23:14
+msgid "Breakfast at the glaziers"
+msgstr "玻璃匠家的早餐"
+
+#: app/watch/application.ts:259:29
+msgid "Broadcast connection interrupted. Reconnecting…"
+msgstr "直播连接已中断，正在重新连接…"
+
+#: app/gui/settings/tableSurface.ts:27:14
+msgid "Brown felt"
+msgstr "棕色毛毡"
+
+#: src/menu.rs
+msgid "Buy %1 for %2 wishing crystals"
+msgstr "用%2颗心愿水晶购买%1"
+
+#: src/menu.rs
+msgid "Buy a wishing crystal · %1 coins"
+msgstr "购买心愿结晶 · %1金币"
+
+#: src/menu.rs
+msgid "Buy gold ticket · %1 coins"
+msgstr "购买金色幸运券 · %1 金币"
+
+#: src/menu.rs
+msgid "Buy silver ticket · %1 coins"
+msgstr "购买银色幸运券 · %1 金币"
+
+#: app/gui/application/MenuView.ts:927:19 app/gui/audio/AudioControls.ts:136:33
+msgid "Cancel"
+msgstr "取消"
+
+#: app/i18n/characters.ts:81:21
+msgid "Catch me between crossings. I’m always up for a game."
+msgstr "趁我两趟船之间的空当来找我吧。打牌我随时奉陪！"
+
+#: app/i18n/characters.ts:74:21
+msgid "Catch you another night. I’ll be ready!"
+msgstr "改天晚上见。我会准备好的！"
+
+msgid "Change nickname"
+msgstr "修改昵称"
+
+#: app/gui/application/MenuView.ts:1639:32
+msgid "Change outfit"
+msgstr "更换服装"
+
+#: app/gui/audio/AudioControls.ts:128:9
+msgid "Changing Zen mode requires reloading the page."
+msgstr "更改禅模式需要重新加载页面。"
+
+#: app/gui/overlay/components/roundYaku.ts:124:12
+msgid "Chankan"
+msgstr "抢杠"
+
+#: app/gui/overlay/components/roundYaku.ts:70:12
+msgid "Chanta"
+msgstr "混全带幺九"
+
+#: src/menu.rs
+msgid "Character story"
+msgstr "角色故事"
+
+#: app/gui/audio/AudioControls.ts:162:15
+msgid "Character voices"
+msgstr "角色语音"
+
+#: app/gui/overlay/components/hudActions.ts:15:14
+msgid "Chi"
+msgstr "吃"
+
+#: app/gui/overlay/components/roundYaku.ts:49:12
+msgid "Chiihou"
+msgstr "地和"
+
+#: app/gui/overlay/components/roundYaku.ts:91:12
+msgid "Chiitoitsu"
+msgstr "七对子"
+
+#: app/gui/overlay/components/roundYaku.ts:58:12
+msgid "Chinitsu"
+msgstr "清一色"
+
+#: app/gui/overlay/components/roundYaku.ts:40:12
+msgid "Chinroutou"
+msgstr "清老头"
+
+#: app/gui/overlay/components/roundYaku.ts:163:12
+msgid "Chun"
+msgstr "中"
+
+#: app/gui/overlay/components/roundYaku.ts:16:12
+msgid "Chuuren poutou"
+msgstr "九莲宝灯"
+
+#: app/gui/overlay/components/roundYaku.ts:13:12
+msgid "Chuuren poutou (9-sided)"
+msgstr "纯正九莲宝灯"
+
+msgid "Claim"
+msgstr "领取"
+
+msgid "Claim %1 coins"
+msgstr "领取%1金币"
+
+#: app/gui/application/MessagesView.ts:315:53
+msgid "Claim all gifts"
+msgstr "领取所有礼物"
+
+#: app/gui/settings/cosmeticCatalog.ts:11:14
+msgid "Classic"
+msgstr "经典"
+
+#: app/gui/application/welcome.ts:26:9
+msgid "Click to continue"
+msgstr "点击继续"
+
+#: app/gui/application/welcome.ts:27:10
+msgid "Click to enter"
+msgstr "点击进入"
+
+#: app/gui/application/welcome.ts:25:11
+msgid "Click to reveal the message"
+msgstr "点击显示完整消息"
+
+#: app/gui/application/welcome.ts:28:10
+msgid "Click to try again"
+msgstr "点击重试"
+
+msgid "Close"
+msgstr "关闭"
+
+#: app/gui/application/PortraitViewer.ts:110:34
+msgid "Close portrait"
+msgstr "关闭立绘"
+
+#: app/replay/RoundList.ts:54:7
+msgid "Close round list"
+msgstr "关闭牌局列表"
+
+#: app/gui/audio/AudioControls.ts:152:7
+msgid "Close settings"
+msgstr "关闭设置"
+
+#: app/gui/application/widgets.ts:333:22
+msgid "Code phrase"
+msgstr "登录口令"
+
+#: app/gui/application/MessagesView.ts:199:67
+msgid "Coins"
+msgstr "金币"
+
+#: app/gui/application/MenuView.ts:1395:14
+#: app/gui/overlay/components/sessionResults.ts:240:11
+msgid "Coins: %1"
+msgstr "金币：%1"
+
+#: app/gui/kit/expandable.ts:178:40
+msgid "Collapse automatic play controls"
+msgstr "收起自动操作"
+
+#: app/replay/ReplayToolbar.ts:71:9
+msgid "Collapse replay controls"
+msgstr "收起回放控制"
+
+#: app/replay/ReplayToolbar.ts:70:9
+msgid "Collapse watch controls"
+msgstr "收起观战控制"
+
+#: app/i18n/achievements.ts:14:25
+msgid "Collect %1 dora"
+msgstr "累计%1张宝牌"
+
+#: src/menu.rs
+msgid "Common lobby"
+msgstr "公共大厅"
+
+#: app/gui/application/MenuView.ts:1279:45
+msgid "Complete registration"
+msgstr "完成注册"
+
+#: app/gui/overlay/components/roundResults.ts:450:27
+msgid "Confirm in %1s%2"
+msgstr "请在%1秒内确认%2"
+
+#: app/gui/overlay/components/roundResults.ts:443:13
+msgid "Confirm when you are ready to continue"
+msgstr "准备好继续时请确认"
+
+#: app/watch/application.ts:49:27 app/watch/application.ts:284:29
+msgid "Connecting to broadcast…"
+msgstr "正在连接直播…"
+
+#: app/gui/overlay/components/gameStatus.ts:47:29
+msgid "Connection unstable"
+msgstr "连接不稳定"
+
+#: app/gui/overlay/components/gameStatus.ts:212:54
+msgid "Connection: %1"
+msgstr "连接：%1"
+
+#: app/gui/overlay/components/roundResults.ts:204:60
+#: app/gui/overlay/components/roundResults.ts:253:55
+#: app/gui/overlay/components/roundResults.ts:435:9
+msgid "Continue"
+msgstr "继续"
+
+#: app/gui/overlay/components/roundResults.ts:434:11
+msgid "Continue to next round"
+msgstr "进入下一局"
+
+#: app/gui/overlay/components/roundResults.ts:433:11
+msgid "Continue to results"
+msgstr "查看最终结果"
+
+#: app/gui/overlay/components/sessionResults.ts:164:34
+msgid "Copied"
+msgstr "已复制"
+
+#: app/gui/application/MenuView.ts:1166:9
+#: app/gui/overlay/components/sessionResults.ts:109:66
+#: app/gui/overlay/components/sessionResults.ts:165:59
+#: app/gui/overlay/components/sessionResults.ts:283:23
+msgid "Copy link"
+msgstr "复制链接"
+
+#: app/gui/overlay/components/sessionResults.ts:164:54
+#: app/gui/overlay/components/watchLinkButton.ts:47:48
+msgid "Copy unavailable"
+msgstr "无法复制"
+
+#: app/gui/overlay/components/watchLinkButton.ts:25:46
+msgid "Copy watch link"
+msgstr "复制观战链接"
+
+#: app/gui/application/GamingProfileView.ts:355:41
+#: app/i18n/achievements.ts:17:48
+msgid "Counted yakuman"
+msgstr "累计役满"
+
+#: app/gui/overlay/components/roundYaku.ts:31:12
+msgid "Daisangen"
+msgstr "大三元"
+
+#: app/gui/overlay/components/roundYaku.ts:55:12
+msgid "Daisharin"
+msgstr "大车轮"
+
+#: app/gui/overlay/components/roundYaku.ts:25:12
+msgid "Daisuushii"
+msgstr "大四喜"
+
+#: app/gui/application/GamingProfileView.ts:445:20
+msgid "Damaten"
+msgstr "默听"
+
+#: app/gui/overlay/components/gameStatus.ts:149:51
+msgid "Decision time"
+msgstr "思考时间"
+
+#: app/gui/overlay/hud.ts:873:20
+msgid "Declare %1"
+msgstr "宣告%1"
+
+#: src/menu.rs
+msgid "Decline"
+msgstr "婉拒"
+
+#: app/i18n/characters.ts:94:19
+msgid "Did you hear that tiny ‘yes’? That was me when I saw your score."
+msgstr "听见那声小小的“好耶”了吗？是我看到你分数时喊的。"
+
+#: app/gui/overlay/components/automationControls.ts:40:72
+msgid "Discard"
+msgstr "打牌"
+
+#: app/replay/roundEntries.ts:41:38
+msgid "Discarder: %1"
+msgstr "放铳者：%1"
+
+#: app/gui/overlay/components/gameStatus.ts:43:50
+msgid "Disconnected"
+msgstr "已断开连接"
+
+#: app/gui/settings/backgroundCatalog.ts:25:14
+msgid "Dont turn it yet"
+msgstr "先别翻过来"
+
+#: app/gui/application/GamingProfileView.ts:378:27
+#: app/gui/overlay/components/roundResults.ts:614:35
+#: app/gui/overlay/components/roundYaku.ts:166:12
+msgid "Dora"
+msgstr "宝牌"
+
+#: app/gui/overlay/components/roundYaku.ts:94:12
+msgid "Double riichi"
+msgstr "双立直"
+
+#: src/ui.rs
+msgid "Double-click"
+msgstr "双击"
+
+#: app/gui/application/PortraitViewer.ts:105:22
+msgid ""
+"Drag to explore the outfit. Scroll or use the slider to zoom. Press Escape "
+"to close."
+msgstr "拖动以查看服装细节。滚动或使用滑块可缩放。按 Escape 键关闭。"
+
+#: app/gui/overlay/characters/DeclarationTitle.ts:44:74
+#: app/gui/overlay/components/hudActions.ts:50:14 app/gui/overlay/hud.ts:152:70
+#: app/gui/overlay/hud.ts:232:60
+msgid "Draw"
+msgstr "流局"
+
+#: app/gui/settings/cosmeticCatalog.ts:29:14
+msgid "Drumstick"
+msgstr "鸡腿"
+
+#: app/gui/application/GamingProfileView.ts:460:10
+#: app/gui/overlay/components/greeting.ts:28:22
+#: app/gui/overlay/components/waitPanel.ts:18:9 app/i18n/achievements.ts:11:21
+#: app/replay/roundEntries.ts:8:12
+msgid "East"
+msgstr "东"
+
+#: app/gui/overlay/components/roundYaku.ts:133:12
+msgid "East round wind"
+msgstr "场风：东"
+
+#: app/gui/overlay/components/roundYaku.ts:145:12
+msgid "East seat wind"
+msgstr "自风：东"
+
+#: app/gui/audio/AudioControls.ts:161:16
+msgid "Effects"
+msgstr "音效"
+
+#: app/i18n/characters.ts:119:17
+msgid "Eirlys Snowfeather"
+msgstr "艾莉丝·斯诺费瑟"
+
+#: app/i18n/characters.ts:120:20
+msgid ""
+"Eirlys had learnt to keep a perfectly straight face while waiting for her "
+"winning tile. It took her rather longer to discover why Hiyori kept "
+"glancing at her tea. The little cloud of steam above the cup had begun to "
+"snow. The next evening Hiyori brought Eirlys a cup with a lid. Eirlys, "
+"who’d noticed a thing or two herself, brought Hiyori a woolly hat big "
+"enough to hide both ears."
+msgstr ""
+"艾莉丝早就练到听牌之后也能面不改色了。可要弄明白日和为什么老往她的茶杯里瞄，却花了她好长时间。原来，杯口那一小团热气竟飘起了雪。第二天晚上，日和给艾"
+"莉丝带来了一只带盖的茶杯。艾莉丝也悄悄看出了点儿门道，给日和带来了一顶毛线帽，正好能把两只耳朵都藏起来。"
+
+#: app/gui/application/widgets.ts:329:14
+msgid "Email"
+msgstr "电子邮箱"
+
+#: app/gui/settings/cosmeticCatalog.ts:19:14
+msgid "Ember basalt"
+msgstr "余烬玄武岩"
+
+#: app/gui/application/MenuView.ts:593:32
+#: app/gui/application/MenuView.ts:692:50
+msgid "Event lobbies"
+msgstr "赛事大厅"
+
+#: app/gui/application/MenuView.ts:822:9
+msgid "Event lobby"
+msgstr "赛事大厅"
+
+#: src/menu.rs
+msgid "You can fold the ticket and whisper a magic phrase to it, and something unusual will happen. Maybe, a new acquaintance will hear you calling and come to play with you."
+msgstr "你可以把票折起来，向它轻声念一句咒语，就会发生奇妙的事。也许，一位新朋友会听见你的呼唤，前来和你一起打麻将。"
+
+#: app/gui/overlay/components/roundResults.ts:65:12
+#: app/replay/roundEntries.ts:36:15
+msgid "Exhaustive draw"
+msgstr "流局"
+
+#: src/replay_wall.rs
+msgid "Exit game"
+msgstr "退出对局"
+
+#: app/replay/application.ts:53:5 app/replay/ReplayToolbar.ts:141:51
+msgid "Exit replay"
+msgstr "退出回放"
+
+#: app/replay/ReplayToolbar.ts:141:27 app/watch/application.ts:48:59
+msgid "Exit watch"
+msgstr "退出观战"
+
+#: app/gui/kit/expandable.ts:179:38
+msgid "Expand automatic play controls"
+msgstr "展开自动操作"
+
+#: app/replay/ReplayToolbar.ts:68:9
+msgid "Expand replay controls"
+msgstr "展开回放控制"
+
+#: app/replay/ReplayToolbar.ts:67:9
+msgid "Expand watch controls"
+msgstr "展开观战控制"
+
+#: app/gui/overlay/components/onlineRank.ts:17:3
+msgid "Expert"
+msgstr "专家"
+
+#: app/gui/application/MessagesView.ts:235:7
+msgid "Expires %1"
+msgstr "到期时间 %1"
+
+#: app/backend/store/reducers.ts:407:26
+msgid "Failed to enter lobby"
+msgstr "无法进入大厅"
+
+#: app/backend/store/reducers.ts:412:25
+msgid "Failed to exit lobby"
+msgstr "无法退出大厅"
+
+#: app/backend/store/reducers.ts:330:27
+msgid "Failed to request matchmaking"
+msgstr "无法开始匹配"
+
+#: app/backend/store/reducers.ts:417:25
+msgid "Failed to send chat message to lobby"
+msgstr "无法向大厅发送消息"
+
+#: app/i18n/achievements.ts:15:26
+msgid "Finish above %1 points %2 time"
+msgid_plural "Finish above %1 points %2 times"
+msgstr[0] "以超过%1点的成绩结束%2次对局"
+
+#: app/gui/overlay/hud.ts:178:24
+msgid "Forfeit challenge · +5 crystals"
+msgstr "放弃挑战 · +5颗结晶"
+
+#: src/table.rs
+msgid "Furiten"
+msgstr "振听"
+
+#: app/gui/overlay/components/gameStatus.ts:63:59
+msgid "Furiten · Ron unavailable"
+msgstr "振听 · 无法荣和"
+
+#: app/gui/overlay/components/gameStatus.ts:148:59
+msgid "Furiten: Ron unavailable"
+msgstr "振听：无法荣和"
+
+#: app/gui/application/GamingProfileView.ts:306:7
+#: app/gui/application/GamingProfileView.ts:317:7
+msgid "Game %1"
+msgstr "对局%1"
+
+#: app/watch/application.ts:222:15
+msgid "Game already ended"
+msgstr "对局已结束"
+
+#: src/profile.rs
+msgid "Game history"
+msgstr "对局记录"
+
+#: app/watch/application.ts:62:31 app/watch/application.ts:224:17
+msgid "Game interrupted"
+msgstr "对局已中断"
+
+#: app/gui/application/GamingProfileView.ts:145:15
+#: app/gui/overlay/components/sessionResults.ts:131:43
+#: app/gui/overlay/components/sessionResults.ts:169:54
+msgid "Game results"
+msgstr "对局结果"
+
+#: app/gui/audio/AudioControls.ts:104:53 app/gui/audio/AudioControls.ts:113:36
+msgid "Game settings"
+msgstr "游戏设置"
+
+#: app/watch/application.ts:225:17 app/watch/application.ts:286:34
+msgid "Game unavailable"
+msgstr "对局不可用"
+
+#: app/gui/application/GamingProfileView.ts:42:15
+msgid "Games"
+msgstr "对局"
+
+#: app/gui/application/GamingProfileView.ts:144:15
+msgid "Games and hand wins"
+msgstr "对局与和牌"
+
+#: app/gui/application/GamingProfileView.ts:29:26
+msgid "Gaming profile"
+msgstr "游戏档案"
+
+#: app/gui/application/MessagesView.ts:200:64
+msgid "Gems"
+msgstr "宝石"
+
+#: app/i18n/characters.ts:147:17
+msgid "Genshu Takamine"
+msgstr "高峰玄舟"
+
+#: app/i18n/characters.ts:148:20
+msgid ""
+"At Little Sparrow a girl was taking her time over a discard. Her father drew "
+"breath. “I taught you to play, too,” Genshu whispered, laying a hand on his "
+"sleeve. “I know what you’d do.” She put out the three of bamboo. The old "
+"teacher pulled up a chair. “Now that,” he said with delight, “you’ll have to "
+"explain to me.”"
+msgstr ""
+"在小麻雀，一个小姑娘正慢慢琢磨该打哪张牌。父亲刚要开口，玄舟就把手轻轻搭在他"
+"袖子上，低声说：“你的牌也是我教的。我知道你会打哪张。”小姑娘打出一张三索。老"
+"先生喜滋滋地拉过一把椅子。“这一张，可得请你给老师讲讲了。”"
+
+#: app/gui/application/MessagesView.ts:315:26
+msgid "Gifts claimed"
+msgstr "礼物已领取"
+
+#: app/gui/settings/cosmeticCatalog.ts:17:14
+msgid "Glacier glass"
+msgstr "冰川琉璃"
+
+#: app/gui/application/MenuView.ts:2145:7
+msgid "Go back"
+msgstr "返回"
+
+#: src/menu.rs
+msgid "Go to team"
+msgstr "查看队伍"
+
+#: src/menu.rs
+msgid "Gold lucky ticket"
+msgstr "金色幸运券"
+
+#: app/gui/application/MessagesView.ts:207:72
+msgid "Gold tickets"
+msgstr "金券"
+
+#: src/menu.rs
+msgid "Gold tickets: %1"
+msgstr "金色幸运券：%1 张"
+
+#: app/gui/settings/cosmeticCatalog.ts:15:14
+msgid "Golden cedar"
+msgstr "金色杉木"
+
+#: app/gui/overlay/components/onlineRank.ts:19:3
+msgid "Grandmaster"
+msgstr "宗师"
+
+#: app/gui/overlay/components/waitPanel.ts:23:9
+msgid "Green dragon"
+msgstr "发财"
+
+#: app/gui/overlay/components/roundYaku.ts:127:12
+msgid "Haitei"
+msgstr "海底摸月"
+
+#: app/gui/overlay/components/roundYaku.ts:157:12
+msgid "Haku"
+msgstr "白"
+
+#: app/gui/overlay/components/roundResults.ts:664:7
+msgid "Hand payment"
+msgstr "和牌结算"
+
+#: app/gui/application/GamingProfileView.ts:459:9
+msgid "Hand wins by seat wind"
+msgstr "按自风统计和牌"
+
+#: app/gui/application/GamingProfileView.ts:429:5
+msgid "Hand wins by seat wind · All games"
+msgstr "按自风统计和牌 · 全部对局"
+
+#: app/replay/ReplayToolbar.ts:52:18
+msgid "Hands"
+msgstr "手牌"
+
+#: app/i18n/characters.ts:28:17
+msgid "Haruka Saeki"
+msgstr "佐伯遥"
+
+#: app/i18n/characters.ts:29:20
+msgid ""
+"Between lessons at the Mahjong Academy, Haruka serves tea at Little Sparrow. "
+"On your second morning in Eastern Harbour she leaned across the counter and "
+"asked, “The usual?” There was the blue cup you’d admired yesterday, with the "
+"chipped saucer and two lumps of sugar. You’d been in town for twenty hours "
+"and already you were a regular."
+msgstr ""
+"麻将学院课间，遥在小麻雀给客人沏茶。你到东港的第二天早上，她隔着柜台探过身"
+"来，问了句：“还是老样子？”眼前正是你昨天看了又看的那只蓝杯子，配着磕了个小口"
+"的茶碟，还有两块方糖。到这座小城才二十个钟头，你已经是老主顾了。"
+
+#: app/gui/overlay/components/roundYaku.ts:160:12
+msgid "Hatsu"
+msgstr "发"
+
+#: app/i18n/characters.ts:114:20
+msgid ""
+"He wants to play too. I told him he can sit on my sleeve and keep score. You "
+"in?"
+msgstr "他也想打牌。我说他可以坐在我袖子上记分。你来不来？"
+
+#: app/i18n/characters.ts:93:20
+msgid ""
+"Hear that little squeak? That’s me pulling out a chair for you. Fancy a game?"
+msgstr "听见那声轻轻的吱呀了吗？是我在给你拉椅子。来一场吗？"
+
+#: app/i18n/characters.ts:121:20
+msgid "Hear the tiles at the next table? Let’s see if we can play along."
+msgstr "听见邻桌的麻将声了吗？咱们也试着合奏一曲吧。"
+
+#: app/gui/settings/tableSurface.ts:34:14
+msgid "Herringbone"
+msgstr "人字纹"
+
+#: app/replay/ReplayToolbar.ts:264:27
+msgid "Hide wall"
+msgstr "隐藏牌山"
+
+#: app/i18n/characters.ts:91:17
+msgid "Hina Otonashi"
+msgstr "音无雏"
+
+#: app/i18n/characters.ts:92:20
+msgid ""
+"Hina records Eastern Harbour for her radio show. This term she asked the "
+"night class for the sound of home. Between a kettle and a distant "
+"thunderstorm you can hear four pairs of hands mixing tiles. It was the only "
+"recording everyone recognised."
+msgstr ""
+"雏为自己的电台节目录下东港的声音。这学期，她请夜班同学带来家乡的声音。水壶声"
+"和远雷之间，能听见四双手搓牌的声音。只有这一段录音，所有人一听就认出来了。"
+
+#: app/i18n/characters.ts:42:17
+msgid "Hiyori Umezawa"
+msgstr "梅泽日和"
+
+#: app/i18n/characters.ts:43:20
+msgid ""
+"Hiyori’s cat ears stand straight up whenever she draws a tile she likes. She "
+"spent a whole winter practising in front of a mirror until she could draw a "
+"red five without so much as a twitch. Then, at the spring tournament, "
+"somebody asked what the purring sound was."
+msgstr ""
+"日和一摸到喜欢的牌，两只猫耳朵就会竖得笔直。她对着镜子苦练了整整一个冬天，终"
+"于能在摸到赤五时连耳尖都不动一下了。可到了春季大赛上，有人问了一句：“哪儿来的"
+"呼噜声呀？”"
+
+#: app/gui/overlay/components/roundYaku.ts:61:12
+msgid "Honitsu"
+msgstr "混一色"
+
+#: app/gui/overlay/components/roundYaku.ts:76:12
+msgid "Honroutou"
+msgstr "混老头"
+
+#: app/gui/overlay/components/roundYaku.ts:130:12
+msgid "Houtei"
+msgstr "河底"
+
+#: app/i18n/characters.ts:45:19
+msgid "I did purr, didn’t I? Well, that’s a team secret now."
+msgstr "我还是打呼噜了，对吧？好啦，以后这就是咱们队里的秘密了。"
+
+#: app/i18n/characters.ts:52:19
+msgid "I keep a map of my defeats. Would you sign by the little shipwreck?"
+msgstr "我把输过的牌局都画成了地图。能在这艘小沉船旁边签个名吗？"
+
+#: app/i18n/characters.ts:59:19
+msgid ""
+"I meant to look up when the first star came out. You had my whole attention."
+msgstr "我本来打算等第一颗星星出来就抬头看看的。结果光顾着看你打牌了。"
+
+#: app/i18n/characters.ts:108:19
+msgid ""
+"I shall have to introduce you to the dolls. They like to know who I’m "
+"working with."
+msgstr "得把你介绍给人偶们认识了。她们总爱打听我和谁搭档。"
+
+#: app/i18n/characters.ts:86:20
+msgid ""
+"I was just about to turn the little bird round. Would you be our fourth?"
+msgstr "我正要把小麻雀转过来呢。你来凑个四人桌，好吗？"
+
+#: app/i18n/characters.ts:80:19
+msgid ""
+"I was still plotting my comeback when they put up the scores! Got room for a "
+"captain?"
+msgstr "我还在盘算怎么翻盘呢，成绩就贴出来了！船长还有位子吗？"
+
+#: app/i18n/characters.ts:137:21
+msgid "If you pass the hotel, do look in. I’m at the desk these days."
+msgstr "路过酒店时，请进来坐坐。我现在在前台当值。"
+
+#: app/gui/overlay/components/roundYaku.ts:109:12
+msgid "Iipeikou"
+msgstr "一杯口"
+
+#: app/replay/application.ts:36:50 app/replay/application.ts:135:36
+msgid "Invalid replay link"
+msgstr "回放链接无效"
+
+#: src/menu.rs
+msgid "Invitation at Little Sparrow"
+msgstr "小麻雀的邀请"
+
+#: app/gui/overlay/components/roundYaku.ts:118:12
+msgid "Ippatsu"
+msgstr "一发"
+
+#: app/gui/overlay/components/roundYaku.ts:97:12
+msgid "Ittsu"
+msgstr "一气通贯"
+
+#: app/i18n/characters.ts:65:20
+msgid "It’s quiet here. Shall we play?"
+msgstr "这里很安静。打牌吗？"
+
+#: app/i18n/characters.ts:58:20
+msgid "I’d love a game. If you outscore me, may I join your team?"
+msgstr "我很想跟你打一场。要是你的分数比我高，我能加入你的队伍吗？"
+
+#: app/i18n/characters.ts:88:21
+msgid "I’m glad we met. Give me a wave next time you come in."
+msgstr "真高兴认识你。下次进门记得朝我挥挥手呀。"
+
+#: app/i18n/characters.ts:107:20
+msgid "I’m in the beginners’ class. Have been for years. Care for a game?"
+msgstr "我在上初学班。上了好些年了。来一场吗？"
+
+#: app/i18n/characters.ts:95:21
+msgid ""
+"I’m off to catch the boat whistles. You can hear three at once from the "
+"bridge."
+msgstr "我去录汽笛声啦。站在桥上能同时听见三艘船鸣笛呢。"
+
+#: app/i18n/characters.ts:116:21
+msgid ""
+"I’m putting the kettle on. You can stay if you like. I’m getting quite good "
+"at tea."
+msgstr "我烧水去。想喝茶就留下吧，我现在泡茶可有一手了。"
+
+#: app/i18n/characters.ts:122:19
+msgid ""
+"I’ve been tapping my foot under the table. I think our team has a tune "
+"already."
+msgstr "我一直在桌子底下用脚打拍子呢。咱们队好像已经有自己的曲子了。"
+
+#: app/i18n/characters.ts:44:20
+msgid "I’ve put the good tea on. Let’s see which of us forgets to drink it."
+msgstr "我把珍藏的好茶都泡上了。瞧瞧咱俩谁会忘了喝。"
+
+#: app/gui/settings/cosmeticCatalog.ts:23:14
+msgid "Jade fish"
+msgstr "翡翠游鱼"
+
+#: app/gui/settings/tableSurface.ts:41:14
+msgid "Jade velvet"
+msgstr "翡翠绒面"
+
+#: app/gui/application/MenuView.ts:927:39
+msgid "Join match"
+msgstr "加入对局"
+
+#: app/gui/overlay/components/roundYaku.ts:67:12
+msgid "Junchan"
+msgstr "纯全带幺九"
+
+#: app/gui/overlay/components/hudActions.ts:43:14
+msgid "Kan"
+msgstr "杠"
+
+#: app/gui/settings/backgroundCatalog.ts:27:14
+msgid "Knees above the sill"
+msgstr "窗台上的膝盖"
+
+#: app/gui/overlay/components/roundYaku.ts:10:12
+msgid "Kokushi musou"
+msgstr "国士无双"
+
+#: app/gui/overlay/components/roundYaku.ts:7:12
+msgid "Kokushi musou (13-sided)"
+msgstr "国士无双十三面听"
+
+#: app/gui/application/MenuView.ts:527:33
+msgid "Landscape orientation required"
+msgstr "请使用横屏"
+
+#: app/gui/audio/AudioControls.ts:240:51
+#: app/gui/settings/LanguageSelector.ts:31:50
+msgid "Language"
+msgstr "语言"
+
+#: app/gui/settings/backgroundCatalog.ts:29:14
+msgid "Last chair up"
+msgstr "最后一把椅子"
+
+#: app/gui/settings/backgroundCatalog.ts:31:14
+msgid "Late tea by the glass"
+msgstr "窗边的晚茶"
+
+#: app/gui/settings/backgroundCatalog.ts:33:14
+msgid "Laundry weather"
+msgstr "晒衣好天气"
+
+#: app/gui/settings/backgroundCatalog.ts:35:14
+msgid "Lemon on the house"
+msgstr "店家赠送的柠檬"
+
+#: app/i18n/characters.ts:32:21
+msgid "Let’s leave it for another day. Your usual?"
+msgstr "改天再说吧。还是老样子吗？"
+
+#: app/gui/settings/tableSurface.ts:20:14
+msgid "Linen"
+msgstr "亚麻"
+
+#: app/gui/overlay/components/watchLinkButton.ts:47:23
+msgid "Link copied"
+msgstr "链接已复制"
+
+#: app/i18n/characters.ts:56:17
+msgid "Liora Asterveil"
+msgstr "莉奥拉·阿斯特维尔"
+
+#: app/i18n/characters.ts:57:20
+msgid "Since word got round that an astronomer in Eastern Harbour was looking for a lost constellation, drawings of the night sky have reached Liora from all seven worlds. She keeps one square of plain grey paper in its envelope. On the envelope, in a child’s careful hand, are the words “I’m sorry about the weather. I’ll try again tomorrow.”"
+msgstr "听说东港有位天文学家在找一个失踪的星座，七个世界的人纷纷把自己画的夜空寄给莉奥拉。有一张方方正正的灰纸，上面什么也没画，她连信封一起好好地收着。信封上，有孩子一笔一画写下的两句话：“对不起，今天天气不好。明天我再试试。”"
+
+#: app/gui/settings/backgroundCatalog.ts:37:14
+msgid "Listen after the bell"
+msgstr "铃响后请聆听"
+
+#: app/gui/application/RenderSurface.ts:63:11
+msgid "Little Sparrow mahjong café"
+msgstr "小麻雀麻将咖啡馆"
+
+#: app/gui/application/GamingProfileView.ts:113:36
+msgid "Loading gaming profile…"
+msgstr "正在加载游戏档案…"
+
+#: app/replay/application.ts:57:21 app/replay/application.ts:115:23
+msgid "Loading replay…"
+msgstr "正在加载回放…"
+
+#: app/gui/helpers/loadingProgressBar.ts:23:51
+#: app/gui/helpers/loadingProgressBar.ts:57:27
+msgid "Loading resources: %1%"
+msgstr "正在加载资源：%1%"
+
+#: app/gui/application/LoginFrame.ts:81:47
+#: app/gui/application/MenuView.ts:726:9
+#: app/gui/application/PortraitLoadingIndicator.ts:28:46
+#: app/gui/helpers/loadingScreen.ts:270:19 app/index.ts:11:41
+msgid "Loading…"
+msgstr "加载中…"
+
+#: app/gui/application/MenuView.ts:942:33
+msgid "Lobby chat"
+msgstr "大厅聊天"
+
+#: app/gui/application/LoginFrame.ts:80:44
+#: app/gui/application/LoginFrame.ts:82:44
+#: app/gui/application/LoginFrame.ts:133:25
+#: app/gui/application/MenuView.ts:592:31
+msgid "Log in"
+msgstr "登录"
+
+#: app/backend/store/reducers.ts:309:56
+msgid "Login failed"
+msgstr "登录失败"
+
+#: app/gui/application/ShopView.ts:30:14
+msgid "Magic tools"
+msgstr "魔法道具"
+
+#: app/gui/application/RenderSurface.ts:62:11
+msgid "Mahjong table and game controls"
+msgstr "麻将桌与游戏操作"
+
+#: app/i18n/characters.ts:133:17
+msgid "Masato Saionji"
+msgstr "西园寺正人"
+
+#: app/i18n/characters.ts:134:20
+msgid ""
+"Halfway through her audition at the old harbour hotel, the young pianist "
+"lost her place. “I once played the same eight bars eleven times,” said "
+"Masato from the doorway. “Did they let you stay?” “For forty years.” He drew "
+"up a chair. “I own the place now. I’d rather like to hear how that piece "
+"ends.”"
+msgstr ""
+"港口那家老酒店招钢琴师。来试演的年轻姑娘弹到一半，忽然找不着弹到哪儿了。“我有"
+"一回把同样的八小节连弹了十一遍。”正人在门口说。“那他们还留您吗？”“留了四十"
+"年。”他拉过一把椅子。“如今这家酒店归我了。我倒很想听听，这首曲子是怎么收尾"
+"的。”"
+
+#: app/gui/overlay/components/onlineRank.ts:18:3
+msgid "Master"
+msgstr "大师"
+
+#: app/gui/application/GamingProfileView.ts:268:31 app/gui/kit/data.ts:133:37
+#: app/gui/kit/data.ts:157:27
+msgid "Maximum rank"
+msgstr "最高段位"
+
+#: app/gui/overlay/components/gameStatus.ts:45:29
+msgid "Measuring connection…"
+msgstr "正在测量连接…"
+
+#: src/menu.rs
+msgid "Meet your teammate"
+msgstr "认识队友"
+
+#: app/gui/overlay/components/roundYaku.ts:112:12
+msgid "Menzentsumo"
+msgstr "门前清自摸和"
+
+#: app/gui/application/widgets.ts:331:16
+msgid "Message"
+msgstr "消息"
+
+#: app/gui/application/MenuView.ts:1303:9
+#: app/gui/application/MessagesView.ts:61:26
+#: app/gui/application/MessagesView.ts:64:15
+msgid "Messages"
+msgstr "消息"
+
+#: app/gui/settings/backgroundCatalog.ts:39:14
+msgid "Midnight in the fountain"
+msgstr "喷泉边的午夜"
+
+#: app/i18n/characters.ts:35:17
+msgid "Midori Hayase"
+msgstr "早濑美鸟"
+
+#: app/gui/application/welcome.ts:41:7
+msgid "As a new visitor, you’re entitled to some bonus coins that you can exchange for \"lucky tickets\" — and I’ll throw in three extra tickets just for you, free of charge! Pretty great, right? You can earn more coins by playing the game — you do know how to play Riichi, don’t you?"
+msgstr "作为新来的客人，你可以获得一些奖励金币，用来兑换「幸运券」。我还会特别送你三张券，完全免费！很不错吧？玩游戏就能赚取更多金币——你应该会玩立直麻将吧？"
+
+#: app/i18n/characters.ts:36:20
+msgid ""
+"On your first free afternoon in Eastern Harbour, Midori took you along on "
+"her delivery round. By teatime you knew how to get from the quay to the "
+"theatre in four minutes, where to oil a bicycle chain for nothing and which "
+"of the eleven stone lions along the canal would purr if you scratched it "
+"under the chin."
+msgstr ""
+"来东港后头一个得空的下午，美鸟带你一道去送货。等到喝下午茶时，你已经知道从码"
+"头到剧院怎么走只要四分钟，在哪儿能不花钱给自行车链条上油，还知道运河边那十一"
+"头石狮子里，哪一头一挠下巴就会打呼噜。"
+
+#: app/gui/settings/cosmeticCatalog.ts:27:14
+msgid "Moon feather"
+msgstr "月光之羽"
+
+#: app/gui/settings/backgroundCatalog.ts:41:14
+msgid "Moths at the window"
+msgstr "窗边的飞蛾"
+
+#: app/gui/audio/AudioControls.ts:160:14
+msgid "Music"
+msgstr "音乐"
+
+msgid "Mute"
+msgstr "禁言"
+
+msgid "Mute %1"
+msgstr "禁言%1"
+
+#: src/menu.rs
+msgid "My team"
+msgstr "我的队伍"
+
+#: app/i18n/characters.ts:77:17
+msgid "Natsumi Minato"
+msgstr "凑夏美"
+
+#: app/i18n/characters.ts:78:20
+msgid ""
+"Natsumi learnt mahjong from sailors waiting for the tide at her family’s "
+"café. For years she thought the player in last place had to leave halfway "
+"through the game and run down the quay. Then she played her first full game "
+"at the Academy and discovered just how good a comeback feels."
+msgstr ""
+"夏美的麻将是跟在自家咖啡馆等涨潮的水手们学的。好些年里，她一直以为排名垫底的"
+"人打到一半就得离席，拔腿跑去码头。后来在学院里，她头一回从头到尾打完了一场，"
+"才知道翻盘原来这么痛快。"
+
+#: app/replay/ReplayToolbar.ts:121:21
+msgid "Next round"
+msgstr "下一局"
+
+#: app/gui/overlay/components/gameStatus.ts:32:9
+msgid "Next round in %1s"
+msgstr "%1秒后进入下一局"
+
+#: app/replay/ReplayToolbar.ts:120:16
+msgid "Next turn"
+msgstr "下一步"
+
+#: app/gui/application/MessagesView.ts:144:31
+msgid "No messages yet."
+msgstr "暂无消息。"
+
+#: app/gui/application/MenuModel.ts
+msgid "No one answered that earlier invitation."
+msgstr "先前的邀请无人回应。"
+
+#: src/menu.rs
+msgid "No one replied"
+msgstr "无人回应"
+
+#: app/gui/application/MenuView.ts:1112:29
+msgid "No ongoing games in this lobby."
+msgstr "此大厅没有进行中的对局。"
+
+msgid "No players online."
+msgstr "暂无在线玩家。"
+
+#: app/gui/settings/backgroundCatalog.ts:43:14
+msgid "No seat like the front"
+msgstr "最好的前排座位"
+
+#: app/replay/roundEntries.ts:42:33
+msgid "No winner"
+msgstr "无和牌者"
+
+#: app/gui/application/GamingProfileView.ts:408:7
+msgid "No winning hands in your recent games yet."
+msgstr "最近的对局中还没有和牌。"
+
+#: app/gui/kit/pieChart.ts:61:24
+msgid "No wins yet"
+msgstr "尚未和牌"
+
+#: app/gui/overlay/components/waitPanel.ts:11:53
+msgid "No yaku"
+msgstr "无役"
+
+#: app/gui/application/GamingProfileView.ts:158:40
+msgid "No yakuman achieved yet."
+msgstr "尚未达成役满。"
+
+#: app/gui/application/GamingProfileView.ts:460:62
+#: app/gui/overlay/components/greeting.ts:28:74
+#: app/gui/overlay/components/waitPanel.ts:21:9 app/i18n/achievements.ts:11:73
+#: app/replay/roundEntries.ts:17:12
+msgid "North"
+msgstr "北"
+
+#: app/gui/overlay/components/roundYaku.ts:142:12
+msgid "North round wind"
+msgstr "场风：北"
+
+#: app/gui/overlay/components/roundYaku.ts:154:12
+msgid "North seat wind"
+msgstr "自风：北"
+
+#: app/gui/overlay/components/onlineRank.ts:14:3
+msgid "Novice"
+msgstr "新手"
+
+#: app/gui/settings/cosmeticCatalog.ts:13:14
+msgid "Obsidian mosaic"
+msgstr "黑曜石拼纹"
+
+#: app/i18n/characters.ts:60:21
+msgid "Oh, there’s no hurry. I once waited six weeks for a gap in the clouds."
+msgstr "哎呀，不着急。我有一回为了等云层露出一道缝，等了足足六个星期。"
+
+#: app/gui/settings/backgroundCatalog.ts:45:14
+msgid "One for the album"
+msgstr "留一张放进相册"
+
+#: app/gui/settings/backgroundCatalog.ts:47:14
+msgid "One more stop for tea"
+msgstr "再停一站喝茶"
+
+#: app/gui/settings/backgroundCatalog.ts:49:14
+msgid "One more take"
+msgstr "再拍一遍"
+
+#: app/gui/settings/backgroundCatalog.ts:51:14
+msgid "One step onto the quay"
+msgstr "踏上码头的一步"
+
+#: app/gui/application/MenuView.ts:1104:49
+msgid "Ongoing games"
+msgstr "进行中的对局"
+
+#: app/gui/application/MenuView.ts:886:7
+msgid "Ongoing games · %1 tables playing"
+msgstr "进行中的对局 · %1桌正在对局"
+
+msgid "Online players"
+msgstr "在线玩家"
+
+msgid "Only event administrators can moderate this lobby."
+msgstr "只有赛事管理员可以管理此大厅。"
+
+#: app/gui/application/GamingProfileView.ts:444:20
+msgid "Open"
+msgstr "副露"
+
+#: app/gui/application/MenuView.ts:1189:9
+msgid "Open in new tab"
+msgstr "在新标签页打开"
+
+#: app/gui/overlay/components/sessionResults.ts:142:59
+msgid "Open replay"
+msgstr "打开回放"
+
+#: app/gui/application/MessagesView.ts:178:34
+msgid "Opening message…"
+msgstr "正在打开消息…"
+
+#: app/replay/RoundList.ts:63:8
+msgid "Outcome / players"
+msgstr "结果 / 玩家"
+
+#: app/gui/application/PortraitViewer.ts:103:46
+msgid "Outfit zoom"
+msgstr "服装缩放"
+
+#: app/i18n/characters.ts:79:20
+msgid "Outscore me and I’ll join your crew. Deal?"
+msgstr "分数超过我，我就上你的船。说定了？"
+
+#: app/gui/overlay/components/automationControls.ts:40:55
+#: app/gui/overlay/components/hudActions.ts:57:14
+msgid "Pass"
+msgstr "跳过"
+
+#: app/gui/application/widgets.ts:330:17
+msgid "Password"
+msgstr "密码"
+
+#: app/replay/ReplayToolbar.ts:292:50
+msgid "Pause"
+msgstr "暂停"
+
+#: app/gui/overlay/components/roundYaku.ts:106:12
+msgid "Pinfu"
+msgstr "平和"
+
+#: app/gui/application/GamingProfileView.ts:480:7
+msgid "Place %1: %2"
+msgstr "第%1名：%2"
+
+#: src/profile.rs
+msgid "Place: %1"
+msgstr "名次：%1"
+
+#: app/gui/application/GamingProfileView.ts:276:34
+msgid "Placements · Last 50 games"
+msgstr "名次 · 最近50场"
+
+#: app/gui/kit/data.ts:189:14
+msgid "Placements, oldest to newest: %1"
+msgstr "名次（从旧到新）：%1"
+
+#: app/gui/application/GamingProfileView.ts:474:34
+msgid "Places · All games"
+msgstr "名次 · 全部对局"
+
+#: app/replay/ReplayToolbar.ts:119:16 app/replay/ReplayToolbar.ts:292:69
+msgid "Play"
+msgstr "播放"
+
+#: app/i18n/achievements.ts:8:27
+msgid "Play %1 game"
+msgid_plural "Play %1 games"
+msgstr[0] "完成%1场对局"
+
+#: app/gui/application/MenuView.ts:1592:37 app/gui/kit/avatars.ts:105:57
+msgid "Play as %1"
+msgstr "使用%1"
+
+#: src/menu.rs
+msgid "Play challenge"
+msgstr "开始挑战"
+
+#: app/gui/application/MenuView.ts:896:9
+msgid "Play with AI"
+msgstr "与AI对局"
+
+#: app/replay/ReplayToolbar.ts:132:9 app/replay/RoundList.ts:26:49
+#: app/replay/RoundList.ts:39:51
+msgid "Played rounds"
+msgstr "已打牌局"
+
+#: app/gui/overlay/components/greeting.ts:86:66
+#: app/gui/overlay/components/roundResults.ts:85:15
+#: app/gui/overlay/components/sessionResults.ts:54:68
+#: app/replay/roundEntries.ts:24:60
+msgid "Player %1"
+msgstr "玩家%1"
+
+#: app/gui/application/MenuView.ts:1205:33
+msgid "Player information"
+msgstr "玩家信息"
+
+#: app/gui/application/MenuModel.ts:370:33
+msgid "Please log in again to watch games."
+msgstr "请重新登录以观战。"
+
+#: app/gui/overlay/components/hudActions.ts:8:14
+msgid "Pon"
+msgstr "碰"
+
+#: app/gui/settings/cosmeticCatalog.ts:21:14
+msgid "Porcelain bloom"
+msgstr "瓷上繁花"
+
+#: app/replay/ReplayToolbar.ts:117:25
+msgid "Previous round"
+msgstr "上一局"
+
+#: app/replay/ReplayToolbar.ts:118:20
+msgid "Previous turn"
+msgstr "上一步"
+
+#: app/gui/kit/data.ts:103:14
+msgid "Progress: %1%2, minimum %3, %4"
+msgstr "进度：%1%2，最低%3，%4"
+
+#: app/i18n/characters.ts:66:19
+msgid "Put my name by yours."
+msgstr "把我的名字写在你旁边吧。"
+
+#: app/i18n/characters.ts:37:20
+msgid "Race you to the end of East! Higher score wins."
+msgstr "比到东场结束！谁分高谁赢！"
+
+#: app/gui/settings/backgroundCatalog.ts:53:14
+msgid "Rain after the last curtain"
+msgstr "终幕后的雨"
+
+#: app/gui/settings/backgroundCatalog.ts:55:14
+msgid "Rain on the downbeat"
+msgstr "落在强拍上的雨"
+
+#: app/gui/settings/backgroundCatalog.ts:57:14
+msgid "Rain over the ferry market"
+msgstr "渡口集市的雨"
+
+#: app/gui/application/GamingProfileView.ts:257:26
+msgid "Rank progress: %1 RP, minimum %2, %3"
+msgstr "段位进度：%1 RP，最低%2，%3"
+
+#: app/gui/overlay/components/sessionResults.ts:225:11
+msgid "Rating: %1"
+msgstr "评级：%1"
+
+#: app/gui/application/MenuView.ts:909:15
+#: app/gui/application/MenuView.ts:1096:61
+msgid "Ready"
+msgstr "已准备"
+
+#: app/gui/overlay/components/greeting.ts:129:64
+#: app/gui/overlay/components/greeting.ts:157:59
+#: app/gui/overlay/components/greeting.ts:240:9
+msgid "Ready to play"
+msgstr "准备对局"
+
+#: app/gui/application/MenuView.ts:908:15
+msgid "Ready ✓"
+msgstr "已准备 ✓"
+
+#: src/menu.rs
+msgid "Recover ticket result"
+msgstr "恢复幸运券结果"
+
+#: app/gui/overlay/components/waitPanel.ts:24:9
+msgid "Red dragon"
+msgstr "红中"
+
+#: app/gui/application/MenuView.ts:1416:53
+msgid "Refill"
+msgstr "补充"
+
+#: app/gui/application/MenuView.ts:1405:9
+msgid "Refill 1,000 coins"
+msgstr "补充1,000金币"
+
+#: app/gui/application/MenuView.ts:1279:23
+msgid "Register"
+msgstr "注册"
+
+#: app/i18n/characters.ts:105:17
+msgid "Reika Tsukishiro"
+msgstr "月城丽华"
+
+#: app/i18n/characters.ts:106:20
+msgid ""
+"Reika has looked after the theatre dolls for longer than the Academy has "
+"kept attendance records. Every autumn she joins the beginners’ class. By now "
+"the caretaker knows to cover the mirror before her first lesson. One year he "
+"forgot. Reika spent the whole evening teaching him mahjong so he’d have "
+"something else to look at."
+msgstr ""
+"丽华照料剧院人偶的年头比学院的点名册还长。每年秋天，她都来报初级班。如今管理"
+"员早就知道，丽华来上第一堂课之前，得用布把镜子蒙上。有一年他忘了。丽华教了他"
+"一整晚的麻将，好让他有点别的东西可看。"
+
+#: app/gui/audio/AudioControls.ts:139:34
+msgid "Reload"
+msgstr "重新加载"
+
+msgid "Reload team"
+msgstr "重新加载队伍"
+
+#: app/gui/audio/AudioControls.ts:121:54 app/gui/audio/AudioControls.ts:123:33
+msgid "Reload to change Zen mode?"
+msgstr "重新加载以更改禅模式？"
+
+#: app/i18n/characters.ts:126:17
+msgid "Ren Kisaragi"
+msgstr "如月莲"
+
+#: app/i18n/characters.ts:127:20
+msgid ""
+"When the theatre’s clockwork conjuror stopped pulling rabbits out of his "
+"hat, Reika took him up the hill to Ren. The inventor found the broken spring "
+"and replaced it in ten minutes. At midnight, knee-deep in rabbits, he was "
+"still turning the little brass key, trying to see where the next one came "
+"from."
+msgstr ""
+"剧院里那个上发条的魔术师再也没法从帽子里变出兔子了，丽华便抱着他上山去找莲。"
+"发明家只花了十分钟就找出了那根断掉的弹簧，换了根新的。到了半夜，兔子已经没过"
+"了膝盖，莲还在拧那把黄铜小钥匙，想看清下一只究竟是从哪儿冒出来的。"
+
+#: app/gui/overlay/components/roundYaku.ts:52:12
+msgid "Renhou"
+msgstr "人和"
+
+#: app/gui/application/MenuView.ts:906:13
+msgid "Replaced by bot"
+msgstr "已由机器人替代"
+
+#: app/replay/application.ts:33:23
+msgid "Replay URL must use HTTP or HTTPS"
+msgstr "回放链接必须使用HTTP或HTTPS"
+
+#: app/replay/application.ts:149:62
+msgid "Replay file is too large"
+msgstr "回放文件过大"
+
+#: app/gui/overlay/components/sessionResults.ts:139:59
+msgid "Replay link"
+msgstr "回放链接"
+
+#: app/replay/application.ts:143:15
+msgid ""
+"Replay not found. A newly completed game may still be saving; try again "
+"shortly."
+msgstr "未找到回放。刚结束的对局可能仍在保存，请稍后重试。"
+
+#: app/gui/overlay/components/roundResults.ts:266:55
+msgid "Results confirmation time"
+msgstr "结果确认时间"
+
+#: src/menu.rs
+msgid "Resume challenge"
+msgstr "继续挑战"
+
+#: app/gui/application/GamingProfileView.ts:103:7
+#: app/gui/application/MenuView.ts:631:11 app/gui/application/MenuView.ts:715:9
+#: app/gui/application/MenuView.ts:1473:9
+#: app/gui/application/MessagesView.ts:164:9
+#: app/gui/application/ShopView.ts:230:9
+msgid "Retry"
+msgstr "重试"
+
+#: app/replay/application.ts:100:48
+msgid "Retry loading"
+msgstr "重新加载"
+
+#: app/replay/application.ts:101:45
+msgid "Retry loading replay"
+msgstr "重新加载回放"
+
+#: app/gui/application/ShopView.ts:153:7
+msgid "Retry purchase"
+msgstr "重试购买"
+
+#: src/menu.rs
+msgid "Retry ticket request"
+msgstr "重试幸运券请求"
+
+#: app/gui/overlay/hud.ts:758:13 app/gui/overlay/hud.ts:767:38
+msgid "Return to lobby"
+msgstr "返回大厅"
+
+msgid "Reward claimed"
+msgstr "奖励已领取"
+
+#: src/ui.rs
+msgid "Right-click"
+msgstr "右键"
+
+#: app/gui/application/GamingProfileView.ts:443:20
+#: app/gui/overlay/components/hudActions.ts:22:14
+#: app/gui/overlay/components/roundYaku.ts:115:12
+msgid "Riichi"
+msgstr "立直"
+
+#: app/gui/application/ShopView.ts:22:14
+#: app/gui/overlay/components/roundResults.ts:152:15
+msgid "Riichi sticks"
+msgstr "立直棒"
+
+#: app/gui/overlay/components/roundYaku.ts:121:12
+msgid "Rinshan kaihou"
+msgstr "岭上开花"
+
+#: app/gui/overlay/components/hudActions.ts:29:14
+#: app/gui/overlay/components/roundResults.ts:59:12
+#: app/replay/roundEntries.ts:34:14
+msgid "Ron"
+msgstr "荣和"
+
+#: app/gui/overlay/components/waitPanel.ts:69:13
+msgid "Ron waits"
+msgstr "荣和听牌"
+
+#: app/gui/overlay/components/onlineRank.ts:15:3
+msgid "Rookie"
+msgstr "初学者"
+
+#: app/gui/application/MenuView.ts:531:7
+msgid "Rotate your device"
+msgstr "请旋转设备"
+
+#: app/replay/application.ts:83:25
+msgid "Rotate your device to landscape to view the replay."
+msgstr "请横屏查看回放。"
+
+#: app/watch/application.ts:94:31
+msgid "Rotate your device to landscape to watch the game."
+msgstr "请横屏观战。"
+
+#: app/replay/RoundList.ts:62:8
+msgid "Round"
+msgstr "局"
+
+#: app/gui/overlay/components/roundResults.ts:264:54
+msgid "Round results"
+msgstr "本局结果"
+
+#: app/gui/overlay/components/roundYaku.ts:64:12
+msgid "Ryanpeikou"
+msgstr "两杯口"
+
+#: app/gui/overlay/components/roundYaku.ts:37:12
+msgid "Ryuuiisou"
+msgstr "绿一色"
+
+#: src/seasonal_settings.rs:26
+msgid "Sakura effect"
+msgstr "樱花效果"
+
+#: app/gui/overlay/components/roundYaku.ts:88:12
+msgid "Sanankou"
+msgstr "三暗刻"
+
+#: app/gui/overlay/components/roundYaku.ts:79:12
+msgid "Sankantsu"
+msgstr "三杠子"
+
+#: app/gui/overlay/components/roundYaku.ts:100:12
+msgid "Sanshoku"
+msgstr "三色同顺"
+
+#: app/gui/overlay/components/roundYaku.ts:85:12
+msgid "Sanshoku doukou"
+msgstr "三色同刻"
+
+#: src/profile.rs
+msgid "Score: %1"
+msgstr "分数：%1"
+
+#: app/gui/settings/TableSurfaceSelector.ts:24:37
+msgid "Select %1"
+msgstr "选择%1"
+
+#: app/replay/RoundList.ts:43:9
+msgid "Select a round to return to its opening deal."
+msgstr "选择一局以返回该局配牌。"
+
+#: src/menu.rs
+msgid "Buy"
+msgstr "购买"
+
+#: src/menu.rs
+msgid "Fold ticket"
+msgstr "折叠票券"
+
+#: app/gui/overlay/stickers.ts:202:18
+msgid "Send sticker"
+msgstr "发送贴纸"
+
+#: app/i18n/characters.ts:98:17
+msgid "Seraphine Vesper"
+msgstr "塞拉菲娜·维斯珀"
+
+#: app/i18n/characters.ts:99:20
+msgid ""
+"Years after leaving the Violet Watch, Seraphine still insists on walking the "
+"last person home from Little Sparrow. One evening the regulars quietly "
+"agreed that for once they’d see her home. They made three complete circuits "
+"of Eastern Harbour before somebody suggested breakfast."
+msgstr ""
+"离开紫罗兰卫队好几年了，塞拉菲娜还是坚持要把最后一个离开小麻雀的人送到家。有"
+"天晚上，常客们悄悄商量好，这回也该轮到他们送她了。等到终于有人提议去吃早饭"
+"时，一行人已经绕着东港整整走了三圈。"
+
+#: app/gui/application/MenuView.ts:948:30
+msgid "Service message"
+msgstr "系统消息"
+
+#: app/gui/kit/data.ts:259:24 app/gui/kit/data.ts:262:9
+msgid "Session %1"
+msgstr "对局%1"
+
+#: app/gui/audio/AudioControls.ts:81:7
+msgid "Settings"
+msgstr "设置"
+
+#: app/gui/overlay/components/roundResults.ts:441:11
+msgid "Settling payments…"
+msgstr "正在结算…"
+
+#: app/i18n/characters.ts:100:20
+msgid "Shall we play? I take a friendly contest quite seriously."
+msgstr "切磋一场如何？即使是友谊赛，我也会全力以赴。"
+
+#: app/i18n/characters.ts:63:17
+msgid "Shizune Ayukawa"
+msgstr "鲇川静音"
+
+#: app/i18n/characters.ts:64:20
+msgid ""
+"Shizune counts the travellers who pass between worlds by listening to the "
+"bells of the Moon Gate. One morning a woman stepped through alone with a "
+"basket of clean linen on her arm. The bells rang twice. Shizune lifted a "
+"corner of the top sheet. A striped paw reached up and very deliberately "
+"pulled it down again."
+msgstr ""
+"静音听着月之门的铃声，数着往来于各个世界的旅人。一天清早，一位妇人臂弯里挎着"
+"一篮洗净的衣物，独自穿过了门。铃却响了两声。静音掀起最上面那条床单的一角。一"
+"只带条纹的小爪子伸了出来，不慌不忙地把那一角又扯了回去。"
+
+#: app/gui/application/MenuView.ts:1444:7
+#: app/gui/application/ShopView.ts:207:26
+msgid "Shop"
+msgstr "商店"
+
+#: app/gui/overlay/components/roundYaku.ts:82:12
+msgid "Shousangen"
+msgstr "小三元"
+
+#: app/gui/overlay/components/roundYaku.ts:28:12
+msgid "Shousuushii"
+msgstr "小四喜"
+
+#: app/replay/ReplayToolbar.ts:53:17
+msgid "Show all hands"
+msgstr "显示所有手牌"
+
+#: app/gui/overlay/components/scoreDifferences.ts:40:11
+msgid "Show score differences"
+msgstr "显示分差"
+
+#: app/gui/overlay/components/scoreDifferences.ts:39:11
+msgid "Show scores"
+msgstr "显示点数"
+
+#: app/replay/ReplayToolbar.ts:61:17 app/replay/ReplayToolbar.ts:264:50
+msgid "Show wall"
+msgstr "显示牌山"
+
+#: src/menu.rs
+msgid "Silver lucky ticket"
+msgstr "银色幸运券"
+
+#: app/gui/application/MessagesView.ts:205:20
+msgid "Silver tickets"
+msgstr "银券"
+
+#: src/menu.rs
+msgid "Silver tickets: %1"
+msgstr "银色幸运券：%1 张"
+
+#: src/seasonal_settings.rs:25
+msgid "Snow effect"
+msgstr "飘雪效果"
+
+#: app/gui/overlay/components/automationControls.ts:40:22
+msgid "Sort"
+msgstr "理牌"
+
+#: app/gui/application/GamingProfileView.ts:460:27
+#: app/gui/overlay/components/greeting.ts:28:39
+#: app/gui/overlay/components/waitPanel.ts:19:9 app/i18n/achievements.ts:11:38
+#: app/replay/roundEntries.ts:11:12
+msgid "South"
+msgstr "南"
+
+#: app/gui/overlay/components/roundYaku.ts:136:12
+msgid "South round wind"
+msgstr "场风：南"
+
+#: app/gui/overlay/components/roundYaku.ts:148:12
+msgid "South seat wind"
+msgstr "自风：南"
+
+#: app/i18n/characters.ts:150:19
+msgid ""
+"Splendid. I’ve joined your team just in time for my first lesson. You’re "
+"teaching."
+msgstr "妙极了！刚入队就赶上了第一堂课。你来教。"
+
+#: app/gui/settings/cosmeticCatalog.ts:25:14
+msgid "Star wand"
+msgstr "星之魔杖"
+
+#: app/testing/screenPreview.ts:313:13 app/watch/application.ts:81:7
+msgid "Starting in %1:%2"
+msgstr "%1:%2后开始"
+
+#: app/i18n/characters.ts:46:21
+msgid "Stay for a cup if you like. I always warm two."
+msgstr "要不留下来喝杯茶？我每次都会温两个杯子。"
+
+#: app/gui/overlay/stickers.ts:84:53
+msgid "Stickers"
+msgstr "贴纸"
+
+#: app/gui/settings/backgroundCatalog.ts:59:14
+msgid "Storm in a teacup"
+msgstr "茶杯里的风暴"
+
+#: app/gui/settings/backgroundCatalog.ts:61:14
+msgid "Sunday by the inland sea"
+msgstr "内海边的星期天"
+
+#: app/gui/overlay/components/roundYaku.ts:22:12
+msgid "Suuankou"
+msgstr "四暗刻"
+
+#: app/gui/overlay/components/roundYaku.ts:19:12
+msgid "Suuankou tanki"
+msgstr "四暗刻单骑"
+
+#: app/gui/overlay/components/roundYaku.ts:43:12
+msgid "Suukantsu"
+msgstr "四杠子"
+
+#: app/gui/application/ShopView.ts:28:14
+msgid "Table surfaces"
+msgstr "桌面"
+
+#: app/i18n/characters.ts:140:17
+msgid "Takumi Shirogane"
+msgstr "白银匠"
+
+#: app/i18n/characters.ts:141:20
+msgid ""
+"At the old inn, Takumi can tell by the way a guest folds a napkin whether to "
+"offer a second helping. At Little Sparrow you can tell by what the head "
+"waiter does with his white gloves how long you’ll be playing. If he lays "
+"them neatly beside his tea, an hour. If he tucks them in his pocket, order "
+"breakfast."
+msgstr ""
+"匠是老旅馆的餐厅领班，只消看一眼客人怎么叠餐巾，就知道该不该问一句要不要再添"
+"点。到了小麻雀，你只消看他怎么安置那双白手套，就知道这牌要打多久。要是整整齐"
+"齐搁在茶杯旁，一个钟头。要是往口袋里一揣，就把早饭也点了吧。"
+
+#: app/gui/overlay/components/roundYaku.ts:103:12
+msgid "Tanyao"
+msgstr "断幺九"
+
+#: app/gui/settings/tableSurface.ts:13:14
+msgid "Teal weave"
+msgstr "青绿织物"
+
+#: app/i18n/characters.ts:30:20
+msgid "Teammates can challenge each other, can’t they? I challenge you!"
+msgstr "队友之间也能互相挑战，对吧？那我向你挑战！"
+
+#: app/gui/overlay/components/roundYaku.ts:46:12
+msgid "Tenhou"
+msgstr "天和"
+
+#: app/i18n/characters.ts:73:19
+msgid ""
+"That deserves a guitar solo. Lucky for you, you’ve just recruited a "
+"guitarist."
+msgstr "这得来段吉他独奏才配得上！算你走运，刚刚招了个吉他手进队。"
+
+#: app/gui/settings/backgroundCatalog.ts:63:14
+msgid "The apple in the way"
+msgstr "挡路的苹果"
+
+#: app/gui/settings/backgroundCatalog.ts:65:14
+msgid "The bamboo rehearsal"
+msgstr "竹林中的排练"
+
+#: app/gui/settings/backgroundCatalog.ts:67:14
+msgid "The brass fish"
+msgstr "黄铜鱼"
+
+#: app/gui/settings/backgroundCatalog.ts:69:14
+msgid "The bridge over lilies"
+msgstr "百合上的桥"
+
+#: app/gui/settings/backgroundCatalog.ts:71:14
+msgid "The door that listens"
+msgstr "会倾听的门"
+
+#: app/gui/settings/backgroundCatalog.ts:73:14
+msgid "The dragons midnight visit"
+msgstr "龙的午夜来访"
+
+#: app/gui/settings/backgroundCatalog.ts:75:14
+msgid "The fifth sparrow"
+msgstr "第五只麻雀"
+
+#: app/gui/settings/backgroundCatalog.ts:77:14
+msgid "The first crack"
+msgstr "第一道裂痕"
+
+#: app/gui/settings/backgroundCatalog.ts:79:14
+msgid "The first glide"
+msgstr "初次滑翔"
+
+#: app/gui/settings/backgroundCatalog.ts:81:14
+msgid "The lantern fleet"
+msgstr "灯笼船队"
+
+#: app/gui/settings/backgroundCatalog.ts:83:14
+msgid "The last local"
+msgstr "末班慢车"
+
+#: app/gui/settings/backgroundCatalog.ts:85:14
+msgid "The last look back"
+msgstr "最后一次回望"
+
+#: app/gui/settings/backgroundCatalog.ts:87:14
+msgid "The last pear"
+msgstr "最后一个梨"
+
+#: app/gui/settings/backgroundCatalog.ts:89:14
+msgid "The loose thread"
+msgstr "松开的线头"
+
+#: app/gui/settings/backgroundCatalog.ts:91:14
+msgid "The moon delivery"
+msgstr "月亮快递"
+
+#: app/gui/settings/backgroundCatalog.ts:93:14
+msgid "The noodle carriers"
+msgstr "送面的人们"
+
+#: app/gui/settings/backgroundCatalog.ts:95:14
+msgid "The plum swing"
+msgstr "梅树秋千"
+
+#: app/gui/settings/backgroundCatalog.ts:97:14
+msgid "The precious cargo"
+msgstr "珍贵的货物"
+
+#: app/gui/settings/backgroundCatalog.ts:99:14
+msgid "The red balloon follows"
+msgstr "跟随的红气球"
+
+#: app/gui/settings/backgroundCatalog.ts:101:14
+msgid "The second sunset"
+msgstr "第二次日落"
+
+#: app/gui/settings/backgroundCatalog.ts:103:14
+msgid "The steps before breakfast"
+msgstr "早餐前的台阶"
+
+#: app/gui/settings/backgroundCatalog.ts:105:14
+msgid "The stone lions secret"
+msgstr "石狮的秘密"
+
+#: app/gui/settings/backgroundCatalog.ts:107:14
+msgid "The umbrella exchange"
+msgstr "交换雨伞"
+
+#: app/gui/settings/backgroundCatalog.ts:109:14
+msgid "The watching tile"
+msgstr "注视的瓦片"
+
+#: app/gui/settings/backgroundCatalog.ts:111:14
+msgid "The whistle test"
+msgstr "哨声测试"
+
+#: app/gui/settings/backgroundCatalog.ts:113:14
+msgid "The wind up waltz"
+msgstr "发条圆舞曲"
+
+#: app/gui/application/MenuModel.ts:560:13
+msgid "This username is already taken. Choose another one."
+msgstr "该用户名已被使用。请选择其他用户名。"
+
+#: app/gui/settings/backgroundCatalog.ts:115:14
+msgid "Thunder on cue"
+msgstr "应声而起的雷鸣"
+
+#: app/gui/application/ShopView.ts:24:14
+msgid "Tile backs"
+msgstr "牌背"
+
+#: app/gui/overlay/components/roundYaku.ts:73:12
+msgid "Toitoi"
+msgstr "对对和"
+
+#: app/gui/overlay/components/hudActions.ts:36:14
+#: app/gui/overlay/components/roundResults.ts:62:12
+#: app/replay/roundEntries.ts:35:16
+msgid "Tsumo"
+msgstr "自摸"
+
+#: app/gui/overlay/components/roundYaku.ts:34:12
+msgid "Tsuuiisou"
+msgstr "字一色"
+
+#: app/gui/application/MenuView.ts:544:7
+msgid "Turn your screen to landscape to continue."
+msgstr "请将屏幕转为横向以继续。"
+
+#: app/gui/settings/backgroundCatalog.ts:117:14
+msgid "Twist at Little Sparrow"
+msgstr "小麻雀的扭扭舞"
+
+#: app/gui/application/MenuModel.ts:232:11
+msgid "Unable to claim gifts. Retry safely to recover your resources."
+msgstr "无法领取礼物。请放心重试，资源不会重复发放。"
+
+msgid "Unable to claim the achievement reward. Please try again."
+msgstr "无法领取成就奖励，请重试。"
+
+#: app/gui/application/MenuModel.ts:843:30
+msgid "Unable to complete the purchase. Please try again."
+msgstr "无法完成购买，请重试。"
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to confirm the ticket request. Retry to recover its result."
+msgstr "无法确认幸运券请求，请重试以获取结果。"
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to confirm your wishing crystal. Retry to recover its result."
+msgstr "无法确认心愿结晶是否已赠出。请重试以恢复结果。"
+
+#: app/watch/application.ts:264:29
+msgid "Unable to connect. Retrying…"
+msgstr "无法连接，正在重试…"
+
+#: app/gui/application/MenuView.ts:1178:34
+msgid "Unable to copy the link. Open the game and copy its URL."
+msgstr "无法复制链接，请打开对局并复制其网址。"
+
+#: app/gui/application/MenuModel.ts:516:26
+msgid "Unable to enter the game. Please try again."
+msgstr "无法进入游戏。请重试。"
+
+#: app/gui/application/MenuView.ts:793:21
+msgid ""
+"Unable to enter this lobby. Event access requires an active registration."
+msgstr "无法进入大厅。参加赛事需要有效的参赛注册。"
+
+#: app/gui/application/MenuView.ts:435:36
+msgid "Unable to load artwork. Please try again."
+msgstr "无法加载图片，请重试。"
+
+#: app/gui/application/MenuModel.ts:879:34
+msgid "Unable to load event lobbies. Please try again."
+msgstr "无法加载赛事大厅，请重试。"
+
+#: app/gui/application/MenuModel.ts:1108:35
+msgid "Unable to load gaming profile. Please try again."
+msgstr "无法加载游戏档案，请重试。"
+
+#: app/gui/application/MenuModel.ts:146:33
+msgid "Unable to load messages. Please try again."
+msgstr "无法加载消息，请重试。"
+
+#: app/gui/application/MenuModel.ts:386:31
+msgid "Unable to load ongoing games. Retrying…"
+msgstr "无法加载进行中的对局，正在重试…"
+
+msgid "Unable to load online players. Please try again."
+msgstr "无法加载在线玩家，请重试。"
+
+#: app/replay/application.ts:146:15
+msgid "Unable to load replay (HTTP %1)."
+msgstr "无法加载回放（HTTP %1）。"
+
+#: app/replay/application.ts:192:15
+msgid "Unable to load replay. Check the URL and cross-origin access."
+msgstr "无法加载回放，请检查网址及跨域访问权限。"
+
+#: app/gui/application/MenuModel.ts:763:32
+msgid "Unable to load the shop. Please try again."
+msgstr "无法加载商店，请重试。"
+
+#: app/gui/application/MenuModel.ts:725:35
+msgid "Unable to load your balance. Please try again."
+msgstr "无法加载余额，请重试。"
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to load your team. Please try again."
+msgstr "无法加载队伍，请重试。"
+
+#: app/gui/application/MenuModel.ts:1083:37
+msgid "Unable to load your welcome story. Please try again."
+msgstr "无法加载欢迎故事，请重试。"
+
+#: app/gui/application/MenuModel.ts:487:13
+msgid "Unable to log in. Check your code phrase."
+msgstr "无法登录。请检查登录口令。"
+
+#: app/gui/application/MenuModel.ts:488:13
+msgid "Unable to log in. Check your email and password."
+msgstr "无法登录，请检查邮箱和密码。"
+
+#: app/gui/application/MenuModel.ts:1170:28
+msgid "Unable to log in. Please try again."
+msgstr "无法登录。请重试。"
+
+#: app/gui/application/MenuModel.ts:183:33
+msgid "Unable to open the message. Please try again."
+msgstr "无法打开消息，请重试。"
+
+#: app/gui/application/MenuModel.ts:1141:11
+msgid "Unable to paste the passphrase. Check clipboard access and try again."
+msgstr "无法粘贴口令。请检查剪贴板访问权限后重试。"
+
+#: app/gui/application/MenuModel.ts:1188:33
+msgid "Unable to refill coins. Please try again."
+msgstr "无法补充金币，请重试。"
+
+#: app/gui/application/MenuModel.ts:561:13
+msgid "Unable to register. Use a unique username of up to 12 characters."
+msgstr "无法注册。请使用未被占用且不超过12个字符的用户名。"
+
+#: app/gui/application/MenuModel.ts:157:28
+msgid "Unable to save your welcome story. Click to try again."
+msgstr "无法保存欢迎故事的完成状态，请点击重试。"
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to select this teammate. Please try again."
+msgstr "无法选择该队友，请重试。"
+
+#: app/gui/application/MenuModel.ts:1384:26
+msgid "Unable to start the challenge. Please try again."
+msgstr "无法开始挑战。请重试。"
+
+#: app/gui/application/MenuModel.ts:1413:26
+msgid "Unable to update the challenge. Please try again."
+msgstr "无法更新挑战。请重试。"
+
+msgid "Unable to update the chat mute. Please try again."
+msgstr "无法更新禁言状态，请重试。"
+
+#: app/gui/application/MenuModel.ts:798:30
+msgid "Unable to update this item. Please try again."
+msgstr "无法更新此物品，请重试。"
+
+#: app/gui/application/MenuModel.ts:1253:26
+msgid "Unable to update this outfit. Please try again."
+msgstr "无法更换服装，请重试。"
+
+#: app/gui/application/GamingProfileView.ts:188:15
+msgid "Unlocked · %1"
+msgstr "已解锁 · %1"
+
+msgid "Unmute"
+msgstr "解除禁言"
+
+msgid "Unmute %1"
+msgstr "解除%1的禁言"
+
+#: app/gui/overlay/components/onlineRank.ts:24:20
+msgid "Unranked"
+msgstr "无段位"
+
+#: app/i18n/characters.ts:102:21
+msgid "Until we meet again. It was a pleasure to be invited."
+msgstr "期待再会。很荣幸能收到您的邀请。"
+
+#: app/gui/application/GamingProfileView.ts:378:45
+msgid "Ura"
+msgstr "里"
+
+#: app/gui/overlay/components/roundResults.ts:616:36
+#: app/gui/overlay/components/roundYaku.ts:169:12
+msgid "Ura dora"
+msgstr "里宝牌"
+
+#: app/gui/application/ShopView.ts:312:23
+#: app/gui/settings/TableSurfaceSelector.ts:25:38
+msgid "Use %1"
+msgstr "使用%1"
+
+#: app/gui/application/MenuView.ts:558:9
+msgid "Use landscape"
+msgstr "切换横屏"
+
+#: src/menu.rs
+msgid "Use ticket · +2 crystals"
+msgstr "使用幸运券 · 结晶 +2"
+
+#: app/gui/application/widgets.ts:332:17
+msgid "Username"
+msgstr "用户名"
+
+#: app/gui/application/ShopView.ts:288:28 app/gui/kit/avatars.ts:76:13
+msgid "View %1"
+msgstr "查看%1"
+
+#: app/gui/kit/avatars.ts:75:13
+msgid "View %1, locked"
+msgstr "查看%1，未解锁"
+
+#: app/replay/ReplayToolbar.ts:284:33
+msgid "View as %1"
+msgstr "以%1的视角查看"
+
+#: app/gui/application/MenuView.ts:1536:36
+#: app/gui/application/PortraitViewer.ts:70:46
+#: app/gui/application/PortraitViewer.ts:109:29
+msgid "View outfit"
+msgstr "查看服装"
+
+#: app/replay/ReplayToolbar.ts:151:9
+msgid "View player"
+msgstr "查看玩家视角"
+
+#: app/testing/screenPreview.ts:312:13 app/watch/application.ts:75:24
+#: app/watch/application.ts:80:7
+msgid "Wait for the game start"
+msgstr "等待对局开始"
+
+#: app/gui/application/MenuView.ts:1096:80
+msgid "Waiting"
+msgstr "等待中"
+
+#: app/gui/overlay/components/greeting.ts:239:9
+#: app/gui/overlay/components/roundResults.ts:439:9
+msgid "Waiting for other players…"
+msgstr "正在等待其他玩家…"
+
+#: app/watch/application.ts:75:60
+msgid "Waiting for players…"
+msgstr "正在等待玩家…"
+
+#: app/gui/settings/backgroundCatalog.ts:119:14
+msgid "Waiting with a leaf"
+msgstr "伴着一片叶等待"
+
+#: app/replay/ReplayToolbar.ts:60:18
+msgid "Wall"
+msgstr "牌山"
+
+#: app/replay/WallStrip.ts:76:55
+msgid "Wall scroll"
+msgstr "牌山滚动"
+
+#: app/gui/application/MenuView.ts:1155:9
+msgid "Watch"
+msgstr "观战"
+
+#: app/gui/application/MenuView.ts:1174:31
+msgid "Watch link copied"
+msgstr "观战链接已复制"
+
+#: app/i18n/characters.ts:67:21
+msgid "Wave if you pass the Moon Gate. I’ll see you."
+msgstr "路过月之门时，挥挥手。我看得见。"
+
+#: app/gui/overlay/components/greeting.ts:175:55
+msgid "Welcome countdown"
+msgstr "准备倒计时"
+
+#: app/gui/application/welcome.ts:24:10
+msgid "Welcome to Little Sparrow"
+msgstr "欢迎来到小麻雀"
+
+#: app/gui/application/welcome.ts:38:7
+msgid "Welcome to Little Sparrow! It’s not often that we see new faces here in Eastern Harbour, tee-hee! I’m Haruka, and that’s my friend Midori over at the table. Nice to meet you! Would you like some tea?"
+msgstr "欢迎来到小麻雀！在我们东港，新面孔可不常见呢，嘻嘻！我是遥，坐在那边桌旁的是我的朋友美鸟。很高兴认识你！要来点茶吗？"
+
+#: app/gui/overlay/components/greeting.ts:174:54
+msgid "Welcome to the table"
+msgstr "欢迎入座"
+
+#: app/gui/application/GamingProfileView.ts:460:45
+#: app/gui/overlay/components/greeting.ts:28:57
+#: app/gui/overlay/components/waitPanel.ts:20:9 app/i18n/achievements.ts:11:56
+#: app/replay/roundEntries.ts:14:12
+msgid "West"
+msgstr "西"
+
+#: app/gui/overlay/components/roundYaku.ts:139:12
+msgid "West round wind"
+msgstr "场风：西"
+
+#: app/gui/overlay/components/roundYaku.ts:151:12
+msgid "West seat wind"
+msgstr "自风：西"
+
+#: app/i18n/characters.ts:115:19
+msgid "We’re both in! He signs with a paw print. Mind the ink."
+msgstr "我们俩都加入！他用爪印签名。小心墨汁！"
+
+#: app/gui/settings/backgroundCatalog.ts:121:14
+msgid "When the curtain sticks"
+msgstr "帘子卡住时"
+
+#: app/gui/settings/backgroundCatalog.ts:123:14
+msgid "Where the chart runs out"
+msgstr "海图尽头"
+
+#: app/gui/overlay/components/waitPanel.ts:22:9
+msgid "White dragon"
+msgstr "白板"
+
+#: app/gui/settings/backgroundCatalog.ts:125:14
+msgid "White on white"
+msgstr "白上之白"
+
+#: app/gui/overlay/components/automationControls.ts:40:39
+msgid "Win"
+msgstr "和牌"
+
+#: app/i18n/achievements.ts:9:24
+msgid "Win %1 game"
+msgid_plural "Win %1 games"
+msgstr[0] "赢得%1场对局"
+
+#: app/i18n/achievements.ts:12:14
+msgid "Win %1 hand as %2"
+msgid_plural "Win %1 hands as %2"
+msgstr[0] "以%2为自风和牌%1次"
+
+#: app/i18n/achievements.ts:16:57
+msgid "Win with %1 dora"
+msgstr "以%1张宝牌和牌"
+
+#: app/gui/settings/backgroundCatalog.ts:127:14
+msgid "Wind on the orchard bank"
+msgstr "果园堤上的风"
+
+#: app/replay/roundEntries.ts:40:30
+msgid "Winner: %1"
+msgstr "和牌者：%1"
+
+#: app/gui/overlay/components/roundResults.ts:444:13
+msgid "Winning hand %1 of %2"
+msgstr "和牌%1 / %2"
+
+#: app/gui/application/GamingProfileView.ts:441:9
+msgid "Winning hands"
+msgstr "和牌"
+
+#: app/gui/application/GamingProfileView.ts:418:5
+msgid "Winning hands · Last 100 games"
+msgstr "和牌 · 最近100场"
+
+#: app/gui/settings/backgroundCatalog.ts:129:14
+msgid "Winter wait"
+msgstr "冬日等待"
+
+#: src/menu.rs
+msgid "Wishing crystal"
+msgstr "心愿结晶"
+
+#: src/menu.rs
+msgid "Wishing crystals"
+msgstr "心愿结晶"
+
+#: src/menu.rs
+msgid "Wishing crystals: %1"
+msgstr "心愿结晶：%1"
+
+#: app/i18n/characters.ts:53:21
+msgid ""
+"Would you mark your favourite table on here? I’d like to know where to find "
+"you."
+msgstr "能在这儿标出你最喜欢的那张牌桌吗？我想知道去哪儿找你。"
+
+#: app/replay/RoundList.ts:64:8
+msgid "Yaku"
+msgstr "役种"
+
+#: app/gui/overlay/components/roundYaku.ts:177:44
+msgid "Yaku %1"
+msgstr "役种%1"
+
+#: app/gui/overlay/components/roundYaku.ts:205:9
+#: app/gui/overlay/components/waitPanel.ts:10:33
+msgid "Yakuman"
+msgstr "役满"
+
+#: app/gui/overlay/components/drawWaits.ts:51:15
+#: app/gui/overlay/components/roundResults.ts:84:15
+#: app/gui/overlay/hud.ts:369:43 app/gui/overlay/hud.ts:546:48
+msgid "You"
+msgstr "你"
+
+#: app/i18n/characters.ts:31:19
+msgid "You beat me! I’m so glad we’re usually on the same side."
+msgstr "你赢了我！幸好咱们平时是一边的。"
+
+#: app/i18n/characters.ts:129:19
+msgid "You beat me. Excellent! Can we repeat the experiment at practice?"
+msgstr "你赢了我。太棒了！训练时能把这个实验再做一遍吗？"
+
+#: app/i18n/characters.ts:87:19
+msgid "You did it! Can I tell everyone I’m on your team now?"
+msgstr "你做到了！我现在可以告诉大家，我加入你的队伍了吗？"
+
+#: app/i18n/characters.ts:38:19
+msgid "You got me! Good thing I ride for your team."
+msgstr "输给你啦！还好我骑车是替咱们队跑的。"
+
+#: app/i18n/characters.ts:143:19
+msgid "You have my congratulations. And, as promised, a new teammate."
+msgstr "恭喜您。如约为您添一位新队友，正是在下。"
+
+msgid "You need %1 more coins to buy this ticket."
+msgstr "购买此券还差 %1 金币。"
+
+#: app/gui/application/MenuView.ts:1345:33
+msgid "Your café tab"
+msgstr "我的咖啡馆账本"
+
+#: app/gui/application/widgets.ts:334:27
+msgid "Your code phrase"
+msgstr "您的登录口令"
+
+#: app/gui/application/GamingProfileView.ts:330:7
+msgid "Your first completed game at Little Sparrow will appear here."
+msgstr "你在小麻雀咖啡馆完成的首场对局会显示在这里。"
+
+#: app/gui/kit/data.ts:207:9
+msgid "Your first completed session at Little Sparrow will appear here."
+msgstr "你在小麻雀咖啡馆完成的首场对局会显示在这里。"
+
+#: app/gui/application/MenuView.ts:1052:15
+msgid "Your table · %1"
+msgstr "你的牌桌 · %1"
+
+#: src/menu.rs
+msgid "Your team"
+msgstr "你的队伍"
+
+#: app/i18n/characters.ts:123:21
+msgid "You’ll find me by the quay. If you hear humming, you’re close."
+msgstr "来码头找我吧。听见有人哼歌，就是快到了。"
+
+#: app/i18n/characters.ts:142:20
+msgid "You’ve invited me to sit down. How delightful. How very unwise."
+msgstr "您竟然请我入座。真是体贴。也真是失策。"
+
+#: app/i18n/characters.ts:84:17
+msgid "Yui Asahina"
+msgstr "朝比奈结衣"
+
+#: app/i18n/characters.ts:85:20
+msgid ""
+"Yui was the first at Little Sparrow to notice how often newcomers turned the "
+"wooden sparrow towards the room, waited a minute, then turned it back and "
+"slipped away. Now she eats lunch by the door. As soon as the bird squeaks on "
+"its peg, she looks up. “Are you free? We need a fourth.”"
+msgstr ""
+"结衣是小麻雀里第一个留意到这件事的人。初次登门的客人常常把木麻雀转向店里，等"
+"上一会儿，又把它转回去，悄悄走了。如今结衣总在门边吃午饭。木麻雀底下的转轴才"
+"轻轻吱一声，她就抬起头来。“有空吗？我们正好三缺一。”"
+
+#: app/gui/audio/AudioControls.ts:210:7
+msgid "Zen mode"
+msgstr "禅模式"
+
+#: app/gui/overlay/components/waitPanel.ts:16:29
+msgid "man"
+msgstr "万子"
+
+#: app/gui/kit/data.ts:107:53
+msgid "maximum %1"
+msgstr "最高%1"
+
+#: app/gui/application/GamingProfileView.ts:261:9 app/gui/kit/data.ts:107:27
+msgid "maximum rank"
+msgstr "最高段位"
+
+#: app/gui/application/GamingProfileView.ts:262:9
+msgid "next rank at %1"
+msgstr "下一段位需%1"
+
+#: app/gui/overlay/components/waitPanel.ts:16:45
+msgid "pin"
+msgstr "筒子"
+
+#: app/gui/kit/data.ts:191:26
+msgid "session %1: place %2"
+msgstr "对局%1：第%2名"
+
+#: app/gui/overlay/components/waitPanel.ts:16:61
+msgid "sou"
+msgstr "索子"
+
+#: app/i18n/characters.ts:136:19
+msgid "‘Our team.’ I do like the sound of that. Would you say it once more?"
+msgstr "“我们队。”这话听着真悦耳。能请您再说一次吗？"
+
+#~ msgid "%1 / %2 gems · %3 left"
+#~ msgstr "宝石 %1 / %2 · 还需 %3"
+
+#~ msgid "%1 gold ticket"
+#~ msgid_plural "%1 gold tickets"
+#~ msgstr[0] "%1张金券"
+
+#~ msgid "%1 has joined your collection!"
+#~ msgstr "%1已加入你的收藏！"
+
+#~ msgid "%1 of %2 characters owned"
+#~ msgstr "已拥有%1 / %2名角色"
+
+#~ msgid "%1 silver ticket"
+#~ msgid_plural "%1 silver tickets"
+#~ msgstr[0] "%1张银券"
+
+#~ msgid "%1 · Gaming profile"
+#~ msgstr "%1 · 游戏档案"
+
+#~ msgid "+%1 gems"
+#~ msgstr "+%1宝石"
+
+#~ msgid ""
+#~ "A bicycle courier with an uncanny memory for side streets, Midori learned "
+#~ "mahjong during rainy afternoons at the dispatch office. She treats every "
+#~ "hand like a route through the city: stay flexible, watch the "
+#~ "intersections, and always leave another way home."
+#~ msgstr ""
+#~ "美鸟是一名自行车快递员，对小巷有着惊人的记忆力。她在下雨的午后于调度室学会"
+#~ "了麻将。每副手牌对她都像穿行城市的路线：灵活应变，留意路口，始终保留另一条"
+#~ "回家的路。"
+
+#~ msgid ""
+#~ "A knight of the Violet Watch, Seraphine once guarded a royal road that no "
+#~ "longer appears on any map. She now escorts wandering scholars through the "
+#~ "borderlands, carrying her old oath with her and seeking worthy rivals "
+#~ "whenever the company stops for the night."
+#~ msgstr ""
+#~ "紫罗兰守望的骑士塞拉菲娜曾守护一条如今已从地图上消失的王道。现在她护送游学"
+#~ "的学者穿越边境，铭记旧日誓言，并在每次夜间驻足时寻找值得一战的对手。"
+
+#~ msgid "A new character"
+#~ msgstr "新角色"
+
+#~ msgid ""
+#~ "A previous ticket request needs to be completed. Retry to recover its "
+#~ "result."
+#~ msgstr "上一次券请求尚未完成，请重试以获取结果。"
+
+#~ msgid ""
+#~ "Akane plays guitar in the theater pit. After years of teasing Seraphine "
+#~ "about a squeaky sleeve, she asks to learn the last costume change. If she "
+#~ "can get six fiddly hooks undone in the dark, her friend can finally go "
+#~ "out and take a bow."
+#~ msgstr ""
+#~ "茜在剧院的乐池里弹吉他。有件戏服一抬胳膊就吱吱响，她拿那截袖子打趣了塞拉菲"
+#~ "娜好多年，如今却主动要学帮演员换最后一套衣裳。只要她能摸黑解开那六个难对付"
+#~ "的搭钩，朋友总算就能走到台前谢幕了。"
+
+#~ msgid ""
+#~ "Akari and her little dragon fire the cups that Yui paints. The dragon "
+#~ "likes the warm kiln so much that Akari carries him home asleep in a "
+#~ "shovel. Eirlys keeps a patch of ice by their door for the days he wakes "
+#~ "up wanting to skate."
+#~ msgstr ""
+#~ "结衣绘过的杯子，由明里和她的小龙送进窑里烧制。小龙太喜欢暖烘烘的窑炉，明里"
+#~ "常常得用铲子托着熟睡的它回家。艾莉丝在他们门口留了块冰地，哪天小龙醒来想滑"
+#~ "冰，出门就能玩。"
+
+#~ msgid "All characters"
+#~ msgstr "全部角色"
+
+#~ msgid ""
+#~ "Aoi catalogs old maps in a seaside archive, restoring lost journeys one "
+#~ "faded line at a time. Her red glasses are usually balanced over a puzzle "
+#~ "book, but at the mahjong table she studies people as closely as patterns."
+#~ msgstr ""
+#~ "葵在海边档案馆编目旧地图，沿着褪色的线条一点点还原失落的旅程。她常戴着红框"
+#~ "眼镜阅读谜题书，而在麻将桌前，她观察人心和研究牌型同样细致。"
+
+#~ msgid "Astral seal"
+#~ msgstr "星辰封印"
+
+#~ msgid ""
+#~ "At Little Sparrow, Haruka writes your name beside your tea order and "
+#~ "signs your first saucer. Her goldfish mug barely fits on the shelf. When "
+#~ "Midori cycles up for lunch, Haruka serves soup in a bowl that takes both "
+#~ "hands. Her oldest friend finally sits down."
+#~ msgstr ""
+#~ "在小麻雀咖啡馆，遥把你的名字和你爱喝的茶一起记下，又在你的第一只茶碟上签了"
+#~ "名。她那只金鱼杯大得差点搁不进架子。每逢美鸟骑车来吃午饭，遥就用一只非得双"
+#~ "手捧住的大碗盛汤。这样，她的老朋友总算肯坐下了。"
+
+#~ msgid "Aurora veil"
+#~ msgstr "极光轻纱"
+
+#~ msgid "Back to login"
+#~ msgstr "返回登录"
+
+#~ msgid "Bamboo ivory"
+#~ msgstr "象牙竹影"
+
+#~ msgid ""
+#~ "Behind her red glasses, Aoi draws her corner of The Manyfold as its "
+#~ "people walk it. The coast road kept vanishing from her map until the "
+#~ "hotelier took her to see his sister. Now a small pencil note beside the "
+#~ "sea reads: Wednesdays."
+#~ msgstr ""
+#~ "葵推了推红框眼镜，顺着镇民走出来的路，把自己住的这一角千叠界画进地图。通往"
+#~ "海边的路老是从图上消失，直到开旅馆的正人带她去看望妹妹。如今海岸边多了一行"
+#~ "铅笔小字：星期三。"
+
+#~ msgid ""
+#~ "Behind her red glasses, Aoi draws the town as its people walk it. The "
+#~ "coast road kept vanishing from her map until the hotelier took her to see "
+#~ "his sister. Now a small pencil note beside the sea reads: Wednesdays."
+#~ msgstr ""
+#~ "葵推了推红框眼镜，把镇民每天走出来的路画进地图。通往海边的路老是从图上消"
+#~ "失，直到开旅馆的正人带她去看望妹妹。如今海岸边多了一行铅笔小字：星期三。"
+
+#~ msgid "Broadcast delay: %1:%2"
+#~ msgstr "直播延迟：%1:%2"
+
+#~ msgid "Celestial covenant"
+#~ msgstr "苍穹之约"
+
+#~ msgid "Celestial eclipse"
+#~ msgstr "天穹之蚀"
+
+#~ msgid "Challenge failed"
+#~ msgstr "挑战失败"
+
+#~ msgid "Character challenge"
+#~ msgstr "角色挑战"
+
+#~ msgid "Character collection"
+#~ msgstr "角色收藏"
+
+#~ msgid "Character history"
+#~ msgstr "角色故事"
+
+#~ msgid "Characters"
+#~ msgstr "角色"
+
+#~ msgid "Choose a unique username (up to 12 characters)"
+#~ msgstr "选择未被使用的用户名（最多12个字符）"
+
+#~ msgid "Clockwork orbit"
+#~ msgstr "机械轨道"
+
+#~ msgid "Close login form"
+#~ msgstr "关闭登录表单"
+
+#~ msgid "Close stickers"
+#~ msgstr "关闭贴纸"
+
+#~ msgid "Common lobby · %1 completed games · Four human players"
+#~ msgstr "公共大厅 · 已完成%1场 · 四名真人玩家"
+
+#~ msgid "Confirm"
+#~ msgstr "确认"
+
+#~ msgid "Congratulations!"
+#~ msgstr "恭喜！"
+
+#~ msgid "Contribute gems"
+#~ msgstr "投入宝石"
+
+#~ msgid "Copy code phrase"
+#~ msgstr "复制登录口令"
+
+#~ msgid "Crimson ink"
+#~ msgstr "绯红墨迹"
+
+#~ msgid "Crystal lotus"
+#~ msgstr "水晶莲花"
+
+#~ msgid "Customization"
+#~ msgstr "个性化"
+
+#~ msgid "Decline · +2 gems"
+#~ msgstr "放弃挑战 · +2宝石"
+
+#~ msgid "Disabled"
+#~ msgstr "禁用"
+
+#~ msgid "Done"
+#~ msgstr "完成"
+
+#~ msgid "Drag to explore the outfit. Press Escape to close."
+#~ msgstr "拖动以查看服装细节。按 Escape 键关闭。"
+
+#~ msgid ""
+#~ "Each ticket gives a %1% chance to challenge a character you do not own."
+#~ msgstr "每张票有%1%的概率挑战尚未拥有的角色。"
+
+#~ msgid ""
+#~ "Each ticket gives a %1% chance to receive a character you do not own."
+#~ msgstr "每张券有%1%的概率获得尚未拥有的角色。"
+
+#~ msgid ""
+#~ "Eirlys dances on the frozen canal. Her person across the water ties a "
+#~ "child's skate laces with the same double knot. On Thursdays Eirlys "
+#~ "teaches a little dragon to glide. He makes it three feet before his belly "
+#~ "warms the ice, a personal best."
+#~ msgstr ""
+#~ "艾莉丝在结冰的运河上跳舞。水那边，与她相系的那个人替孩子系好冰鞋的鞋带，打"
+#~ "的是同样的双结。每逢星期四，艾莉丝就教一条小龙滑冰。它已经能滑出近一米，肚"
+#~ "皮的热气才把冰面烘化，这可是它的新纪录。"
+
+#~ msgid "Email and password"
+#~ msgstr "邮箱和密码"
+
+#~ msgid "Emerald vortex"
+#~ msgstr "翡翠漩涡"
+
+#~ msgid "Enter"
+#~ msgstr "回车"
+
+#~ msgid ""
+#~ "Every draw uses one ticket. If no new character appears, you receive a "
+#~ "gem. Unlock an outfit for 20 gems on the characters page."
+#~ msgstr ""
+#~ "每次抽取消耗一张券。若未获得新角色，将获得一颗宝石。可在角色页面用20颗宝石"
+#~ "解锁服装。"
+
+#~ msgid ""
+#~ "Every draw uses one ticket. Win the character challenge to unlock them, "
+#~ "or decline for 2 gems. A lost challenge grants 5 gems. Other draws grant "
+#~ "1 gem."
+#~ msgstr ""
+#~ "每次抽取消耗一张票。赢得挑战即可解锁角色，也可拒绝挑战获得2颗宝石。挑战失"
+#~ "败获得5颗宝石，其他抽取结果获得1颗宝石。"
+
+#~ msgid "Forfeit challenge · +5 gems"
+#~ msgstr "认输 · +5宝石"
+
+#~ msgid "Fortune bloom"
+#~ msgstr "幸运绽放"
+
+#~ msgid ""
+#~ "Forty years at a hotel desk taught Masato how shoes sound when someone is "
+#~ "late or trying very hard to be quiet. Hina records his footsteps for the "
+#~ "theater. On Wednesdays he walks to the coast to see his sister, keeping a "
+#~ "road open for the whole town."
+#~ msgstr ""
+#~ "正人在旅馆前台守了四十年。光听鞋子落地的声音，他就知道来人是迟到了，还是正"
+#~ "拼命放轻脚步。雏把他的脚步声录下来给剧院用。每逢星期三，他就步行到海边探望"
+#~ "妹妹，那条路也因此一直对全镇的人敞开。"
+
+#~ msgid ""
+#~ "From under her captain's cap, Natsumi watches the lights on the inland "
+#~ "sea. A window in another world stays perfectly still when her ferry goes "
+#~ "by. She once took Eirlys out after dark to look. They spent the crossing "
+#~ "waving, just in case."
+#~ msgstr ""
+#~ "夏美从船长帽的帽檐下望着内海的灯火。渡船驶过，水面上的倒影随波晃动；若是另"
+#~ "一个世界的窗子，光就纹丝不动。她曾趁天黑带艾莉丝去看。也许真有人在窗边呢，"
+#~ "两人就一路挥着手。"
+
+#~ msgid "Frost crown"
+#~ msgstr "寒霜之冠"
+
+#~ msgid "Gems to contribute"
+#~ msgstr "投入的宝石数量"
+
+#~ msgid "Gems: %1"
+#~ msgstr "宝石：%1"
+
+#~ msgid ""
+#~ "Genshu carries a folding fan and the village school's teaching tiles. Ask "
+#~ "him how to count pairs and he will tell you about the six children who "
+#~ "took each other's hands. He still gives them full marks. These days the "
+#~ "children take turns carrying his heavy box."
+#~ msgstr ""
+#~ "玄舟随身带着一把折扇，还有村塾里教算术用的一盒麻将牌。问他怎么数对子，他就"
+#~ "会讲起六个孩子两两牵起手来的那一课。他至今仍觉得这道题该给满分。如今孩子们"
+#~ "轮流帮他提那只沉甸甸的盒子。"
+
+#~ msgid "Give a gem"
+#~ msgstr "赠送一颗宝石"
+
+#~ msgid "Give gems"
+#~ msgstr "赠送宝石"
+
+#~ msgid "Go to characters"
+#~ msgstr "前往角色列表"
+
+#~ msgid "Gold ticket added. You can use it whenever you like."
+#~ msgstr "已获得金券，可随时使用。"
+
+#~ msgid "Golden fireworks"
+#~ msgstr "黄金烟花"
+
+#~ msgid "Golden supernova"
+#~ msgstr "黄金超新星"
+
+#~ msgid "Gravity well"
+#~ msgstr "引力井"
+
+#~ msgid "Harmonic prelude"
+#~ msgstr "和声前奏"
+
+#~ msgid ""
+#~ "Haruka rebuilt her academy's forgotten mahjong club with a borrowed table "
+#~ "and a notebook full of practice hands. A careful planner behind her "
+#~ "immaculate blazer, she now travels between clubs to find opponents who "
+#~ "can surprise her."
+#~ msgstr ""
+#~ "遥凭借借来的牌桌和一本写满练习牌谱的笔记，重建了学院被遗忘的麻将社。整洁的"
+#~ "制服外套下是一位缜密的策划者。如今她穿梭于各个俱乐部，寻找能让自己惊喜的对"
+#~ "手。"
+
+#~ msgid ""
+#~ "Hina makes sound effects for the theater. Her headphones once caught a "
+#~ "midnight guest sneaking a dog upstairs. That was Masato, alone with a "
+#~ "tray of loose floorboards. She has brought him supper on rehearsal nights "
+#~ "ever since."
+#~ msgstr ""
+#~ "雏给剧院做音效。有一回，耳机里传来深夜的动静，像是有位客人偷偷带狗上楼。原"
+#~ "来只有正人一个人，面前摆着一盘松动的旧地板。打那以后，每到排练的晚上，她都"
+#~ "会给他带一份晚饭。"
+
+#~ msgid ""
+#~ "Hiyori can hear plums drop on the bathhouse roof from her favorite seat "
+#~ "at Little Sparrow. The first ripe one always goes to the gardener whose "
+#~ "hands she dreams of across the worlds. The rest make a very sticky "
+#~ "afternoon for whoever lends her a ladder."
+#~ msgstr ""
+#~ "日和坐在小麻雀咖啡馆的老位子上，就能听见梅子落在澡堂屋顶的声音。头一颗熟梅"
+#~ "总要留给远方世界的园丁，那双侍弄花木的手常出现在她的梦里。至于剩下的梅子，"
+#~ "谁肯借她梯子，谁就得陪她忙上一下午，弄得两手黏糊糊。"
+
+#~ msgid "Honba"
+#~ msgstr "本场"
+
+#~ msgid "I saved my code phrase. Continue"
+#~ msgstr "已保存登录口令。继续"
+
+#~ msgid "Jade geometry"
+#~ msgstr "翡翠几何"
+
+#~ msgid "Jade prism"
+#~ msgstr "翡翠棱镜"
+
+#~ msgid "Just take me to the game"
+#~ msgstr "直接开始游戏"
+
+#~ msgid "Keep your code phrase"
+#~ msgstr "请保存登录口令"
+
+#~ msgid ""
+#~ "Koharu keeps a little tea house where the mountain road disappears into "
+#~ "mist. Travelers come for warm tea and stay for her playful games; only "
+#~ "the most observant notice that her cat ears twitch whenever she spots an "
+#~ "interesting discard."
+#~ msgstr ""
+#~ "小春在山路没入雾气的地方经营一间小茶屋。旅人们为热茶而来，却为她有趣的牌局"
+#~ "驻足。只有最细心的人才会发现，每当她看到有意思的弃牌，猫耳就会轻轻颤动。"
+
+#~ msgid ""
+#~ "Liora lights the ferry steps with a glow cupped in her palm. Across the "
+#~ "water, her person sets a lamp in a sickroom window. Both like to read on "
+#~ "night duty. This month the ferryman has caught her three times trying to "
+#~ "finish the same chapter."
+#~ msgstr ""
+#~ "莉奥拉拢起掌心的一团光，照亮渡口的台阶。水的另一头，与她相系的那个人正把灯"
+#~ "搁在病房的窗边。两人都爱在值夜班时读几页书。这个月，摆渡人已经三次撞见莉奥"
+#~ "拉想把同一章看完了。"
+
+#~ msgid "Load more"
+#~ msgstr "加载更多"
+
+#~ msgid "Log in with code phrase"
+#~ msgstr "使用口令登录"
+
+#~ msgid "Log in with email"
+#~ msgstr "邮箱登录"
+
+#~ msgid "Logging in…"
+#~ msgstr "正在登录…"
+
+#~ msgid "Mahjong café interface"
+#~ msgstr "麻将咖啡馆界面"
+
+#~ msgid ""
+#~ "Masato spent decades playing piano in a grand hotel, listening to the "
+#~ "ambitions and disappointments of its passing guests. Now retired, he "
+#~ "brings the same unhurried courtesy to mahjong, along with a walking cane "
+#~ "and an inexhaustible collection of improbable travel stories."
+#~ msgstr ""
+#~ "正人数十年间在豪华酒店弹奏钢琴，倾听过往宾客的抱负与失落。退休后，他带着同"
+#~ "样从容的礼貌来到麻将桌前，随身还有一根手杖，以及讲不完的离奇旅行故事。"
+
+#~ msgid "Meteor trail"
+#~ msgstr "流星轨迹"
+
+#~ msgid "Midnight gold"
+#~ msgstr "午夜金缮"
+
+#~ msgid ""
+#~ "Midori signed your other saucer before setting off on her bicycle. Years "
+#~ "of taking supper to the theater wore a shortcut into the Near Shore. She "
+#~ "still takes the long way back when Haruka closes early and comes along on "
+#~ "foot."
+#~ msgstr ""
+#~ "美鸟在你的另一只茶碟上签过名，便骑车出门了。这些年她天天往剧院送晚饭，竟在"
+#~ "近岸走出了一条捷径。不过碰上遥提早打烊、陪她步行回家，她还是喜欢绕远路。"
+
+#~ msgid "Moonlit tide"
+#~ msgstr "月光潮汐"
+
+#~ msgid ""
+#~ "Natsumi grew up helping at her family's harbor cafe, where sailors taught "
+#~ "her mahjong while waiting for the tide. She dreams of captaining a "
+#~ "coastal ferry, and keeps a captain's cap as a promise to herself to see "
+#~ "every port on the map."
+#~ msgstr ""
+#~ "夏美从小在家里的港口咖啡馆帮忙，等潮水的水手们教会了她麻将。她梦想驾驶沿海"
+#~ "渡轮，并珍藏一顶船长帽，提醒自己终有一天要看遍地图上的每一个港口。"
+
+#~ msgid "New character!"
+#~ msgstr "新角色！"
+
+#~ msgid "No new character"
+#~ msgstr "未获得新角色"
+
+#~ msgid "No new character in this earlier draw."
+#~ msgstr "此前这次抽取未获得新角色。"
+
+#~ msgid "Ocean waves"
+#~ msgstr "青海波纹"
+
+#~ msgid "Open login form"
+#~ msgstr "打开登录表单"
+
+#~ msgid "Other players see your selected riichi stick."
+#~ msgstr "其他玩家可以看到您选择的立直棒。"
+
+#~ msgid "Other players see your selected stick and declaration effects."
+#~ msgstr "其他玩家也会看到你选择的立直棒和宣言特效。"
+
+#~ msgid ""
+#~ "Outscore %1 in an East-only session against them and two Eidolons. No "
+#~ "coins or RP are awarded."
+#~ msgstr ""
+#~ "与%1和两个Eidolon进行东风战，获得比该角色更高的分数。此对局不奖励金币或"
+#~ "RP。"
+
+#~ msgid "Owned characters"
+#~ msgstr "已拥有角色"
+
+#~ msgid "Paste passphrase"
+#~ msgstr "粘贴口令"
+
+#~ msgid "Phoenix wings"
+#~ msgstr "凤凰之翼"
+
+#~ msgid "Play again"
+#~ msgstr "再次播放"
+
+#~ msgid "Play anonymously"
+#~ msgstr "匿名游玩"
+
+#~ msgid "Prismatic break"
+#~ msgstr "棱镜碎裂"
+
+#~ msgid "Ready check · %1s remaining"
+#~ msgstr "准备确认 · 剩余%1秒"
+
+#~ msgid "Ready in %1s"
+#~ msgstr "%1秒后自动准备"
+
+#~ msgid ""
+#~ "Reconnect within 10 minutes after a disconnect. Leaving or timing out "
+#~ "counts as failure and grants 5 gems."
+#~ msgstr "断线后请在10分钟内重新连接。退出或超时视为失败，可获得5颗宝石。"
+
+#~ msgid "Recover ticket request"
+#~ msgstr "恢复券请求"
+
+#~ msgid "Refresh"
+#~ msgstr "刷新"
+
+#~ msgid "Registering…"
+#~ msgstr "正在注册…"
+
+#~ msgid ""
+#~ "Reika tends the theater's puppets. She wears black lace so the audience "
+#~ "can follow a white paper moth across a dark stage. Back at Little Sparrow "
+#~ "a child once asked for the moth's autograph. Reika spent the evening "
+#~ "carving a stamp small enough for its foot."
+#~ msgstr ""
+#~ "丽华照料着剧院里的木偶。她穿一身黑蕾丝，好让观众在暗下来的舞台上一眼看清那"
+#~ "只白纸飞蛾。有个孩子追到小麻雀咖啡馆，请飞蛾签名。丽华花了一晚上刻出一枚小"
+#~ "印章，刚好能按在飞蛾的脚上。"
+
+#~ msgid "Reload characters"
+#~ msgstr "重新加载角色"
+
+#~ msgid ""
+#~ "Ren repairs radios above the last tram stop. His person is learning the "
+#~ "piano somewhere across the worlds. One rainy night he hears her finally "
+#~ "land a chord she has missed for weeks. Everyone at Little Sparrow hears "
+#~ "him cheer from three streets away."
+#~ msgstr ""
+#~ "莲在电车终点站楼上修收音机。远方某个世界里，与他相系的那个人正在学钢琴。一"
+#~ "个雨夜，他听见她终于弹对了练了几个星期的那个和弦。小麻雀咖啡馆离他足有三条"
+#~ "街，大家还是听到了他的欢呼。"
+
+#~ msgid "Replay link copied"
+#~ msgstr "回放链接已复制"
+
+#~ msgid "Replay saving…"
+#~ msgstr "正在保存回放…"
+
+#~ msgid "Retry contribution"
+#~ msgstr "重试投入"
+
+#~ msgid "Riichi effects"
+#~ msgstr "立直特效"
+
+#~ msgid "Riichi pool"
+#~ msgstr "立直供托"
+
+#~ msgid "Sakura silk"
+#~ msgstr "樱花绸缎"
+
+#~ msgid ""
+#~ "Save this code phrase somewhere safe. It is your login and will never be "
+#~ "shown again."
+#~ msgstr ""
+#~ "请将此登录口令保存在安全的地方。它是您的登录凭据，之后不会再次显示。"
+
+#~ msgid "Seating ready · Confirm you are ready to play"
+#~ msgstr "座次已就绪 · 请确认准备对局"
+
+#~ msgid "Select a message to read it."
+#~ msgstr "选择一条消息以阅读。"
+
+#~ msgid ""
+#~ "Select several backgrounds to shuffle every 10 seconds while loading. "
+#~ "With none selected, the café is shown."
+#~ msgstr "选择多个背景后，加载时将每10秒随机切换。未选择时显示咖啡馆。"
+
+#~ msgid ""
+#~ "Seraphine keeps a thimble under one purple gauntlet. Her person sews "
+#~ "costumes in another world, and either can thread a needle in poor light. "
+#~ "When the awning at Little Sparrow tore in the rain, Seraphine had a "
+#~ "needle handy and just one scrap of gold brocade."
+#~ msgstr ""
+#~ "塞拉菲娜的紫色护手里藏着一枚顶针。与她相系的那个人在另一个世界缝戏服，两人"
+#~ "都能在昏暗的光线下穿好针。小麻雀咖啡馆的雨篷被风雨扯破那天，塞拉菲娜手边刚"
+#~ "好有针，身上却只找得到一块金色织锦。"
+
+#~ msgid "Session in progress"
+#~ msgstr "对局进行中"
+
+#~ msgid "Shift"
+#~ msgstr "切换大小写"
+
+#~ msgid ""
+#~ "Shizuka has cared for an old theater's dolls and lace costumes for more "
+#~ "generations than she cares to count. Her mahjong guests arrive after "
+#~ "sunset, welcomed with dry wit and the occasional glimpse of a fang. Ask "
+#~ "about the covered mirrors, and she will smile and suggest another round."
+#~ msgstr ""
+#~ "静香照料旧剧院的玩偶与蕾丝戏服已有不愿细数的许多代。麻将客人总在日落后到"
+#~ "来，迎接他们的是冷幽默与偶尔闪现的尖牙。若问起蒙住的镜子，她只会微笑着提议"
+#~ "再打一局。"
+
+#~ msgid ""
+#~ "Shizune rings the little bell above the bathhouse when the evening steam "
+#~ "is ready. Sometimes another bell answers from her person's bicycle in a "
+#~ "distant city. She can tell when it needs oiling. Getting an oilcan across "
+#~ "the water is another matter."
+#~ msgstr ""
+#~ "傍晚澡堂里热气蒸腾，静音就摇响檐下的小铃。有时，遥远的城市里，与她相系的那"
+#~ "个人骑着自行车，车铃一响，这边就听见了。静音连铃铛什么时候该上油都听得出。"
+#~ "可怎么把油壶送到水那边，她还没想好。"
+
+#~ msgid "Sign up"
+#~ msgstr "注册"
+
+#~ msgid "Silver ticket added. You can use it whenever you like."
+#~ msgstr "已获得银券，可随时使用。"
+
+#~ msgid "Space"
+#~ msgstr "空格"
+
+#~ msgid "Spend %1 gems"
+#~ msgstr "花费 %1 颗宝石"
+
+#~ msgid "Spent gems cannot be refunded or moved to another character."
+#~ msgstr "已花费的宝石无法退还或转移给其他角色。"
+
+#~ msgid "Starfall ripple"
+#~ msgstr "星落涟漪"
+
+#~ msgid "Table surface"
+#~ msgstr "桌面材质"
+
+#~ msgid "Table surfaces change only your view of the table."
+#~ msgstr "桌面仅改变您看到的牌桌外观。"
+
+#~ msgid ""
+#~ "Takumi can lay a table on a moving tram without rattling a spoon. His "
+#~ "person waits tables on a sleeper train. At Little Sparrow he is learning "
+#~ "to leave his own place set and sit down while the tea is hot. Masato "
+#~ "saves him the chair by the ducks."
+#~ msgstr ""
+#~ "匠能在行驶的电车上摆好一桌餐具，连勺子都不会响一声。与他相系的那个人在卧铺"
+#~ "列车上做餐车服务员。在小麻雀咖啡馆，匠正在学着也给自己留副餐具，趁茶还热就"
+#~ "坐下。正人总把能看见鸭子的座位留给他。"
+
+#~ msgid "The challenge ended without an unlock. You received 5 gems."
+#~ msgstr "挑战结束，未解锁角色。您获得了5颗宝石。"
+
+#~ msgid "Thunder seal"
+#~ msgstr "雷霆之印"
+
+#~ msgid "Thunder wreath"
+#~ msgstr "雷霆花环"
+
+#~ msgid "Ticket result"
+#~ msgstr "券抽取结果"
+
+#~ msgid "Ticket reward"
+#~ msgstr "券奖励"
+
+#~ msgid "Tile backs change only your view of the table."
+#~ msgstr "牌背只改变你自己看到的牌桌。"
+
+#~ msgid ""
+#~ "Tsukiyo tends the Moon Gate, a shrine whose bells can be heard only after "
+#~ "midnight. When the road between the spirit world and the town grows "
+#~ "quiet, she visits human tables, trading old riddles for stories of the "
+#~ "changing world."
+#~ msgstr ""
+#~ "月夜守护着月之门，一座只有午夜后才能听见钟声的神社。当灵界与城镇之间的道路"
+#~ "归于宁静，她便来到人类的牌桌，用古老谜语交换不断变化的世界的故事。"
+
+#~ msgid "Unable to complete the ticket request. Retry to recover its result."
+#~ msgstr "无法完成券请求，请重试以获取结果。"
+
+#~ msgid "Unable to confirm the gem contribution. Retry to recover its result."
+#~ msgstr "无法确认宝石投入结果。请重试以恢复结果。"
+
+#~ msgid "Unable to copy replay link"
+#~ msgstr "无法复制回放链接"
+
+#~ msgid "Unable to load characters. Please try again."
+#~ msgstr "无法加载角色，请重试。"
+
+#~ msgid "Unable to select this character. Please try again."
+#~ msgstr "无法选择角色，请重试。"
+
+#~ msgid "Unlock outfit · %1 gems"
+#~ msgstr "解锁服装 · %1宝石"
+
+#~ msgid "Use"
+#~ msgstr "使用"
+
+#~ msgid "Use gold ticket"
+#~ msgstr "使用金券"
+
+#~ msgid "Use silver ticket"
+#~ msgstr "使用银券"
+
+#~ msgid "View new character"
+#~ msgstr "查看新角色"
+
+#~ msgid "Waiting for the next seating"
+#~ msgstr "等待下一次座次安排"
+
+#~ msgid ""
+#~ "Welcome to the Near Shore, a town between worlds. The familiars at Little "
+#~ "Sparrow play mahjong for people on the other side."
+#~ msgstr "欢迎来到世界之间的小镇近岸。小麻雀咖啡馆的使魔替彼岸的人打麻将。"
+
+#~ msgid "Win effects"
+#~ msgstr "和牌特效"
+
+#~ msgid "You declined the challenge and received 2 gems."
+#~ msgstr "您拒绝了挑战并获得了2颗宝石。"
+
+#~ msgid "You have no event lobbies."
+#~ msgstr "你没有赛事大厅。"
+
+#~ msgid "You received a gem!"
+#~ msgstr "你获得了一颗宝石！"
+
+#~ msgid "You received a gem! Collect 20 gems to unlock a new outfit."
+#~ msgstr "你获得了一颗宝石！集齐20颗可解锁新服装。"
+
+#~ msgid "You received gems!"
+#~ msgstr "您获得了宝石！"
+
+#~ msgid "Your character collection is complete. Each ticket now gives a gem."
+#~ msgstr "你的角色收藏已集齐，现在每张券都会获得宝石。"
+
+#~ msgid "Your common-lobby account"
+#~ msgstr "你的公共大厅账号"
+
+#~ msgid "Your first completed common-lobby game will appear here."
+#~ msgstr "你在公共大厅完成的首场对局将显示在这里。"
+
+#~ msgid "Your first completed common-lobby session will appear here."
+#~ msgstr "你在公共大厅完成的首场对局将显示在这里。"
+
+#~ msgid ""
+#~ "Yui paints the saucers at Little Sparrow. She practices her tiniest "
+#~ "brushstrokes underneath the counter, where the cats now stretch from end "
+#~ "to end. Someone has been adding a fish ahead of each one. The hotelier "
+#~ "arrives for tea with blue paint on his cuff."
+#~ msgstr ""
+#~ "结衣给小麻雀咖啡馆的茶碟绘花。她在柜台底下练最细的笔触，如今小猫已经从柜台"
+#~ "这头排到了那头。最近，每只猫面前都多了一条鱼。旅馆老板照常来喝茶，袖口上沾"
+#~ "着蓝颜料。"
+
+#~ msgid "+%1 wishing crystals"
+#~ msgstr "+%1颗心愿结晶"
+
+#~ msgid "A new acquaintance challenges you!"
+#~ msgstr "新朋友向你发起挑战！"
+
+#~ msgid ""
+#~ "After a disconnect, you have 10 minutes to return. Leaving or timing out "
+#~ "forfeits the game and grants 5 wishing crystals."
+#~ msgstr "断线后可在10分钟内返回。主动退出或超时均视为弃权，可得5颗心愿结晶。"
+
+#~ msgid "Challenge lost"
+#~ msgstr "挑战落败"
+
+#~ msgid "Decline · +2 crystals"
+#~ msgstr "婉拒 · +2颗结晶"
+
+#~ msgid "Maybe next time. You received 5 wishing crystals."
+#~ msgstr "下次再约吧。你获得了 5 枚心愿结晶。"
+
+#~ msgid ""
+#~ "Outscore %1 in an East-only match with two Eidolons to recruit them. No "
+#~ "coins or RP are awarded."
+#~ msgstr ""
+#~ "与两台 Eidolon 机器人同打东风战，得分超过%1，便能邀请对方入队。本场没有金币"
+#~ "或 RP 奖励。"
+
+#~ msgid "Welcome to the team!"
+#~ msgstr "欢迎入队！"
+
+#~ msgid "You declined the match and received 2 wishing crystals."
+#~ msgstr "你拒绝了对局，获得了 2 枚心愿结晶。"
+
+#~ msgid "Your score: %1 · Opponent: %2"
+#~ msgstr "您的分数：%1 · 对手：%2"
+
+#~ msgid ""
+#~ "Everyone has joined your team. Each ticket you use now turns into 2 wishing "
+#~ "crystals."
+#~ msgstr "所有人都已加入队伍。现在每使用一张幸运券，就会变成 2 枚心愿结晶。"
+
+#~ msgid ""
+#~ "Fold this lucky ticket into a sparrow. It has a %1% chance of bringing a new "
+#~ "acquaintance to your table."
+#~ msgstr "把幸运券折成小麻雀，它有 %1% 的机会带一位新朋友来到你的牌桌。"
+
+#~ msgid ""
+#~ "Win their challenge and they join your team. Earn 1 wishing crystal for no "
+#~ "reply, 2 for declining or 5 for a loss or tie."
+#~ msgstr ""
+#~ "赢下对方的挑战，对方就会加入你的队伍。无人回应可得 1 枚心愿结晶，拒绝挑战得 "
+#~ "2 枚，落败或平局得 5 枚。"
+
+#~ msgid "Send invitation"
+#~ msgstr "发出邀请"
+
+#~ msgid "Your gold lucky ticket is ready."
+#~ msgstr "金色幸运券已备好。"
+
+#~ msgid "Your silver lucky ticket is ready."
+#~ msgstr "银色幸运券已备好。"
+
+#~ msgid ""
+#~ "Your sparrow brought back a wishing crystal. Give a teammate 20 to unlock an "
+#~ "outfit."
+#~ msgstr "小麻雀带回一枚心愿结晶。送给队友 20 枚即可解锁服装。"
+
+#~ msgid "Your ticket turned into 2 wishing crystals."
+#~ msgstr "你的幸运券变成了 2 枚心愿结晶。"
+
+#: app/gui/application/MenuModel.ts
+msgid "Your balance was refilled. You can refill your coins only once a day and only if your balance reaches zero"
+msgstr "余额已补充。每天只能补充一次金币，而且只有余额为零时才能补充"
+
+#: app/gui/application/MenuModel.ts
+msgid "You have already used your free refill today. Come back tomorrow or try getting coins by playing!"
+msgstr "你今天已经使用过免费补充了。明天再来，或者试着通过对局赚取金币吧！"
+
+#: src/menu.rs
+msgid "New acquaintance!"
+msgstr "新朋友！"
+
+#~ msgid "Give a crystal"
+#~ msgstr "赠送一颗结晶"
+
+#: src/menu.rs
+msgid "Offer a present"
+msgstr "送上礼物"
+
+#: src/ui.rs
+msgid "Sounds & music"
+msgstr "声音与音乐"
+
+#: src/ui.rs
+msgid "Skip & tsumogiri"
+msgstr "跳过与摸切"
+
+#: src/ui.rs
+msgid "Other"
+msgstr "其他"
+
+#: app/i18n/matchmaking.ts:21
+msgid "Matchmaking in progress"
+msgstr "正在匹配"
+
+#: app/i18n/matchmaking.ts:22
+msgid "Matchmaking will be cancelled if you leave the lobby, do you want to continue?"
+msgstr "离开大厅将取消匹配，是否继续？"
+
+#: app/i18n/matchmaking.ts:23
+msgid "Stay in lobby"
+msgstr "留在大厅"
+
+#: app/i18n/matchmaking.ts:24
+msgid "Leave lobby"
+msgstr "离开大厅"
+
+#: app/pwaInstall.ts
+msgid "Install application"
+msgstr "安装应用"
+
+#: app/pwaInstall.ts
+msgid "Open your browser’s Share or main menu, then choose “Add to Home Screen” or “Install app”."
+msgstr "打开浏览器的分享菜单或主菜单，然后选择“添加到主屏幕”或“安装应用”。"

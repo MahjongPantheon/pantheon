@@ -1,0 +1,3 @@
+AVIF compression settings used:
+
+avifenc -j 2 -d 10 -y 422 --min 24 --max 24 --minalpha 24 --maxalpha 24 [file] -o [output.avif]

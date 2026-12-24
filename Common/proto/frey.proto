@@ -19,9 +19,20 @@ package common;
 import "proto/atoms.proto";
 
 service Frey {
+  // Skadi system notifications. Every operation requires player credentials;
+  // sending and sent history additionally require a superadmin.
+  rpc GetOnlineMessages(OnlineMessagesPayload) returns (OnlineMessagesResponse);
+  rpc GetOnlineUnreadCount(OnlineAccountPayload) returns (OnlineUnreadCount);
+  rpc OpenOnlineMessage(OnlineMessageRequest) returns (OnlineMessage);
+  rpc ClaimOnlineMessage(OnlineMessageRequest) returns (OnlineMessage);
+  rpc SendOnlineMessage(SendOnlineMessagePayload) returns (OnlineMessage);
+  rpc GetSentOnlineMessages(OnlineMessagesPayload)
+      returns (OnlineMessagesResponse);
   rpc GetOnlineRatings(GetOnlineRatingsPayload) returns (GetOnlineRatingsResponse);
   // Authenticated player's persistent common-lobby account.
   rpc GetOnlineAccount(OnlineAccountPayload) returns (OnlineAccount);
+  // Self-only and idempotent; recorded after the final welcome message closes.
+  rpc CompleteOnlineWelcome(OnlineAccountPayload) returns (GenericSuccessResponse);
   rpc RefillOnlineCoins(OnlineAccountPayload) returns (OnlineAccount);
   rpc GetOnlineShop(OnlineAccountPayload) returns (OnlineShopCollection);
   rpc BuyOnlineShopItem(BuyOnlineShopItemPayload) returns (OnlineShopCollection);
@@ -47,6 +58,8 @@ service Frey {
   rpc RecordOnlineSession(RecordOnlineSessionPayload) returns (RecordOnlineSessionResponse);
   // Internal migration freezes the old rating before Mimir starts writing it.
   rpc ClaimGamingAccounts(GamingAccountsClaimPayload) returns (GamingAccountsClaimResponse);
+  // Internal only; Mimir verifies the achievement was unlocked by this player.
+  rpc CreditGamingAchievement(CreditGamingAchievementPayload) returns (CreditGamingAchievementResponse);
   rpc RecordGamingCoins(RecordOnlineSessionPayload) returns (RecordOnlineSessionResponse);
   rpc RequestRegistration(AuthRequestRegistrationPayload) returns (AuthRequestRegistrationResponse);
   rpc ApproveRegistration(AuthApproveRegistrationPayload) returns (AuthApproveRegistrationResponse);
@@ -57,6 +70,8 @@ service Frey {
   rpc ApproveAccountUpgrade(AuthApproveRegistrationPayload) returns (AuthApproveRegistrationResponse);
   rpc QuickAuthorize(AuthQuickAuthorizePayload) returns (AuthQuickAuthorizeResponse);
   rpc Me(AuthMePayload) returns (AuthMeResponse);
+  // Self-only; requires a confirmed email account and changes only its online name.
+  rpc UpdateOnlineNickname(UpdateOnlineNicknamePayload) returns (GenericSuccessResponse);
   rpc DepersonalizeAccount(DepersonalizePayload) returns (GenericSuccessResponse);
   rpc ChangePassword(AuthChangePasswordPayload) returns (AuthChangePasswordResponse);
   rpc RequestResetPassword(AuthRequestResetPasswordPayload) returns (AuthRequestResetPasswordResponse);
@@ -108,6 +123,7 @@ message OnlineRating {
 message GetOnlineRatingsPayload { repeated int32 person_ids = 1; }
 message GetOnlineRatingsResponse { repeated OnlineRating ratings = 1; }
 
+message UpdateOnlineNicknamePayload { string nickname = 1; }
 message OnlineAccountPayload {}
 message OnlineAccount {
   OnlineRating rating = 1;
@@ -117,6 +133,7 @@ message OnlineAccount {
   bool can_refill_coins = 4;
   int32 silver_tickets = 5;
   int32 gold_tickets = 6;
+  bool welcome_completed = 7;
 }
 
 enum OnlineTicketType {
@@ -125,10 +142,10 @@ enum OnlineTicketType {
 }
 
 message OnlineCharacter {
-  // Stable asset identity; display names and histories are server-owned content.
+  // Skadi resolves the display name and story from this stable asset ID.
   string id = 1;
-  string name = 2;
-  string history = 3;
+  reserved 2, 3;
+  reserved "name", "history";
 }
 message OnlineTicketOffer {
   OnlineTicketType type = 1;
@@ -162,7 +179,8 @@ message OnlineCharacterChallenge {
   int32 player_score = 5;
   int32 target_score = 6;
   int32 awarded_gems = 7;
-  string character_name = 8;
+  reserved 8;
+  reserved "character_name";
 }
 message OnlineCharacterChallengeRequest { string challenge_id = 1; }
 message StartOnlineCharacterChallengePayload {
@@ -242,6 +260,14 @@ message RecordOnlineSessionPayload {
 message GamingAccountsClaimPayload {
   repeated int32 person_ids = 1;
   optional string match_id = 2;
+}
+message CreditGamingAchievementPayload {
+  int32 person_id = 1;
+  string achievement_id = 2;
+}
+message CreditGamingAchievementResponse {
+  OnlineAccount account = 1;
+  string claimed_at = 2;
 }
 message GamingAccountsClaimResponse {
   repeated OnlineRating ratings = 1;
@@ -535,4 +561,49 @@ message BuyOnlineShopItemPayload { string item_id = 1; }
 message SelectOnlineShopItemsPayload {
   string kind = 1;
   repeated string item_ids = 2;
+}
+
+message OnlineMessageResources {
+  uint32 coins = 1;
+  uint32 gems = 2;
+  uint32 silver_tickets = 3;
+  uint32 gold_tickets = 4;
+}
+message OnlineMessage {
+  int32 id = 1;
+  string subject = 2;
+  // Restricted Markdown: **bold**, *italic*, __underline__.
+  // Images use ![alt](https://image) on a separate line.
+  string body = 3;
+  string sent_at = 4;
+  OnlineMessageResources resources = 5;
+  bool read = 6;
+  bool claimed = 7;
+  uint32 recipient_count = 8;
+  string preview = 9;
+  // ISO 8601 timestamp, empty for messages that never expire.
+  string expires_at = 10;
+}
+message OnlineMessageRequest {
+  int32 message_id = 1;
+}
+message OnlineMessagesPayload {
+  // Exclusive descending ID cursor; zero starts at the newest message.
+  int32 before_id = 1;
+}
+message OnlineMessagesResponse {
+  repeated OnlineMessage messages = 1;
+  int32 next_before_id = 2;
+}
+message OnlineUnreadCount {
+  uint32 count = 1;
+}
+message SendOnlineMessagePayload {
+  // Reuse for retries: a successful send cannot create a second broadcast.
+  string request_id = 1;
+  string subject = 2;
+  string body = 3;
+  OnlineMessageResources resources = 4;
+  // 0 for no expiration, otherwise 1, 3, 7, 15 or 30 periods of 24 hours.
+  uint32 expires_in_days = 5;
 }

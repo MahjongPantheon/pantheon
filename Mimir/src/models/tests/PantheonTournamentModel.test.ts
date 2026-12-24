@@ -1,4 +1,24 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import { vi } from 'vitest';
+import type { IncomingMessage } from 'node:http';
+import { tournamentChanges } from '../../middleware/tournamentChanges.js';
+import { TournamentChanges } from '../../services/TournamentChanges.js';
 import { PlatformType, SessionStatus } from 'tsclients/proto/atoms.pb.js';
 import { prepareTestEntities } from '../../tests/eventFixtures.js';
 import { makePlayer } from '../../tests/playerFixtures.js';
@@ -7,6 +27,7 @@ import { PantheonTournamentModel } from '../PantheonTournamentModel.js';
 import { PlayerModel } from '../PlayerModel.js';
 import { SessionModel } from '../SessionModel.js';
 import { SessionEntity } from '../../entities/Session.entity.js';
+import { EventEntity } from '../../entities/Event.entity.js';
 import { EventRegisteredPlayersEntity } from '../../entities/EventRegisteredPlayers.entity.js';
 import { PantheonTournamentEntity } from '../../entities/PantheonTournament.entity.js';
 import { BOT_REPLACEMENT_ID, tournamentGraceMs } from '../../../../Common/pantheonTournament.js';
@@ -367,6 +388,87 @@ it('fills only missing roster seats with reusable bot identities, and preserves 
       (await repo.em.findOneOrFail(EventRegisteredPlayersEntity, { event: event.id, playerId: 1 }))
         .replacementId
     ).toBeNull();
+  } finally {
+    await repo.destroy();
+  }
+});
+
+it('notifies after committed mutations, excludes rollback and lease/progress-only updates', async () => {
+  const { repo, event, model, player, advance } = await fixture();
+  const enabled = vi.spyOn(repo.config, 'pantheonAddonEnabled', 'get').mockReturnValue(true);
+  const notify = vi.spyOn(TournamentChanges.prototype, 'notify').mockResolvedValue();
+  let finishCallback!: () => void;
+  notify.mockImplementationOnce(
+    () =>
+      new Promise<void>((resolve) => {
+        finishCallback = resolve;
+      })
+  );
+  const request = (next: () => Promise<unknown>) =>
+    tournamentChanges()(
+      {} as IncomingMessage,
+      {
+        repository: repo,
+        contentType: 'Protobuf',
+        service: undefined,
+        method: undefined,
+      },
+      async () => {
+        await next();
+        return { body: '', headers: {}, statusCode: 200 };
+      }
+    );
+  try {
+    await request(() =>
+      repo.em.transactional(async () => {
+        await model.start(event.id);
+        await repo.em.flush();
+        expect(notify).not.toHaveBeenCalled();
+      })
+    );
+    // The RPC has completed while the callback is still pending.
+    expect(notify).toHaveBeenCalledTimes(1);
+    finishCallback();
+    await Promise.resolve();
+    await request(() => model.ready(player(1)));
+    await vi.waitFor(() => expect(notify).toHaveBeenCalledTimes(2));
+    await expect(
+      request(() =>
+        repo.em.transactional(async () => {
+          await model.ready(player(2));
+          await repo.em.flush();
+          throw new Error('rollback');
+        })
+      )
+    ).rejects.toThrow('rollback');
+    expect(notify).toHaveBeenCalledTimes(2);
+    // Use a clean fork after rollback, as real requests do.
+    repo.em.clear();
+    for (const id of [1, 2, 3, 4]) await model.ready(player(id));
+    await request(() => advance());
+    await vi.waitFor(() => expect(notify).toHaveBeenCalledTimes(3));
+    await request(() => advance());
+    expect(notify).toHaveBeenCalledTimes(3);
+    const run = await repo.em.findOneOrFail(PantheonTournamentEntity, { event: event.id });
+    await request(() =>
+      repo.em.transactional(async () => {
+        const session = await repo.em.findOneOrFail(SessionEntity, run.tables[0].sessionId);
+        session.intermediateResults!.round = 2;
+        repo.em.persist(session);
+      })
+    );
+    expect(notify).toHaveBeenCalledTimes(3);
+    await request(() => model.unready(player(1)));
+    expect(notify).toHaveBeenCalledTimes(3);
+    enabled.mockReturnValue(false);
+    await request(() =>
+      repo.em.transactional(async () => {
+        const current = await repo.em.findOneOrFail(EventEntity, event.id);
+        current.finished = 1;
+        repo.em.persist(current);
+      })
+    );
+    expect(notify).toHaveBeenCalledTimes(3);
   } finally {
     await repo.destroy();
   }

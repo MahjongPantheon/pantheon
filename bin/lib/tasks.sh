@@ -1,8 +1,76 @@
+# This file is part of Pantheon.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+
 # Host orchestration. Service commands run in containers through service_task.
-test_services=(Tyr Frey Mimir Gullveig Meili Hermod Hugin Forseti Sigrun Bragi)
+test_services=(Tyr Frey Mimir Gullveig Meili Hermod Hugin Forseti Sigrun Bragi Njord Skadi)
+run_njord_benchmark() (
+  local terminal=(-T) benchmark_arguments=() benchmark_host_names=() benchmark_host_addresses=()
+  local benchmark_user benchmark_entry benchmark_host benchmark_address benchmark_seen=' '
+  local benchmark_override benchmark_comma='' benchmark_index
+  local benchmark_compose_options=(--profile benchmark)
+  while (( $# )); do
+    case "$1" in
+      --add-host)
+        (( $# >= 2 )) || fail 'Usage: benchmark --add-host HOST=IP [BENCHMARK ARGS...]'
+        benchmark_entry=$2
+        shift 2
+        ;;
+      --add-host=*) benchmark_entry=${1#*=}; shift ;;
+      *) benchmark_arguments+=("$1"); shift; continue ;;
+    esac
+    if [[ $benchmark_entry == *=* ]]; then
+      benchmark_host=${benchmark_entry%%=*}; benchmark_address=${benchmark_entry#*=}
+    elif [[ $benchmark_entry == *:* ]]; then
+      benchmark_host=${benchmark_entry%%:*}; benchmark_address=${benchmark_entry#*:}
+    else fail '--add-host requires HOST=IP (HOST:IP is also accepted)'; fi
+    [[ $benchmark_host =~ ^[a-zA-Z0-9][a-zA-Z0-9_.-]*$ ]] || fail 'Invalid hostname in --add-host'
+    if [[ $benchmark_address == \[*\] ]]; then benchmark_address=${benchmark_address:1:${#benchmark_address}-2}; fi
+    [[ $benchmark_address == host-gateway || $benchmark_address =~ ^[a-fA-F0-9:.]+$ ]] || fail 'Invalid address in --add-host; use an IP address or host-gateway'
+    [[ $benchmark_seen != *" $benchmark_host "* ]] || fail 'Each --add-host hostname must be supplied only once'
+    benchmark_seen+="$benchmark_host "
+    benchmark_host_names+=("$benchmark_host")
+    benchmark_host_addresses+=("$benchmark_address")
+  done
+  if (( ${#benchmark_host_names[@]} )); then
+    benchmark_override=$(mktemp)
+    trap 'rm -f -- "$benchmark_override"' EXIT
+    # Values above are restricted to hostname/address characters before JSON encoding.
+    printf '{"services":{"njord-benchmark":{"extra_hosts":{' > "$benchmark_override"
+    for benchmark_index in "${!benchmark_host_names[@]}"; do
+      printf '%s"%s":"%s"' "$benchmark_comma" "${benchmark_host_names[$benchmark_index]}" "${benchmark_host_addresses[$benchmark_index]}" >> "$benchmark_override"
+      benchmark_comma=','
+    done
+    printf '}}}}\n' >> "$benchmark_override"
+    benchmark_compose_options+=(-f "$benchmark_override")
+  fi
+  if [[ -t 0 && -t 1 ]]; then terminal=(); fi
+  benchmark_user="$(id -u):$(id -g)"
+  ensure_base
+  # Never start/recreate application services, install packages or run their entrypoints.
+  # Match the caller's access to private account files and its report directory.
+  compose "${benchmark_compose_options[@]}" run --rm --no-deps "${terminal[@]}" --user "$benchmark_user" njord-benchmark "${benchmark_arguments[@]}"
+)
 service_task() {
   local requested=$1; shift
   service_name "$requested"
+  # Preserve the original command while separating its resource accounting too.
+  if [[ $service == Njord && ${1:-} == benchmark ]]; then
+    shift
+    run_njord_benchmark "$@"
+    return
+  fi
   case "$service" in
     Database|Redis) fail 'Use db, backup, compose or exec for storage maintenance.' ;;
     Common) service_exec Frey env HOME=/home/user su-exec user bash /var/www/html/Common/tasks.sh "$@" ;;

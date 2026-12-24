@@ -1,0 +1,277 @@
+# Skadi
+
+The Rust/wasm-pack game client at [skadi.pantheon.local](http://skadi.pantheon.local).
+The retired Babylon implementation is available in Git history before its removal.
+
+## The Mahjong Academy
+
+Students from all seven worlds come to Eastern Harbour, a small town in the
+Middle World, to learn mahjong. Little Sparrow is the Academy’s café. Anyone
+can come in for a game with friends or students. If the wooden sparrow on the
+shelf faces the room, someone needs a fourth.
+
+Haruka Saeki and Midori Hayase are the first acquaintances on your team.
+Haruka plays for you until you choose another teammate. Buy a silver or gold
+lucky ticket and send it as a paper sparrow for a chance to meet someone
+new. Outscore the visitor in an East-only match and they join your team.
+Once everyone has joined, using either ticket gives two wishing crystals.
+
+See the [Academy guide](../.codex/knowledge_base/Skadi_Little_Sparrow.md),
+[everyday life in the Middle World](../.codex/knowledge_base/Skadi_Places.md),
+the [character guide](../.codex/knowledge_base/Skadi_Characters.md),
+[Wednesday from This End](../.codex/knowledge_base/Skadi_Wednesday_From_This_End.md)
+and [Frey’s ticket rules](../Frey/README.md#online-character-tickets-and-selection).
+Skadi owns the [English character names and stories](app/i18n/characters.ts)
+and their [translations](app/i18n/README.md). Each English message is also
+the fallback when a translation is unavailable. Use the stable IDs from
+[Frey’s catalogue](../Frey/app/models/onlineCharacterCatalog.ts).
+
+Challenge offers and results show the visitor’s speech beside a horizontally
+mirrored portrait on the left. Portraits use the main screen’s face scale and
+400 ms slide and fade, entering from the left with cached artwork.
+Only the initial offer displays the “New acquaintance!” title.
+After a win, Go to team opens the selector with the new teammate previewed.
+Declining first shows the visitor's declined response, which also survives reload.
+Go back then shows the two-crystal reward reveal. After an unsuccessful challenge,
+Go back shows its five-crystal reward reveal. Both reward screens
+return to the main screen with the player’s currently selected teammate on the right.
+
+## Development
+
+Use the root runner with the development stack described in [README](../README.md).
+Skadi's development image includes Rust 1.100.0, the Wasm target, wasm-pack,
+wasm-bindgen, Node and the regular Pantheon frontend tools. Production images
+contain the static game and Nginx without the Rust toolchain.
+
+```sh
+./run dev --detach
+./run task Skadi build development
+./run lint Skadi
+./run test Skadi
+```
+
+The development watcher builds Wasm at startup, then serves Vite on container
+port 4014 through Nginx and the normal port 80 reverse proxy. After changing Rust,
+run `./run task Skadi wasm`; Vite reloads the generated package. TypeScript/assets
+use Vite's normal watcher. Source/image production modes use `Skadi-dist`.
+The production prebuild keeps originals and creates gzip sidecars at level 9 for
+JavaScript, CSS, WOFF2, GLB, Wasm and SVG files. Nginx serves these files directly
+when the client accepts gzip, including the service worker, and varies responses
+by `Accept-Encoding`.
+The client mounts the replay directory read-only.
+Replay JSON is resolved from `<first-two-UUID-characters>/<uuid>.json`; Nginx
+keeps `/replays/<uuid>.json` URLs and supports flat files during migration.
+The unit task checks both development/static Nginx routing with real HTTP requests.
+Each profile history entry has separate replay and Tenhou6 JSON buttons. The
+JSON button opens Njord's standard-format export in a new tab; Skadi playback
+continues to use the complete replay with its Pantheon extension.
+The replay screen also exports the complete loaded game as standard Tenhou6 JSON
+in a new tab. This works offline and for external replay URLs; exported JSON
+contains no Pantheon extension or player-profile metadata.
+
+The portrait-orientation fallback includes **Install application**. It opens the
+browser's saved PWA installation prompt when available and otherwise explains
+manual installation through the Share or main menu. The button is hidden when
+running as an installed application.
+
+## Ownership
+
+Screens and modal overlays crossfade for 200 ms using two prepared GPU interface
+textures. Interrupted fades retain the visible blend; resizing and reduced motion
+apply the final interface immediately. Playback does not repaint the interface canvas.
+Button states, tab changes and item selection update immediately and stop an
+unfinished interface fade when necessary.
+
+Matchmaking continues while gaming profiles, messages, the shop or the team
+selector are open. Silver and gold ticket buttons stay disabled until matchmaking
+ends; queued navigation cannot open ticket pages. A bottom-left status notice stays
+visible, with space reserved below event-lobby chat and its composer. Back returns
+to the same lobby without re-entering it or cancelling the queue. Leaving that
+lobby asks for confirmation, including through browser history. A match
+starting takes priority over every menu and dismisses any leave confirmation.
+
+Live player stickers bypass the physical table presentation queue and retain
+their latest IDs through queued snapshots, so table animations never delay
+reactions or replay expired ones. Reconnects still suppress old reactions.
+
+Before each final scheduled hand, the table shows untranslated オーラス for one
+second, including 200 ms fades at either end. Its prepared GPU artwork uses
+outlined Source Han Sans JP Bold glyphs (SIL OFL, `assets/table-font/OFL.txt`),
+matching the draw announcement. Njord supplies the zero-based `lastRound` in
+snapshots; reconnects and repeated snapshots never replay the announcement.
+
+Pending menu actions keep their button text in place and show a small spinner over
+the bottom-right corner, preserving all label, price and icon positions. Other
+actions stay disabled until the request finishes; there is no blocking loading
+popup for purchases, gifts, refills or challenges.
+
+Settings uses the shared dimmed overlay with a centered panel and its close button
+at the top right of the screen. Options are grouped into Sounds & music,
+Skip & tsumogiri, Language and Other. Language flags are half size; Zen and the
+available seasonal effect appear under Other. That section is omitted during games.
+Watching and replay Settings omit Skip & tsumogiri. The panel starts with its
+first option group and shrinks to fit the visible sections.
+
+`src` owns the specialized WebGL2 renderer, Canvas 2D menus/HUD, Web Audio,
+physical animations, picking and replay presentation. Shared 2D controls live in
+the native [UI kit](src/kit/README.md) and are reused by the menus and HUD.
+
+First-time players see a three-message welcome in Little Sparrow: the café
+opening, then two messages from Haruka with her portrait on the right. The
+opening block fits the full localized message and keeps its size throughout
+the reveal. Each text block fades in over 250 ms before its letters reveal with magical glints;
+a click anywhere reveals the current message, and a subsequent click advances.
+Enter and Space work too. Reduced
+motion reveals text immediately, and Zen keeps the text without optional art.
+Only closing the final message records completion. Accounts with a confirmed
+email see the nickname editor between Haruka's greeting and the final message.
+Saving, closing or pressing Escape continues to that final message.
+Code-phrase accounts keep the name chosen during registration and skip
+the editor. Registered and code-phrase accounts use Frey's persistent
+`welcome_completed` flag; anonymous players skip the welcome and enter the lobby
+directly. The last message shows three silver
+tickets and 3,000 coins using the same gift previews as messages. New wallets
+start at zero; the backend grants the gift atomically with the flag. The menu
+loads the confirmed wallet before opening, and retries cannot duplicate gifts.
+An unfinished story restarts on reload. Failed reads and saves offer a retry;
+navigation stays blocked until completion is confirmed. Existing replay/watch
+routes and automatic game recovery keep their normal behavior.
+The development gallery has `welcome`, `welcome-haruka` and `welcome-team`
+previews; these never modify a real account or browser completion flag.
+The login screen has a language button in the top right. Its popup reuses the
+Settings language cards, saves the shared language preference and updates the
+Forseti login form. Welcome messages and prompts use the selected language.
+
+Gaming profiles offer a nickname button beside the player block after email
+confirmation. Forseti owns the single-field form in a sandboxed iframe; Skadi
+provides a dimmed native modal that blocks canvas input and closes on success.
+Only the separate Pantheon online nickname changes. Code-phrase accounts and
+guests cannot use the editor. The screen preview never reads or edits a real account.
+
+Event lobby administrators can open an alphabetical online-player roster with
+Mute/Unmute controls. Its scrollbar and content dragging are independent of chat.
+Opening it hides the portrait and Shop/My team corner buttons; closing it restores
+their normal behavior. Muted players keep a disabled chat input, and Njord rejects
+their messages in that lobby, including after reconnects.
+
+Shop background previews use a centered GPU spinner while decoding, then a
+200 ms reveal or crossfade. Replacement captures the visible blend for rapid
+selection changes; animation never repaints the interface canvas. Prepared
+preview textures and source bitmaps are released on replacement or navigation.
+Frey supplies eight backgrounds from the start and reveals the rest after a
+challenge win for any main character in the scene. The reviewed cast and initial
+selection live in `Common/shop.ts`. Existing background purchases stay available.
+
+There is no general scene engine or Babylon dependency. `web` owns browser startup
+and event forwarding. One dedicated [preparation worker](WORKERS.md) runs the
+same Rust/Wasm package for model transforms, reusable artwork, filters and pixel
+preparation. The live renderer, picking and browser-owned APIs stay in the host.
+The retained `app` modules own the existing MenuModel, Redux, service middleware,
+Twirp/Socket.IO, authentication iframe, storage/history and translations. Shared
+contracts and replay decoding remain in `Common`; Njord remains authoritative.
+The shared versioned socket codec restores readable application events from
+compact keys, ordered batches and snapshot deltas. Reaction replies carry only
+request IDs; unavailable calls require no client pass. Deploy the player,
+spectator, benchmark and server codecs together and refresh existing tabs.
+
+The [seasonal particle effects](SNOW.md) share bounded native gravity, pile
+relaxation and one procedural GPU batch. Snow is available December 20–January 10;
+pink sakura petals are available March 20–April 10. Each has a separate saved
+setting to disable it. Effects run only on menu screens; gameplay, spectating
+and replays clear their particles and release their renderer. Returning to menus
+restores the saved preference. Zen and reduced motion also disable them.
+
+All game art, audio, models, metadata, fonts and attribution files live in
+`assets`, and public/PWA icons live in `public`. Cargo prepares the local GLBs
+using this project's locked meshoptimizer dependency. The Vite bundle guard
+rejects Babylon packages.
+
+Character declaration MP3s are normalized to −21 LUFS integrated loudness
+(within 0.1 LU) with at least 1.5 dB of true-peak headroom. Normalization uses
+constant gain and high-quality MP3 encoding, preserving decoded sample counts,
+sample rates and channels. Playback applies the ordinary voice-volume control.
+After replacing or adding declaration audio, run
+`node Skadi/scripts/measure-voice-levels.mjs --normalize` with FFmpeg installed.
+Already normalized files are retained without re-encoding. Run without the flag
+to verify and refresh `assets/characters/voice-levels.json`; the report is used
+by asset checks, not playback. Checks verify hashes, coverage, loudness and peaks.
+
+The development `/declaration-preview` page offers Play speech for each seat,
+including standard, alternate-outfit and Eidolon voices. Speech uses the game's
+normalized recordings, and a new preview stops the previous speech. Draw has
+no recording. Background music starts from its checkbox and loops the game track.
+Speech and music sliders start at saved volume levels, then apply only to this
+preview; saved game settings remain unchanged. The table stays disconnected and
+ignores gameplay input.
+
+The separate [asset license notice](public/ASSETS-LICENSE.txt) grants CC-BY-SA-4.0
+for Pantheon-created media and preserves the bundled tile art's GPL and Alice's
+OFL terms. It includes the full license texts and is served and cached offline
+with the app.
+Vite rasterizes every SVG asset to a transparent PNG at twice its authored size,
+including in development. Content-hashed PNG URLs retain normal media caching;
+Rust keeps the original logical names. Editable SVG sources stay in `assets`.
+The rasterizer runs only in the build server, and production rejects leftover SVGs.
+
+The browser/Wasm bridge sends asset URLs once and a JSON state projection when
+menu or table state changes. Pointer coordinates/frame times are scalars; commands
+cross back only when present. Navigation and scene/UI revisions use small native
+signals without serializing diagnostic state each frame. JSON requires UTF-8
+conversion, a memory copy and parsing. Worker images transfer as owned
+ImageBitmaps; model buffers transfer and then copy into main Wasm. Tile GPU
+uploads use typed views into Wasm memory. Browser calls, texture
+uploads and native decoding still cost time; a rewrite alone proves no FPS gain.
+
+## Fenrir conformance checks
+
+Run the original browser assertions against the Rust development service:
+
+```sh
+./run task Fenrir run skadi --project=chromium --workers=1 --retries=0
+bash Skadi/tests/multiplayer.sh
+bash Skadi/tests/character-challenges.sh
+bash Skadi/tests/messages.sh
+bash Skadi/tests/shop.sh
+bash Skadi/tests/pwa.sh
+```
+
+The first command runs deterministic scenes, menus and real-service flows.
+The remaining runners enable cases that otherwise skip without their fixtures.
+They use development containers through `./run` and clean up their own fixture
+batches and temporary listeners. Extra Playwright arguments are forwarded.
+The PWA runner builds static development output with the real service worker
+and uses disposable internal listeners; it does not change proxy routes.
+Keep browser runs sequential and leave the served source unchanged during a run.
+
+## Browser checks
+
+Build development output first. These checks use the host's Node/Chromium and
+Fenrir's Playwright installation. Set `CHROMIUM` if its bundled browser is absent.
+They map Pantheon hostnames to loopback independently of `/etc/hosts`.
+
+```sh
+CHROMIUM=/usr/bin/brave ./Skadi/tasks.sh browser
+CHROMIUM=/usr/bin/brave SKADI_RUST_COMPOSE=1 ./Skadi/tasks.sh browser initial-deal replay guest
+./Skadi/tasks.sh parity
+```
+
+`browser` covers menus, actions, replay, audio/settings, WebGL recovery, offline
+reload and Zen exclusions. Pass names to select cases. `guest` creates a local
+guest session; `round` starts an AI game and checks reconnection/automation.
+`parity` compares all Common replay fixture positions through the container runner.
+Native tests retain [captured effect geometry and shadow masks](tests/fixtures/README.md),
+and Fenrir checks all meld layouts against fixed captured tile matrices. These
+checks run independently of the retired renderer and its container.
+Captures/reports stay in ignored `test-results`.
+
+Open `/?preview=initial-deal` or `/?preview=late-round` for table fixtures,
+`/?preview=home` for a menu, `/replay/<uuid>` for replay and `/watch/<id>` for
+spectating. Preview routes are enabled only in development builds. The root route
+uses the configured services for real sign-in and play. `./Skadi/tasks.sh serve`
+starts an optional ephemeral standalone preview of `dist`.
+
+See [rendering conformance](CONFORMANCE.md) for restored features, comparison
+methods and remaining visual differences. Fenrir exercises full scored sessions,
+registered event access and history, reconnects, gifts, challenges, purchases,
+and offline behavior. Standard media retains the existing CacheFirst policy,
+and Zen keeps its resource exclusions.

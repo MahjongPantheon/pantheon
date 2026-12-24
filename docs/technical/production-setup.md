@@ -205,9 +205,11 @@ with updating your nginx configs on host.
 Create `/srv/__pantheon/Env/.env.production` using `Env/.env.example.production`
 as a starting point. Configure service URLs, database credentials and mail settings.
 Then run `./run prod pull <tag>` followed by
-`./run prod start <tag>` from the Pantheon folder. Startup waits for all
-applications and warms SSR services. `./run prod restart` restarts existing
-containers; `./run prod recreate <tag>` adopts new images or settings.
+`./run prod start <tag>` from the Pantheon folder for the eleven base applications.
+Use `./run prod_full` with the same commands to include Njord and Skadi.
+Startup waits for the selected applications and warms SSR services.
+`./run prod restart` restarts existing containers; `./run prod recreate <tag>`
+adopts new images or settings.
 The older server-side compilation flow is isolated under
 `./run source-prod start` and `source-prod compile`; image deployments never
 compile mounted sources. See [container workflows](../../README.md#container-workflows)
@@ -251,8 +253,12 @@ Supervisor `FATAL`/`STOPPED` programs. It rechecks earlier healthy applications
 until the whole stack is ready. Worker stdout/stderr goes to container logs.
 
 For updates, run `./run prod update` (pull images and recreate application containers).
-For environment changes, including `VITE_*`, run `./run prod recreate`. Public frontend
-settings are generated at startup; `VITE_*` must never contain secrets. See the
+For environment changes, including `VITE_*`, run `./run prod recreate`.
+Application recreation and updates use `--no-deps`: Redis retains its container,
+server process and in-memory state, and PostgreSQL stays running. Use `start`
+when intentionally applying infrastructure image or configuration changes.
+Public frontend settings are generated at startup; `VITE_*` must never contain
+secrets. See the
 [root deployment guide](../../README.md#production-build) for commit-tag pinning and
 production Compose details. Keep deployment configuration files in sync with the
 release separately from pulling images.

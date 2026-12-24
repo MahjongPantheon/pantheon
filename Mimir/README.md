@@ -352,6 +352,24 @@ played point settlements; Mimir applies event rating/uma/oka rules to those scor
 Tournament state includes each table's completion status, derived from its stored
 session, so a finished table can leave the lobby view before the other tables end.
 
+When `VITE_ENABLE_PANTHEON_ADDON=true`, a successful tournament mutation makes
+Mimir call Njord's internal `UpdatePantheonTournaments` Twirp entrypoint with
+`X-Internal-Query-Secret`.
+Request middleware observes seating, readiness, registration, event, and session
+completion changes during ORM flushes. Dispatch lease renewals and live progress
+updates do not trigger callbacks. Delivery runs in the background and never delays
+or fails the originating Mimir RPC. An absent Njord produces no Mimir error log.
+Retries back off from two seconds to one minute until game consumers are available.
+API worker startup also refreshes Njord when Pantheon tournament events exist,
+recovering an interrupted delivery.
+
+With the add-on disabled or unset, Mimir makes no Njord requests and schedules
+no notification retries, including at startup.
+
+`NJORD_URL_INTERNAL` overrides the callback URL. The default uses
+`http://njord.pantheon.local` with a development watcher and
+`http://njord.pantheon.internal` in source or image mode.
+
 Tournament readiness withdrawal uses internal `UnsetPantheonTournamentReady`.
 It locks the event row in the same transaction that checks the seating phase and
 removes the player from `readyPlayers`. Session advancement takes the same lock.
@@ -363,6 +381,14 @@ readiness, so Njord can continue delivering the assigned session.
 `GetGamingRatings`, authenticated self-only `GetGamingProfile`, and internal-only
 `RecordGamingSession` use `GamingModel` and four independent tables:
 `gaming_player`, `gaming_session`, `gaming_session_player`, `gaming_achievement`.
+
+Authenticated `ClaimGamingAchievement` pays 2,000 coins for an unlocked achievement
+belonging to the caller, including achievements earned before rewards were added.
+It stores `claimed_at` only after Frey's internal `CreditGamingAchievement` succeeds.
+That wallet transaction keeps a unique player/achievement receipt alongside the
+coin update, so concurrent claims and retries after a lost response pay once.
+Apply the Frey achievement-rewards migration and Mimir's `Migration20261221000000`
+before deploying the claim UI. Profile responses include the persisted claim time.
 Apply `Migration20261129000000` and Frey's `20261129-ratings-to-mimir` migration
 before deploying updated Mimir, Njord and Skadi. No ports or event tables change.
 

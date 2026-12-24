@@ -1,0 +1,8 @@
+allowBuilds:
+  esbuild: true
+  '@swc/core': true
+  bufferutil: true
+  utf-8-validate: true
+minimumReleaseAgeExclude:
+  - riichi-rs-node@2.2.0
+  - rs-mahjong-bot-node@0.1.0

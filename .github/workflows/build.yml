@@ -48,7 +48,7 @@ jobs:
       max-parallel: 4
       matrix:
         arch: [amd64, arm64]
-        service: [Tyr, Forseti, Sigrun, Bragi, Frey, Mimir, Hugin, Gullveig, Meili, Hermod, Skirnir, Database, Redis]
+        service: [Tyr, Forseti, Sigrun, Bragi, Frey, Mimir, Hugin, Gullveig, Meili, Hermod, Skirnir, Njord, Skadi, Database, Redis]
     steps:
       - uses: actions/checkout@v4
       - name: Resolve image and build context

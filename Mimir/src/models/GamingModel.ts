@@ -1,3 +1,20 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import { createHash } from 'node:crypto';
 import { TransactionPropagation } from '@mikro-orm/core';
 import { TwirpError } from 'twirpscript';
@@ -6,7 +23,11 @@ import type {
   OnlineRatingChange,
   RecordOnlineSessionPayload,
 } from 'tsclients/proto/frey.pb.js';
-import type { GamingProfile } from 'tsclients/proto/mimir.pb.js';
+import type {
+  GamingProfile,
+  ClaimGamingAchievementPayload,
+  ClaimGamingAchievementResponse,
+} from 'tsclients/proto/mimir.pb.js';
 import {
   gamingWins,
   gamingAchievements,
@@ -95,6 +116,37 @@ export class GamingModel extends Model {
     );
   }
 
+  async claimAchievement(
+    payload: ClaimGamingAchievementPayload
+  ): Promise<ClaimGamingAchievementResponse> {
+    if (!this.repo.meta.personId || !(await authenticateCaller(this.repo)))
+      throw new TwirpError({ code: 'unauthenticated', msg: 'Authentication required' });
+    const id = this.repo.meta.personId;
+    await this.ensurePlayers([id]);
+    return this.repo.em.transactional(
+      async () => {
+        await this.lock('player:' + id);
+        const achievement = await this.repo.em.findOne(
+          GamingAchievementEntity,
+          { playerId: id, achievementId: payload.achievementId },
+          { refresh: true }
+        );
+        if (!achievement)
+          throw new TwirpError({ code: 'permission_denied', msg: 'Achievement is not unlocked' });
+        // Frey's idempotent receipt also recovers a successful payout whose response was lost.
+        const credited = await this.repo.frey.CreditGamingAchievement({
+          personId: id,
+          achievementId: achievement.achievementId,
+        });
+        achievement.claimedAt = new Date(credited.claimedAt);
+        await this.repo.em.flush();
+        const profile = await this.profileData(id);
+        return { profile, account: { ...credited.account, rating: profile.rating } };
+      },
+      { propagation: TransactionPropagation.REQUIRED }
+    );
+  }
+
   private async profileData(id: number): Promise<GamingProfile> {
     const {
       ratings: [rating],
@@ -135,6 +187,9 @@ export class GamingModel extends Model {
         unlockedAt: unlocked
           .find((row) => row.achievementId === achievement.id)
           ?.unlockedAt.toISOString(),
+        claimedAt: unlocked
+          .find((row) => row.achievementId === achievement.id)
+          ?.claimedAt?.toISOString(),
       })),
     };
   }

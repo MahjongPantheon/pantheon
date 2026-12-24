@@ -1,3 +1,20 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import { test, expect, type Page } from '@playwright/test';
 import { createTestAccounts } from './utils/accounts';
 
@@ -17,6 +34,20 @@ test('UI-006: optional online-game controls default off and follow late runtime 
   request,
 }) => {
   test.setTimeout(60000);
+  // Keep the disabled baseline explicit on development stacks that opt in.
+  await page.addInitScript(() => {
+    const runtime = globalThis as typeof globalThis & {
+      __PANTHEON_ENV__?: Record<string, string>;
+    };
+    runtime.__PANTHEON_ENV__ = { VITE_ENABLE_PANTHEON_ADDON: 'false' };
+  });
+  await page.route('**/runtime-env.js', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({
+      response,
+      body: `${await response.text()}\nglobalThis.__PANTHEON_ENV__ = {...globalThis.__PANTHEON_ENV__, VITE_ENABLE_PANTHEON_ADDON: 'false'};`,
+    });
+  });
   const [account] = await createTestAccounts(request, 1);
   await page.goto(`${process.env.FORSETI_URL}/profile/login`);
   await page.getByTestId('forseti-login-email').fill(account.email);

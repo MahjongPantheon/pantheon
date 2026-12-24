@@ -19,6 +19,36 @@ Frey is a simple authentication service with abilities of personal data storage.
 
 ### Developer information
 
+#### Skadi system messages
+
+Apply `20261216-online-messages` and `20261217-online-message-expiration` before
+deploying the updated clients. Messages
+store their subject, restricted Markdown body, sending date and gift amounts once
+in `online_message`. `online_message_recipient` stores each recipient's read and
+claimed flags. Broadcasts target enabled people with an existing `online_rating`
+wallet at send time, excluding tournament bots. This wallet is the existing proxy
+for a Skadi account; offline-only people, guests and future Skadi accounts receive
+no historical deliveries.
+
+Messages stay available indefinitely by default. A sender can set a lifetime of
+1, 3, 7, 15 or 30 days, each measured as 24 hours from the send time. Frey
+excludes expired messages from inboxes and rejects late claims immediately.
+The Frey image installs `cron/expire_messages.ts` in the crontab to remove
+expired deliveries every minute. Rebuild the image to deploy the schedule.
+Cleanup preserves sent history, request IDs and resources already claimed.
+
+Sending and sent history require authenticated superadmin credentials. Retrying
+`SendOnlineMessage` with its original request ID returns the same broadcast;
+changing its contents under that ID is rejected. Player APIs always scope access
+to the authenticated recipient. Opening marks a message read without awarding
+anything. Claiming adds coins, gems and both ticket types together under the
+delivery and wallet locks, committing the claimed flag in the same transaction.
+Concurrent requests, shop purchases and lost-response retries cannot duplicate
+or overwrite gifts. Lists use descending ID cursors and pages of 30 messages.
+
+`./run test Frey` covers persistence, broadcast eligibility, API permissions,
+concurrent sends/claims/spending, retries, pagination, expiration and rollback.
+
 #### Skadi gem shop
 
 Apply `20261213-online-shop` before deploying the shop client. `GetOnlineShop`
@@ -29,16 +59,37 @@ owned items and the free defaults are safe to repeat without another charge.
 stick/back/surface and allows zero or more backgrounds. Purchases and selections lock
 the same `online_rating` row used by outfit funding and game rewards. The stable
 catalog is in `Common/shop.ts`; artwork and translated names belong to Skadi.
+Apply `20261223-won-backgrounds` to index the challenge-win lookup.
+The eight `initialBackgroundIds` are available to buy immediately. Other backgrounds
+appear only after a recorded challenge win for at least one character in their
+reviewed `backgroundCharacters` cast. Starter or legacy character ownership alone
+does not qualify, and acknowledging a result does not remove its unlock. The shop
+filters its catalogue on the server and rejects direct purchases of hidden items.
+Previously purchased backgrounds remain visible and usable. Prices are unchanged;
+unlocking a background makes it available to purchase, without granting ownership.
 Golden cedar is the free tile-back default, including for accounts created before
 that category existed; custom tile-back selection uses the existing shop columns.
 `GetOnlineShop` also provides coin prices for Magic tools: silver/gold tickets
-use the existing 5,000/7,500 prices and one crystal costs 3,000 coins.
-`BuyOnlineMagicTool` returns the current account and familiar collection, and
+cost 12,000/18,000 coins and one crystal costs 3,000 coins.
+`BuyOnlineMagicTool` returns the current account and character collection, and
 shares the existing `online_character_action` receipt ledger. Crystal purchases
 use its `CRYSTAL` product type; no additional migration is needed. The account
 row lock serializes coin spending and gem rewards with every other wallet operation.
 Retries reuse the same request ID, charge once and return current balances.
 `./run test Frey` includes transaction, concurrency, persistence and Twirp checks.
+
+#### First-time Little Sparrow welcome
+
+Apply the additive `20261222-online-welcome` migration before deploying the
+welcome client. `online_rating.welcome_completed` defaults to false for existing
+and new accounts. `GetOnlineAccount` exposes it, and authenticated
+`CompleteOnlineWelcome` locks the caller's wallet and grants 3,000 coins and
+three silver tickets together with the flag. Concurrent calls and retries grant
+this gift only once. Apply `20261223-welcome-gifts` to start new wallets at zero;
+existing balances are preserved. Skadi sends it
+only after the final story message is closed and waits for confirmation before
+opening the menu. Code-phrase accounts use the same persistent flag; anonymous
+identities remain outside Frey and skip the welcome entirely.
 
 #### Code-phrase accounts
 
@@ -109,6 +160,12 @@ online clients display `NoName` for these accounts. Deleting an account clears i
 nickname and frees it for reuse. The profile title retains its existing use for
 event administration and ratings.
 
+Authenticated `UpdateOnlineNickname` accepts only the caller's online nickname.
+It requires an email-confirmed account, rejects code-phrase accounts even for
+internal calls, and leaves offline names and other profile fields unchanged.
+The same database index handles conflicting and concurrent names with an
+`already_exists` error. Skadi hosts Forseti's isolated editor for this operation.
+
 Profile queries select the response fields explicitly. The existing per-person Redis
 cache also retains the hash, superadmin flag, and last-login timestamp used by
 authentication; password salts and reset-token fields are excluded. Cache keys,
@@ -163,6 +220,12 @@ the existing idempotent receipt ledger. Identity, wallet, tickets and character
 ownership stay in Frey. `GetOnlineAccount`/`GetOnlineRatings` contain the legacy
 rating snapshot; current clients use Mimir's `GetGamingRatings` instead.
 
+Internal `CreditGamingAchievement` awards exactly 2,000 coins after Mimir verifies
+the caller's unlock. Migration `20261221-achievement-rewards` adds a durable
+`online_achievement_reward` receipt keyed by player and achievement. The receipt
+and wallet update share a transaction and the existing wallet row lock, making
+retries and concurrent claims safe without interfering with purchases or gifts.
+
 The original rating rules below are now shared in `Common/gaming/rating.ts`.
 
 `GetOnlineRatings` reads persistent ratings; existing and new people default to
@@ -205,7 +268,7 @@ Collection responses expose progress for every character, including existing
 unlocks. The older unlock RPC charges only the remaining requirement.
 
 Apply the additive `20261124-online-coins` migration before deploying. The same
-`online_rating` row holds the coin balance (default 3,000) and the last successful
+`online_rating` row holds the coin balance (default zero) and the last successful
 refill timestamp. PostgreSQL persists both independently of Redis. Settlement
 updates coins and its receipt in one transaction for completed common-lobby sessions
 with at least one registered account. Mimir commits gaming data before asking Frey to settle;
@@ -219,14 +282,15 @@ normal awards; browser guests retain no balance. Explicit AI practice is exclude
 Coins change by `trunc((final score - starting score) / 100) * 5`, with an extra
 500 for first place, then the resulting balance is clamped to zero.
 `GetOnlineAccount` returns the authenticated player's balance, rank, rating and
-refill availability. `RefillOnlineCoins` grants 1,000 only at zero balance and
+refill availability. `RefillOnlineCoins` grants 1,000 only after welcome completion, at zero balance and
 at least 24 hours after the last successful refill. Both require the player's
 normal credentials; callers cannot select another account. Refill and settlement
 share a row lock, preventing concurrent requests from overwriting each other.
 
 Assumptions recorded for review:
 
-- Existing players receive the same initial 3,000 coins as new players.
+- Existing balances remain intact. New players receive their initial 3,000 coins
+  and three silver tickets when completing the welcome.
 - Historical sessions are not replayed for coins; a retry of an old receipt
   returns its original result without a new award or deduction.
 - Incomplete hundreds of score points are ignored toward zero. Normal Mahjong
@@ -235,7 +299,7 @@ Assumptions recorded for review:
   one player receives the first-place bonus.
 - A zero balance does not block matchmaking; no entry fee or minimum balance
   was requested.
-- The first refill is immediately available at zero. The confirmed 24-hour
+- After welcome completion, the first refill is immediately available at zero. The confirmed 24-hour
   cooldown starts only after a successful refill and persists through games,
   reloads and Redis restarts.
 
@@ -247,16 +311,18 @@ and fair weather. See wikipedia for details :)
 ### Online character tickets and selection
 
 Apply `20261124-online-ticket-characters` after the coin migration. Every account
-starts with female1 and female2, selects female1, and has zero tickets. Ticket
-counts, owned IDs and the selected ID persist on `online_rating`; purchase/draw
-receipts live in `online_character_action` and cascade with the account.
+starts with `female1`, `female2` and zero tickets.
+`female1` is selected by default. Ticket counts, owned IDs and the selected ID
+persist on `online_rating`. Purchase and draw receipts live in
+`online_character_action` and cascade with the account.
 
 `BuyOnlineTicket`, `SpendOnlineTicket` and `SelectOnlineCharacter` require normal
-player credentials and operate only on that player. Silver costs 5,000 coins at
-15% challenge chance; gold costs 7,500 at 25%. Server-side cryptographic randomness
-selects uniformly among missing human characters. A hit creates a challenge,
-without granting ownership. Other rolls, including a complete collection, grant
-one gem. Charbot never enters the collection catalog.
+player credentials and operate only on that player. Silver costs 12,000 coins
+with a 15% chance of a challenge. Gold costs 18,000 with a 25% chance. Frey
+selects uniformly among acquaintances outside the team. A successful invitation
+opens a challenge. An unanswered invitation gives one wishing crystal (`gem`).
+Once all 18 have joined, spending either ticket grants two wishing crystals
+without a random draw. Eidolon never enters the collection catalog.
 
 Apply `20261208-gacha-challenges` before deploying updated Frey, Njord and Skadi.
 The challenge table links to ticket receipts, permits one unacknowledged challenge
@@ -274,6 +340,7 @@ Finish or decline and acknowledge the current challenge before rolling again.
 Coin operations, settlements and inventory changes serialize on the account row.
 Player-scoped request IDs make purchases/draws safe to retry, including a lost
 success response. Replays return the original draw result and current balances.
-`GetOnlineCharacters` returns the owner's catalog, inventory and ticket offers;
+`GetOnlineCharacters` returns the catalog of stable IDs, the owner's inventory
+and ticket offers. [Skadi](../Skadi/app/i18n/characters.ts) owns the names and stories.
 `GetPlayerCharacters` exposes only public selected IDs using the same bounded
 lookup policy as online ratings. See [review notes](../docs/reviews/skadi-character-collection.md).

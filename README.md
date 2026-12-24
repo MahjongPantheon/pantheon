@@ -16,6 +16,7 @@ Docker Compose owns startup, process supervision and logs. `./run` is
 our Bash entry point for lifecycle, checks and helpers. Host requirements are
 Bash 4+ and Docker with Compose and BuildKit. Node.js, pnpm, gettext and test tools
 run inside containers, including the infrastructure regression tests.
+
 Container stdout/stderr logs rotate at 10 MB and retain three files per container
 in every mode. This keeps verbose development output from filling the disk used
 by PostgreSQL. Existing containers adopt these limits when recreated; restarting
@@ -23,6 +24,12 @@ an existing container does not update its logging configuration.
 
 `./run help` lists commands; `./run task SERVICE help` lists owning
 service tasks. Makefiles and Just are no longer used.
+
+`./run benchmark [ARGS...]` runs Njord load-test bots in a separate disposable
+container, so bot decisions do not count toward the server container's CPU/memory.
+It reuses installed Njord source dependencies read-only and requires the target
+stack to be running. See [Njord's benchmark guide](Njord/README.md#bot-load-benchmark)
+for account setup, concurrency, pacing and reports.
 
 Enable shell completion for `./run` with:
 
@@ -89,8 +96,15 @@ Create the ignored `Env/.env.production` from an Env example and configure your
 public URLs. Keep private DKIM keys on the host in `Hermod/opendkim_keys`.
 
 ```sh
-./run prod start <commit-tag>  # Obtain missing images and start
+./run prod start <commit-tag>       # Obtain missing images and start
+./run prod_full start <commit-tag>  # Also include Njord and Skadi
 ```
+
+`prod` manages the eleven base applications and their infrastructure. `prod_full`
+supports the same commands and adds Njord and Skadi. Image checks, pulls,
+application lifecycle commands, logs and readiness checks follow that scope;
+base commands leave any already-running Njord and Skadi containers alone.
+Development, local image builds and source production still include the full setup.
 
 Production startup validates configuration, checks image availability, initializes
 runtime dependency directories, starts containers, streams application logs while
@@ -124,14 +138,28 @@ changes. For mounted sources, use `./run source-prod start`.
 ```
 
 `restart` restarts existing containers; `recreate` adopts selected images and
-configuration. Updates leave PostgreSQL and other infrastructure running;
+configuration. `recreate` and `update` replace only the selected applications,
+using `--no-deps`; Redis keeps its container and server process, and PostgreSQL
+and other infrastructure stay running. The source compilation recreation step
+uses the same dependency protection. Infrastructure image tags are not required
+for application-only recreation. Optional Compose profiles remain available.
 `start` applies infrastructure configuration changes too. Specify the same tag
 for each operation. `latest` is the default; commit tags are preferable for
 repeatable deployments. Commands do not update the Git checkout.
 
+`prod down` removes base services and shared infrastructure while leaving Njord
+and Skadi containers untouched; `prod_full down` removes the entire stack.
+
 Changing public `VITE_*` or other environment settings requires recreation.
 Image builds defer public frontend settings to `/runtime-env.js` at startup;
 all `VITE_*` values are public and must never contain secrets.
+
+For online-game replay links, set `SKADI_URL` to Skadi's public origin. Completed
+replay JSON files persist in the host folder `REPLAY_STORAGE_DIR` (default
+`./data/replays`), shared writable with Njord and read-only with Skadi. Back up
+this folder along with the database and uploads. Files are grouped by their UUID's
+first two characters; public replay URLs stay unchanged and existing flat files
+migrate on consumer startup. See [Njord replay storage](Njord/README.md#replay-storage).
 
 On a fresh database, `./run bootstrap-admin` creates the default administrator
 (`admin@localhost.localdomain`, password `123456`). Change its email and reset its
@@ -233,10 +261,23 @@ of the `Database` container (you can get to shell using `./run shell Database`).
 - Add this key to trusted keys in your account in Github, Gitlab or wherever your remote repository will reside.
 - Apply the database configuration with `./run prod start`
 
-Every 15 minutes the database dump is made. You may view history of backups using `./run backup history` from the repository root. To rollback your
+Backups run hourly, at minute 48. Each backup also compresses every replay prefix
+folder using `tar czf`, writing `replays/<prefix>.tar.gz` alongside the `frey2`,
+`mimir2` and `hugin` database dumps inside `/var/lib/postgresql/backup`. For example,
+`replays/ab.tar.gz` contains `./ab/<uuid>.json`. Replay data is mounted read-only
+from `REPLAY_STORAGE_DIR` (default `./data/replays`); unfinished `.tmp` files are
+excluded. Archives are staged before replacement and are included in the same
+Git commit and optional remote push as the database dumps. A dump or archive
+failure stops the backup before committing. Rebuild/recreate the Database
+container to install the updated backup scripts and replay mount.
+
+You may view history of backups using `./run backup history` from the repository root. To rollback your
 database to previous state you may use either included pgadmin4 container (running at 5632 port) or the one-liner command from the repository root:
 `./run backup restore 1234567`, where `1234567` should be replaced with target commit hash (which can be found using `./run backup history` command).
 Please note that one-liner will rollback both mimir and frey databases!
+It does not restore replay archives. To restore replays, retrieve the desired
+`replays/*.tar.gz` files from that backup commit and extract each with
+`tar xzf <archive> -C <REPLAY_STORAGE_DIR>`.
 
 Please note that backups will consume quite much disk space. To clean up some space you may consider deleting the `/var/lib/postgresql/backup/.git` directory
 and changing the `BACKUP_GIT_REMOTE` variable, followed by containers restart.
@@ -249,8 +290,9 @@ markers and include cron processes and development watchers. Probes do not spawn
 `supervisorctl`/Python or call application RPCs, databases, or Redis.
 
 All three execution modes probe every 30 seconds in steady state, with five-second
-startup probes during the 60-second start period. Three failures mark a running
-container unhealthy (roughly 90 seconds); initial readiness still becomes healthy
+startup probes for 60 seconds. Skadi allows 120 seconds in development and source
+modes for the Wasm build. Three failures mark a running container unhealthy
+(roughly 90 seconds). Initial readiness still becomes healthy
 as soon as a probe succeeds. Image deployments need updated images and recreated
 containers to use the new probe and cadence.
 
@@ -278,6 +320,8 @@ First, please add the following entries to your `/etc/hosts` file so you could a
 127.0.0.1   meili.pantheon.local
 127.0.0.1   sigrun.pantheon.local
 127.0.0.1   skirnir.pantheon.local
+127.0.0.1   njord.pantheon.local
+127.0.0.1   skadi.pantheon.local
 127.0.0.1   tyr.pantheon.local
 127.0.0.1   pga.pantheon.local
 127.0.0.1   grafana.pantheon.local
@@ -299,6 +343,10 @@ Second, make sure your **local port 80** is not used by any other software (like
 ./run shell Frey
 ./run stop                    # Remove containers; preserve named data
 ```
+
+[Skadi](Skadi/README.md) is the Rust/WebAssembly game client served at
+[skadi.pantheon.local](http://skadi.pantheon.local/). Development tooling includes
+its Rust compiler and wasm-pack; `./run task Skadi build development` rebuilds it.
 
 One command builds development tooling if needed, installs locked shared/service
 dependencies, migrates databases and starts all watchers. Foreground startup
@@ -380,7 +428,7 @@ Please see UPDATE.md for details.
 #### Service tests
 
 Run `./run test` from the root to execute every existing service suite: Tyr,
-Frey, Mimir, Gullveig, Meili, Hermod, Hugin, Forseti, Sigrun and Bragi. The runner
+Frey, Mimir, Gullveig, Meili, Hermod, Hugin, Forseti, Sigrun, Bragi, Njord and Skadi. The runner
 attempts all suites even after a failure and returns a failing exit status if
 any suite fails or its container is missing. `./run test --verbose` covers the same
 services. Skirnir currently has no test files. GitHub Actions runs

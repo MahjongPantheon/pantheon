@@ -1,3 +1,20 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import {
   PersonsCreateAccountPayload,
   PersonsCreateAccountResponse,
@@ -15,6 +32,7 @@ import {
   PersonsGetPersonalInfoResponse,
   PersonsSetNotificationsSettingsPayload,
   PersonsUpdatePersonalInfoPayload,
+  UpdateOnlineNicknamePayload,
 } from 'tsclients/proto/frey.pb';
 import { writeFile } from 'fs/promises';
 import { emailRe } from '../helpers/email';
@@ -45,6 +63,7 @@ import {
 import { clearStatCache } from '../helpers/mimir';
 import { uploadAvatar } from '../helpers/avatars';
 import { assertEmailAvailable } from '../helpers/accountEmail';
+import { me } from './auth';
 
 export function normalizeNickname(value: string) {
   const nickname = value.trim().normalize('NFC');
@@ -54,6 +73,29 @@ export function normalizeNickname(value: string) {
     );
   }
   return nickname.toLowerCase() === 'noname' ? '' : nickname;
+}
+
+/** Embedded online editor: no target player or offline profile fields are accepted. */
+export async function updateOnlineNickname(
+  db: Database,
+  redisClient: IRedisClient,
+  payload: UpdateOnlineNicknamePayload,
+  context: Context
+): Promise<GenericSuccessResponse> {
+  const { personId } = await me(db, redisClient, context);
+  const nickname = normalizeNickname(payload.nickname);
+  const updated = await db
+    .updateTable('person')
+    .set({ nickname, last_update: new Date().toISOString() })
+    .where('id', '=', personId)
+    .where('code_account', '=', false)
+    .where('email', '!=', '')
+    .returning('id')
+    .executeTakeFirst()
+    .catch(rethrowProfileIdentifierTaken);
+  if (!updated) throw new ActionNotAllowedError('A confirmed email account is required');
+  await redisClient.remove(getPersonalInfoCacheKey(personId));
+  return { success: true };
 }
 
 export async function createAccount(

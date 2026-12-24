@@ -12,6 +12,27 @@ therefore report flaky tests as failures.
 
 Fenrir uses Playwright as testing framework.
 
+By default, private game specs use `utils/addon-test.ts` to explicitly enable the optional
+frontend controls in every player context and authentication frame. Public specs
+retain the default-off environment. Account, nickname, message, practice-game and PWA journeys
+explicitly keep the flag off, including authentication frames and account-upgrade
+popups, to cover testing before announcement. The fixture does not change server
+settings; public navigation and tournament-change notifications still require
+`VITE_ENABLE_PANTHEON_ADDON=true` in their owning services.
+
+Skadi's deterministic canvas cases run against its Vite development server:
+
+```sh
+./run task Fenrir run skadi-scene.spec.ts --project=chromium --workers=1 --retries=0
+```
+
+They use actual canvas rendering, tile picking, scene assertions, and screenshot
+baselines without accounts or a Njord socket. They skip production builds because
+the harness is development-only. See [Skadi's canvas testing guide](../Skadi/README.md#fenrir-conformance-checks)
+for manual scenarios and baseline review, and [SKADI-002](testcases/skadi-002-initial-scene.md),
+[SKADI-003](testcases/skadi-003-canvas-discard.md), and
+[SKADI-004](testcases/skadi-004-round-reset.md) for expected results.
+
 The **Build container for e2e testing** GitHub Actions workflow builds and publishes
 AMD64 and ARM64 images in parallel, tagged with `latest` and the commit SHA. It runs
 on changes under `Fenrir/` on `master`, or manually through **Run workflow**.
@@ -65,3 +86,44 @@ SMOKE-005 has a 30-minute per-attempt timeout. Both scenarios use the [compatibl
 #### Legend
 
 Fenrir plays a key role during the events of Ragnarök, where he is foretold to assist in setting the world aflame, resulting in the collapse of humanity and society.
+
+The `skadi-*.spec.ts` cases target the canonical Rust client through `SKADI_URL`.
+The development environment uses `skadi.pantheon.local`. Run the full selection
+with `./run task Fenrir run skadi --project=chromium --workers=1 --retries=0`.
+The multiplayer, character challenge, gift, shop and PWA cases require their
+disposable fixture runners in addition to that selection:
+
+```sh
+bash Skadi/tests/multiplayer.sh
+bash Skadi/tests/character-challenges.sh
+bash Skadi/tests/messages.sh
+bash Skadi/tests/shop.sh
+bash Skadi/tests/pwa.sh
+```
+
+Run these from the host with the development containers available. They target
+the Rust client, run application/browser commands through `./run` and clean up
+their own fixture data or temporary listeners. Extra Playwright arguments are
+forwarded, including `--grep` and `--shard`. The PWA runner builds a static
+development-mode bundle with the real production service worker and canvas
+inspection enabled; its preview uses an OS-assigned internal port. No service
+port or proxy changes are needed.
+
+Review screenshot baseline updates independently from implementation changes.
+The retired renderer is available in Git history. Fixed [meld geometry captures](tests/fixtures/README.md)
+and the existing screenshots preserve regression coverage without a second client.
+The native client also has [browser smoke checks](../Skadi/README.md#browser-checks).
+
+Capture native Skadi startup and ten seconds of playback CPU through the same
+development container:
+
+```sh
+./run task Fenrir profile-skadi-native comparison
+```
+
+The optional label names JSON summaries and compressed CDP traces in ignored
+`profiles.local/threads`. `SKADI_URL` can override the canonical development URL.
+Use an idle stack and run captures sequentially without builds, lint or browser
+checks. The capture separates main-thread CPU from wall time and counts actual
+native frames; see [Skadi's worker measurements](../Skadi/WORKERS.md) for the
+method and limits.

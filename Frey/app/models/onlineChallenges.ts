@@ -1,3 +1,20 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import type { Selectable } from 'kysely';
 import type {
   OnlineCharacterChallenge,
@@ -10,7 +27,6 @@ import type { Database } from '../database/db';
 import type { Database as Schema } from '../database/schema';
 import { ActionNotAllowedError, DataMalformedError, NotFoundError } from '../helpers/errors';
 import { ensureOnlineAccount } from './onlineCoins';
-import { onlineCharacters } from './onlineCharacterCatalog';
 
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 type Challenge = Selectable<Schema['online_character_challenge']>;
@@ -22,9 +38,6 @@ export const challengeView = (row: Challenge): OnlineCharacterChallenge => ({
   playerScore: row.player_score,
   targetScore: row.target_score,
   awardedGems: row.awarded_gems,
-  characterName:
-    onlineCharacters.find((character) => character.id === row.character_id)?.name ??
-    row.character_id,
 });
 
 export async function currentOnlineChallenge(db: Database, personId: number) {

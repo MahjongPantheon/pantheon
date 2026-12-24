@@ -1,0 +1,919 @@
+{
+  "targetLufs": -21,
+  "peakCeilingDbtp": -1.5,
+  "loudnessToleranceLu": 0.1,
+  "clips": {
+    "characters/charbot/chi": {
+      "sha256": "510f4ca8dd43338b45c932eb5f994ecd0ec40c61cb43e774fd1579bcc550704d",
+      "lufs": -21.01,
+      "truePeakDbtp": -7.78,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 36624
+    },
+    "characters/charbot/kan": {
+      "sha256": "7ac6499c1d85c70f836f306507db37f71729def181777eefc7acb2c6f4e61ecf",
+      "lufs": -21,
+      "truePeakDbtp": -5.08,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30974
+    },
+    "characters/charbot/pon": {
+      "sha256": "dc5275f6c54992e773b65fed464279bcec9671c2c944d0832775ae4c176f1b99",
+      "lufs": -21.03,
+      "truePeakDbtp": -7.73,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 32074
+    },
+    "characters/charbot/riichi": {
+      "sha256": "5c265bfe1e229a0945de19d71dca1ff7e988de1aaa46475c0ea1ea1aa2ee73f6",
+      "lufs": -20.98,
+      "truePeakDbtp": -4.54,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 39564
+    },
+    "characters/charbot/ron": {
+      "sha256": "e03c4c128cc26d80b3b8a2807dc2b835332b8577305e41223e2e89fbac70dad7",
+      "lufs": -21.02,
+      "truePeakDbtp": -7.1,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 34192
+    },
+    "characters/charbot/tsumo": {
+      "sha256": "3aff5546f4d35827ecbacbd4be477cb2d74a35c94cbec87d3a2eefaf7ee4afd6",
+      "lufs": -20.98,
+      "truePeakDbtp": -8.07,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 28289
+    },
+    "characters/female1/chi": {
+      "sha256": "1c53a2c420c0f4618ad61f74e46df5142fea517c27ac9069675286926473a99e",
+      "lufs": -20.99,
+      "truePeakDbtp": -5.82,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 37885
+    },
+    "characters/female1/kan": {
+      "sha256": "c97d52c5eb34e9a91223d6333083ad6697327021e59d8011c47eb9b2fe9e8663",
+      "lufs": -20.93,
+      "truePeakDbtp": -5.77,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 32902
+    },
+    "characters/female1/pon": {
+      "sha256": "92587b3883c30744404f818f2fc36ac159eb55d4b92e295d084100304aff9b84",
+      "lufs": -21,
+      "truePeakDbtp": -4.76,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 31344
+    },
+    "characters/female1/riichi": {
+      "sha256": "05e4667d9c92d9f12b7b23f53185394b2c1753ba533d8c078d849e3c92c1bef0",
+      "lufs": -21.07,
+      "truePeakDbtp": -3.92,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 36216
+    },
+    "characters/female1/ron": {
+      "sha256": "eda4ee36528d80520c058b7498c56b47e968f8a8b0e38fa15ef4d1775ec47d59",
+      "lufs": -20.98,
+      "truePeakDbtp": -4.05,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 35601
+    },
+    "characters/female1/tsumo": {
+      "sha256": "a413f234d5a23cab23214439aa2eb1c1330a8ef3bc8fc8549aba68f653c391de",
+      "lufs": -21.01,
+      "truePeakDbtp": -6.8,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 32902
+    },
+    "characters/female10/chi": {
+      "sha256": "32a124fd131d6e3d5e26d6a16c43c378d87d0a75d95b96fd0076a936be8afb50",
+      "lufs": -21.04,
+      "truePeakDbtp": -2.96,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 34218
+    },
+    "characters/female10/kan": {
+      "sha256": "b6fa7d3b7584d0c852aeda58b89d380529b33f20a1195fc72bdeccad764db2bd",
+      "lufs": -21.04,
+      "truePeakDbtp": -3.63,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30709
+    },
+    "characters/female10/pon": {
+      "sha256": "234eea7137071df373d06e2a0a8fa9704505cf256ee72d7cbac39da014d38927",
+      "lufs": -20.99,
+      "truePeakDbtp": -5.38,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30498
+    },
+    "characters/female10/riichi": {
+      "sha256": "46149e9118e07221ad2b90619dcaecfad5970c138bf28e3b5973cb095f9c47b1",
+      "lufs": -20.98,
+      "truePeakDbtp": -3.47,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 37566
+    },
+    "characters/female10/ron": {
+      "sha256": "c67506f6a1f9055ef88b7c05c1301193e30928864c04a9075714ef5ca76b6ef9",
+      "lufs": -20.99,
+      "truePeakDbtp": -2.48,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 32994
+    },
+    "characters/female10/tsumo": {
+      "sha256": "7a08d960d514ec1bbac25c5e633a6fc4baa2be5e97d38efb76edfc300923146d",
+      "lufs": -21,
+      "truePeakDbtp": -7.04,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 34161
+    },
+    "characters/female11/chi": {
+      "sha256": "5f2e4a227d38c31b3defc2423e74bf9a4e6ce1007283ed3821639c5a35ec9231",
+      "lufs": -21.01,
+      "truePeakDbtp": -4.55,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 34223
+    },
+    "characters/female11/kan": {
+      "sha256": "3de2a56ae1b9d59a6b58f70dd7936c1e826bfe88270b53fccad15f9e7533480d",
+      "lufs": -21,
+      "truePeakDbtp": -7.82,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 28847
+    },
+    "characters/female11/pon": {
+      "sha256": "db69841563a57865aaa06addc9f2fa8eed142a27ae7939274c5b9ecbc02437ac",
+      "lufs": -21.05,
+      "truePeakDbtp": -5.65,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 27943
+    },
+    "characters/female11/riichi": {
+      "sha256": "f5065bc25560c8b7c967873286374c40d3b4a33f6e72120e0145955be860ccf7",
+      "lufs": -21.03,
+      "truePeakDbtp": -5.93,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 32387
+    },
+    "characters/female11/ron": {
+      "sha256": "f51f3033102952e44a399c6f3ddf96f6a00c4c8ecf81afb85f3374dc79f46f4c",
+      "lufs": -20.97,
+      "truePeakDbtp": -4.84,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30860
+    },
+    "characters/female11/tsumo": {
+      "sha256": "e89971699f788f93f2747a269412a760392f973179f0f5ecf0e044cb910853f7",
+      "lufs": -21,
+      "truePeakDbtp": -5.13,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 26794
+    },
+    "characters/female12/chi": {
+      "sha256": "5e55f487310b02d725282b10663332746f43b99d9877419ed871c2bd2caeb44c",
+      "lufs": -20.98,
+      "truePeakDbtp": -6.42,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 35759
+    },
+    "characters/female12/kan": {
+      "sha256": "69c2d82e8b2dfd287a0463c2f2f64adf732a3dc941c48279d838647d292bfe4e",
+      "lufs": -21,
+      "truePeakDbtp": -4.72,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 33458
+    },
+    "characters/female12/pon": {
+      "sha256": "a2d73fff3871cbd5c5ee37f6d4c797d68da9edd29ef6ce978723c52aa8c067ad",
+      "lufs": -20.94,
+      "truePeakDbtp": -6.52,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 34930
+    },
+    "characters/female12/riichi": {
+      "sha256": "6b53daaa62c062c030d38de1fc8607639849d5383e5dc1a66d82acde5960643e",
+      "lufs": -20.98,
+      "truePeakDbtp": -5.73,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 44050
+    },
+    "characters/female12/ron": {
+      "sha256": "4a33f4c9c106ce79af58f7ea113debda6cb34969c5525a7ee5c8ec9aba741ca0",
+      "lufs": -20.99,
+      "truePeakDbtp": -6.47,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 36667
+    },
+    "characters/female12/tsumo": {
+      "sha256": "e864ddc76566a65c3341f9315d6f0eee53cb67993205cdb544b5336a1cf924aa",
+      "lufs": -21.1,
+      "truePeakDbtp": -7.84,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30968
+    },
+    "characters/female13/chi": {
+      "sha256": "41a0d5c1bf7d3f0af0d49b11722357ed97c130ce38999cae587b5aec94ca676e",
+      "lufs": -21.03,
+      "truePeakDbtp": -4,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 36105
+    },
+    "characters/female13/kan": {
+      "sha256": "f6e29326d0f36b0ae0e87de682b8b04684fb84e13e8eec15f59c43af8852985d",
+      "lufs": -21.01,
+      "truePeakDbtp": -4.09,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 29726
+    },
+    "characters/female13/pon": {
+      "sha256": "0eab83b464caa6dddb3f6597e74ff9a25647a477e2ce31d152b1928bd0bbbc75",
+      "lufs": -21.03,
+      "truePeakDbtp": -2.15,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 31619
+    },
+    "characters/female13/riichi": {
+      "sha256": "9859a2fd4a2f4024075d7ae7ab72630fd877ff1099caf9f678dbae81b7e508c2",
+      "lufs": -20.95,
+      "truePeakDbtp": -4.91,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 35490
+    },
+    "characters/female13/ron": {
+      "sha256": "c3cc86ed44df1fc629b712755757b95c7488387127faff5d858c4bbbb1b55897",
+      "lufs": -21.02,
+      "truePeakDbtp": -4.47,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30008
+    },
+    "characters/female13/tsumo": {
+      "sha256": "a96e8c0ba698274eb3a01ab10ca5eb8d6fb4267e560e95355581d064283fbdbb",
+      "lufs": -21.01,
+      "truePeakDbtp": -4.7,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 28442
+    },
+    "characters/female14/chi": {
+      "sha256": "3ebe9865a5a645d00e1914348642b6750fbd70a7738e83275e5861a2c6aa7cfb",
+      "lufs": -21.04,
+      "truePeakDbtp": -4.45,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 36255
+    },
+    "characters/female14/kan": {
+      "sha256": "3e95949c9943ddcb1895502cc5b93ceab6440b16197fdcfee5763341656fa0a5",
+      "lufs": -21,
+      "truePeakDbtp": -6.57,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 31716
+    },
+    "characters/female14/pon": {
+      "sha256": "99ded4638dc3b0f10a56ad7fea8e72f1231886fc106da78ed0c67e7f723ff274",
+      "lufs": -21.05,
+      "truePeakDbtp": -5.52,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 31534
+    },
+    "characters/female14/riichi": {
+      "sha256": "5af85520b573cd2b9fd6a881b2fe1d23c0ac23e8d5079043071175104eb66593",
+      "lufs": -20.97,
+      "truePeakDbtp": -5.77,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 35534
+    },
+    "characters/female14/ron": {
+      "sha256": "74a03f1c533846a11d988454a315367969aeed797e5e8e25a0b1f442f1ff7c7b",
+      "lufs": -21.02,
+      "truePeakDbtp": -6.58,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 33608
+    },
+    "characters/female14/tsumo": {
+      "sha256": "419bad91b987fdd9f1dd38f3c886278819a1c210d9000326cb78ac2809296488",
+      "lufs": -20.97,
+      "truePeakDbtp": -6.66,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 35223
+    },
+    "characters/female2/chi": {
+      "sha256": "cf5dc69910f57ed1288faf33ebc5343da85d10248c237cec0911bb24f3c9dbe6",
+      "lufs": -21.01,
+      "truePeakDbtp": -6.59,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 39058
+    },
+    "characters/female2/kan": {
+      "sha256": "e295f61af76b7d3b371e5d68bb7001bf1e41a3dcbfbc816a3ff153a547e0fde0",
+      "lufs": -21.03,
+      "truePeakDbtp": -7.31,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 35132
+    },
+    "characters/female2/pon": {
+      "sha256": "5f1fc11d1e5f3554483fd67483178dc73623a514a2c5621db3b0f50a8ac04a30",
+      "lufs": -21.01,
+      "truePeakDbtp": -6.45,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 33355
+    },
+    "characters/female2/riichi": {
+      "sha256": "86abc09381737d2c1e54f6beedb35e2ae9499e2a9ebad9a0b61d7e35f620db61",
+      "lufs": -21.01,
+      "truePeakDbtp": -5.68,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 37320
+    },
+    "characters/female2/ron": {
+      "sha256": "e98ec1614af04120546d5dc939a01f0a011d45fb5a83761807e5ccd0c2371f79",
+      "lufs": -21.01,
+      "truePeakDbtp": -7.39,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 35364
+    },
+    "characters/female2/tsumo": {
+      "sha256": "a0726fc33342f418cb14cd6ea323ca1252f87682d70c7ee4997c289ee59a5b70",
+      "lufs": -21.02,
+      "truePeakDbtp": -8.79,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 26156
+    },
+    "characters/female3/chi": {
+      "sha256": "a5297a5206ca317702e437aa6a2664beb9d3e237c0f7b69ae1365b1755022e71",
+      "lufs": -21.02,
+      "truePeakDbtp": -9.18,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 42371
+    },
+    "characters/female3/kan": {
+      "sha256": "ee37c7db5777b357fce5f3a693819442e4a03922aa7c806ee74d67fbccd0e3d3",
+      "lufs": -21.01,
+      "truePeakDbtp": -8.17,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 32954
+    },
+    "characters/female3/pon": {
+      "sha256": "ccc4aaab70d64dd6a57f2a96326b7970b09352614c7a097b288ea03f198e3630",
+      "lufs": -20.98,
+      "truePeakDbtp": -7.97,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 34039
+    },
+    "characters/female3/riichi": {
+      "sha256": "293f8d31b184f87197a209f13e760d0c6dba70f560b1c173e111972d9a267d55",
+      "lufs": -20.94,
+      "truePeakDbtp": -8.23,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 40832
+    },
+    "characters/female3/ron": {
+      "sha256": "ae1d021478adae39f8daa9a328167cf401c6476f23c97040e819980587358702",
+      "lufs": -20.99,
+      "truePeakDbtp": -3.7,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 35971
+    },
+    "characters/female3/tsumo": {
+      "sha256": "cfdeb5e9101f6e3b3e2c43d6409de0ae093ff9fc6af853804e38d32f53925f39",
+      "lufs": -20.99,
+      "truePeakDbtp": -7.87,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 26969
+    },
+    "characters/female4/chi": {
+      "sha256": "58c63e6dbce8fb87aa81a80288dd32aa9a3c9331cf83f04cd815b8b4bb4878ce",
+      "lufs": -21,
+      "truePeakDbtp": -6.41,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 34475
+    },
+    "characters/female4/kan": {
+      "sha256": "4d423bce8731ca95f5e3714a47ea9aa18ddf775469c43f0c3b7249b95821d22d",
+      "lufs": -21,
+      "truePeakDbtp": -6.65,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 31904
+    },
+    "characters/female4/pon": {
+      "sha256": "2399223bb068834d2332c65f1bb58cb313f6b0c802e2a22b7d1686e277e19d0e",
+      "lufs": -21.05,
+      "truePeakDbtp": -3.19,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30503
+    },
+    "characters/female4/riichi": {
+      "sha256": "40cf0f0cb4e6204df9f5f16ff698d97ddc92de95f132984740f2b8ca5d791d0e",
+      "lufs": -21.05,
+      "truePeakDbtp": -6.13,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 38094
+    },
+    "characters/female4/ron": {
+      "sha256": "162618fb4146feffca2c609f4d79cb6c7aba1c8da5787b0850c79f1ae9b1f86d",
+      "lufs": -20.95,
+      "truePeakDbtp": -5.88,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 33572
+    },
+    "characters/female4/tsumo": {
+      "sha256": "7e6ea57c2acfdd726215ce62f78d552d61052a8667fc745530b0621d5a9e4e22",
+      "lufs": -20.99,
+      "truePeakDbtp": -9.12,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 24726
+    },
+    "characters/female5/chi": {
+      "sha256": "978c0df81ce8f16c68379c1ac789cd4a6380d5595a6de3c7052cb6f64bf62683",
+      "lufs": -20.99,
+      "truePeakDbtp": -6.08,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 34558
+    },
+    "characters/female5/kan": {
+      "sha256": "2f1a4869714e554cc7d3590928e3fa5998d14a8be13ba055aec2cf4864255786",
+      "lufs": -21.02,
+      "truePeakDbtp": -4.2,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 31157
+    },
+    "characters/female5/pon": {
+      "sha256": "3f1d27a7af4d936b7c977701c9e8cd7bdc25b148f709df5f29d2c2e454003584",
+      "lufs": -20.98,
+      "truePeakDbtp": -5.33,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30982
+    },
+    "characters/female5/riichi": {
+      "sha256": "767b706072463044c490038075d05379bf155c2163c0ddcaf4c4cd3f20ae11cd",
+      "lufs": -21.08,
+      "truePeakDbtp": -4.29,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 36916
+    },
+    "characters/female5/ron": {
+      "sha256": "533cb589ff91c66ac1405df9ffc4ff8cb6d5ecf15c599e62ce696ba223f11813",
+      "lufs": -21.04,
+      "truePeakDbtp": -3.83,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 32587
+    },
+    "characters/female5/tsumo": {
+      "sha256": "353751058fd86317d80404bce1332e216a49a5ce4ad2ba46f1d681e4e904daf4",
+      "lufs": -21.01,
+      "truePeakDbtp": -5.86,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30956
+    },
+    "characters/female6/chi": {
+      "sha256": "7c172073041b8234769268fab795ed4a5cfe5f4fea1c3d29fec1522d1e8f547a",
+      "lufs": -20.96,
+      "truePeakDbtp": -7.41,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 36667
+    },
+    "characters/female6/kan": {
+      "sha256": "a9253c401196794eaf1245d97aeee1ec638a845300c86cbc1b593ba30fb460d3",
+      "lufs": -21.03,
+      "truePeakDbtp": -5.89,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30971
+    },
+    "characters/female6/pon": {
+      "sha256": "76af06a8c0cb92f84047b7807c876c9d6f63bfc21e0ecb8a5e8c9867e182708c",
+      "lufs": -20.99,
+      "truePeakDbtp": -4.81,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30488
+    },
+    "characters/female6/riichi": {
+      "sha256": "0c37778704ff859248a83b21c0c08d07fa18fad970d5f2e36d88903412dbcf4d",
+      "lufs": -21.01,
+      "truePeakDbtp": -5.1,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 38592
+    },
+    "characters/female6/ron": {
+      "sha256": "f38976945c1fb450850e3e9c628c296ddcd0603bac06da011c01f0eae67cf19a",
+      "lufs": -21.03,
+      "truePeakDbtp": -6.81,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 31632
+    },
+    "characters/female6/tsumo": {
+      "sha256": "1280db8856358c1bde4ef2de2504ed4086df287d8e84b4456094f64796ba93cf",
+      "lufs": -21.05,
+      "truePeakDbtp": -7.09,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30434
+    },
+    "characters/female7/chi": {
+      "sha256": "8f19daa9a6067f6796d71a38243bce32aa5d410634790f4f29fb55e9b7a0fdbe",
+      "lufs": -21.03,
+      "truePeakDbtp": -6.9,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 34623
+    },
+    "characters/female7/kan": {
+      "sha256": "227bdb803f5a2b32ed31495cd7ccb34ee9ca85853d0f2bee43fb7136234deab1",
+      "lufs": -20.98,
+      "truePeakDbtp": -4.23,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30960
+    },
+    "characters/female7/pon": {
+      "sha256": "0a10231b9850d2d1444c269d0624e2b82cb9b7ca49f31991778d004abd91b6ef",
+      "lufs": -21.02,
+      "truePeakDbtp": -5.27,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30843
+    },
+    "characters/female7/riichi": {
+      "sha256": "7b6abb8a9df31b4d4eb1500539bf67b3e9198ec3b6fc7d625186636bfdd7c894",
+      "lufs": -20.96,
+      "truePeakDbtp": -5.24,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 36914
+    },
+    "characters/female7/ron": {
+      "sha256": "8feb6cb02ba0e64ac12531d4528eb022dadb07207a985af9832478ce0542f683",
+      "lufs": -21.03,
+      "truePeakDbtp": -5.1,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 32447
+    },
+    "characters/female7/tsumo": {
+      "sha256": "19d622791c64de2fd655cbe309ed4ab66d9c84344b31ba42a4128a23ab1bc847",
+      "lufs": -21,
+      "truePeakDbtp": -6.84,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30547
+    },
+    "characters/female8/chi": {
+      "sha256": "760a1ce3695e3a79c26906b9eed5a3e34a6c7493419e57bc5b6378706d565076",
+      "lufs": -21.01,
+      "truePeakDbtp": -7.4,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 37934
+    },
+    "characters/female8/kan": {
+      "sha256": "c88f08c8516547f1eab31ea7d24fa5569d09c590fe72aaa0ba94f10aedcc42e0",
+      "lufs": -20.99,
+      "truePeakDbtp": -6.33,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 31506
+    },
+    "characters/female8/pon": {
+      "sha256": "6e17117817c9c32c000365f98051e183eed27e49e6a83af62341da0dc39cc8cf",
+      "lufs": -20.97,
+      "truePeakDbtp": -3.68,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 33706
+    },
+    "characters/female8/riichi": {
+      "sha256": "01b2587fe6c9e07455c908debae6736b02eaaef56d1e3194e77618e74350c7e3",
+      "lufs": -21.01,
+      "truePeakDbtp": -7.97,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 37002
+    },
+    "characters/female8/ron": {
+      "sha256": "285bb5575ef25f293b41ba59b6af21084d13393e484aa7e63032377e55d8895d",
+      "lufs": -21.03,
+      "truePeakDbtp": -4.7,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 35624
+    },
+    "characters/female8/tsumo": {
+      "sha256": "8a1189d7aa70c7d65f102aaf844471d795ae447f144909774462737eb0aeda2f",
+      "lufs": -21,
+      "truePeakDbtp": -8.42,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 26189
+    },
+    "characters/female9/chi": {
+      "sha256": "96ee4c4a0c42fdcf218aa24da33afa60542ff64ff94b64d780d344bccd4bbc5b",
+      "lufs": -20.93,
+      "truePeakDbtp": -7.09,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 35991
+    },
+    "characters/female9/kan": {
+      "sha256": "9f6404fd4ba6e65f4abf6d0cf713c7225765888b91889b86024fc09e4e6a725a",
+      "lufs": -21.04,
+      "truePeakDbtp": -7.12,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 29592
+    },
+    "characters/female9/pon": {
+      "sha256": "e7fe791356173b70e8971eea1b7be4a28c60c2b0c62f7d19a539ea1f65aa1bc4",
+      "lufs": -21.03,
+      "truePeakDbtp": -8.35,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 31001
+    },
+    "characters/female9/riichi": {
+      "sha256": "5794e32c37e5758b818457024c5b34476d41a30798619d586bc36ee17db7edd4",
+      "lufs": -21,
+      "truePeakDbtp": -4.77,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 32781
+    },
+    "characters/female9/ron": {
+      "sha256": "b6ee4e0991740a99de7193aecb1d7eb0ed02d261599d0573098995bef532ec67",
+      "lufs": -21,
+      "truePeakDbtp": -7.97,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 33324
+    },
+    "characters/female9/tsumo": {
+      "sha256": "4352e296cc284a3cba991f2a2be1e2496494752fb88fb33c7e7dfcf0a09e6d1e",
+      "lufs": -21.07,
+      "truePeakDbtp": -5.28,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 31389
+    },
+    "characters/male1/chi": {
+      "sha256": "2d8ef915e37726029f4b93e50da8b9a8df279521f7ad9f964628f83f92c3249d",
+      "lufs": -21,
+      "truePeakDbtp": -5.68,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 31727
+    },
+    "characters/male1/kan": {
+      "sha256": "e92bdfcde4441da1e94f1c939cd4120b7f188ad25030b986b26de5a5fc0d23ef",
+      "lufs": -21.03,
+      "truePeakDbtp": -5.81,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 29550
+    },
+    "characters/male1/pon": {
+      "sha256": "0921bf2e1b13325db1fdeea87097080d638d525c3267b89d86d132cef8e32773",
+      "lufs": -21.01,
+      "truePeakDbtp": -7.12,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 26927
+    },
+    "characters/male1/riichi": {
+      "sha256": "b547237d1967985c59504643ba47c3b1647d4328ba1743e5f59b4a9579caf9ef",
+      "lufs": -21.07,
+      "truePeakDbtp": -5.81,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 31658
+    },
+    "characters/male1/ron": {
+      "sha256": "999f15c491a2fc20c6bc4fd9eef585569338034766b5249f1bbb13e66bfcabdc",
+      "lufs": -21.03,
+      "truePeakDbtp": -3.49,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30469
+    },
+    "characters/male1/tsumo": {
+      "sha256": "c1c7c50bbe5b1c4266c3e5f0b022a88d33ad0d2b73ef57232ebad33bc519e1ab",
+      "lufs": -20.91,
+      "truePeakDbtp": -7.61,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 32633
+    },
+    "characters/male2/chi": {
+      "sha256": "2a5d1be5b53da41a6075d55614b62ac1b5a3546313605b1a239284c952bbc43c",
+      "lufs": -20.95,
+      "truePeakDbtp": -6.83,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 33350
+    },
+    "characters/male2/kan": {
+      "sha256": "6bb0a9a92dac709e2f735ea44e808637d19460e14c70ab858f52a5c278e95d01",
+      "lufs": -20.95,
+      "truePeakDbtp": -2.46,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 26803
+    },
+    "characters/male2/pon": {
+      "sha256": "fca2853809335fccc8c4616edfcec044ae6ac5b3b52229dec5fd7fcde3fb8764",
+      "lufs": -21.03,
+      "truePeakDbtp": -3.43,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 28039
+    },
+    "characters/male2/riichi": {
+      "sha256": "516bb561efe05bd531dfc03cb98409bfa1051e02450f5a2c90a892350d767f1c",
+      "lufs": -21.04,
+      "truePeakDbtp": -5.9,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 34187
+    },
+    "characters/male2/ron": {
+      "sha256": "7e3833a68ba75a10775576b74c4c895c517eb41be66bc3ef0990b5511d6e4062",
+      "lufs": -20.98,
+      "truePeakDbtp": -4.05,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30581
+    },
+    "characters/male2/tsumo": {
+      "sha256": "32d5b411b2177dcb4bfadb1e65da19d525646c0f996f916a9bff0258998ba460",
+      "lufs": -21.04,
+      "truePeakDbtp": -5.99,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 23226
+    },
+    "characters/male3/chi": {
+      "sha256": "eb272e282738300fce46d83cf52348ddba77176b5fda6049f34dc55163c46300",
+      "lufs": -20.99,
+      "truePeakDbtp": -5.04,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 35102
+    },
+    "characters/male3/kan": {
+      "sha256": "8d00a0e1498293671f08b207a6f53c46a74a586d584bbe1a8753e9e75d3bc57f",
+      "lufs": -20.95,
+      "truePeakDbtp": -1.89,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 32555
+    },
+    "characters/male3/pon": {
+      "sha256": "a64a8958f3865b803f06dc674c17979b1f232b20aa86ef2836af7dcaa7ec1547",
+      "lufs": -21.04,
+      "truePeakDbtp": -2.85,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30764
+    },
+    "characters/male3/riichi": {
+      "sha256": "3aada3e30e4e4f9eb70c9629bc1f35b16b727831b15a3ee3c760521871114165",
+      "lufs": -21.01,
+      "truePeakDbtp": -2.69,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 39320
+    },
+    "characters/male3/ron": {
+      "sha256": "6fc555ca5dff847a069c76a7fe4fa51d9c17b856ce4030372b628012d5598f4e",
+      "lufs": -21.01,
+      "truePeakDbtp": -4.87,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 34671
+    },
+    "characters/male3/tsumo": {
+      "sha256": "95ea54e35ede79972c7f0767b05cb5a608793c6233fb8a47b84580a1f7e0a188",
+      "lufs": -20.98,
+      "truePeakDbtp": -6.03,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 24567
+    },
+    "characters/male4/chi": {
+      "sha256": "656a74c3910a2a159fbfdab502a42dd19687b2a8ab81197c2efa17e31d80052d",
+      "lufs": -20.98,
+      "truePeakDbtp": -7.73,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 35611
+    },
+    "characters/male4/kan": {
+      "sha256": "5dd0d9fa6499e41eb7382362bf53fe591834ea4e7b994703d023a357159ec740",
+      "lufs": -21.03,
+      "truePeakDbtp": -4.17,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30087
+    },
+    "characters/male4/pon": {
+      "sha256": "d35dbdb46844e44c8cbfc2213184c98d05a13c5badbb34aa96963df25a796cac",
+      "lufs": -20.97,
+      "truePeakDbtp": -4.24,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 30447
+    },
+    "characters/male4/riichi": {
+      "sha256": "e06ad6208b52be087e76836730cbf619a73c6e211a6cdbd4f18baf1eb32d3be6",
+      "lufs": -20.98,
+      "truePeakDbtp": -5.33,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 40156
+    },
+    "characters/male4/ron": {
+      "sha256": "8a35c0c33f2520fc5cadb39e89a39fc49bfc90ba1e9c7796d1ad888908d61ef3",
+      "lufs": -20.99,
+      "truePeakDbtp": -6.37,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 32207
+    },
+    "characters/male4/tsumo": {
+      "sha256": "b6ad7409326ce353f6587c0a3833a7c4d4796e322856a931879fd25efca0d480",
+      "lufs": -21,
+      "truePeakDbtp": -6.17,
+      "sampleRate": 44100,
+      "channels": 1,
+      "samples": 25261
+    }
+  }
+}

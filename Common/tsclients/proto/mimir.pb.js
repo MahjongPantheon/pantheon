@@ -77,6 +77,14 @@ export async function GetGamingProfile(onlineAccountPayload, config) {
   );
   return GamingProfile.decode(response);
 }
+export async function ClaimGamingAchievement(claimGamingAchievementPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/ClaimGamingAchievement",
+    ClaimGamingAchievementPayload.encode(claimGamingAchievementPayload),
+    config
+  );
+  return ClaimGamingAchievementResponse.decode(response);
+}
 export async function RecordGamingSession(recordOnlineSessionPayload, config) {
   const response = await PBrequest(
     "/common.Mimir/RecordGamingSession",
@@ -782,6 +790,14 @@ export async function GetGamingProfileJSON(onlineAccountPayload, config) {
     config
   );
   return GamingProfileJSON.decode(response);
+}
+export async function ClaimGamingAchievementJSON(claimGamingAchievementPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/ClaimGamingAchievement",
+    ClaimGamingAchievementPayloadJSON.encode(claimGamingAchievementPayload),
+    config
+  );
+  return ClaimGamingAchievementResponseJSON.decode(response);
 }
 export async function RecordGamingSessionJSON(recordOnlineSessionPayload, config) {
   const response = await JSONrequest(
@@ -1533,6 +1549,18 @@ export function createMimir(service) {
           json: protoFrey.OnlineAccountPayloadJSON
         },
         output: { protobuf: GamingProfile, json: GamingProfileJSON }
+      },
+      ClaimGamingAchievement: {
+        name: "ClaimGamingAchievement",
+        handler: service.ClaimGamingAchievement,
+        input: {
+          protobuf: ClaimGamingAchievementPayload,
+          json: ClaimGamingAchievementPayloadJSON
+        },
+        output: {
+          protobuf: ClaimGamingAchievementResponse,
+          json: ClaimGamingAchievementResponseJSON
+        }
       },
       RecordGamingSession: {
         name: "RecordGamingSession",
@@ -2565,6 +2593,7 @@ export const GamingAchievement = {
       progress: 0,
       target: 0,
       unlockedAt: void 0,
+      claimedAt: void 0,
       ...msg
     };
   },
@@ -2589,6 +2618,9 @@ export const GamingAchievement = {
     }
     if (msg.unlockedAt != void 0) {
       writer.writeString(6, msg.unlockedAt);
+    }
+    if (msg.claimedAt != void 0) {
+      writer.writeString(7, msg.claimedAt);
     }
     return writer;
   },
@@ -2621,6 +2653,136 @@ export const GamingAchievement = {
         }
         case 6: {
           msg.unlockedAt = reader.readString();
+          break;
+        }
+        case 7: {
+          msg.claimedAt = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const ClaimGamingAchievementPayload = {
+  /**
+   * Serializes ClaimGamingAchievementPayload to protobuf.
+   */
+  encode: function(msg) {
+    return ClaimGamingAchievementPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes ClaimGamingAchievementPayload from protobuf.
+   */
+  decode: function(bytes) {
+    return ClaimGamingAchievementPayload._readMessage(
+      ClaimGamingAchievementPayload.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes ClaimGamingAchievementPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      achievementId: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.achievementId) {
+      writer.writeString(1, msg.achievementId);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.achievementId = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const ClaimGamingAchievementResponse = {
+  /**
+   * Serializes ClaimGamingAchievementResponse to protobuf.
+   */
+  encode: function(msg) {
+    return ClaimGamingAchievementResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes ClaimGamingAchievementResponse from protobuf.
+   */
+  decode: function(bytes) {
+    return ClaimGamingAchievementResponse._readMessage(
+      ClaimGamingAchievementResponse.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes ClaimGamingAchievementResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      profile: GamingProfile.initialize(),
+      account: protoFrey.OnlineAccount.initialize(),
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.profile) {
+      writer.writeMessage(1, msg.profile, GamingProfile._writeMessage);
+    }
+    if (msg.account) {
+      writer.writeMessage(
+        2,
+        msg.account,
+        protoFrey.OnlineAccount._writeMessage
+      );
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          reader.readMessage(msg.profile, GamingProfile._readMessage);
+          break;
+        }
+        case 2: {
+          reader.readMessage(msg.account, protoFrey.OnlineAccount._readMessage);
           break;
         }
         default: {
@@ -10083,6 +10245,7 @@ export const GamingAchievementJSON = {
       progress: 0,
       target: 0,
       unlockedAt: void 0,
+      claimedAt: void 0,
       ...msg
     };
   },
@@ -10108,6 +10271,9 @@ export const GamingAchievementJSON = {
     }
     if (msg.unlockedAt != void 0) {
       json["unlockedAt"] = msg.unlockedAt;
+    }
+    if (msg.claimedAt != void 0) {
+      json["claimedAt"] = msg.claimedAt;
     }
     return json;
   },
@@ -10138,6 +10304,118 @@ export const GamingAchievementJSON = {
     const _unlockedAt_ = json["unlockedAt"] ?? json["unlocked_at"];
     if (_unlockedAt_) {
       msg.unlockedAt = _unlockedAt_;
+    }
+    const _claimedAt_ = json["claimedAt"] ?? json["claimed_at"];
+    if (_claimedAt_) {
+      msg.claimedAt = _claimedAt_;
+    }
+    return msg;
+  }
+};
+export const ClaimGamingAchievementPayloadJSON = {
+  /**
+   * Serializes ClaimGamingAchievementPayload to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(ClaimGamingAchievementPayloadJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes ClaimGamingAchievementPayload from JSON.
+   */
+  decode: function(json) {
+    return ClaimGamingAchievementPayloadJSON._readMessage(
+      ClaimGamingAchievementPayloadJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes ClaimGamingAchievementPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      achievementId: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.achievementId) {
+      json["achievementId"] = msg.achievementId;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _achievementId_ = json["achievementId"] ?? json["achievement_id"];
+    if (_achievementId_) {
+      msg.achievementId = _achievementId_;
+    }
+    return msg;
+  }
+};
+export const ClaimGamingAchievementResponseJSON = {
+  /**
+   * Serializes ClaimGamingAchievementResponse to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(
+      ClaimGamingAchievementResponseJSON._writeMessage(msg)
+    );
+  },
+  /**
+   * Deserializes ClaimGamingAchievementResponse from JSON.
+   */
+  decode: function(json) {
+    return ClaimGamingAchievementResponseJSON._readMessage(
+      ClaimGamingAchievementResponseJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes ClaimGamingAchievementResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      profile: GamingProfileJSON.initialize(),
+      account: protoFrey.OnlineAccountJSON.initialize(),
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.profile) {
+      const _profile_ = GamingProfileJSON._writeMessage(msg.profile);
+      if (Object.keys(_profile_).length > 0) {
+        json["profile"] = _profile_;
+      }
+    }
+    if (msg.account) {
+      const _account_ = protoFrey.OnlineAccountJSON._writeMessage(msg.account);
+      if (Object.keys(_account_).length > 0) {
+        json["account"] = _account_;
+      }
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _profile_ = json["profile"];
+    if (_profile_) {
+      GamingProfileJSON._readMessage(msg.profile, _profile_);
+    }
+    const _account_ = json["account"];
+    if (_account_) {
+      protoFrey.OnlineAccountJSON._readMessage(msg.account, _account_);
     }
     return msg;
   }

@@ -1,0 +1,3524 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Skadi 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 01:43+0100\n"
+"PO-Revision-Date: 2026-12-01 00:00+0300\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/menu.rs
+msgid "%1 / %2 wishing crystals · %3 left"
+msgstr "소원 결정 %1 / %2개 · %3개 남음"
+
+#: app/gui/application/GamingProfileView.ts:500:7
+msgid "%1 game"
+msgid_plural "%1 games"
+msgstr[0] "%1게임"
+
+#: app/gui/overlay/components/roundYaku.ts:207:7
+#: app/gui/overlay/components/waitPanel.ts:11:21
+msgid "%1 han"
+msgstr "%1 판"
+
+#: app/gui/application/GamingProfileView.ts:351:9
+#: app/gui/overlay/components/roundResults.ts:141:13
+msgid "%1 han · %2 fu"
+msgstr "%1판 · %2부"
+
+#: app/gui/overlay/components/roundResults.ts:122:63
+#: app/replay/roundEntries.ts:32:14
+msgid "%1 honba"
+msgstr "%1본장"
+
+#: app/gui/application/MenuModel.ts
+msgid "%1 joined your team!"
+msgstr "%1 님이 팀에 합류했습니다!"
+
+#: app/gui/overlay/components/waitPanel.ts:111:9
+msgid "%1 left"
+msgid_plural "%1 left"
+msgstr[0] "%1장 남음"
+
+#: app/gui/overlay/components/gameStatus.ts:50:24
+msgid "%1 ms"
+msgstr "%1 ms"
+
+#: app/gui/audio/AudioControls.ts:192:50
+msgid "%1 volume"
+msgstr "%1 음량"
+
+#: app/gui/overlay/components/waitPanel.ts:99:47
+msgid "%1 wait"
+msgstr "%1 대기"
+
+#: app/gui/overlay/components/drawWaits.ts:52:36
+msgid "%1 waits"
+msgstr "%1의 대기패"
+
+#: app/gui/overlay/components/roundYaku.ts:206:9
+msgid "%1 × yakuman"
+msgstr "%1배 역만"
+
+#: app/gui/audio/AudioControls.ts:229:67
+msgid "%1: off"
+msgstr "%1: 끔"
+
+#: app/gui/audio/AudioControls.ts:229:38
+msgid "%1: on"
+msgstr "%1: 켬"
+
+#: app/gui/overlay/components/waitPanel.ts:10:54
+msgid "%1× Yakuman"
+msgstr "%1배 역만"
+
+#: app/gui/settings/backgroundCatalog.ts:11:14
+msgid "A moon small enough to hold"
+msgstr "손에 담을 만큼 작은 달"
+
+#: src/menu.rs app/gui/application/MenuModel.ts
+msgid "A new teammate"
+msgstr "새 팀원"
+
+#: src/menu.rs
+msgid "A new teammate!"
+msgstr "새 팀원!"
+
+#: app/gui/application/MenuModel.ts
+msgid "A ticket request is pending. Retry to recover its result."
+msgstr "행운 티켓 요청이 처리 중입니다. 다시 시도하여 결과를 확인하세요."
+
+#: src/menu.rs
+msgid "A wishing crystal!"
+msgstr "소원 결정이에요!"
+
+#: app/gui/overlay/components/roundResults.ts:68:12
+#: app/replay/roundEntries.ts:37:23
+msgid "Abortive draw"
+msgstr "도중유국"
+
+#: app/gui/settings/backgroundCatalog.ts:13:14
+msgid "Above the cloudline"
+msgstr "구름 위에서"
+
+#: app/gui/application/GamingProfileView.ts:142:13
+msgid "Achieved yakumans"
+msgstr "달성한 역만"
+
+#: app/gui/application/GamingProfileView.ts:43:22
+msgid "Achievements"
+msgstr "업적"
+
+#: app/gui/overlay/components/onlineRank.ts:16:3
+msgid "Advanced"
+msgstr "상급자"
+
+#: app/gui/settings/backgroundCatalog.ts:15:14
+msgid "After the town falls asleep"
+msgstr "마을이 잠든 뒤"
+
+#: app/gui/overlay/components/roundYaku.ts:172:12
+msgid "Aka dora"
+msgstr "적도라"
+
+#: app/i18n/characters.ts:70:17
+msgid "Akane Kurosawa"
+msgstr "구로사와 아카네"
+
+#: app/i18n/characters.ts:71:20
+msgid ""
+"Akane’s band rehearses above a mahjong parlour. The first time she brought "
+"her guitar to the Academy, a nervous student asked her to keep playing until "
+"he made his first discard. She learnt three very long songs that week."
+msgstr ""
+"아카네의 밴드는 마장 위층에서 연습한다. 처음 아카데미에 기타를 들고 간 날, 잔"
+"뜩 긴장한 학생 하나가 첫 패를 버릴 때까지 연주해 달라고 부탁했다. 그 주에 아"
+"카네는 아주 긴 곡을 세 개나 익혔다."
+
+#: app/i18n/characters.ts:112:17
+msgid "Akari Ryuzen"
+msgstr "류젠 아카리"
+
+#: app/i18n/characters.ts:113:20
+msgid ""
+"On bitter winter mornings Akari takes live coals from the fire she tends at "
+"the mountain shrine to anyone whose hearth has gone cold overnight. She "
+"carries the coals in an iron pot and her little dragon on her sleeve. At the "
+"last house the children always ask, “Could we have a light from him instead?”"
+msgstr ""
+"매섭게 추운 겨울 아침이면 아카리는 산속 신사에서 지키던 불씨를 밤새 아궁이 불"
+"이 꺼진 집마다 나눠 준다. 작은 쇠솥에는 벌겋게 달아오른 숯을 담고 소매에는 꼬"
+"마 용을 태운다. 맨 끝집에 이르면 아이들은 어김없이 조른다. “우리 집은 저 애"
+"가 불을 붙여 주면 안 돼요?”"
+
+#: app/gui/settings/backgroundCatalog.ts:17:14
+msgid "An encore in the ginkgo grove"
+msgstr "은행나무 숲의 앙코르"
+
+#: src/menu.rs
+msgid "An unanswered invitation"
+msgstr "답장이 없는 초대장"
+
+#: app/i18n/characters.ts:151:21
+msgid "Another day will do nicely. I know the way now."
+msgstr "다른 날도 좋지. 이젠 길을 아니까."
+
+#: app/i18n/characters.ts:39:21
+msgid "Another day, then. Give me a shout when I ride past!"
+msgstr "그럼 다음에 보자! 자전거 타고 지나가면 불러 줘!"
+
+#: app/i18n/characters.ts:144:21
+msgid "Another occasion, then. Thank you for thinking of me."
+msgstr "그럼 다음 기회에 뵙겠습니다. 저를 떠올려 주셔서 감사합니다."
+
+#: app/i18n/characters.ts:109:21
+msgid "Another time, perhaps. I’m rather good at making a second entrance."
+msgstr "그럼 다음 기회에. 두 번째 등장은 제가 꽤 잘하거든요."
+
+#: app/i18n/characters.ts:130:21
+msgid "Another time, then. I’ll bring a sharper pencil."
+msgstr "그럼 다음에 하자. 연필을 좀 더 뾰족하게 깎아 올게."
+
+#: app/i18n/characters.ts:49:17
+msgid "Aoi Mizushiro"
+msgstr "미즈시로 아오이"
+
+#: app/i18n/characters.ts:50:20
+msgid ""
+"The woman who charted the coasts of all seven worlds keeps a little book of "
+"her defeats at Little Sparrow. After each game Aoi sketches the hand that "
+"cost her the most, with a dotted line for her intended course. “And the "
+"shipwreck?” you asked her once. “That’s where I decided the five of bamboo "
+"was safe.”"
+msgstr ""
+"일곱 세계의 해안선을 빠짐없이 지도로 그려 낸 아오이에게는 리틀 스패로에서 진 "
+"판만 모아 둔 작은 수첩이 있다. 한 게임이 끝나면 가장 크게 잃은 국의 손패를 그"
+"리고, 애초에 가려던 뱃길을 점선으로 긋는다. “그럼 이 난파선은요?” 언젠가 당신"
+"이 물었다. “여기서 오삭은 안전하다고 생각했거든요.”"
+
+#: app/i18n/characters.ts:51:20
+msgid ""
+"This little book? Every game I’ve lost here. Care to give me a fresh page?"
+msgstr "이 수첩? 여기서 진 대국은 죄다 적어 뒀어. 새로 한 쪽 채워 줄래?"
+
+#: app/gui/overlay/components/automationControls.ts:19:12
+msgid "Automatic draw and discard"
+msgstr "자동 쯔모기리"
+
+#: app/gui/overlay/components/gameStatus.ts:61:5
+msgid "Automatic draw and discard until this game ends"
+msgstr "게임 종료까지 자동 쯔모기리"
+
+#: app/gui/overlay/components/automationControls.ts:16:12
+msgid "Automatic pass of melds"
+msgstr "후로 자동 패스"
+
+#: app/gui/overlay/components/automationControls.ts:10:12
+msgid "Automatic sorting"
+msgstr "자동 정렬"
+
+#: app/gui/overlay/components/automationControls.ts:13:12
+msgid "Automatic winning"
+msgstr "자동 화료"
+
+#: app/gui/application/MenuView.ts:497:45
+#: app/gui/application/MenuView.ts:501:29
+msgid "Back"
+msgstr "뒤로"
+
+#: app/gui/application/ShopView.ts:26:14
+msgid "Backgrounds"
+msgstr "배경"
+
+#: app/i18n/characters.ts:72:20
+msgid "Beat me and I’m in. Fair warning, I hate losing."
+msgstr "날 이기면 합류할게. 미리 말해 두는데, 난 지는 거 딱 질색이야."
+
+#: app/i18n/characters.ts:128:20
+msgid ""
+"Beat my score and I’m in. Don’t worry about beating the Eidolons. I rarely "
+"do."
+msgstr "나보다 점수만 높으면 합류할게. Eidolon까지 이길 필요는 없어. 나도 좀처럼 못 이기거든."
+
+#: app/i18n/characters.ts:149:20
+msgid ""
+"Beat this old teacher’s score and you’ll have him on your team. How’s that?"
+msgstr "이 늙은 선생보다 점수를 더 내면 자네 팀에 선생이 한 명 생기는 게지. 어떤가?"
+
+#: app/gui/settings/backgroundCatalog.ts:19:14
+msgid "Before the break"
+msgstr "쉬는 시간 전에"
+
+#: app/gui/settings/backgroundCatalog.ts:21:14
+msgid "Before the lilies close"
+msgstr "백합이 꽃잎을 닫기 전에"
+
+#: app/gui/application/GamingProfileView.ts:339:5
+msgid "Best winning hand · Last 100 games"
+msgstr "최고 화료패 · 최근 100게임"
+
+#: app/gui/application/welcome.ts:35:7
+msgid "...the door creaked, and a small bell chimed. You look around the small café, trying to spot a waiter. Your gaze is drawn to several automatic mahjong tables, where a couple of young women are chatting pleasantly at one of them. They notice you, and one of them walks over to greet the new arrival."
+msgstr "...문이 삐걱 열리고 작은 종이 울렸습니다. 당신은 종업원을 찾으며 작은 카페 안을 둘러봅니다. 여러 대의 자동 마작탁이 눈에 들어옵니다. 그중 한 탁자에서 두 젊은 여성이 다정하게 이야기를 나누고 있습니다. 당신을 발견한 두 사람 중 한 명이 새 손님을 맞이하러 다가옵니다."
+
+#: app/i18n/characters.ts:101:19
+msgid "A fair victory. I am at your service."
+msgstr "정정당당한 승리입니다. 이제 제가 힘이 되어 드리겠습니다."
+
+#: app/i18n/characters.ts:135:20
+msgid "A match, then? Finish ahead of me and I’ll gladly join you."
+msgstr "그럼 한 판 어떻습니까? 마지막에 저보다 앞서시면 기꺼이 함께하겠습니다."
+
+#: app/gui/settings/tableSurface.ts:48:14
+msgid "Blue felt"
+msgstr "파란 펠트"
+
+#: app/gui/application/MenuView.ts:1096:29
+msgid "Bot"
+msgstr "봇"
+
+#: app/gui/settings/backgroundCatalog.ts:23:14
+msgid "Breakfast at the glaziers"
+msgstr "유리 장인의 아침 식사"
+
+#: app/watch/application.ts:259:29
+msgid "Broadcast connection interrupted. Reconnecting…"
+msgstr "중계 연결이 끊겼습니다. 다시 연결 중…"
+
+#: app/gui/settings/tableSurface.ts:27:14
+msgid "Brown felt"
+msgstr "갈색 펠트"
+
+#: src/menu.rs
+msgid "Buy %1 for %2 wishing crystals"
+msgstr "소원 수정 %2개로 %1 구매"
+
+#: src/menu.rs
+msgid "Buy a wishing crystal · %1 coins"
+msgstr "소원 결정 구매 · 동전 %1개"
+
+#: src/menu.rs
+msgid "Buy gold ticket · %1 coins"
+msgstr "금빛 행운 티켓 구매 · %1코인"
+
+#: src/menu.rs
+msgid "Buy silver ticket · %1 coins"
+msgstr "은빛 행운 티켓 구매 · %1코인"
+
+#: app/gui/application/MenuView.ts:927:19 app/gui/audio/AudioControls.ts:136:33
+msgid "Cancel"
+msgstr "취소"
+
+#: app/i18n/characters.ts:81:21
+msgid "Catch me between crossings. I’m always up for a game."
+msgstr "배 운항 틈틈이 날 찾아와. 마작이라면 언제든 환영이야."
+
+#: app/i18n/characters.ts:74:21
+msgid "Catch you another night. I’ll be ready!"
+msgstr "다음에 또 저녁에 보자. 준비하고 있을게!"
+
+msgid "Change nickname"
+msgstr "닉네임 변경"
+
+#: app/gui/application/MenuView.ts:1639:32
+msgid "Change outfit"
+msgstr "의상 변경"
+
+#: app/gui/audio/AudioControls.ts:128:9
+msgid "Changing Zen mode requires reloading the page."
+msgstr "선 모드를 변경하려면 페이지를 새로고침해야 합니다."
+
+#: app/gui/overlay/components/roundYaku.ts:124:12
+msgid "Chankan"
+msgstr "창깡"
+
+#: app/gui/overlay/components/roundYaku.ts:70:12
+msgid "Chanta"
+msgstr "찬타"
+
+#: src/menu.rs
+msgid "Character story"
+msgstr "캐릭터 이야기"
+
+#: app/gui/audio/AudioControls.ts:162:15
+msgid "Character voices"
+msgstr "캐릭터 음성"
+
+#: app/gui/overlay/components/hudActions.ts:15:14
+msgid "Chi"
+msgstr "치"
+
+#: app/gui/overlay/components/roundYaku.ts:49:12
+msgid "Chiihou"
+msgstr "지화"
+
+#: app/gui/overlay/components/roundYaku.ts:91:12
+msgid "Chiitoitsu"
+msgstr "치또이쯔"
+
+#: app/gui/overlay/components/roundYaku.ts:58:12
+msgid "Chinitsu"
+msgstr "청일색"
+
+#: app/gui/overlay/components/roundYaku.ts:40:12
+msgid "Chinroutou"
+msgstr "청노두"
+
+#: app/gui/overlay/components/roundYaku.ts:163:12
+msgid "Chun"
+msgstr "중"
+
+#: app/gui/overlay/components/roundYaku.ts:16:12
+msgid "Chuuren poutou"
+msgstr "구련보등"
+
+#: app/gui/overlay/components/roundYaku.ts:13:12
+msgid "Chuuren poutou (9-sided)"
+msgstr "순정구련보등"
+
+msgid "Claim"
+msgstr "받기"
+
+msgid "Claim %1 coins"
+msgstr "코인 %1개 받기"
+
+#: app/gui/application/MessagesView.ts:315:53
+msgid "Claim all gifts"
+msgstr "모든 선물 받기"
+
+#: app/gui/settings/cosmeticCatalog.ts:11:14
+msgid "Classic"
+msgstr "클래식"
+
+#: app/gui/application/welcome.ts:26:9
+msgid "Click to continue"
+msgstr "클릭하여 계속하기"
+
+#: app/gui/application/welcome.ts:27:10
+msgid "Click to enter"
+msgstr "클릭하여 입장하기"
+
+#: app/gui/application/welcome.ts:25:11
+msgid "Click to reveal the message"
+msgstr "클릭하여 메시지 전체 보기"
+
+#: app/gui/application/welcome.ts:28:10
+msgid "Click to try again"
+msgstr "클릭하여 다시 시도하기"
+
+msgid "Close"
+msgstr "닫기"
+
+#: app/gui/application/PortraitViewer.ts:110:34
+msgid "Close portrait"
+msgstr "초상화 닫기"
+
+#: app/replay/RoundList.ts:54:7
+msgid "Close round list"
+msgstr "국 목록 닫기"
+
+#: app/gui/audio/AudioControls.ts:152:7
+msgid "Close settings"
+msgstr "설정 닫기"
+
+#: app/gui/application/widgets.ts:333:22
+msgid "Code phrase"
+msgstr "로그인 코드"
+
+#: app/gui/application/MessagesView.ts:199:67
+msgid "Coins"
+msgstr "코인"
+
+#: app/gui/application/MenuView.ts:1395:14
+#: app/gui/overlay/components/sessionResults.ts:240:11
+msgid "Coins: %1"
+msgstr "코인: %1"
+
+#: app/gui/kit/expandable.ts:178:40
+msgid "Collapse automatic play controls"
+msgstr "자동 플레이 설정 접기"
+
+#: app/replay/ReplayToolbar.ts:71:9
+msgid "Collapse replay controls"
+msgstr "리플레이 조작 접기"
+
+#: app/replay/ReplayToolbar.ts:70:9
+msgid "Collapse watch controls"
+msgstr "관전 조작 접기"
+
+#: app/i18n/achievements.ts:14:25
+msgid "Collect %1 dora"
+msgstr "도라 %1개 모으기"
+
+#: src/menu.rs
+msgid "Common lobby"
+msgstr "공용 로비"
+
+#: app/gui/application/MenuView.ts:1279:45
+msgid "Complete registration"
+msgstr "회원가입 완료"
+
+#: app/gui/overlay/components/roundResults.ts:450:27
+msgid "Confirm in %1s%2"
+msgstr "%1초 내 확인%2"
+
+#: app/gui/overlay/components/roundResults.ts:443:13
+msgid "Confirm when you are ready to continue"
+msgstr "계속할 준비가 되면 확인하세요"
+
+#: app/watch/application.ts:49:27 app/watch/application.ts:284:29
+msgid "Connecting to broadcast…"
+msgstr "중계 연결 중…"
+
+#: app/gui/overlay/components/gameStatus.ts:47:29
+msgid "Connection unstable"
+msgstr "연결 불안정"
+
+#: app/gui/overlay/components/gameStatus.ts:212:54
+msgid "Connection: %1"
+msgstr "연결: %1"
+
+#: app/gui/overlay/components/roundResults.ts:204:60
+#: app/gui/overlay/components/roundResults.ts:253:55
+#: app/gui/overlay/components/roundResults.ts:435:9
+msgid "Continue"
+msgstr "계속"
+
+#: app/gui/overlay/components/roundResults.ts:434:11
+msgid "Continue to next round"
+msgstr "다음 국으로"
+
+#: app/gui/overlay/components/roundResults.ts:433:11
+msgid "Continue to results"
+msgstr "최종 결과로"
+
+#: app/gui/overlay/components/sessionResults.ts:164:34
+msgid "Copied"
+msgstr "복사됨"
+
+#: app/gui/application/MenuView.ts:1166:9
+#: app/gui/overlay/components/sessionResults.ts:109:66
+#: app/gui/overlay/components/sessionResults.ts:165:59
+#: app/gui/overlay/components/sessionResults.ts:283:23
+msgid "Copy link"
+msgstr "링크 복사"
+
+#: app/gui/overlay/components/sessionResults.ts:164:54
+#: app/gui/overlay/components/watchLinkButton.ts:47:48
+msgid "Copy unavailable"
+msgstr "복사할 수 없음"
+
+#: app/gui/overlay/components/watchLinkButton.ts:25:46
+msgid "Copy watch link"
+msgstr "관전 링크 복사"
+
+#: app/gui/application/GamingProfileView.ts:355:41
+#: app/i18n/achievements.ts:17:48
+msgid "Counted yakuman"
+msgstr "헤아림 역만"
+
+#: app/gui/overlay/components/roundYaku.ts:31:12
+msgid "Daisangen"
+msgstr "대삼원"
+
+#: app/gui/overlay/components/roundYaku.ts:55:12
+msgid "Daisharin"
+msgstr "대차륜"
+
+#: app/gui/overlay/components/roundYaku.ts:25:12
+msgid "Daisuushii"
+msgstr "대사희"
+
+#: app/gui/application/GamingProfileView.ts:445:20
+msgid "Damaten"
+msgstr "다마텐"
+
+#: app/gui/overlay/components/gameStatus.ts:149:51
+msgid "Decision time"
+msgstr "결정 시간"
+
+#: app/gui/overlay/hud.ts:873:20
+msgid "Declare %1"
+msgstr "%1 선언"
+
+#: src/menu.rs
+msgid "Decline"
+msgstr "거절"
+
+#: app/i18n/characters.ts:94:19
+msgid "Did you hear that tiny ‘yes’? That was me when I saw your score."
+msgstr "조그맣게 ‘됐다!’ 하는 소리 들었어? 네 점수를 본 내가 낸 소리야."
+
+#: app/gui/overlay/components/automationControls.ts:40:72
+msgid "Discard"
+msgstr "버리기"
+
+#: app/replay/roundEntries.ts:41:38
+msgid "Discarder: %1"
+msgstr "방총자: %1"
+
+#: app/gui/overlay/components/gameStatus.ts:43:50
+msgid "Disconnected"
+msgstr "연결 끊김"
+
+#: app/gui/settings/backgroundCatalog.ts:25:14
+msgid "Dont turn it yet"
+msgstr "아직 뒤집지 마"
+
+#: app/gui/application/GamingProfileView.ts:378:27
+#: app/gui/overlay/components/roundResults.ts:614:35
+#: app/gui/overlay/components/roundYaku.ts:166:12
+msgid "Dora"
+msgstr "도라"
+
+#: app/gui/overlay/components/roundYaku.ts:94:12
+msgid "Double riichi"
+msgstr "더블 리치"
+
+#: src/ui.rs
+msgid "Double-click"
+msgstr "더블 클릭"
+
+#: app/gui/application/PortraitViewer.ts:105:22
+msgid ""
+"Drag to explore the outfit. Scroll or use the slider to zoom. Press Escape "
+"to close."
+msgstr ""
+"드래그하여 의상을 살펴보세요. 스크롤하거나 슬라이더를 사용하여 확대·축소하세"
+"요. Escape 키를 누르면 닫힙니다."
+
+#: app/gui/overlay/characters/DeclarationTitle.ts:44:74
+#: app/gui/overlay/components/hudActions.ts:50:14 app/gui/overlay/hud.ts:152:70
+#: app/gui/overlay/hud.ts:232:60
+msgid "Draw"
+msgstr "유국"
+
+#: app/gui/settings/cosmeticCatalog.ts:29:14
+msgid "Drumstick"
+msgstr "닭다리"
+
+#: app/gui/application/GamingProfileView.ts:460:10
+#: app/gui/overlay/components/greeting.ts:28:22
+#: app/gui/overlay/components/waitPanel.ts:18:9 app/i18n/achievements.ts:11:21
+#: app/replay/roundEntries.ts:8:12
+msgid "East"
+msgstr "동"
+
+#: app/gui/overlay/components/roundYaku.ts:133:12
+msgid "East round wind"
+msgstr "장풍: 동"
+
+#: app/gui/overlay/components/roundYaku.ts:145:12
+msgid "East seat wind"
+msgstr "자풍: 동"
+
+#: app/gui/audio/AudioControls.ts:161:16
+msgid "Effects"
+msgstr "효과음"
+
+#: app/i18n/characters.ts:119:17
+msgid "Eirlys Snowfeather"
+msgstr "에이릴리스 스노페더"
+
+#: app/i18n/characters.ts:120:20
+msgid ""
+"Eirlys had learnt to keep a perfectly straight face while waiting for her "
+"winning tile. It took her rather longer to discover why Hiyori kept "
+"glancing at her tea. The little cloud of steam above the cup had begun to "
+"snow. The next evening Hiyori brought Eirlys a cup with a lid. Eirlys, "
+"who’d noticed a thing or two herself, brought Hiyori a woolly hat big "
+"enough to hide both ears."
+msgstr ""
+"에이릴리스는 화료패를 기다리면서도 표정 하나 바꾸지 않는 법을 익혔다. 히요리가 왜 자꾸 자기 찻잔을 힐끔거리는지 알아차리는 데는 "
+"그보다 훨씬 오래 걸렸다. 찻잔 위로 피어오른 하얀 김이 작은 구름이 되어 눈을 뿌리고 있었다. 다음 날 저녁 히요리는 에이릴리스에게"
+" 뚜껑 달린 찻잔을 가져다주었다. 에이릴리스도 나름 눈치챈 게 있어서 히요리에게 두 귀가 쏙 가려지는 털모자를 가져다주었다."
+
+#: app/gui/application/widgets.ts:329:14
+msgid "Email"
+msgstr "이메일"
+
+#: app/gui/settings/cosmeticCatalog.ts:19:14
+msgid "Ember basalt"
+msgstr "잿불 현무암"
+
+#: app/gui/application/MenuView.ts:593:32
+#: app/gui/application/MenuView.ts:692:50
+msgid "Event lobbies"
+msgstr "이벤트 로비"
+
+#: app/gui/application/MenuView.ts:822:9
+msgid "Event lobby"
+msgstr "이벤트 로비"
+
+#: src/menu.rs
+msgid "You can fold the ticket and whisper a magic phrase to it, and something unusual will happen. Maybe, a new acquaintance will hear you calling and come to play with you."
+msgstr "티켓을 접어 마법의 말을 속삭이면 신기한 일이 일어날 거예요. 새로운 친구가 당신의 부름을 듣고 함께 마작을 하러 찾아올지도 몰라요."
+
+#: app/gui/overlay/components/roundResults.ts:65:12
+#: app/replay/roundEntries.ts:36:15
+msgid "Exhaustive draw"
+msgstr "유국"
+
+#: src/replay_wall.rs
+msgid "Exit game"
+msgstr "게임 나가기"
+
+#: app/replay/application.ts:53:5 app/replay/ReplayToolbar.ts:141:51
+msgid "Exit replay"
+msgstr "리플레이 나가기"
+
+#: app/replay/ReplayToolbar.ts:141:27 app/watch/application.ts:48:59
+msgid "Exit watch"
+msgstr "관전 나가기"
+
+#: app/gui/kit/expandable.ts:179:38
+msgid "Expand automatic play controls"
+msgstr "자동 플레이 설정 펼치기"
+
+#: app/replay/ReplayToolbar.ts:68:9
+msgid "Expand replay controls"
+msgstr "리플레이 조작 펼치기"
+
+#: app/replay/ReplayToolbar.ts:67:9
+msgid "Expand watch controls"
+msgstr "관전 조작 펼치기"
+
+#: app/gui/overlay/components/onlineRank.ts:17:3
+msgid "Expert"
+msgstr "전문가"
+
+#: app/gui/application/MessagesView.ts:235:7
+msgid "Expires %1"
+msgstr "만료일 %1"
+
+#: app/backend/store/reducers.ts:407:26
+msgid "Failed to enter lobby"
+msgstr "로비에 입장하지 못했습니다"
+
+#: app/backend/store/reducers.ts:412:25
+msgid "Failed to exit lobby"
+msgstr "로비에서 나가지 못했습니다"
+
+#: app/backend/store/reducers.ts:330:27
+msgid "Failed to request matchmaking"
+msgstr "매칭을 요청하지 못했습니다"
+
+#: app/backend/store/reducers.ts:417:25
+msgid "Failed to send chat message to lobby"
+msgstr "로비에 메시지를 보내지 못했습니다"
+
+#: app/i18n/achievements.ts:15:26
+msgid "Finish above %1 points %2 time"
+msgid_plural "Finish above %1 points %2 times"
+msgstr[0] "%1점을 넘겨 %2회 종료하기"
+
+#: app/gui/overlay/hud.ts:178:24
+msgid "Forfeit challenge · +5 crystals"
+msgstr "기권 · 결정 +5개"
+
+#: src/table.rs
+msgid "Furiten"
+msgstr "후리텐"
+
+#: app/gui/overlay/components/gameStatus.ts:63:59
+msgid "Furiten · Ron unavailable"
+msgstr "후리텐 · 론 불가"
+
+#: app/gui/overlay/components/gameStatus.ts:148:59
+msgid "Furiten: Ron unavailable"
+msgstr "후리텐: 론 불가"
+
+#: app/gui/application/GamingProfileView.ts:306:7
+#: app/gui/application/GamingProfileView.ts:317:7
+msgid "Game %1"
+msgstr "게임 %1"
+
+#: app/watch/application.ts:222:15
+msgid "Game already ended"
+msgstr "이미 종료된 게임"
+
+#: src/profile.rs
+msgid "Game history"
+msgstr "대국 기록"
+
+#: app/watch/application.ts:62:31 app/watch/application.ts:224:17
+msgid "Game interrupted"
+msgstr "게임 중단됨"
+
+#: app/gui/application/GamingProfileView.ts:145:15
+#: app/gui/overlay/components/sessionResults.ts:131:43
+#: app/gui/overlay/components/sessionResults.ts:169:54
+msgid "Game results"
+msgstr "게임 결과"
+
+#: app/gui/audio/AudioControls.ts:104:53 app/gui/audio/AudioControls.ts:113:36
+msgid "Game settings"
+msgstr "게임 설정"
+
+#: app/watch/application.ts:225:17 app/watch/application.ts:286:34
+msgid "Game unavailable"
+msgstr "게임 이용 불가"
+
+#: app/gui/application/GamingProfileView.ts:42:15
+msgid "Games"
+msgstr "게임"
+
+#: app/gui/application/GamingProfileView.ts:144:15
+msgid "Games and hand wins"
+msgstr "게임 및 화료"
+
+#: app/gui/application/GamingProfileView.ts:29:26
+msgid "Gaming profile"
+msgstr "게임 프로필"
+
+#: app/gui/application/MessagesView.ts:200:64
+msgid "Gems"
+msgstr "수정"
+
+#: app/i18n/characters.ts:147:17
+msgid "Genshu Takamine"
+msgstr "다카미네 겐슈"
+
+#: app/i18n/characters.ts:148:20
+msgid ""
+"At Little Sparrow a girl was taking her time over a discard. Her father drew "
+"breath. “I taught you to play, too,” Genshu whispered, laying a hand on his "
+"sleeve. “I know what you’d do.” She put out the three of bamboo. The old "
+"teacher pulled up a chair. “Now that,” he said with delight, “you’ll have to "
+"explain to me.”"
+msgstr ""
+"리틀 스패로에서 한 아이가 무슨 패를 버릴까 찬찬히 생각하고 있었다. 딸에게 한"
+"마디 하려던 아버지가 숨을 들이켰다. 겐슈가 그 소매에 가만히 손을 얹고 속삭였"
+"다. “자네한테 마작을 가르친 것도 나잖나. 자네가 뭘 버릴지는 알아.” 아이가 삼"
+"삭을 내놓았다. 노선생은 반색하며 의자를 당겨 앉았다. “자, 이건 네가 선생님한"
+"테 좀 가르쳐 주렴.”"
+
+#: app/gui/application/MessagesView.ts:315:26
+msgid "Gifts claimed"
+msgstr "선물 수령 완료"
+
+#: app/gui/settings/cosmeticCatalog.ts:17:14
+msgid "Glacier glass"
+msgstr "빙하 유리"
+
+#: app/gui/application/MenuView.ts:2145:7
+msgid "Go back"
+msgstr "돌아가기"
+
+#: src/menu.rs
+msgid "Go to team"
+msgstr "팀으로"
+
+#: src/menu.rs
+msgid "Gold lucky ticket"
+msgstr "금빛 행운 티켓"
+
+#: app/gui/application/MessagesView.ts:207:72
+msgid "Gold tickets"
+msgstr "금 티켓"
+
+#: src/menu.rs
+msgid "Gold tickets: %1"
+msgstr "금빛 행운 티켓: %1장"
+
+#: app/gui/settings/cosmeticCatalog.ts:15:14
+msgid "Golden cedar"
+msgstr "황금빛 삼나무"
+
+#: app/gui/overlay/components/onlineRank.ts:19:3
+msgid "Grandmaster"
+msgstr "그랜드마스터"
+
+#: app/gui/overlay/components/waitPanel.ts:23:9
+msgid "Green dragon"
+msgstr "발"
+
+#: app/gui/overlay/components/roundYaku.ts:127:12
+msgid "Haitei"
+msgstr "해저로월"
+
+#: app/gui/overlay/components/roundYaku.ts:157:12
+msgid "Haku"
+msgstr "백"
+
+#: app/gui/overlay/components/roundResults.ts:664:7
+msgid "Hand payment"
+msgstr "화료 점수 정산"
+
+#: app/gui/application/GamingProfileView.ts:459:9
+msgid "Hand wins by seat wind"
+msgstr "자풍별 화료"
+
+#: app/gui/application/GamingProfileView.ts:429:5
+msgid "Hand wins by seat wind · All games"
+msgstr "자풍별 화료 · 전체 게임"
+
+#: app/replay/ReplayToolbar.ts:52:18
+msgid "Hands"
+msgstr "손패"
+
+#: app/i18n/characters.ts:28:17
+msgid "Haruka Saeki"
+msgstr "사에키 하루카"
+
+#: app/i18n/characters.ts:29:20
+msgid ""
+"Between lessons at the Mahjong Academy, Haruka serves tea at Little Sparrow. "
+"On your second morning in Eastern Harbour she leaned across the counter and "
+"asked, “The usual?” There was the blue cup you’d admired yesterday, with the "
+"chipped saucer and two lumps of sugar. You’d been in town for twenty hours "
+"and already you were a regular."
+msgstr ""
+"마작 아카데미 수업이 비는 시간이면 하루카는 리틀 스패로에서 차를 낸다. 동쪽 "
+"항구 마을에서 맞은 두 번째 아침, 하루카가 카운터 너머로 몸을 기울이며 물었"
+"다. “늘 드시던 걸로요?” 어제 당신이 눈여겨본 파란 찻잔이 눈앞에 놓였다. 이가 "
+"살짝 나간 받침에 각설탕 두 개까지. 이 마을에 온 지 스무 시간 만에 벌써 단골"
+"이 됐다."
+
+#: app/gui/overlay/components/roundYaku.ts:160:12
+msgid "Hatsu"
+msgstr "발"
+
+#: app/i18n/characters.ts:114:20
+msgid ""
+"He wants to play too. I told him he can sit on my sleeve and keep score. You "
+"in?"
+msgstr "이 녀석도 하고 싶대. 내 소매에 앉아서 점수를 세라고 했어. 같이 할래?"
+
+#: app/i18n/characters.ts:93:20
+msgid ""
+"Hear that little squeak? That’s me pulling out a chair for you. Fancy a game?"
+msgstr "방금 작게 삐걱한 소리 들었어? 내가 네 의자를 빼 주는 소리야. 한 판 어때?"
+
+#: app/i18n/characters.ts:121:20
+msgid "Hear the tiles at the next table? Let’s see if we can play along."
+msgstr "옆 탁자에서 나는 패 소리 들려요? 우리도 장단을 맞춰 볼까요?"
+
+#: app/gui/settings/tableSurface.ts:34:14
+msgid "Herringbone"
+msgstr "헤링본"
+
+#: app/replay/ReplayToolbar.ts:264:27
+msgid "Hide wall"
+msgstr "패산 숨기기"
+
+#: app/i18n/characters.ts:91:17
+msgid "Hina Otonashi"
+msgstr "오토나시 히나"
+
+#: app/i18n/characters.ts:92:20
+msgid ""
+"Hina records Eastern Harbour for her radio show. This term she asked the "
+"night class for the sound of home. Between a kettle and a distant "
+"thunderstorm you can hear four pairs of hands mixing tiles. It was the only "
+"recording everyone recognised."
+msgstr ""
+"히나는 라디오 방송을 위해 동쪽 항구의 소리를 녹음한다. 이번 학기에는 야간반"
+"에 고향의 소리를 부탁했다. 주전자 소리와 먼 천둥 사이로 네 사람이 패를 섞는 "
+"소리가 들린다. 모두가 알아본 건 그 녹음뿐이었다."
+
+#: app/i18n/characters.ts:42:17
+msgid "Hiyori Umezawa"
+msgstr "우메자와 히요리"
+
+#: app/i18n/characters.ts:43:20
+msgid ""
+"Hiyori’s cat ears stand straight up whenever she draws a tile she likes. She "
+"spent a whole winter practising in front of a mirror until she could draw a "
+"red five without so much as a twitch. Then, at the spring tournament, "
+"somebody asked what the purring sound was."
+msgstr ""
+"마음에 드는 패를 뽑으면 히요리의 고양이 귀가 쫑긋 선다. 겨우내 거울 앞에서 연"
+"습한 끝에 이젠 빨간 5를 뽑아도 귀 하나 까딱하지 않게 됐다. 그런데 봄 대회에"
+"서 누군가 물었다. “아까부터 어디서 자꾸 골골거리는 소리가 나지 않아요?”"
+
+#: app/gui/overlay/components/roundYaku.ts:61:12
+msgid "Honitsu"
+msgstr "혼일색"
+
+#: app/gui/overlay/components/roundYaku.ts:76:12
+msgid "Honroutou"
+msgstr "혼노두"
+
+#: app/gui/overlay/components/roundYaku.ts:130:12
+msgid "Houtei"
+msgstr "하저"
+
+#: app/i18n/characters.ts:45:19
+msgid "I did purr, didn’t I? Well, that’s a team secret now."
+msgstr "나 역시 골골거렸지? 자, 이제 그건 우리 팀만의 비밀이야."
+
+#: app/i18n/characters.ts:52:19
+msgid "I keep a map of my defeats. Would you sign by the little shipwreck?"
+msgstr "난 진 대국을 지도로 그려 둬. 이 작은 난파선 옆에 서명해 줄래?"
+
+#: app/i18n/characters.ts:59:19
+msgid ""
+"I meant to look up when the first star came out. You had my whole attention."
+msgstr "첫 별이 뜨면 하늘을 보려고 했는데, 그만 당신이 마작 치는 모습에 푹 빠졌네요."
+
+#: app/i18n/characters.ts:108:19
+msgid ""
+"I shall have to introduce you to the dolls. They like to know who I’m "
+"working with."
+msgstr "인형들에게 소개해 드려야겠네요. 제가 누구와 함께 일하는지 꼭 알고 싶어 하거든요."
+
+#: app/i18n/characters.ts:86:20
+msgid ""
+"I was just about to turn the little bird round. Would you be our fourth?"
+msgstr "참새를 이쪽으로 돌려놓으려던 참이야. 우리 한 명 모자라는데 같이 할래?"
+
+#: app/i18n/characters.ts:80:19
+msgid ""
+"I was still plotting my comeback when they put up the scores! Got room for a "
+"captain?"
+msgstr "난 아직 역전할 궁리를 하고 있는데 벌써 결과가 나왔지 뭐야! 선장 자리 하나 남았어?"
+
+#: app/i18n/characters.ts:137:21
+msgid "If you pass the hotel, do look in. I’m at the desk these days."
+msgstr "호텔 앞을 지나시면 들러 주세요. 요즘은 제가 프런트를 지킵니다."
+
+#: app/gui/overlay/components/roundYaku.ts:109:12
+msgid "Iipeikou"
+msgstr "이페코"
+
+#: app/replay/application.ts:36:50 app/replay/application.ts:135:36
+msgid "Invalid replay link"
+msgstr "잘못된 리플레이 링크"
+
+#: src/menu.rs
+msgid "Invitation at Little Sparrow"
+msgstr "리틀 스패로 초대장"
+
+#: app/gui/overlay/components/roundYaku.ts:118:12
+msgid "Ippatsu"
+msgstr "일발"
+
+#: app/gui/overlay/components/roundYaku.ts:97:12
+msgid "Ittsu"
+msgstr "일기통관"
+
+#: app/i18n/characters.ts:65:20
+msgid "It’s quiet here. Shall we play?"
+msgstr "여긴 조용하네. 한 판 할까?"
+
+#: app/i18n/characters.ts:58:20
+msgid "I’d love a game. If you outscore me, may I join your team?"
+msgstr "같이 한 판 해요. 저보다 점수를 더 많이 내시면 제가 팀에 들어가도 될까요?"
+
+#: app/i18n/characters.ts:88:21
+msgid "I’m glad we met. Give me a wave next time you come in."
+msgstr "만나서 반가웠어. 다음에 들어올 땐 나한테 손 흔들어 줘."
+
+#: app/i18n/characters.ts:107:20
+msgid "I’m in the beginners’ class. Have been for years. Care for a game?"
+msgstr "저는 초급반에 다녀요. 벌써 몇 년째죠. 한 판 어떠세요?"
+
+#: app/i18n/characters.ts:95:21
+msgid ""
+"I’m off to catch the boat whistles. You can hear three at once from the "
+"bridge."
+msgstr "난 뱃고동 소리 녹음하러 갈게. 다리 위에선 세 척이 내는 소리를 한꺼번에 들을 수 있거든."
+
+#: app/i18n/characters.ts:116:21
+msgid ""
+"I’m putting the kettle on. You can stay if you like. I’m getting quite good "
+"at tea."
+msgstr "물 올릴게. 괜찮으면 좀 더 있다 가. 요즘 나 차 꽤 잘 우려."
+
+#: app/i18n/characters.ts:122:19
+msgid ""
+"I’ve been tapping my foot under the table. I think our team has a tune "
+"already."
+msgstr "탁자 밑에서 계속 발로 박자를 맞췄어요. 우리 팀에 벌써 곡이 생긴 것 같아요."
+
+#: app/i18n/characters.ts:44:20
+msgid "I’ve put the good tea on. Let’s see which of us forgets to drink it."
+msgstr "아껴 두던 좋은 차를 우렸어. 우리 중 누가 먼저 마시는 걸 깜빡하나 볼까?"
+
+#: app/gui/settings/cosmeticCatalog.ts:23:14
+msgid "Jade fish"
+msgstr "비취 물고기"
+
+#: app/gui/settings/tableSurface.ts:41:14
+msgid "Jade velvet"
+msgstr "비취색 벨벳"
+
+#: app/gui/application/MenuView.ts:927:39
+msgid "Join match"
+msgstr "매칭 시작"
+
+#: app/gui/overlay/components/roundYaku.ts:67:12
+msgid "Junchan"
+msgstr "준찬타"
+
+#: app/gui/overlay/components/hudActions.ts:43:14
+msgid "Kan"
+msgstr "깡"
+
+#: app/gui/settings/backgroundCatalog.ts:27:14
+msgid "Knees above the sill"
+msgstr "창턱 위의 무릎"
+
+#: app/gui/overlay/components/roundYaku.ts:10:12
+msgid "Kokushi musou"
+msgstr "국사무쌍"
+
+#: app/gui/overlay/components/roundYaku.ts:7:12
+msgid "Kokushi musou (13-sided)"
+msgstr "국사무쌍 13면 대기"
+
+#: app/gui/application/MenuView.ts:527:33
+msgid "Landscape orientation required"
+msgstr "가로 모드가 필요합니다"
+
+#: app/gui/audio/AudioControls.ts:240:51
+#: app/gui/settings/LanguageSelector.ts:31:50
+msgid "Language"
+msgstr "언어"
+
+#: app/gui/settings/backgroundCatalog.ts:29:14
+msgid "Last chair up"
+msgstr "마지막 의자"
+
+#: app/gui/settings/backgroundCatalog.ts:31:14
+msgid "Late tea by the glass"
+msgstr "창가의 늦은 차"
+
+#: app/gui/settings/backgroundCatalog.ts:33:14
+msgid "Laundry weather"
+msgstr "빨래하기 좋은 날"
+
+#: app/gui/settings/backgroundCatalog.ts:35:14
+msgid "Lemon on the house"
+msgstr "레몬은 서비스"
+
+#: app/i18n/characters.ts:32:21
+msgid "Let’s leave it for another day. Your usual?"
+msgstr "다음에 하자. 늘 마시던 걸로 줄까?"
+
+#: app/gui/settings/tableSurface.ts:20:14
+msgid "Linen"
+msgstr "리넨"
+
+#: app/gui/overlay/components/watchLinkButton.ts:47:23
+msgid "Link copied"
+msgstr "링크 복사됨"
+
+#: app/i18n/characters.ts:56:17
+msgid "Liora Asterveil"
+msgstr "리오라 애스터베일"
+
+#: app/i18n/characters.ts:57:20
+msgid ""
+"Since word got round that an astronomer in Eastern Harbour was looking for a "
+"lost constellation, drawings of the night sky have reached Liora from all "
+"seven worlds. She keeps one square of plain grey paper in its envelope. On "
+"the envelope, in a child’s careful hand, are the words “I’m sorry about the "
+"weather. I’ll try again tomorrow.”"
+msgstr ""
+"동쪽 항구 마을의 천문학자가 사라진 별자리를 찾는다는 소문이 돌자 일곱 세계 곳"
+"곳에서 리오라에게 밤하늘 그림이 날아들었다. 그중 아무것도 그려지지 않은 회색 "
+"정사각형 종이 한 장은 봉투째 고이 간직하고 있다. 봉투에는 아이가 또박또"
+"박 눌러쓴 글씨가 남아 있다. “날씨가 나빠서 미안해요. 내일 다시 해 볼게요.”"
+
+#: app/gui/settings/backgroundCatalog.ts:37:14
+msgid "Listen after the bell"
+msgstr "종이 울린 뒤에 귀 기울여"
+
+#: app/gui/application/RenderSurface.ts:63:11
+msgid "Little Sparrow mahjong café"
+msgstr "마작 카페 리틀 스패로"
+
+#: app/gui/application/GamingProfileView.ts:113:36
+msgid "Loading gaming profile…"
+msgstr "게임 프로필 불러오는 중…"
+
+#: app/replay/application.ts:57:21 app/replay/application.ts:115:23
+msgid "Loading replay…"
+msgstr "리플레이 불러오는 중…"
+
+#: app/gui/helpers/loadingProgressBar.ts:23:51
+#: app/gui/helpers/loadingProgressBar.ts:57:27
+msgid "Loading resources: %1%"
+msgstr "리소스 로딩: %1%"
+
+#: app/gui/application/LoginFrame.ts:81:47
+#: app/gui/application/MenuView.ts:726:9
+#: app/gui/application/PortraitLoadingIndicator.ts:28:46
+#: app/gui/helpers/loadingScreen.ts:270:19 app/index.ts:11:41
+msgid "Loading…"
+msgstr "불러오는 중…"
+
+#: app/gui/application/MenuView.ts:942:33
+msgid "Lobby chat"
+msgstr "로비 채팅"
+
+#: app/gui/application/LoginFrame.ts:80:44
+#: app/gui/application/LoginFrame.ts:82:44
+#: app/gui/application/LoginFrame.ts:133:25
+#: app/gui/application/MenuView.ts:592:31
+msgid "Log in"
+msgstr "로그인"
+
+#: app/backend/store/reducers.ts:309:56
+msgid "Login failed"
+msgstr "로그인 실패"
+
+#: app/gui/application/ShopView.ts:30:14
+msgid "Magic tools"
+msgstr "마법 도구"
+
+#: app/gui/application/RenderSurface.ts:62:11
+msgid "Mahjong table and game controls"
+msgstr "마작 테이블 및 게임 조작"
+
+#: app/i18n/characters.ts:133:17
+msgid "Masato Saionji"
+msgstr "사이온지 마사토"
+
+#: app/i18n/characters.ts:134:20
+msgid ""
+"Halfway through her audition at the old harbour hotel, the young pianist "
+"lost her place. “I once played the same eight bars eleven times,” said "
+"Masato from the doorway. “Did they let you stay?” “For forty years.” He drew "
+"up a chair. “I own the place now. I’d rather like to hear how that piece "
+"ends.”"
+msgstr ""
+"항구의 오래된 호텔에서 오디션을 보던 젊은 피아니스트가 곡 중간에 그만 어디까"
+"지 쳤는지 잊어버렸다. “난 같은 여덟 마디를 열한 번이나 되풀이한 적도 있어"
+"요.” 문간에서 마사토가 말했다. “그래도 계속 여기서 치게 해 주셨어요?” “사십 "
+"년이나요.” 그가 의자를 끌어당겼다. “이젠 내가 이 호텔 주인이에요. 그 곡이 어"
+"떻게 끝나는지 꼭 한번 듣고 싶군요.”"
+
+#: app/gui/overlay/components/onlineRank.ts:18:3
+msgid "Master"
+msgstr "마스터"
+
+#: app/gui/application/GamingProfileView.ts:268:31 app/gui/kit/data.ts:133:37
+#: app/gui/kit/data.ts:157:27
+msgid "Maximum rank"
+msgstr "최고 등급"
+
+#: app/gui/overlay/components/gameStatus.ts:45:29
+msgid "Measuring connection…"
+msgstr "연결 측정 중…"
+
+#: src/menu.rs
+msgid "Meet your teammate"
+msgstr "팀원 만나기"
+
+#: app/gui/overlay/components/roundYaku.ts:112:12
+msgid "Menzentsumo"
+msgstr "멘젠쯔모"
+
+#: app/gui/application/widgets.ts:331:16
+msgid "Message"
+msgstr "메시지"
+
+#: app/gui/application/MenuView.ts:1303:9
+#: app/gui/application/MessagesView.ts:61:26
+#: app/gui/application/MessagesView.ts:64:15
+msgid "Messages"
+msgstr "메시지"
+
+#: app/gui/settings/backgroundCatalog.ts:39:14
+msgid "Midnight in the fountain"
+msgstr "분수대의 자정"
+
+#: app/i18n/characters.ts:35:17
+msgid "Midori Hayase"
+msgstr "하야세 미도리"
+
+#: app/gui/application/welcome.ts:41:7
+msgid "As a new visitor, you’re entitled to some bonus coins that you can exchange for \"lucky tickets\" — and I’ll throw in three extra tickets just for you, free of charge! Pretty great, right? You can earn more coins by playing the game — you do know how to play Riichi, don’t you?"
+msgstr "새로 오신 손님께는 「행운 티켓」으로 바꿀 수 있는 보너스 코인을 드려요. 그리고 제가 특별히 티켓 세 장을 더, 공짜로 챙겨 드릴게요! 꽤 괜찮죠? 게임을 하면 코인을 더 모을 수 있어요. 리치마작은 하실 줄 아시죠?"
+
+#: app/i18n/characters.ts:36:20
+msgid ""
+"On your first free afternoon in Eastern Harbour, Midori took you along on "
+"her delivery round. By teatime you knew how to get from the quay to the "
+"theatre in four minutes, where to oil a bicycle chain for nothing and which "
+"of the eleven stone lions along the canal would purr if you scratched it "
+"under the chin."
+msgstr ""
+"동쪽 항구 마을에 온 뒤 처음으로 오후가 통째로 비던 날, 미도리는 배달을 나서"
+"며 당신을 데려갔다. 차 마실 무렵엔 부두에서 극장까지 사 분 만에 가는 길도, 자"
+"전거 체인에 공짜로 기름을 쳐 주는 곳도 알게 됐다. 운하를 따라 늘어선 돌사자 "
+"열한 마리 중 어느 녀석이 턱 밑을 긁어 주면 가르랑거리는지도."
+
+#: app/gui/settings/cosmeticCatalog.ts:27:14
+msgid "Moon feather"
+msgstr "달빛 깃털"
+
+#: app/gui/settings/backgroundCatalog.ts:41:14
+msgid "Moths at the window"
+msgstr "창가의 나방들"
+
+#: app/gui/audio/AudioControls.ts:160:14
+msgid "Music"
+msgstr "음악"
+
+msgid "Mute"
+msgstr "채팅 차단"
+
+msgid "Mute %1"
+msgstr "%1 채팅 차단"
+
+#: src/menu.rs
+msgid "My team"
+msgstr "내 팀"
+
+#: app/i18n/characters.ts:77:17
+msgid "Natsumi Minato"
+msgstr "미나토 나츠미"
+
+#: app/i18n/characters.ts:78:20
+msgid ""
+"Natsumi learnt mahjong from sailors waiting for the tide at her family’s "
+"café. For years she thought the player in last place had to leave halfway "
+"through the game and run down the quay. Then she played her first full game "
+"at the Academy and discovered just how good a comeback feels."
+msgstr ""
+"나츠미에게 마작을 가르쳐 준 건 가족이 운영하는 카페에서 밀물을 기다리던 선원"
+"들이었다. 나츠미는 꼴찌가 되면 대국 도중에 일어나 부두까지 뛰어가야 하는 줄"
+"로 몇 년이나 알고 있었다. 아카데미에서 처음으로 끝까지 한 판을 쳐 보고서야 역"
+"전이 얼마나 짜릿한지 알았다."
+
+#: app/replay/ReplayToolbar.ts:121:21
+msgid "Next round"
+msgstr "다음 국"
+
+#: app/gui/overlay/components/gameStatus.ts:32:9
+msgid "Next round in %1s"
+msgstr "%1초 후 다음 국"
+
+#: app/replay/ReplayToolbar.ts:120:16
+msgid "Next turn"
+msgstr "다음 차례"
+
+#: app/gui/application/MessagesView.ts:144:31
+msgid "No messages yet."
+msgstr "아직 메시지가 없습니다."
+
+#: app/gui/application/MenuModel.ts
+msgid "No one answered that earlier invitation."
+msgstr "지난 초대에 아무도 응답하지 않았습니다."
+
+#: src/menu.rs
+msgid "No one replied"
+msgstr "아무도 응답하지 않았습니다"
+
+#: app/gui/application/MenuView.ts:1112:29
+msgid "No ongoing games in this lobby."
+msgstr "이 로비에 진행 중인 게임이 없습니다."
+
+msgid "No players online."
+msgstr "접속 중인 플레이어가 없습니다."
+
+#: app/gui/settings/backgroundCatalog.ts:43:14
+msgid "No seat like the front"
+msgstr "맨 앞자리만 한 곳은 없어"
+
+#: app/replay/roundEntries.ts:42:33
+msgid "No winner"
+msgstr "승자 없음"
+
+#: app/gui/application/GamingProfileView.ts:408:7
+msgid "No winning hands in your recent games yet."
+msgstr "최근 게임에 화료한 패가 없습니다."
+
+#: app/gui/kit/pieChart.ts:61:24
+msgid "No wins yet"
+msgstr "아직 화료 없음"
+
+#: app/gui/overlay/components/waitPanel.ts:11:53
+msgid "No yaku"
+msgstr "역 없음"
+
+#: app/gui/application/GamingProfileView.ts:158:40
+msgid "No yakuman achieved yet."
+msgstr "아직 달성한 역만이 없습니다."
+
+#: app/gui/application/GamingProfileView.ts:460:62
+#: app/gui/overlay/components/greeting.ts:28:74
+#: app/gui/overlay/components/waitPanel.ts:21:9 app/i18n/achievements.ts:11:73
+#: app/replay/roundEntries.ts:17:12
+msgid "North"
+msgstr "북"
+
+#: app/gui/overlay/components/roundYaku.ts:142:12
+msgid "North round wind"
+msgstr "장풍: 북"
+
+#: app/gui/overlay/components/roundYaku.ts:154:12
+msgid "North seat wind"
+msgstr "자풍: 북"
+
+#: app/gui/overlay/components/onlineRank.ts:14:3
+msgid "Novice"
+msgstr "입문자"
+
+#: app/gui/settings/cosmeticCatalog.ts:13:14
+msgid "Obsidian mosaic"
+msgstr "흑요석 모자이크"
+
+#: app/i18n/characters.ts:60:21
+msgid "Oh, there’s no hurry. I once waited six weeks for a gap in the clouds."
+msgstr "아, 서두를 것 없어요. 구름 사이가 벌어지길 여섯 주나 기다린 적도 있는걸요."
+
+#: app/gui/settings/backgroundCatalog.ts:45:14
+msgid "One for the album"
+msgstr "앨범에 남길 한 장"
+
+#: app/gui/settings/backgroundCatalog.ts:47:14
+msgid "One more stop for tea"
+msgstr "차 한 잔 더 마시고 가자"
+
+#: app/gui/settings/backgroundCatalog.ts:49:14
+msgid "One more take"
+msgstr "한 번 더 촬영"
+
+#: app/gui/settings/backgroundCatalog.ts:51:14
+msgid "One step onto the quay"
+msgstr "부두로 내딛는 한 걸음"
+
+#: app/gui/application/MenuView.ts:1104:49
+msgid "Ongoing games"
+msgstr "진행 중인 게임"
+
+#: app/gui/application/MenuView.ts:886:7
+msgid "Ongoing games · %1 tables playing"
+msgstr "진행 중인 게임 · %1테이블 플레이 중"
+
+msgid "Online players"
+msgstr "접속 중인 플레이어"
+
+msgid "Only event administrators can moderate this lobby."
+msgstr "이벤트 관리자만 이 로비를 관리할 수 있습니다."
+
+#: app/gui/application/GamingProfileView.ts:444:20
+msgid "Open"
+msgstr "후로"
+
+#: app/gui/application/MenuView.ts:1189:9
+msgid "Open in new tab"
+msgstr "새 탭에서 열기"
+
+#: app/gui/overlay/components/sessionResults.ts:142:59
+msgid "Open replay"
+msgstr "리플레이 열기"
+
+#: app/gui/application/MessagesView.ts:178:34
+msgid "Opening message…"
+msgstr "메시지 여는 중…"
+
+#: app/replay/RoundList.ts:63:8
+msgid "Outcome / players"
+msgstr "결과 / 플레이어"
+
+#: app/gui/application/PortraitViewer.ts:103:46
+msgid "Outfit zoom"
+msgstr "의상 확대·축소"
+
+#: app/i18n/characters.ts:79:20
+msgid "Outscore me and I’ll join your crew. Deal?"
+msgstr "나보다 점수가 높으면 네 배에 탈게. 어때?"
+
+#: app/gui/overlay/components/automationControls.ts:40:55
+#: app/gui/overlay/components/hudActions.ts:57:14
+msgid "Pass"
+msgstr "패스"
+
+#: app/gui/application/widgets.ts:330:17
+msgid "Password"
+msgstr "비밀번호"
+
+#: app/replay/ReplayToolbar.ts:292:50
+msgid "Pause"
+msgstr "일시 정지"
+
+#: app/gui/overlay/components/roundYaku.ts:106:12
+msgid "Pinfu"
+msgstr "핑후"
+
+#: app/gui/application/GamingProfileView.ts:480:7
+msgid "Place %1: %2"
+msgstr "%1위: %2"
+
+#: src/profile.rs
+msgid "Place: %1"
+msgstr "순위: %1"
+
+#: app/gui/application/GamingProfileView.ts:276:34
+msgid "Placements · Last 50 games"
+msgstr "순위 · 최근 50게임"
+
+#: app/gui/kit/data.ts:189:14
+msgid "Placements, oldest to newest: %1"
+msgstr "순위, 오래된 순서: %1"
+
+#: app/gui/application/GamingProfileView.ts:474:34
+msgid "Places · All games"
+msgstr "순위 · 전체 게임"
+
+#: app/replay/ReplayToolbar.ts:119:16 app/replay/ReplayToolbar.ts:292:69
+msgid "Play"
+msgstr "재생"
+
+#: app/i18n/achievements.ts:8:27
+msgid "Play %1 game"
+msgid_plural "Play %1 games"
+msgstr[0] "%1게임 플레이하기"
+
+#: app/gui/application/MenuView.ts:1592:37 app/gui/kit/avatars.ts:105:57
+msgid "Play as %1"
+msgstr "%1로 플레이"
+
+#: src/menu.rs
+msgid "Play challenge"
+msgstr "도전 시작"
+
+#: app/gui/application/MenuView.ts:896:9
+msgid "Play with AI"
+msgstr "AI와 플레이"
+
+#: app/replay/ReplayToolbar.ts:132:9 app/replay/RoundList.ts:26:49
+#: app/replay/RoundList.ts:39:51
+msgid "Played rounds"
+msgstr "진행한 국"
+
+#: app/gui/overlay/components/greeting.ts:86:66
+#: app/gui/overlay/components/roundResults.ts:85:15
+#: app/gui/overlay/components/sessionResults.ts:54:68
+#: app/replay/roundEntries.ts:24:60
+msgid "Player %1"
+msgstr "플레이어 %1"
+
+#: app/gui/application/MenuView.ts:1205:33
+msgid "Player information"
+msgstr "플레이어 정보"
+
+#: app/gui/application/MenuModel.ts:370:33
+msgid "Please log in again to watch games."
+msgstr "관전하려면 다시 로그인하세요."
+
+#: app/gui/overlay/components/hudActions.ts:8:14
+msgid "Pon"
+msgstr "퐁"
+
+#: app/gui/settings/cosmeticCatalog.ts:21:14
+msgid "Porcelain bloom"
+msgstr "꽃무늬 도자기"
+
+#: app/replay/ReplayToolbar.ts:117:25
+msgid "Previous round"
+msgstr "이전 국"
+
+#: app/replay/ReplayToolbar.ts:118:20
+msgid "Previous turn"
+msgstr "이전 차례"
+
+#: app/gui/kit/data.ts:103:14
+msgid "Progress: %1%2, minimum %3, %4"
+msgstr "진행: %1%2, 최소 %3, %4"
+
+#: app/i18n/characters.ts:66:19
+msgid "Put my name by yours."
+msgstr "네 이름 옆에 내 이름도 적어 줘."
+
+#: app/i18n/characters.ts:37:20
+msgid "Race you to the end of East! Higher score wins."
+msgstr "동장이 끝날 때까지 경주야! 점수가 높은 쪽이 이기는 거야."
+
+#: app/gui/settings/backgroundCatalog.ts:53:14
+msgid "Rain after the last curtain"
+msgstr "마지막 막이 내린 뒤의 비"
+
+#: app/gui/settings/backgroundCatalog.ts:55:14
+msgid "Rain on the downbeat"
+msgstr "첫 박자에 내리는 비"
+
+#: app/gui/settings/backgroundCatalog.ts:57:14
+msgid "Rain over the ferry market"
+msgstr "나루터 시장에 내리는 비"
+
+#: app/gui/application/GamingProfileView.ts:257:26
+msgid "Rank progress: %1 RP, minimum %2, %3"
+msgstr "등급 진행: %1 RP, 최소 %2, %3"
+
+#: app/gui/overlay/components/sessionResults.ts:225:11
+msgid "Rating: %1"
+msgstr "레이팅: %1"
+
+#: app/gui/application/MenuView.ts:909:15
+#: app/gui/application/MenuView.ts:1096:61
+msgid "Ready"
+msgstr "준비 완료"
+
+#: app/gui/overlay/components/greeting.ts:129:64
+#: app/gui/overlay/components/greeting.ts:157:59
+#: app/gui/overlay/components/greeting.ts:240:9
+msgid "Ready to play"
+msgstr "플레이 준비 완료"
+
+#: app/gui/application/MenuView.ts:908:15
+msgid "Ready ✓"
+msgstr "준비 완료 ✓"
+
+#: src/menu.rs
+msgid "Recover ticket result"
+msgstr "행운 티켓 결과 복구"
+
+#: app/gui/overlay/components/waitPanel.ts:24:9
+msgid "Red dragon"
+msgstr "중"
+
+#: app/gui/application/MenuView.ts:1416:53
+msgid "Refill"
+msgstr "충전"
+
+#: app/gui/application/MenuView.ts:1405:9
+msgid "Refill 1,000 coins"
+msgstr "1,000코인 충전"
+
+#: app/gui/application/MenuView.ts:1279:23
+msgid "Register"
+msgstr "회원가입"
+
+#: app/i18n/characters.ts:105:17
+msgid "Reika Tsukishiro"
+msgstr "쓰키시로 레이카"
+
+#: app/i18n/characters.ts:106:20
+msgid ""
+"Reika has looked after the theatre dolls for longer than the Academy has "
+"kept attendance records. Every autumn she joins the beginners’ class. By now "
+"the caretaker knows to cover the mirror before her first lesson. One year he "
+"forgot. Reika spent the whole evening teaching him mahjong so he’d have "
+"something else to look at."
+msgstr ""
+"레이카는 아카데미에 출석부가 생기기 전부터 극장 인형들을 돌봐 왔다. 가을마다 "
+"초급반에 등록하는데, 이제는 관리인도 레이카의 첫 수업 전에 거울을 천으로 가"
+"려 둬야 한다는 걸 안다. 어느 해엔 그만 깜빡하고 말았다. 그날 저녁 내내 레이카"
+"는 관리인에게 마작을 가르쳐 주었다. 달리 눈을 둘 곳이 있도록."
+
+#: app/gui/audio/AudioControls.ts:139:34
+msgid "Reload"
+msgstr "새로고침"
+
+msgid "Reload team"
+msgstr "팀 새로고침"
+
+#: app/gui/audio/AudioControls.ts:121:54 app/gui/audio/AudioControls.ts:123:33
+msgid "Reload to change Zen mode?"
+msgstr "새로고침하여 선 모드를 변경할까요?"
+
+#: app/i18n/characters.ts:126:17
+msgid "Ren Kisaragi"
+msgstr "기사라기 렌"
+
+#: app/i18n/characters.ts:127:20
+msgid ""
+"When the theatre’s clockwork conjuror stopped pulling rabbits out of his "
+"hat, Reika took him up the hill to Ren. The inventor found the broken spring "
+"and replaced it in ten minutes. At midnight, knee-deep in rabbits, he was "
+"still turning the little brass key, trying to see where the next one came "
+"from."
+msgstr ""
+"극장의 태엽 인형 마술사가 모자에서 토끼를 꺼내지 못하게 되자 레이카는 인형을 "
+"안고 언덕 위 렌을 찾아갔다. 발명가가 부러진 용수철을 찾아 갈아 끼우는 데는 "
+"십 분이면 충분했다. 한밤중이 되어 토끼가 무릎까지 차올랐는데도 렌은 여전히 작"
+"은 황동 열쇠를 돌리고 있었다. 다음 녀석이 어디서 나오는지 이번에야말로 알아내"
+"려고."
+
+#: app/gui/overlay/components/roundYaku.ts:52:12
+msgid "Renhou"
+msgstr "인화"
+
+#: app/gui/application/MenuView.ts:906:13
+msgid "Replaced by bot"
+msgstr "봇으로 대체됨"
+
+#: app/replay/application.ts:33:23
+msgid "Replay URL must use HTTP or HTTPS"
+msgstr "리플레이 URL은 HTTP 또는 HTTPS여야 합니다"
+
+#: app/replay/application.ts:149:62
+msgid "Replay file is too large"
+msgstr "리플레이 파일이 너무 큽니다"
+
+#: app/gui/overlay/components/sessionResults.ts:139:59
+msgid "Replay link"
+msgstr "리플레이 링크"
+
+#: app/replay/application.ts:143:15
+msgid ""
+"Replay not found. A newly completed game may still be saving; try again "
+"shortly."
+msgstr ""
+"리플레이를 찾을 수 없습니다. 방금 끝난 게임이 저장 중일 수 있으니 잠시 후 다"
+"시 시도하세요."
+
+#: app/gui/overlay/components/roundResults.ts:266:55
+msgid "Results confirmation time"
+msgstr "결과 확인 시간"
+
+#: src/menu.rs
+msgid "Resume challenge"
+msgstr "도전 재개"
+
+#: app/gui/application/GamingProfileView.ts:103:7
+#: app/gui/application/MenuView.ts:631:11 app/gui/application/MenuView.ts:715:9
+#: app/gui/application/MenuView.ts:1473:9
+#: app/gui/application/MessagesView.ts:164:9
+#: app/gui/application/ShopView.ts:230:9
+msgid "Retry"
+msgstr "다시 시도"
+
+#: app/replay/application.ts:100:48
+msgid "Retry loading"
+msgstr "다시 불러오기"
+
+#: app/replay/application.ts:101:45
+msgid "Retry loading replay"
+msgstr "리플레이 다시 불러오기"
+
+#: app/gui/application/ShopView.ts:153:7
+msgid "Retry purchase"
+msgstr "구매 재시도"
+
+#: src/menu.rs
+msgid "Retry ticket request"
+msgstr "행운 티켓 요청 재시도"
+
+#: app/gui/overlay/hud.ts:758:13 app/gui/overlay/hud.ts:767:38
+msgid "Return to lobby"
+msgstr "로비로 돌아가기"
+
+msgid "Reward claimed"
+msgstr "보상 수령 완료"
+
+#: src/ui.rs
+msgid "Right-click"
+msgstr "오른쪽 클릭"
+
+#: app/gui/application/GamingProfileView.ts:443:20
+#: app/gui/overlay/components/hudActions.ts:22:14
+#: app/gui/overlay/components/roundYaku.ts:115:12
+msgid "Riichi"
+msgstr "리치"
+
+#: app/gui/application/ShopView.ts:22:14
+#: app/gui/overlay/components/roundResults.ts:152:15
+msgid "Riichi sticks"
+msgstr "리치봉"
+
+#: app/gui/overlay/components/roundYaku.ts:121:12
+msgid "Rinshan kaihou"
+msgstr "영상개화"
+
+#: app/gui/overlay/components/hudActions.ts:29:14
+#: app/gui/overlay/components/roundResults.ts:59:12
+#: app/replay/roundEntries.ts:34:14
+msgid "Ron"
+msgstr "론"
+
+#: app/gui/overlay/components/waitPanel.ts:69:13
+msgid "Ron waits"
+msgstr "론 대기패"
+
+#: app/gui/overlay/components/onlineRank.ts:15:3
+msgid "Rookie"
+msgstr "초급자"
+
+#: app/gui/application/MenuView.ts:531:7
+msgid "Rotate your device"
+msgstr "기기를 회전하세요"
+
+#: app/replay/application.ts:83:25
+msgid "Rotate your device to landscape to view the replay."
+msgstr "리플레이를 보려면 기기를 가로로 회전하세요."
+
+#: app/watch/application.ts:94:31
+msgid "Rotate your device to landscape to watch the game."
+msgstr "관전하려면 기기를 가로로 회전하세요."
+
+#: app/replay/RoundList.ts:62:8
+msgid "Round"
+msgstr "국"
+
+#: app/gui/overlay/components/roundResults.ts:264:54
+msgid "Round results"
+msgstr "국 결과"
+
+#: app/gui/overlay/components/roundYaku.ts:64:12
+msgid "Ryanpeikou"
+msgstr "량페코"
+
+#: app/gui/overlay/components/roundYaku.ts:37:12
+msgid "Ryuuiisou"
+msgstr "녹일색"
+
+#: src/seasonal_settings.rs:26
+msgid "Sakura effect"
+msgstr "벚꽃 효과"
+
+#: app/gui/overlay/components/roundYaku.ts:88:12
+msgid "Sanankou"
+msgstr "산안커"
+
+#: app/gui/overlay/components/roundYaku.ts:79:12
+msgid "Sankantsu"
+msgstr "산깡쯔"
+
+#: app/gui/overlay/components/roundYaku.ts:100:12
+msgid "Sanshoku"
+msgstr "삼색동순"
+
+#: app/gui/overlay/components/roundYaku.ts:85:12
+msgid "Sanshoku doukou"
+msgstr "삼색동각"
+
+#: src/profile.rs
+msgid "Score: %1"
+msgstr "점수: %1"
+
+#: app/gui/settings/TableSurfaceSelector.ts:24:37
+msgid "Select %1"
+msgstr "%1 선택"
+
+#: app/replay/RoundList.ts:43:9
+msgid "Select a round to return to its opening deal."
+msgstr "국을 선택하면 시작 배패로 돌아갑니다."
+
+#: src/menu.rs
+msgid "Buy"
+msgstr "구매"
+
+#: src/menu.rs
+msgid "Fold ticket"
+msgstr "티켓 접기"
+
+#: app/gui/overlay/stickers.ts:202:18
+msgid "Send sticker"
+msgstr "스티커 보내기"
+
+#: app/i18n/characters.ts:98:17
+msgid "Seraphine Vesper"
+msgstr "세라핀 베스퍼"
+
+#: app/i18n/characters.ts:99:20
+msgid ""
+"Years after leaving the Violet Watch, Seraphine still insists on walking the "
+"last person home from Little Sparrow. One evening the regulars quietly "
+"agreed that for once they’d see her home. They made three complete circuits "
+"of Eastern Harbour before somebody suggested breakfast."
+msgstr ""
+"보랏빛 경비대를 떠난 지 몇 년이 지났건만 세라핀은 아직도 리틀 스패로를 마지막"
+"으로 나서는 손님을 꼭 집까지 바래다준다. 어느 저녁, 단골들은 이번만큼은 자기"
+"들이 세라핀을 바래다주자고 몰래 입을 맞췄다. 누군가 아침이나 먹자고 했을 때"
+"는 이미 동쪽 항구 마을을 세 바퀴나 돈 뒤였다."
+
+#: app/gui/application/MenuView.ts:948:30
+msgid "Service message"
+msgstr "시스템 메시지"
+
+#: app/gui/kit/data.ts:259:24 app/gui/kit/data.ts:262:9
+msgid "Session %1"
+msgstr "대국 %1"
+
+#: app/gui/audio/AudioControls.ts:81:7
+msgid "Settings"
+msgstr "설정"
+
+#: app/gui/overlay/components/roundResults.ts:441:11
+msgid "Settling payments…"
+msgstr "점수 정산 중…"
+
+#: app/i18n/characters.ts:100:20
+msgid "Shall we play? I take a friendly contest quite seriously."
+msgstr "한판 겨뤄 보시겠습니까? 저는 친선 대국에도 진심으로 임합니다."
+
+#: app/i18n/characters.ts:63:17
+msgid "Shizune Ayukawa"
+msgstr "아유카와 시즈네"
+
+#: app/i18n/characters.ts:64:20
+msgid ""
+"Shizune counts the travellers who pass between worlds by listening to the "
+"bells of the Moon Gate. One morning a woman stepped through alone with a "
+"basket of clean linen on her arm. The bells rang twice. Shizune lifted a "
+"corner of the top sheet. A striped paw reached up and very deliberately "
+"pulled it down again."
+msgstr ""
+"시즈네는 달의 문에서 울리는 종소리로 이 세계에서 저 세계로 건너가는 나그네를 "
+"센다. 어느 아침, 한 여인이 깨끗이 빤 빨래가 담긴 바구니를 팔에 끼고 혼자 문"
+"을 지났다. 종은 두 번 울렸다. 시즈네가 맨 위에 덮인 홑이불 귀퉁이를 살짝 들추"
+"자 줄무늬 앞발 하나가 쑥 나와서, 아주 느긋하게 그 귀퉁이를 다시 끌어내렸다."
+
+#: app/gui/application/MenuView.ts:1444:7
+#: app/gui/application/ShopView.ts:207:26
+msgid "Shop"
+msgstr "상점"
+
+#: app/gui/overlay/components/roundYaku.ts:82:12
+msgid "Shousangen"
+msgstr "소삼원"
+
+#: app/gui/overlay/components/roundYaku.ts:28:12
+msgid "Shousuushii"
+msgstr "소사희"
+
+#: app/replay/ReplayToolbar.ts:53:17
+msgid "Show all hands"
+msgstr "모든 손패 보기"
+
+#: app/gui/overlay/components/scoreDifferences.ts:40:11
+msgid "Show score differences"
+msgstr "점수 차이 보기"
+
+#: app/gui/overlay/components/scoreDifferences.ts:39:11
+msgid "Show scores"
+msgstr "점수 보기"
+
+#: app/replay/ReplayToolbar.ts:61:17 app/replay/ReplayToolbar.ts:264:50
+msgid "Show wall"
+msgstr "패산 보기"
+
+#: src/menu.rs
+msgid "Silver lucky ticket"
+msgstr "은빛 행운 티켓"
+
+#: app/gui/application/MessagesView.ts:205:20
+msgid "Silver tickets"
+msgstr "은 티켓"
+
+#: src/menu.rs
+msgid "Silver tickets: %1"
+msgstr "은빛 행운 티켓: %1장"
+
+#: src/seasonal_settings.rs:25
+msgid "Snow effect"
+msgstr "눈 효과"
+
+#: app/gui/overlay/components/automationControls.ts:40:22
+msgid "Sort"
+msgstr "정렬"
+
+#: app/gui/application/GamingProfileView.ts:460:27
+#: app/gui/overlay/components/greeting.ts:28:39
+#: app/gui/overlay/components/waitPanel.ts:19:9 app/i18n/achievements.ts:11:38
+#: app/replay/roundEntries.ts:11:12
+msgid "South"
+msgstr "남"
+
+#: app/gui/overlay/components/roundYaku.ts:136:12
+msgid "South round wind"
+msgstr "장풍: 남"
+
+#: app/gui/overlay/components/roundYaku.ts:148:12
+msgid "South seat wind"
+msgstr "자풍: 남"
+
+#: app/i18n/characters.ts:150:19
+msgid ""
+"Splendid. I’ve joined your team just in time for my first lesson. You’re "
+"teaching."
+msgstr "아주 좋아! 자네 팀에 들어오자마자 첫 수업에 딱 맞췄군. 가르칠 사람은 자네야."
+
+#: app/gui/settings/cosmeticCatalog.ts:25:14
+msgid "Star wand"
+msgstr "별 지팡이"
+
+#: app/testing/screenPreview.ts:313:13 app/watch/application.ts:81:7
+msgid "Starting in %1:%2"
+msgstr "%1:%2 후 시작"
+
+#: app/i18n/characters.ts:46:21
+msgid "Stay for a cup if you like. I always warm two."
+msgstr "괜찮으면 차 한 잔 하고 가. 난 늘 찻잔을 두 개씩 데워 두거든."
+
+#: app/gui/overlay/stickers.ts:84:53
+msgid "Stickers"
+msgstr "스티커"
+
+#: app/gui/settings/backgroundCatalog.ts:59:14
+msgid "Storm in a teacup"
+msgstr "찻잔 속의 폭풍"
+
+#: app/gui/settings/backgroundCatalog.ts:61:14
+msgid "Sunday by the inland sea"
+msgstr "내해에서 보내는 일요일"
+
+#: app/gui/overlay/components/roundYaku.ts:22:12
+msgid "Suuankou"
+msgstr "스안커"
+
+#: app/gui/overlay/components/roundYaku.ts:19:12
+msgid "Suuankou tanki"
+msgstr "사암각 단기"
+
+#: app/gui/overlay/components/roundYaku.ts:43:12
+msgid "Suukantsu"
+msgstr "스깡쯔"
+
+#: app/gui/application/ShopView.ts:28:14
+msgid "Table surfaces"
+msgstr "테이블 표면"
+
+#: app/i18n/characters.ts:140:17
+msgid "Takumi Shirogane"
+msgstr "시로가네 타쿠미"
+
+#: app/i18n/characters.ts:141:20
+msgid ""
+"At the old inn, Takumi can tell by the way a guest folds a napkin whether to "
+"offer a second helping. At Little Sparrow you can tell by what the head "
+"waiter does with his white gloves how long you’ll be playing. If he lays "
+"them neatly beside his tea, an hour. If he tucks them in his pocket, order "
+"breakfast."
+msgstr ""
+"오래된 여관의 식당을 책임지는 타쿠미는 손님이 냅킨을 접는 모양만 봐도 음식을 "
+"더 권할지 말지 안다. 리틀 스패로에서는 타쿠미가 흰 장갑을 어디에 두는지만 보"
+"면 얼마나 오래 마작을 치게 될지 알 수 있다. 찻잔 옆에 가지런히 내려놓으면 한 "
+"시간. 주머니에 쏙 집어넣으면 아침밥까지 미리 주문해 두자."
+
+#: app/gui/overlay/components/roundYaku.ts:103:12
+msgid "Tanyao"
+msgstr "탕야오"
+
+#: app/gui/settings/tableSurface.ts:13:14
+msgid "Teal weave"
+msgstr "청록 직물"
+
+#: app/i18n/characters.ts:30:20
+msgid "Teammates can challenge each other, can’t they? I challenge you!"
+msgstr "같은 팀끼리도 도전할 수 있지? 그럼 내가 너한테 도전할게!"
+
+#: app/gui/overlay/components/roundYaku.ts:46:12
+msgid "Tenhou"
+msgstr "천화"
+
+#: app/i18n/characters.ts:73:19
+msgid ""
+"That deserves a guitar solo. Lucky for you, you’ve just recruited a "
+"guitarist."
+msgstr "이럴 땐 기타 솔로가 딱인데. 운 좋네, 방금 기타리스트를 영입했잖아!"
+
+#: app/gui/settings/backgroundCatalog.ts:63:14
+msgid "The apple in the way"
+msgstr "길을 막은 사과"
+
+#: app/gui/settings/backgroundCatalog.ts:65:14
+msgid "The bamboo rehearsal"
+msgstr "대나무 숲의 리허설"
+
+#: app/gui/settings/backgroundCatalog.ts:67:14
+msgid "The brass fish"
+msgstr "황동 물고기"
+
+#: app/gui/settings/backgroundCatalog.ts:69:14
+msgid "The bridge over lilies"
+msgstr "백합 위의 다리"
+
+#: app/gui/settings/backgroundCatalog.ts:71:14
+msgid "The door that listens"
+msgstr "귀 기울이는 문"
+
+#: app/gui/settings/backgroundCatalog.ts:73:14
+msgid "The dragons midnight visit"
+msgstr "용의 한밤중 방문"
+
+#: app/gui/settings/backgroundCatalog.ts:75:14
+msgid "The fifth sparrow"
+msgstr "다섯 번째 참새"
+
+#: app/gui/settings/backgroundCatalog.ts:77:14
+msgid "The first crack"
+msgstr "첫 번째 균열"
+
+#: app/gui/settings/backgroundCatalog.ts:79:14
+msgid "The first glide"
+msgstr "첫 활공"
+
+#: app/gui/settings/backgroundCatalog.ts:81:14
+msgid "The lantern fleet"
+msgstr "등불 함대"
+
+#: app/gui/settings/backgroundCatalog.ts:83:14
+msgid "The last local"
+msgstr "마지막 완행열차"
+
+#: app/gui/settings/backgroundCatalog.ts:85:14
+msgid "The last look back"
+msgstr "마지막으로 돌아본 순간"
+
+#: app/gui/settings/backgroundCatalog.ts:87:14
+msgid "The last pear"
+msgstr "마지막 배"
+
+#: app/gui/settings/backgroundCatalog.ts:89:14
+msgid "The loose thread"
+msgstr "풀어진 실"
+
+#: app/gui/settings/backgroundCatalog.ts:91:14
+msgid "The moon delivery"
+msgstr "달 배달"
+
+#: app/gui/settings/backgroundCatalog.ts:93:14
+msgid "The noodle carriers"
+msgstr "국수 배달꾼들"
+
+#: app/gui/settings/backgroundCatalog.ts:95:14
+msgid "The plum swing"
+msgstr "자두나무 그네"
+
+#: app/gui/settings/backgroundCatalog.ts:97:14
+msgid "The precious cargo"
+msgstr "소중한 화물"
+
+#: app/gui/settings/backgroundCatalog.ts:99:14
+msgid "The red balloon follows"
+msgstr "따라오는 빨간 풍선"
+
+#: app/gui/settings/backgroundCatalog.ts:101:14
+msgid "The second sunset"
+msgstr "두 번째 노을"
+
+#: app/gui/settings/backgroundCatalog.ts:103:14
+msgid "The steps before breakfast"
+msgstr "아침 식사 전의 계단"
+
+#: app/gui/settings/backgroundCatalog.ts:105:14
+msgid "The stone lions secret"
+msgstr "돌사자의 비밀"
+
+#: app/gui/settings/backgroundCatalog.ts:107:14
+msgid "The umbrella exchange"
+msgstr "우산 교환"
+
+#: app/gui/settings/backgroundCatalog.ts:109:14
+msgid "The watching tile"
+msgstr "지켜보는 기와"
+
+#: app/gui/settings/backgroundCatalog.ts:111:14
+msgid "The whistle test"
+msgstr "휘파람 시험"
+
+#: app/gui/settings/backgroundCatalog.ts:113:14
+msgid "The wind up waltz"
+msgstr "태엽 왈츠"
+
+#: app/gui/application/MenuModel.ts:560:13
+msgid "This username is already taken. Choose another one."
+msgstr "이미 사용 중인 사용자 이름입니다. 다른 이름을 선택하세요."
+
+#: app/gui/settings/backgroundCatalog.ts:115:14
+msgid "Thunder on cue"
+msgstr "신호에 맞춘 천둥"
+
+#: app/gui/application/ShopView.ts:24:14
+msgid "Tile backs"
+msgstr "패 뒷면"
+
+#: app/gui/overlay/components/roundYaku.ts:73:12
+msgid "Toitoi"
+msgstr "또이또이"
+
+#: app/gui/overlay/components/hudActions.ts:36:14
+#: app/gui/overlay/components/roundResults.ts:62:12
+#: app/replay/roundEntries.ts:35:16
+msgid "Tsumo"
+msgstr "쯔모"
+
+#: app/gui/overlay/components/roundYaku.ts:34:12
+msgid "Tsuuiisou"
+msgstr "자일색"
+
+#: app/gui/application/MenuView.ts:544:7
+msgid "Turn your screen to landscape to continue."
+msgstr "계속하려면 화면을 가로로 회전하세요."
+
+#: app/gui/settings/backgroundCatalog.ts:117:14
+msgid "Twist at Little Sparrow"
+msgstr "리틀 스패로의 트위스트"
+
+#: app/gui/application/MenuModel.ts:232:11
+msgid "Unable to claim gifts. Retry safely to recover your resources."
+msgstr "선물을 받지 못했습니다. 다시 시도해도 자원은 중복 지급되지 않습니다."
+
+msgid "Unable to claim the achievement reward. Please try again."
+msgstr "업적 보상을 받을 수 없습니다. 다시 시도해 주세요."
+
+#: app/gui/application/MenuModel.ts:843:30
+msgid "Unable to complete the purchase. Please try again."
+msgstr "구매를 완료할 수 없습니다. 다시 시도해 주세요."
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to confirm the ticket request. Retry to recover its result."
+msgstr "행운 티켓 요청을 확인할 수 없습니다. 다시 시도하여 결과를 확인하세요."
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to confirm your wishing crystal. Retry to recover its result."
+msgstr "선물한 소원 결정을 확인할 수 없어요. 다시 시도해 결과를 확인하세요."
+
+#: app/watch/application.ts:264:29
+msgid "Unable to connect. Retrying…"
+msgstr "연결하지 못했습니다. 재시도 중…"
+
+#: app/gui/application/MenuView.ts:1178:34
+msgid "Unable to copy the link. Open the game and copy its URL."
+msgstr "링크를 복사하지 못했습니다. 게임을 열어 URL을 복사하세요."
+
+#: app/gui/application/MenuModel.ts:516:26
+msgid "Unable to enter the game. Please try again."
+msgstr "게임에 접속할 수 없습니다. 다시 시도해 주세요."
+
+#: app/gui/application/MenuView.ts:793:21
+msgid ""
+"Unable to enter this lobby. Event access requires an active registration."
+msgstr "로비에 입장하지 못했습니다. 이벤트에 유효한 참가 등록이 필요합니다."
+
+#: app/gui/application/MenuView.ts:435:36
+msgid "Unable to load artwork. Please try again."
+msgstr "이미지를 불러올 수 없습니다. 다시 시도해 주세요."
+
+#: app/gui/application/MenuModel.ts:879:34
+msgid "Unable to load event lobbies. Please try again."
+msgstr "이벤트 로비를 불러오지 못했습니다. 다시 시도하세요."
+
+#: app/gui/application/MenuModel.ts:1108:35
+msgid "Unable to load gaming profile. Please try again."
+msgstr "게임 프로필을 불러오지 못했습니다. 다시 시도하세요."
+
+#: app/gui/application/MenuModel.ts:146:33
+msgid "Unable to load messages. Please try again."
+msgstr "메시지를 불러오지 못했습니다. 다시 시도하세요."
+
+#: app/gui/application/MenuModel.ts:386:31
+msgid "Unable to load ongoing games. Retrying…"
+msgstr "진행 중인 게임을 불러오지 못했습니다. 재시도 중…"
+
+msgid "Unable to load online players. Please try again."
+msgstr "접속 중인 플레이어 목록을 불러올 수 없습니다. 다시 시도해 주세요."
+
+#: app/replay/application.ts:146:15
+msgid "Unable to load replay (HTTP %1)."
+msgstr "리플레이를 불러오지 못했습니다(HTTP %1)."
+
+#: app/replay/application.ts:192:15
+msgid "Unable to load replay. Check the URL and cross-origin access."
+msgstr "리플레이를 불러오지 못했습니다. URL과 교차 출처 접근을 확인하세요."
+
+#: app/gui/application/MenuModel.ts:763:32
+msgid "Unable to load the shop. Please try again."
+msgstr "상점을 불러올 수 없습니다. 다시 시도해 주세요."
+
+#: app/gui/application/MenuModel.ts:725:35
+msgid "Unable to load your balance. Please try again."
+msgstr "잔액을 불러오지 못했습니다. 다시 시도하세요."
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to load your team. Please try again."
+msgstr "팀을 불러오지 못했습니다. 다시 시도해 주세요."
+
+#: app/gui/application/MenuModel.ts:1083:37
+msgid "Unable to load your welcome story. Please try again."
+msgstr "환영 이야기를 불러오지 못했습니다. 다시 시도해 주세요."
+
+#: app/gui/application/MenuModel.ts:487:13
+msgid "Unable to log in. Check your code phrase."
+msgstr "로그인할 수 없습니다. 로그인 코드를 확인하세요."
+
+#: app/gui/application/MenuModel.ts:488:13
+msgid "Unable to log in. Check your email and password."
+msgstr "로그인하지 못했습니다. 이메일과 비밀번호를 확인하세요."
+
+#: app/gui/application/MenuModel.ts:1170:28
+msgid "Unable to log in. Please try again."
+msgstr "로그인할 수 없습니다. 다시 시도해 주세요."
+
+#: app/gui/application/MenuModel.ts:183:33
+msgid "Unable to open the message. Please try again."
+msgstr "메시지를 열지 못했습니다. 다시 시도하세요."
+
+#: app/gui/application/MenuModel.ts:1141:11
+msgid "Unable to paste the passphrase. Check clipboard access and try again."
+msgstr ""
+"암호 구문을 붙여넣을 수 없습니다. 클립보드 접근 권한을 확인하고 다시 시도해 "
+"주세요."
+
+#: app/gui/application/MenuModel.ts:1188:33
+msgid "Unable to refill coins. Please try again."
+msgstr "코인을 충전하지 못했습니다. 다시 시도하세요."
+
+#: app/gui/application/MenuModel.ts:561:13
+msgid "Unable to register. Use a unique username of up to 12 characters."
+msgstr "가입할 수 없습니다. 최대 12자의 고유한 사용자 이름을 사용하세요."
+
+#: app/gui/application/MenuModel.ts:157:28
+msgid "Unable to save your welcome story. Click to try again."
+msgstr "환영 이야기의 완료 상태를 저장하지 못했습니다. 클릭하여 다시 시도해 주세요."
+
+#: app/gui/application/MenuModel.ts
+msgid "Unable to select this teammate. Please try again."
+msgstr "이 팀원을 선택할 수 없습니다. 다시 시도해 주세요."
+
+#: app/gui/application/MenuModel.ts:1384:26
+msgid "Unable to start the challenge. Please try again."
+msgstr "도전을 시작할 수 없습니다. 다시 시도해 주세요."
+
+#: app/gui/application/MenuModel.ts:1413:26
+msgid "Unable to update the challenge. Please try again."
+msgstr "도전을 갱신할 수 없습니다. 다시 시도해 주세요."
+
+msgid "Unable to update the chat mute. Please try again."
+msgstr "채팅 차단 상태를 변경할 수 없습니다. 다시 시도해 주세요."
+
+#: app/gui/application/MenuModel.ts:798:30
+msgid "Unable to update this item. Please try again."
+msgstr "아이템을 업데이트할 수 없습니다. 다시 시도해 주세요."
+
+#: app/gui/application/MenuModel.ts:1253:26
+msgid "Unable to update this outfit. Please try again."
+msgstr "의상을 변경하지 못했습니다. 다시 시도하세요."
+
+#: app/gui/application/GamingProfileView.ts:188:15
+msgid "Unlocked · %1"
+msgstr "해금됨 · %1"
+
+msgid "Unmute"
+msgstr "차단 해제"
+
+msgid "Unmute %1"
+msgstr "%1 차단 해제"
+
+#: app/gui/overlay/components/onlineRank.ts:24:20
+msgid "Unranked"
+msgstr "등급 없음"
+
+#: app/i18n/characters.ts:102:21
+msgid "Until we meet again. It was a pleasure to be invited."
+msgstr "다시 뵐 때까지 안녕히. 초대해 주셔서 기뻤습니다."
+
+#: app/gui/application/GamingProfileView.ts:378:45
+msgid "Ura"
+msgstr "우라"
+
+#: app/gui/overlay/components/roundResults.ts:616:36
+#: app/gui/overlay/components/roundYaku.ts:169:12
+msgid "Ura dora"
+msgstr "우라도라"
+
+#: app/gui/application/ShopView.ts:312:23
+#: app/gui/settings/TableSurfaceSelector.ts:25:38
+msgid "Use %1"
+msgstr "%1 사용"
+
+#: app/gui/application/MenuView.ts:558:9
+msgid "Use landscape"
+msgstr "가로 모드 사용"
+
+#: src/menu.rs
+msgid "Use ticket · +2 crystals"
+msgstr "행운 티켓 사용 · 결정 +2개"
+
+#: app/gui/application/widgets.ts:332:17
+msgid "Username"
+msgstr "사용자 이름"
+
+#: app/gui/application/ShopView.ts:288:28 app/gui/kit/avatars.ts:76:13
+msgid "View %1"
+msgstr "%1 보기"
+
+#: app/gui/kit/avatars.ts:75:13
+msgid "View %1, locked"
+msgstr "%1 보기, 잠김"
+
+#: app/replay/ReplayToolbar.ts:284:33
+msgid "View as %1"
+msgstr "%1 시점으로 보기"
+
+#: app/gui/application/MenuView.ts:1536:36
+#: app/gui/application/PortraitViewer.ts:70:46
+#: app/gui/application/PortraitViewer.ts:109:29
+msgid "View outfit"
+msgstr "의상 보기"
+
+#: app/replay/ReplayToolbar.ts:151:9
+msgid "View player"
+msgstr "플레이어 시점 보기"
+
+#: app/testing/screenPreview.ts:312:13 app/watch/application.ts:75:24
+#: app/watch/application.ts:80:7
+msgid "Wait for the game start"
+msgstr "게임 시작 대기"
+
+#: app/gui/application/MenuView.ts:1096:80
+msgid "Waiting"
+msgstr "대기 중"
+
+#: app/gui/overlay/components/greeting.ts:239:9
+#: app/gui/overlay/components/roundResults.ts:439:9
+msgid "Waiting for other players…"
+msgstr "다른 플레이어 대기 중…"
+
+#: app/watch/application.ts:75:60
+msgid "Waiting for players…"
+msgstr "플레이어 대기 중…"
+
+#: app/gui/settings/backgroundCatalog.ts:119:14
+msgid "Waiting with a leaf"
+msgstr "나뭇잎과 함께 기다리며"
+
+#: app/replay/ReplayToolbar.ts:60:18
+msgid "Wall"
+msgstr "패산"
+
+#: app/replay/WallStrip.ts:76:55
+msgid "Wall scroll"
+msgstr "패산 스크롤"
+
+#: app/gui/application/MenuView.ts:1155:9
+msgid "Watch"
+msgstr "관전"
+
+#: app/gui/application/MenuView.ts:1174:31
+msgid "Watch link copied"
+msgstr "관전 링크 복사됨"
+
+#: app/i18n/characters.ts:67:21
+msgid "Wave if you pass the Moon Gate. I’ll see you."
+msgstr "달의 문을 지나면 손을 흔들어 줘. 보고 있을게."
+
+#: app/gui/overlay/components/greeting.ts:175:55
+msgid "Welcome countdown"
+msgstr "준비 카운트다운"
+
+#: app/gui/application/welcome.ts:24:10
+msgid "Welcome to Little Sparrow"
+msgstr "리틀 스패로에 오신 걸 환영해요"
+
+#: app/gui/application/welcome.ts:38:7
+msgid "Welcome to Little Sparrow! It’s not often that we see new faces here in Eastern Harbour, tee-hee! I’m Haruka, and that’s my friend Midori over at the table. Nice to meet you! Would you like some tea?"
+msgstr "리틀 스패로에 오신 걸 환영해요! 여기 동쪽 항구 마을에서는 새로운 얼굴을 자주 보기는 어렵거든요, 헤헤! 저는 하루카예요. 저기 탁자에 있는 사람은 제 친구 미도리고요. 만나서 반가워요! 차 한 잔 드실래요?"
+
+#: app/gui/overlay/components/greeting.ts:174:54
+msgid "Welcome to the table"
+msgstr "테이블에 오신 것을 환영합니다"
+
+#: app/gui/application/GamingProfileView.ts:460:45
+#: app/gui/overlay/components/greeting.ts:28:57
+#: app/gui/overlay/components/waitPanel.ts:20:9 app/i18n/achievements.ts:11:56
+#: app/replay/roundEntries.ts:14:12
+msgid "West"
+msgstr "서"
+
+#: app/gui/overlay/components/roundYaku.ts:139:12
+msgid "West round wind"
+msgstr "장풍: 서"
+
+#: app/gui/overlay/components/roundYaku.ts:151:12
+msgid "West seat wind"
+msgstr "자풍: 서"
+
+#: app/i18n/characters.ts:115:19
+msgid "We’re both in! He signs with a paw print. Mind the ink."
+msgstr "우리 둘 다 들어갈게! 얘는 발도장으로 서명해. 잉크 조심해!"
+
+#: app/gui/settings/backgroundCatalog.ts:121:14
+msgid "When the curtain sticks"
+msgstr "커튼이 걸렸을 때"
+
+#: app/gui/settings/backgroundCatalog.ts:123:14
+msgid "Where the chart runs out"
+msgstr "해도가 끝나는 곳"
+
+#: app/gui/overlay/components/waitPanel.ts:22:9
+msgid "White dragon"
+msgstr "백"
+
+#: app/gui/settings/backgroundCatalog.ts:125:14
+msgid "White on white"
+msgstr "흰색 위의 흰색"
+
+#: app/gui/overlay/components/automationControls.ts:40:39
+msgid "Win"
+msgstr "화료"
+
+#: app/i18n/achievements.ts:9:24
+msgid "Win %1 game"
+msgid_plural "Win %1 games"
+msgstr[0] "%1게임 우승하기"
+
+#: app/i18n/achievements.ts:12:14
+msgid "Win %1 hand as %2"
+msgid_plural "Win %1 hands as %2"
+msgstr[0] "자풍 %2에서 %1회 화료하기"
+
+#: app/i18n/achievements.ts:16:57
+msgid "Win with %1 dora"
+msgstr "도라 %1개로 화료하기"
+
+#: app/gui/settings/backgroundCatalog.ts:127:14
+msgid "Wind on the orchard bank"
+msgstr "과수원 둑의 바람"
+
+#: app/replay/roundEntries.ts:40:30
+msgid "Winner: %1"
+msgstr "화료자: %1"
+
+#: app/gui/overlay/components/roundResults.ts:444:13
+msgid "Winning hand %1 of %2"
+msgstr "화료패 %1 / %2"
+
+#: app/gui/application/GamingProfileView.ts:441:9
+msgid "Winning hands"
+msgstr "화료한 패"
+
+#: app/gui/application/GamingProfileView.ts:418:5
+msgid "Winning hands · Last 100 games"
+msgstr "화료한 패 · 최근 100게임"
+
+#: app/gui/settings/backgroundCatalog.ts:129:14
+msgid "Winter wait"
+msgstr "겨울의 기다림"
+
+#: src/menu.rs
+msgid "Wishing crystal"
+msgstr "소원 결정"
+
+#: src/menu.rs
+msgid "Wishing crystals"
+msgstr "소원 결정"
+
+#: src/menu.rs
+msgid "Wishing crystals: %1"
+msgstr "소원 결정: %1"
+
+#: app/i18n/characters.ts:53:21
+msgid ""
+"Would you mark your favourite table on here? I’d like to know where to find "
+"you."
+msgstr "여기 네가 제일 좋아하는 탁자에 표시해 줄래? 어디로 가면 널 만날 수 있을지 알고 싶어."
+
+#: app/replay/RoundList.ts:64:8
+msgid "Yaku"
+msgstr "역"
+
+#: app/gui/overlay/components/roundYaku.ts:177:44
+msgid "Yaku %1"
+msgstr "역 %1"
+
+#: app/gui/overlay/components/roundYaku.ts:205:9
+#: app/gui/overlay/components/waitPanel.ts:10:33
+msgid "Yakuman"
+msgstr "역만"
+
+#: app/gui/overlay/components/drawWaits.ts:51:15
+#: app/gui/overlay/components/roundResults.ts:84:15
+#: app/gui/overlay/hud.ts:369:43 app/gui/overlay/hud.ts:546:48
+msgid "You"
+msgstr "나"
+
+#: app/i18n/characters.ts:31:19
+msgid "You beat me! I’m so glad we’re usually on the same side."
+msgstr "네가 이겼어! 평소엔 우리가 같은 편이라 정말 다행이야."
+
+#: app/i18n/characters.ts:129:19
+msgid "You beat me. Excellent! Can we repeat the experiment at practice?"
+msgstr "날 이겼네. 훌륭해! 연습 때 이 실험을 한 번 더 해 봐도 될까?"
+
+#: app/i18n/characters.ts:87:19
+msgid "You did it! Can I tell everyone I’m on your team now?"
+msgstr "해냈구나! 나 이제 네 팀이라고 다들한테 말해도 돼?"
+
+#: app/i18n/characters.ts:38:19
+msgid "You got me! Good thing I ride for your team."
+msgstr "네가 날 앞질렀네! 내가 네 팀에서 달려서 다행이야."
+
+#: app/i18n/characters.ts:143:19
+msgid "You have my congratulations. And, as promised, a new teammate."
+msgstr "축하드립니다. 약속대로 새 팀원도 한 명 생기셨군요."
+
+msgid "You need %1 more coins to buy this ticket."
+msgstr "행운 티켓을 사려면 %1코인이 더 필요합니다."
+
+#: app/gui/application/MenuView.ts:1345:33
+msgid "Your café tab"
+msgstr "내 카페 계정"
+
+#: app/gui/application/widgets.ts:334:27
+msgid "Your code phrase"
+msgstr "내 로그인 코드"
+
+#: app/gui/application/GamingProfileView.ts:330:7
+msgid "Your first completed game at Little Sparrow will appear here."
+msgstr "리틀 스패로에서 첫 대국을 마치면 여기에 표시됩니다."
+
+#: app/gui/kit/data.ts:207:9
+msgid "Your first completed session at Little Sparrow will appear here."
+msgstr "리틀 스패로에서 첫 대국을 마치면 여기에 기록됩니다."
+
+#: app/gui/application/MenuView.ts:1052:15
+msgid "Your table · %1"
+msgstr "내 테이블 · %1"
+
+#: src/menu.rs
+msgid "Your team"
+msgstr "나의 팀"
+
+#: app/i18n/characters.ts:123:21
+msgid "You’ll find me by the quay. If you hear humming, you’re close."
+msgstr "부둣가로 오세요. 콧노래가 들리면 거의 다 온 거예요."
+
+#: app/i18n/characters.ts:142:20
+msgid "You’ve invited me to sit down. How delightful. How very unwise."
+msgstr "제게 자리를 권해 주시다니. 참으로 친절하시군요. 참으로 무모하시고요."
+
+#: app/i18n/characters.ts:84:17
+msgid "Yui Asahina"
+msgstr "아사히나 유이"
+
+#: app/i18n/characters.ts:85:20
+msgid ""
+"Yui was the first at Little Sparrow to notice how often newcomers turned the "
+"wooden sparrow towards the room, waited a minute, then turned it back and "
+"slipped away. Now she eats lunch by the door. As soon as the bird squeaks on "
+"its peg, she looks up. “Are you free? We need a fourth.”"
+msgstr ""
+"리틀 스패로에 처음 온 손님들은 나무 참새를 가게 안쪽으로 돌려놓고 잠깐 기다리"
+"다가 다시 제자리로 돌려놓고는 살며시 나가곤 했다. 그걸 처음 눈치챈 건 유이였"
+"다. 이제 유이는 문가에서 점심을 먹는다. 참새가 나무못 위에서 살짝 삐걱하기만 "
+"해도 얼른 고개를 든다. “지금 시간 있으세요? 저희 한 명이 모자라서요.”"
+
+#: app/gui/audio/AudioControls.ts:210:7
+msgid "Zen mode"
+msgstr "젠 모드"
+
+#: app/gui/overlay/components/waitPanel.ts:16:29
+msgid "man"
+msgstr "만"
+
+#: app/gui/kit/data.ts:107:53
+msgid "maximum %1"
+msgstr "최대 %1"
+
+#: app/gui/application/GamingProfileView.ts:261:9 app/gui/kit/data.ts:107:27
+msgid "maximum rank"
+msgstr "최고 등급"
+
+#: app/gui/application/GamingProfileView.ts:262:9
+msgid "next rank at %1"
+msgstr "다음 등급 %1"
+
+#: app/gui/overlay/components/waitPanel.ts:16:45
+msgid "pin"
+msgstr "통"
+
+#: app/gui/kit/data.ts:191:26
+msgid "session %1: place %2"
+msgstr "대국 %1: %2위"
+
+#: app/gui/overlay/components/waitPanel.ts:16:61
+msgid "sou"
+msgstr "삭"
+
+#: app/i18n/characters.ts:136:19
+msgid "‘Our team.’ I do like the sound of that. Would you say it once more?"
+msgstr "‘우리 팀.’ 참 듣기 좋군요. 한 번만 더 말씀해 주시겠어요?"
+
+#~ msgid "%1 / %2 gems · %3 left"
+#~ msgstr "보석 %1 / %2개 · %3개 남음"
+
+#~ msgid "%1 gold ticket"
+#~ msgid_plural "%1 gold tickets"
+#~ msgstr[0] "골드 티켓 %1장"
+
+#~ msgid "%1 has joined your collection!"
+#~ msgstr "%1 님이 컬렉션에 합류했습니다!"
+
+#~ msgid "%1 of %2 characters owned"
+#~ msgstr "캐릭터 %2명 중 %1명 보유"
+
+#~ msgid "%1 silver ticket"
+#~ msgid_plural "%1 silver tickets"
+#~ msgstr[0] "실버 티켓 %1장"
+
+#~ msgid "%1 · Gaming profile"
+#~ msgstr "%1 · 게임 프로필"
+
+#~ msgid "+%1 gems"
+#~ msgstr "보석 +%1개"
+
+#~ msgid ""
+#~ "A bicycle courier with an uncanny memory for side streets, Midori learned "
+#~ "mahjong during rainy afternoons at the dispatch office. She treats every "
+#~ "hand like a route through the city: stay flexible, watch the "
+#~ "intersections, and always leave another way home."
+#~ msgstr ""
+#~ "골목길을 놀랍도록 잘 기억하는 자전거 배달원 미도리는 비 오는 오후 배차 사"
+#~ "무실에서 마작을 배웠습니다. 미도리에게 매 손패는 도시를 지나는 경로입니"
+#~ "다. 유연하게 움직이고 교차로를 살피며 언제나 집으로 돌아갈 다른 길을 남겨 "
+#~ "둡니다."
+
+#~ msgid ""
+#~ "A knight of the Violet Watch, Seraphine once guarded a royal road that no "
+#~ "longer appears on any map. She now escorts wandering scholars through the "
+#~ "borderlands, carrying her old oath with her and seeking worthy rivals "
+#~ "whenever the company stops for the night."
+#~ msgstr ""
+#~ "보랏빛 파수대의 기사 세라핀은 한때 지도에서 사라진 왕도를 지켰습니다. 지금"
+#~ "은 방랑하는 학자들을 국경 지대 너머로 호위하며 옛 맹세를 간직하고, 일행이 "
+#~ "밤을 보낼 때마다 합당한 상대를 찾습니다."
+
+#~ msgid "A new character"
+#~ msgstr "새 캐릭터"
+
+#~ msgid ""
+#~ "A previous ticket request needs to be completed. Retry to recover its "
+#~ "result."
+#~ msgstr ""
+#~ "이전 티켓 요청이 완료되지 않았습니다. 다시 시도하여 결과를 확인하세요."
+
+#~ msgid ""
+#~ "Akane plays guitar in the theater pit. After years of teasing Seraphine "
+#~ "about a squeaky sleeve, she asks to learn the last costume change. If she "
+#~ "can get six fiddly hooks undone in the dark, her friend can finally go "
+#~ "out and take a bow."
+#~ msgstr ""
+#~ "아카네는 극장 무대 아래에서 기타를 친다. 몇 해나 무대 의상의 삐걱대는 소매"
+#~ "를 두고 세라핀을 놀리더니, 이제는 마지막 의상 갈아입히는 일을 가르쳐 달라"
+#~ "고 한다. 어둠 속에서 그 까다로운 고리 여섯 개를 풀 수 있게 되면 친구도 드"
+#~ "디어 무대에 나가 인사할 수 있다."
+
+#~ msgid ""
+#~ "Akari and her little dragon fire the cups that Yui paints. The dragon "
+#~ "likes the warm kiln so much that Akari carries him home asleep in a "
+#~ "shovel. Eirlys keeps a patch of ice by their door for the days he wakes "
+#~ "up wanting to skate."
+#~ msgstr ""
+#~ "아카리와 작은 용은 유이가 그림을 그려 넣을 찻잔을 굽는다. 용이 따뜻한 가"
+#~ "마 곁을 워낙 좋아해 아카리는 잠든 용을 삽에 얹어 집까지 데려간다. 자다 깨"
+#~ "어 미끄럼을 타고 싶을 때를 위해 에이릴리스가 문 앞 한 뼘 땅에 얼음을 얼려 "
+#~ "둔다."
+
+#~ msgid "All characters"
+#~ msgstr "모든 캐릭터"
+
+#~ msgid ""
+#~ "Aoi catalogs old maps in a seaside archive, restoring lost journeys one "
+#~ "faded line at a time. Her red glasses are usually balanced over a puzzle "
+#~ "book, but at the mahjong table she studies people as closely as patterns."
+#~ msgstr ""
+#~ "아오이는 바닷가 기록보관소에서 오래된 지도를 정리하며 빛바랜 선 하나하나"
+#~ "로 잃어버린 여정을 복원합니다. 빨간 안경 아래에는 보통 퍼즐 책이 있지만, "
+#~ "마작 테이블에서는 패의 무늬만큼 사람도 주의 깊게 살핍니다."
+
+#~ msgid "Astral seal"
+#~ msgstr "별빛 인장"
+
+#~ msgid ""
+#~ "At Little Sparrow, Haruka writes your name beside your tea order and "
+#~ "signs your first saucer. Her goldfish mug barely fits on the shelf. When "
+#~ "Midori cycles up for lunch, Haruka serves soup in a bowl that takes both "
+#~ "hands. Her oldest friend finally sits down."
+#~ msgstr ""
+#~ "리틀 스패로에서 하루카는 주문한 차 옆에 당신의 이름을 적고 첫 잔받침에 서"
+#~ "명해 준다. 금붕어 무늬 머그잔은 어찌나 큰지 선반에 겨우 들어간다. 점심때 "
+#~ "미도리가 자전거를 타고 오면 하루카는 두 손으로 들어야 하는 그릇에 수프를 "
+#~ "담아 준다. 그래야 오랜 친구가 잠깐이라도 앉는다."
+
+#~ msgid "Aurora veil"
+#~ msgstr "오로라 장막"
+
+#~ msgid "Back to login"
+#~ msgstr "로그인으로 돌아가기"
+
+#~ msgid "Bamboo ivory"
+#~ msgstr "상아빛 대나무"
+
+#~ msgid ""
+#~ "Behind her red glasses, Aoi draws her corner of The Manyfold as its "
+#~ "people walk it. The coast road kept vanishing from her map until the "
+#~ "hotelier took her to see his sister. Now a small pencil note beside the "
+#~ "sea reads: Wednesdays."
+#~ msgstr ""
+#~ "아오이는 빨간 안경 너머로 사람들이 걸어 다니는 길을 살펴 겹누리 한구석의 "
+#~ "마을을 지도로 그린다. 바닷가로 가는 길이 자꾸 지도에서 사라지더니, 호텔 주"
+#~ "인이 여동생을 만나러 가는 길에 동행하고서야 까닭을 알았다. 이제 지도 속 바"
+#~ "다 옆에는 연필로 작은 글씨가 적혀 있다. ‘수요일.’"
+
+#~ msgid ""
+#~ "Behind her red glasses, Aoi draws the town as its people walk it. The "
+#~ "coast road kept vanishing from her map until the hotelier took her to see "
+#~ "his sister. Now a small pencil note beside the sea reads: Wednesdays."
+#~ msgstr ""
+#~ "아오이는 빨간 안경 너머로 사람들이 걸어 다니는 길을 살펴 마을 지도를 그린"
+#~ "다. 바닷가로 가는 길이 자꾸 지도에서 사라지더니, 호텔 주인이 여동생을 만나"
+#~ "러 가는 길에 동행하고서야 까닭을 알았다. 이제 지도 속 바다 옆에는 연필로 "
+#~ "작은 글씨가 적혀 있다. ‘수요일.’"
+
+#~ msgid "Broadcast delay: %1:%2"
+#~ msgstr "중계 지연: %1:%2"
+
+#~ msgid "Celestial covenant"
+#~ msgstr "천상의 서약"
+
+#~ msgid "Celestial eclipse"
+#~ msgstr "천체의 식"
+
+#~ msgid "Challenge failed"
+#~ msgstr "도전 실패"
+
+#~ msgid "Character challenge"
+#~ msgstr "캐릭터 도전"
+
+#~ msgid "Character collection"
+#~ msgstr "캐릭터 컬렉션"
+
+#~ msgid "Character history"
+#~ msgstr "캐릭터 이야기"
+
+#~ msgid "Characters"
+#~ msgstr "캐릭터"
+
+#~ msgid "Choose a unique username (up to 12 characters)"
+#~ msgstr "고유한 사용자 이름을 선택하세요 (최대 12자)"
+
+#~ msgid "Clockwork orbit"
+#~ msgstr "시계장치 궤도"
+
+#~ msgid "Close login form"
+#~ msgstr "로그인 양식 닫기"
+
+#~ msgid "Close stickers"
+#~ msgstr "스티커 닫기"
+
+#~ msgid "Common lobby · %1 completed games · Four human players"
+#~ msgstr "공용 로비 · %1게임 완료 · 사람 플레이어 4명"
+
+#~ msgid "Confirm"
+#~ msgstr "확인"
+
+#~ msgid "Congratulations!"
+#~ msgstr "축하합니다!"
+
+#~ msgid "Contribute gems"
+#~ msgstr "보석 기여"
+
+#~ msgid "Copy code phrase"
+#~ msgstr "로그인 코드 복사"
+
+#~ msgid "Crimson ink"
+#~ msgstr "진홍빛 먹"
+
+#~ msgid "Crystal lotus"
+#~ msgstr "수정 연꽃"
+
+#~ msgid "Customization"
+#~ msgstr "꾸미기"
+
+#~ msgid "Decline · +2 gems"
+#~ msgstr "거절 · 보석 +2개"
+
+#~ msgid "Disabled"
+#~ msgstr "사용 안 함"
+
+#~ msgid "Done"
+#~ msgstr "완료"
+
+#~ msgid "Drag to explore the outfit. Press Escape to close."
+#~ msgstr "드래그하여 의상을 자세히 살펴보세요. Escape 키를 누르면 닫힙니다."
+
+#~ msgid ""
+#~ "Each ticket gives a %1% chance to challenge a character you do not own."
+#~ msgstr "각 티켓은 아직 보유하지 않은 캐릭터에게 도전할 확률이 %1%입니다."
+
+#~ msgid ""
+#~ "Each ticket gives a %1% chance to receive a character you do not own."
+#~ msgstr "각 티켓은 보유하지 않은 캐릭터를 얻을 확률이 %1%입니다."
+
+#~ msgid ""
+#~ "Eirlys dances on the frozen canal. Her person across the water ties a "
+#~ "child's skate laces with the same double knot. On Thursdays Eirlys "
+#~ "teaches a little dragon to glide. He makes it three feet before his belly "
+#~ "warms the ice, a personal best."
+#~ msgstr ""
+#~ "에이릴리스는 얼어붙은 운하 위에서 춤을 춘다. 물 건너편에서는 그녀와 이어"
+#~ "진 사람이 에이릴리스와 똑같은 이중 매듭으로 아이의 스케이트 끈을 묶어 준"
+#~ "다. 목요일이면 에이릴리스는 작은 용에게 얼음을 지치는 법을 가르친다. 용의 "
+#~ "따뜻한 배에 얼음이 녹기까지 오늘은 거의 1미터를 나아갔다. 신기록이다."
+
+#~ msgid "Email and password"
+#~ msgstr "이메일과 비밀번호"
+
+#~ msgid "Emerald vortex"
+#~ msgstr "에메랄드 소용돌이"
+
+#~ msgid "Enter"
+#~ msgstr "입력"
+
+#~ msgid ""
+#~ "Every draw uses one ticket. If no new character appears, you receive a "
+#~ "gem. Unlock an outfit for 20 gems on the characters page."
+#~ msgstr ""
+#~ "뽑기마다 티켓 1장을 사용합니다. 새 캐릭터가 나오지 않으면 보석을 받습니"
+#~ "다. 캐릭터 페이지에서 보석 20개로 의상을 해금할 수 있습니다."
+
+#~ msgid ""
+#~ "Every draw uses one ticket. Win the character challenge to unlock them, "
+#~ "or decline for 2 gems. A lost challenge grants 5 gems. Other draws grant "
+#~ "1 gem."
+#~ msgstr ""
+#~ "추첨마다 티켓 1장을 사용합니다. 도전에서 승리하면 캐릭터를 획득하고, 거절"
+#~ "하면 보석 2개를 받습니다. 패배하면 보석 5개, 그 외 추첨에서는 보석 1개를 "
+#~ "받습니다."
+
+#~ msgid "Forfeit challenge · +5 gems"
+#~ msgstr "기권 · 보석 +5개"
+
+#~ msgid "Fortune bloom"
+#~ msgstr "행운의 개화"
+
+#~ msgid ""
+#~ "Forty years at a hotel desk taught Masato how shoes sound when someone is "
+#~ "late or trying very hard to be quiet. Hina records his footsteps for the "
+#~ "theater. On Wednesdays he walks to the coast to see his sister, keeping a "
+#~ "road open for the whole town."
+#~ msgstr ""
+#~ "호텔 프런트를 사십 년간 지킨 마사토는 지각한 사람과 발소리를 죽이려는 사람"
+#~ "을 구두 소리만으로 알아낸다. 히나는 극장에서 쓸 발소리를 그에게 부탁해 녹"
+#~ "음한다. 수요일에는 바닷가에 사는 여동생을 만나러 걸어간다. 그 덕에 온 마"
+#~ "을 사람이 바다로 가는 길을 쓸 수 있다."
+
+#~ msgid ""
+#~ "From under her captain's cap, Natsumi watches the lights on the inland "
+#~ "sea. A window in another world stays perfectly still when her ferry goes "
+#~ "by. She once took Eirlys out after dark to look. They spent the crossing "
+#~ "waving, just in case."
+#~ msgstr ""
+#~ "나츠미는 선장 모자 챙 아래로 내해의 불빛을 지켜본다. 다른 세계에서 건너온 "
+#~ "창문 빛은 나룻배가 지나가도 조금도 흔들리지 않는다. 어느 날 저녁 에이릴리"
+#~ "스에게도 보여 주려고 배에 태웠다. 저쪽에서도 보일지 모르니까, 둘은 건너는 "
+#~ "내내 손을 흔들었다."
+
+#~ msgid "Frost crown"
+#~ msgstr "서리 왕관"
+
+#~ msgid "Gems to contribute"
+#~ msgstr "기여할 보석 수"
+
+#~ msgid "Gems: %1"
+#~ msgstr "보석: %1"
+
+#~ msgid ""
+#~ "Genshu carries a folding fan and the village school's teaching tiles. Ask "
+#~ "him how to count pairs and he will tell you about the six children who "
+#~ "took each other's hands. He still gives them full marks. These days the "
+#~ "children take turns carrying his heavy box."
+#~ msgstr ""
+#~ "겐슈는 접부채와 마을 학교에서 수업에 쓰는 마작패를 들고 다닌다. 또이츠를 "
+#~ "어떻게 세느냐고 물으면 아이 여섯이 둘씩 손을 잡았던 이야기를 들려준다. 겐"
+#~ "슈는 지금도 그 답에 만점을 준다. 요즘은 아이들이 번갈아 가며 겐슈의 무거"
+#~ "운 패 상자를 들어 준다."
+
+#~ msgid "Give a gem"
+#~ msgstr "보석 하나 선물하기"
+
+#~ msgid "Give gems"
+#~ msgstr "보석 선물하기"
+
+#~ msgid "Go to characters"
+#~ msgstr "캐릭터 목록으로"
+
+#~ msgid "Gold ticket added. You can use it whenever you like."
+#~ msgstr "골드 티켓이 추가되었습니다. 언제든 사용할 수 있습니다."
+
+#~ msgid "Golden fireworks"
+#~ msgstr "황금 불꽃놀이"
+
+#~ msgid "Golden supernova"
+#~ msgstr "황금 초신성"
+
+#~ msgid "Gravity well"
+#~ msgstr "중력 우물"
+
+#~ msgid "Harmonic prelude"
+#~ msgstr "화음의 전주곡"
+
+#~ msgid ""
+#~ "Haruka rebuilt her academy's forgotten mahjong club with a borrowed table "
+#~ "and a notebook full of practice hands. A careful planner behind her "
+#~ "immaculate blazer, she now travels between clubs to find opponents who "
+#~ "can surprise her."
+#~ msgstr ""
+#~ "하루카는 빌린 테이블과 연습 패가 가득한 공책으로 잊힌 학교 마작부를 되살렸"
+#~ "습니다. 단정한 블레이저 뒤에는 치밀한 계획가가 숨어 있습니다. 이제 자신을 "
+#~ "놀라게 할 상대를 찾아 여러 클럽을 여행합니다."
+
+#~ msgid ""
+#~ "Hina makes sound effects for the theater. Her headphones once caught a "
+#~ "midnight guest sneaking a dog upstairs. That was Masato, alone with a "
+#~ "tray of loose floorboards. She has brought him supper on rehearsal nights "
+#~ "ever since."
+#~ msgstr ""
+#~ "히나는 극장에서 효과음을 만든다. 언젠가 헤드폰으로 한밤중에 몰래 개를 데리"
+#~ "고 계단을 오르는 투숙객의 발소리를 들었다. 알고 보니 마사토가 쟁반에 마룻"
+#~ "장 몇 조각을 놓고 혼자 낸 소리였다. 그날부터 히나는 연습이 있는 저녁마다 "
+#~ "그에게 밥을 가져다준다."
+
+#~ msgid ""
+#~ "Hiyori can hear plums drop on the bathhouse roof from her favorite seat "
+#~ "at Little Sparrow. The first ripe one always goes to the gardener whose "
+#~ "hands she dreams of across the worlds. The rest make a very sticky "
+#~ "afternoon for whoever lends her a ladder."
+#~ msgstr ""
+#~ "히요리는 리틀 스패로의 단골 자리에서도 목욕탕 지붕 위로 매실이 떨어지는 소"
+#~ "리를 듣는다. 제일 먼저 익은 매실은 언제나 정원사의 몫이다. 다른 세계에 사"
+#~ "는 그 사람의 손이 가끔 히요리의 꿈에 나타난다. 나머지 열매 덕에 사다리를 "
+#~ "빌려준 사람은 오후 내내 손이 끈적인다."
+
+#~ msgid "Honba"
+#~ msgstr "본장"
+
+#~ msgid "I saved my code phrase. Continue"
+#~ msgstr "로그인 코드를 저장했습니다. 계속"
+
+#~ msgid "Jade geometry"
+#~ msgstr "비취 기하무늬"
+
+#~ msgid "Jade prism"
+#~ msgstr "비취 프리즘"
+
+#~ msgid "Just take me to the game"
+#~ msgstr "바로 게임 시작"
+
+#~ msgid "Keep your code phrase"
+#~ msgstr "로그인 코드를 보관하세요"
+
+#~ msgid ""
+#~ "Koharu keeps a little tea house where the mountain road disappears into "
+#~ "mist. Travelers come for warm tea and stay for her playful games; only "
+#~ "the most observant notice that her cat ears twitch whenever she spots an "
+#~ "interesting discard."
+#~ msgstr ""
+#~ "코하루는 산길이 안개 속으로 사라지는 곳에서 작은 찻집을 운영합니다. 여행자"
+#~ "들은 따뜻한 차를 마시러 왔다가 즐거운 대국에 머물곤 합니다. 흥미로운 버림"
+#~ "패를 발견할 때 고양이 귀가 씰룩이는 모습은 아주 주의 깊은 사람만 알아챕니"
+#~ "다."
+
+#~ msgid ""
+#~ "Liora lights the ferry steps with a glow cupped in her palm. Across the "
+#~ "water, her person sets a lamp in a sickroom window. Both like to read on "
+#~ "night duty. This month the ferryman has caught her three times trying to "
+#~ "finish the same chapter."
+#~ msgstr ""
+#~ "리오라는 손바닥에 빛을 모아 나루터 계단을 밝힌다. 물 건너편에서 리오라와 "
+#~ "이어진 사람은 병실 창가에 등불을 놓는다. 둘 다 밤을 지키며 책 읽기를 좋아"
+#~ "한다. 뱃사공은 리오라가 똑같은 장을 마저 읽으려 애쓰는 모습을 이번 달에만 "
+#~ "세 번 보았다."
+
+#~ msgid "Load more"
+#~ msgstr "더 보기"
+
+#~ msgid "Log in with code phrase"
+#~ msgstr "로그인 코드로 로그인"
+
+#~ msgid "Log in with email"
+#~ msgstr "이메일로 로그인"
+
+#~ msgid "Logging in…"
+#~ msgstr "로그인 중…"
+
+#~ msgid "Mahjong café interface"
+#~ msgstr "마작 카페 화면"
+
+#~ msgid ""
+#~ "Masato spent decades playing piano in a grand hotel, listening to the "
+#~ "ambitions and disappointments of its passing guests. Now retired, he "
+#~ "brings the same unhurried courtesy to mahjong, along with a walking cane "
+#~ "and an inexhaustible collection of improbable travel stories."
+#~ msgstr ""
+#~ "마사토는 수십 년 동안 고급 호텔에서 피아노를 연주하며 스쳐 가는 손님들의 "
+#~ "꿈과 실망을 들었습니다. 은퇴한 지금도 같은 느긋한 예의를 마작에 담아냅니"
+#~ "다. 지팡이와 끝없이 이어지는 믿기 어려운 여행 이야기도 늘 함께합니다."
+
+#~ msgid "Meteor trail"
+#~ msgstr "유성의 궤적"
+
+#~ msgid "Midnight gold"
+#~ msgstr "한밤의 금빛"
+
+#~ msgid ""
+#~ "Midori signed your other saucer before setting off on her bicycle. Years "
+#~ "of taking supper to the theater wore a shortcut into the Near Shore. She "
+#~ "still takes the long way back when Haruka closes early and comes along on "
+#~ "foot."
+#~ msgstr ""
+#~ "미도리는 당신의 두 번째 잔받침에 서명하고는 자전거를 타고 나갔다. 여러 해 "
+#~ "동안 극장에 저녁밥을 나르다 보니 가까운 물가에 지름길이 하나 생겼다. 하루"
+#~ "카가 가게 문을 일찍 닫고 걸어서 따라오는 날이면 지금도 돌아갈 때는 먼 길"
+#~ "로 간다."
+
+#~ msgid "Moonlit tide"
+#~ msgstr "달빛 물결"
+
+#~ msgid ""
+#~ "Natsumi grew up helping at her family's harbor cafe, where sailors taught "
+#~ "her mahjong while waiting for the tide. She dreams of captaining a "
+#~ "coastal ferry, and keeps a captain's cap as a promise to herself to see "
+#~ "every port on the map."
+#~ msgstr ""
+#~ "나츠미는 가족의 항구 카페 일을 도우며 자랐습니다. 밀물을 기다리던 선원들에"
+#~ "게 마작을 배웠고, 언젠가 연안 여객선의 선장이 되기를 꿈꿉니다. 지도에 있"
+#~ "는 모든 항구를 보겠다는 자신과의 약속으로 선장 모자를 간직하고 있습니다."
+
+#~ msgid "New character!"
+#~ msgstr "새 캐릭터!"
+
+#~ msgid "No new character"
+#~ msgstr "새 캐릭터 없음"
+
+#~ msgid "No new character in this earlier draw."
+#~ msgstr "이전 뽑기에서 새 캐릭터가 나오지 않았습니다."
+
+#~ msgid "Ocean waves"
+#~ msgstr "바다 물결"
+
+#~ msgid "Open login form"
+#~ msgstr "로그인 양식 열기"
+
+#~ msgid "Other players see your selected riichi stick."
+#~ msgstr "다른 플레이어에게 선택한 리치봉이 보입니다."
+
+#~ msgid "Other players see your selected stick and declaration effects."
+#~ msgstr "다른 플레이어에게도 선택한 리치봉과 선언 효과가 보입니다."
+
+#~ msgid ""
+#~ "Outscore %1 in an East-only session against them and two Eidolons. No "
+#~ "coins or RP are awarded."
+#~ msgstr ""
+#~ "%1 및 차봇 둘과 동풍전을 진행하여 해당 캐릭터보다 높은 점수를 얻으세요. 코"
+#~ "인이나 RP는 지급되지 않습니다."
+
+#~ msgid "Owned characters"
+#~ msgstr "보유 캐릭터"
+
+#~ msgid "Paste passphrase"
+#~ msgstr "암호 구문 붙여넣기"
+
+#~ msgid "Phoenix wings"
+#~ msgstr "불사조의 날개"
+
+#~ msgid "Play again"
+#~ msgstr "다시 재생"
+
+#~ msgid "Play anonymously"
+#~ msgstr "익명으로 플레이"
+
+#~ msgid "Prismatic break"
+#~ msgstr "프리즘 파쇄"
+
+#~ msgid "Ready check · %1s remaining"
+#~ msgstr "준비 확인 · %1초 남음"
+
+#~ msgid "Ready in %1s"
+#~ msgstr "%1초 후 준비 완료"
+
+#~ msgid ""
+#~ "Reconnect within 10 minutes after a disconnect. Leaving or timing out "
+#~ "counts as failure and grants 5 gems."
+#~ msgstr ""
+#~ "연결이 끊기면 10분 안에 다시 접속하세요. 나가거나 제한 시간이 지나면 패배"
+#~ "로 처리되며 보석 5개를 받습니다."
+
+#~ msgid "Recover ticket request"
+#~ msgstr "티켓 요청 복구"
+
+#~ msgid "Refresh"
+#~ msgstr "새로 고침"
+
+#~ msgid "Registering…"
+#~ msgstr "가입 중…"
+
+#~ msgid ""
+#~ "Reika tends the theater's puppets. She wears black lace so the audience "
+#~ "can follow a white paper moth across a dark stage. Back at Little Sparrow "
+#~ "a child once asked for the moth's autograph. Reika spent the evening "
+#~ "carving a stamp small enough for its foot."
+#~ msgstr ""
+#~ "레이카는 극장의 꼭두각시 인형을 돌본다. 하얀 종이 나방이 어두운 무대를 가"
+#~ "로지르는 모습이 객석에서 잘 보이도록 검은 레이스 옷을 입는다. 언젠가 리틀 "
+#~ "스패로에서 한 아이가 나방의 사인을 부탁했다. 레이카는 저녁 내내 나방 발에 "
+#~ "맞을 만큼 작은 도장을 깎았다."
+
+#~ msgid "Reload characters"
+#~ msgstr "캐릭터 새로고침"
+
+#~ msgid ""
+#~ "Ren repairs radios above the last tram stop. His person is learning the "
+#~ "piano somewhere across the worlds. One rainy night he hears her finally "
+#~ "land a chord she has missed for weeks. Everyone at Little Sparrow hears "
+#~ "him cheer from three streets away."
+#~ msgstr ""
+#~ "렌은 전차 종점 위층에서 라디오를 고친다. 다른 세계 어딘가에서 렌과 이어진 "
+#~ "사람은 피아노를 배우고 있다. 비 내리는 어느 밤, 몇 주째 자꾸 틀리던 화음"
+#~ "이 드디어 제대로 울리는 소리를 들었다. 렌의 환호성은 세 블록 떨어진 리틀 "
+#~ "스패로까지 들렸다."
+
+#~ msgid "Replay link copied"
+#~ msgstr "리플레이 링크 복사됨"
+
+#~ msgid "Replay saving…"
+#~ msgstr "리플레이 저장 중…"
+
+#~ msgid "Retry contribution"
+#~ msgstr "기여 다시 확인"
+
+#~ msgid "Riichi effects"
+#~ msgstr "리치 효과"
+
+#~ msgid "Riichi pool"
+#~ msgstr "리치 공탁금"
+
+#~ msgid "Sakura silk"
+#~ msgstr "벚꽃 비단"
+
+#~ msgid ""
+#~ "Save this code phrase somewhere safe. It is your login and will never be "
+#~ "shown again."
+#~ msgstr ""
+#~ "이 로그인 코드를 안전한 곳에 보관하세요. 로그인에 필요하며 다시 표시되지 "
+#~ "않습니다."
+
+#~ msgid "Seating ready · Confirm you are ready to play"
+#~ msgstr "좌석 배정 완료 · 플레이 준비를 확인하세요"
+
+#~ msgid "Select a message to read it."
+#~ msgstr "읽을 메시지를 선택하세요."
+
+#~ msgid ""
+#~ "Select several backgrounds to shuffle every 10 seconds while loading. "
+#~ "With none selected, the café is shown."
+#~ msgstr ""
+#~ "배경을 여러 개 선택하면 로딩 중 10초마다 무작위로 바뀝니다. 선택하지 않으"
+#~ "면 카페가 표시됩니다."
+
+#~ msgid ""
+#~ "Seraphine keeps a thimble under one purple gauntlet. Her person sews "
+#~ "costumes in another world, and either can thread a needle in poor light. "
+#~ "When the awning at Little Sparrow tore in the rain, Seraphine had a "
+#~ "needle handy and just one scrap of gold brocade."
+#~ msgstr ""
+#~ "세라핀은 보라색 건틀릿 한쪽에 골무를 끼고 있다. 다른 세계에서 세라핀과 이"
+#~ "어진 사람은 무대 의상을 짓는다. 둘 다 어두컴컴한 곳에서도 바늘귀에 실을 "
+#~ "꿸 수 있다. 빗속에서 리틀 스패로의 차양이 찢어진 날, 세라핀의 손에는 바늘 "
+#~ "한 자루와 금실로 짠 비단 딱 한 조각이 있었다."
+
+#~ msgid "Session in progress"
+#~ msgstr "대국 진행 중"
+
+#~ msgid "Shift"
+#~ msgstr "시프트"
+
+#~ msgid ""
+#~ "Shizuka has cared for an old theater's dolls and lace costumes for more "
+#~ "generations than she cares to count. Her mahjong guests arrive after "
+#~ "sunset, welcomed with dry wit and the occasional glimpse of a fang. Ask "
+#~ "about the covered mirrors, and she will smile and suggest another round."
+#~ msgstr ""
+#~ "시즈카는 셀 생각도 없을 만큼 여러 세대 동안 오래된 극장의 인형과 레이스 의"
+#~ "상을 돌봐 왔습니다. 마작 손님들은 해가 진 뒤 찾아오고, 무심한 농담과 가끔 "
+#~ "드러나는 송곳니로 환영받습니다. 가려진 거울에 대해 물으면 미소를 지으며 "
+#~ "한 국 더 하자고 권합니다."
+
+#~ msgid ""
+#~ "Shizune rings the little bell above the bathhouse when the evening steam "
+#~ "is ready. Sometimes another bell answers from her person's bicycle in a "
+#~ "distant city. She can tell when it needs oiling. Getting an oilcan across "
+#~ "the water is another matter."
+#~ msgstr ""
+#~ "저녁 목욕탕에 김이 알맞게 오르면 시즈네는 그 위에 달린 작은 종을 울린다. "
+#~ "가끔은 먼 도시에서 자전거 종이 대답한다. 시즈네와 이어진 사람이 울리는 종"
+#~ "이다. 소리만 들어도 기름칠할 때가 됐다는 걸 안다. 기름통을 물 건너로 보낼 "
+#~ "방법은 좀 더 궁리해야 한다."
+
+#~ msgid "Sign up"
+#~ msgstr "회원가입"
+
+#~ msgid "Silver ticket added. You can use it whenever you like."
+#~ msgstr "실버 티켓이 추가되었습니다. 언제든 사용할 수 있습니다."
+
+#~ msgid "Space"
+#~ msgstr "스페이스"
+
+#~ msgid "Spend %1 gems"
+#~ msgstr "보석 %1개 사용"
+
+#~ msgid "Spent gems cannot be refunded or moved to another character."
+#~ msgstr "사용한 보석은 환불하거나 다른 캐릭터에게 옮길 수 없습니다."
+
+#~ msgid "Starfall ripple"
+#~ msgstr "별똥별 파문"
+
+#~ msgid "Table surface"
+#~ msgstr "테이블 표면"
+
+#~ msgid "Table surfaces change only your view of the table."
+#~ msgstr "테이블 표면은 내 화면에만 적용됩니다."
+
+#~ msgid ""
+#~ "Takumi can lay a table on a moving tram without rattling a spoon. His "
+#~ "person waits tables on a sleeper train. At Little Sparrow he is learning "
+#~ "to leave his own place set and sit down while the tea is hot. Masato "
+#~ "saves him the chair by the ducks."
+#~ msgstr ""
+#~ "타쿠미는 달리는 전차 안에서도 숟가락 하나 달그락거리지 않게 상을 차린다. "
+#~ "그와 이어진 사람은 침대 열차에서 손님 식사를 챙긴다. 요즘 리틀 스패로에서 "
+#~ "연습하는 일은 자기 자리에 차린 그릇을 치우지 않고 차가 따뜻할 때 앉는 것이"
+#~ "다. 마사토가 오리가 보이는 자리를 맡아 준다."
+
+#~ msgid "The challenge ended without an unlock. You received 5 gems."
+#~ msgstr "캐릭터를 획득하지 못했습니다. 보석 5개를 받았습니다."
+
+#~ msgid "Thunder seal"
+#~ msgstr "천둥의 인장"
+
+#~ msgid "Thunder wreath"
+#~ msgstr "천둥의 화환"
+
+#~ msgid "Ticket result"
+#~ msgstr "티켓 결과"
+
+#~ msgid "Ticket reward"
+#~ msgstr "티켓 보상"
+
+#~ msgid "Tile backs change only your view of the table."
+#~ msgstr "패 뒷면은 내 화면에서만 변경됩니다."
+
+#~ msgid ""
+#~ "Tsukiyo tends the Moon Gate, a shrine whose bells can be heard only after "
+#~ "midnight. When the road between the spirit world and the town grows "
+#~ "quiet, she visits human tables, trading old riddles for stories of the "
+#~ "changing world."
+#~ msgstr ""
+#~ "츠키요는 자정이 지나야 종소리가 들리는 신사, 달의 문을 돌봅니다. 영혼의 세"
+#~ "계와 마을 사이의 길이 고요해지면 인간들의 테이블을 찾아가, 오래된 수수께끼"
+#~ "를 들려주는 대가로 변해 가는 세상의 이야기를 듣습니다."
+
+#~ msgid "Unable to complete the ticket request. Retry to recover its result."
+#~ msgstr "티켓 요청을 완료하지 못했습니다. 다시 시도하여 결과를 확인하세요."
+
+#~ msgid "Unable to confirm the gem contribution. Retry to recover its result."
+#~ msgstr "보석 기여를 확인하지 못했습니다. 다시 시도하여 결과를 확인하세요."
+
+#~ msgid "Unable to copy replay link"
+#~ msgstr "리플레이 링크를 복사하지 못했습니다"
+
+#~ msgid "Unable to load characters. Please try again."
+#~ msgstr "캐릭터를 불러오지 못했습니다. 다시 시도하세요."
+
+#~ msgid "Unable to select this character. Please try again."
+#~ msgstr "캐릭터를 선택하지 못했습니다. 다시 시도하세요."
+
+#~ msgid "Unlock outfit · %1 gems"
+#~ msgstr "의상 해금 · 보석 %1개"
+
+#~ msgid "Use"
+#~ msgstr "사용"
+
+#~ msgid "Use gold ticket"
+#~ msgstr "골드 티켓 사용"
+
+#~ msgid "Use silver ticket"
+#~ msgstr "실버 티켓 사용"
+
+#~ msgid "View new character"
+#~ msgstr "새 캐릭터 보기"
+
+#~ msgid "Waiting for the next seating"
+#~ msgstr "다음 좌석 배정 대기"
+
+#~ msgid ""
+#~ "Welcome to the Near Shore, a town between worlds. The familiars at Little "
+#~ "Sparrow play mahjong for people on the other side."
+#~ msgstr ""
+#~ "세계와 세계 사이의 마을, 가까운 물가에 오신 걸 환영해요. 리틀 스패로의 사"
+#~ "역마들은 저편 사람들을 대신해 마작을 둬요."
+
+#~ msgid "Win effects"
+#~ msgstr "화료 효과"
+
+#~ msgid "You declined the challenge and received 2 gems."
+#~ msgstr "도전을 거절하고 보석 2개를 받았습니다."
+
+#~ msgid "You have no event lobbies."
+#~ msgstr "참가 중인 이벤트 로비가 없습니다."
+
+#~ msgid "You received a gem!"
+#~ msgstr "보석을 받았습니다!"
+
+#~ msgid "You received a gem! Collect 20 gems to unlock a new outfit."
+#~ msgstr "보석을 받았습니다! 20개를 모아 새 의상을 해금하세요."
+
+#~ msgid "You received gems!"
+#~ msgstr "보석을 받았습니다!"
+
+#~ msgid "Your character collection is complete. Each ticket now gives a gem."
+#~ msgstr "캐릭터 컬렉션이 완성되었습니다. 이제 각 티켓으로 보석을 받습니다."
+
+#~ msgid "Your common-lobby account"
+#~ msgstr "공용 로비 계정"
+
+#~ msgid "Your first completed common-lobby game will appear here."
+#~ msgstr "공용 로비에서 처음 완료한 게임이 여기에 표시됩니다."
+
+#~ msgid "Your first completed common-lobby session will appear here."
+#~ msgstr "공용 로비에서 처음 완료한 대국이 여기에 표시됩니다."
+
+#~ msgid ""
+#~ "Yui paints the saucers at Little Sparrow. She practices her tiniest "
+#~ "brushstrokes underneath the counter, where the cats now stretch from end "
+#~ "to end. Someone has been adding a fish ahead of each one. The hotelier "
+#~ "arrives for tea with blue paint on his cuff."
+#~ msgstr ""
+#~ "유이는 리틀 스패로의 잔받침에 그림을 그린다. 가느다란 붓질은 계산대 아래"
+#~ "에 연습해서, 이젠 작은 고양이들이 한쪽 끝에서 다른 쪽 끝까지 줄을 이었다. "
+#~ "누군가 고양이 코앞마다 물고기를 한 마리씩 그려 넣고 있다. 차를 마시러 온 "
+#~ "호텔 주인의 소맷부리에 파란 물감이 묻어 있다."
+
+#~ msgid "+%1 wishing crystals"
+#~ msgstr "소원 결정 +%1개"
+
+#~ msgid "A new acquaintance challenges you!"
+#~ msgstr "새로운 인연이 대결을 신청했습니다!"
+
+#~ msgid ""
+#~ "After a disconnect, you have 10 minutes to return. Leaving or timing out "
+#~ "forfeits the game and grants 5 wishing crystals."
+#~ msgstr ""
+#~ "연결이 끊기면 10분 안에 돌아올 수 있어요. 나가거나 시간이 지나면 기권 처리되"
+#~ "며 소원 결정 5개를 받아요."
+
+#~ msgid "Challenge lost"
+#~ msgstr "도전에서 졌어요"
+
+#~ msgid "Decline · +2 crystals"
+#~ msgstr "거절 · 결정 +2개"
+
+#~ msgid "Maybe next time. You received 5 wishing crystals."
+#~ msgstr "다음 기회에 만나요. 소원 결정 5개를 받았습니다."
+
+#~ msgid ""
+#~ "Outscore %1 in an East-only match with two Eidolons to recruit them. No "
+#~ "coins or RP are awarded."
+#~ msgstr ""
+#~ "Eidolon 로봇 둘과 함께하는 동풍전에서 %1보다 높은 점수를 얻으면 팀에 합류합"
+#~ "니다. 코인과 RP는 지급되지 않습니다."
+
+#~ msgid "Welcome to the team!"
+#~ msgstr "팀에 온 걸 환영해요!"
+
+#~ msgid "You declined the match and received 2 wishing crystals."
+#~ msgstr "대결을 거절하고 소원 결정 2개를 받았습니다."
+
+#~ msgid "Your score: %1 · Opponent: %2"
+#~ msgstr "내 점수: %1 · 상대: %2"
+
+#~ msgid ""
+#~ "Everyone has joined your team. Each ticket you use now turns into 2 wishing "
+#~ "crystals."
+#~ msgstr ""
+#~ "모두 팀에 합류했습니다. 이제 행운 티켓을 한 장 쓸 때마다 소원 결정 2개로 바뀝니"
+#~ "다."
+
+#~ msgid ""
+#~ "Fold this lucky ticket into a sparrow. It has a %1% chance of bringing a new "
+#~ "acquaintance to your table."
+#~ msgstr ""
+#~ "행운 티켓을 참새로 접으면 %1% 확률로 새로운 인연을 테이블로 데려옵니다."
+
+#~ msgid ""
+#~ "Win their challenge and they join your team. Earn 1 wishing crystal for no "
+#~ "reply, 2 for declining or 5 for a loss or tie."
+#~ msgstr ""
+#~ "도전에서 이기면 상대가 팀에 합류합니다. 답장이 없으면 소원 결정 1개, 거절하"
+#~ "면 2개, 패배나 무승부는 5개를 받습니다."
+
+#~ msgid "Send invitation"
+#~ msgstr "초대장 보내기"
+
+#~ msgid "Your gold lucky ticket is ready."
+#~ msgstr "금빛 행운 티켓이 준비됐습니다."
+
+#~ msgid "Your silver lucky ticket is ready."
+#~ msgstr "은빛 행운 티켓이 준비됐습니다."
+
+#~ msgid ""
+#~ "Your sparrow brought back a wishing crystal. Give a teammate 20 to unlock an "
+#~ "outfit."
+#~ msgstr ""
+#~ "참새가 소원 결정 하나를 가져왔습니다. 팀원에게 20개를 주면 의상이 열립니다."
+
+#~ msgid "Your ticket turned into 2 wishing crystals."
+#~ msgstr "행운 티켓이 소원 결정 2개로 바뀌었습니다."
+
+#: app/gui/application/MenuModel.ts
+msgid "Your balance was refilled. You can refill your coins only once a day and only if your balance reaches zero"
+msgstr "잔액이 충전되었어요. 코인은 하루에 한 번, 잔액이 0일 때만 충전할 수 있어요"
+
+#: app/gui/application/MenuModel.ts
+msgid "You have already used your free refill today. Come back tomorrow or try getting coins by playing!"
+msgstr "오늘은 무료 충전을 이미 사용했어요. 내일 다시 오거나 게임을 플레이해서 코인을 얻어 보세요!"
+
+#: src/menu.rs
+msgid "New acquaintance!"
+msgstr "새로운 만남!"
+
+#~ msgid "Give a crystal"
+#~ msgstr "결정 하나 주기"
+
+#: src/menu.rs
+msgid "Offer a present"
+msgstr "선물 건네기"
+
+#: src/ui.rs
+msgid "Sounds & music"
+msgstr "소리 및 음악"
+
+#: src/ui.rs
+msgid "Skip & tsumogiri"
+msgstr "스킵 및 쯔모기리"
+
+#: src/ui.rs
+msgid "Other"
+msgstr "기타"
+
+#: app/i18n/matchmaking.ts:21
+msgid "Matchmaking in progress"
+msgstr "매칭 진행 중"
+
+#: app/i18n/matchmaking.ts:22
+msgid "Matchmaking will be cancelled if you leave the lobby, do you want to continue?"
+msgstr "로비를 나가면 매칭이 취소됩니다. 계속하시겠습니까?"
+
+#: app/i18n/matchmaking.ts:23
+msgid "Stay in lobby"
+msgstr "로비에 머무르기"
+
+#: app/i18n/matchmaking.ts:24
+msgid "Leave lobby"
+msgstr "로비 나가기"
+
+#: app/pwaInstall.ts
+msgid "Install application"
+msgstr "앱 설치"
+
+#: app/pwaInstall.ts
+msgid "Open your browser’s Share or main menu, then choose “Add to Home Screen” or “Install app”."
+msgstr "브라우저의 공유 메뉴나 기본 메뉴를 열고 “홈 화면에 추가” 또는 “앱 설치”를 선택하세요."

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 640 640">
+  <defs>
+    <radialGradient id="mist">
+      <stop stop-color="#C2DEEC" stop-opacity=".34"/>
+      <stop offset=".48" stop-color="#9BADD8" stop-opacity=".23"/>
+      <stop offset=".78" stop-color="#9789C2" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#9789C2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="updraft">
+      <stop stop-color="#F7E5BF" stop-opacity=".48"/>
+      <stop offset=".39" stop-color="#ADE4D9" stop-opacity=".29"/>
+      <stop offset=".75" stop-color="#8DBDCB" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#8DBDCB" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="diffusion" x="0" y="0" width="640" height="640" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <radialGradient id="spill">
+      <stop stop-color="#FFF1C2" stop-opacity=".91"/>
+      <stop offset=".22" stop-color="#D6F1D8" stop-opacity=".74"/>
+      <stop offset=".54" stop-color="#8ED0D6" stop-opacity=".35"/>
+      <stop offset=".83" stop-color="#9796DD" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#9796DD" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="curtain" x2="0" y2="1">
+      <stop stop-color="#909CCF" stop-opacity="0"/>
+      <stop offset=".3" stop-color="#ABB9E8" stop-opacity=".09"/>
+      <stop offset=".63" stop-color="#9ED7DA" stop-opacity=".24"/>
+      <stop offset=".87" stop-color="#C3EADB" stop-opacity=".51"/>
+      <stop offset="1" stop-color="#F9DDA9" stop-opacity=".77"/>
+    </linearGradient>
+    <linearGradient id="braid" x1="0" y1="0" x2=".28" y2="1">
+      <stop stop-color="#C1A9E9" stop-opacity="0"/>
+      <stop offset=".28" stop-color="#B9B0E8" stop-opacity=".17"/>
+      <stop offset=".55" stop-color="#A5D7DF" stop-opacity=".48"/>
+      <stop offset=".82" stop-color="#D6F3E2" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#FFDCA2" stop-opacity=".88"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#A691DE" stop-opacity="0"/>
+      <stop offset=".19" stop-color="#A4DBE1" stop-opacity=".75"/>
+      <stop offset=".38" stop-color="#E8FAE6"/>
+      <stop offset=".57" stop-color="#FFEBB8"/>
+      <stop offset=".81" stop-color="#C5CBE9" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#A691DE" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="well">
+      <stop stop-color="#ECF4D6" stop-opacity=".65"/>
+      <stop offset=".52" stop-color="#9ED9D3" stop-opacity=".45"/>
+      <stop offset=".87" stop-color="#789CAA" stop-opacity=".3"/>
+      <stop offset=".97" stop-color="#DBEBE5" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#9ECFD8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Mist and reflected light share the opening at y=560. -->
+  <ellipse cx="314" cy="381" rx="211" ry="244" fill="url(#mist)"/>
+  <ellipse cx="320" cy="487" rx="170" ry="84" fill="url(#updraft)"/>
+  <ellipse cx="320" cy="558" rx="235" ry="36" fill="url(#spill)"/>
+  <ellipse cx="320" cy="560" rx="167" ry="15" fill="url(#well)"/>
+
+  <!-- Rising sheets of light converge at the surface. -->
+  <g fill="url(#curtain)" filter="url(#diffusion)">
+    <path d="M174 80C154 220 213 303 196 407C185 483 210 530 260 555C218 492 258 435 245 349C231 254 163 184 174 80Z"/>
+    <path d="M250 34C240 162 300 267 278 388C264 462 270 521 303 558C279 466 332 413 316 311C303 224 256 141 250 34Z" opacity=".58"/>
+    <path d="M463 68C482 193 420 258 431 359C440 450 414 503 372 557C444 507 472 441 464 361C454 254 487 187 463 68Z"/>
+    <path d="M533 208C530 302 475 351 480 417C482 475 452 519 412 553C477 524 501 471 497 415C494 341 542 291 533 208Z" opacity=".53"/>
+  </g>
+  <g fill="url(#braid)" opacity=".74">
+    <path d="M117 223C99 310 140 349 170 388C197 422 165 447 180 485C191 516 223 537 260 555C210 543 171 519 163 487C151 445 178 426 157 391C127 342 97 297 117 223Z"/>
+    <path d="M502 163C515 241 474 286 448 332C429 369 451 399 451 430C450 477 416 520 374 553C429 526 471 481 467 432C464 393 446 373 462 337C486 282 521 232 502 163Z" opacity=".81"/>
+  </g>
+  <g fill="none" stroke="url(#braid)" stroke-linecap="round">
+    <path d="M129 257C113 354 192 381 173 444C158 492 198 534 247 553" stroke-width="1.5"/>
+    <path d="M91 376C92 421 126 435 135 467C143 503 157 524 188 540" stroke-width="1"/>
+    <path d="M470 174C484 263 417 313 436 391C452 454 421 498 397 519" stroke-width="1.4"/>
+    <path d="M527 339C536 398 483 438 483 479C481 496 471 509 459 520" stroke-width="1"/>
+  </g>
+
+  <!-- The fixed rim anchors the animated surface ripples. -->
+  <ellipse cx="320" cy="560" rx="167" ry="15" fill="none" stroke="url(#rim)" stroke-width="1.7"/>
+  <ellipse cx="320" cy="558" rx="141" ry="5" fill="url(#spill)"/>
+  <path d="M171 558Q323 554 470 558Q318 562 171 558Z" fill="url(#rim)"/>
+</svg>

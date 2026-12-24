@@ -437,3 +437,65 @@ services:
     restart: unless-stopped
     labels:
       io.pantheon.mode: image
+  njord.pantheon.internal:
+    env_file:
+    - ./Env/${ENV_FILENAME:-.env.production}
+    environment:
+      PANTHEON_MODE: production
+      PANTHEON_PRODUCTION_WORKERS: 'true'
+      NODE_ENV: production
+      PNPM_HOME: /.pnpm
+      npm_config_store_dir: /.pnpm/store
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - /var/www/html/Common/ContainerRuntime/healthcheck.mjs
+      - Njord
+      interval: 30s
+      start_interval: 5s
+      start_period: 60s
+      timeout: 3s
+      retries: 3
+    depends_on:
+      dependencies-init:
+        condition: service_completed_successfully
+    volumes:
+    - services_modules:/.pnpm
+    - type: volume
+      source: services_modules
+      target: /var/www/html/Njord-dist/node_modules
+      volume:
+        nocopy: true
+        subpath: modules/Njord-dist
+    restart: unless-stopped
+    labels:
+      io.pantheon.mode: image
+  skadi.pantheon.internal:
+    env_file:
+    - ./Env/${ENV_FILENAME:-.env.production}
+    environment:
+      PANTHEON_MODE: production
+      PANTHEON_PRODUCTION_WORKERS: 'true'
+      NODE_ENV: production
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - /var/www/html/Common/ContainerRuntime/healthcheck.mjs
+      - Skadi
+      interval: 30s
+      start_interval: 5s
+      start_period: 60s
+      timeout: 3s
+      retries: 3
+    depends_on:
+      frey.pantheon.internal:
+        condition: service_started
+      mimir.pantheon.internal:
+        condition: service_started
+    volumes:
+    - ./Skadi-dist/.well-known:/var/www/html/Skadi-dist/.well-known
+    restart: unless-stopped
+    labels:
+      io.pantheon.mode: image

@@ -68,6 +68,9 @@ import {
   UpdatePrescriptedEventConfig,
 } from 'tsclients/proto/mimir.pb';
 import {
+  GetSentOnlineMessages,
+  SendOnlineMessage,
+  type SendOnlineMessagePayload,
   AddRuleForPerson,
   ApproveRegistration,
   RequestAccountUpgrade,
@@ -84,6 +87,8 @@ import {
   GetEventAdmins,
   GetOwnedEventIds,
   GetPersonalInfo,
+  Me,
+  UpdateOnlineNickname,
   GetSuperadminFlag,
   QuickAuthorize,
   RequestRegistration,
@@ -107,6 +112,20 @@ import { GetLastDay, GetLastMonth, GetLastYear } from 'tsclients/proto/hugin.pb'
 import { env } from '../env';
 
 export class ApiService {
+  getLoginIdentity() {
+    return Me({}, this._clientConfFrey);
+  }
+
+  updateOnlineNickname(nickname: string) {
+    return UpdateOnlineNickname({ nickname }, this._clientConfFrey);
+  }
+  getSentOnlineMessages(beforeId = 0) {
+    return GetSentOnlineMessages({ beforeId }, this._clientConfFrey);
+  }
+
+  sendOnlineMessage(payload: SendOnlineMessagePayload) {
+    return SendOnlineMessage(payload, this._clientConfFrey);
+  }
   private _authToken: string | null = null;
   private _personId: string | null = null;
   private _eventId: string | null = null;

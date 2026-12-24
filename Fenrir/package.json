@@ -18,6 +18,7 @@
     "oxfmt": "0.75.0",
     "oxlint": "1.90.0",
     "oxlint-tsgolint": "^7.0.2005",
+    "socket.io-msgpack-parser": "^3.0.2",
     "typescript": "7.0.2"
   },
   "module": "index.ts"

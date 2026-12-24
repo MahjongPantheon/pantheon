@@ -1,6 +1,6 @@
 # Riichi Mahjong — English Rules Reference for Automated Services
 
-> **Implementation status (18 October 2026):** the tile-by-tile game engine described here is planned and **not implemented yet**. Keep its design, invariants, and validation cases as future requirements. Current Pantheon records hand outcomes, imports external replays, calculates payments, and advances sessions. Its built-in `rrc` preset differs from the external RRC profile below; see [§18](#18-current-pantheon-implementation-and-planned-engine) before changing existing behavior.
+> **Implementation status (clarified 20 November 2026):** Mimir records hand outcomes, imports external replays, calculates payments, and advances sessions. Njord contains an [experimental tile-by-tile engine](Njord_Architecture.md) with incomplete live application wiring; a complete production engine conforming to the design below is still future work. Keep the design, invariants, and validation cases as requirements, not a claim that no prototype code exists. Mimir's built-in `rrc` preset differs from the external RRC profile below; see [§18](#18-current-pantheon-implementation-and-planned-engine) before changing existing behavior.
 
 ## 1. Scope, authority, and source version
 
@@ -603,7 +603,7 @@ L requires organizers to disclose differences when an online platform cannot imp
 
 ## 15. Suggested service model and evaluation pipeline
 
-This section is **planned engineering guidance**, derived from the distinctions above rather than a mandated API. The tile-level state and evaluation pipeline below are not implemented in current Pantheon; do not treat this table as the schema of `SessionStateEntity`.
+This section is **planned engineering guidance**, derived from the distinctions above rather than a mandated API. The tile-level state and evaluation pipeline below are not a complete production implementation or the schema of Mimir's `SessionStateEntity`. Njord's experimental engine implements portions of this domain; see its [implementation assessment](Njord_Architecture.md) before treating any item as present, absent, or conformant.
 
 ### State that must remain distinguishable
 
@@ -646,7 +646,7 @@ Useful accounting invariants:
 
 ## 16. Suggested validation cases
 
-These are acceptance examples for the **planned engine**, not a claim that it has been implemented or tested. Some payment/progression behavior already has focused tests in Mimir; tile-level eligibility and response-window cases remain future requirements. Unless stated otherwise, amounts exclude honba and deposits.
+These are acceptance examples for the **planned production engine**, not a claim that all behavior has been implemented or verified. Njord has experimental engine tests, but those do not certify this complete external rules profile. Some payment/progression behavior already has focused tests in Mimir; tile-level eligibility and response-window cases remain future requirements. Unless stated otherwise, amounts exclude honba and deposits.
 
 | Case | Expected result |
 |---|---|
@@ -709,7 +709,7 @@ Keep these decisions versioned with the ruleset. An adapter to another mahjong p
 
 ## 18. Current Pantheon implementation and planned engine
 
-Verified against the working tree based on commit `661e8330` on 18 October 2026. Links in this section point to current local source. These notes describe existing behavior, not an instruction to change the external rules reference or migrate existing events.
+Verified against the working tree based on commit `661e8330` on 18 October 2026. Links in this section point to current local source. These notes describe existing behavior, not an instruction to change the external rules reference or migrate existing events. The Njord/Skadi clarification was added on 20 November 2026 after reviewing commit `2ce74c43c`; the detailed Mimir rules comparison below retains its original audit date.
 
 ### Current service boundary
 
@@ -718,7 +718,7 @@ Verified against the working tree based on commit `661e8330` on 18 October 2026.
 - [PointsCalc](../../Mimir/src/helpers/PointsCalc.ts) calculates payments from supplied han/fu and rule flags. [SessionState](../../Mimir/src/helpers/SessionState.ts) advances scores, honba, dealer index, and the carried riichi pot from recorded outcomes. The [stored state](../../Mimir/src/entities/SessionState.entity.ts) has no live wall, concealed hands, ordered discards, furiten state, or pending call windows.
 - [Tyr's yaku values](../../Tyr/app/helpers/yakuValues.ts) and [compatibility rules](../../Tyr/app/helpers/yakuCompatibility.ts) assist manual recording; they do not enumerate decompositions from tiles. The [online importers](../../Mimir/src/helpers/online) consume external platform records rather than run those platforms' games.
 
-The full engine described above remains planned: wall/physical-tile ownership, move legality, response resolution, automatic shape/yaku/fu evaluation, furiten tracking, and call-derived pao liability are **not implemented yet**. The current outcome recorder and payment calculator remain the implementation to consult for existing sessions.
+Mimir does not provide a live tile-by-tile engine for existing recorded sessions; its outcome recorder and payment calculator remain the implementation to consult for those sessions. Separately, [Njord's experimental engine](Njord_Architecture.md) contains walls/hands, move and call logic, response collection, scoring-library integration, furiten, and pao code. Its [Skadi integration](Njord_Skadi_Working_Context.md), authoritative command validation, recovery, persistence, and result export are incomplete. The complete production engine and conformance requirements described above therefore remain future work; do not infer either their completion or the absence of prototype code from Mimir's recording model.
 
 ### Built-in `rrc` preset versus the external source profile
 

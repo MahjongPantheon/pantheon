@@ -1,0 +1,421 @@
+{
+  "enabled": true,
+  "bots": [
+    {
+      "id": -1001,
+      "name": "nori_88",
+      "characterId": "female1",
+      "rank": "NOVICE",
+      "policy": {
+        "lookahead": 2
+      },
+      "responseDelayMs": {
+        "min": 700,
+        "max": 2100
+      }
+    },
+    {
+      "id": -1002,
+      "name": "LunaMoth",
+      "characterId": "female7",
+      "rank": "NOVICE",
+      "policy": {
+        "tenpaiDangerAdjustment": 1,
+        "oneShantenDangerAdjustment": 1,
+        "twoShantenDangerAdjustment": 1
+      },
+      "responseDelayMs": {
+        "min": 500,
+        "max": 1600
+      }
+    },
+    {
+      "id": -1003,
+      "name": "kiri_kiri",
+      "characterId": "male1",
+      "rank": "NOVICE",
+      "policy": {
+        "tenpaiDangerAdjustment": -1,
+        "oneShantenDangerAdjustment": -1,
+        "twoShantenDangerAdjustment": -1
+      },
+      "responseDelayMs": {
+        "min": 900,
+        "max": 2700
+      }
+    },
+    {
+      "id": -1004,
+      "name": "Mika27",
+      "characterId": "male2",
+      "rank": "NOVICE",
+      "policy": {
+        "lookahead": 1
+      },
+      "responseDelayMs": {
+        "min": 450,
+        "max": 1500
+      }
+    },
+    {
+      "id": -1005,
+      "name": "slowtea",
+      "characterId": "female9",
+      "rank": "NOVICE",
+      "policy": {
+        "lookahead": 2
+      },
+      "responseDelayMs": {
+        "min": 800,
+        "max": 2300
+      }
+    },
+    {
+      "id": -1006,
+      "name": "HaruNoMachi",
+      "characterId": "female14",
+      "rank": "NOVICE",
+      "policy": {
+        "defenceEnabled": true,
+        "twoShantenDangerAdjustment": -1
+      },
+      "responseDelayMs": {
+        "min": 650,
+        "max": 2200
+      }
+    },
+    {
+      "id": -1007,
+      "name": "QuietWest",
+      "characterId": "female12",
+      "rank": "NOVICE",
+      "policy": {
+        "lookahead": 2,
+        "oneShantenDangerAdjustment": -1
+      },
+      "responseDelayMs": {
+        "min": 950,
+        "max": 2800
+      }
+    },
+    {
+      "id": -1008,
+      "name": "mint_rain",
+      "characterId": "female3",
+      "rank": "NOVICE",
+      "policy": {
+        "lookahead": 1,
+        "tenpaiDangerAdjustment": 1
+      },
+      "responseDelayMs": {
+        "min": 500,
+        "max": 1900
+      }
+    },
+    {
+      "id": -1009,
+      "name": "Yume404",
+      "characterId": "female1",
+      "rank": "NOVICE",
+      "policy": {
+        "lookahead": 2
+      },
+      "responseDelayMs": {
+        "min": 700,
+        "max": 2100
+      }
+    },
+    {
+      "id": -1010,
+      "name": "Akira_7",
+      "characterId": "female7",
+      "rank": "NOVICE",
+      "policy": {
+        "tenpaiDangerAdjustment": 1,
+        "oneShantenDangerAdjustment": 1,
+        "twoShantenDangerAdjustment": 1
+      },
+      "responseDelayMs": {
+        "min": 500,
+        "max": 1600
+      }
+    },
+    {
+      "id": -1011,
+      "name": "mapletoast",
+      "characterId": "male1",
+      "rank": "NOVICE",
+      "policy": {
+        "tenpaiDangerAdjustment": -1,
+        "oneShantenDangerAdjustment": -1,
+        "twoShantenDangerAdjustment": -1
+      },
+      "responseDelayMs": {
+        "min": 900,
+        "max": 2700
+      }
+    },
+    {
+      "id": -1012,
+      "name": "sleepy_rin",
+      "characterId": "male2",
+      "rank": "NOVICE",
+      "policy": {
+        "lookahead": 1
+      },
+      "responseDelayMs": {
+        "min": 450,
+        "max": 1500
+      }
+    },
+    {
+      "id": -1013,
+      "name": "PaperSparrow",
+      "characterId": "female9",
+      "rank": "NOVICE",
+      "policy": {
+        "lookahead": 2
+      },
+      "responseDelayMs": {
+        "min": 800,
+        "max": 2300
+      }
+    },
+    {
+      "id": -1014,
+      "name": "sora_23",
+      "characterId": "female14",
+      "rank": "NOVICE",
+      "policy": {
+        "defenceEnabled": true,
+        "twoShantenDangerAdjustment": -1
+      },
+      "responseDelayMs": {
+        "min": 650,
+        "max": 2200
+      }
+    },
+    {
+      "id": -1015,
+      "name": "amberleaf",
+      "characterId": "female12",
+      "rank": "NOVICE",
+      "policy": {
+        "lookahead": 2,
+        "oneShantenDangerAdjustment": -1
+      },
+      "responseDelayMs": {
+        "min": 950,
+        "max": 2800
+      }
+    },
+    {
+      "id": -1016,
+      "name": "青葉ねこ",
+      "characterId": "female3",
+      "rank": "NOVICE",
+      "policy": {
+        "lookahead": 1,
+        "tenpaiDangerAdjustment": 1
+      },
+      "responseDelayMs": {
+        "min": 500,
+        "max": 1900
+      }
+    },
+    {
+      "id": -1017,
+      "name": "月見うどん",
+      "characterId": "female1",
+      "rank": "NOVICE",
+      "policy": {
+        "lookahead": 2
+      },
+      "responseDelayMs": {
+        "min": 700,
+        "max": 2100
+      }
+    },
+    {
+      "id": -1018,
+      "name": "小雨の夜",
+      "characterId": "female7",
+      "rank": "NOVICE",
+      "policy": {
+        "tenpaiDangerAdjustment": 1,
+        "oneShantenDangerAdjustment": 1,
+        "twoShantenDangerAdjustment": 1
+      },
+      "responseDelayMs": {
+        "min": 500,
+        "max": 1600
+      }
+    },
+    {
+      "id": -1019,
+      "name": "はるかぜ",
+      "characterId": "male1",
+      "rank": "NOVICE",
+      "policy": {
+        "tenpaiDangerAdjustment": -1,
+        "oneShantenDangerAdjustment": -1,
+        "twoShantenDangerAdjustment": -1
+      },
+      "responseDelayMs": {
+        "min": 900,
+        "max": 2700
+      }
+    },
+    {
+      "id": -1020,
+      "name": "白い栞",
+      "characterId": "male2",
+      "rank": "NOVICE",
+      "policy": {
+        "lookahead": 1
+      },
+      "responseDelayMs": {
+        "min": 450,
+        "max": 1500
+      }
+    },
+    {
+      "id": -1021,
+      "name": "夜ふかし猫",
+      "characterId": "female9",
+      "rank": "NOVICE",
+      "policy": {
+        "lookahead": 2
+      },
+      "responseDelayMs": {
+        "min": 800,
+        "max": 2300
+      }
+    },
+    {
+      "id": -1022,
+      "name": "こはく77",
+      "characterId": "female14",
+      "rank": "NOVICE",
+      "policy": {
+        "defenceEnabled": true,
+        "twoShantenDangerAdjustment": -1
+      },
+      "responseDelayMs": {
+        "min": 650,
+        "max": 2200
+      }
+    },
+    {
+      "id": -1023,
+      "name": "星のしずく",
+      "characterId": "female12",
+      "rank": "NOVICE",
+      "policy": {
+        "lookahead": 2,
+        "oneShantenDangerAdjustment": -1
+      },
+      "responseDelayMs": {
+        "min": 950,
+        "max": 2800
+      }
+    },
+    {
+      "id": -1024,
+      "name": "林间晚风",
+      "characterId": "female3",
+      "rank": "NOVICE",
+      "policy": {
+        "lookahead": 1,
+        "tenpaiDangerAdjustment": 1
+      },
+      "responseDelayMs": {
+        "min": 500,
+        "max": 1900
+      }
+    },
+    {
+      "id": -1025,
+      "name": "小满",
+      "characterId": "female1",
+      "rank": "NOVICE",
+      "policy": {
+        "lookahead": 2
+      },
+      "responseDelayMs": {
+        "min": 700,
+        "max": 2100
+      }
+    },
+    {
+      "id": -1026,
+      "name": "半杯乌龙",
+      "characterId": "female7",
+      "rank": "NOVICE",
+      "policy": {
+        "tenpaiDangerAdjustment": 1,
+        "oneShantenDangerAdjustment": 1,
+        "twoShantenDangerAdjustment": 1
+      },
+      "responseDelayMs": {
+        "min": 500,
+        "max": 1600
+      }
+    },
+    {
+      "id": -1027,
+      "name": "听雨眠",
+      "characterId": "male1",
+      "rank": "NOVICE",
+      "policy": {
+        "tenpaiDangerAdjustment": -1,
+        "oneShantenDangerAdjustment": -1,
+        "twoShantenDangerAdjustment": -1
+      },
+      "responseDelayMs": {
+        "min": 900,
+        "max": 2700
+      }
+    },
+    {
+      "id": -1028,
+      "name": "달빛고양이",
+      "characterId": "male2",
+      "rank": "NOVICE",
+      "policy": {
+        "lookahead": 1
+      },
+      "responseDelayMs": {
+        "min": 450,
+        "max": 1500
+      }
+    },
+    {
+      "id": -1029,
+      "name": "봄비소리",
+      "characterId": "female9",
+      "rank": "NOVICE",
+      "policy": {
+        "lookahead": 2
+      },
+      "responseDelayMs": {
+        "min": 800,
+        "max": 2300
+      }
+    },
+    {
+      "id": -1030,
+      "name": "구름산책",
+      "characterId": "female14",
+      "rank": "NOVICE",
+      "policy": {
+        "defenceEnabled": true,
+        "twoShantenDangerAdjustment": -1
+      },
+      "responseDelayMs": {
+        "min": 650,
+        "max": 2200
+      }
+    }
+  ]
+}

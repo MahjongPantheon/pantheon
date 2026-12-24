@@ -1,0 +1,196 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+@font-face {
+  font-family: 'Alice Regular';
+  src: url('../assets/alice.woff2') format('woff2');
+  font-display: swap;
+}
+
+.skadiLoginOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  pointer-events: none;
+}
+.skadiLoginPanel {
+  position: relative;
+  width: min(640px, 100%);
+  min-height: 1px;
+  max-height: 100%;
+  pointer-events: auto;
+}
+.skadiLoginPanel iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  color-scheme: dark;
+  background: transparent;
+}
+.skadiLoginLoading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #241d2e;
+}
+.skadiLoginSpinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #65546f;
+  border-top-color: #f1d39b;
+  border-radius: 50%;
+  animation: skadi-login-spin 1s linear infinite;
+}
+@keyframes skadi-login-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.skadiNicknameOverlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 80px 16px 24px;
+  border: 0;
+  background: rgb(8 11 22 / 70%);
+  color: #f2edf7;
+}
+.skadiNicknameOverlay[open] {
+  display: grid;
+  place-items: center;
+}
+.skadiNicknameOverlay::backdrop {
+  background: transparent;
+}
+.skadiNicknameClose {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  border: 1px solid #89729f;
+  background: #3c294a;
+  cursor: pointer;
+}
+.skadiNicknameClose:hover {
+  background: #50375f;
+}
+.skadiNicknameClose:focus-visible {
+  outline: 2px solid #f1d39b;
+}
+.skadiNicknameClose img {
+  width: 100%;
+  height: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skadiLoginSpinner {
+    animation: none;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#skadi-root,
+.appRoot {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #080b16;
+  color: #f0eaf5;
+  font-family: 'Alice Regular', sans-serif;
+}
+#skadi-root {
+  height: 100dvh;
+}
+.appRoot {
+  position: relative;
+}
+.applicationCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+  box-shadow: 0 0 24px rgb(255 255 255 / 35%);
+}
+.applicationCanvas[hidden],
+[hidden] {
+  display: none !important;
+}
+.gameScreen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.gameTable,
+.menuCanvas {
+  position: relative;
+  width: min(100cqw, calc(100cqh * 1280 / 768));
+  aspect-ratio: 1280 / 768;
+}
+.sceneHarness {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  display: grid;
+  grid-template-rows: 48px minmax(0, 1fr);
+  overflow: hidden;
+}
+.sceneHarness > .gameScreen {
+  position: relative;
+  grid-row: 2;
+}
+.sceneHarness > p {
+  height: 48px;
+  margin: 0;
+}
+.sceneHarness > [role='alert'] {
+  position: absolute;
+  top: 48px;
+  z-index: 10000;
+}
+.sceneHarness label {
+  margin-right: 12px;
+}
+.sceneHarness select,
+.sceneHarness button {
+  font: inherit;
+}

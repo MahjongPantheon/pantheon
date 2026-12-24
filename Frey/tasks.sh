@@ -1,4 +1,19 @@
 #!/usr/bin/env bash
+# This file is part of Pantheon.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+
 # Owning service commands; normally invoked in a container by bin/pantheon.
 set -euo pipefail
 task_directory=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
@@ -27,6 +42,12 @@ case "$action" in
     export DEBUG=true
     echo "======= Frey: test_noserver ======"
     pnpm exec vitest run
+    ;;
+  shop-fixture)
+    pnpm exec tsx app/tests/shopFixture.ts "$@"
+    ;;
+  character-challenge-fixture)
+    pnpm exec tsx app/tests/characterChallengeFixture.ts "$@"
     ;;
   dev)
     pnpm exec tsx watch --inspect=0.0.0.0:4204/debug app/server.ts
@@ -73,6 +94,6 @@ case "$action" in
   dump-users)
     cat /tmp/dump_users.txt
     ;;
-  help) echo "Frey tasks: test test-verbose run-test-server test-noserver dev init-test-db bootstrap-admin clean-test-db reload build prod-deps prebuild proto-gen migrate migrate-frey1 dump-users $common_tasks" ;;
+  help) echo "Frey tasks: test test-verbose run-test-server test-noserver dev init-test-db bootstrap-admin clean-test-db reload shop-fixture build prod-deps prebuild proto-gen migrate migrate-frey1 dump-users $common_tasks" ;;
   *) common_task "$action" "$@" ;;
 esac

@@ -1,0 +1,583 @@
+{
+  "date": "2026-11-25",
+  "bot": {
+    "mode": "built-in image_gen edit",
+    "source": "Skadi/assets/characters/charbot.avif",
+    "output": "Skadi/assets/characters/charbot.png",
+    "dimensions": [
+      849,
+      2311
+    ],
+    "transparent_background": true,
+    "prompt": "Edit target: the attached full-body portrait of the game's humanoid robot character.\nRefine this SAME robot to match a polished TV-anime character cast: clean confident dark linework, flat color areas, simple crisp cel-shadow shapes, restrained solid highlights, no realistic gradients or mottled texture. Preserve its recognizable design: a feminine adult humanoid android with a short ivory-white bob and pale blue-teal undersides, bright emerald green eyes, a pale humanlike face, white armor panels, visible black and teal mechanical joints and circuitry, white and teal flared segmented skirt, asymmetric mechanical leg panels, and white mechanical high-heeled boots. Keep all mechanical limbs anatomically coherent and deliberate; exactly two arms, two hands and two legs. Make the hands clear and correctly articulated where they rest together near the waist.\nKeep the original elegant three-quarter standing pose, slight head tilt and calm observant expression, with both eyes looking toward the viewer. Keep the same facial identity, costume structure, palette and proportions. Simplify noisy tiny mechanical marks into legible organized details while retaining the exposed mechanisms. Refine the eyes and hair into clear anime shapes. Remove the existing jagged WHITE CUTOUT BORDER and all white fringe: the outside of the character should end in a clean contour with genuinely transparent empty space, not a white sticker outline.\nFull body from hair crown through both boot soles, all accessories and skirt edges visible. Small transparent safety margins on all sides. Transparent background. No text, floor, frame, extra props or other characters.",
+    "processing": "Crop to alpha bounds above 1% opacity, fit uniformly within 96% of the original canvas, and center on transparency."
+  },
+  "reika": {
+    "date": "2026-11-25",
+    "mode": "built-in image_gen edit",
+    "source": "Previous Skadi/assets/characters/female12.avif portrait",
+    "output": "Skadi/assets/characters/female12.avif",
+    "avatar": "Skadi/assets/characters/female12Avatar.avif",
+    "original_dimensions": [
+      1964,
+      1562
+    ],
+    "dimensions": [
+      887,
+      1774
+    ],
+    "transparent_background": true,
+    "prompt": "Use case: identity-preserve edit, with a deliberate pose change.\nAsset type: transparent anime game character full-body portrait for a narrow, full-height character selection panel.\nInput image 1 is the EDIT TARGET: Reika Tsukishiro's current portrait. Redraw this SAME adult character in a substantially NARROWER, tall composition. Preserve her face and personality: pale skin, very long straight charcoal-black hair with blunt bangs and muted purple highlights, half-lidded ruby red eyes, a small knowing sly smile with a tiny fang, softly tilted head, and a languid, quietly mischievous gothic mood. Preserve the ornate long-sleeved black Victorian gothic dress, high lace collar, intricate silver-gray lace embroidery and filigree, ruby-red oval jewels, dark tights, and black heeled ankle boots. Match the original crisp anime linework, restrained flat cel shading and palette; no painterly rendering.\nChange the broad floor-spread sitting pose into a compact, more upright SEATED pose: knees held close together and legs descending within a narrow vertical silhouette, ankles close, one elbow supported on a knee and that hand gently supporting her cheek, the other hand relaxed on her lap. Keep natural adult anatomy and realistic limb articulation. Let her very long hair flow mostly DOWN behind her and alongside the body, with only a few close curves near her boots. Let the elaborate skirt fall vertically around her close knees rather than spreading sideways over the floor. Keep the same unhurried, slightly bored but amused energy; avoid making her cheerful, energetic, stern or seductive.\nComposition: a tall portrait canvas, character centered, complete hair crown through both boot soles and dress hem visible with small transparent safety margins. Her entire opaque silhouette should be approximately 50-60% as wide as it is tall, instead of the original very wide silhouette. Achieve this by redrawing the pose and fabric, NEVER by horizontally squeezing, cropping off, or distorting her body. Preserve face size and proportions relative to her body. No visible chair or added furniture. Exactly one character, two arms and two legs.\nBackground: genuinely transparent alpha, no backdrop, checkerboard, floor, cast shadow, frame, white outline, text or watermark.",
+    "processing": "Preserve generated dimensions and alpha; encode full portrait as AVIF at quality 70. Crop matching avatar at left 185, top 0, side 520; resize uniformly to 200x200 and encode as AVIF at quality 75. Increase declaration portrait height from 600 to 900 to suit the taller pose."
+  },
+  "avatars": {
+    "mode": "Deterministic face crops from the approved full portraits",
+    "directory": "Skadi/assets/characters",
+    "size": [
+      200,
+      200
+    ],
+    "naming": "<character-id>Avatar.png",
+    "resize_filter": "ImageMagick Lanczos",
+    "background": "Preserved transparency",
+    "crop_units": "Source pixels: left, top, square side length",
+    "crops": {
+      "female1": [
+        210,
+        0,
+        430
+      ],
+      "female2": [
+        160,
+        15,
+        413
+      ],
+      "female3": [
+        195,
+        20,
+        465
+      ],
+      "female4": [
+        80,
+        25,
+        415
+      ],
+      "female5": [
+        470,
+        100,
+        410
+      ],
+      "female6": [
+        400,
+        210,
+        480
+      ],
+      "female7": [
+        410,
+        0,
+        420
+      ],
+      "female8": [
+        50,
+        260,
+        365
+      ],
+      "female9": [
+        100,
+        65,
+        410
+      ],
+      "female10": [
+        125,
+        55,
+        420
+      ],
+      "female11": [
+        330,
+        0,
+        470
+      ],
+      "female12": [
+        185,
+        0,
+        520
+      ],
+      "female13": [
+        360,
+        0,
+        590
+      ],
+      "female14": [
+        550,
+        80,
+        440
+      ],
+      "male1": [
+        140,
+        30,
+        430
+      ],
+      "male2": [
+        110,
+        0,
+        510
+      ],
+      "male3": [
+        60,
+        75,
+        430
+      ],
+      "male4": [
+        140,
+        0,
+        490
+      ],
+      "charbot": [
+        120,
+        30,
+        520
+      ]
+    }
+  },
+  "validation": {
+    "avatar_count": 19,
+    "png_count": 38,
+    "original_files_preserved": 57,
+    "checks": "Dimensions, alpha channels, filenames matching existing AVIF basenames, original-file SHA-256 checks, visual crop review and bot portrait review on purple."
+  },
+  "portrait_trimming": {
+    "date": "2026-11-25",
+    "mode": "ImageMagick crop of full portrait files to alpha bounds above 1% opacity",
+    "encoding": "AVIF quality 90, transparency preserved",
+    "avatars": "Unchanged; square avatar crops remain intentional. The avatar crop coordinates above refer to portraits before this trim.",
+    "portraits": {
+      "female1": {
+        "source_dimensions": [
+          930,
+          1627
+        ],
+        "crop": [
+          18,
+          40,
+          893,
+          1546
+        ],
+        "source_sha256": "9cf2406ae1923e1f987efb9219cb05b5020f908e38956fe511e3d1c1787e4ebe"
+      },
+      "female2": {
+        "source_dimensions": [
+          703,
+          1681
+        ],
+        "crop": [
+          15,
+          47,
+          672,
+          1585
+        ],
+        "source_sha256": "085b3fa6440019117ca3748888e42473bad4eedbcffe67af5ffa3fe6d7e08aae"
+      },
+      "female3": {
+        "source_dimensions": [
+          818,
+          1705
+        ],
+        "crop": [
+          17,
+          34,
+          783,
+          1635
+        ],
+        "source_sha256": "492b0dc456995f34c35d3d03d70dd79efb2aeebbf2f3b1832d1aa16943935576"
+      },
+      "female4": {
+        "source_dimensions": [
+          563,
+          1634
+        ],
+        "crop": [
+          47,
+          34,
+          469,
+          1566
+        ],
+        "source_sha256": "f00dedb75c02537a2803df9b54b63042441030830869145a98affebae2a3467d"
+      },
+      "female5": {
+        "source_dimensions": [
+          1151,
+          2088
+        ],
+        "crop": [
+          65,
+          42,
+          1021,
+          2004
+        ],
+        "source_sha256": "7e8a378117cda32aa6f09fe02ec3d9a9a5ee5f5d0e4e4548f04f763cbb711da0"
+      },
+      "female6": {
+        "source_dimensions": [
+          1266,
+          2020
+        ],
+        "crop": [
+          25,
+          44,
+          1216,
+          1931
+        ],
+        "source_sha256": "366fb909d36e656c653c761d752d156ffe6958362d183d4217b8fcfe50ea66f6"
+      },
+      "female7": {
+        "source_dimensions": [
+          886,
+          1834
+        ],
+        "crop": [
+          57,
+          37,
+          774,
+          1760
+        ],
+        "source_sha256": "16ce410ca7415233566738ce4883808c4e3ce958723b5b3d2cd1e18da50dd99b"
+      },
+      "female8": {
+        "source_dimensions": [
+          425,
+          1774
+        ],
+        "crop": [
+          9,
+          264,
+          407,
+          1245
+        ],
+        "source_sha256": "61727bc10d0fffeac0b0d4327d28630d83313ec63a917caf296e798034a7edae"
+      },
+      "female9": {
+        "source_dimensions": [
+          556,
+          1877
+        ],
+        "crop": [
+          12,
+          52,
+          531,
+          1772
+        ],
+        "source_sha256": "59004fb30d33fa522e58274b694fcdc09f568f1ffe8ffd7fa3a553e0f9ca2082"
+      },
+      "female10": {
+        "source_dimensions": [
+          611,
+          1946
+        ],
+        "crop": [
+          12,
+          88,
+          584,
+          1770
+        ],
+        "source_sha256": "6685d6c2d6a27c116c49124a32b425d687aaadb5b1e7be451b22fb3a7c0bc396"
+      },
+      "female11": {
+        "source_dimensions": [
+          1098,
+          2222
+        ],
+        "crop": [
+          22,
+          44,
+          1054,
+          2132
+        ],
+        "source_sha256": "98a9722b6d9a30a5b72fab34016898bc219b7d516392d320576143806a5b71d7"
+      },
+      "female12": {
+        "source_dimensions": [
+          887,
+          1774
+        ],
+        "crop": [
+          29,
+          11,
+          831,
+          1749
+        ],
+        "source_sha256": "f3cc1bd7cbad446d133a9a2ed15e661cb1d2cbd80cb5d920765c560a6c9e00bc"
+      },
+      "female13": {
+        "source_dimensions": [
+          1204,
+          1988
+        ],
+        "crop": [
+          24,
+          41,
+          1155,
+          1907
+        ],
+        "source_sha256": "0a0a80ee41a0ade0d1aa99e8f5ac2c08ce3e23d3fd02ceeb7078dde514c2b774"
+      },
+      "female14": {
+        "source_dimensions": [
+          1451,
+          1693
+        ],
+        "crop": [
+          135,
+          34,
+          1183,
+          1625
+        ],
+        "source_sha256": "79d9d6871ccde933d7ae1ce8b1e1e1625de729ee6cf96b97ae8643a07db8e4a8"
+      },
+      "male1": {
+        "source_dimensions": [
+          608,
+          1970
+        ],
+        "crop": [
+          17,
+          39,
+          571,
+          1891
+        ],
+        "source_sha256": "54c3439e24a8aa4a344b267a041868fdb42e885adf124aa376cf4932985b04a0"
+      },
+      "male2": {
+        "source_dimensions": [
+          797,
+          2122
+        ],
+        "crop": [
+          17,
+          48,
+          764,
+          2025
+        ],
+        "source_sha256": "c2ff1f72000f76facdf75fb882af776186efe9475c7df40f902d35687de3016e"
+      },
+      "male3": {
+        "source_dimensions": [
+          491,
+          1922
+        ],
+        "crop": [
+          11,
+          86,
+          469,
+          1748
+        ],
+        "source_sha256": "43a402c5508aa0d90e1f1176917b93de6f5bef3ab34961603f60d7c143b91482"
+      },
+      "male4": {
+        "source_dimensions": [
+          956,
+          1931
+        ],
+        "crop": [
+          125,
+          39,
+          705,
+          1853
+        ],
+        "source_sha256": "7e64f7672238a6cdd9ff7054de74807a01dc28399c3f0cd535c239cad07b7cfd"
+      },
+      "charbot": {
+        "source_dimensions": [
+          849,
+          2311
+        ],
+        "crop": [
+          19,
+          48,
+          811,
+          2216
+        ],
+        "source_sha256": "2096ea101d7e254e06b923eee35c4b5c91a3df45f42e7063449eefdde96b8bdd"
+      }
+    },
+    "validation": "All 19 full portraits match the recorded crop dimensions and preserve alpha. All 18 human portraits are checked for centered head placement, common head scale, preserved aspect ratio and bottom cropping on desktop; mobile placement and scrolling are checked separately."
+  },
+  "local_refinements": [
+    {
+      "character": "female3",
+      "date": "2026-12-06",
+      "method": "Built-in imagegen localized linework repair applied only to the finger-to-palm crease.",
+      "source_sha256": "b96bd90566e4c791d3a49b96d1f1e74cd0fc52dd11aa53f3539239e707b7f3dd",
+      "source_crop": [
+        250,
+        250,
+        200,
+        200
+      ],
+      "applied_region": [
+        294,
+        324,
+        40,
+        28
+      ],
+      "portrait": "Skadi/assets/characters/female3.avif",
+      "portrait_sha256": "3243629969228a410681c78fee096c6c37001a8f8d351a96bf31be40cfec3c45",
+      "avatar": "Skadi/assets/characters/female3Avatar.avif",
+      "avatar_sha256": "72c2d8e24c19be69f02e2e113effe4186f1d8bb139e3f7d1f84dbd3ce84ee58a",
+      "generated_image": "exec-913a7467-e572-411d-89af-7fbb60830949.png",
+      "prompt": "Use case: precise-object-edit. Asset type: a tiny linework repair in an existing anime game character portrait. Input image 1 is the EDIT TARGET: an exact 200x200 crop of female3's raised hand, wrist and a little of her lower face. Input image 2 is a REFERENCE close-up supplied to identify the defect, not an alternate edit target. Repair ONLY the excessively thick dark crease where the SECOND curled finger counting from the viewer's LEFT joins the palm, approximately x52-77, y80-93 in the 200x200 edit target. This is the dark curved/U-shaped border immediately UNDER that curled finger, between it and the palm. Make this short connection a much finer, lighter warm-brown crease, continuous and anatomically natural, with a tiny amount of soft skin shading instead of a heavy black outline or dark blob. Keep the existing finger silhouette, finger count, joints, nail shape and curled pawlike hand gesture exactly the same. Match the fine line weight of the adjacent palm creases. Strict preservation: keep every other finger, thumb, nails, hand anatomy and pose, wrist, arm, hair, face, expression, outfit, exact colors, cel shading, crop, scale and composition unchanged. Do not straighten, add, remove, merge or reposition any fingers. Do not change the clear outer silhouette against the hair. Preserve transparency. Output the same crop with no zoom, rotation or reframing. No new decorations, text, glow, extra digits or broad repainting. This is a tiny ink-weight correction at one finger-to-palm crease only."
+    },
+    {
+      "character": "female6",
+      "date": "2026-12-06",
+      "method": "Built-in imagegen localized hand-anatomy refinement, blended into the original portrait.",
+      "source_sha256": "9f8e2b59521006e2efbe9b49824eec9ecc3d3c3d1836619b6066f1b600c5d57c",
+      "source_crop": [
+        0,
+        450,
+        300,
+        300
+      ],
+      "applied_region": [
+        53,
+        532,
+        170,
+        100
+      ],
+      "blend": "Feathered polygon around the foreground hand and its sleeve contact; sigma 1.5 source pixels.",
+      "portrait": "Skadi/assets/characters/female6.avif",
+      "portrait_sha256": "c515b115c6473175a3c0c596a6f151dcaa008449c55c5063ea9ffec37853db2f",
+      "avatar": "Skadi/assets/characters/female6Avatar.avif",
+      "avatar_sha256": "d947218782fd7e1bb6a79999f253ca1687c2d870ff8c24820012e327d9dbe8a7",
+      "avatar_retained": true,
+      "avatar_note": "The localized hand repair falls below the existing face crop.",
+      "generated_image": "exec-ca90aa06-8ee2-4551-98d3-c0a36352f23e.png",
+      "prompt": "Use case: precise-object-edit. Asset type: a localized hand-anatomy correction in an existing anime game portrait. Input image 1 is the EDIT TARGET: an exact 300x300 crop of female6's crossed forearms and cream sleeves. Fix ONLY the FOREGROUND hand emerging from the dark cuff at image-left/lower-left and resting across the opposite forearm toward image-right, approximately x60-190, y90-165 in this 300x300 input. The OTHER hand, higher and farther left, must remain unchanged. Redraw the foreground hand with believable adult hand anatomy: a naturally longer palm/metacarpal section, a smooth narrow wrist-to-palm transition, and four distinct slender fingers of graduated lengths gently resting over the opposite cuff. Make the wrist-to-fingertip span about 15-20 percent longer than the existing compressed hand, without making the hand wider or oversized. The middle finger is longest, index and ring slightly shorter, little finger shortest; use relaxed shallow joint bends rather than short blocky steps or a tight claw. Keep one naturally placed, subtly foreshortened thumb on the far side, five digits total, coherent knuckles and restrained crease detail. Keep the wrist attached at exactly the SAME opening of the image-left dark cuff, the same general crossed-arm arrangement and contact with the opposite forearm. The fingertips may extend a little farther right and downward over the opposite sleeve so the hand reads as a relaxed resting hand, not a stump. Adjust only the tiny sleeve contact/shadow area needed by the corrected hand. Preserve the rear hand, the rest of both sleeves and all existing fabric folds, dark trim, bead jewelry, belt ornaments, tassels, colors, clean anime linework, flat/cel shading, crop, scale and composition. Do not change the outfit or arm pose, move the cuffs, add fingers, fuse digits, add jewelry, zoom, rotate or reframe. Keep the transparent background. This is a local anatomical refinement of the foreground hand only; do not repaint the full image."
+    },
+    {
+      "character": "female10",
+      "date": "2026-12-06",
+      "method": "Built-in imagegen localized left-hand anatomy repair with a visible near-side thumb, blended into the original portrait.",
+      "source_sha256": "dc8fbe9055e6f749c07d65c712c2c0165662de96b6b93e008fa2d4a4e8469816",
+      "source_crop": [
+        430,
+        650,
+        300,
+        300
+      ],
+      "applied_region": [
+        538,
+        744,
+        104,
+        92
+      ],
+      "blend": "Feathered hand/contact polygon; alpha-aware channel replacement preserves the silhouette.",
+      "portrait": "Skadi/assets/characters/female10.avif",
+      "portrait_sha256": "9b3feb55bdea665fc933b36837990b93c172c14538500456fa7f852829ba3c42",
+      "avatar": "Skadi/assets/characters/female10Avatar.avif",
+      "avatar_sha256": "d42dd2deed99dd73a2c8545fdf02a7f5a741ab55be9e145a810a154a1a18f6d3",
+      "avatar_retained": true,
+      "avatar_note": "The localized hand repair falls below the existing face crop.",
+      "generated_image": "exec-1c3c5b59-2953-4963-bb9a-dc48180e8755.png",
+      "prompt": "Use case: precise-object-edit. Asset type: a localized anatomical correction in an existing anime game portrait. Input image 1 is the EDIT TARGET: an exact 300x300 crop of female10's lower arm and the brown shoulder bag. Correct ONLY the visible hand resting on the bag, approximately x113-208, y86-177 in this crop. It is the character's anatomical LEFT hand, on the viewer's right in the full portrait. Its thumb is currently missing from the near side or placed incorrectly. Redraw it as one coherent natural left hand with EXACTLY FIVE digits: four slender long fingers gently draped over the bag's top-right/outer edge, and ONE shorter thicker THUMB clearly emerging from the near/image-LEFT and lower side of the palm, curling onto the FRONT face of the bag. Show the thumb's natural thenar root/web space and a modest bend, with a readable short tip/nail; it must not look like a fifth long finger on the far/right side. In crop coordinates the thumb should emerge below the inner palm around x150-170, y120-140 and rest against the leather front around x155-180, y145-170. Keep the four long fingers together but individually distinguishable with graduated lengths and believable joints. Remove any extra or misplaced far-side thumb so there are no six-digit ambiguities. Keep the same wrist attachment directly below the existing turquoise and brown bead bracelets, same forearm direction, same relaxed hand-on-bag pose, slim adult proportions and clean anime cel shading. Adjust only the tiny leather contact shadow needed behind the corrected thumb. Preserve the bracelets exactly, all orange hair and curls, arm, shorts, plaid cloth, bag shape, leather seams, strap, rivets, buckle, colors, existing silhouette and every other detail. Do not shift the bag or arm, add jewelry, change the body pose, zoom, rotate or reframe. Preserve the transparent background and the exact 300x300 crop composition. This is a local thumb-side and finger-anatomy correction only, not a redesign."
+    },
+    {
+      "character": "female14",
+      "date": "2026-12-06",
+      "method": "Built-in imagegen localized finger-anatomy refinement, blended into the original portrait.",
+      "source_sha256": "26f226f473b99e632b283493f9f192b4e2bde739112d905858c86c6909694afc",
+      "source_crop": [
+        110,
+        240,
+        280,
+        280
+      ],
+      "applied_region": [
+        152,
+        331,
+        157,
+        71
+      ],
+      "blend": "Feathered hand/contact polygon; alpha-aware channel replacement preserves the silhouette.",
+      "portrait": "Skadi/assets/characters/female14.avif",
+      "avatar": "Skadi/assets/characters/female14Avatar.avif",
+      "avatar_note": "Regenerated from the existing centered face crop because the hand overlaps its lower edge.",
+      "generated_image": "exec-1de928be-15d6-414c-ba06-07ed4aac8c11.png",
+      "prompt": "Use case: precise-object-edit. Asset type: a localized hand-anatomy refinement in an existing anime game character portrait. Input image 1 is the EDIT TARGET: an exact 280x280 crop of female14's raised hand resting lightly across her upper chest. Refine ONLY this hand and fingers, approximately x43-190, y95-155. Make one natural adult right hand with ONLY FOUR VISIBLE FINGERTIPS, all belonging to the four long fingers. The thumb must be fully occluded behind the palm against the chest in this pose: NO extra small digit, fingertip, nail or protrusion underneath the palm or above the top finger. Clean up the crowded and doubled outlines into four clearly countable slender fingers with graduated lengths, subtle relaxed joint bends and rounded tips, consistent with the back of the hand facing the viewer and the fingers pointing image-right. The middle finger is longest, index and ring slightly shorter, little finger shortest. Keep the same wrist attachment, slim hand scale, hand position, general silhouette and gentle hand-on-chest gesture. Preserve the wrist and arm beyond the hand, face, blue hair, neck, blue ribbon/choker and bow, shoulder straps, blue dress and snowflake ornament exactly, including their colors and fine anime cel shading. Change only the hand and tiny contact shadows directly behind its corrected outline. Do not shift the body, change clothing, add jewelry, zoom, rotate or reframe. Keep the exact 280x280 composition and preserve transparent background. Four visible fingers, thumb hidden, no fifth visible finger or extra lower protrusion.",
+      "portrait_sha256": "b0444fefe4e08f86939efd91197f5aad069c6335f37e58074f37f74a7e37b962",
+      "avatar_sha256": "1141966d582d459b03cab96807117742a331fed68b635d1c4c7bcf9d78935bf8"
+    },
+    {
+      "character": "female13",
+      "date": "2026-12-13",
+      "method": "A full-portrait edit established the companion scale. A local edit matched the perched dragon to the approved illustration, with four paws gripping the sleeve and his tail curled around the forearm.",
+      "scale_references": [
+        "laundry-weather",
+        "the-moon-delivery"
+      ],
+      "source_sha256": "16cf8b535e074ed557d5a1e1391b6f78f5dcc593c650374a76e62773bd17577f",
+      "portrait": "Skadi/assets/characters/female13.avif",
+      "portrait_sha256": "4de3a76baccece0211586b2b166aa0981be489b3547ed5e8694dcccd1ff37f39",
+      "avatar": "Skadi/assets/characters/female13Avatar.avif",
+      "avatar_sha256": "c299db4f4e8e48a200d872d6d0f25e7ffb81ece9b5d92768374ee20c029fa321",
+      "edits": [
+        {
+          "generated_image": "exec-8507e252-c325-4072-b409-67cba3063848.png",
+          "prompt": "Precise object edit for a transparent full-length anime game portrait. Image 1 is the base artwork of Akari in her black, white, and red shrine outfit. Change ONLY the scale and placement of her red dragon. Keep Akari herself exactly as drawn, same face, red ponytail and hairpin, grin, anatomy, pointing gloved hand, other hand at waist, every part of her costume, legs and boots, viewing angle, clean cel shading and color. The dragon is an affectionate MINIATURE East Asian serpentine companion, about 60 cm nose-to-tip including all the tail (about one third of her standing height uncurled). Image 2 is the scale and character reference: use the ACTUAL little red dragon perched on the pot at the right of the hanging sheet, not its enormous shadow. Image 3 shows this same dragon fitting in a bicycle basket. Give it a small lively red head roughly the size of her closed fist, alert golden eye, tiny branched antlers, pointed ears, pale segmented belly, little legs, tufted narrow tail. Perch it comfortably on top of her extended pointing forearm, facing the direction she is pointing. Compact, gentle S-curve resting entirely around the forearm, both ends visible, with the little paws gripping her sleeve. Leave her pointing finger clearly readable. Fully remove the former giant dragon behind her body and the huge tail looping past her waist. Exactly one single small dragon, fully transparent empty space elsewhere, complete full-body cutout down to both shoe soles. Original aspect and pose. No lettering, scenery, floor, shadow, gradient, or background."
+        },
+        {
+          "generated_image": "exec-8719c0fe-5f4e-47b1-89c0-ac1c8fb328d7.png",
+          "prompt": "Use case: precise object edit for anime game artwork. Image 1 is the edit target, a close-up of Akari's black-gloved LEFT-POINTING arm with a dragon perched on it. Image 2 is the APPROVED design reference for that very dragon, oriented left. Replace only the perched dragon in image 1 with the exact specific dragon from reference 2 in a natural perching pose. Nail the reference's elegant long squared scarlet muzzle, slim neck, narrow almond-shaped gold eye, swept-back forked dark brown rounded antlers, lavender inner ear, pointed solid scarlet cheek fins and nape ridge, smooth scarlet back and lavender-gray segmented underside all the way along its slim tail, and the long leaflike brush of scarlet tufts at the tail tip. Keep the pet 50\u201370 cm long nose to tail if uncurled, head about the size of her closed fist. Its front half sits at the wrist and the slender body extends toward her elbow at the right. Show a clearly articulated rear pair of legs on the rear part of the sleeve and a distinct front pair by the wrist. Give it exactly four small red legs, two at the chest and two attached to the hips, with ivory-tipped claws. Use shallow perspective so both far-side paws peek over the far edge while the two near-side paws grip the near side at two different points along the forearm. Rest its weight on its paws like a little lizard who has found a comfortable perch. Curve only the tapering tail loosely around the sleeve with the scarlet brush hanging below the arm; leave the rear legs visible above the tail curl. The dragon watches the direction of her pointing finger, curious and alert. Preserve image 1's entire composition, the arm, glove, pointing finger and exact hand gesture and anatomy, gold bangle, sleeve, hair and tassel, cutoffs, transparency and alignment. The glove and the bangle are valuable and must keep their geometry. Keep her finger and fingertip unobstructed. Match the crisp polished ink and cel shading of the actual portrait. Keep the head, feet, and brush around the same location and overall scale as image 1. No floating version in this portrait, no additional characters, ground, background, wings, gold mane, whiskers, clothing changes or text. Return exactly the same portrait crop of the extended arm on a true transparent background, not the standalone dragon. Register to image 1 as closely as possible."
+        }
+      ],
+      "design_reference": "Skadi/design/characters/akari-dragon.png",
+      "design_reference_sha256": "ce50373d53f0520b54d9a167848be67dd9f1d421d715d88ea1055acc90cf3ac7"
+    },
+    {
+      "character": "female13_bond",
+      "date": "2026-12-13",
+      "method": "The dragon floats above Akari\u2019s open palm. A mirrored detail from her standard portrait supplied the dragon design. The final sprite shows both pairs of legs.",
+      "scale_references": [
+        "laundry-weather",
+        "the-moon-delivery"
+      ],
+      "source_sha256": "dc04f3a5e41ef7ab95f562a5a750c7ed85b36fa918a12edbc386022c443e6d6d",
+      "portrait": "Skadi/assets/characters/female13_bond.avif",
+      "portrait_sha256": "a1d5af402fcec08761fdf609834a5f59edd867889b9a9df383f053722d64746e",
+      "avatar": "Skadi/assets/characters/female13_bondAvatar.avif",
+      "avatar_sha256": "2f99f330316967397e199fa55b64e25d75550c7adcc9acfbeb088a52710793e6",
+      "edits": [
+        {
+          "generated_image": "exec-2200ea1d-f36f-4873-b874-48e9be6df152.png",
+          "prompt": "Precise object edit to a transparent game character portrait. Image 1 is the base artwork of Akari in her ivory and gold embroidered bond outfit. Preserve the exact full-length anime character: recognizable face, amber eyes, red ponytail and gold ornament, delighted smile, original pose, elegant dress cut and embroidery, black gloves and boots, stance and proportions, same linework and flat cel shading, same angle. The only change is to make the large red dragon her cute LITTLE 60 cm pet, about a third of Akari's standing height if stretched straight from nose to tail tip. Image 2 shows the actual little red dragon perched to the right of the laundry sheet (distinct from its giant shadow); image 3 shows him snug in a bicycle basket. Use that pet scale and proportions. Let him nestle in her existing raised gloved hand on the viewer's left, at shoulder level. Small head about the size of her closed fist; tiny branching antlers, two pointed ears, golden eye, little forelegs, red serpentine body, pale segmented belly, delicately tufted tapered tail that curls once loosely over her wrist. Keep a single continuous body, whole tail visible, entire pet supported by her hand and forearm. A tender glance or the head turning toward her is welcome; keep Akari's face and outfit exactly as in the target. Remove the entire old long neck and thick body behind her skirt and the long tail by her knees. Leave the space around the body transparent. Exactly one small dragon. Full figure from hair to soles of both shoes, original composition, transparent canvas, no scene, text, ground or background."
+        },
+        {
+          "generated_image": "exec-9f2fb186-c342-480e-8f5d-8b70b5f31be4.png",
+          "prompt": "Precise object edit of the supplied transparent full-length anime game portrait. The only area to refine is the miniature dragon and the raised black-gloved hand on image-left. Give the viewer an unmistakable sense that the dragon is FLYING freely about 10 cm ABOVE Akari's open palm. Move the entire pet upward into the empty area left of her hair. Curl its tail loosely back up toward its own body in a compact horizontal, serpentine S-shaped swimming-in-air pose, with legs tucked naturally and head turned toward Akari. Flowers, glows, wings and motion lines are unnecessary; the silhouette and air gap should sell it. Both front and hind paws, belly, tuft and the entire tail must clear Akari's glove, arm, hair and torso. Keep a clearly visible band of empty transparent space, roughly the width of her palm, between the lowest part of the dragon and the highest fingertip. Her raised gloved hand remains visibly empty: natural palm-up relaxed hand, correct foreshortening, four fingers and a thumb with clear readable anatomy, as though inviting a tiny familiar to land. Keep his small familiar size ~60 cm long nose to tail if uncurled, head no bigger than her fist, ruby scales, small dark branching horns, bright amber eyes, pale segmented belly, copper tufts. Preserve all of Akari's composition, recognizable face, expression, hair, pin, body, elbow position, opposite arm, embroidered gold and ivory dress, boots and crossed stance exactly as in the input. Full height from crown to soles, identical cel shading, clean RGBA transparent silhouette on transparent canvas with a little breathing room for all edges. One Akari, one dragon. No red annotation or marks."
+        },
+        {
+          "generated_image": "exec-ce8b3277-ab9c-4bdb-8bf7-ea5092ac2202.png",
+          "prompt": "Precise object edit / game sprite extraction. Use the attached enlarged mirrored crop from the STANDARD Akari portrait as the EXACT model sheet. Deliver only this specific little red dragon as a transparent full-body sprite, facing RIGHT. Extract the existing dragon and remove all of the woman's black sleeve, hand, gold bracelet, clothes, red hair and tassel. Reconstruct the small pieces of the dragon hidden by the arm and uncurl its tail a little into a natural light hovering pose. This is the same individual drawn in another pose and must be recognizable immediately. Trace the reference head in its clean sideways profile: long squared bright scarlet snout with the same subtle confident closed smile, golden narrow almond eye, small backward pointed cool gray inner ear, short solid forked dark umber antlers swept backward like those in the crop, sharp little RED cheek and nape fins. Match its scarlet body, cool gray/lavender segmented throat and belly plates, small red feet with ivory claws, and SOLID RED brush-shaped tuft at the tip of a slim tapering tail. No orange, gold, ochre, cream, or flame-colored mane or tail. No curling whiskers, wings, extra horns, or added decorative features. Retain the character design, palette, anime outlines and clean cel shading of the actual illustrated reference. Its little front paws can dangle freely instead of grasping a forearm. Keep the 60 cm total-length dragon slender and lightweight, in a relaxed open S with anatomical flow from head through hips to tail. Head is near upper RIGHT, body and tail curve below and left and occupy the same vertical area as reference, no tight coil. One full isolated dragon, small margin all around with genuine transparent alpha, no cast shadow, no ground or surrounding elements."
+        },
+        {
+          "generated_image": "exec-2bd14bc9-babf-469a-8c59-7a2a3565214b.png",
+          "prompt": "Surgical anatomy fix to the attached transparent game-art sprite. The dragon faces right. It already has two arms below its chest on the right, and ONE tucked hind leg under its hip on the left. Add the missing second HIND LEG, attached on the viewer-facing side of the hip at the left turn of the spine, a little above where the tail begins. Make the near thigh and short lower leg angle out to the LEFT into the empty transparent area, then turn the little clawed foot down and gently outward. Keep the existing tucked hind paw visible in the gap inside the tail curve. Each of the two hind legs needs its own anatomically plausible knee, ankle and clawed paw. There must be FOUR visibly separate paws with distinct silhouettes, TWO clustered at the hip and TWO at the chest. Keep each dainty, matching the existing feet. Make only this local correction. Preserve the slim floating S silhouette, size, identical right-facing face, antlers, crimson scales, lavender belly, tail brush, palette, sharp anime lines, original transparent background and complete uncropped body. No other subjects, text or effects."
+        }
+      ],
+      "design_reference": "Skadi/design/characters/akari-dragon.png",
+      "design_reference_sha256": "ce50373d53f0520b54d9a167848be67dd9f1d421d715d88ea1055acc90cf3ac7"
+    },
+    {
+      "character": "female14",
+      "date": "2026-12-23",
+      "method": "Built-in imagegen edit of the standard Eirlys Snowfeather portrait. The winter travelling coat preserves her pose and face framing.",
+      "source_sha256": "b0444fefe4e08f86939efd91197f5aad069c6335f37e58074f37f74a7e37b962",
+      "portrait": "Skadi/assets/characters/female14.avif",
+      "portrait_sha256": "8acadbf577547b2b35bee9b2f9e5c4e76a109c451dd8d6721810703cc54f3a84",
+      "avatar": "Skadi/assets/characters/female14Avatar.avif",
+      "avatar_sha256": "cccba9d8ebc303e6d9ad62b0c256f6c645bfff21525ad6f5b1f03422110d9c93",
+      "processing": "Scaled to 681 × 1444. The 200 × 200 avatar uses the existing crop in avatar-crops.json. Both images use the AVIF settings in Skadi/assets/characters/settings.txt.",
+      "generated_image": "exec-da63bf23-53d3-424c-90ca-271d7920c61f.png",
+      "prompt": "Use case: identity-preserve.\nAsset type: replacement standard full-body character illustration for the Little Sparrow mahjong game, a single transparent cutout sprite.\nInput image 1 is the edit target and the exact reference for Eirlys Snowfeather, an adult woman. Give her an entirely new winter travelling outfit inspired by the singing ice of her northern lake. Preserve her unmistakable face, half-lidded blue eyes looking at us, playful knowing smile, snowy silver-blue curled bob, the one large looping strand of hair above her head and her turquoise feather and snowflake hairpin. Match her proportions, head angle, stance, crossed ankles, and the gesture of each arm in the original portrait.\nCostume: A beautifully tailored deep midnight-blue wool winter coat, nipped at the waist and flaring into a graceful asymmetric knee-length skirt, with a bright glacier-teal satin lining visible under the raised hem. A short matching shoulder capelet with plush white winter fur edging, a snug soft turquoise scarf tucked at the throat, a single exquisite six-point silver snowflake brooch. Long fitted sleeves, white fur cuffs and dark navy gloves. A restrained border of embroidered silver frost ferns along the hem, a few polished silver clasps. Opaque dark tights and elegant fitted leather winter boots with small white fur cuffs. She looks like a traveller on her way to a snowbound café. Keep the glove on the viewer's left resting lightly near her collar and her other hand gently pinching the edge of her flared coat in a small curtsy. Natural, anatomically correct hands.\nMatch the source's premium Japanese anime game illustration, clean delicate line art, crisp cel shading, luminous hair, softly modelled folds, rich blue shadows and precise specular highlights. Keep strong simple masses that read well at small scale, beautifully drawn, not busy. No bare shoulders, no ballet costume, no hat or hood over the hair, no props, no lettering.\nComposition: a tall vertical canvas roughly 1:2.1, the one figure centred, complete from the top of the hair curl to both boot soles, both hands and the entire hem contained in frame with a small clear margin on all four sides. Genuinely transparent background with clean edges, no ground shadow, no aura, no floating particles, scenery, background colour or checkerboard."
+    }
+  ]
+}

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 02:44+0100\n"
+"POT-Creation-Date: 2026-12-21 22:56+0100\n"
 "PO-Revision-Date: 2025-03-23 23:41+0300\n"
 "Last-Translator: Geunmo Kim <kimgeunmo@gmail.com>\n"
 "Language-Team: \n"
@@ -19,6 +19,11 @@ msgstr ""
 "Generated-By: i18n-json2po\n"
 "X-Generator: Poedit 3.5\n"
 "X-Poedit-Bookmarks: -1,290,-1,-1,-1,-1,-1,-1,-1,-1\n"
+
+#: app/pages/Messages.tsx:159:24
+msgid "%1 day"
+msgid_plural "%1 days"
+msgstr[0] "%1일"
 
 #: app/helpers/lastRound.ts:78:13
 msgid "%1 han"
@@ -105,6 +110,10 @@ msgstr ""
 "비밀번호 복구를 위한 확인 링크가 이메일로 전송되었습니다. 메일함을 확인하시"
 "고 메일 상의 링크로 이동해주세요."
 
+#: app/pages/EmbeddedNickname.tsx:63:31
+msgid "A confirmed email account is required."
+msgstr "이메일이 인증된 계정이 필요합니다."
+
 #: app/pages/Penalties/PenaltyForm.tsx:69:38
 msgid "A reason for penalty is mandatory"
 msgstr "벌부 사유는 필수 입력 사항입니다"
@@ -117,7 +126,7 @@ msgstr "도중유국, 리치: %1"
 msgid "Abortive draws"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:551:26
+#: app/pages/OwnedEvents.tsx:553:26
 msgid "Achievements visible"
 msgstr "업적 표시"
 
@@ -125,7 +134,7 @@ msgstr "업적 표시"
 msgid "Action required"
 msgstr "조치 필요"
 
-#: app/pages/OwnedEvents.tsx:408:26
+#: app/pages/OwnedEvents.tsx:410:26
 msgid "Actions"
 msgstr "동작"
 
@@ -180,12 +189,12 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:156:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:161:24
 msgid ""
 "All dates and time will be displayed according to the selected timezone."
 msgstr "모든 날짜 및 시간은 선택한 시간대에 맞춰 표시됨"
 
-#: app/components/MainMenu.tsx:247:17
+#: app/components/MainMenu.tsx:250:17
 msgid "All events"
 msgstr "모든 이벤트"
 
@@ -193,7 +202,7 @@ msgstr "모든 이벤트"
 msgid "All except triple ron"
 msgstr ""
 
-#: app/pages/OwnedEvents.tsx:309:14
+#: app/pages/OwnedEvents.tsx:310:14
 msgid "All my events"
 msgstr "내 모든 이벤트"
 
@@ -236,7 +245,7 @@ msgstr "역만 중첩을 허용, 예시: 자일색 + 대삼원"
 msgid "Allow tanyao on open hands."
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:204:18
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:209:18
 msgid "Allow viewing of other tables during ongoing game"
 msgstr "대국 중 다른 테이블 관전 허용"
 
@@ -343,11 +352,11 @@ msgstr "균등한 바람 배정"
 msgid "Bankruptcy"
 msgstr "들통 허용"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:131:22
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:136:22
 msgid "Basic ruleset"
 msgstr "기본 규칙 템플릿"
 
-#: app/pages/OwnedEventsEdit/TabsList.tsx:48:10
+#: app/pages/OwnedEventsEdit/TabsList.tsx:52:10
 msgid "Basic settings"
 msgstr "기본 설정"
 
@@ -355,7 +364,11 @@ msgstr "기본 설정"
 msgid "Being late for a session"
 msgstr "대국 지각"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:169:18
+#: app/pages/Messages.tsx:169:14
+msgid "Bold"
+msgstr "굵게"
+
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:174:18
 msgid "Brief description"
 msgstr "이벤트 설명"
 
@@ -373,7 +386,7 @@ msgstr "좌석 생성 불가: 등록 작사 수를 4로 나눌 수 없습니다"
 #: app/components/RecalcPlayerStatsModal.tsx:54:12
 #: app/components/StopEventModal.tsx:41:12
 #: app/pages/GamesControl/SeatingCorrection.tsx:123:16
-#: app/pages/OwnedEvents.tsx:261:14
+#: app/pages/OwnedEvents.tsx:262:14
 msgid "Cancel"
 msgstr "취소"
 
@@ -401,7 +414,7 @@ msgstr "국 취소"
 msgid "Cancelled: "
 msgstr "취소됨: "
 
-#: app/pages/OwnedEventsEdit/index.tsx:415:32
+#: app/pages/OwnedEventsEdit/index.tsx:419:32
 #: app/pages/PlayersManage/LocalIdsTab.tsx:115:28
 #: app/pages/PlayersManage/TeamNamesTab.tsx:116:28
 #: app/pages/ProfileManage.tsx:359:32 app/pages/ProfileManageAdmin.tsx:371:21
@@ -476,11 +489,15 @@ msgstr "도시"
 msgid "Code phrase"
 msgstr "로그인 코드"
 
+#: app/pages/Messages.tsx:122:15
+msgid "Coins"
+msgstr "코인"
+
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:181:16
 msgid "Collect riichi bets by atamahane"
 msgstr "선오름에 따른 리치봉 지급"
 
-#: app/components/MainMenu.tsx:239:18
+#: app/components/MainMenu.tsx:242:18
 msgid "Common actions"
 msgstr "일반 동작"
 
@@ -519,7 +536,7 @@ msgstr "이메일을 인증해주세요"
 msgid "Copy code phrase"
 msgstr "로그인 코드 복사"
 
-#: app/pages/OwnedEvents.tsx:417:31
+#: app/pages/OwnedEvents.tsx:419:31
 msgid "Copy event"
 msgstr "이벤트 복사"
 
@@ -546,7 +563,7 @@ msgstr "시리즈에 표시되는 대국 수. 시리즈를 비활성화하려면
 msgid "Country"
 msgstr "국가"
 
-#: app/components/MainMenu.tsx:264:19
+#: app/components/MainMenu.tsx:267:19
 msgid "Create new event"
 msgstr "신규 이벤트 생성"
 
@@ -576,7 +593,7 @@ msgstr "대삼원"
 msgid "Daisuushii"
 msgstr "대사희"
 
-#: app/components/MainMenu.tsx:169:24 app/pages/OwnedEvents.tsx:472:44
+#: app/components/MainMenu.tsx:172:24 app/pages/OwnedEvents.tsx:474:44
 #: app/pages/ProfileManage.tsx:348:29
 msgid "Danger zone"
 msgstr "위험 지역"
@@ -635,15 +652,15 @@ msgstr "자풍: 동"
 msgid "East wind"
 msgstr "동풍"
 
-#: app/pages/OwnedEventsEdit/index.tsx:80:21
+#: app/pages/OwnedEventsEdit/index.tsx:81:21
 msgid "Edit event :: %1"
 msgstr "이벤트 수정 :: %1"
 
-#: app/pages/OwnedEvents.tsx:425:38
+#: app/pages/OwnedEvents.tsx:427:38
 msgid "Edit event settings"
 msgstr "이벤트 설정 수정"
 
-#: app/components/MainMenu.tsx:309:19
+#: app/components/MainMenu.tsx:321:19
 msgid "Edit profile"
 msgstr "내 프로필 수정"
 
@@ -716,15 +733,15 @@ msgstr "동점 동일 우마"
 
 #: app/pages/EventPrescript.tsx:84:18 app/pages/EventPrescript.tsx:124:18
 #: app/pages/GamesControl/index.tsx:110:18
-#: app/pages/GamesControl/index.tsx:130:16 app/pages/OwnedEvents.tsx:98:16
-#: app/pages/OwnedEventsEdit/index.tsx:291:18
-#: app/pages/OwnedEventsEdit/index.tsx:330:18 app/pages/Penalties.tsx:103:18
+#: app/pages/GamesControl/index.tsx:130:16 app/pages/Messages.tsx:137:37
+#: app/pages/OwnedEvents.tsx:99:16 app/pages/OwnedEventsEdit/index.tsx:295:18
+#: app/pages/OwnedEventsEdit/index.tsx:334:18 app/pages/Penalties.tsx:103:18
 #: app/pages/Penalties/PenaltyForm.tsx:93:18
 #: app/pages/PlayersManage/index.tsx:89:18
 #: app/pages/PlayersManage/LocalIdsTab.tsx:74:18
-#: app/pages/PlayersManage/ManagementTab.tsx:92:18
-#: app/pages/PlayersManage/ManagementTab.tsx:144:18
-#: app/pages/PlayersManage/ManagementTab.tsx:176:26
+#: app/pages/PlayersManage/ManagementTab.tsx:94:18
+#: app/pages/PlayersManage/ManagementTab.tsx:146:18
+#: app/pages/PlayersManage/ManagementTab.tsx:178:26
 #: app/pages/PlayersManage/TeamNamesTab.tsx:74:18
 #: app/pages/PrivilegesManage/index.tsx:60:18
 #: app/pages/PrivilegesManage/ManagementTab.tsx:65:18
@@ -739,11 +756,11 @@ msgstr "오류가 발생했습니다"
 msgid "Event administrators list"
 msgstr "이벤트 관리자 목록"
 
-#: app/pages/OwnedEvents.tsx:402:24
+#: app/pages/OwnedEvents.tsx:404:24
 msgid "Event finished"
 msgstr "이벤트 종료됨"
 
-#: app/pages/OwnedEvents.tsx:412:36
+#: app/pages/OwnedEvents.tsx:414:36
 msgid "Event management"
 msgstr "이벤트 관리"
 
@@ -763,11 +780,11 @@ msgstr "이벤트 스크립트"
 msgid "Event script filling instruction"
 msgstr "이벤트 스크립트 작성법"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:117:18
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:122:18
 msgid "Event title"
 msgstr "이벤트 이름"
 
-#: app/pages/OwnedEvents.tsx:530:28
+#: app/pages/OwnedEvents.tsx:532:28
 msgid "Event visible in global list"
 msgstr "전체 목록에 이벤트 표시"
 
@@ -775,9 +792,13 @@ msgstr "전체 목록에 이벤트 표시"
 msgid "Event-wide note"
 msgstr ""
 
-#: app/components/MainMenu.tsx:85:22
+#: app/components/MainMenu.tsx:88:22
 msgid "Event: %1"
 msgstr "이벤트: %1"
+
+#: app/pages/Messages.tsx:152:20 app/pages/Messages.tsx:273:19
+msgid "Expiration"
+msgstr "유효 기간"
 
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:63:24
 msgid "External gaming platform for the tournament"
@@ -833,8 +854,8 @@ msgstr ""
 msgid "Failed to definalize game"
 msgstr "대국 종료 취소 실패"
 
-#: app/pages/OwnedEventsEdit/index.tsx:272:29
-#: app/pages/OwnedEventsEdit/index.tsx:283:29
+#: app/pages/OwnedEventsEdit/index.tsx:276:29
+#: app/pages/OwnedEventsEdit/index.tsx:287:29
 msgid "Failed to fetch event data"
 msgstr "이벤트 데이터 불러오기 실패"
 
@@ -890,7 +911,7 @@ msgstr "좌석 초기화 실패"
 msgid "Failed to save event script: server error or network unreachable"
 msgstr "이벤트 스크립트 저장 실패: 서버 오류 또는 네트워크에 연결할 수 없음"
 
-#: app/pages/OwnedEventsEdit/index.tsx:325:27
+#: app/pages/OwnedEventsEdit/index.tsx:329:27
 msgid "Failed to save event: server error or network unreachable"
 msgstr "이벤트 저장 실패: 서버 오류 또는 네트워크에 연결할 수 없음"
 
@@ -906,11 +927,11 @@ msgstr "알림 설정 실패"
 msgid "Failed to start timer"
 msgstr "타이머 시작 실패"
 
-#: app/pages/OwnedEvents.tsx:215:27
+#: app/pages/OwnedEvents.tsx:216:27
 msgid "Failed to toggle achievements visibility"
 msgstr "업적 표시 여부 전환 실패"
 
-#: app/pages/GamesControl/index.tsx:274:27 app/pages/OwnedEvents.tsx:195:27
+#: app/pages/GamesControl/index.tsx:274:27 app/pages/OwnedEvents.tsx:196:27
 msgid "Failed to toggle results visibility"
 msgstr "결과 표시 여부 전환 실패"
 
@@ -926,7 +947,7 @@ msgstr "프로필 업데이트 실패. 연결이 안정적인가요?"
 msgid "File is too big"
 msgstr "파일 크기가 너무 큽니다"
 
-#: app/pages/PlayersManage/ManagementTab.tsx:184:12
+#: app/pages/PlayersManage/ManagementTab.tsx:186:12
 msgid "Fill empty seats with bot players"
 msgstr ""
 
@@ -934,7 +955,7 @@ msgstr ""
 msgid "Find and add administrator by name..."
 msgstr "이름으로 관리자를 검색하여 추가..."
 
-#: app/pages/PlayersManage/ManagementTab.tsx:217:30
+#: app/pages/PlayersManage/ManagementTab.tsx:219:30
 msgid "Find and add player by name or ID..."
 msgstr "이름 또는 ID로 플레이어를 검색하고 추가..."
 
@@ -942,12 +963,12 @@ msgstr "이름 또는 ID로 플레이어를 검색하고 추가..."
 msgid "Find and add referee by name..."
 msgstr "이름으로 심판을 검색하여 추가..."
 
-#: app/pages/PlayersManage/ManagementTab.tsx:199:24
+#: app/pages/PlayersManage/ManagementTab.tsx:201:24
 msgid "Find replacement player by name or ID..."
 msgstr "이름 또는 ID로 교체 플레이어 검색..."
 
-#: app/components/MainMenu.tsx:220:24 app/pages/OwnedEvents.tsx:487:40
-#: app/pages/OwnedEvents.tsx:495:34
+#: app/components/MainMenu.tsx:223:24 app/pages/OwnedEvents.tsx:489:40
+#: app/pages/OwnedEvents.tsx:497:34
 msgid "Finish event"
 msgstr "이벤트 종료"
 
@@ -1013,6 +1034,10 @@ msgstr "대국 만료 기간 (시간)"
 msgid "Games management"
 msgstr "대국 관리"
 
+#: app/pages/Messages.tsx:123:14
+msgid "Gems"
+msgstr "수정"
+
 #: app/pages/GamesControl/TournamentControls.tsx:236:24
 msgid "Generate seating for next session"
 msgstr "다음 대국을 위한 좌석을 생성"
@@ -1031,9 +1056,13 @@ msgstr "회원가입으로 이동"
 msgid "Goal score"
 msgstr "목표 점수"
 
-#: app/pages/OwnedEventsEdit/index.tsx:185:15
+#: app/pages/OwnedEventsEdit/index.tsx:186:15
 msgid "Goal score must be at least the initial points"
 msgstr "목표 점수는 대국 시작 점수 이상이어야 합니다"
+
+#: app/pages/Messages.tsx:125:21
+msgid "Gold tickets"
+msgstr "금 티켓"
 
 #: app/helpers/yaku.ts:305:34
 msgid "Green dragon"
@@ -1114,7 +1143,7 @@ msgstr "로그인 코드를 저장했습니다. 계속"
 msgid "I've read the privacy policy listed below and accept its terms"
 msgstr "아래 나열된 개인정보 보호정책을 읽었으며 약관에 동의합니다"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:196:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:201:24
 msgid ""
 "If checked, achievements will be shown for everyone, otherwise only for "
 "event administrators"
@@ -1129,7 +1158,7 @@ msgstr ""
 "활성화 시 이벤트 참가 작사 누구나 사용자 화면에서 새 패보를 추가할 수 있음. "
 "외부 도구로 패보를 자동 추가하는 경우에는 비활성화하시오"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:205:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:210:24
 msgid ""
 "If checked, players will be able to see other tables state even if they are "
 "currently in game. It is strongly recommended to keep this checkbox disabled "
@@ -1146,7 +1175,7 @@ msgstr ""
 "활성시 동점이 발생하면 해당 작사들에게 우마를 동일하게 적용함. 비활성 시 우마"
 "는 좌석 순서에 따라 결정됨"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:178:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:183:24
 msgid ""
 "If checked, the event will be publicly visible on main page of ratings "
 "subsystem. If unchecked, event will not be visible in the list, but still "
@@ -1155,7 +1184,7 @@ msgstr ""
 "활성화 시 이벤트 전체 목록에 표시됨. 비활성 시 이벤트 전체 목록에는 표시되지 "
 "않지만 링크를 통해 이벤트 페이지 접근 가능"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:187:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:192:24
 msgid ""
 "If checked, the rating table will be shown for everyone, otherwise only for "
 "event administrators"
@@ -1206,6 +1235,10 @@ msgstr ""
 msgid "Iipeikou"
 msgstr "이페코"
 
+#: app/pages/Messages.tsx:195:20
+msgid "Image URL"
+msgstr "이미지 URL"
+
 #: app/pages/EventPrescript.tsx:157:13
 msgid ""
 "In this example, two tables play two games with 3 players each (1-2-3). "
@@ -1231,6 +1264,10 @@ msgstr "대국 시작 점수"
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:53:16
 msgid "Initial rating"
 msgstr "이벤트 시작 점수"
+
+#: app/pages/Messages.tsx:208:14
+msgid "Insert image"
+msgstr "이미지 삽입"
 
 #: app/pages/EventPrescript.tsx:187:18
 msgid "Instructions"
@@ -1267,6 +1304,10 @@ msgstr "유효하지 않은 호칭"
 msgid "Ippatsu"
 msgstr "일발"
 
+#: app/pages/Messages.tsx:172:14
+msgid "Italic"
+msgstr "기울임"
+
 #: app/helpers/yaku.ts:141:34
 msgid "Ittsu"
 msgstr "일기통관"
@@ -1298,7 +1339,7 @@ msgstr "국사무쌍"
 msgid "Kuitan"
 msgstr "쿠이탕"
 
-#: app/components/MainMenu.tsx:345:18 app/services/i18n.be.test.ts:35:12
+#: app/components/MainMenu.tsx:357:18 app/services/i18n.be.test.ts:35:12
 #: app/services/i18n.selection.test.ts:23:10
 msgid "Language"
 msgstr "언어"
@@ -1323,6 +1364,10 @@ msgstr ""
 msgid "Linked player (optional)"
 msgstr ""
 
+#: app/pages/Messages.tsx:265:14
+msgid "Load more"
+msgstr "더 보기"
+
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:94:16
 msgid "Lobby ID"
 msgstr "로비 ID"
@@ -1335,12 +1380,12 @@ msgstr "로컬 ID"
 msgid "Local IDs"
 msgstr "로컬 ID"
 
-#: app/pages/OwnedEventsEdit/TabsList.tsx:56:12
+#: app/pages/OwnedEventsEdit/TabsList.tsx:60:12
 msgid "Local event settings"
 msgstr "로컬 이벤트 설정"
 
-#: app/pages/OwnedEvents.tsx:335:30
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:47:35
+#: app/pages/OwnedEvents.tsx:337:30
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:51:35
 msgid "Local rating"
 msgstr "로컬 이벤트"
 
@@ -1365,7 +1410,7 @@ msgstr "로그인"
 msgid "Logout"
 msgstr "로그아웃"
 
-#: app/pages/OwnedEvents.tsx:434:38
+#: app/pages/OwnedEvents.tsx:436:38
 msgid "Manage administrators and referees in event"
 msgstr "이벤트 관리자 및 심판 관리"
 
@@ -1378,7 +1423,7 @@ msgstr ""
 "개별 벌부를 추가하거나 취소합니다. 심판은 모바일 도우미의 심판 호출 버튼을 통"
 "한 모든 알림도 받습니다."
 
-#: app/pages/OwnedEvents.tsx:456:36
+#: app/pages/OwnedEvents.tsx:458:36
 msgid "Manage current games"
 msgstr "현재 대국 관리"
 
@@ -1386,7 +1431,7 @@ msgstr "현재 대국 관리"
 msgid "Manage event settings: rename event, change yaku settings, etc."
 msgstr "이벤트 이름 및 역 설정 변경 등 이벤트 설정을 관리합니다."
 
-#: app/components/MainMenu.tsx:148:31 app/pages/OwnedEvents.tsx:458:35
+#: app/components/MainMenu.tsx:151:31 app/pages/OwnedEvents.tsx:460:35
 msgid "Manage games"
 msgstr "대국 관리"
 
@@ -1396,16 +1441,16 @@ msgid ""
 "games, control seatings."
 msgstr "대회 타이머 시작 및 초기화, 국과 대국 취소, 좌석 배정을 관리합니다."
 
-#: app/pages/OwnedEvents.tsx:93:16
+#: app/pages/OwnedEvents.tsx:94:16
 msgid "Manage my events"
 msgstr "내 이벤트 관리"
 
-#: app/pages/OwnedEvents.tsx:449:36 app/pages/Penalties.tsx:48:16
+#: app/pages/OwnedEvents.tsx:451:36 app/pages/Penalties.tsx:48:16
 msgid "Manage penalties"
 msgstr "벌부 관리"
 
-#: app/components/MainMenu.tsx:130:27 app/pages/OwnedEvents.tsx:442:36
-#: app/pages/OwnedEvents.tsx:444:35
+#: app/components/MainMenu.tsx:133:27 app/pages/OwnedEvents.tsx:444:36
+#: app/pages/OwnedEvents.tsx:446:35
 msgid "Manage players"
 msgstr "작사 관리"
 
@@ -1417,11 +1462,11 @@ msgstr "이벤트 등록 작사 관리"
 msgid "Manage players in event: add, remove and exclude for seating."
 msgstr "이벤트 작사를 추가하거나 삭제하고 좌석 배정에서 제외합니다."
 
-#: app/pages/OwnedEvents.tsx:464:38
+#: app/pages/OwnedEvents.tsx:466:38
 msgid "Manage predefined seating"
 msgstr "사전 정의된 좌석 관리"
 
-#: app/components/MainMenu.tsx:121:27 app/pages/OwnedEvents.tsx:436:37
+#: app/components/MainMenu.tsx:124:27 app/pages/OwnedEvents.tsx:438:37
 msgid "Manage privileges"
 msgstr "권한 관리"
 
@@ -1449,6 +1494,15 @@ msgstr "메뉴"
 msgid "Menzentsumo"
 msgstr "멘젠쯔모"
 
+#: app/pages/Messages.tsx:180:18
+msgid "Message"
+msgstr "메시지"
+
+#: app/components/MainMenu.tsx:312:19 app/pages/Messages.tsx:35:16
+#: app/pages/Messages.tsx:130:27
+msgid "Messages"
+msgstr "메시지"
+
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:243:16
 msgid "Min arbitrary penalty score"
 msgstr "최소 임의 벌부 점수"
@@ -1464,7 +1518,7 @@ msgstr "순위표에 입성하기 위해 치뤄야 하는 최소 대국 수"
 msgid "Minimal games count"
 msgstr "최소 대국 수"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:170:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:175:24
 msgid "Multiline. Markdown syntax supported."
 msgstr "여러 줄 입력 가능. 마크다운 문법 지원됨"
 
@@ -1472,7 +1526,7 @@ msgstr "여러 줄 입력 가능. 마크다운 문법 지원됨"
 msgid "Multiple yakumans"
 msgstr "역만 중첩"
 
-#: app/components/MainMenu.tsx:255:19
+#: app/components/MainMenu.tsx:258:19
 msgid "My events"
 msgstr "내 이벤트"
 
@@ -1484,7 +1538,7 @@ msgstr "유국만관"
 msgid "Nagashi mangan, nagashi: %1, tempai: %2, riichi: %3"
 msgstr "유국만관: %1, 텐파이: %2, 리치: %3"
 
-#: app/pages/OwnedEventsEdit/index.tsx:80:64
+#: app/pages/OwnedEventsEdit/index.tsx:81:64
 msgid "New event"
 msgstr "신규 이벤트"
 
@@ -1496,7 +1550,8 @@ msgstr "다음 좌석"
 msgid "Next session index"
 msgstr "다음 대국 인덱스"
 
-#: app/pages/ProfileManage.tsx:101:13 app/pages/ProfileManageAdmin.tsx:94:13
+#: app/pages/EmbeddedNickname.tsx:123:16 app/pages/ProfileManage.tsx:101:13
+#: app/pages/ProfileManageAdmin.tsx:94:13
 msgid "Nickname cannot be longer than 12 characters"
 msgstr "닉네임은 12자를 초과할 수 없습니다"
 
@@ -1507,6 +1562,14 @@ msgstr "아직 부과된 촌보 벌부가 없습니다"
 #: app/pages/EventPrescript.tsx:200:37
 msgid "No errors found"
 msgstr "오류가 발견되지 않았습니다"
+
+#: app/pages/Messages.tsx:156:36 app/pages/Messages.tsx:274:19
+msgid "No expiration"
+msgstr "기한 없음"
+
+#: app/pages/Messages.tsx:251:44
+msgid "No messages yet."
+msgstr "아직 메시지가 없습니다."
 
 #: app/pages/GamesControl/TournamentControls.tsx:230:18
 msgid "No more prescripted sessions available"
@@ -1560,7 +1623,7 @@ msgstr ""
 msgid "Notes on privileges"
 msgstr "권한 관련 안내"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:160:32
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:165:32
 #: app/pages/ProfileManage.tsx:275:36 app/pages/ProfileManageAdmin.tsx:294:34
 msgid "Nothing found"
 msgstr "검색 결과 없음"
@@ -1569,7 +1632,7 @@ msgstr "검색 결과 없음"
 msgid "Notice"
 msgstr "주의"
 
-#: app/components/MainMenu.tsx:318:19
+#: app/components/MainMenu.tsx:330:19
 msgid "Notifications"
 msgstr "알림 설정"
 
@@ -1647,17 +1710,17 @@ msgstr "작사 프로필의 고유 숫자 식별자입니다."
 msgid "Oka bonus"
 msgstr "오카 보너스"
 
-#: app/pages/OwnedEvents.tsx:369:31
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:48:36
+#: app/pages/OwnedEvents.tsx:371:31
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:52:36
 msgid "Online event"
 msgstr "온라인 이벤트"
 
-#: app/pages/OwnedEventsEdit/TabsList.tsx:77:12
+#: app/pages/OwnedEventsEdit/TabsList.tsx:81:12
 msgid "Online event settings"
 msgstr "온라인 이벤트 설정"
 
-#: app/pages/OwnedEvents.tsx:366:29
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:50:47
+#: app/pages/OwnedEvents.tsx:368:29
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:54:47
 msgid "Online tournament"
 msgstr ""
 
@@ -1674,7 +1737,7 @@ msgstr ""
 msgid "Only for prescripted events, just follow the script"
 msgstr "사전 정의된 이벤트 전용으로, 이벤트 스크립트를 따름"
 
-#: app/pages/OwnedEvents.tsx:295:14
+#: app/pages/OwnedEvents.tsx:296:14
 msgid "Only ongoing events"
 msgstr "진행 중인 이벤트만"
 
@@ -1687,15 +1750,15 @@ msgstr ""
 msgid "Open Pantheon bot"
 msgstr "Pantheon 봇"
 
-#: app/components/MainMenu.tsx:336:17
+#: app/components/MainMenu.tsx:348:17
 msgid "Open assistant"
 msgstr "Pantheon으로 이동"
 
-#: app/components/MainMenu.tsx:93:21
+#: app/components/MainMenu.tsx:96:21
 msgid "Open event page"
 msgstr "이벤트 페이지 열기"
 
-#: app/pages/OwnedEvents.tsx:389:30
+#: app/pages/OwnedEvents.tsx:391:30
 msgid "Open event page in new tab"
 msgstr "신규 탭에서 이벤트 페이지 열기"
 
@@ -1711,12 +1774,13 @@ msgstr "오픈 리치"
 msgid "Otherwise"
 msgstr "기타"
 
-#: app/pages/ProfileManage.tsx:251:26 app/pages/ProfileManageAdmin.tsx:267:24
+#: app/pages/ProfileManage.tsx:251:26
+#: app/pages/ProfileManageAdmin.tsx:267:24
 msgid "Pantheon nickname"
 msgstr "Pantheon 닉네임"
 
-#: app/pages/OwnedEvents.tsx:368:31
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:49:38
+#: app/pages/OwnedEvents.tsx:370:31
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:53:38
 msgid "Pantheon online game"
 msgstr ""
 
@@ -1756,7 +1820,7 @@ msgstr "선오름에 따른 본장 지급"
 msgid "Payments and scores"
 msgstr "점수와 보너스"
 
-#: app/components/MainMenu.tsx:141:31 app/pages/OwnedEvents.tsx:451:35
+#: app/components/MainMenu.tsx:144:31 app/pages/OwnedEvents.tsx:453:35
 #: app/pages/OwnedEventsEdit/RulesetSettings.tsx:234:25
 msgid "Penalties"
 msgstr "벌부"
@@ -1824,11 +1888,11 @@ msgstr "작사 #%1"
 msgid "Player details were successfully saved"
 msgstr "정보가 성공적으로 저장되었습니다"
 
-#: app/pages/PlayersManage/ManagementTab.tsx:309:27
+#: app/pages/PlayersManage/ManagementTab.tsx:311:27
 msgid "Player is excluded from next seating. Click to include"
 msgstr "작사가 다음 좌석에서 제외되었습니다. 추가하려면 클릭하세요"
 
-#: app/pages/PlayersManage/ManagementTab.tsx:310:27
+#: app/pages/PlayersManage/ManagementTab.tsx:312:27
 msgid "Player is included in next seating. Click to exclude"
 msgstr "작사가 다음 좌석에 추가되었습니다. 제외하려면 클릭하세요"
 
@@ -1868,7 +1932,7 @@ msgstr "텔레그램 ID를 입력해 주십시오"
 msgid "Please enter your code phrase."
 msgstr "코드 문구를 입력해 주세요."
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:118:24
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:123:24
 msgid ""
 "Please include a \"TEST\" word if you make a test tournament. Events that "
 "have \"TEST\" in title do not send any notifications to players."
@@ -1912,7 +1976,7 @@ msgstr ""
 "쯔모 시 각 상대가 본장마다 지불하는 점수입니다. 론 시 방총자가 모든 상대의 합"
 "계 점수를 지불합니다."
 
-#: app/components/MainMenu.tsx:158:27 app/pages/OwnedEvents.tsx:466:37
+#: app/components/MainMenu.tsx:161:27 app/pages/OwnedEvents.tsx:468:37
 msgid "Predefined seating"
 msgstr "사전 정의 좌석"
 
@@ -1932,7 +1996,11 @@ msgstr ""
 msgid "Prescripted wind shuffle"
 msgstr "사전 정의된 바람 배정"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:155:18
+#: app/pages/Messages.tsx:226:27
+msgid "Preview"
+msgstr "미리 보기"
+
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:160:18
 msgid "Primary timezone for event"
 msgstr "이벤트 시간대"
 
@@ -1956,7 +2024,7 @@ msgstr "임의 좌석"
 msgid "Random wind shuffle"
 msgstr "무작위 바람 배정"
 
-#: app/pages/OwnedEvents.tsx:541:26
+#: app/pages/OwnedEvents.tsx:543:26
 msgid "Rating table visible"
 msgstr "순위표 표시"
 
@@ -1964,8 +2032,8 @@ msgstr "순위표 표시"
 msgid "Ready to approve"
 msgstr "승인 준비됨"
 
-#: app/components/MainMenu.tsx:176:24 app/pages/OwnedEvents.tsx:476:42
-#: app/pages/OwnedEvents.tsx:481:36
+#: app/components/MainMenu.tsx:179:24 app/pages/OwnedEvents.tsx:478:42
+#: app/pages/OwnedEvents.tsx:483:36
 msgid "Rebuild scoring"
 msgstr "점수 재설정"
 
@@ -1974,7 +2042,7 @@ msgstr "점수 재설정"
 msgid "Recalculate"
 msgstr "재계산"
 
-#: app/components/MainMenu.tsx:188:24
+#: app/components/MainMenu.tsx:191:24
 msgid "Recalculate achievements"
 msgstr "업적 재계산"
 
@@ -1990,7 +2058,7 @@ msgstr ""
 "이벤트 \"%1\" (ID #%2)의 업적을 재계산하시겠습니까? 재계산이 예약되며 몇 분 "
 "후에 완료됩니다"
 
-#: app/components/MainMenu.tsx:204:24
+#: app/components/MainMenu.tsx:207:24
 msgid "Recalculate players stats"
 msgstr "작사 통계 재계산"
 
@@ -2020,6 +2088,10 @@ msgstr "재계산 예약 실패"
 msgid "Recalculation scheduled"
 msgstr "재계산 예약됨"
 
+#: app/pages/Messages.tsx:260:14
+msgid "Recipients: %1"
+msgstr "수신자: %1"
+
 #: app/pages/GamesControl/SeatingCorrection.tsx:86:14
 msgid ""
 "Recorded outcomes stay attached to the named players. Scores and round "
@@ -2039,7 +2111,7 @@ msgstr "중"
 msgid "Referee note saved"
 msgstr ""
 
-#: app/components/MainMenu.tsx:110:23 app/pages/RefereeNotes.tsx:14:16
+#: app/components/MainMenu.tsx:113:23 app/pages/RefereeNotes.tsx:14:16
 msgid "Referee notes"
 msgstr ""
 
@@ -2050,6 +2122,10 @@ msgstr ""
 #: app/pages/PrivilegesManage/ManagementTab.tsx:250:14
 msgid "Referee privileges include:"
 msgstr "심판 권한은 다음과 같습니다:"
+
+#: app/pages/Messages.tsx:248:14
+msgid "Refresh"
+msgstr "새로 고침"
 
 #: app/pages/GamesControl/index.tsx:464:16
 msgid "Refresh data [%1]"
@@ -2068,7 +2144,7 @@ msgstr "회원가입"
 msgid "Register new account"
 msgstr "신규 회원가입"
 
-#: app/components/MainMenu.tsx:291:19 app/pages/ProfileManageAdmin.tsx:375:21
+#: app/components/MainMenu.tsx:294:19 app/pages/ProfileManageAdmin.tsx:375:21
 msgid "Register player"
 msgstr "작사 등록"
 
@@ -2088,7 +2164,7 @@ msgstr "대국 삭제"
 msgid "Remove my account"
 msgstr "계정 삭제"
 
-#: app/pages/PlayersManage/ManagementTab.tsx:325:28
+#: app/pages/PlayersManage/ManagementTab.tsx:327:28
 msgid "Remove player from event"
 msgstr "이벤트에서 해당 작사 삭제"
 
@@ -2096,8 +2172,8 @@ msgstr "이벤트에서 해당 작사 삭제"
 msgid "Remove referee from event"
 msgstr "이벤트에서 심판 삭제"
 
-#: app/pages/PlayersManage/ManagementTab.tsx:289:37
-#: app/pages/PlayersManage/ManagementTab.tsx:290:32
+#: app/pages/PlayersManage/ManagementTab.tsx:291:37
+#: app/pages/PlayersManage/ManagementTab.tsx:292:32
 msgid "Remove replacement"
 msgstr "교체 작사 삭제"
 
@@ -2109,11 +2185,11 @@ msgstr "대국 기록을 완전히 삭제합니다"
 msgid "Renhou"
 msgstr "인화"
 
-#: app/pages/PlayersManage/ManagementTab.tsx:256:28
+#: app/pages/PlayersManage/ManagementTab.tsx:258:28
 msgid "Replace player with someone else"
 msgstr "다른 작사로 교체하기"
 
-#: app/pages/PlayersManage/ManagementTab.tsx:281:28
+#: app/pages/PlayersManage/ManagementTab.tsx:283:28
 msgid "Replaced by %1"
 msgstr "%1 로 교체됨"
 
@@ -2146,6 +2222,10 @@ msgstr "좌석 초기화"
 #: app/pages/ProfileResetPasswordConfirm.tsx:51:16
 msgid "Reset your password"
 msgstr "비밀번호 재설정"
+
+#: app/pages/Messages.tsx:243:20
+msgid "Retry sending"
+msgstr "다시 보내기"
 
 #: app/helpers/yaku.ts:85:34
 msgid "Riichi"
@@ -2188,7 +2268,7 @@ msgstr "4판30부와 3부60부는 만관으로 취급됨"
 msgid "Round outcomes"
 msgstr "국 결과"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:132:28
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:137:28
 msgid ""
 "Ruleset to be used as a template for the event. Fine tuning is available in "
 "adjacent tabs. Please note that all ruleset settings will be reset when you "
@@ -2197,7 +2277,7 @@ msgstr ""
 "이벤트 규칙의 템플릿으로 사용될 규칙 선택. 세부 규칙은 이후 탭에서 조정 가능"
 "함. 다른 템플릿 선택 시 기존 설정 초기화됨"
 
-#: app/pages/OwnedEventsEdit/TabsList.tsx:88:12
+#: app/pages/OwnedEventsEdit/TabsList.tsx:92:12
 msgid "Ruleset tuning"
 msgstr "상세 규칙 설정"
 
@@ -2225,7 +2305,11 @@ msgstr "삼색동순"
 msgid "Sanshoku doukou"
 msgstr "삼색동각"
 
-#: app/pages/OwnedEventsEdit/index.tsx:415:60
+#: app/pages/EmbeddedNickname.tsx:164:18
+msgid "Save"
+msgstr "저장"
+
+#: app/pages/OwnedEventsEdit/index.tsx:419:60
 #: app/pages/PlayersManage/LocalIdsTab.tsx:115:56
 #: app/pages/PlayersManage/TeamNamesTab.tsx:116:56
 #: app/pages/ProfileManage.tsx:359:60
@@ -2268,7 +2352,7 @@ msgstr "아바타 선택"
 msgid "Select and copy your code phrase."
 msgstr "코드 문구를 선택하여 복사하세요."
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:61:22
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:65:22
 msgid "Select event type"
 msgstr "이벤트 종류 선택"
 
@@ -2285,7 +2369,7 @@ msgstr "간격 선택"
 msgid "Select player"
 msgstr "작사 선택"
 
-#: app/pages/PlayersManage/ManagementTab.tsx:192:16
+#: app/pages/PlayersManage/ManagementTab.tsx:194:16
 msgid "Select replacement player for %1"
 msgstr "%1 의 교체 작사를 고르시오"
 
@@ -2297,10 +2381,30 @@ msgstr "우마 보너스 종류 선택"
 msgid "Selected file is too big. Please select a file not bigger than 256KB"
 msgstr "파일 크기가 너무 큽니다. 256KB 이하의 파일을 선택해 주십시오"
 
+#: app/pages/Messages.tsx:132:12
+msgid ""
+"Send a system notification to all existing Skadi accounts. Players receive "
+"every attached gift together when they claim it."
+msgstr ""
+"기존 Skadi 계정 모두에게 시스템 알림을 보냅니다. 플레이어는 받기 버튼을 눌러 "
+"첨부된 선물을 한꺼번에 받을 수 있습니다."
+
 #: app/pages/ProfileSignup.tsx:205:26
 #, fuzzy
 msgid "Send confirmation email"
 msgstr "이메일 인증 실패"
+
+#: app/pages/Messages.tsx:243:47
+msgid "Send message"
+msgstr "메시지 보내기"
+
+#: app/pages/Messages.tsx:234:18
+msgid "Send to all existing Skadi accounts"
+msgstr "기존 Skadi 계정 모두에게 보내기"
+
+#: app/pages/Messages.tsx:246:29
+msgid "Sent messages"
+msgstr "보낸 메시지"
 
 #: app/pages/OwnedEventsEdit/LocalSettings.tsx:38:16
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:142:16
@@ -2355,7 +2459,7 @@ msgid ""
 "minute deadline are replaced by bots."
 msgstr ""
 
-#: app/components/MainMenu.tsx:101:23 app/pages/OwnedEvents.tsx:427:37
+#: app/components/MainMenu.tsx:104:23 app/pages/OwnedEvents.tsx:429:37
 msgid "Settings"
 msgstr "설정"
 
@@ -2380,15 +2484,15 @@ msgstr "소삼원"
 msgid "Shousuushii"
 msgstr "소사희"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:195:18
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:200:18
 msgid "Show achievements for everyone"
 msgstr "업적 전체 공개"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:177:18
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:182:18
 msgid "Show in ratings global list"
 msgstr "공개 이벤트"
 
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:186:18
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:191:18
 msgid "Show rating table for everyone"
 msgstr "순위표 전체 공개"
 
@@ -2425,23 +2529,27 @@ msgstr ""
 msgid "Shuffle players on the same table randomly"
 msgstr "같은 테이블의 작사에게 바람을 무작위로 배정"
 
-#: app/components/MainMenu.tsx:273:19
+#: app/components/MainMenu.tsx:276:19
 msgid "Sign in"
 msgstr "로그인"
 
-#: app/components/MainMenu.tsx:327:19
+#: app/components/MainMenu.tsx:339:19
 msgid "Sign out"
 msgstr "로그아웃"
 
-#: app/components/MainMenu.tsx:282:19
+#: app/components/MainMenu.tsx:285:19
 msgid "Sign up"
 msgstr "회원가입"
+
+#: app/pages/Messages.tsx:124:23
+msgid "Silver tickets"
+msgstr "은 티켓"
 
 #: app/pages/OwnedEventsEdit/UmaSelect.tsx:45:20
 msgid "Simple rank-based"
 msgstr "단순 순위 기반"
 
-#: app/pages/PlayersManage/ManagementTab.tsx:264:34
+#: app/pages/PlayersManage/ManagementTab.tsx:266:34
 msgid "Smart bot"
 msgstr ""
 
@@ -2470,7 +2578,7 @@ msgstr "남풍"
 msgid "Spectator delay (seconds)"
 msgstr ""
 
-#: app/pages/OwnedEventsEdit/index.tsx:171:15
+#: app/pages/OwnedEventsEdit/index.tsx:172:15
 msgid "Spectator delay must be between 0 and 900 seconds"
 msgstr ""
 
@@ -2500,7 +2608,7 @@ msgstr "타이머 및 대국을 시작하시겠습니까?"
 msgid "Start timer and sessions"
 msgstr "타이머 시작과 대국"
 
-#: app/pages/OwnedEventsEdit/index.tsx:181:15
+#: app/pages/OwnedEventsEdit/index.tsx:182:15
 msgid "Starting points must be a positive multiple of 100"
 msgstr ""
 
@@ -2508,14 +2616,18 @@ msgstr ""
 msgid "Step of arbitrary penalty scores"
 msgstr "임의 벌부 점수 단계"
 
-#: app/components/StopEventModal.tsx:52:12 app/pages/OwnedEvents.tsx:272:14
+#: app/components/StopEventModal.tsx:52:12 app/pages/OwnedEvents.tsx:273:14
 msgid "Stop event"
 msgstr "이벤트 종료"
 
-#: app/components/StopEventModal.tsx:30:10 app/pages/OwnedEvents.tsx:250:12
+#: app/components/StopEventModal.tsx:30:10 app/pages/OwnedEvents.tsx:251:12
 msgid "Stop event \"%1\" (id #%2)? This action can't be undone!"
 msgstr ""
 "이벤트 \"%1\" (id #%2)를 종료하시겠습니까? 이 행동은 돌이킬 수 없습니다!"
+
+#: app/pages/Messages.tsx:143:20
+msgid "Subject"
+msgstr "제목"
 
 #: app/pages/SystemStats.tsx:182:18
 msgid "Subsystem"
@@ -2554,7 +2666,7 @@ msgstr "대회 첫 대국에 스위스 좌석를 사용할 수 없습니다"
 msgid "System ID"
 msgstr "시스템 ID"
 
-#: app/components/MainMenu.tsx:300:19 app/pages/SystemStats.tsx:104:16
+#: app/components/MainMenu.tsx:303:19 app/pages/SystemStats.tsx:104:16
 msgid "System stats"
 msgstr "시스템 통계"
 
@@ -2675,7 +2787,8 @@ msgstr ""
 "다음 대국 스크립트의 인덱스( 1부터 시작함). 대국이 시작될 때마다 인덱스는 자"
 "동으로 증가함"
 
-#: app/pages/ProfileManage.tsx:167:44 app/pages/ProfileManageAdmin.tsx:101:38
+#: app/pages/EmbeddedNickname.tsx:135:13 app/pages/ProfileManage.tsx:167:44
+#: app/pages/ProfileManageAdmin.tsx:101:38
 msgid "This nickname is already taken"
 msgstr "이미 사용 중인 닉네임입니다"
 
@@ -2706,23 +2819,23 @@ msgid ""
 "(see below)."
 msgstr "타이머의 시작 값. 타이머가 종료될 경우 하기의 대국 종료 규칙이 적용됨"
 
-#: app/components/MainMenu.tsx:429:18
+#: app/components/MainMenu.tsx:441:18
 msgid "Toggle color scheme"
 msgstr "다크모드 전환"
 
-#: app/components/MainMenu.tsx:419:18
+#: app/components/MainMenu.tsx:431:18
 msgid "Toggle dimmed colors"
 msgstr "저채도모드 전환"
 
-#: app/pages/OwnedEvents.tsx:526:34
+#: app/pages/OwnedEvents.tsx:528:34
 msgid "Toggle visibility in ratings global list"
 msgstr "전체 이벤트 목록에서 표시 여부 전환"
 
-#: app/pages/OwnedEvents.tsx:545:32
+#: app/pages/OwnedEvents.tsx:547:32
 msgid "Toggle visibility of achievements"
 msgstr "업적 공개 여부 전환"
 
-#: app/pages/OwnedEvents.tsx:535:32
+#: app/pages/OwnedEvents.tsx:537:32
 msgid "Toggle visibility of rating table"
 msgstr "순위표 표시 여부 전환"
 
@@ -2739,12 +2852,12 @@ msgstr "동풍전"
 msgid "Too much noise during the game"
 msgstr "대국 중 과도한 소음"
 
-#: app/pages/OwnedEvents.tsx:348:30
-#: app/pages/OwnedEventsEdit/BasicSettings.tsx:51:40
+#: app/pages/OwnedEvents.tsx:350:30
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:55:40
 msgid "Tournament"
 msgstr "대회"
 
-#: app/pages/OwnedEventsEdit/TabsList.tsx:65:12
+#: app/pages/OwnedEventsEdit/TabsList.tsx:69:12
 msgid "Tournament settings"
 msgstr "대회 설정"
 
@@ -2788,6 +2901,14 @@ msgstr "로그인할 수 없습니다. 로그인 코드를 확인하세요."
 msgid "Unable to register. Use a unique username of up to 12 characters."
 msgstr "가입할 수 없습니다. 최대 12자의 고유한 사용자 이름을 사용하세요."
 
+#: app/pages/EmbeddedNickname.tsx:136:13
+msgid "Unable to update nickname. Please try again."
+msgstr "닉네임을 변경할 수 없습니다. 다시 시도해 주세요."
+
+#: app/pages/Messages.tsx:175:14
+msgid "Underline"
+msgstr "밑줄"
+
 #: app/pages/GamesControl/OnlineSessions.tsx:20:24
 msgid "Unfinished sessions: %1"
 msgstr ""
@@ -2811,6 +2932,12 @@ msgstr "스크립트 업데이트"
 #: app/pages/ProfileNotifications.tsx:183:57
 msgid "Update settings"
 msgstr "설정 업데이트"
+
+#: app/pages/Messages.tsx:181:24
+msgid "Use **bold**, *italic*, __underline__. Put each image on its own line."
+msgstr ""
+"**굵게**, *기울임*, __밑줄__을 사용할 수 있습니다. 이미지는 각각 별도의 줄에 "
+"넣으세요."
 
 #: app/pages/GamesControl/TournamentControls.tsx:157:21
 msgid "Use interval seating for next session"
@@ -2848,11 +2975,11 @@ msgstr "야키토리 규칙 사용"
 msgid "Username"
 msgstr "사용자 이름"
 
-#: app/pages/OwnedEvents.tsx:508:32
+#: app/pages/OwnedEvents.tsx:510:32
 msgid "Visibility"
 msgstr "표시 여부"
 
-#: app/pages/OwnedEvents.tsx:522:36
+#: app/pages/OwnedEvents.tsx:524:36
 msgid "Visibility management"
 msgstr "표시 여부 관리"
 
@@ -2938,7 +3065,7 @@ msgstr "야키토리 벌부"
 msgid "Yaku allowed"
 msgstr "허용 역"
 
-#: app/pages/OwnedEventsEdit/TabsList.tsx:100:12
+#: app/pages/OwnedEventsEdit/TabsList.tsx:104:12
 msgid "Yaku settings"
 msgstr "역 설정"
 
@@ -3138,3 +3265,7 @@ msgstr "역만!"
 #~ msgstr ""
 #~ "천봉 사용자 명 대신 로그인 문자열을 제공하셨습니다. 절대로 다른 사람에게 "
 #~ "로그인 문자열을 알려주면 안 됩니다!"
+
+#: app/pages/EmbeddedNickname.tsx:165:47
+msgid "How do we call you?"
+msgstr "어떻게 불러 드릴까요?"

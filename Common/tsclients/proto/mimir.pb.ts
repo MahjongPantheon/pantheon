@@ -35,6 +35,16 @@ export interface GamingAchievement {
   progress: number;
   target: number;
   unlockedAt?: string | null | undefined;
+  claimedAt?: string | null | undefined;
+}
+
+export interface ClaimGamingAchievementPayload {
+  achievementId: string;
+}
+
+export interface ClaimGamingAchievementResponse {
+  profile: GamingProfile;
+  account: protoFrey.OnlineAccount;
 }
 
 export interface GamingProfile {
@@ -784,6 +794,18 @@ export async function GetGamingProfile(
     config,
   );
   return GamingProfile.decode(response);
+}
+
+export async function ClaimGamingAchievement(
+  claimGamingAchievementPayload: ClaimGamingAchievementPayload,
+  config?: ClientConfiguration,
+): Promise<ClaimGamingAchievementResponse> {
+  const response = await PBrequest(
+    "/common.Mimir/ClaimGamingAchievement",
+    ClaimGamingAchievementPayload.encode(claimGamingAchievementPayload),
+    config,
+  );
+  return ClaimGamingAchievementResponse.decode(response);
 }
 
 export async function RecordGamingSession(
@@ -1843,6 +1865,18 @@ export async function GetGamingProfileJSON(
   return GamingProfileJSON.decode(response);
 }
 
+export async function ClaimGamingAchievementJSON(
+  claimGamingAchievementPayload: ClaimGamingAchievementPayload,
+  config?: ClientConfiguration,
+): Promise<ClaimGamingAchievementResponse> {
+  const response = await JSONrequest(
+    "/common.Mimir/ClaimGamingAchievement",
+    ClaimGamingAchievementPayloadJSON.encode(claimGamingAchievementPayload),
+    config,
+  );
+  return ClaimGamingAchievementResponseJSON.decode(response);
+}
+
 export async function RecordGamingSessionJSON(
   recordOnlineSessionPayload: protoFrey.RecordOnlineSessionPayload,
   config?: ClientConfiguration,
@@ -2843,6 +2877,10 @@ export interface Mimir<Context = unknown> {
     onlineAccountPayload: protoFrey.OnlineAccountPayload,
     context: Context,
   ) => Promise<GamingProfile> | GamingProfile;
+  ClaimGamingAchievement: (
+    claimGamingAchievementPayload: ClaimGamingAchievementPayload,
+    context: Context,
+  ) => Promise<ClaimGamingAchievementResponse> | ClaimGamingAchievementResponse;
   RecordGamingSession: (
     recordOnlineSessionPayload: protoFrey.RecordOnlineSessionPayload,
     context: Context,
@@ -3353,6 +3391,18 @@ export function createMimir<Context>(service: Mimir<Context>) {
           json: protoFrey.OnlineAccountPayloadJSON,
         },
         output: { protobuf: GamingProfile, json: GamingProfileJSON },
+      },
+      ClaimGamingAchievement: {
+        name: "ClaimGamingAchievement",
+        handler: service.ClaimGamingAchievement,
+        input: {
+          protobuf: ClaimGamingAchievementPayload,
+          json: ClaimGamingAchievementPayloadJSON,
+        },
+        output: {
+          protobuf: ClaimGamingAchievementResponse,
+          json: ClaimGamingAchievementResponseJSON,
+        },
       },
       RecordGamingSession: {
         name: "RecordGamingSession",
@@ -4403,6 +4453,7 @@ export const GamingAchievement = {
       progress: 0,
       target: 0,
       unlockedAt: undefined,
+      claimedAt: undefined,
       ...msg,
     };
   },
@@ -4431,6 +4482,9 @@ export const GamingAchievement = {
     }
     if (msg.unlockedAt != undefined) {
       writer.writeString(6, msg.unlockedAt);
+    }
+    if (msg.claimedAt != undefined) {
+      writer.writeString(7, msg.claimedAt);
     }
     return writer;
   },
@@ -4467,6 +4521,166 @@ export const GamingAchievement = {
         }
         case 6: {
           msg.unlockedAt = reader.readString();
+          break;
+        }
+        case 7: {
+          msg.claimedAt = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const ClaimGamingAchievementPayload = {
+  /**
+   * Serializes ClaimGamingAchievementPayload to protobuf.
+   */
+  encode: function (
+    msg: PartialDeep<ClaimGamingAchievementPayload>,
+  ): Uint8Array {
+    return ClaimGamingAchievementPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes ClaimGamingAchievementPayload from protobuf.
+   */
+  decode: function (bytes: ByteSource): ClaimGamingAchievementPayload {
+    return ClaimGamingAchievementPayload._readMessage(
+      ClaimGamingAchievementPayload.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes ClaimGamingAchievementPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<ClaimGamingAchievementPayload>,
+  ): ClaimGamingAchievementPayload {
+    return {
+      achievementId: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<ClaimGamingAchievementPayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.achievementId) {
+      writer.writeString(1, msg.achievementId);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: ClaimGamingAchievementPayload,
+    reader: protoscript.BinaryReader,
+  ): ClaimGamingAchievementPayload {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.achievementId = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const ClaimGamingAchievementResponse = {
+  /**
+   * Serializes ClaimGamingAchievementResponse to protobuf.
+   */
+  encode: function (
+    msg: PartialDeep<ClaimGamingAchievementResponse>,
+  ): Uint8Array {
+    return ClaimGamingAchievementResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes ClaimGamingAchievementResponse from protobuf.
+   */
+  decode: function (bytes: ByteSource): ClaimGamingAchievementResponse {
+    return ClaimGamingAchievementResponse._readMessage(
+      ClaimGamingAchievementResponse.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes ClaimGamingAchievementResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<ClaimGamingAchievementResponse>,
+  ): ClaimGamingAchievementResponse {
+    return {
+      profile: GamingProfile.initialize(),
+      account: protoFrey.OnlineAccount.initialize(),
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<ClaimGamingAchievementResponse>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.profile) {
+      writer.writeMessage(1, msg.profile, GamingProfile._writeMessage);
+    }
+    if (msg.account) {
+      writer.writeMessage(
+        2,
+        msg.account,
+        protoFrey.OnlineAccount._writeMessage,
+      );
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: ClaimGamingAchievementResponse,
+    reader: protoscript.BinaryReader,
+  ): ClaimGamingAchievementResponse {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          reader.readMessage(msg.profile, GamingProfile._readMessage);
+          break;
+        }
+        case 2: {
+          reader.readMessage(msg.account, protoFrey.OnlineAccount._readMessage);
           break;
         }
         default: {
@@ -13277,6 +13491,7 @@ export const GamingAchievementJSON = {
       progress: 0,
       target: 0,
       unlockedAt: undefined,
+      claimedAt: undefined,
       ...msg,
     };
   },
@@ -13305,6 +13520,9 @@ export const GamingAchievementJSON = {
     }
     if (msg.unlockedAt != undefined) {
       json["unlockedAt"] = msg.unlockedAt;
+    }
+    if (msg.claimedAt != undefined) {
+      json["claimedAt"] = msg.claimedAt;
     }
     return json;
   },
@@ -13339,6 +13557,142 @@ export const GamingAchievementJSON = {
     const _unlockedAt_ = json["unlockedAt"] ?? json["unlocked_at"];
     if (_unlockedAt_) {
       msg.unlockedAt = _unlockedAt_;
+    }
+    const _claimedAt_ = json["claimedAt"] ?? json["claimed_at"];
+    if (_claimedAt_) {
+      msg.claimedAt = _claimedAt_;
+    }
+    return msg;
+  },
+};
+
+export const ClaimGamingAchievementPayloadJSON = {
+  /**
+   * Serializes ClaimGamingAchievementPayload to JSON.
+   */
+  encode: function (msg: PartialDeep<ClaimGamingAchievementPayload>): string {
+    return JSON.stringify(ClaimGamingAchievementPayloadJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes ClaimGamingAchievementPayload from JSON.
+   */
+  decode: function (json: string): ClaimGamingAchievementPayload {
+    return ClaimGamingAchievementPayloadJSON._readMessage(
+      ClaimGamingAchievementPayloadJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes ClaimGamingAchievementPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<ClaimGamingAchievementPayload>,
+  ): ClaimGamingAchievementPayload {
+    return {
+      achievementId: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<ClaimGamingAchievementPayload>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.achievementId) {
+      json["achievementId"] = msg.achievementId;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: ClaimGamingAchievementPayload,
+    json: any,
+  ): ClaimGamingAchievementPayload {
+    const _achievementId_ = json["achievementId"] ?? json["achievement_id"];
+    if (_achievementId_) {
+      msg.achievementId = _achievementId_;
+    }
+    return msg;
+  },
+};
+
+export const ClaimGamingAchievementResponseJSON = {
+  /**
+   * Serializes ClaimGamingAchievementResponse to JSON.
+   */
+  encode: function (msg: PartialDeep<ClaimGamingAchievementResponse>): string {
+    return JSON.stringify(
+      ClaimGamingAchievementResponseJSON._writeMessage(msg),
+    );
+  },
+
+  /**
+   * Deserializes ClaimGamingAchievementResponse from JSON.
+   */
+  decode: function (json: string): ClaimGamingAchievementResponse {
+    return ClaimGamingAchievementResponseJSON._readMessage(
+      ClaimGamingAchievementResponseJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes ClaimGamingAchievementResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<ClaimGamingAchievementResponse>,
+  ): ClaimGamingAchievementResponse {
+    return {
+      profile: GamingProfileJSON.initialize(),
+      account: protoFrey.OnlineAccountJSON.initialize(),
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<ClaimGamingAchievementResponse>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.profile) {
+      const _profile_ = GamingProfileJSON._writeMessage(msg.profile);
+      if (Object.keys(_profile_).length > 0) {
+        json["profile"] = _profile_;
+      }
+    }
+    if (msg.account) {
+      const _account_ = protoFrey.OnlineAccountJSON._writeMessage(msg.account);
+      if (Object.keys(_account_).length > 0) {
+        json["account"] = _account_;
+      }
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: ClaimGamingAchievementResponse,
+    json: any,
+  ): ClaimGamingAchievementResponse {
+    const _profile_ = json["profile"];
+    if (_profile_) {
+      GamingProfileJSON._readMessage(msg.profile, _profile_);
+    }
+    const _account_ = json["account"];
+    if (_account_) {
+      protoFrey.OnlineAccountJSON._readMessage(msg.account, _account_);
     }
     return msg;
   },

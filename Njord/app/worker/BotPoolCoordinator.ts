@@ -1,0 +1,158 @@
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+import { v4 } from 'uuid';
+import type { IRedisClient } from '../util/RedisClient';
+import {
+  lobbyEventsEgress,
+  matchmakingData,
+  matchmakingLock,
+  playerInGame,
+  playerInLobby,
+} from '../util/redisSchema';
+import {
+  poolBotLease,
+  poolLeaseSeconds,
+  poolWaitDeadlines,
+  poolWaitMs,
+  poolBotForMatch,
+  type BotPoolConfig,
+  type PoolBot,
+} from '../players/botPool';
+
+/** Bots never enter the human queue. Select vacancies while holding the same lobby lock. */
+export class BotPoolCoordinator {
+  constructor(
+    private readonly redis: IRedisClient,
+    private readonly config: BotPoolConfig,
+    private readonly startMatch: (id: string, players: number[], bots: PoolBot[]) => Promise<void>,
+    private readonly random = Math.random
+  ) {}
+
+  queued(id: number) {
+    return this.redis.hSetNX(poolWaitDeadlines, String(id), Date.now() + poolWaitMs(this.random));
+  }
+  removed(id: number) {
+    return this.redis.hDel(poolWaitDeadlines, String(id));
+  }
+
+  async tick() {
+    if (!this.config.enabled || !this.config.bots.length) return;
+    const lock = matchmakingLock(0);
+    const count = await this.redis.incr(lock);
+    if (count !== 1) {
+      await this.redis.decr(lock);
+      return;
+    }
+    let claim: { id: string; humans: number[]; bots: PoolBot[] } | undefined;
+    try {
+      const queue = await this.redis.get<number[]>(matchmakingData(0), []);
+      // Four waiting people are always handled by normal matchmaking, never replaced by bots.
+      if (!queue.length || queue.length >= 4) return;
+      const humans: number[] = [];
+      for (const id of queue) {
+        const lobby = await this.redis.hGet<number | undefined>(playerInLobby(), String(id));
+        if (lobby === 0 && !(await this.redis.get(playerInGame(id), ''))) humans.push(id);
+        else await this.removed(id);
+      }
+      if (humans.length !== queue.length) await this.redis.set(matchmakingData(0), humans);
+      if (!humans.length) return;
+      const deadlines = await this.redis.hGetAll<number>(poolWaitDeadlines);
+      for (const id of humans) if (deadlines[id] === undefined) await this.queued(id);
+      if (!humans.some((id) => deadlines[id] !== undefined && deadlines[id] <= Date.now())) return;
+      // Requests record intent before taking the queue lock. Let those humans finish
+      // joining rather than claim their seats while they are waiting for this lock.
+      for (const id of Object.keys(deadlines).map(Number)) {
+        if (humans.includes(id)) continue;
+        if (
+          (await this.redis.hGet<number | undefined>(playerInLobby(), String(id))) === 0 &&
+          !(await this.redis.get(playerInGame(id), ''))
+        )
+          return;
+      }
+      const available: PoolBot[] = [];
+      for (const bot of this.config.bots)
+        if (!(await this.redis.get(poolBotLease(bot.id), ''))) available.push(bot);
+      if (available.length < 4 - humans.length) return;
+      for (let i = available.length - 1; i > 0; i--) {
+        const index = Math.floor(this.random() * (i + 1));
+        [available[i], available[index]] = [available[index], available[i]];
+      }
+      const bots = available
+        .slice(0, 4 - humans.length)
+        .map((bot) => poolBotForMatch(bot, this.random));
+      const id = v4();
+      const acquired: PoolBot[] = [];
+      try {
+        for (const bot of bots) {
+          if (!(await this.redis.setNX(poolBotLease(bot.id), id))) {
+            for (const owned of acquired) await this.redis.remove(poolBotLease(owned.id));
+            return;
+          }
+          acquired.push(bot);
+          await this.redis.expire(poolBotLease(bot.id), poolLeaseSeconds);
+        }
+        claim = { id, humans, bots };
+        for (const human of humans) await this.redis.set(playerInGame(human), id);
+        await this.redis.set(matchmakingData(0), []);
+      } catch (error) {
+        for (const owned of acquired) await this.redis.remove(poolBotLease(owned.id));
+        for (const human of humans)
+          if ((await this.redis.get(playerInGame(human), '')) === id)
+            await this.redis.remove(playerInGame(human));
+        throw error;
+      }
+    } finally {
+      await this.redis.decr(lock);
+    }
+    if (!claim) return;
+    // Profile loading and game creation happen after committing the seat claim and releasing the lock.
+    try {
+      await this.startMatch(
+        claim.id,
+        [...claim.humans, ...claim.bots.map((bot) => bot.id)],
+        claim.bots
+      );
+    } catch (error) {
+      for (const bot of claim.bots)
+        if ((await this.redis.get(poolBotLease(bot.id), '')) === claim.id)
+          await this.redis.remove(poolBotLease(bot.id));
+      for (const human of claim.humans) {
+        if ((await this.redis.get(playerInGame(human), '')) === claim.id)
+          await this.redis.remove(playerInGame(human));
+        await this.redis.publish(lobbyEventsEgress(), {
+          type: 'egress_matchmakingFailed',
+          playerId: human,
+        });
+      }
+      throw error;
+    } finally {
+      for (const human of claim.humans) await this.removed(human);
+    }
+  }
+
+  start() {
+    const timer = setInterval(
+      () => void this.tick().catch((error) => console.error('Bot pool matchmaking failed', error)),
+      500
+    );
+    timer.unref?.();
+    return async () => {
+      clearInterval(timer);
+    };
+  }
+}

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="pavilion" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop stop-color="#42DBFF"/>
+      <stop offset=".48" stop-color="#3079EE"/>
+      <stop offset="1" stop-color="#532ABC"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="0%" y1="15%" x2="50%" y2="100%">
+      <stop stop-color="#E8FFFF"/>
+      <stop offset=".45" stop-color="#53ECFF"/>
+      <stop offset="1" stop-color="#5988FF"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="20%" y2="100%">
+      <stop stop-color="white"/>
+      <stop offset=".6" stop-color="#9AF4FF"/>
+      <stop offset="1" stop-color="#A59AFF"/>
+    </linearGradient>
+    <path id="cut" d="M4 35 21 14 46 8 75 13 92 35 48 89Z"/>
+  </defs>
+  <g transform="rotate(-11 48 48)" stroke-linejoin="round">
+    <use href="#cut" fill="url(#pavilion)" stroke="#343477" stroke-width="5"/>
+    <path d="M4 35 28 42 48 89Z" fill="#4AB4FF"/>
+    <path d="M4 35 21 43 48 89Z" fill="#AAFFFF"/>
+    <path d="M28 42 65 44 48 89Z" fill="url(#heart)"/>
+    <path d="M28 42 48 89 41 61Z" fill="#8297FF"/>
+    <path d="M65 44 92 35 48 89Z" fill="#585EE1"/>
+    <path d="M65 44 80 39 48 89Z" fill="#75BFFF"/>
+    <path d="M65 44 48 89 67 57Z" fill="#493DC2"/>
+    <path d="M4 35 21 14 46 8 75 13 92 35 65 44 28 42Z" fill="#8AEBFF"/>
+    <path d="M4 35 21 14 24 22Z" fill="#9AEEFF"/>
+    <path d="M4 35 24 22 28 42Z" fill="#32B8F4"/>
+    <path d="M21 14 46 8 75 13 56 15 36 15 24 22Z" fill="#E4FFFF"/>
+    <path d="M24 22 36 15 56 15 74 22 60 29 37 28Z" fill="url(#heart)"/>
+    <path d="M24 22 36 15H52L37 28Z" fill="#E9FFFF" opacity=".5"/>
+    <path d="M24 22 37 28 28 42Z" fill="#599DEA"/>
+    <path d="M28 42 37 28 60 29Z" fill="#B4FFFF"/>
+    <path d="M28 42 60 29 65 44Z" fill="#41CBFF"/>
+    <path d="M56 15 75 13 74 22Z" fill="#65C0FE"/>
+    <path d="M75 13 92 35 74 22Z" fill="#C5FFFF"/>
+    <path d="M60 29 74 22 65 44Z" fill="#6593FA"/>
+    <path d="M65 44 74 22 92 35Z" fill="#3877E1"/>
+    <path d="M4 35 28 42 65 44 92 35M24 22 37 28 60 29 74 22" fill="none" stroke="#E4FFFF" stroke-width="1.6"/>
+    <use href="#cut" fill="none" stroke="url(#rim)" stroke-width="3"/>
+  </g>
+  <path d="M20 11Q21 26 34 27Q21 28 20 43Q19 28 6 27Q19 26 20 11" fill="white"/>
+</svg>

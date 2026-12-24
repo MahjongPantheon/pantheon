@@ -1,10 +1,35 @@
-import { defaultShopItems } from '../../../Common/shop';
+/*
+ * This file is part of Pantheon.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+import { randomUUID } from 'node:crypto';
+import { backgroundCharacters, backgroundIds, defaultShopItems } from '../../../Common/shop';
 import type { Context } from '../context';
 import { createDbConstructor } from '../database/db';
 import { RedisClientMock } from '../helpers/cache/RedisClient';
 import { ActionNotAllowedError, DataMalformedError } from '../helpers/errors';
 import { createUser, makeFreyClient, makeUniqueEmail } from '../tests/helpers';
 import { getOnlineAccount } from './onlineCoins';
+import {
+  acknowledgeOnlineChallenge,
+  declineOnlineChallenge,
+  finishOnlineChallenge,
+  startOnlineChallenge,
+} from './onlineChallenges';
+import { onlineCharacters } from './onlineCharacterCatalog';
 import {
   getOnlineCharacters,
   updateOnlineOutfit,
@@ -30,23 +55,71 @@ describe('Persistent gem shop', () => {
       .set({ gems })
       .where('person_id', '=', credentials.personId)
       .execute();
+  const backgrounds = async () =>
+    (await getOnlineShop(context())).items
+      .filter((item) => item.kind === 'background')
+      .map((item) => item.id);
+  async function offerChallenge(characterId: string) {
+    const claim = {
+      challengeId: randomUUID(),
+      personId: credentials.personId,
+      matchId: randomUUID(),
+    };
+    await db
+      .insertInto('online_character_challenge')
+      .values({
+        id: claim.challengeId,
+        person_id: credentials.personId,
+        character_id: characterId,
+      })
+      .execute();
+    return claim;
+  }
+  async function winChallenge(characterId: string) {
+    const claim = await offerChallenge(characterId);
+    await startOnlineChallenge({ ...context(), isInternalQuery: true }, claim);
+    await finishOnlineChallenge(
+      { ...context(), isInternalQuery: true },
+      { ...claim, playerScore: 30000, targetScore: 25000, forfeited: false }
+    );
+    await acknowledgeOnlineChallenge(context(), claim);
+  }
   beforeAll(async () => {
     credentials = await createUser(makeFreyClient(), makeUniqueEmail());
   });
   beforeEach(async () => {
     await db.deleteFrom('online_rating').where('person_id', '=', credentials.personId).execute();
+    await db
+      .deleteFrom('online_character_challenge')
+      .where('person_id', '=', credentials.personId)
+      .execute();
     await getOnlineAccount(context());
+    await db
+      .updateTable('online_rating')
+      .set({ coins: 3000, welcome_completed: true })
+      .where('person_id', '=', credentials.personId)
+      .execute();
   });
   afterAll(async () => {
     await db.deleteFrom('person').where('id', '=', credentials.personId).execute();
     await db.destroy();
   });
 
-  it('offers every custom item for five gems and grants the three free defaults', async () => {
+  it('offers the eight initial backgrounds for five gems and grants the three free defaults', async () => {
     const shop = await getOnlineShop(context());
     expect(shop.ownedItemIds).toEqual(defaultShopItems);
     expect(shop.selectedItemIds).toEqual(shop.ownedItemIds);
-    expect(shop.items.filter((item) => item.price === 5)).toHaveLength(73);
+    expect(await backgrounds()).toEqual([
+      'background:breakfast-at-the-glaziers',
+      'background:knees-above-the-sill',
+      'background:no-seat-like-the-front',
+      'background:rain-after-the-last-curtain',
+      'background:sunday-by-the-inland-sea',
+      'background:the-last-pear',
+      'background:the-moon-delivery',
+      'background:the-steps-before-breakfast',
+    ]);
+    expect(shop.items.filter((item) => item.price === 5)).toHaveLength(21);
     expect(
       shop.items
         .filter((item) => item.price === 0)
@@ -55,10 +128,133 @@ describe('Persistent gem shop', () => {
     ).toEqual([...shop.ownedItemIds].sort());
     expect(shop.gems).toBe(0);
     expect(shop.magicToolOffers).toEqual([
-      { id: 'silverTicket', price: 5000 },
-      { id: 'goldTicket', price: 7500 },
+      { id: 'silverTicket', price: 12000 },
+      { id: 'goldTicket', price: 18000 },
       { id: 'crystal', price: 3000 },
     ]);
+  });
+
+  it('assigns every background a nonempty cast of collectible characters', () => {
+    expect(Object.keys(backgroundCharacters)).toEqual([...backgroundIds]);
+    const characters = new Set(onlineCharacters.map((character) => character.id));
+    for (const cast of Object.values(backgroundCharacters)) {
+      expect(cast.length).toBeGreaterThan(0);
+      expect(new Set(cast).size).toBe(cast.length);
+      expect(cast.every((id) => characters.has(id))).toBe(true);
+    }
+  });
+
+  it.each(['female4', 'female6'])(
+    'reveals a shared background after winning against %s, including after acknowledgement and reload',
+    async (characterId) => {
+      const id = 'background:above-the-cloudline';
+      const claim = await offerChallenge(characterId);
+      expect(await backgrounds()).not.toContain(id);
+      await startOnlineChallenge({ ...context(), isInternalQuery: true }, claim);
+      expect(await backgrounds()).not.toContain(id);
+      await finishOnlineChallenge(
+        { ...context(), isInternalQuery: true },
+        { ...claim, playerScore: 30000, targetScore: 25000, forfeited: false }
+      );
+      expect(await backgrounds()).toContain(id);
+      expect(await backgrounds()).not.toContain('background:moths-at-the-window');
+      await acknowledgeOnlineChallenge(context(), claim);
+      const fresh = createDbConstructor(true)();
+      try {
+        const shop = await getOnlineShop({ ...context(), db: fresh });
+        expect(shop.items).toContainEqual({ id, kind: 'background', price: 5 });
+        expect(shop.ownedItemIds).not.toContain(id);
+      } finally {
+        await fresh.destroy();
+      }
+      await balance(5);
+      expect((await buyOnlineShopItem(context(), { itemId: id })).gems).toBe(0);
+      expect(
+        (await selectOnlineShopItems(context(), { kind: 'background', itemIds: [id] }))
+          .selectedItemIds
+      ).toContain(id);
+    }
+  );
+
+  it.each([
+    ['decline', 0, 0, false],
+    ['loss', 20000, 25000, false],
+    ['tie', 25000, 25000, false],
+    ['forfeit', 30000, 25000, true],
+  ] as const)(
+    'keeps backgrounds hidden after a challenge %s',
+    async (outcome, playerScore, targetScore, forfeited) => {
+      const claim = await offerChallenge('female4');
+      if (outcome === 'decline') await declineOnlineChallenge(context(), claim);
+      else {
+        await startOnlineChallenge({ ...context(), isInternalQuery: true }, claim);
+        await finishOnlineChallenge(
+          { ...context(), isInternalQuery: true },
+          { ...claim, playerScore, targetScore, forfeited }
+        );
+      }
+      await acknowledgeOnlineChallenge(context(), claim);
+      expect(await backgrounds()).not.toContain('background:above-the-cloudline');
+    }
+  );
+
+  it('does not mistake existing character ownership for a challenge win', async () => {
+    await db
+      .updateTable('online_rating')
+      .set({ owned_characters: onlineCharacters.map((character) => character.id) })
+      .where('person_id', '=', credentials.personId)
+      .execute();
+    expect(await backgrounds()).toHaveLength(8);
+  });
+
+  it('rejects direct purchases of hidden backgrounds without spending gems', async () => {
+    await balance(10);
+    await expect(
+      buyOnlineShopItem(context(), { itemId: 'background:above-the-cloudline' })
+    ).rejects.toBeInstanceOf(ActionNotAllowedError);
+    const shop = await getOnlineShop(context());
+    expect(shop.gems).toBe(10);
+    expect(shop.ownedItemIds).toEqual(defaultShopItems);
+    const bought = await buyOnlineShopItem(context(), {
+      itemId: 'background:breakfast-at-the-glaziers',
+    });
+    expect(bought.gems).toBe(5);
+    expect(bought.items.some((item) => item.id === 'background:above-the-cloudline')).toBe(false);
+  });
+
+  it('keeps previously purchased backgrounds visible, selectable and safe to buy again', async () => {
+    const id = 'background:above-the-cloudline';
+    await db
+      .updateTable('online_rating')
+      .set({ owned_shop_items: [id], selected_shop_items: [...defaultShopItems, id] })
+      .where('person_id', '=', credentials.personId)
+      .execute();
+    expect(await backgrounds()).toContain(id);
+    expect((await buyOnlineShopItem(context(), { itemId: id })).gems).toBe(0);
+    await selectOnlineShopItems(context(), { kind: 'background', itemIds: [] });
+    expect(
+      (await selectOnlineShopItems(context(), { kind: 'background', itemIds: [id] }))
+        .selectedItemIds
+    ).toContain(id);
+  });
+
+  it('scopes challenge unlocks to their owner', async () => {
+    const other = await createUser(makeFreyClient(), makeUniqueEmail());
+    try {
+      await db
+        .insertInto('online_character_challenge')
+        .values({
+          id: randomUUID(),
+          person_id: other.personId,
+          character_id: 'female4',
+          status: 'WON',
+          acknowledged: true,
+        })
+        .execute();
+      expect(await backgrounds()).not.toContain('background:above-the-cloudline');
+    } finally {
+      await db.deleteFrom('person').where('id', '=', other.personId).execute();
+    }
   });
 
   it('uses cedar for legacy accounts, requires ownership and charges a tile back only once', async () => {
@@ -93,14 +289,14 @@ describe('Persistent gem shop', () => {
   it('buys both ticket types and a crystal with coins, without spending existing gems', async () => {
     await db
       .updateTable('online_rating')
-      .set({ coins: 15500, gems: 7 })
+      .set({ coins: 33000, gems: 7 })
       .where('person_id', '=', credentials.personId)
       .execute();
     const silver = await buyOnlineMagicTool(context(), {
       itemId: 'silverTicket',
       requestId: 'magic-silver-purchase',
     });
-    expect(silver.account).toMatchObject({ coins: 10500, silverTickets: 1, goldTickets: 0 });
+    expect(silver.account).toMatchObject({ coins: 21000, silverTickets: 1, goldTickets: 0 });
     const gold = await buyOnlineMagicTool(context(), {
       itemId: 'goldTicket',
       requestId: 'magic-gold-purchase',
@@ -133,7 +329,7 @@ describe('Persistent gem shop', () => {
   it('serializes competing coin purchases and rejects reuse of a receipt for a different product', async () => {
     await db
       .updateTable('online_rating')
-      .set({ coins: 5000 })
+      .set({ coins: 12000 })
       .where('person_id', '=', credentials.personId)
       .execute();
     const results = await Promise.allSettled([
@@ -146,7 +342,7 @@ describe('Persistent gem shop', () => {
     expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1);
     const account = await getOnlineAccount(context());
     const characters = await getOnlineCharacters(context());
-    expect(account.coins + account.silverTickets * 5000 + characters.gems * 3000).toBe(5000);
+    expect(account.coins + account.silverTickets * 12000 + characters.gems * 3000).toBe(12000);
     const winner = account.silverTickets
       ? 'competing-silver-purchase'
       : 'competing-crystal-purchase';
@@ -238,6 +434,8 @@ describe('Persistent gem shop', () => {
   });
 
   it('persists single stick/surface/back choices and multiple background choices independently', async () => {
+    await winChallenge('female4');
+    await winChallenge('female9');
     await balance(25);
     const ids = [
       'stick:fish',
