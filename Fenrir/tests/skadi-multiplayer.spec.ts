@@ -352,14 +352,17 @@ test('sticker picker sends to all players and shows a timed reaction beside the 
       await expect
         .poll(async () => (await status(other)).state.stickers?.[0]?.player)
         .toBe(game.players[0]);
+    const stickers = () => page.evaluate(() => window.__skadiMultiplayer.stickers());
+    let visible: Awaited<ReturnType<typeof stickers>> = [];
     await expect
-      .poll(async () =>
-        page.evaluate(
-          () => window.__skadiMultiplayer.stickers().filter((sticker) => sticker.alpha === 1).length
-        )
-      )
+      .poll(async () => {
+        visible = await stickers();
+        return visible.filter((sticker) => sticker.alpha === 1).length;
+      })
       .toBe(1);
-    const [shown] = await page.evaluate(() => window.__skadiMultiplayer.stickers());
+    // Keep the frame that satisfied the visibility assertion: the reaction can
+    // expire between separate browser evaluations on a busy four-player table.
+    const [shown] = visible;
     expect(shown.name).toBe('player-sticker-' + game.players[0]);
     expect(shown.left).toBeGreaterThan(150);
     expect(shown.left).toBeLessThan(350);
