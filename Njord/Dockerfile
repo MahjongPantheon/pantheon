@@ -17,6 +17,10 @@ ARG CONTAINER_ARCH=amd64
 ARG BASE_TAG=latest
 FROM ghcr.io/mahjongpantheon/pantheon-container-base-v4-${CONTAINER_ARCH}:${BASE_TAG} AS development
 
+# WebSocket native extensions compile on architectures without matching prebuilds.
+# Keep the toolchain for dependency installation into runtime volumes as well.
+RUN apk add --no-cache python3 build-base
+
 # copy entry point
 COPY --chmod=755 Njord/entrypoint.sh /entrypoint.sh
 # copy supervisor config

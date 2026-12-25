@@ -413,6 +413,12 @@ image builds use the same published packages. No neighboring checkout, extra
 BuildKit context or Rust toolchain is needed inside Njord. Install dependencies
 through `./run task Njord deps` from the repository root.
 
+Njord's development and production images include Python and the C/C++ build
+toolchain for `bufferutil` and `utf-8-validate`. These WebSocket extensions fall
+back to `node-gyp` when their packages have no compatible native binary, including
+on Alpine ARM64. The tools also remain available when production startup installs
+dependencies into its runtime volume.
+
 The bot tests execute the real WASM package, including a complete seeded session,
 per-player context isolation/reset, competing calls and preservation of the basic policy.
 
