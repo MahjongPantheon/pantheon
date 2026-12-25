@@ -163,9 +163,11 @@ impl Stickers {
       };
       let scale = 0.25 + 0.75 * movement;
       let [anchor_x, anchor_y] = crate::player_art::origin(ui, side);
-      let size = 160. * scale;
-      let x = anchor_x + [160., -160., -90., 160.][side] * movement - size / 2.;
-      let y = anchor_y + [-50., 20., 160., 20.][side] * movement - size / 2.;
+      // Keep the entire reaction over its owner's avatar, outside the rivers.
+      // Grow/fade the cached layer without sliding it through the playing area.
+      let size = 112. * scale;
+      let x = anchor_x - size / 2.;
+      let y = anchor_y - size / 2.;
       let rect = [left + x * zoom, top + y * zoom, size * zoom, size * zoom];
       if ui.inspect {
         ui.controls.borrow_mut().push(json!({
@@ -173,11 +175,11 @@ impl Stickers {
           "text":"","rect":rect,"alpha":alpha,"enabled":false,"groups":["group:Game HUD"],
           "source":source.src(),"asset":path,"naturalWidth":source.natural_width(),
           "naturalHeight":source.natural_height(),"crop":[image["x"],image["y"],256,256],
-          "metadata":{"shadowBlur":16. * scale},"stickerLayer":true,
+          "metadata":{"shadowBlur":11.2 * scale},"stickerLayer":true,
         }));
       }
       let (_, texture, _) = entry.prepared.as_ref().unwrap();
-      let padding = 32. * scale * zoom;
+      let padding = 22.4 * scale * zoom;
       quads.push(Quad {
         texture: texture.clone(),
         rect: [

@@ -114,6 +114,13 @@ test('stickers ease in and out independently using cached GPU artwork', async ({
   await page.clock.runFor(128);
   const [held] = await stickers();
   expect(held.alpha).toBe(1);
+  const avatar = await page
+    .locator('.applicationCanvas')
+    .evaluate((canvas: any) => canvas.skadiControls().find((c: any) => c.name === 'hud-avatar-0'));
+  // Reactions grow within the avatar footprint instead of flying over the river.
+  expect(held.bounds.width).toBeLessThanOrEqual(avatar.bounds.width + 1);
+  expect(held.bounds.x).toBeCloseTo(avatar.bounds.x, 0);
+  expect(held.bounds.y).toBeCloseTo(avatar.bounds.y, 0);
   expect(held.bounds.width).toBeGreaterThan(entering.bounds.width);
   const uploads = await page.evaluate(() => (window as any).__hudUploads);
   await page.clock.runFor(800);
