@@ -6,6 +6,7 @@
 import { test } from './utils/addon-test';
 import { expect } from '@playwright/test';
 import { canvasUi } from './utils/skadi-canvas';
+import { clickHud } from './utils/skadi-hud';
 
 test('SK-08: furiten belongs to the active table, not round or session results', async ({
   page,
@@ -29,6 +30,43 @@ test('SK-08: furiten belongs to the active table, not round or session results',
   await page.reload();
   await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
   await expect.poll(() => visible('hud-furiten')).toBe(true);
+});
+
+test('SK-03: automatic meld passing hides only the call countdown, retaining turn and ron clocks', async ({
+  page,
+}) => {
+  await page.goto(
+    new URL('/screen-preview?embedded=1&screen=game-table', process.env.SKADI_URL).href
+  );
+  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true', {
+    timeout: 30_000,
+  });
+  await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+  await clickHud(page, 'Automatic pass of melds');
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now() + 1000));
+  const timer = () =>
+    canvasUi(page)
+      .all()
+      .then((items) => items.some((item) => item.name === 'decision-timer' && item.visible));
+  await page.evaluate(() => window.__skadiSceneTest.previewTiming('decision'));
+  await page.clock.runFor(250);
+  expect(await timer()).toBe(true);
+  await page.evaluate(() => {
+    window.__skadiSceneTest.previewTiming('decision');
+    window.__skadiSceneTest.offerMelds(false);
+  });
+  await page.clock.runFor(900);
+  expect(await timer()).toBe(false);
+  await page.evaluate(() => {
+    window.__skadiSceneTest.previewTiming('decision');
+    window.__skadiSceneTest.offerMelds(true);
+  });
+  await page.clock.runFor(1600);
+  expect(await timer()).toBe(true);
+  expect(await canvasUi(page).getByRole('button', { name: 'Ron', exact: true }).isVisible()).toBe(
+    true
+  );
 });
 
 test('SK-01: settled coins and rating remain visible at tables with filler bots', async ({

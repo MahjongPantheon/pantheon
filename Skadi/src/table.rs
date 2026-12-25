@@ -509,7 +509,12 @@ impl Ui {
       self.c.restore();
     }
     let clock = &self.v.clock;
+    let passing_melds = s["clock"]["kind"] == "decision"
+      && s["automation"]["passMelds"].yes()
+      && !s["currentRound"]["canDiscard"].yes()
+      && !s["currentRound"]["actions"]["canDoRon"].yes();
     if clock.is_object()
+      && !passing_melds
       && s["currentGame"]["roundConfirmationScreen"].is_null()
       && s["currentGame"]["sessionResult"].is_null()
     {
