@@ -1208,6 +1208,7 @@ impl Ui {
       "dialog",
       [250., 240., 780., 280.],
     );
+    self.groups.push("challenge-forfeit-confirmation".into());
     self.panel([250., 240., 780., 280.], PANEL, LINE);
     self.paragraph(&self.tr("Declining or forfeiting ends this invitation. Closing all game windows pauses the game; you can resume while the invitation remains active."), [282., 264., 716., 130.], 22., TEXT, 30.);
     self.button("close", "Go back", [282., 432., 220., 56.]);
@@ -1216,6 +1217,7 @@ impl Ui {
       "Forfeit challenge · +5 crystals",
       [518., 432., 480., 56.],
     );
+    self.groups.pop();
   }
   fn draw_ticket_result(&mut self, d: &V) {
     let name = d["characterName"].s();
