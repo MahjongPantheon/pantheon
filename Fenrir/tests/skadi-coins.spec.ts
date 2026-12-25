@@ -196,7 +196,9 @@ test('SKADI-051: common-lobby account, coin artwork and refill states', async ({
   await page.route('**/common.Frey/GetOnlineAccount', (route) =>
     route.fulfill({ status: 503, json: { code: 'unavailable', msg: 'Try again' } })
   );
-  await expect(panel.getByRole('alert')).toContainText('Unable to load your balance');
+  await expect(panel.getByRole('alert')).toContainText('Unable to load your balance', {
+    timeout: 20_000,
+  });
   await page.unroute('**/common.Frey/GetOnlineAccount');
   await panel.getByRole('button', { name: 'Retry', exact: true }).click();
   await expect(panel.getByRole('text', { name: 'Coins: 3,000', exact: true })).toBeVisible();

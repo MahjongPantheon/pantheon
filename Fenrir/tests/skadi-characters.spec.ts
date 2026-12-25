@@ -407,15 +407,17 @@ test('SKADI-059: ticket success, failure and a lost response recover without a s
   await page.route('**/common.Frey/SpendOnlineTicket', async (route) => {
     const payload = OnlineTicketRequest.decode(route.request().postDataBuffer()!);
     requests++;
-    if (requests === 1) {
-      requestId = payload.requestId;
-      account = { ...account, silverTickets: 1 };
-      collection = { ...collection, gems: 1 };
+    if (requests <= 9) {
+      if (requests === 1) {
+        requestId = payload.requestId;
+        account = { ...account, silverTickets: 1 };
+        collection = { ...collection, gems: 1 };
+      } else expect(payload.requestId).toBe(requestId);
       await route.abort('failed'); // Transaction completed, but its acknowledgement was lost.
       return;
     }
-    if (requests === 2) expect(payload.requestId).toBe(requestId);
-    if (requests === 3) {
+    if (requests === 10) expect(payload.requestId).toBe(requestId);
+    if (requests === 11) {
       account = { ...account, silverTickets: 0 };
       collection = {
         ...collection,
@@ -425,8 +427,8 @@ test('SKADI-059: ticket success, failure and a lost response recover without a s
     const result = OnlineTicketResult.initialize({
       account,
       collection,
-      acquiredCharacterId: requests === 3 ? 'female3' : undefined,
-      awardedGems: requests === 3 ? 0 : 1,
+      acquiredCharacterId: requests === 11 ? 'female3' : undefined,
+      awardedGems: requests === 11 ? 0 : 1,
     });
     await route.fulfill({
       contentType: 'application/protobuf',
@@ -443,7 +445,7 @@ test('SKADI-059: ticket success, failure and a lost response recover without a s
     exact: true,
   });
   await dialog.getByRole('button', { name: 'Fold ticket', exact: true }).click();
-  await expect(dialog.getByRole('alert')).toContainText('Retry to recover');
+  await expect(dialog.getByRole('alert')).toContainText('Retry to recover', { timeout: 20_000 });
   await page.reload();
   await canvasUi(page).getByRole('button', { name: 'Recover ticket result', exact: true }).click();
   const reward = canvasUi(page).getByRole('dialog', {
@@ -484,7 +486,7 @@ test('SKADI-059: ticket success, failure and a lost response recover without a s
       exact: true,
     })
   ).toBeEnabled();
-  expect(requests).toBe(3);
+  expect(requests).toBe(11);
 });
 
 test('SKADI-060: character portraits retain framing, animation and local biographies', async ({

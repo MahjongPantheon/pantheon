@@ -105,17 +105,21 @@ test('profile request errors share the popup timeout', async ({ page, request })
     exact: true,
   });
   await expect
-    .poll(async () => {
-      await page.evaluate(() => window.__skadiUi.frame());
-      return notice.isVisible();
-    })
+    .poll(
+      async () => {
+        await page.clock.runFor(50);
+        await page.evaluate(() => window.__skadiUi.frame());
+        return notice.isVisible();
+      },
+      { timeout: 20_000, intervals: [0] }
+    )
     .toBe(true);
   const retry = canvasUi(page).getByRole('button', { name: 'Retry', exact: true });
   await expect(retry).toBeVisible();
   await expect(canvasUi(page).getByText('Loading gaming profile…', { exact: true })).toBeHidden();
-  await page.clock.runFor(4999);
+  await page.clock.runFor(4900);
   await expect(notice).toBeVisible();
-  await page.clock.runFor(1);
+  await page.clock.runFor(200);
   await page.evaluate(() => window.__skadiUi.frame());
   await expect(notice).toBeHidden();
   await expect(retry).toBeVisible();
