@@ -148,6 +148,13 @@ export function nativeText(text: string, args: string[] = []) {
     return i18n._t(
       'Declining or forfeiting ends this invitation. Closing all game windows pauses the game; you can resume while the invitation remains active.'
     );
+  if (
+    text ===
+    "Finish a tonpuusen game with more points than your new acquaintance, and they will join your team. The AI players' scores don't matter. Declining or forfeiting ends the challenge."
+  )
+    return i18n._t(
+      "Finish a tonpuusen game with more points than your new acquaintance, and they will join your team. The AI players' scores don't matter. Declining or forfeiting ends the challenge."
+    );
   if (text === 'Rank: %1') return i18n._t('Rank: %1', [args[0]]);
   if (text === 'Unlocked') return i18n._t('Unlocked');
   return i18n._t(text, args);

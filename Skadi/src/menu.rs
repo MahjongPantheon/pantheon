@@ -1162,7 +1162,11 @@ impl Ui {
     );
     self.tag("challenge-speech");
 
-    if matches!(status, "OFFERED" | "PLAYING") {
+    if status == "OFFERED" {
+      self.panel([24., 650., 1232., 102.], PANEL, LINE);
+      self.paragraph(&self.tr("Finish a tonpuusen game with more points than your new acquaintance, and they will join your team. The AI players' scores don't matter. Declining or forfeiting ends the challenge."), [40., 658., 1200., 86.], 18., TEXT, 22.);
+      self.tag("challenge-win-condition");
+    } else if status == "PLAYING" {
       self.panel([24., 650., 1232., 102.], PANEL, LINE);
       self.paragraph(&self.tr("Finish the full East-only game with more points than the visitor to recruit them. Winning one hand is not enough."), [40., 658., 1200., 42.], 18., TEXT, 22.);
       self.tag("challenge-win-condition");

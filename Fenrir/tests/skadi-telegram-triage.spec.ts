@@ -237,11 +237,8 @@ test('SK-13: challenge invitations explain full-game victory and leaving before 
   );
   await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
   const all = await canvasUi(page).all();
-  expect(all.find((c) => c.name === 'challenge-win-condition')?.text).toContain(
-    'Winning one hand is not enough'
-  );
-  expect(all.find((c) => c.name === 'challenge-leaving-rules')?.text).toContain(
-    'while the invitation remains active'
+  expect(all.find((c) => c.name === 'challenge-win-condition')?.text).toBe(
+    "Finish a tonpuusen game with more points than your new acquaintance, and they will join your team. The AI players' scores don't matter. Declining or forfeiting ends the challenge."
   );
   await expect(
     canvasUi(page).getByRole('button', { name: 'Play challenge', exact: true })

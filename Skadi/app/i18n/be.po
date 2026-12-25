@@ -3690,3 +3690,7 @@ msgstr "Падсветка дор"
 #: app/i18n/lobbyRules.ts:43:38
 msgid "Common lobby rules"
 msgstr "Правілы агульнага лобі"
+
+#: app/i18n.ts:155:12
+msgid "Finish a tonpuusen game with more points than your new acquaintance, and they will join your team. The AI players' scores don't matter. Declining or forfeiting ends the challenge."
+msgstr "Завяршыце тонпусэн з большай колькасцю ачкоў за вашага новага знаёмага, і ён далучыцца да вашай каманды. Ачкі гульцоў ШІ не маюць значэння. Адмова або здача завяршае выпрабаванне."
