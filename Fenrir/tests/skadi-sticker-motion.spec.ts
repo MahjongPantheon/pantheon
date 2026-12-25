@@ -106,6 +106,14 @@ test('stickers ease in and out independently using cached GPU artwork', async ({
       .evaluate((canvas: any) =>
         canvas.skadiControls().filter((c: any) => c.name.startsWith('player-sticker-'))
       );
+  const avatarVisible = (seat: number) =>
+    page
+      .locator('.applicationCanvas')
+      .evaluate(
+        (canvas: any, side: number) =>
+          canvas.skadiControls().find((c: any) => c.name === `hud-avatar-${side}`)?.visible,
+        seat
+      );
   await send(0);
   await page.clock.runFor(64);
   const [entering] = await stickers();
@@ -117,10 +125,16 @@ test('stickers ease in and out independently using cached GPU artwork', async ({
   const avatar = await page
     .locator('.applicationCanvas')
     .evaluate((canvas: any) => canvas.skadiControls().find((c: any) => c.name === 'hud-avatar-0'));
-  // Reactions grow within the avatar footprint instead of flying over the river.
-  expect(held.bounds.width).toBeLessThanOrEqual(avatar.bounds.width + 1);
-  expect(held.bounds.x).toBeCloseTo(avatar.bounds.x, 0);
-  expect(held.bounds.y).toBeCloseTo(avatar.bounds.y, 0);
+  expect(Math.abs(held.bounds.width - avatar.bounds.width * 1.3)).toBeLessThan(2);
+  expect(Math.abs(held.bounds.height - avatar.bounds.height * 1.3)).toBeLessThan(2);
+  expect(
+    Math.abs(held.bounds.x + held.bounds.width / 2 - avatar.bounds.x - avatar.bounds.width / 2)
+  ).toBeLessThan(2);
+  expect(
+    Math.abs(held.bounds.y + held.bounds.height / 2 - avatar.bounds.y - avatar.bounds.height / 2)
+  ).toBeLessThan(2);
+  expect(await avatarVisible(0)).toBe(false);
+  expect(await avatarVisible(1)).toBe(true);
   expect(held.bounds.width).toBeGreaterThan(entering.bounds.width);
   const uploads = await page.evaluate(() => (window as any).__hudUploads);
   await page.clock.runFor(800);
@@ -132,13 +146,19 @@ test('stickers ease in and out independently using cached GPU artwork', async ({
   expect(fading[0].alpha).toBeGreaterThan(0);
   expect(fading[0].alpha).toBeLessThan(1);
   expect(fading[1].alpha).toBe(1);
+  expect(await avatarVisible(0)).toBe(false);
+  expect(await avatarVisible(1)).toBe(false);
   await page.clock.runFor(160);
   expect(await stickers()).toHaveLength(1);
+  expect(await avatarVisible(0)).toBe(true);
+  expect(await avatarVisible(1)).toBe(false);
   await page.clock.runFor(1100);
   expect(await stickers()).toHaveLength(0);
+  expect(await avatarVisible(1)).toBe(true);
   await send(2);
   await page.clock.runFor(160);
   expect(await stickers()).toHaveLength(1);
+  expect(await avatarVisible(2)).toBe(false);
   // Clearing reactions at a round boundary releases their layers immediately.
   await page.evaluate(async () => {
     const path = '/app/testing/sceneInspection.ts';
@@ -150,6 +170,12 @@ test('stickers ease in and out independently using cached GPU artwork', async ({
   });
   await page.clock.runFor(32);
   expect(await stickers()).toHaveLength(0);
+  expect(await avatarVisible(2)).toBe(true);
+  await send(3);
+  await page.clock.runFor(160);
+  expect(await avatarVisible(3)).toBe(false);
+  await page.clock.runFor(2300);
+  expect(await avatarVisible(3)).toBe(true);
 });
 
 test('SK-17: the reaction picker shows cooldown feedback and re-enables after playback', async ({
@@ -166,6 +192,9 @@ test('SK-17: the reaction picker shows cooldown feedback and re-enables after pl
   await expect.poll(async () => (await available()).some((c) => c.enabled)).toBe(true);
   const sticker = (await available()).find((c) => c.enabled)!;
   await canvasUi(page).getByRole('button', { name: sticker.label, exact: true }).click();
+  const toggle = canvasUi(page).getByRole('button', { name: 'Stickers', exact: true });
+  await expect.poll(() => toggle.getAttribute('aria-expanded')).toBe('false');
+  await toggle.click();
   await expect
     .poll(
       async () => (await available()).length > 0 && (await available()).every((c) => !c.enabled)

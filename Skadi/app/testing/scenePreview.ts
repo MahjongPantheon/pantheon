@@ -63,10 +63,6 @@ export function scenePreview() {
           },
         },
       });
-      // This gallery page demonstrates repeated selections. Gameplay closes
-      // the real picker on send; reopen it explicitly for the sticker showcase.
-      if (params.get('screen') === 'game-stickers')
-        currentScene()!.client.preview_activate('stickers');
     }
     override pass() {
       automaticResponses.push('pass');

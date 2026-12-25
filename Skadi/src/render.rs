@@ -358,6 +358,9 @@ impl Renderer {
       let Some(group) = group else {
         continue;
       };
+      if ui.v.sticker_seats & (1 << side) != 0 {
+        continue;
+      }
       if self.players[side]
         .as_ref()
         .is_none_or(|(version, _)| *version != group.version)
@@ -394,8 +397,17 @@ impl Renderer {
       }
     }
   }
-  pub fn stickers(&mut self, ui: &mut crate::ui::Ui, state: &V, now: f64, reduced: bool) {
-    for quad in self.stickers.quads(&self.gl, ui, state, now, reduced) {
+  pub fn sticker_quads(
+    &mut self,
+    ui: &mut crate::ui::Ui,
+    state: &V,
+    now: f64,
+    reduced: bool,
+  ) -> Vec<crate::menu_art::Quad> {
+    self.stickers.quads(&self.gl, ui, state, now, reduced)
+  }
+  pub fn stickers(&mut self, quads: Vec<crate::menu_art::Quad>) {
+    for quad in quads {
       self.sprite(
         &quad.texture,
         quad.rect,

@@ -1498,24 +1498,31 @@ impl Client {
         }
         if self.dirty {
           self.paint(table);
-          self.ui.player_motion(&self.state);
-          self.renderer.players(&self.ui, &self.state);
+        }
+        // Prepare reactions before avatars draw so replacement starts in the same frame.
+        let sticker_quads = if table && !self.portrait {
+          self
+            .renderer
+            .sticker_quads(&mut self.ui, &self.state, time, self.reduced)
+        } else {
+          self.ui.v.sticker_seats = 0;
+          vec![]
+        };
+        self.ui.player_motion(&self.state);
+        self.renderer.players(&self.ui, &self.state);
+        if self.dirty {
           let key = self.interface_key();
           self
             .renderer
             .overlay(self.ui.c.canvas().as_ref(), key, time, self.reduced);
           self.ui_revision += 1;
         } else {
-          self.ui.player_motion(&self.state);
-          self.renderer.players(&self.ui, &self.state);
           self
             .renderer
             .overlay(None, String::new(), time, self.reduced);
         }
         if table && !self.portrait {
-          self
-            .renderer
-            .stickers(&mut self.ui, &self.state, time, self.reduced);
+          self.renderer.stickers(sticker_quads);
           self.sync_hand_hits();
           self.renderer.greeting_art(
             time,

@@ -55,6 +55,7 @@ impl Stickers {
     }
   }
   pub fn quads(&mut self, gl: &Gl, ui: &mut Ui, state: &V, now: f64, reduced: bool) -> Vec<Quad> {
+    ui.v.sticker_seats = 0;
     ui.controls
       .borrow_mut()
       .retain(|record| record["stickerLayer"] != true);
@@ -163,9 +164,11 @@ impl Stickers {
       };
       let scale = 0.25 + 0.75 * movement;
       let [anchor_x, anchor_y] = crate::player_art::origin(ui, side);
-      // Keep the entire reaction over its owner's avatar, outside the rivers.
-      // Grow/fade the cached layer without sliding it through the playing area.
-      let size = 112. * scale;
+      // Replace the avatar at its center, with 30% more width and height.
+      let size = 112. * 1.3 * scale;
+      if alpha > 0. {
+        ui.v.sticker_seats |= 1 << side;
+      }
       let x = anchor_x - size / 2.;
       let y = anchor_y - size / 2.;
       let rect = [left + x * zoom, top + y * zoom, size * zoom, size * zoom];
@@ -175,11 +178,11 @@ impl Stickers {
           "text":"","rect":rect,"alpha":alpha,"enabled":false,"groups":["group:Game HUD"],
           "source":source.src(),"asset":path,"naturalWidth":source.natural_width(),
           "naturalHeight":source.natural_height(),"crop":[image["x"],image["y"],256,256],
-          "metadata":{"shadowBlur":11.2 * scale},"stickerLayer":true,
+          "metadata":{"shadowBlur":14.56 * scale},"stickerLayer":true,
         }));
       }
       let (_, texture, _) = entry.prepared.as_ref().unwrap();
-      let padding = 22.4 * scale * zoom;
+      let padding = 29.12 * scale * zoom;
       quads.push(Quad {
         texture: texture.clone(),
         rect: [

@@ -37,6 +37,7 @@ type CanvasControl = {
   visible: boolean;
   alpha: number;
   enabled: boolean;
+  expanded?: boolean;
   inViewport: boolean;
   text: string;
   renderedText?: string;
@@ -1361,6 +1362,9 @@ test('the gallery remembers selections, replays animations and sends stickers lo
   expect(sticker).toBeTruthy();
   await clickControl(page, frame, sticker.name);
   await expect
+    .poll(async () => (await controls(frame)).find((c) => c.name === 'stickers')?.expanded)
+    .toBe(false);
+  await expect
     .poll(async () =>
       (await controls(frame)).some(
         (control) => control.name === 'player-sticker-101' && control.visible
@@ -1374,6 +1378,7 @@ test('the gallery remembers selections, replays animations and sends stickers lo
       )
     )
     .toBe(false);
+  await clickControl(page, frame, 'stickers');
   await clickControl(page, frame, sticker.name);
   await expect
     .poll(async () =>

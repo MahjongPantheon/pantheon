@@ -150,11 +150,16 @@ impl Ui {
   }
   pub(crate) fn player_motion(&mut self, state: &V) {
     let viewport = crate::replay_wall::viewport(state);
-    let motion = if state["zen"].yes() {
+    let mut motion = if state["zen"].yes() {
       [[1.; 2]; 4]
     } else {
       self.v.avatar_motion
     };
+    for (side, value) in motion.iter_mut().enumerate() {
+      if self.v.sticker_seats & (1 << side) != 0 {
+        *value = [1., 0.];
+      }
+    }
     if self.player_art.applied == Some((motion, viewport)) {
       return;
     }
@@ -164,11 +169,6 @@ impl Ui {
       let [x, y] = origin(self, side);
       [left + x * zoom, top + y * zoom]
     });
-    let motion = if state["zen"].yes() {
-      [[1.; 2]; 4]
-    } else {
-      self.v.avatar_motion
-    };
     let transform = |rect: Rect, side: usize| {
       let [x, y] = origins[side];
       let scale = motion[side][0];
