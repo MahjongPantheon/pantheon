@@ -246,3 +246,59 @@ test('SK-13: challenge invitations explain full-game victory and leaving before 
     canvasUi(page).getByRole('button', { name: 'Play challenge', exact: true })
   ).toBeVisible();
 });
+
+test('SK-12: an exhausted nickname read is visible and stale account reads cannot overwrite identity', async ({
+  page,
+}) => {
+  await page.goto(new URL('/screen-preview?embedded=1&screen=home', process.env.SKADI_URL).href);
+  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
+  const result = await page.evaluate(async () => {
+    const path = '/app/testing/menuPreview.ts';
+    const { menuPreview } = await import(path);
+    const { model } = menuPreview('home', 'female1');
+    try {
+      let personId = 101;
+      Object.assign(model, {
+        credentials: { getPersonId: () => personId, getAuthToken: () => 'test' },
+      });
+      Object.assign(model, {
+        api: {
+          getPersonalInfo: async () => {
+            throw new Error('offline');
+          },
+        },
+      });
+      await model.refreshNickname();
+      const failure = model.popupErrorFor('nicknameError');
+      Object.assign(model, {
+        api: { getPersonalInfo: async () => ({ id: personId, title: 'Recovered nickname' }) },
+      });
+      await model.refreshNickname();
+      const recovered = model.nickname,
+        cleared = model.popupErrorFor('nicknameError');
+      let finish: (value: any) => void = () => {};
+      Object.assign(model, {
+        api: {
+          getPersonalInfo: () =>
+            new Promise((resolve) => {
+              finish = resolve;
+            }),
+        },
+      });
+      const pending = model.refreshNickname();
+      personId = 202;
+      model.nickname = 'New account';
+      finish({ id: 101, title: 'Old account' });
+      await pending;
+      return { failure, recovered, cleared, afterSwitch: model.nickname };
+    } finally {
+      model.dispose();
+    }
+  });
+  expect(result).toEqual({
+    failure: 'Unable to load gaming profile. Please try again.',
+    recovered: 'Recovered nickname',
+    cleared: '',
+    afterSwitch: 'New account',
+  });
+});

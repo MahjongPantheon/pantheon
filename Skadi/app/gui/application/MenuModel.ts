@@ -656,6 +656,7 @@ export class MenuModel {
       'shopError',
       'collectionError',
       'profileError',
+      'nicknameError',
       'eventsError',
       'accountError',
       'lobbyChatError',
@@ -1164,7 +1165,7 @@ export class MenuModel {
     this.changed();
   }
 
-  async refreshNickname(showError = false) {
+  async refreshNickname(showError = true) {
     if (this.guest || this.disposed || !this.authenticated) return;
     const revision = ++this.nicknameRevision;
     const personId = this.credentials.getPersonId()!;
@@ -1176,11 +1177,14 @@ export class MenuModel {
       const person = await this.api.getPersonalInfo(personId);
       if (current()) {
         this.nickname = person?.title ?? guestName;
+        this.popupErrors.set('nicknameError', '');
         if (person) this.store.dispatch({ type: 'UPDATE_PLAYER_CACHE', payload: person });
       }
     } catch {
       if (showError && current())
-        this.profileError = () => i18n._t('Unable to load gaming profile. Please try again.');
+        this.popupErrors.set('nicknameError', () =>
+          i18n._t('Unable to load gaming profile. Please try again.')
+        );
     }
     if (current()) this.changed();
   }
