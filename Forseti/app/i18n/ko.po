@@ -3272,72 +3272,72 @@ msgstr "어떻게 불러 드릴까요?"
 
 #: app/pages/OwnedEventsEdit/BasicSettings.tsx:51:35
 msgid "Ongoing club rating (in person)"
-msgstr ""
+msgstr "상시 클럽 랭킹 (오프라인)"
 
 #: app/pages/OwnedEventsEdit/BasicSettings.tsx:53:38
 msgid "Ongoing rating in Little Sparrow"
-msgstr ""
+msgstr "리틀 스패로 상시 랭킹"
 
 #: app/pages/OwnedEventsEdit/BasicSettings.tsx:52:36
 msgid "Ongoing rating on an external online platform"
-msgstr ""
+msgstr "외부 온라인 플랫폼 상시 랭킹"
 
 #: app/pages/OwnedEventsEdit/BasicSettings.tsx:55:40
 msgid "Tournament (in person)"
-msgstr ""
+msgstr "오프라인 대회"
 
 #: app/pages/OwnedEventsEdit/BasicSettings.tsx:54:47
 msgid "Tournament in Little Sparrow"
-msgstr ""
+msgstr "리틀 스패로 대회"
 
 #: app/pages/ProfileManage.tsx:241:44
 msgid "General information"
-msgstr ""
+msgstr "기본 정보"
 
 #: app/pages/ProfileManage.tsx:355:30 app/pages/ProfileManageAdmin.tsx:267:24
 msgid "Little Sparrow nickname"
-msgstr ""
+msgstr "리틀 스패로 닉네임"
 
 #: app/pages/ProfileManage.tsx:242:46
 msgid "Nicknames"
-msgstr ""
+msgstr "닉네임"
 
 #: app/pages/OwnedEventsEdit/PantheonSettings.tsx:38:24
 msgid ""
 "All signed-in players can enter this lobby. Register the players currently "
 "online before generating seating."
-msgstr ""
+msgstr "로그인한 모든 플레이어가 이 로비에 입장할 수 있습니다. 좌석 배정을 생성하기 전에 현재 로비에 접속 중인 플레이어를 등록하세요."
 
 #: app/pages/OwnedEventsEdit/PantheonSettings.tsx:37:18
 msgid "Free participation"
-msgstr ""
+msgstr "자유 참가"
 
 #: app/pages/PlayersManage/ManagementTab.tsx:186:14
 msgid "Register all players online in this lobby"
-msgstr ""
+msgstr "현재 이 로비에 접속 중인 모든 플레이어 등록"
 
 #: app/pages/OwnedEventsEdit/PantheonSettings.tsx:48:18
 msgid "Tournament lobby link"
-msgstr ""
+msgstr "대회 로비 링크"
 
 #: app/pages/OwnedEventsEdit/PrizeSettings.tsx:28:19
 msgid "1st place"
-msgstr ""
+msgstr "1위"
 
 #: app/pages/OwnedEventsEdit/PrizeSettings.tsx:28:41
 msgid "2nd place"
-msgstr ""
+msgstr "2위"
 
 #: app/pages/OwnedEventsEdit/PrizeSettings.tsx:28:63
 msgid "3rd place"
-msgstr ""
+msgstr "3위"
 
 #: app/pages/OwnedEventsEdit/PrizeSettings.tsx:33:14
 msgid "Crystals"
-msgstr ""
+msgstr "수정"
 
 #: app/pages/OwnedEventsEdit/PrizeSettings.tsx:38:10
 msgid ""
 "Prizes are sent when the tournament is finished. They can be claimed once "
 "and disappear seven days after claiming."
-msgstr ""
+msgstr "대회가 끝나면 보상이 발송됩니다. 보상은 한 번만 받을 수 있으며, 받은 뒤 7일이 지나면 보상 메시지가 삭제됩니다."

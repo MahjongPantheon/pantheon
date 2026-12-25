@@ -3342,72 +3342,72 @@ msgstr "Wie sollen wir dich nennen?"
 
 #: app/pages/OwnedEventsEdit/BasicSettings.tsx:51:35
 msgid "Ongoing club rating (in person)"
-msgstr ""
+msgstr "Fortlaufende Klubrangliste (vor Ort)"
 
 #: app/pages/OwnedEventsEdit/BasicSettings.tsx:53:38
 msgid "Ongoing rating in Little Sparrow"
-msgstr ""
+msgstr "Fortlaufende Rangliste in Little Sparrow"
 
 #: app/pages/OwnedEventsEdit/BasicSettings.tsx:52:36
 msgid "Ongoing rating on an external online platform"
-msgstr ""
+msgstr "Fortlaufende Rangliste auf einer externen Onlineplattform"
 
 #: app/pages/OwnedEventsEdit/BasicSettings.tsx:55:40
 msgid "Tournament (in person)"
-msgstr ""
+msgstr "Turnier (vor Ort)"
 
 #: app/pages/OwnedEventsEdit/BasicSettings.tsx:54:47
 msgid "Tournament in Little Sparrow"
-msgstr ""
+msgstr "Turnier in Little Sparrow"
 
 #: app/pages/ProfileManage.tsx:241:44
 msgid "General information"
-msgstr ""
+msgstr "Allgemeine Informationen"
 
 #: app/pages/ProfileManage.tsx:355:30 app/pages/ProfileManageAdmin.tsx:267:24
 msgid "Little Sparrow nickname"
-msgstr ""
+msgstr "Spitzname in Little Sparrow"
 
 #: app/pages/ProfileManage.tsx:242:46
 msgid "Nicknames"
-msgstr ""
+msgstr "Spitznamen"
 
 #: app/pages/OwnedEventsEdit/PantheonSettings.tsx:38:24
 msgid ""
 "All signed-in players can enter this lobby. Register the players currently "
 "online before generating seating."
-msgstr ""
+msgstr "Alle angemeldeten Spieler können diese Lobby betreten. Registriere die Spieler, die gerade in der Lobby sind, bevor du die Sitzverteilung erstellst."
 
 #: app/pages/OwnedEventsEdit/PantheonSettings.tsx:37:18
 msgid "Free participation"
-msgstr ""
+msgstr "Offene Teilnahme"
 
 #: app/pages/PlayersManage/ManagementTab.tsx:186:14
 msgid "Register all players online in this lobby"
-msgstr ""
+msgstr "Alle Spieler registrieren, die gerade in dieser Lobby online sind"
 
 #: app/pages/OwnedEventsEdit/PantheonSettings.tsx:48:18
 msgid "Tournament lobby link"
-msgstr ""
+msgstr "Link zur Turnierlobby"
 
 #: app/pages/OwnedEventsEdit/PrizeSettings.tsx:28:19
 msgid "1st place"
-msgstr ""
+msgstr "1. Platz"
 
 #: app/pages/OwnedEventsEdit/PrizeSettings.tsx:28:41
 msgid "2nd place"
-msgstr ""
+msgstr "2. Platz"
 
 #: app/pages/OwnedEventsEdit/PrizeSettings.tsx:28:63
 msgid "3rd place"
-msgstr ""
+msgstr "3. Platz"
 
 #: app/pages/OwnedEventsEdit/PrizeSettings.tsx:33:14
 msgid "Crystals"
-msgstr ""
+msgstr "Kristalle"
 
 #: app/pages/OwnedEventsEdit/PrizeSettings.tsx:38:10
 msgid ""
 "Prizes are sent when the tournament is finished. They can be claimed once "
 "and disappear seven days after claiming."
-msgstr ""
+msgstr "Die Preise werden nach Turnierende verschickt und können nur einmal abgeholt werden. Die zugehörigen Nachrichten werden sieben Tage nach dem Abholen gelöscht."

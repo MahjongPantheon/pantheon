@@ -3150,72 +3150,72 @@ msgstr "我们该怎么称呼你？"
 
 #: app/pages/OwnedEventsEdit/BasicSettings.tsx:51:35
 msgid "Ongoing club rating (in person)"
-msgstr ""
+msgstr "常设俱乐部排名（线下）"
 
 #: app/pages/OwnedEventsEdit/BasicSettings.tsx:53:38
 msgid "Ongoing rating in Little Sparrow"
-msgstr ""
+msgstr "小麻雀常设排名"
 
 #: app/pages/OwnedEventsEdit/BasicSettings.tsx:52:36
 msgid "Ongoing rating on an external online platform"
-msgstr ""
+msgstr "外部在线平台常设排名"
 
 #: app/pages/OwnedEventsEdit/BasicSettings.tsx:55:40
 msgid "Tournament (in person)"
-msgstr ""
+msgstr "赛事（线下）"
 
 #: app/pages/OwnedEventsEdit/BasicSettings.tsx:54:47
 msgid "Tournament in Little Sparrow"
-msgstr ""
+msgstr "小麻雀赛事"
 
 #: app/pages/ProfileManage.tsx:241:44
 msgid "General information"
-msgstr ""
+msgstr "基本信息"
 
 #: app/pages/ProfileManage.tsx:355:30 app/pages/ProfileManageAdmin.tsx:267:24
 msgid "Little Sparrow nickname"
-msgstr ""
+msgstr "小麻雀昵称"
 
 #: app/pages/ProfileManage.tsx:242:46
 msgid "Nicknames"
-msgstr ""
+msgstr "昵称"
 
 #: app/pages/OwnedEventsEdit/PantheonSettings.tsx:38:24
 msgid ""
 "All signed-in players can enter this lobby. Register the players currently "
 "online before generating seating."
-msgstr ""
+msgstr "所有已登录的玩家均可进入此大厅。生成座位安排前，请先为当前在大厅中的玩家报名。"
 
 #: app/pages/OwnedEventsEdit/PantheonSettings.tsx:37:18
 msgid "Free participation"
-msgstr ""
+msgstr "自由参与"
 
 #: app/pages/PlayersManage/ManagementTab.tsx:186:14
 msgid "Register all players online in this lobby"
-msgstr ""
+msgstr "为当前在此大厅中的所有玩家报名"
 
 #: app/pages/OwnedEventsEdit/PantheonSettings.tsx:48:18
 msgid "Tournament lobby link"
-msgstr ""
+msgstr "赛事大厅链接"
 
 #: app/pages/OwnedEventsEdit/PrizeSettings.tsx:28:19
 msgid "1st place"
-msgstr ""
+msgstr "第1名"
 
 #: app/pages/OwnedEventsEdit/PrizeSettings.tsx:28:41
 msgid "2nd place"
-msgstr ""
+msgstr "第2名"
 
 #: app/pages/OwnedEventsEdit/PrizeSettings.tsx:28:63
 msgid "3rd place"
-msgstr ""
+msgstr "第3名"
 
 #: app/pages/OwnedEventsEdit/PrizeSettings.tsx:33:14
 msgid "Crystals"
-msgstr ""
+msgstr "宝石"
 
 #: app/pages/OwnedEventsEdit/PrizeSettings.tsx:38:10
 msgid ""
 "Prizes are sent when the tournament is finished. They can be claimed once "
 "and disappear seven days after claiming."
-msgstr ""
+msgstr "赛事结束后发放奖励。每份奖励只能领取一次，领取七天后，奖励消息将被删除。"
