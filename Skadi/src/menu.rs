@@ -1163,8 +1163,21 @@ impl Ui {
     self.tag("challenge-speech");
 
     if status == "OFFERED" {
-      self.panel([24., 650., 1232., 102.], PANEL, LINE);
-      self.paragraph(&self.tr("Finish a tonpuusen game with more points than your new acquaintance, and they will join your team. The AI players' scores don't matter. Declining or forfeiting ends the challenge."), [40., 658., 1200., 86.], 18., TEXT, 22.);
+      let message = self.tr("Finish a tonpuusen game with more points than your new acquaintance, and they will join your team. The AI players' scores don't matter. Declining or forfeiting ends the challenge.");
+      let message_width = 1232. * 0.7;
+      let text_width = message_width - 32.;
+      let text_height = self.wrapped(&message, text_width, 18.).len() as f64 * 22.;
+      let message_height = text_height + 16.;
+      let left = (1280. - message_width) / 2.;
+      let top = 768. - 16. - message_height;
+      self.panel([left, top, message_width, message_height], PANEL, LINE);
+      self.paragraph(
+        &message,
+        [left + 16., top + 8., text_width, text_height],
+        18.,
+        TEXT,
+        22.,
+      );
       self.tag("challenge-win-condition");
     } else if status == "PLAYING" {
       self.panel([24., 650., 1232., 102.], PANEL, LINE);

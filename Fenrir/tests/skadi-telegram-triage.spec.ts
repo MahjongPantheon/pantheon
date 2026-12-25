@@ -240,6 +240,23 @@ test('SK-13: challenge invitations explain full-game victory and leaving before 
   expect(all.find((c) => c.name === 'challenge-win-condition')?.text).toBe(
     "Finish a tonpuusen game with more points than your new acquaintance, and they will join your team. The AI players' scores don't matter. Declining or forfeiting ends the challenge."
   );
+  const message = all.find((c) => c.name === 'challenge-win-condition')!;
+  const canvas = (await page.locator('.applicationCanvas').boundingBox())!;
+  const scale = canvas.width / 1280;
+  expect(message.bounds.width / scale).toBeCloseTo(1232 * 0.7 - 32, 0);
+  expect(message.bounds.height / scale).toBeLessThan(86);
+  const panel = await page.evaluate(async () => {
+    const path = '/app/testing/sceneInspection.ts';
+    return (await import(path))
+      .currentScene()
+      .inspect()
+      .panels.find((p: any) => Math.abs(p.rect[2] - 1232 * 0.7) < 2);
+  });
+  // Native-density alignment rounds the panel and paragraph edges independently.
+  expect(Math.abs(panel.rect[2] - 1232 * 0.7)).toBeLessThan(2);
+  expect(Math.abs(panel.rect[3] - message.bounds.height / scale - 16)).toBeLessThan(2);
+  expect(Math.abs(panel.rect[0] + panel.rect[2] / 2 - 640)).toBeLessThan(2);
+  expect(Math.abs(panel.rect[1] + panel.rect[3] - 752)).toBeLessThan(2);
   await expect(
     canvasUi(page).getByRole('button', { name: 'Play challenge', exact: true })
   ).toBeVisible();
