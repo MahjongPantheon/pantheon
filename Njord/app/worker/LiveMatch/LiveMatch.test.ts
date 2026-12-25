@@ -853,3 +853,37 @@ it.each([
     }
   }
 );
+
+it('limits a player to one reaction per playback even across two connections', async () => {
+  const redis = new RedisClientMock();
+  const match = new LiveMatch(
+    redis,
+    'reaction-rate',
+    { players: [1, 2, 3, 4], lobbyId: 0 },
+    { loadStickerProfiles: async () => [{ id: 1, characterId: 'female7', bondUnlocked: false }] }
+  );
+  const updates: AiMatchUpdate[] = [];
+  await redis.subscribe<AiMatchUpdate>(aiGameEgress(match.gameId), (u) => updates.push(u));
+  await match.connect();
+  const clock = vi.spyOn(Date, 'now');
+  try {
+    for (const player of [1, 2, 3, 4])
+      await match.receive({ type: 'ready', player, connectionId: String(player) });
+    await match.receive({ type: 'connected', player: 1, connectionId: 'second' });
+    const stickerId = availableStickers({ characterId: 'female7', bondUnlocked: false })[0].id;
+    const count = () => updates.filter((u) => u.type === 'sticker').length;
+    const now = Date.now();
+    clock.mockReturnValue(now);
+    await match.receive({ type: 'sticker', player: 1, stickerId });
+    expect(count()).toBe(1);
+    clock.mockReturnValue(now + 2199);
+    await match.receive({ type: 'sticker', player: 1, stickerId });
+    expect(count()).toBe(1);
+    clock.mockReturnValue(now + 2200);
+    await match.receive({ type: 'sticker', player: 1, stickerId });
+    expect(count()).toBe(2);
+  } finally {
+    clock.mockRestore();
+    await match.close();
+  }
+});

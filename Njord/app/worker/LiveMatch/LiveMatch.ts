@@ -18,6 +18,7 @@
 import { eventAssistance } from '../../../../Common/gameAssistance';
 import {
   canSendSticker,
+  stickerDurationMs,
   type StickerAccess,
   type PlayerSticker,
 } from '../../../../Common/stickers';
@@ -393,7 +394,7 @@ export class LiveMatch {
           this.finished ||
           ![...this.connections.values()].includes(command.player) ||
           !canSendSticker(command.stickerId, this.stickerAccess[command.player]) ||
-          Date.now() - (this.stickerSentAt.get(command.player) ?? -Infinity) < 250
+          Date.now() - (this.stickerSentAt.get(command.player) ?? -Infinity) < stickerDurationMs
         )
           return;
         this.stickerSentAt.set(command.player, Date.now());

@@ -813,8 +813,13 @@ impl Ui {
     for (i, item) in items.iter().enumerate() {
       let x = left + (i % 3) as f64 * 96.;
       let y = 240. + (i / 3) as f64 * 96. - self.v.sticker_scroll as f64;
+      let cooling = self.v.now < self.v.sticker_ready_at;
+      if cooling {
+        self.c.set_global_alpha(0.35);
+      }
       self.sticker(item, x, y, 96.);
-      self.input_blocked = !self.v.stickers_open;
+      self.c.set_global_alpha(1.);
+      self.input_blocked = !self.v.stickers_open || cooling;
       self.hit(
         &format!("sticker:{}", item["id"].s()),
         &format!(

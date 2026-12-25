@@ -355,6 +355,19 @@ impl Client {
     // Reactions are live social events, independent of physical table playback.
     // Older queued packets must retain the latest reactions instead of replaying them.
     if !restoring && s["currentMatchId"].is_string() && s["stickers"] != self.state["stickers"] {
+      if s["replay"].is_null() {
+        let own = |state: &V| {
+          state["stickers"]
+            .list()
+            .iter()
+            .find(|sticker| sticker["player"] == state["playerId"])
+            .cloned()
+        };
+        if own(&s).is_some() && own(&s) != own(&self.state) {
+          self.ui.v.sticker_ready_at = now + 2200.;
+          self.dirty = true;
+        }
+      }
       self.ui.v.stickers = s["stickers"].list().to_vec();
       for packet in [&mut self.state, &mut self.renderer.world.scene.state]
         .into_iter()
@@ -1177,6 +1190,10 @@ impl Client {
       );
     self.dirty |= draw_visible != self.ui.v.draw_was_visible;
     self.ui.v.draw_was_visible = draw_visible;
+    if self.ui.v.sticker_ready_at > 0. && time >= self.ui.v.sticker_ready_at {
+      self.ui.v.sticker_ready_at = 0.;
+      self.dirty = true;
+    }
     if self.ui.v.sticker_animating {
       self.dirty = true;
       if self.reduced || time >= self.ui.v.sticker_since + 200. {
@@ -2983,6 +3000,10 @@ impl Client {
         self.commands.push(command);
       }
       "sticker" => {
+        if v.now < v.sticker_ready_at {
+          return;
+        }
+        v.sticker_ready_at = v.now + 2200.;
         v.set_stickers_open(false);
         self.commands.push(action.into());
       }

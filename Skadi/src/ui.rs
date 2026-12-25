@@ -109,6 +109,7 @@ pub struct View {
   pub greeting_visible: bool,
   pub stickers: Vec<V>,
   pub sticker_epoch: u64,
+  pub sticker_ready_at: f64,
   pub stickers_open: bool,
   pub sticker_from: f64,
   pub sticker_since: f64,
