@@ -198,6 +198,7 @@ for (const width of [960, 1600]) {
     for (const button of buttons) {
       const box = await page.locator('.applicationCanvas').boundingBox();
       expect(button.bounds.x).toBeGreaterThan(box!.x + box!.width * 0.86);
+      expect(button.bounds.height).toBeCloseTo((64 * box!.width) / 1280, 0);
       expect(button.bounds.x + button.bounds.width).toBeLessThanOrEqual(box!.x + box!.width);
     }
     await page.evaluate(() => {

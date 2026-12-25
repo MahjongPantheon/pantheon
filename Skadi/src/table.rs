@@ -621,7 +621,7 @@ impl Ui {
     let top = 310.;
     for (i, key) in keys.iter().enumerate() {
       let x = 1110.;
-      let y = top + i as f64 * 56.;
+      let y = top + i as f64 * 72.;
       let (title, color) = match *key {
         "pon" => ("Pon", "#24582e"),
         "chi" => ("Chi", "#21427c"),
@@ -640,7 +640,7 @@ impl Ui {
       self.action_button(
         id,
         &self.tr(title),
-        [x, y, 152., 48.],
+        [x, y, 152., 64.],
         color,
         "#ffffff",
         *key == "riichi" && r["riichiDeclaration"].yes(),
