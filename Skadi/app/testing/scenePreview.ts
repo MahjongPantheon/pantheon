@@ -389,7 +389,7 @@ export function scenePreview() {
         });
       });
     },
-    previewWaits(kokushi = false) {
+    previewWaits(kokushi = false, canRiichi = false) {
       const drawn = kokushi ? 20 : 104;
       const kokushiTypes = [0, 8, 9, 17, 18, 26, 27, 28, 29, 30, 31, 32, 33];
       const hand = kokushi
@@ -438,7 +438,9 @@ export function scenePreview() {
               takenTile: drawn,
               firstTake: false,
               canTsumo: false,
-              canRiichi: false,
+              canRiichi: canRiichi
+                ? Object.fromEntries(Object.keys(discardWaits).map((id) => [id, []]))
+                : false,
               canAnkan: false,
               canShominkan: false,
               canAbort: false,

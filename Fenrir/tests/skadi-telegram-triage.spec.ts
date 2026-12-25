@@ -32,6 +32,39 @@ test('SK-08: furiten belongs to the active table, not round or session results',
   await expect.poll(() => visible('hud-furiten')).toBe(true);
 });
 
+test('SK-09: selecting riichi explains a no-yaku wait without changing damaten legality', async ({
+  page,
+}) => {
+  await page.goto(
+    new URL('/screen-preview?embedded=1&screen=game-table', process.env.SKADI_URL).href
+  );
+  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true', {
+    timeout: 30_000,
+  });
+  await page.evaluate(() => {
+    window.__skadiSceneTest.previewWaits(false, true);
+    return window.__skadiSceneTest.whenIdle();
+  });
+  const hover = async () => {
+    const point = await page.evaluate(() =>
+      window.__skadiSceneTest.pointForTile({ tileId: 76, seat: 0, zone: 'hand' })
+    );
+    await page.mouse.move(point.x, point.y);
+  };
+  const value = () =>
+    canvasUi(page)
+      .all()
+      .then((items) => items.find((item) => item.name === 'hud-wait-preview-value-0')?.text);
+  await hover();
+  await expect.poll(value).toBe('No yaku');
+  await clickHud(page, 'Riichi');
+  await hover();
+  await expect.poll(value).toBe('Riichi');
+  await clickHud(page, 'Riichi');
+  await hover();
+  await expect.poll(value).toBe('No yaku');
+});
+
 test('SK-19: Russian achievements and wait counts use translated plural-aware labels', async ({
   page,
   context,

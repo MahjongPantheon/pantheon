@@ -240,7 +240,7 @@ declare global {
           canvasWidth: number;
         }>
       >;
-      previewWaits: (kokushi?: boolean) => void;
+      previewWaits: (kokushi?: boolean, canRiichi?: boolean) => void;
       previewDrawWaits: (kokushi?: boolean) => void;
       readyResponses: () => number;
       previewTileMatches: (red?: boolean) => void;

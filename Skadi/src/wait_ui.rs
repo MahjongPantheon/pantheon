@@ -122,6 +122,10 @@ impl Ui {
           self.tr("Yakuman")
         } else if wait["han"].n() > 0 {
           self.format("%1 han", &[&wait["han"].to_string()])
+        } else if name == "hud-wait-preview" && r["riichiDeclaration"].yes() {
+          // The selected declaration supplies a yaku once its discard commits.
+          // Do not guess its full hand value from a damaten no-yaku result.
+          self.tr("Riichi")
         } else {
           self.tr("No yaku")
         };
