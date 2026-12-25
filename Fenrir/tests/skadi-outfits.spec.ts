@@ -124,7 +124,7 @@ test('gems earned from real tickets unlock persistent outfits visible in public 
   await expect
     .poll(async () => (await interfaceControls(page)).some((c) => c.name === 'coin-count'))
     .toBe(true);
-  expect((await interfaceControls(page)).some((c) => c.name === 'gem-count')).toBe(false);
+  expect((await interfaceControls(page)).some((c) => c.name === 'gem-count')).toBe(true);
   await ui.getByRole('button', { name: 'My team', exact: true }).click();
   const dialog = ui.getByRole('dialog', { name: 'Your team', exact: true });
   const gems = async () =>

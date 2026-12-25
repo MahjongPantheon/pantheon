@@ -206,7 +206,7 @@ impl Ui {
         );
       }
     }
-    if !guest && !zen && (balances || screen == "characters") {
+    if !guest && !zen && (main || balances || screen == "characters") {
       item(
         "gem-count",
         "",
