@@ -35,7 +35,7 @@ fn dimensions(count: usize, faces_only: bool) -> [f64; 5] {
   } else {
     40.
   };
-  let cell = if faces_only { tile + 12. } else { 80. };
+  let cell = if faces_only { tile + 12. } else { 112. };
   let row = if faces_only {
     (tile * 71_f64 / 50.).ceil() + 9.
   } else {
@@ -174,9 +174,7 @@ impl Ui {
       crate::scene::hand_matrix(index, model::separate_draw(r, id), s["replay"].is_object()),
       [0.; 3],
     );
-    let x = (point[0] as f64 - w / 2.)
-      .clamp(12., 1280. - w - 12.)
-      .round();
+    let x = (point[0] as f64 - w / 2.).clamp(12., 1096. - w).round();
     let y = (point[1] as f64 - h - 60.)
       .clamp(12., 768. - h - 12.)
       .round();

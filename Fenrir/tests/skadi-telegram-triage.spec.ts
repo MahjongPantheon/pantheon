@@ -177,3 +177,54 @@ test('SK-01: settled coins and rating remain visible at tables with filler bots'
   await expect.poll(() => text('session-rating-101')).toContain('120 (+30)');
   await expect.poll(() => text('session-rating--1000')).toContain('100 (-10)');
 });
+
+for (const width of [960, 1600]) {
+  test(`SK-05: Russian waits and decisions have separate space at ${width}px`, async ({
+    page,
+    context,
+  }) => {
+    await context.addCookies([{ name: 'lng', value: 'ru', url: process.env.SKADI_URL! }]);
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(
+      new URL('/screen-preview?embedded=1&screen=game-actions', process.env.SKADI_URL).href
+    );
+    await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true', {
+      timeout: 30_000,
+    });
+    await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+    const buttons = (await canvasUi(page).all()).filter(
+      (c) => ['ron', 'pon', 'chi', 'kan', 'pass'].includes(c.name) && c.visible
+    );
+    expect(buttons).toHaveLength(5);
+    for (const button of buttons) {
+      const box = await page.locator('.applicationCanvas').boundingBox();
+      expect(button.bounds.x).toBeGreaterThan(box!.x + box!.width * 0.86);
+      expect(button.bounds.x + button.bounds.width).toBeLessThanOrEqual(box!.x + box!.width);
+    }
+    await page.evaluate(() => {
+      window.__skadiSceneTest.previewWaits(true, true);
+      return window.__skadiSceneTest.whenIdle();
+    });
+    const point = await page.evaluate(() =>
+      window.__skadiSceneTest.pointForTile({ tileId: 20, seat: 0, zone: 'hand' })
+    );
+    await page.mouse.move(point.x, point.y);
+    await expect
+      .poll(
+        async () =>
+          (await canvasUi(page).all()).filter(
+            (c) => c.name.startsWith('hud-wait-preview-count-') && c.visible
+          ).length
+      )
+      .toBe(13);
+    const all = await canvasUi(page).all();
+    const cards = all.filter((c) => c.name.startsWith('hud-wait-preview-wait-') && c.visible);
+    expect(cards).toHaveLength(13);
+    for (const card of cards) {
+      const box = await page.locator('.applicationCanvas').boundingBox();
+      expect(card.bounds.x + card.bounds.width).toBeLessThanOrEqual(
+        box!.x + box!.width * 0.857 + 1
+      );
+    }
+  });
+}

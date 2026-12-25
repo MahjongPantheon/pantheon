@@ -601,14 +601,11 @@ impl Ui {
       return;
     }
     keys.push("pass");
-    let columns = keys.len().min(2);
-    let rows = keys.len().div_ceil(columns);
-    let top = 646. - 64. - (rows - 1) as f64 * 72.;
+    // Reserve the outer right margin for decisions; rivers and waits stay visible.
+    let top = 310.;
     for (i, key) in keys.iter().enumerate() {
-      let row_count = columns.min(keys.len() - i / columns * columns);
-      let total = row_count as f64 * 128. + (row_count - 1) as f64 * 8.;
-      let x = (680. + 944. - total) / 2. + (i % columns) as f64 * 136.;
-      let y = top + (i / columns) as f64 * 72.;
+      let x = 1110.;
+      let y = top + i as f64 * 56.;
       let (title, color) = match *key {
         "pon" => ("Pon", "#24582e"),
         "chi" => ("Chi", "#21427c"),
@@ -627,7 +624,7 @@ impl Ui {
       self.action_button(
         id,
         &self.tr(title),
-        [x, y, 128., 64.],
+        [x, y, 152., 48.],
         color,
         "#ffffff",
         *key == "riichi" && r["riichiDeclaration"].yes(),
@@ -654,7 +651,7 @@ impl Ui {
       return;
     }
     let height = (choices.len() as f64 * 82. + 12.).min(410.);
-    let y = top - 17. - height;
+    let y = (top - 17. - height).max(170.);
     self.panel([792., y, 252., height], PANEL, LINE);
     self.v.limit = (choices.len() as f64 * 82. - 6. - (height - 16.)).max(0.) as usize;
     self.v.scroll = self.v.scroll.min(self.v.limit);
