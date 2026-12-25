@@ -301,7 +301,7 @@ it('keeps the legacy event choices while off and adds new choices after configur
 it('shows existing add-on events with the legacy online presentation when off', () => {
   vi.stubEnv('VITE_ENABLE_PANTHEON_ADDON', 'false');
   act(() => root.render(<Fixture newEvent={false} type={EventType.EVENT_TYPE_PANTHEON} />));
-  expect(container.textContent).toContain('Type: Online event');
+  expect(container.textContent).toContain('Type: Ongoing rating on an external online platform');
   expect(
     container.querySelector('[data-testid="forseti-event-settings-tab-online"]')
   ).not.toBeNull();
