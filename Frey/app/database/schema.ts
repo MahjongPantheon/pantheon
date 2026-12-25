@@ -118,6 +118,8 @@ export interface Database {
     body: string;
     sent_at: Generated<Date>;
     expires_at: Date | null;
+    prize_recipient_id: number | null;
+    expires_after_claim_days: Generated<number>;
     resources: JSONColumnType<import('tsclients/proto/frey.pb').OnlineMessageResources>;
     recipient_count: Generated<number>;
   };

@@ -17,6 +17,7 @@
 
 import * as React from 'react';
 import { Checkbox, Select, Stack, TextInput } from '@mantine/core';
+import { PrizeSettings } from './PrizeSettings';
 import { EventType } from 'tsclients/proto/atoms.pb';
 import { env } from '../../env';
 import { NumberInput } from '../../components/NumberInput';
@@ -51,6 +52,7 @@ export const PantheonSettings: React.FC<{
           data-testid='forseti-pantheon-lobby-link'
         />
       )}
+      {tournament && <PrizeSettings form={form} i18n={i18n} />}
       <NumberInput
         label={i18n._t('Spectator delay (seconds)')}
         description={i18n._t(

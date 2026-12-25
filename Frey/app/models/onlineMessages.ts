@@ -18,6 +18,7 @@
 import { sql, type Selectable } from 'kysely';
 import type {
   OnlineMessage,
+  DeliverTournamentPrizePayload,
   OnlineMessageRequest,
   OnlineMessagesPayload,
   OnlineMessagesResponse,
@@ -260,7 +261,7 @@ export async function claimOnlineMessage(
   return context.db.transaction().execute(async (db) => {
     // Lock the delivery and the same wallet row used by purchases, games and refills.
     // Both the full gift and its receipt commit together, including after retries.
-    const row = await db
+    let row = await db
       .selectFrom('online_message_recipient')
       .innerJoin('online_message', 'online_message.id', 'online_message_recipient.message_id')
       .selectAll('online_message')
@@ -305,7 +306,102 @@ export async function claimOnlineMessage(
         )
         .executeTakeFirst();
       if (!receipt.numUpdatedRows) throw new NotFoundError('Message not found');
+      if (row.expires_after_claim_days === 7) {
+        const retained = await db
+          .updateTable('online_message')
+          .set({ expires_at: sql<Date>`statement_timestamp() + interval '7 days'` })
+          .where('id', '=', id)
+          .returningAll()
+          .executeTakeFirstOrThrow();
+        row = { ...row, ...retained };
+      }
     }
     return { ...message(row, true, true), recipientCount: 0 };
+  });
+}
+
+/** Mimir owns the frozen final standings; only the internal service credential can deliver. */
+export async function deliverTournamentPrize(
+  context: Context,
+  payload: DeliverTournamentPrizePayload
+) {
+  if (!context.isInternalQuery) throw new ActionNotAllowedError('Internal query required');
+  const resources = payload.resources;
+  if (
+    !Number.isSafeInteger(payload.eventId) ||
+    payload.eventId <= 0 ||
+    !Number.isSafeInteger(payload.personId) ||
+    payload.personId <= 0 ||
+    ![1, 2, 3].includes(payload.place) ||
+    !payload.eventTitle.trim() ||
+    !resources ||
+    [resources.coins, resources.gems, resources.silverTickets, resources.goldTickets].some(
+      (value) => !Number.isInteger(value) || value < 0 || value > 1000000
+    )
+  )
+    throw new DataMalformedError('Invalid tournament prize');
+  const requestId = `tournament-prize-${payload.eventId}-${payload.place}`;
+  const subject = `${payload.eventTitle} · ${payload.place}`.slice(0, 160);
+  const body = `You finished in place ${payload.place}. Your tournament prize is attached. You can claim it whenever you are ready.`;
+  return context.db.transaction().execute(async (db) => {
+    const person = await db
+      .selectFrom('person')
+      .select('id')
+      .where('id', '=', payload.personId)
+      .executeTakeFirst();
+    if (!person) throw new NotFoundError('Prize recipient not found');
+    const bot = await db
+      .selectFrom('tournament_bot')
+      .select('person_id')
+      .where('person_id', '=', payload.personId)
+      .executeTakeFirst();
+    if (bot) throw new DataMalformedError('Bot accounts cannot receive tournament prizes');
+    const inserted = await db
+      .insertInto('online_message')
+      .values({
+        request_id: requestId,
+        sender_id: null,
+        prize_recipient_id: payload.personId,
+        subject,
+        body,
+        expires_at: null,
+        expires_after_claim_days: 7,
+        resources: JSON.stringify(resources),
+      })
+      .onConflict((conflict) => conflict.column('request_id').doNothing())
+      .returningAll()
+      .executeTakeFirst();
+    if (!inserted) {
+      const previous = await db
+        .selectFrom('online_message')
+        .selectAll()
+        .where('request_id', '=', requestId)
+        .executeTakeFirstOrThrow();
+      if (
+        previous.prize_recipient_id !== payload.personId ||
+        previous.subject !== subject ||
+        previous.body !== body ||
+        (['coins', 'gems', 'silverTickets', 'goldTickets'] as const).some(
+          (key) => previous.resources[key] !== resources[key]
+        )
+      )
+        throw new DataMalformedError('This tournament place already has a different prize');
+      return { success: true };
+    }
+    await db
+      .insertInto('online_rating')
+      .values({ person_id: payload.personId, points: 0, rank: 'NOVICE' })
+      .onConflict((conflict) => conflict.column('person_id').doNothing())
+      .execute();
+    await db
+      .insertInto('online_message_recipient')
+      .values({ message_id: inserted.id, person_id: payload.personId })
+      .execute();
+    await db
+      .updateTable('online_message')
+      .set({ recipient_count: 1 })
+      .where('id', '=', inserted.id)
+      .execute();
+    return { success: true };
   });
 }

@@ -22,7 +22,7 @@ import { PlayerModel } from '../PlayerModel.js';
 import type { Repository } from '../../services/Repository.js';
 
 function fixture(authToken: string | null, isSuperadmin = true) {
-  const event = { id: 77, finished: 0 };
+  const event = { id: 77, finished: 0, tournamentPrizes: [] };
   const authorize = vi.fn(async () => {
     if (authToken !== 'valid') throw new Error('Invalid token');
     return { authSuccess: true };

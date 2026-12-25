@@ -18,8 +18,9 @@
 import { normalizePantheonRules } from '../helpers/pantheonRules.js';
 import { GHOST_PLAYER_ID } from '../../../Common/constants.js';
 import moment from 'moment-timezone';
-import { TransactionPropagation } from '@mikro-orm/core';
+import { LockMode, TransactionPropagation } from '@mikro-orm/core';
 import { EventEntity } from '../entities/Event.entity.js';
+import { TournamentPrizeModel } from './TournamentPrizeModel.js';
 import { Model } from './Model.js';
 import { PantheonTournamentModel } from './PantheonTournamentModel.js';
 import { BOT_REPLACEMENT_ID, isOnlineTournament } from '../../../Common/pantheonTournament.js';
@@ -890,6 +891,7 @@ export class EventModel extends Model {
             achievementsShown: event.hideAchievements === 0,
             allowViewOtherTables: event.allowViewOtherTables === 1,
             freeParticipation: event.freeParticipation,
+            tournamentPrizes: { places: event.tournamentPrizes },
             platformId: event.onlinePlatform ?? PlatformType.PLATFORM_TYPE_UNSPECIFIED,
             allowManualAddReplay: !!event.allowManualAddReplay,
             windShuffleMode: event.windShuffleMode ?? WindShuffleMode.WIND_SHUFFLE_MODE_UNSPECIFIED,
@@ -1016,6 +1018,7 @@ export class EventModel extends Model {
               throw new Error('Invalid event type');
           }
 
+          await this.getModel(TournamentPrizeModel).configure(event, eventData.tournamentPrizes);
           this.repo.em.persist(event);
           return event;
         },
@@ -1084,9 +1087,13 @@ export class EventModel extends Model {
           throw new Error('Ruleset configuration is required');
         }
 
-        const event = await this.repo.em.findOneOrFail(EventEntity, {
-          id: eventData.id,
-        });
+        const event = await this.repo.em.findOneOrFail(
+          EventEntity,
+          {
+            id: eventData.id,
+          },
+          { lockMode: LockMode.PESSIMISTIC_WRITE, refresh: true }
+        );
         if (!event) {
           throw new Error(`Event with id ${eventData.id} not found`);
         }
@@ -1114,6 +1121,10 @@ export class EventModel extends Model {
             throw new Error('Cannot change participation after seating has been created');
           event.freeParticipation = free;
         }
+        await this.getModel(TournamentPrizeModel).configure(
+          event,
+          eventData.event.tournamentPrizes
+        );
         event.title = eventData.event.title;
         event.description = eventData.event.description;
         event.gameDuration = eventData.event.duration;
@@ -1211,9 +1222,13 @@ export class EventModel extends Model {
   }
 
   async finishEvent(genericEventPayload: GenericEventPayload): Promise<GenericSuccessResponse> {
-    return this.repo.em.transactional(
+    let withPrizes = false;
+    const result = await this.repo.em.transactional(
       async () => {
-        const event = await this.repo.em.findOne(EventEntity, genericEventPayload.eventId);
+        const event = await this.repo.em.findOne(EventEntity, genericEventPayload.eventId, {
+          lockMode: LockMode.PESSIMISTIC_WRITE,
+          refresh: true,
+        });
         if (!event) {
           throw new Error(`Event with id ${genericEventPayload.eventId} not found`);
         }
@@ -1227,6 +1242,22 @@ export class EventModel extends Model {
           throw new Error("You don't have the necessary permissions to update the event");
         }
 
+        const prizes = this.getModel(TournamentPrizeModel);
+        withPrizes = prizes.hasPrizes(event);
+        if (event.finished) return { success: true };
+        if (withPrizes) {
+          await prizes.checkFinishedSessions(event);
+          const { list } = await this.getRatingTable(
+            [event.id],
+            'rating',
+            'desc',
+            false,
+            true,
+            null,
+            null
+          );
+          await prizes.schedule(event, list);
+        }
         event.finished = 1;
         this.repo.em.persist(event);
 
@@ -1234,6 +1265,9 @@ export class EventModel extends Model {
       },
       { propagation: TransactionPropagation.REQUIRED }
     );
+    if (withPrizes)
+      await this.getModel(TournamentPrizeModel).deliverPending(genericEventPayload.eventId);
+    return result;
   }
 
   async toggleListed(genericEventPayload: GenericEventPayload): Promise<GenericSuccessResponse> {

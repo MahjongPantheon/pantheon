@@ -3028,3 +3028,23 @@ msgstr ""
 #: app/pages/PlayersManage/ManagementTab.tsx:186:14
 msgid "Register all players online in this lobby"
 msgstr ""
+
+#: app/pages/OwnedEventsEdit/PrizeSettings.tsx:28:19
+msgid "1st place"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PrizeSettings.tsx:28:41
+msgid "2nd place"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PrizeSettings.tsx:28:63
+msgid "3rd place"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PrizeSettings.tsx:33:14
+msgid "Crystals"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PrizeSettings.tsx:38:10
+msgid "Prizes are sent when the tournament is finished. They can be claimed once and disappear seven days after claiming."
+msgstr ""

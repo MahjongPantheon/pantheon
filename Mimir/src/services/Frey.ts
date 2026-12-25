@@ -20,6 +20,8 @@ import { ConfigService } from './Config.js';
 import { MetaService } from './Meta.js';
 import {
   ClaimGamingAccounts,
+  DeliverTournamentPrize,
+  type DeliverTournamentPrizePayload,
   CreditGamingAchievement,
   type CreditGamingAchievementPayload,
   GetTournamentBotPlayers,
@@ -147,6 +149,10 @@ export class FreyService {
           signal: AbortSignal.timeout(10000),
         }),
     };
+  }
+
+  DeliverTournamentPrize(payload: DeliverTournamentPrizePayload) {
+    return DeliverTournamentPrize(payload, this.gamingConfig);
   }
 
   ClaimGamingAccounts(payload: GamingAccountsClaimPayload) {

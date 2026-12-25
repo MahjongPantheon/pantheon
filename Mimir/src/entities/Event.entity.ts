@@ -19,14 +19,19 @@ import { Check, Embedded, Entity, Index, PrimaryKey, Property } from '@mikro-orm
 import { OptionalProps } from '@mikro-orm/postgresql';
 
 import { RulesetEntity } from './Ruleset.entity.js';
-import { PlatformType, TournamentGamesStatus, WindShuffleMode } from 'tsclients/proto/atoms.pb.js';
+import {
+  PlatformType,
+  TournamentGamesStatus,
+  WindShuffleMode,
+  type TournamentPrize,
+} from 'tsclients/proto/atoms.pb.js';
 
 @Entity({ tableName: 'event' })
 @Index({ properties: ['finished'] })
 @Index({ properties: ['lobbyId'] })
 @Index({ properties: ['title'] })
 export class EventEntity {
-  [OptionalProps]?: 'spectatorDelaySeconds' | 'freeParticipation';
+  [OptionalProps]?: 'spectatorDelaySeconds' | 'freeParticipation' | 'tournamentPrizes';
   @PrimaryKey()
   id!: number;
 
@@ -99,6 +104,9 @@ export class EventEntity {
     nullable: true,
   })
   lobbyId?: number;
+
+  @Property({ fieldName: 'tournament_prizes', type: 'json' })
+  tournamentPrizes: TournamentPrize[] = [];
 
   @Property({ fieldName: 'free_participation', default: false })
   freeParticipation = false;

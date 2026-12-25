@@ -361,6 +361,7 @@ export class MenuModel {
       const result = await this.api.openOnlineMessage(id);
       if (session !== this.inboxRevision) return;
       this.inbox = this.inbox.map((entry) => (entry === item ? result : entry));
+      this.expireMessages();
       if (revision === this.messageRevision) this.selectedMessage = result;
     } catch (error) {
       if (session !== this.inboxRevision) return;
@@ -402,6 +403,7 @@ export class MenuModel {
       if (session !== this.inboxRevision || personId !== this.credentials.getPersonId()) return;
       if (this.selectedMessageId === selected.id) this.selectedMessage = result;
       this.inbox = this.inbox.map((item) => (item.id === selected.id ? result : item));
+      this.expireMessages();
       ++this.accountRevision;
       ++this.collectionRevision;
       ++this.shopRevision;

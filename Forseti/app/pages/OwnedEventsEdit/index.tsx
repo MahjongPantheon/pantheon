@@ -43,6 +43,7 @@ import {
   UmaType,
   TurnDuration,
   WindShuffleMode,
+  TournamentPrize,
 } from 'tsclients/proto/atoms.pb';
 import { TopActionButton } from '../../components/TopActionButton';
 import { notifications } from '@mantine/notifications';
@@ -102,6 +103,14 @@ export const OwnedEventsEdit: React.FC<{ params: { id?: string; copyId?: string 
         lobbyId: 0, // online
         allowViewOtherTables: false,
         spectatorDelaySeconds: 300,
+        tournamentPrizes: {
+          places: Array.from({ length: 3 }, () => ({
+            coins: 0,
+            gems: 0,
+            silverTickets: 0,
+            goldTickets: 0,
+          })),
+        },
         platformId:
           privilegesLevel === PrivilegesLevel.SUPERADMIN
             ? PlatformType.PLATFORM_TYPE_UNSPECIFIED
@@ -219,7 +228,14 @@ export const OwnedEventsEdit: React.FC<{ params: { id?: string; copyId?: string 
   const setFormValues = (eventData: EventCustom, currentRuleset: RulesetConfig) => {
     setConsistentWindShuffleMode(eventData);
     form.setValues({
-      event: eventData,
+      event: {
+        ...eventData,
+        tournamentPrizes: {
+          places: Array.from({ length: 3 }, (_, index) =>
+            TournamentPrize.initialize(eventData.tournamentPrizes?.places[index])
+          ),
+        },
+      },
       ruleset: {
         ...currentRuleset,
         allowedYaku: currentRuleset.allowedYaku.reduce(

@@ -120,3 +120,11 @@ using `VITE_SKADI_URL` (the public Skadi origin). **Register all players online 
 this lobby** on the Players page snapshots connected participants before seating;
 repeat clicks keep one registration per player. Anonymous identities cannot enter.
 Then fill spare seats with bots and use the usual seating and ready check.
+
+Superadmins can configure silver/gold tickets, coins and crystals for first,
+second and third place on a Pantheon online tournament's settings page. Other
+administrators can save unrelated settings but cannot change prize amounts.
+Finishing waits for all sessions to be recorded, then freezes the rating-table
+order and prizes. Bot placements receive no gifts and do not move the other
+places' prizes. Each winner receives one Skadi message, without a deadline until
+claimed; claiming credits all resources once and starts a seven-day inbox lifetime.

@@ -153,7 +153,7 @@ export async function resolve(specifier, context, nextResolve) {
           }
         })
         .filter((record) => record.status === 'exited');
-      if (exits.length === 4) {
+      if (exits.length === 5) {
         clearTimeout(timer);
         try {
           assert.equal(

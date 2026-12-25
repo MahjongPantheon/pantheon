@@ -25,6 +25,8 @@ service Frey {
   rpc GetOnlineUnreadCount(OnlineAccountPayload) returns (OnlineUnreadCount);
   rpc OpenOnlineMessage(OnlineMessageRequest) returns (OnlineMessage);
   rpc ClaimOnlineMessage(OnlineMessageRequest) returns (OnlineMessage);
+  // Internal, durable delivery receipt is keyed by event and finishing place.
+  rpc DeliverTournamentPrize(DeliverTournamentPrizePayload) returns (GenericSuccessResponse);
   rpc SendOnlineMessage(SendOnlineMessagePayload) returns (OnlineMessage);
   rpc GetSentOnlineMessages(OnlineMessagesPayload)
       returns (OnlineMessagesResponse);
@@ -561,6 +563,14 @@ message BuyOnlineShopItemPayload { string item_id = 1; }
 message SelectOnlineShopItemsPayload {
   string kind = 1;
   repeated string item_ids = 2;
+}
+
+message DeliverTournamentPrizePayload {
+  int32 event_id = 1;
+  int32 place = 2;
+  int32 person_id = 3;
+  string event_title = 4;
+  OnlineMessageResources resources = 5;
 }
 
 message OnlineMessageResources {

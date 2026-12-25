@@ -433,3 +433,12 @@ Their active lobbies are included in every authenticated player's `GetMyEvents`.
 connected-player snapshot atomically before any seating exists. Repeated requests
 preserve existing registrations. Lobby-only access never authorizes an unregistered
 player for a game or Ready confirmation.
+
+Pantheon tournament prizes additionally require `Migration20261225000001` and
+Frey's `20261225-tournament-prizes` migration. Only superadmins can change prize
+configuration. Finish records the final rating-table recipients and amounts in
+an immutable outbox, using the same event lock as completed-session recording.
+Unfinished sessions prevent prize settlement. Delivery is attempted after commit;
+the `tournamentPrizes` cron job recovers pending deliveries after outages or restarts.
+Frey's durable event/place receipt covers a lost reply or a crash before Mimir's
+acknowledgment. Prize configuration is frozen after finish.

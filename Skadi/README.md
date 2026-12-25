@@ -292,3 +292,7 @@ message and achievement claims use their existing one-time receipts. Explicit
 selections and already-owned purchases are also repeatable. Authentication errors,
 invalid requests and cancellation finish immediately. Login/account creation and
 coin refills are not automatically repeated.
+
+Tournament prize messages have no expiry before claiming. The claim response
+starts their seven-day deadline. Skadi immediately reschedules its inbox timer
+from that response, including when a message's deadline changes after opening.
