@@ -130,3 +130,10 @@ export class I18nService {
 }
 
 export const i18n = new I18nService(storage);
+
+/** Native labels must use the same plural-aware catalogue lookup as DOM views. */
+export function nativeText(text: string, args: string[] = []) {
+  if (text === '%1 left') return i18n._nt(['%1 left', '%1 left'], Number(args[0]), args);
+  if (text === 'Unlocked') return i18n._t('Unlocked');
+  return i18n._t(text, args);
+}

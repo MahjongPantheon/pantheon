@@ -32,6 +32,39 @@ test('SK-08: furiten belongs to the active table, not round or session results',
   await expect.poll(() => visible('hud-furiten')).toBe(true);
 });
 
+test('SK-19: Russian achievements and wait counts use translated plural-aware labels', async ({
+  page,
+  context,
+}) => {
+  await context.addCookies([{ name: 'lng', value: 'ru', url: process.env.SKADI_URL! }]);
+  await page.goto(
+    new URL('/screen-preview?embedded=1&screen=achievements', process.env.SKADI_URL).href
+  );
+  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true', {
+    timeout: 30_000,
+  });
+  const text = (name: string) =>
+    canvasUi(page)
+      .all()
+      .then((items) => items.find((item) => item.name === name)?.text);
+  await expect.poll(() => text('profile-played-1-name')).toContain('Сыграть 1 игру');
+  await expect.poll(() => text('profile-played-1-progress')).toBe('Выполнено');
+  await expect.poll(() => text('profile-wind-1-1-name')).toContain('Юг');
+  await page.goto(
+    new URL('/screen-preview?embedded=1&screen=game-furiten', process.env.SKADI_URL).href
+  );
+  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
+  await page.evaluate(() => {
+    window.__skadiSceneTest.previewWaits();
+    return window.__skadiSceneTest.whenIdle();
+  });
+  const point = await page.evaluate(() =>
+    window.__skadiSceneTest.pointForTile({ tileId: 76, seat: 0, zone: 'hand' })
+  );
+  await page.mouse.move(point.x, point.y);
+  await expect.poll(() => text('hud-wait-preview-count-0')).toMatch(/^Остал(?:ась|ось|ись) \d+$/);
+});
+
 test('SK-03: automatic meld passing hides only the call countdown, retaining turn and ron clocks', async ({
   page,
 }) => {

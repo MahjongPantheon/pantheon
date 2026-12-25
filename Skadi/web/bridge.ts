@@ -33,6 +33,7 @@ import { activeClock, clockOffset } from '../app/gui/overlay/components/presenta
 import { playerCharacter } from '../app/gui/overlay/characters/playerCharacter';
 import { challengeSpeech, characterName, characterText } from '../app/i18n/characters';
 import { matchmakingLabels } from '../app/i18n/matchmaking';
+import { achievementTitle } from '../app/i18n/achievements';
 import { isMobileDevice } from '../app/platform';
 import { i18n, isLanguage } from '../app/i18n';
 import { watchReplayAvailability } from '../app/replay/availability';
@@ -199,7 +200,16 @@ function menuData(m: MenuModel, pendingAction: string) {
             ])
           : ''),
     },
-    profile: m.screen === 'profile' ? m.profile : undefined,
+    profile:
+      m.screen === 'profile' && m.profile
+        ? {
+            ...m.profile,
+            achievements: m.profile.achievements.map((item) => ({
+              ...item,
+              title: achievementTitle(item),
+            })),
+          }
+        : undefined,
     profileLoading: m.profileLoading,
     profileHistory:
       m.screen === 'profile' ? m.profileHistory.filter((game) => !game.unavailable) : undefined,

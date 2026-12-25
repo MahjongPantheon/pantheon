@@ -3588,3 +3588,7 @@ msgstr "Откройте меню «Поделиться» или главное
 #: app/gui/application/MenuModel.ts:983:26
 msgid "Sign in to enter tournament lobbies."
 msgstr ""
+
+#: app/i18n.ts:138:35
+msgid "Unlocked"
+msgstr "Выполнено"

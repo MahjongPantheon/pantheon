@@ -21,7 +21,7 @@ import { glyphs as font } from '../assets/table-font/glyphs.json';
 import '../app/styles.css';
 import '../app/pwa';
 import init, { Client } from '../pkg/skadi_rust';
-import { i18n } from '../app/i18n';
+import { i18n, nativeText } from '../app/i18n';
 import { yakuName } from '../app/gui/overlay/components/roundYaku';
 import { characterFraming } from '../app/gui/overlay/characters/portraitFraming';
 import type { CharacterType } from '../app/gui/overlay/characters/CharacterType';
@@ -143,7 +143,7 @@ async function mount() {
         ? numbers.format(Number(text.slice(6)))
         : text.startsWith('yaku:')
           ? yakuName(text.slice(5))
-          : i18n._t(text, args)
+          : nativeText(text, args)
   );
   let renderPaused = false,
     animationOffset = 0,

@@ -3447,3 +3447,7 @@ msgstr "打开浏览器的分享菜单或主菜单，然后选择“添加到主
 #: app/gui/application/MenuModel.ts:983:26
 msgid "Sign in to enter tournament lobbies."
 msgstr ""
+
+#: app/i18n.ts:138:35
+msgid "Unlocked"
+msgstr "已达成"
