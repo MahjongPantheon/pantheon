@@ -628,7 +628,7 @@ impl Scene {
       }));
     }
     let next = pieces(s, revealing, self.discard_factors.as_ref().unwrap());
-    let current: HashMap<_, _> = self
+    let mut current: HashMap<_, _> = self
       .tracks
       .iter()
       .map(|t| {
@@ -639,6 +639,42 @@ impl Scene {
         (t.piece.key, piece)
       })
       .collect();
+    // Concealed live hands use slot keys, not physical tile IDs. Resolve a
+    // newly revealed discard from its public origin rather than always using
+    // the separate draw. When a hand tile leaves, the draw fills its vacated slot.
+    if !restore && s["replay"].is_null() {
+      for p in next
+        .iter()
+        .filter(|p| p.zone == Zone::River && r["lastDiscard"] == p.id)
+      {
+        if current.contains_key(&p.key) {
+          continue;
+        }
+        let from_hand = r["lastDiscardTsumogiri"] == false;
+        let origin = current
+          .values()
+          .filter(|old| old.side == p.side && old.zone == Zone::Hand && old.id < 0)
+          .filter(|old| !from_hand || !old.drawn)
+          .max_by_key(|old| old.index)
+          .cloned();
+        if let Some(mut origin) = origin {
+          if from_hand {
+            if let Some(mut draw) = current
+              .values()
+              .find(|old| old.side == p.side && old.zone == Zone::Hand && old.drawn)
+              .cloned()
+            {
+              draw.key = origin.key;
+              draw.index = origin.index;
+              current.insert(draw.key, draw);
+            }
+          }
+          origin.key = p.key;
+          origin.id = p.id;
+          current.insert(p.key, origin);
+        }
+      }
+    }
     if !restore
       && !round_changed
       && self.tracks.len() == next.len()
@@ -1127,6 +1163,75 @@ impl Scene {
 #[cfg(test)]
 mod tests {
   use super::*;
+  #[test]
+  fn live_concealed_discards_use_the_public_draw_or_hand_origin() {
+    for seat in 1..4 {
+      for tsumogiri in [false, true] {
+        let mut state = serde_json::json!({"currentMatchId":"live", "currentRound": {
+          "playerIndex":0,"hand":[],"handsLengths":[0,0,0,0],
+          "drawnTile":{"player":101+seat,"tile":-1},
+          "tableState":{"players":[101,102,103,104]},"discards":[[],[],[],[]]
+        }});
+        state["currentRound"]["handsLengths"][seat] = 14.into();
+        let mut scene = Scene::default();
+        scene.update(&state, 0., true, false);
+        let old_hand = scene
+          .tracks
+          .iter()
+          .filter(|t| t.piece.side == seat && t.piece.zone == Zone::Hand)
+          .map(|t| t.piece.clone())
+          .collect::<Vec<_>>();
+        let draw = old_hand.iter().find(|p| p.drawn).unwrap();
+        let hand = old_hand
+          .iter()
+          .filter(|p| !p.drawn)
+          .max_by_key(|p| p.index)
+          .unwrap();
+        let origin = if tsumogiri { draw } else { hand };
+        state["currentRound"]["drawnTile"] = V::Null;
+        state["currentRound"]["lastDiscard"] = 28.into();
+        state["currentRound"]["lastDiscardTsumogiri"] = tsumogiri.into();
+        state["currentRound"]["handsLengths"][seat] = 13.into();
+        state["currentRound"]["discards"][seat] = serde_json::json!([28]);
+        scene.update(&state, 100., false, false);
+        let discard = scene
+          .tracks
+          .iter()
+          .find(|t| t.piece.zone == Zone::River)
+          .unwrap();
+        assert_eq!(
+          discard.from, origin.matrix,
+          "seat {seat}, tsumogiri {tsumogiri}"
+        );
+        assert_eq!(discard.duration, 450.);
+        if !tsumogiri {
+          let inserted = scene
+            .tracks
+            .iter()
+            .find(|t| t.piece.key == hand.key)
+            .unwrap();
+          assert_eq!(inserted.from, draw.matrix);
+        }
+        scene.settle(2000.);
+        assert_eq!(
+          scene
+            .tracks
+            .iter()
+            .filter(|t| t.piece.zone == Zone::Hand)
+            .count(),
+          13
+        );
+        assert_eq!(
+          scene
+            .tracks
+            .iter()
+            .filter(|t| t.piece.zone == Zone::River)
+            .count(),
+          1
+        );
+      }
+    }
+  }
   use serde_json::json;
   #[test]
   fn concealed_replay_and_watch_hands_never_reveal_wait_highlights() {

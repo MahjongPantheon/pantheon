@@ -1469,7 +1469,11 @@ impl Client {
             .table(&mut self.ui.a, &self.state, self.ui.v.hover, &pose);
         }
         self.renderer.cut_in_backgrounds(
-          if self.state["zen"].yes() { &[] } else { &self.cuts },
+          if self.state["zen"].yes() {
+            &[]
+          } else {
+            &self.cuts
+          },
           time,
         );
         for cut in &self.cuts {
