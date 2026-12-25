@@ -32,6 +32,7 @@ import { tournamentLobby } from '../../services/mimir/TournamentCoordinator';
 import { isGuestId } from '../../../../Common/guests';
 import type { IFreyClient } from '../../services/frey/IFreyClient';
 import { isLobbyChatMuted } from '../../util/lobbyChat';
+import { rulesets } from '../../rulesets/Rulesets';
 import { sortLobbyPlayers } from '../../../../Common/lobbyModeration';
 
 class ModerationForbidden extends Error {}
@@ -328,6 +329,9 @@ export class LobbyManager {
                 await this.socket.setLobby(this._currentLobby, this._personId!);
                 await this.socket
                   .emit('lobbyEntered', {
+                    ...(this._currentLobby === 0
+                      ? { rules: structuredClone(rulesets.get('Tenhou')!) }
+                      : {}),
                     lobby: this._currentLobby!,
                     usersOnline: online,
                     usersWaiting: waiting,

@@ -3608,3 +3608,99 @@ msgstr "Чтобы пригласить гостя в команду, завер
 #: app/i18n.ts:151:35
 msgid "Rank: %1"
 msgstr "Ранг: %1"
+
+#: app/i18n/lobbyRules.ts:17:9
+msgid "Game length"
+msgstr "Длительность игры"
+
+#: app/i18n/lobbyRules.ts:17:47
+msgid "East only"
+msgstr "Только Восток"
+
+#: app/i18n/lobbyRules.ts:17:70
+msgid "East–South"
+msgstr "Восток–Юг"
+
+#: app/i18n/lobbyRules.ts:18:9
+msgid "Starting points"
+msgstr "Начальные очки"
+
+#: app/i18n/lobbyRules.ts:19:9
+msgid "Target points"
+msgstr "Целевые очки"
+
+#: app/i18n/lobbyRules.ts:20:9
+msgid "Uma"
+msgstr "Ума"
+
+#: app/i18n/lobbyRules.ts:21:9
+msgid "Oka"
+msgstr "Ока"
+
+#: app/i18n/lobbyRules.ts:22:9
+msgid "Equal uma on ties"
+msgstr "Поровну делить ума при равенстве"
+
+#: app/i18n/lobbyRules.ts:23:9
+msgid "Remaining riichi sticks to winner"
+msgstr "Оставшиеся палочки риичи — победителю"
+
+#: app/i18n/lobbyRules.ts:24:9
+msgid "Excluded yaku"
+msgstr "Исключённые яку"
+
+#: app/i18n/lobbyRules.ts:25:9
+msgid "Additional rounds"
+msgstr "Дополнительные раунды"
+
+#: app/i18n/lobbyRules.ts:26:9
+msgid "Multiple ron"
+msgstr "Множественный рон"
+
+#: app/i18n/lobbyRules.ts:27:9
+msgid "Tobi"
+msgstr "Тоби"
+
+#: app/i18n/lobbyRules.ts:29:9
+msgid "Kiriage mangan"
+msgstr "Кириаге манган"
+
+#: app/i18n/lobbyRules.ts:30:9
+msgid "Open tanyao"
+msgstr "Открытое танъяо"
+
+#: app/i18n/lobbyRules.ts:31:9
+msgid "Red fives"
+msgstr "Красные пятёрки"
+
+#: app/i18n/lobbyRules.ts:32:9
+msgid "Leading dealer may end the game"
+msgstr "Лидирующий дилер может завершить игру"
+
+#: app/i18n/lobbyRules.ts:33:9
+msgid "Multiple yakuman"
+msgstr "Сложение якуманов"
+
+#: app/i18n/lobbyRules.ts:34:9
+msgid "Nagashi mangan"
+msgstr "Нагаси манган"
+
+#: app/i18n/lobbyRules.ts:35:9
+msgid "Pao"
+msgstr "Пао"
+
+#: app/i18n/lobbyRules.ts:36:9
+msgid "Decision time: reserve + turn"
+msgstr "Время решения: запас + ход"
+
+#: app/i18n/lobbyRules.ts:37:9
+msgid "Wait hints"
+msgstr "Подсказки ожиданий"
+
+#: app/i18n/lobbyRules.ts:38:9
+msgid "Dora highlights"
+msgstr "Подсветка дор"
+
+#: app/i18n/lobbyRules.ts:43:38
+msgid "Common lobby rules"
+msgstr "Правила общего лобби"

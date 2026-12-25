@@ -2883,6 +2883,7 @@ impl Client {
         }
         self.commands.push(action.into());
       }
+      "lobby-rules" => v.modal = "lobby-rules".into(),
       "forfeit" => v.modal = "forfeit".into(),
       "forfeit-confirm" => {
         v.modal.clear();
@@ -3156,6 +3157,7 @@ impl Client {
       u.menu(&self.state);
     }
     match u.v.modal.as_str() {
+      "lobby-rules" => u.lobby_rules(&self.state),
       "forfeit" => u.forfeit_confirmation(),
       "language" => u.language_popup(&self.state),
       "settings" => u.settings(

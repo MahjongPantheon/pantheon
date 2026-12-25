@@ -3546,3 +3546,99 @@ msgstr "손님을 동료로 맞이하려면 동풍전 전체를 마치고 손님
 #: app/i18n.ts:151:35
 msgid "Rank: %1"
 msgstr "등급: %1"
+
+#: app/i18n/lobbyRules.ts:17:9
+msgid "Game length"
+msgstr "대국 길이"
+
+#: app/i18n/lobbyRules.ts:17:47
+msgid "East only"
+msgstr "동풍전"
+
+#: app/i18n/lobbyRules.ts:17:70
+msgid "East–South"
+msgstr "반장전"
+
+#: app/i18n/lobbyRules.ts:18:9
+msgid "Starting points"
+msgstr "시작 점수"
+
+#: app/i18n/lobbyRules.ts:19:9
+msgid "Target points"
+msgstr "목표 점수"
+
+#: app/i18n/lobbyRules.ts:20:9
+msgid "Uma"
+msgstr "우마"
+
+#: app/i18n/lobbyRules.ts:21:9
+msgid "Oka"
+msgstr "오카"
+
+#: app/i18n/lobbyRules.ts:22:9
+msgid "Equal uma on ties"
+msgstr "동점 시 우마 균등 분배"
+
+#: app/i18n/lobbyRules.ts:23:9
+msgid "Remaining riichi sticks to winner"
+msgstr "남은 리치봉을 우승자에게"
+
+#: app/i18n/lobbyRules.ts:24:9
+msgid "Excluded yaku"
+msgstr "제외된 역"
+
+#: app/i18n/lobbyRules.ts:25:9
+msgid "Additional rounds"
+msgstr "추가 라운드"
+
+#: app/i18n/lobbyRules.ts:26:9
+msgid "Multiple ron"
+msgstr "다중 론"
+
+#: app/i18n/lobbyRules.ts:27:9
+msgid "Tobi"
+msgstr "토비"
+
+#: app/i18n/lobbyRules.ts:29:9
+msgid "Kiriage mangan"
+msgstr "절상만관"
+
+#: app/i18n/lobbyRules.ts:30:9
+msgid "Open tanyao"
+msgstr "쿠이탕"
+
+#: app/i18n/lobbyRules.ts:31:9
+msgid "Red fives"
+msgstr "적도라 5"
+
+#: app/i18n/lobbyRules.ts:32:9
+msgid "Leading dealer may end the game"
+msgstr "선두인 친의 대국 종료 허용"
+
+#: app/i18n/lobbyRules.ts:33:9
+msgid "Multiple yakuman"
+msgstr "복합 역만"
+
+#: app/i18n/lobbyRules.ts:34:9
+msgid "Nagashi mangan"
+msgstr "유국만관"
+
+#: app/i18n/lobbyRules.ts:35:9
+msgid "Pao"
+msgstr "책임지불"
+
+#: app/i18n/lobbyRules.ts:36:9
+msgid "Decision time: reserve + turn"
+msgstr "판단 시간: 예비 + 차례"
+
+#: app/i18n/lobbyRules.ts:37:9
+msgid "Wait hints"
+msgstr "대기패 힌트"
+
+#: app/i18n/lobbyRules.ts:38:9
+msgid "Dora highlights"
+msgstr "도라 강조"
+
+#: app/i18n/lobbyRules.ts:43:38
+msgid "Common lobby rules"
+msgstr "공용 로비 규칙"

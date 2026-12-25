@@ -112,6 +112,7 @@ type ServerSideServerToClientPayloads = {
   clientAuthResult: { success: boolean; personId?: number; authToken?: string };
   // Lobby related messages
   lobbyEntered: {
+    rules?: import('./lobbyRules').LobbyRules;
     lobby: number;
     usersOnline: number;
     usersWaiting: number;

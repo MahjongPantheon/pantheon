@@ -47,6 +47,7 @@ import {
 import type { AppActionTypes } from '../app/backend/store/actions';
 import type { IClientState } from '../app/types';
 import type { MagicToolId } from '../../Common/shop';
+import { lobbyRuleRows } from '../app/i18n/lobbyRules';
 import { findSticker } from '../../Common/stickers';
 import { env } from '../app/env';
 import { replay, watch } from './routes';
@@ -141,6 +142,10 @@ function menuData(m: MenuModel, pendingAction: string) {
     eventsError: m.eventsError,
     lobby: m.currentLobby,
     stats: s.lobby,
+    lobbyRules:
+      m.currentLobby === 0 && s.lobby?.current === 0 && s.lobby.rules
+        ? lobbyRuleRows(s.lobby.rules)
+        : undefined,
     lobbyBlocked: Boolean(s.lobbyEnterError),
     canModerateLobby: m.canModerateLobby,
     chatMuted: s.lobbyChatModeration?.lobby === m.currentLobby && s.lobbyChatModeration.muted,

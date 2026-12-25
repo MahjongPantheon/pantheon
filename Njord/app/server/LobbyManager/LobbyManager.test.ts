@@ -22,10 +22,11 @@ import { IRedisClient, RedisClientMock } from '../../util/RedisClient';
 import { matchmakingData, playerInLobby } from '../../util/redisSchema';
 import { WorkerConnector } from '../WorkerConnector/WorkerConnector';
 import { GameWorker } from '../../worker/GameWorker';
+import { rulesets } from '../../rulesets/Rulesets';
 import { factory } from '../../worker/GameManager/testFactory';
 
 describe('LobbyManager', () => {
-  it('should add player to lobby', async () => {
+  it.each([0, 3])('should add player to lobby %s with its effective rules', async (lobby) => {
     const sockets = await getNewConnections();
     const redis = new RedisClientMock();
     const stopWorker = await createWorker(redis);
@@ -35,14 +36,19 @@ describe('LobbyManager', () => {
     const spy = vi.fn();
     sockets[0].onServerEvent('lobbyEntered', spy);
     const stop = await lobbyManager.handleLobbyEvents();
-    expect(await countPlayersInLobby(redis, 3)).toEqual(0);
-    await sockets[0].triggerClientEvent('enterLobby', [{ lobby: 3 }]);
+    expect(await countPlayersInLobby(redis, lobby)).toEqual(0);
+    await sockets[0].triggerClientEvent('enterLobby', [{ lobby }]);
     // wait for promises to resolve
     await new Promise((res) => {
       setTimeout(res, 10);
     });
-    expect(await countPlayersInLobby(redis, 3)).toEqual(1);
-    expect(spy).toHaveBeenCalledWith({ lobby: 3, usersOnline: 1, usersWaiting: 0 });
+    expect(await countPlayersInLobby(redis, lobby)).toEqual(1);
+    expect(spy).toHaveBeenCalledWith({
+      lobby,
+      usersOnline: 1,
+      usersWaiting: 0,
+      ...(lobby === 0 ? { rules: rulesets.get('Tenhou') } : {}),
+    });
     await stop();
     await stopWorker();
   });

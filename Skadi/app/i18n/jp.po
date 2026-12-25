@@ -3542,3 +3542,99 @@ msgstr "仲間に迎えるには東風戦を最後まで遊び、訪問者より
 #: app/i18n.ts:151:35
 msgid "Rank: %1"
 msgstr "段位：%1"
+
+#: app/i18n/lobbyRules.ts:17:9
+msgid "Game length"
+msgstr "対局の長さ"
+
+#: app/i18n/lobbyRules.ts:17:47
+msgid "East only"
+msgstr "東風戦"
+
+#: app/i18n/lobbyRules.ts:17:70
+msgid "East–South"
+msgstr "半荘戦"
+
+#: app/i18n/lobbyRules.ts:18:9
+msgid "Starting points"
+msgstr "開始点数"
+
+#: app/i18n/lobbyRules.ts:19:9
+msgid "Target points"
+msgstr "目標点数"
+
+#: app/i18n/lobbyRules.ts:20:9
+msgid "Uma"
+msgstr "ウマ"
+
+#: app/i18n/lobbyRules.ts:21:9
+msgid "Oka"
+msgstr "オカ"
+
+#: app/i18n/lobbyRules.ts:22:9
+msgid "Equal uma on ties"
+msgstr "同点時はウマを等分"
+
+#: app/i18n/lobbyRules.ts:23:9
+msgid "Remaining riichi sticks to winner"
+msgstr "残った供託は優勝者へ"
+
+#: app/i18n/lobbyRules.ts:24:9
+msgid "Excluded yaku"
+msgstr "不採用の役"
+
+#: app/i18n/lobbyRules.ts:25:9
+msgid "Additional rounds"
+msgstr "延長戦"
+
+#: app/i18n/lobbyRules.ts:26:9
+msgid "Multiple ron"
+msgstr "ダブロン・トリプルロン"
+
+#: app/i18n/lobbyRules.ts:27:9
+msgid "Tobi"
+msgstr "トビ終了"
+
+#: app/i18n/lobbyRules.ts:29:9
+msgid "Kiriage mangan"
+msgstr "切り上げ満貫"
+
+#: app/i18n/lobbyRules.ts:30:9
+msgid "Open tanyao"
+msgstr "喰いタン"
+
+#: app/i18n/lobbyRules.ts:31:9
+msgid "Red fives"
+msgstr "赤5"
+
+#: app/i18n/lobbyRules.ts:32:9
+msgid "Leading dealer may end the game"
+msgstr "トップの親は和了やめ可能"
+
+#: app/i18n/lobbyRules.ts:33:9
+msgid "Multiple yakuman"
+msgstr "複合役満"
+
+#: app/i18n/lobbyRules.ts:34:9
+msgid "Nagashi mangan"
+msgstr "流し満貫"
+
+#: app/i18n/lobbyRules.ts:35:9
+msgid "Pao"
+msgstr "包（責任払い）"
+
+#: app/i18n/lobbyRules.ts:36:9
+msgid "Decision time: reserve + turn"
+msgstr "持ち時間：猶予＋各手番"
+
+#: app/i18n/lobbyRules.ts:37:9
+msgid "Wait hints"
+msgstr "待ちのヒント"
+
+#: app/i18n/lobbyRules.ts:38:9
+msgid "Dora highlights"
+msgstr "ドラの強調表示"
+
+#: app/i18n/lobbyRules.ts:43:38
+msgid "Common lobby rules"
+msgstr "共通ロビーのルール"

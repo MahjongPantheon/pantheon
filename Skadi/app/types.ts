@@ -86,6 +86,7 @@ export type IClientState = {
   authError?: string;
   isWaitingForMatch?: boolean;
   lobby?: {
+    rules?: import('../../Common/lobbyRules').LobbyRules;
     current: number;
     usersOnline: number;
     usersWaiting: number;

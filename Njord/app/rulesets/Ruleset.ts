@@ -15,31 +15,10 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type { TurnDuration } from 'tsclients/proto/atoms.pb';
+import type { LobbyRules } from '../../../Common/lobbyRules';
 import { Yaku } from '../util/yaku';
 
-export interface Ruleset {
-  title: string;
-  uma: [number, number, number, number];
-  equalizeUma: boolean;
-  oka: number;
+export interface Ruleset extends LobbyRules {
   excludedYaku: Yaku[];
-  goalPoints: number;
-  playAdditionalRounds: boolean;
-  riichiGoesToWinner: boolean;
-  startPoints: number;
-  atamahane: boolean;
-  tobi: boolean;
-  kazoeYakuman: boolean;
-  kiriageMangan: boolean;
-  kuitan: boolean;
-  akadora: boolean;
-  agariyame: boolean;
-  stackingYakumans: boolean;
-  nagashiMangan: boolean;
   yakuWithPao: Yaku[];
-  tonpuusen: boolean;
-  turnDuration?: TurnDuration;
-  disableDoraHighlights?: boolean;
-  disableWaitPopups?: boolean;
 }

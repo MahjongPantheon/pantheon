@@ -479,6 +479,9 @@ impl Ui {
   }
   fn cafe_actions(&mut self, s: &V) {
     self.region("lobby-choices", "", "group", [112., 280., 416., 208.]);
+    if s["lobbyRules"].is_object() {
+      self.button("lobby-rules", "Common lobby rules", [120., 528., 400., 56.]);
+    }
     let waiting = s["waiting"].yes();
     for (index, (cmd, name, label, file, enabled)) in [
       (
@@ -512,6 +515,35 @@ impl Ui {
         enabled,
         false,
       );
+    }
+  }
+  pub fn lobby_rules(&mut self, s: &V) {
+    self.shade();
+    self.region(
+      "lobby-rules-dialog",
+      &self.tr("Common lobby rules"),
+      "dialog",
+      [0., 0., 1280., 768.],
+    );
+    self.panel([32., 110., 1216., 642.], PANEL, LINE);
+    self.left(
+      &format!(
+        "{} · {}",
+        self.tr("Common lobby rules"),
+        s["lobbyRules"]["title"].s()
+      ),
+      [48., 22., 1070., 64.],
+      30.,
+      GOLD,
+    );
+    self.icon("close", "Go back", "close.svg", 1190., 14., 72.);
+    for (i, row) in s["lobbyRules"]["rows"].list().iter().enumerate() {
+      let x = 52. + (i % 2) as f64 * 600.;
+      let y = 124. + (i / 2) as f64 * 54.;
+      self.left(row["label"].s(), [x, y, 560., 22.], 18., TEXT);
+      self.tag(&format!("lobby-rule-label-{i}"));
+      self.left(row["value"].s(), [x, y + 22., 560., 28.], 22., GOLD);
+      self.tag(&format!("lobby-rule-value-{i}"));
     }
   }
   fn chat_width(&self, text: &str, bold: bool) -> f64 {

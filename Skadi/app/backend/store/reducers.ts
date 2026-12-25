@@ -367,6 +367,7 @@ export function basicReducer(state: IClientState, action: AppActionTypes): IClie
         lobbyEnterError: undefined,
         lobby: {
           current: action.payload.lobby,
+          rules: action.payload.rules,
           usersOnline: action.payload.usersOnline,
           usersWaiting: action.payload.usersWaiting,
         },
@@ -464,6 +465,7 @@ export function basicReducer(state: IClientState, action: AppActionTypes): IClie
         ...state,
         lobby: {
           current: action.payload.lobby,
+          rules: state.lobby.rules,
           usersOnline: action.payload.usersOnline,
           usersWaiting: action.payload.usersWaiting,
         },

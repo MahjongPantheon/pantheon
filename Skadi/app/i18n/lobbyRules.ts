@@ -1,0 +1,43 @@
+/* This file is part of Pantheon. SPDX-License-Identifier: GPL-3.0-or-later */
+import type { LobbyRules } from '../../../Common/lobbyRules';
+import { turnDuration } from '../../../Common/onlineRules';
+import { TurnDuration } from '../../../Common/tsclients/proto/atoms.pb';
+import { i18n } from '../i18n';
+
+/** Labels belong to Skadi; every value comes from the effective server rules. */
+export function lobbyRuleRows(r: LobbyRules) {
+  const number = (value: number) => new Intl.NumberFormat(i18n.locale).format(value);
+  const row = (label: string, value: string | number | boolean) => ({
+    label: typeof value === 'boolean' ? i18n._t(value ? '%1: on' : '%1: off', [label]) : label,
+    value: typeof value === 'boolean' ? (value ? '✓' : '—') : typeof value === 'number' ? number(value) : value,
+  });
+  const yaku = (value: string) => value === 'daisangen' ? i18n._t('Daisangen') : value === 'daisuushi' ? i18n._t('Daisuushii') : value;
+  const timing = turnDuration(r.turnDuration ?? TurnDuration.TURN_DURATION_UNSPECIFIED);
+  return { title:r.title, rows:[
+    row(i18n._t('Game length'), r.tonpuusen ? i18n._t('East only') : i18n._t('East–South')),
+    row(i18n._t('Starting points'), r.startPoints),
+    row(i18n._t('Target points'), r.goalPoints),
+    row(i18n._t('Uma'), r.uma.map(number).join(' / ')),
+    row(i18n._t('Oka'), r.oka),
+    row(i18n._t('Equal uma on ties'), r.equalizeUma),
+    row(i18n._t('Remaining riichi sticks to winner'), r.riichiGoesToWinner),
+    row(i18n._t('Excluded yaku'), r.excludedYaku.map(yaku).join(', ') || '—'),
+    row(i18n._t('Additional rounds'), r.playAdditionalRounds),
+    row(i18n._t('Multiple ron'), !r.atamahane),
+    row(i18n._t('Tobi'), r.tobi),
+    row(i18n._t('Counted yakuman'), r.kazoeYakuman),
+    row(i18n._t('Kiriage mangan'), r.kiriageMangan),
+    row(i18n._t('Open tanyao'), r.kuitan),
+    row(i18n._t('Red fives'), r.akadora),
+    row(i18n._t('Leading dealer may end the game'), r.agariyame),
+    row(i18n._t('Multiple yakuman'), r.stackingYakumans),
+    row(i18n._t('Nagashi mangan'), r.nagashiMangan),
+    row(i18n._t('Pao'), r.yakuWithPao.map(yaku).join(', ') || '—'),
+    row(i18n._t('Decision time: reserve + turn'), `${timing.reserveMs / 1000} + ${timing.turnMs / 1000}`),
+    row(i18n._t('Wait hints'), !r.disableWaitPopups),
+    row(i18n._t('Dora highlights'), !r.disableDoraHighlights),
+  ]};
+}
+
+/** Native modal title also participates in extraction. */
+export const lobbyRulesTitle = () => i18n._t('Common lobby rules');

@@ -3639,3 +3639,99 @@ msgstr "Beende das gesamte Ostspiel mit mehr Punkten als der Gast, um ihn ins Te
 #: app/i18n.ts:151:35
 msgid "Rank: %1"
 msgstr "Rang: %1"
+
+#: app/i18n/lobbyRules.ts:17:9
+msgid "Game length"
+msgstr "Spieldauer"
+
+#: app/i18n/lobbyRules.ts:17:47
+msgid "East only"
+msgstr "Nur Ost"
+
+#: app/i18n/lobbyRules.ts:17:70
+msgid "East–South"
+msgstr "Ost–Süd"
+
+#: app/i18n/lobbyRules.ts:18:9
+msgid "Starting points"
+msgstr "Startpunkte"
+
+#: app/i18n/lobbyRules.ts:19:9
+msgid "Target points"
+msgstr "Zielpunkte"
+
+#: app/i18n/lobbyRules.ts:20:9
+msgid "Uma"
+msgstr "Uma"
+
+#: app/i18n/lobbyRules.ts:21:9
+msgid "Oka"
+msgstr "Oka"
+
+#: app/i18n/lobbyRules.ts:22:9
+msgid "Equal uma on ties"
+msgstr "Uma bei Gleichstand teilen"
+
+#: app/i18n/lobbyRules.ts:23:9
+msgid "Remaining riichi sticks to winner"
+msgstr "Übrige Riichi-Stäbchen an Sieger"
+
+#: app/i18n/lobbyRules.ts:24:9
+msgid "Excluded yaku"
+msgstr "Ausgeschlossene Yaku"
+
+#: app/i18n/lobbyRules.ts:25:9
+msgid "Additional rounds"
+msgstr "Zusatzrunden"
+
+#: app/i18n/lobbyRules.ts:26:9
+msgid "Multiple ron"
+msgstr "Mehrfach-Ron"
+
+#: app/i18n/lobbyRules.ts:27:9
+msgid "Tobi"
+msgstr "Tobi"
+
+#: app/i18n/lobbyRules.ts:29:9
+msgid "Kiriage mangan"
+msgstr "Kiriage-Mangan"
+
+#: app/i18n/lobbyRules.ts:30:9
+msgid "Open tanyao"
+msgstr "Offenes Tanyao"
+
+#: app/i18n/lobbyRules.ts:31:9
+msgid "Red fives"
+msgstr "Rote Fünfer"
+
+#: app/i18n/lobbyRules.ts:32:9
+msgid "Leading dealer may end the game"
+msgstr "Führender Geber darf Spiel beenden"
+
+#: app/i18n/lobbyRules.ts:33:9
+msgid "Multiple yakuman"
+msgstr "Mehrfach-Yakuman"
+
+#: app/i18n/lobbyRules.ts:34:9
+msgid "Nagashi mangan"
+msgstr "Nagashi-Mangan"
+
+#: app/i18n/lobbyRules.ts:35:9
+msgid "Pao"
+msgstr "Pao"
+
+#: app/i18n/lobbyRules.ts:36:9
+msgid "Decision time: reserve + turn"
+msgstr "Bedenkzeit: Reserve + Zug"
+
+#: app/i18n/lobbyRules.ts:37:9
+msgid "Wait hints"
+msgstr "Wartehinweise"
+
+#: app/i18n/lobbyRules.ts:38:9
+msgid "Dora highlights"
+msgstr "Dora hervorheben"
+
+#: app/i18n/lobbyRules.ts:43:38
+msgid "Common lobby rules"
+msgstr "Regeln der allgemeinen Lobby"

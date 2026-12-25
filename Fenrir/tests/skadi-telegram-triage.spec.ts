@@ -315,7 +315,7 @@ test('SK-16: rank and spectator links have visible explanations and copy feedbac
     new URL('/screen-preview?embedded=1&screen=game-table', process.env.SKADI_URL).href
   );
   await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
-  const feedback = async (value: string) =>
+  const feedback = async (message: string) =>
     page.evaluate(async (value) => {
       const path = '/app/testing/sceneInspection.ts';
       const scene = (await import(path)).currentScene();
@@ -323,7 +323,7 @@ test('SK-16: rank and spectator links have visible explanations and copy feedbac
       state.isAiMatch = false;
       state.watchCopyStatus = value;
       scene.client.update(JSON.stringify(state), performance.now());
-    }, value);
+    }, message);
   await feedback('');
   await expect
     .poll(
@@ -336,4 +336,62 @@ test('SK-16: rank and spectator links have visible explanations and copy feedbac
       async () => (await canvasUi(page).all()).find((c) => c.name === 'watch-link-caption')?.text
     )
     .toBe('Link copied');
+});
+
+test('SK-20: common-lobby rules show authoritative values, survive stats updates and close cleanly', async ({
+  page,
+}) => {
+  await page.goto(new URL('/screen-preview?embedded=1&screen=lobby', process.env.SKADI_URL).href);
+  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
+  await page.evaluate(async () => {
+    const path = '/app/testing/sceneInspection.ts';
+    const rulesPath = '/app/i18n/lobbyRules.ts';
+    const { lobbyRuleRows } = await import(rulesPath);
+    const scene = (await import(path)).currentScene();
+    const rules = {
+      title: 'Server fixture',
+      startPoints: 32000,
+      goalPoints: 40000,
+      uma: [15000, 5000, -5000, -15000],
+      oka: 10000,
+      equalizeUma: false,
+      excludedYaku: [],
+      playAdditionalRounds: false,
+      riichiGoesToWinner: true,
+      atamahane: true,
+      tobi: false,
+      kazoeYakuman: true,
+      kiriageMangan: false,
+      kuitan: true,
+      akadora: false,
+      agariyame: true,
+      stackingYakumans: true,
+      nagashiMangan: false,
+      yakuWithPao: ['daisangen'],
+      tonpuusen: true,
+    };
+    const reducerPath = '/app/backend/store/reducers.ts';
+    const { basicReducer } = await import(reducerPath);
+    const reduced = basicReducer(
+      { lobby: { current: 0, rules, usersOnline: 1, usersWaiting: 0 } } as any,
+      { type: 'INGRESS_LOBBY_CHANGE_STATS', payload: { lobby: 0, usersOnline: 2, usersWaiting: 1 } }
+    );
+    if (reduced.lobby.rules.startPoints !== rules.startPoints)
+      throw new Error('Stats discarded lobby rules');
+    const state = scene.state();
+    state.lobbyRules = lobbyRuleRows(reduced.lobby.rules);
+    scene.client.update(JSON.stringify(state), performance.now());
+  });
+  await canvasUi(page).getByRole('button', { name: 'Common lobby rules', exact: true }).click();
+  const controls = await canvasUi(page).all();
+  expect(controls.find((c) => c.name === 'lobby-rule-value-0')?.text).toBe('East only');
+  expect(controls.find((c) => c.name === 'lobby-rule-value-1')?.text).toBe('32,000');
+  expect(controls.find((c) => c.name === 'lobby-rule-value-2')?.text).toBe('40,000');
+  expect(controls.filter((c) => c.name.startsWith('lobby-rule-value-') && c.visible)).toHaveLength(
+    22
+  );
+  await canvasUi(page).getByRole('button', { name: 'Go back', exact: true }).click();
+  await expect(
+    canvasUi(page).getByRole('button', { name: 'Join match', exact: true })
+  ).toBeVisible();
 });
