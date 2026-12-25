@@ -290,13 +290,11 @@ test('container top borders support snow and release it when the container close
   const outline = await page.evaluate(async () => {
     const path = '/app/testing/sceneInspection.ts';
     const scene = (await import(path)).currentScene();
-    return JSON.parse(scene.client.scene_inspect()).panels.find(
-      (panel: any) =>
-        panel.rect[0] >= 140 &&
-        panel.rect[0] < 144 &&
-        panel.rect[1] >= 40 &&
-        panel.rect[1] < 44 &&
-        panel.rect[2] > 900
+    const { rect } = JSON.parse(scene.client.controls()).find(
+      (control: any) => control.name === 'game-settings-panel'
+    );
+    return JSON.parse(scene.client.scene_inspect()).panels.find((panel: any) =>
+      panel.rect.every((value: number, index: number) => Math.abs(value - rect[index]) < 0.01)
     ).outline as number[][];
   });
   const border = before.snow.surfaces.find(
