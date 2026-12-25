@@ -490,7 +490,11 @@ impl Ui {
     }
   }
   fn game_status(&mut self, s: &V) {
-    if s["currentRound"]["isFuriten"].yes() && s["replay"].is_null() {
+    if s["currentRound"]["isFuriten"].yes()
+      && s["replay"].is_null()
+      && s["currentGame"]["roundConfirmationScreen"].is_null()
+      && s["currentGame"]["sessionResult"].is_null()
+    {
       let rect = [18., 720., 290., 32.];
       self.panel(rect, "#803b47", "#e3a0a5");
       self.region("hud-furiten-panel", &self.tr("Furiten"), "status", rect);
