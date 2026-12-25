@@ -80,12 +80,12 @@ export class LiveGameConnection {
         console.error
       );
     });
-    socket.on('gameReady', () => {
-      void this.ready('connected').catch(console.error);
+    socket.on('gameReady', (data) => {
+      void this.ready('connected', undefined, data?.drawDiscard).catch(console.error);
     });
-    socket.on('syncGame', ({ syncId }) => {
+    socket.on('syncGame', ({ syncId, drawDiscard }) => {
       if (typeof syncId !== 'string' || !syncId.length || syncId.length > 128) return;
-      void this.ready('connected', syncId).catch(console.error);
+      void this.ready('connected', syncId, drawDiscard).catch(console.error);
     });
     socket.on('readyToPlay', () => {
       void this.ready('ready').catch(console.error);
@@ -202,7 +202,7 @@ export class LiveGameConnection {
     });
   }
 
-  private async ready(type: 'connected' | 'ready', syncId?: string) {
+  private async ready(type: 'connected' | 'ready', syncId?: string, initialDrawDiscard?: boolean) {
     if (this.rttMs !== undefined)
       await this.send({ type: 'latency', player: this.personId!, rttMs: this.rttMs });
     return this.send({
@@ -210,6 +210,7 @@ export class LiveGameConnection {
       player: this.personId!,
       connectionId: this.connectionId,
       cosmetics: this.cosmetics,
+      ...(typeof initialDrawDiscard === 'boolean' ? { initialDrawDiscard } : {}),
       ...(syncId === undefined ? {} : { syncId }),
     });
   }

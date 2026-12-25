@@ -83,8 +83,8 @@ type ClientSideClientToServerPayloads = {
   cancelMatchmaking: { lobby: number };
   tournamentReady: { lobby: number; seatingId: string };
   tournamentUnready: { lobby: number; seatingId: string };
-  gameReady: undefined;
-  syncGame: { syncId: string };
+  gameReady: { drawDiscard?: boolean } | undefined;
+  syncGame: { syncId: string; drawDiscard?: boolean };
   readyToPlay: undefined;
   decisionPresented: { requestId: number };
 
@@ -291,7 +291,7 @@ type ServerSideClientToServerListeners = {
   tournamentReady: (data: ClientSideClientToServerPayloads['tournamentReady']) => void;
   tournamentUnready: (data: ClientSideClientToServerPayloads['tournamentUnready']) => void;
   latencyReply: (data: ClientSideClientToServerPayloads['latencyReply']) => void;
-  gameReady: () => void;
+  gameReady: (data?: ClientSideClientToServerPayloads['gameReady']) => void;
   syncGame: (data: ClientSideClientToServerPayloads['syncGame']) => void;
   readyToPlay: () => void;
   leaveCharacterChallenge: () => void;

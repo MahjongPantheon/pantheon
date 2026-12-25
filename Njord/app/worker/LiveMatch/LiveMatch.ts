@@ -458,6 +458,11 @@ export class LiveMatch {
         return;
       }
       if (command.type === 'connected' || command.type === 'ready') {
+        if (!this.automation.has(command.player))
+          this.automation.set(command.player, {
+            ...this.matchAutomation(command.player),
+            drawDiscard: command.initialDrawDiscard === true,
+          });
         clearTimeout(this.disconnectedTimers.get(command.player));
         this.disconnectedTimers.delete(command.player);
         if (command.type === 'ready') this.readyPlayers.add(command.player);

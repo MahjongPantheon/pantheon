@@ -22,6 +22,7 @@ import { responseReference } from '../../../../Common/socket/wire';
 import * as parser from './socketParser';
 import type { ConnectionStatus } from '../../types';
 import { isGuestId } from '../../../../Common/guests';
+import { initialAutomation } from '../util/automation';
 import { saveGuestMatch } from '../util/guest';
 
 export class WebSocketApi {
@@ -31,10 +32,18 @@ export class WebSocketApi {
       this.socket?.emit('sendSticker', { stickerId });
   }
   setAutomation(key: keyof MatchAutomation, enabled: boolean) {
-    if (!this.matchId || !this._authenticated || this.recovering || this.completed) return false;
+    if (
+      !this.sharedAutomation ||
+      !this.matchId ||
+      !this._authenticated ||
+      this.recovering ||
+      this.completed
+    )
+      return false;
     this.socket?.emit('setAutomation', { key, enabled });
     return true;
   }
+  private sharedAutomation = false;
   private cosmeticUnsubscribe?: () => void;
   private _playerId?: number;
   private _authToken?: string;
@@ -122,6 +131,7 @@ export class WebSocketApi {
     matchAutomation: (data) => this._listeners.matchAutomation.forEach((cb) => cb(data)),
     playerCosmetics: (data) => this._listeners.playerCosmetics.forEach((cb) => cb(data)),
     gameSnapshot: (data) => {
+      this.sharedAutomation = !!data.automation;
       if (this.recovering && data.syncId !== this.recoveryRequest) return;
       if (data.timing) {
         const clock = data.timing.clocks[this._playerId!];
@@ -186,11 +196,16 @@ export class WebSocketApi {
     matchReady: (data) => {
       if (isGuestId(this._playerId!)) saveGuestMatch(this._playerId!, data.matchId);
       this.completed = false;
+      if (this.matchId !== data.matchId) this.sharedAutomation = false;
       this.matchId = data.matchId;
       this._aiMatch = data.withAi === true;
       this._listeners.matchReady.forEach((cb) => cb(data));
-      if (this.recovering) this.socket?.emit('syncGame', { syncId: this.recoveryRequest! });
-      else this.socket?.emit('gameReady');
+      if (this.recovering)
+        this.socket?.emit('syncGame', {
+          syncId: this.recoveryRequest!,
+          drawDiscard: initialAutomation().drawDiscard,
+        });
+      else this.socket?.emit('gameReady', { drawDiscard: initialAutomation().drawDiscard });
     },
     matchmakingFailed: (data) => this._listeners.matchmakingFailed.forEach((cb) => cb(data)),
     matchmakingCancelled: (data) => this._listeners.matchmakingCancelled.forEach((cb) => cb(data)),
