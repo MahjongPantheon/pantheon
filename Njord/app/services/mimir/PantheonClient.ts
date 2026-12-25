@@ -15,6 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
+import { fetchWithBackoff, retryableRpc } from '../../../../Common/httpRetry';
 import {
   GetPantheonEventConfig,
   ListPantheonTournaments,
@@ -52,14 +53,18 @@ export class PantheonClient implements PantheonEvents {
       prefix: '/v2',
       baseURL: env.MIMIR_URL_INTERNAL ?? env.MIMIR_URL ?? 'http://mimir.pantheon.internal',
       rpcTransport: (url, options) =>
-        fetch(url, {
-          ...options,
-          headers: {
-            ...options.headers,
-            'X-Internal-Query-Secret': env.INTERNAL_QUERY_SECRET ?? '',
-          },
-          signal: AbortSignal.timeout(10_000),
-        }),
+        fetchWithBackoff(
+          () =>
+            fetch(url, {
+              ...options,
+              headers: {
+                ...options.headers,
+                'X-Internal-Query-Secret': env.INTERNAL_QUERY_SECRET ?? '',
+              },
+              signal: AbortSignal.timeout(10_000),
+            }),
+          retryableRpc(url)
+        ),
     };
   }
 

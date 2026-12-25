@@ -56,6 +56,7 @@ import { ClientConfiguration } from 'twirpscript';
 import { env } from '../../env';
 import { PersonEx } from 'tsclients/proto/atoms.pb';
 import { guestName, guestCharacter, isGuestId } from '../../../../Common/guests';
+import { fetchWithBackoff, retryableRpc } from '../../../../Common/httpRetry';
 import { guestSession } from './guestSession';
 
 // Skadi's profile titles are the online names used throughout chat and gameplay.
@@ -106,11 +107,17 @@ export class TwirpApi {
     this._clientConfFrey.rpcTransport = (url, opts) => {
       Object.keys(opts.headers ?? {}).forEach((key) => headers.set(key, opts.headers[key]));
       headers.set('X-Current-Event-Id', this._eventId ?? '');
-      return fetch(url, {
-        ...opts,
-        body: opts.body instanceof Uint8Array ? new Uint8Array(opts.body) : opts.body,
-        headers,
-      }).then((resp) => {
+      const requestHeaders = new Headers(headers);
+      return fetchWithBackoff(
+        () =>
+          fetch(url, {
+            ...opts,
+            body: opts.body instanceof Uint8Array ? new Uint8Array(opts.body) : opts.body,
+            headers: requestHeaders,
+            signal: AbortSignal.timeout(10_000),
+          }),
+        retryableRpc(url)
+      ).then((resp) => {
         if (!resp.ok) {
           return resp
             .clone()
@@ -122,7 +129,7 @@ export class TwirpApi {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({
-                    source: 'Forseti [twirp]',
+                    source: 'Skadi [twirp]',
                     error: `From: ${
                       typeof window !== 'undefined' && window.location.href
                     } | To: ${url} | Details: ${err.meta.cause}`,

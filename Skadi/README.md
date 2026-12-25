@@ -284,3 +284,11 @@ methods and remaining visual differences. Fenrir exercises full scored sessions,
 registered event access and history, reconnects, gifts, challenges, purchases,
 and offline behavior. Standard media retains the existing CacheFirst policy,
 and Zen keeps its resource exclusions.
+
+API data loads retry transient network/HTTP failures eight times with exponential
+backoff from 50 ms (through 6,400 ms). The UI receives only the final failure.
+Ticket purchases/draws and outfit contributions retain their original request ID;
+message and achievement claims use their existing one-time receipts. Explicit
+selections and already-owned purchases are also repeatable. Authentication errors,
+invalid requests and cancellation finish immediately. Login/account creation and
+coin refills are not automatically repeated.
