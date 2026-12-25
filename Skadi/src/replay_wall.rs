@@ -328,7 +328,14 @@ impl Ui {
       && s["challenge"].is_null()
       && s["replay"].is_null()
     {
-      self.icon("leave-ai", "Exit game", "replay/exit.svg", 1110., 14., 72.);
+      self.icon(
+        "leave-ai",
+        "Exit game",
+        "replay/exit.svg",
+        if s["isAiMatch"].yes() { 1110. } else { 1030. },
+        14.,
+        72.,
+      );
       self.tag("ai-exit-icon");
     }
   }

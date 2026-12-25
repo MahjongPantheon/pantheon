@@ -395,3 +395,28 @@ test('SK-20: common-lobby rules show authoritative values, survive stats updates
     canvasUi(page).getByRole('button', { name: 'Join match', exact: true })
   ).toBeVisible();
 });
+
+test('BACKLOG-01: cancellation and spectator links remain separate controls', async ({ page }) => {
+  await page.goto(
+    new URL('/screen-preview?embedded=1&screen=game-table', process.env.SKADI_URL).href
+  );
+  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
+  const apply = (canCancel: boolean) =>
+    page.evaluate(async (allowed) => {
+      const path = '/app/testing/sceneInspection.ts';
+      const scene = (await import(path)).currentScene();
+      const state = scene.state();
+      state.isAiMatch = false;
+      state.canCancelMatch = allowed;
+      scene.client.update(JSON.stringify(state), performance.now());
+    }, canCancel);
+  await apply(true);
+  const controls = await canvasUi(page).all();
+  const exit = controls.find((c) => c.name === 'ai-exit-icon')!.bounds;
+  const watch = controls.find((c) => c.name === 'copy-watch-link')!.bounds;
+  expect(exit.x + exit.width).toBeLessThan(watch.x);
+  await apply(false);
+  expect((await canvasUi(page).all()).some((c) => c.name === 'ai-exit-icon' && c.visible)).toBe(
+    false
+  );
+});
