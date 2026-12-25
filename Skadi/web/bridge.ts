@@ -102,6 +102,7 @@ export function tableData(s: IClientState) {
     ownClock: !!clock && s.timing?.clocks[s.auth?.playerId ?? 0]?.requestId === clock.requestId,
     connection: s.connection,
     automation: s.automation,
+    canCancelMatch: s.canCancelMatch,
     forced: s.forcedAutomaticPlay,
     challenge: s.characterChallenge,
     cosmetics: s.cosmetics,

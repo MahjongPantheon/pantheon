@@ -123,6 +123,7 @@ export class LiveMatch {
   private readonly readyPlayers = new Set<number>();
   private ended = false;
   private finished = false;
+  private firstHandFinished = false;
   private pausedAt?: number;
   private challengeHeartbeat?: ReturnType<typeof setInterval>;
   private challengeResult?: SessionResult['characterChallenge'];
@@ -223,7 +224,10 @@ export class LiveMatch {
     this.engine = new GameStateManager(
       gameId,
       state,
-      (player, _id, action) => this.outbox.push({ player, action }),
+      (player, _id, action) => {
+        if (action.type === 'egress_endOfRoundConfirmation') this.firstHandFinished = true;
+        this.outbox.push({ player, action });
+      },
       {
         wallSeed: options.seed,
         onAction: (action, recordedState) => {
@@ -354,7 +358,7 @@ export class LiveMatch {
       }
       if (command.type === 'leaveAi') {
         if (
-          this.info.human === command.player &&
+          (this.info.human === command.player || this.canCancelMatch(command.player)) &&
           !this.info.characterChallenge &&
           !this.info.tournament &&
           [...this.connections.values()].includes(command.player)
@@ -520,6 +524,24 @@ export class LiveMatch {
     });
     this.serial = next.catch(() => {});
     return next;
+  }
+
+  private canCancelMatch(player: number) {
+    return (
+      player > 0 &&
+      this.info.lobbyId === 0 &&
+      !this.info.human &&
+      !this.info.tournament &&
+      !this.info.characterChallenge &&
+      !this.firstHandFinished &&
+      !this.finished &&
+      this.engine.state.currentRound === 0 &&
+      this.engine.state.honbaCount === 0 &&
+      this.info.players.length === 4 &&
+      this.bots.length === 3 &&
+      this.humans.length === 1 &&
+      this.humans[0] === player
+    );
   }
 
   private get humans() {
@@ -870,6 +892,7 @@ export class LiveMatch {
           matchId: this.gameId,
           ...(this.info.poolBots ? { poolBots: this.info.poolBots.map(publicPoolBot) } : {}),
           automation: this.matchAutomation(player),
+          canCancelMatch: this.canCancelMatch(player),
           stickerAccess: this.stickerAccess[player],
           cosmetics: { ...this.cosmetics },
           botPlayers: this.info.botPlayers ?? this.bots.map((bot) => bot.playerId),

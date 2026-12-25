@@ -265,6 +265,7 @@ export function basicReducer(state: IClientState, action: AppActionTypes): IClie
       return {
         ...state,
         automation: data.automation ?? state.automation,
+        canCancelMatch: data.canCancelMatch === true,
         stickerAccess: data.stickerAccess,
         cosmetics: data.cosmetics ?? {},
         currentBotPlayers: data.botPlayers ?? state.currentBotPlayers ?? [],
@@ -507,6 +508,7 @@ export function basicReducer(state: IClientState, action: AppActionTypes): IClie
             ? state.automation
             : nextRoundAutomation(state.automation),
         isAiMatch: action.payload.withAi === true,
+        canCancelMatch: false,
         isWaitingForMatch: false,
         currentGame: {
           ...state.currentGame,

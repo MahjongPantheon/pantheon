@@ -324,7 +324,10 @@ impl Ui {
     }
   }
   pub(crate) fn ai_exit(&mut self, s: &V) {
-    if s["isAiMatch"].yes() && s["challenge"].is_null() && s["replay"].is_null() {
+    if (s["isAiMatch"].yes() || s["canCancelMatch"].yes())
+      && s["challenge"].is_null()
+      && s["replay"].is_null()
+    {
       self.icon("leave-ai", "Exit game", "replay/exit.svg", 1110., 14., 72.);
       self.tag("ai-exit-icon");
     }

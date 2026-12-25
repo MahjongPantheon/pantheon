@@ -142,6 +142,8 @@ type ServerSideServerToClientPayloads = {
   matchEnded: { matchId: string; result?: SessionResult };
   gameSnapshot: import('./gameAssistance').GameAssistance & {
     automation?: MatchAutomation;
+    /** General-lobby cancellation is available only before the first hand ends, against three bots. */
+    canCancelMatch?: boolean;
     botPlayers?: number[];
     poolBots?: import('./botPool').PoolBotProfile[];
     stickerAccess?: import('./stickers').StickerAccess;

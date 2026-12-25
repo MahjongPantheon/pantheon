@@ -121,3 +121,58 @@ it.each<LiveMatchInfo>([
     }
   }
 );
+
+it.each([
+  { bots: 3, finishedHand: false, lobbyId: 0, tournament: false, allowed: true },
+  { bots: 2, finishedHand: false, lobbyId: 0, tournament: false, allowed: false },
+  { bots: 1, finishedHand: false, lobbyId: 0, tournament: false, allowed: false },
+  { bots: 0, finishedHand: false, lobbyId: 0, tournament: false, allowed: false },
+  { bots: 3, finishedHand: true, lobbyId: 0, tournament: false, allowed: false },
+  { bots: 3, finishedHand: false, lobbyId: 10, tournament: false, allowed: false },
+  { bots: 3, finishedHand: false, lobbyId: 10, tournament: true, allowed: false },
+])(
+  'enforces early ranked cancellation: $bots bots, first hand ended $finishedHand, lobby $lobbyId',
+  async ({ bots: count, finishedHand, lobbyId, tournament, allowed }) => {
+    const redis = new RedisClientMock();
+    const workers: BotWorker[] = [2, 3, 4].slice(0, count).map((playerId) => ({
+      playerId,
+      connect() {},
+      disconnect: vi.fn(),
+      react() {
+        return undefined;
+      },
+    }));
+    const settle = vi.fn();
+    const match = new LiveMatch(
+      redis,
+      'ranked-cancel',
+      { players: [1, 2, 3, 4], botPlayers: workers.map((b) => b.playerId), lobbyId, tournament },
+      { bots: workers, onRankedCompleted: settle }
+    );
+    const updates: LiveMatchUpdate[] = [];
+    await redis.subscribe<LiveMatchUpdate>(liveGameEgress(match.gameId), (u) => updates.push(u));
+    await redis.set(playerInGame(1), match.gameId);
+    await match.connect();
+    try {
+      await match.receive({ type: 'connected', player: 1, connectionId: 'one' });
+      if (finishedHand)
+        match.engine.requestPlayersEndOfRoundConfirmation(
+          { type: 'abortiveDraw', roundIndex: 0, honbaCount: 0, riichi: [], player: 1 },
+          []
+        );
+      await match.receive({ type: 'connected', player: 1, connectionId: 'second' });
+      const snapshot = updates.filter((u) => u.type === 'snapshot' && u.player === 1).at(-1);
+      expect(snapshot?.type === 'snapshot' && snapshot.snapshot.canCancelMatch).toBe(allowed);
+      await match.receive({ type: 'leaveAi', player: 1 });
+      expect(updates.some((u) => u.type === 'ended')).toBe(allowed);
+      if (allowed) {
+        expect(updates.at(-1)).toEqual({ type: 'ended' });
+        expect(await redis.get(playerInGame(1), '')).toBe('');
+        workers.forEach((bot) => expect(bot.disconnect).toHaveBeenCalledOnce());
+      }
+      expect(settle).not.toHaveBeenCalled();
+    } finally {
+      await match.close();
+    }
+  }
+);

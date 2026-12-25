@@ -428,7 +428,11 @@ export const userActions =
         break;
       case 'EGRESS_LEAVE_AI': {
         const state = mw.getState();
-        if (state.isAiMatch && !state.characterChallenge && state.currentMatchId)
+        if (
+          (state.isAiMatch || state.canCancelMatch) &&
+          !state.characterChallenge &&
+          state.currentMatchId
+        )
           api.leaveAiMatch(state.currentMatchId);
         break;
       }

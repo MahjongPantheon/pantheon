@@ -98,6 +98,7 @@ export type IClientState = {
 
   currentMatchId?: string;
   isAiMatch?: boolean;
+  canCancelMatch?: boolean;
   matchmakingError?: string;
   listenersAlreadySetUp?: boolean;
 
