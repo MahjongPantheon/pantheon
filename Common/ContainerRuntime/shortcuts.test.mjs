@@ -685,3 +685,33 @@ test('failed development creation, launch or preparation never announces readine
     if (options.fail === 'create --build') assert.ok(!has(result.commands, 'ps --all -q'));
   }
 });
+
+test('Skadi E2E starts only its inspection server against an existing source stack', () => {
+  const result = run(['e2e', 'skadi']);
+  assert.equal(result.status, 0, result.stderr);
+  const start = result.commands.find(({ args }) => args.includes('up'));
+  assert.ok(start.args.includes('compose.source.yaml'));
+  assert.ok(start.args.includes('compose.e2e.yaml'));
+  assert.ok(start.args.includes('--no-deps'));
+  assert.ok(start.args.includes('--force-recreate'));
+  assert.deepEqual(
+    start.args.filter((arg) => arg.endsWith('.pantheon.internal')),
+    ['skadi.pantheon.internal']
+  );
+  assert.ok(!has(result.commands, 'tasks.sh build'));
+  assert.ok(has(result.commands, 'ps --all -q skadi.pantheon.internal'));
+  assert.ok(
+    result.commands
+      .filter(({ args }) => args.includes('ps') && args.includes('--all'))
+      .every(({ args }) => args.at(-1) === 'skadi.pantheon.internal')
+  );
+  for (const options of [
+    { actualMode: 'image' },
+    { actualMode: 'dev' },
+    { absent: ['frey.pantheon.internal'] },
+  ]) {
+    const rejected = run(['e2e', 'skadi'], options);
+    assert.notEqual(rejected.status, 0);
+    assert.ok(!has(rejected.commands, 'up -d'));
+  }
+});

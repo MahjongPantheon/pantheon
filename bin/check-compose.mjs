@@ -198,6 +198,26 @@ for (const name of applications) {
 }
 assert.equal(load('local').services['reverse-proxy'].ports[0].published, '80');
 assert.equal(load('local').services['reverse-proxy'].restart, 'unless-stopped');
+for (const arch of ['amd64', 'arm64']) {
+  const data = load(`e2e-skadi-${arch}`);
+  assertRegistryPackages(data, `e2e-skadi-${arch}`);
+  assertRestartPolicies(data, `e2e-skadi-${arch}`);
+  assertLogRotation(data, `e2e-skadi-${arch}`);
+  for (const name of applications) {
+    const service = data.services[`${name}.pantheon.internal`];
+    const development = name === 'skadi';
+    assert.equal(service.environment.NODE_ENV, development ? 'development' : 'production');
+    assert.equal(service.environment.PANTHEON_MODE, development ? 'development' : 'production');
+    assert.equal(service.environment.PANTHEON_PRODUCTION_WORKERS, development ? 'false' : 'true');
+    assert.equal(service.environment.PANTHEON_DEV_WATCH, development ? 'true' : 'false');
+    assert.deepEqual(service.ports, load(`source-${arch}`).services[`${name}.pantheon.internal`].ports);
+  }
+}
+assert.equal(
+  JSON.stringify(sorted(load('e2e-skadi-amd64'))).replaceAll('amd64', 'ARCH'),
+  JSON.stringify(sorted(load('e2e-skadi-arm64'))).replaceAll('arm64', 'ARCH'),
+  'Skadi E2E: architecture drift'
+);
 for (const arch of ['amd64', 'arm64'])
   assert.ok(read(`compatibility-${arch}.txt`).includes(`pantheon-frey-${arch}:`));
 console.log(

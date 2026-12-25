@@ -457,14 +457,22 @@ environment is running (`./run dev`) and use `./run e2e dev` command in separate
 development build, so no SSR is tested locally. This starts only Fenrir with the development environment; it does not rebuild or recreate the application services.
 
 To test the production images and their startup behavior, follow [Testing production images locally](#testing-production-images-locally).
-For the existing source-mounted production-bundle e2e flow, stop development and run:
+For the source-mounted CI flow, stop development and run:
 
 ```
 ./run e2e prepare
+./run exec Fenrir env SKADI_EXPECT_MODE=production bash tasks.sh run skadi-startup.spec.ts --project=chromium --workers=1 --retries=0
+./run e2e skadi
 PANTHEON_STACK_MODE=source ./run e2e run
 ```
 
-The production-build flow uses `Env/.env.e2e` and `.pantheon.internal` hosts. The `.pantheon.local` hosts proxy development servers and require `./run dev`.
+This flow uses `Env/.env.e2e` and `.pantheon.internal` hosts. It first checks
+Skadi's compiled production startup, including the embedded login form and the
+absence of inspection hooks. `e2e skadi` then recreates only Skadi with its Vite
+server for canvas inspection and source-module fixtures; other services retain
+their compiled production builds. It requires the source stack from `e2e prepare`
+and keeps existing ports. The `.pantheon.local` hosts proxy development servers
+and require `./run dev`.
 For account-backed cases, configure an existing fixture superadmin in the ignored `Fenrir/.env.e2e.local` file as described in [Fenrir's README](Fenrir/README.md).
 GitHub CI bootstraps the default administrator in its fresh test database and uses it only to create ordinary fixture accounts through Frey's guarded e2e API.
 

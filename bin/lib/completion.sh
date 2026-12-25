@@ -37,7 +37,7 @@ completion_candidates() {
       if (( position == 1 )); then completion_words extract compile
       else completion_words tyr forseti sigrun bragi skadi; fi
       ;;
-    e2e) (( position != 1 )) || completion_words dev prepare run ui ;;
+    e2e) (( position != 1 )) || completion_words dev prepare skadi run ui ;;
     db) (( position != 1 )) || completion_words export import create-frey2 create-mimir2 ensure-mimir-migrations-privileges ;;
     backup) (( position != 1 )) || completion_words pubkey history restore ;;
     maintenance) (( position != 1 )) || completion_words reset migrate-frey1 migrate-mimir1 release-tag ;;

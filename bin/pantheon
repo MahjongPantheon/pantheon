@@ -61,6 +61,10 @@ compose() {
   local files=(-f compose.yaml -f "compose.$PANTHEON_STACK_MODE.yaml")
   if [[ ${PANTHEON_LOCAL:-false} == true ]]; then files+=(-f compose.local.yaml); fi
   if [[ ${PANTHEON_BUILD:-false} == true ]]; then files+=(-f compose.build.yaml); fi
+  if [[ ${PANTHEON_E2E_SKADI_DEV:-false} == true ]]; then
+    [[ $PANTHEON_STACK_MODE == source ]] || fail 'Skadi E2E inspection requires the source stack.'
+    files+=(-f compose.e2e.yaml)
+  fi
   if [[ ${PANTHEON_COMPOSE_EXEC:-false} == true ]]; then
     exec "${provider[@]}" --project-name "$COMPOSE_PROJECT_NAME" "${files[@]}" --env-file "Env/$ENV_FILENAME" "$@"
   fi
@@ -266,6 +270,18 @@ case "$command" in
         compose --profile e2e up -d --no-deps fenrir.pantheon.internal
         service_task Fenrir deps
         ;;
+      skadi)
+        export ENV_FILENAME=${ENV_FILENAME:-.env.e2e} PANTHEON_STACK_MODE=source
+        export SOURCE_RUNTIME_MODE=production SOURCE_NODE_ENV=production PANTHEON_PRODUCTION_WORKERS=true
+        export PANTHEON_E2E_SKADI_DEV=true
+        id=$(compose ps -q frey.pantheon.internal)
+        [[ -n $id ]] || fail 'Run e2e prepare before starting the Skadi browser-test server.'
+        mode=$("${runtime[@]}" inspect --format '{{index .Config.Labels "io.pantheon.mode"}}' "$id")
+        [[ $mode == source ]] || fail 'Skadi E2E inspection requires source mode. Run e2e prepare first.'
+        set_applications Skadi
+        compose up -d --no-build --no-deps --force-recreate skadi.pantheon.internal
+        wait_ready
+        ;;
       dev|run|ui)
         if [[ $action == dev ]]; then export ENV_FILENAME=.env.development
         else export ENV_FILENAME=${ENV_FILENAME:-.env.e2e}; fi
@@ -273,7 +289,7 @@ case "$command" in
         service_task Fenrir deps
         if [[ $action == ui ]]; then service_task Fenrir ui "$@"; else service_task Fenrir run "$@"; fi
         ;;
-      *) fail 'Usage: e2e {dev|prepare|run|ui} [PLAYWRIGHT ARGS...]' ;;
+      *) fail 'Usage: e2e {dev|prepare|skadi|run|ui} [PLAYWRIGHT ARGS...]' ;;
     esac
     ;;
   db) database_command "$@" ;;
@@ -427,7 +443,7 @@ Usage: bin/pantheon COMMAND
   i18n {extract|compile} [SERVICE...] Update translation files
   seed [default|big-event|tournament] Confirm and seed development data
   proto-gen                         Generate clients and refresh dependencies
-  e2e {dev|prepare|run|ui} [ARGS...]  Development or compiled Playwright flows
+  e2e {dev|prepare|skadi|run|ui} [ARGS...]  Development or compiled Playwright flows
   infra-test                        Runtime regressions and Compose invariants
   benchmark [ARGS...]                Run Njord bots in a separate disposable container
   db {export|import} [FILE]          Database transfer (import confirms)

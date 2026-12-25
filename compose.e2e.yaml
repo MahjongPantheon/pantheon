@@ -1,0 +1,10 @@
+# Browser inspection and source-module fixtures belong to the isolated E2E stack.
+# Published images and the ordinary source-production stack keep static Skadi.
+services:
+  skadi.pantheon.internal:
+    environment:
+      PANTHEON_MODE: development
+      NODE_ENV: development
+      PANTHEON_PRODUCTION_WORKERS: 'false'
+      PANTHEON_PREPARE_DEVELOPMENT: 'true'
+      PANTHEON_DEV_WATCH: 'true'
