@@ -6,8 +6,8 @@
 
 Features:
 
-- Allows user profile management
-- With the optional add-on enabled, profiles include a separate **Pantheon nickname** for online games and chat.
+- Allows user profile management with General information and Nicknames tabs
+- With the optional add-on enabled, profiles include a separate **Little Sparrow nickname** for online games and chat.
   Nicknames contain at most 12 Unicode characters and are unique regardless of
   case. Leaving this field empty displays **NoName**. Users can edit their own
   nickname; superadmins can also set it when creating or editing an account.

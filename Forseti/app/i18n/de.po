@@ -3359,3 +3359,15 @@ msgstr ""
 #: app/pages/OwnedEventsEdit/BasicSettings.tsx:54:47
 msgid "Tournament in Little Sparrow"
 msgstr ""
+
+#: app/pages/ProfileManage.tsx:241:44
+msgid "General information"
+msgstr ""
+
+#: app/pages/ProfileManage.tsx:355:30 app/pages/ProfileManageAdmin.tsx:267:24
+msgid "Little Sparrow nickname"
+msgstr ""
+
+#: app/pages/ProfileManage.tsx:242:46
+msgid "Nicknames"
+msgstr ""

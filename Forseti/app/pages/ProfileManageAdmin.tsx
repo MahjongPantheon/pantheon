@@ -264,7 +264,7 @@ export const ProfileManageAdmin: React.FC<{ params: { id?: string } }> = ({ para
               <Space h='md' />
               <TextInput
                 leftSection={<IconIdBadge2 size='1rem' />}
-                label={i18n._t('Pantheon nickname')}
+                label={i18n._t('Little Sparrow nickname')}
                 description={i18n._t(
                   'Shown in online games and chat. Up to 12 characters, unique ignoring case. Leave empty to use NoName.'
                 )}

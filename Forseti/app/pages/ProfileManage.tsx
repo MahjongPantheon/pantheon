@@ -33,6 +33,7 @@ import {
   Space,
   Text,
   TextInput,
+  Tabs,
 } from '@mantine/core';
 import {
   IconCircleCheck,
@@ -70,6 +71,7 @@ export const ProfileManage: React.FC = () => {
   const personId = storage.getPersonId()!;
   const formRef = useRef<HTMLFormElement>(null);
   const [countries, setCountries] = useState<Array<{ value: string; label: string }>>([]);
+  const [activeTab, setActiveTab] = useState<string | null>('general');
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
@@ -164,10 +166,12 @@ export const ProfileManage: React.FC = () => {
         .catch((err: unknown) => {
           setIsSaving(false);
           if (isNicknameTaken(err)) {
+            setActiveTab('nicknames');
             form.setFieldError('nickname', i18n._t('This nickname is already taken'));
             return;
           }
           if (isRoninIdTaken(err)) {
+            setActiveTab('nicknames');
             form.setFieldError('roninId', i18n._t('This Ronin nickname is already taken'));
             return;
           }
@@ -222,138 +226,159 @@ export const ProfileManage: React.FC = () => {
       <Container data-testid='forseti-profile-page'>
         <LoadingOverlay visible={isLoading} overlayProps={{ opacity: 1 }} />
         <Box pos='relative'>
-          <form ref={formRef} onSubmit={form.onSubmit(submitForm)}>
-            <TextInput
-              disabled={true}
-              leftSection={<IconMail size='1rem' />}
-              label={i18n._t('Your e-mail address')}
-              description={i18n._t(
-                'Your e-mail will not be shared with anyone else and will not be visible anywhere. If you want to change your address, contact chief administrator.'
-              )}
-              data-testid='forseti-profile-manage-email'
-              {...form.getInputProps('email')}
-            />
-            <Space h='md' />
-            <TextInput
-              leftSection={<IconId size='1rem' />}
-              label={i18n._t('Player title')}
-              description={i18n._t(
-                "This is a title that will be shown in rating table and in mobile assistant, also event administrators will use this title to find you and add to the event. Please don't use your single name here, as it's not unique enough. Name and surname is fine."
-              )}
-              data-testid='forseti-profile-manage-title'
-              {...form.getInputProps('title')}
-            />
-            {addonEnabled && (
-              <>
+          <form
+            ref={formRef}
+            onSubmit={form.onSubmit(submitForm, (errors) => {
+              setActiveTab(
+                Object.keys(errors).some((key) => ['nickname', 'tenhouId', 'roninId'].includes(key))
+                  ? 'nicknames'
+                  : 'general'
+              );
+            })}
+          >
+            <Tabs value={activeTab} onChange={setActiveTab} keepMountedMode='display-none'>
+              <Tabs.List>
+                <Tabs.Tab value='general'>{i18n._t('General information')}</Tabs.Tab>
+                <Tabs.Tab value='nicknames'>{i18n._t('Nicknames')}</Tabs.Tab>
+              </Tabs.List>
+              <Tabs.Panel value='general' pt='md'>
+                <TextInput
+                  disabled={true}
+                  leftSection={<IconMail size='1rem' />}
+                  label={i18n._t('Your e-mail address')}
+                  description={i18n._t(
+                    'Your e-mail will not be shared with anyone else and will not be visible anywhere. If you want to change your address, contact chief administrator.'
+                  )}
+                  data-testid='forseti-profile-manage-email'
+                  {...form.getInputProps('email')}
+                />
+                <Space h='md' />
+                <TextInput
+                  leftSection={<IconId size='1rem' />}
+                  label={i18n._t('Player title')}
+                  description={i18n._t(
+                    "This is a title that will be shown in rating table and in mobile assistant, also event administrators will use this title to find you and add to the event. Please don't use your single name here, as it's not unique enough. Name and surname is fine."
+                  )}
+                  data-testid='forseti-profile-manage-title'
+                  {...form.getInputProps('title')}
+                />
+                <TextInput
+                  data-testid='forseti-profile-system-id'
+                  disabled={true}
+                  leftSection={<IconNumber size='1rem' />}
+                  label={i18n._t('System ID')}
+                  description={i18n._t('Numerical identifier of your user profile.')}
+                  value={personId}
+                />
+                <Space h='md' />
+                <Select
+                  leftSection={<IconMap2 size='1rem' />}
+                  label={i18n._t('Country')}
+                  searchable
+                  nothingFoundMessage={i18n._t('Nothing found')}
+                  maxDropdownHeight={280}
+                  data={countries}
+                  data-testid='forseti-profile-manage-country'
+                  {...form.getInputProps('country')}
+                />
+                <Space h='md' />
+                <TextInput
+                  leftSection={<IconMapPin size='1rem' />}
+                  label={i18n._t('City')}
+                  data-testid='forseti-profile-manage-city'
+                  {...form.getInputProps('city')}
+                />
+                <Space h='md' />
+                <TextInput
+                  leftSection={<IconPhoneCall size='1rem' />}
+                  label={i18n._t('Phone number')}
+                  data-testid='forseti-profile-manage-phone'
+                  {...form.getInputProps('phone')}
+                />
+                <Space h='md' />
+                <Checkbox
+                  label={i18n._t('Show user avatar')}
+                  description={i18n._t(
+                    'If checked, uploaded avatar will be shown instead of default circle with initials. If no avatar is uploaded, the default circle will be shown.'
+                  )}
+                  data-testid='forseti-profile-manage-has-avatar'
+                  {...form.getInputProps('hasAvatar', { type: 'checkbox' })}
+                />
+                <Space h='md' />
+                {form.getTransformedValues().hasAvatar && (
+                  <>
+                    <Group>
+                      <Avatar
+                        radius='xl'
+                        src={
+                          avatarData ?? `${env.urls.gullveig}/files/avatars/user_${personId}.jpg`
+                        }
+                      ></Avatar>
+                      <FileUploadButton
+                        i18n={i18n}
+                        onChange={updateAvatar}
+                        testId='forseti-profile-avatar-upload'
+                      />
+                    </Group>
+                    <div
+                      style={{
+                        color: '#909296',
+                        fontSize: 'calc(0.875rem - 0.125rem)',
+                        lineHeight: 1.2,
+                        display: 'block',
+                        marginTop: 'calc(0.625rem / 2)',
+                      }}
+                    >
+                      {i18n._t(
+                        "Avatar should be an image file. It's recommended to upload a square-sized image, otherwise it will be cropped to center square. File size should not be more than 256 KB."
+                      )}
+                    </div>
+                  </>
+                )}
+                <Space h='md' />
+                <Divider label={i18n._t('Danger zone')} labelPosition='center' color='red' />
+                <Space h='md' />
+                <Button
+                  data-testid='forseti-profile-remove-open'
+                  color='red'
+                  onClick={setRemoveConfirmationShown}
+                >
+                  {i18n._t('Remove my account')}
+                </Button>
+              </Tabs.Panel>
+              <Tabs.Panel value='nicknames' pt='md'>
+                {addonEnabled && (
+                  <>
+                    <Space h='md' />
+                    <TextInput
+                      leftSection={<IconIdBadge2 size='1rem' />}
+                      label={i18n._t('Little Sparrow nickname')}
+                      description={i18n._t(
+                        'Shown in online games and chat. Up to 12 characters, unique ignoring case. Leave empty to use NoName.'
+                      )}
+                      placeholder='NoName'
+                      data-testid='forseti-profile-manage-nickname'
+                      {...form.getInputProps('nickname')}
+                    />
+                    <Space h='md' />
+                  </>
+                )}
+                <TextInput
+                  leftSection={<IconIdBadge2 size='1rem' />}
+                  label={i18n._t('Tenhou nickname')}
+                  data-testid='forseti-profile-manage-tenhou-id'
+                  {...form.getInputProps('tenhouId')}
+                />
                 <Space h='md' />
                 <TextInput
                   leftSection={<IconIdBadge2 size='1rem' />}
-                  label={i18n._t('Pantheon nickname')}
-                  description={i18n._t(
-                    'Shown in online games and chat. Up to 12 characters, unique ignoring case. Leave empty to use NoName.'
-                  )}
-                  placeholder='NoName'
-                  data-testid='forseti-profile-manage-nickname'
-                  {...form.getInputProps('nickname')}
+                  label={i18n._t('Ronin nickname')}
+                  data-testid='forseti-profile-manage-ronin-id'
+                  {...form.getInputProps('roninId')}
                 />
                 <Space h='md' />
-              </>
-            )}
-            <TextInput
-              data-testid='forseti-profile-system-id'
-              disabled={true}
-              leftSection={<IconNumber size='1rem' />}
-              label={i18n._t('System ID')}
-              description={i18n._t('Numerical identifier of your user profile.')}
-              value={personId}
-            />
-            <Space h='md' />
-            <Select
-              leftSection={<IconMap2 size='1rem' />}
-              label={i18n._t('Country')}
-              searchable
-              nothingFoundMessage={i18n._t('Nothing found')}
-              maxDropdownHeight={280}
-              data={countries}
-              data-testid='forseti-profile-manage-country'
-              {...form.getInputProps('country')}
-            />
-            <Space h='md' />
-            <TextInput
-              leftSection={<IconMapPin size='1rem' />}
-              label={i18n._t('City')}
-              data-testid='forseti-profile-manage-city'
-              {...form.getInputProps('city')}
-            />
-            <Space h='md' />
-            <TextInput
-              leftSection={<IconPhoneCall size='1rem' />}
-              label={i18n._t('Phone number')}
-              data-testid='forseti-profile-manage-phone'
-              {...form.getInputProps('phone')}
-            />
-            <Space h='md' />
-            <TextInput
-              leftSection={<IconIdBadge2 size='1rem' />}
-              label={i18n._t('Tenhou nickname')}
-              data-testid='forseti-profile-manage-tenhou-id'
-              {...form.getInputProps('tenhouId')}
-            />
-            <Space h='md' />
-            <TextInput
-              leftSection={<IconIdBadge2 size='1rem' />}
-              label={i18n._t('Ronin nickname')}
-              data-testid='forseti-profile-manage-ronin-id'
-              {...form.getInputProps('roninId')}
-            />
-            <Space h='md' />
-            <Checkbox
-              label={i18n._t('Show user avatar')}
-              description={i18n._t(
-                'If checked, uploaded avatar will be shown instead of default circle with initials. If no avatar is uploaded, the default circle will be shown.'
-              )}
-              data-testid='forseti-profile-manage-has-avatar'
-              {...form.getInputProps('hasAvatar', { type: 'checkbox' })}
-            />
-            <Space h='md' />
-            {form.getTransformedValues().hasAvatar && (
-              <>
-                <Group>
-                  <Avatar
-                    radius='xl'
-                    src={avatarData ?? `${env.urls.gullveig}/files/avatars/user_${personId}.jpg`}
-                  ></Avatar>
-                  <FileUploadButton
-                    i18n={i18n}
-                    onChange={updateAvatar}
-                    testId='forseti-profile-avatar-upload'
-                  />
-                </Group>
-                <div
-                  style={{
-                    color: '#909296',
-                    fontSize: 'calc(0.875rem - 0.125rem)',
-                    lineHeight: 1.2,
-                    display: 'block',
-                    marginTop: 'calc(0.625rem / 2)',
-                  }}
-                >
-                  {i18n._t(
-                    "Avatar should be an image file. It's recommended to upload a square-sized image, otherwise it will be cropped to center square. File size should not be more than 256 KB."
-                  )}
-                </div>
-              </>
-            )}
-            <Space h='md' />
-            <Divider label={i18n._t('Danger zone')} labelPosition='center' color='red' />
-            <Space h='md' />
-            <Button
-              data-testid='forseti-profile-remove-open'
-              color='red'
-              onClick={setRemoveConfirmationShown}
-            >
-              {i18n._t('Remove my account')}
-            </Button>
+              </Tabs.Panel>
+            </Tabs>
             <TopActionButton
               testId='forseti-profile-save'
               title={isSaved ? i18n._t('Changes saved!') : i18n._t('Save changes')}

@@ -188,3 +188,21 @@ it('hides the nickname and leaves it out of profile updates when disabled', asyn
   expect(api.updatePersonalInfo).toHaveBeenCalledTimes(1);
   expect(api.updatePersonalInfo.mock.calls[0][13]).toBeUndefined();
 });
+
+it('separates general information and nicknames while preserving edits across tabs', async () => {
+  const tabs = [...container.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  expect(tabs.map((tab) => tab.textContent)).toEqual(['General information', 'Nicknames']);
+  expect(tabs[0].getAttribute('aria-selected')).toBe('true');
+  const input = container.querySelector<HTMLInputElement>(
+    '[data-testid="forseti-profile-manage-nickname"]'
+  )!;
+  expect(input.closest('[role="tabpanel"]')?.id).toContain('nicknames');
+  expect(input.closest('.mantine-InputWrapper-root')?.textContent).toContain(
+    'Little Sparrow nickname'
+  );
+  await act(async () => tabs[1].click());
+  await setNickname('NewName');
+  await act(async () => tabs[0].click());
+  await save();
+  expect(api.updatePersonalInfo.mock.calls[0][13]).toBe('NewName');
+});
