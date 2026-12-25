@@ -32,6 +32,7 @@ export type LiveMatchInfo = {
   tableIndex?: number;
 };
 export type LiveMatchCommand =
+  | { type: 'automation'; player: number; key: keyof MatchAutomation; enabled: boolean }
   | { type: 'leaveChallenge'; player: number }
   | { type: 'leaveAi'; player: number }
   | { type: 'sticker'; player: number; stickerId: string }
@@ -53,6 +54,7 @@ export type LiveMatchCommand =
       receivedAt?: number;
     };
 export type LiveMatchUpdate =
+  | { type: 'automation'; player: number; automation: MatchAutomation }
   | { type: 'sticker'; sticker: import('../../../Common/stickers').PlayerSticker }
   | { type: 'cosmetics'; cosmetics: Record<number, PlayerCosmetics> }
   | { type: 'action'; player?: number; action: EgressAction & { requestId?: number } }

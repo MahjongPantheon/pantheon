@@ -2683,3 +2683,36 @@ test('Skadi customization: all four players see selected sticks and automatic wi
     await game.close();
   }
 });
+
+test('SK-02: match automation converges across two windows and recovery', async ({
+  browser,
+  request,
+}) => {
+  test.setTimeout(120_000);
+  const game = await table(browser, request, undefined, 'automation-handoff', false, {
+    turnMs: 120_000,
+  });
+  const second = await game.pages[0].context().newPage();
+  const options = (page: typeof second) =>
+    page.evaluate(() => (window.__skadiMultiplayer.state().state as any).automation);
+  try {
+    await second.goto(game.pages[0].url());
+    await second.waitForFunction(() => !!window.__skadiMultiplayer);
+    await expect
+      .poll(() => options(second))
+      .toEqual({ sortHand: true, win: false, passMelds: false, drawDiscard: false });
+    const toggle = (page: typeof second, key: string) =>
+      clickHud(page, key === 'win' ? 'Automatic winning' : 'Automatic pass of melds');
+    await toggle(game.pages[0], 'passMelds');
+    await expect.poll(() => options(second)).toMatchObject({ passMelds: true });
+    await toggle(second, 'win');
+    await expect.poll(() => options(game.pages[0])).toMatchObject({ passMelds: true, win: true });
+    await second.reload();
+    await second.waitForFunction(() => !!window.__skadiMultiplayer);
+    await expect.poll(() => options(second)).toMatchObject({ passMelds: true, win: true });
+    expect(await options(game.pages[1])).toMatchObject({ passMelds: false, win: false });
+  } finally {
+    await second.close();
+    await game.close();
+  }
+});

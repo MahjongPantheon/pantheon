@@ -81,6 +81,10 @@ export function basicReducer(state: IClientState, action: AppActionTypes): IClie
         : state;
     case 'REPLAY_STATE':
       return action.payload;
+    case 'INGRESS_AUTOMATION':
+      return action.payload.matchId === state.currentMatchId
+        ? { ...state, automation: action.payload.automation }
+        : state;
     case 'TOGGLE_AUTOMATION': {
       const options = state.automation ?? defaultAutomation;
       return { ...state, automation: { ...options, [action.payload]: !options[action.payload] } };
@@ -260,6 +264,7 @@ export function basicReducer(state: IClientState, action: AppActionTypes): IClie
       const tuple = <T>(values: T[]) => values as [T, T, T, T];
       return {
         ...state,
+        automation: data.automation ?? state.automation,
         stickerAccess: data.stickerAccess,
         cosmetics: data.cosmetics ?? {},
         currentBotPlayers: data.botPlayers ?? state.currentBotPlayers ?? [],

@@ -30,6 +30,11 @@ export class WebSocketApi {
     if (this.matchId && this._authenticated && !this.recovering && !this.completed)
       this.socket?.emit('sendSticker', { stickerId });
   }
+  setAutomation(key: keyof MatchAutomation, enabled: boolean) {
+    if (!this.matchId || !this._authenticated || this.recovering || this.completed) return false;
+    this.socket?.emit('setAutomation', { key, enabled });
+    return true;
+  }
   private cosmeticUnsubscribe?: () => void;
   private _playerId?: number;
   private _authToken?: string;
@@ -68,6 +73,7 @@ export class WebSocketApi {
       },
     ]),
     playerSticker: new Set(),
+    matchAutomation: new Set(),
     playerCosmetics: new Set(),
     gameSnapshot: new Set(),
     matchEnded: new Set(),
@@ -113,6 +119,7 @@ export class WebSocketApi {
       if (data.matchId === this.matchId && !this.recovering && !this.completed)
         this._listeners.playerSticker.forEach((cb) => cb(data));
     },
+    matchAutomation: (data) => this._listeners.matchAutomation.forEach((cb) => cb(data)),
     playerCosmetics: (data) => this._listeners.playerCosmetics.forEach((cb) => cb(data)),
     gameSnapshot: (data) => {
       if (this.recovering && data.syncId !== this.recoveryRequest) return;
@@ -310,6 +317,7 @@ export class WebSocketApi {
       this.socket.on('connect', this._onConnect);
       this.socket.on('latencyProbe', this._internalListeners.latencyProbe);
       this.socket.on('connectionQuality', this._internalListeners.connectionQuality);
+      this.socket.on('matchAutomation', this._internalListeners.matchAutomation);
       this.socket.on('playerCosmetics', this._internalListeners.playerCosmetics);
       this.socket.on('playerSticker', this._internalListeners.playerSticker);
       this.socket.on('gameSnapshot', this._internalListeners.gameSnapshot);
@@ -376,6 +384,7 @@ export class WebSocketApi {
       this.socket.off('connect', this._onConnect);
       this.socket.off('latencyProbe', this._internalListeners.latencyProbe);
       this.socket.off('connectionQuality', this._internalListeners.connectionQuality);
+      this.socket.off('matchAutomation', this._internalListeners.matchAutomation);
       this.socket.off('playerCosmetics', this._internalListeners.playerCosmetics);
       this.socket.off('playerSticker', this._internalListeners.playerSticker);
       this.socket.off('gameSnapshot', this._internalListeners.gameSnapshot);

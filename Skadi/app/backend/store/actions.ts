@@ -318,6 +318,7 @@ export type AppActionTypes =
   | { type: 'EGRESS_READY_TO_PLAY' }
   | { type: 'EGRESS_LEAVE_CHALLENGE' }
   | { type: 'EGRESS_LEAVE_AI' }
+  | { type: 'INGRESS_AUTOMATION'; payload: ServerSideServerToClientPayloads['matchAutomation'] }
   | { type: 'TOGGLE_AUTOMATION'; payload: keyof import('../util/automation').AutomationOptions }
   | { type: 'DECLINE_MELDS' }
   | { type: 'SET_CONNECTION_STATUS'; payload: import('../../types').ConnectionStatus }

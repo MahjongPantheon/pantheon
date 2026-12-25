@@ -284,6 +284,17 @@ export class LiveMatch {
   private stickerAccess: Record<number, StickerAccess> = {};
   private lastSticker?: PlayerSticker;
   private stickerSequence = 0;
+  private readonly automation = new Map<number, MatchAutomation>();
+  private matchAutomation(player: number): MatchAutomation {
+    return (
+      this.automation.get(player) ?? {
+        sortHand: true,
+        win: false,
+        passMelds: false,
+        drawDiscard: false,
+      }
+    );
+  }
   private readonly stickerSentAt = new Map<number, number>();
 
   async connect() {
@@ -349,6 +360,27 @@ export class LiveMatch {
           [...this.connections.values()].includes(command.player)
         )
           await this.close();
+        return;
+      }
+      if (command.type === 'automation') {
+        if (
+          ![...this.connections.values()].includes(command.player) ||
+          this.finished ||
+          !['sortHand', 'win', 'passMelds', 'drawDiscard'].includes(command.key) ||
+          typeof command.enabled !== 'boolean'
+        )
+          return;
+        const automation = {
+          ...this.matchAutomation(command.player),
+          [command.key]: command.enabled,
+        };
+        this.automation.set(command.player, automation);
+        await this.publish({ type: 'automation', player: command.player, automation });
+        const request = this.pending.get(command.player);
+        if (request && this.autoPass(command.player, request)) {
+          await this.accept(command.player, { type: 'pass', player: command.player });
+          await this.flush();
+        }
         return;
       }
       if (command.type === 'sticker') {
@@ -492,6 +524,18 @@ export class LiveMatch {
 
   private get humans() {
     return this.info.players.filter((id) => !this.bots.some((bot) => bot.playerId === id));
+  }
+
+  private autoPass(player: number, request: Request) {
+    return (
+      this.matchAutomation(player).passMelds &&
+      ['egress_tileDiscarded', 'egress_ankanDeclared', 'egress_shominkanDeclared'].includes(
+        request.type
+      ) &&
+      'status' in request &&
+      'canRon' in request.status &&
+      !request.status.canRon
+    );
   }
 
   private validReaction(request: Request, reaction: PlayerIngressReaction) {
@@ -671,6 +715,16 @@ export class LiveMatch {
       if (completed?.type === 'egress_endOfRoundConfirmation' && completed.sessionEnded)
         await this.archiveCompleted();
       if (batch.some(({ action }) => action.type === 'egress_handReady')) {
+        for (const player of this.humans) {
+          const automation = {
+            sortHand: true,
+            win: false,
+            passMelds: false,
+            drawDiscard: this.matchAutomation(player).drawDiscard,
+          };
+          this.automation.set(player, automation);
+          await this.publish({ type: 'automation', player, automation });
+        }
         this.clocks.reset(this.info.players);
         this.announcedRons.clear();
       }
@@ -717,7 +771,7 @@ export class LiveMatch {
           this.pending.set(player, request);
           this.window.set(player, request);
           if (this.humans.includes(player) && !this.automaticPlayers.has(player)) {
-            if (unavailable(request))
+            if (unavailable(request) || this.autoPass(player, request))
               immediateResponses.push({ player, reaction: { type: 'pass', player } });
             else
               this.clocks.start(
@@ -815,6 +869,7 @@ export class LiveMatch {
           ...(syncId === undefined ? {} : { syncId }),
           matchId: this.gameId,
           ...(this.info.poolBots ? { poolBots: this.info.poolBots.map(publicPoolBot) } : {}),
+          automation: this.matchAutomation(player),
           stickerAccess: this.stickerAccess[player],
           cosmetics: { ...this.cosmetics },
           botPlayers: this.info.botPlayers ?? this.bots.map((bot) => bot.playerId),

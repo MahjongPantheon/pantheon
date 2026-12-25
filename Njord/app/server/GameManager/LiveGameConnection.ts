@@ -49,6 +49,21 @@ export class LiveGameConnection {
       this.rttMs = rttMs;
       void this.send({ type: 'latency', player: this.personId!, rttMs }).catch(console.error);
     });
+    socket.on('setAutomation', (data) => {
+      if (
+        !this.personId ||
+        !data ||
+        !['sortHand', 'win', 'passMelds', 'drawDiscard'].includes(data.key) ||
+        typeof data.enabled !== 'boolean'
+      )
+        return;
+      void this.send({
+        type: 'automation',
+        player: this.personId,
+        key: data.key,
+        enabled: data.enabled,
+      }).catch(console.error);
+    });
     socket.on('sendSticker', (data) => {
       if (
         this.personId === undefined ||
@@ -143,6 +158,9 @@ export class LiveGameConnection {
       )
         return;
       switch (update.type) {
+        case 'automation':
+          this.socket.emit('matchAutomation', { matchId: gameId, automation: update.automation });
+          break;
         case 'sticker':
           this.socket.emit('playerSticker', { matchId: gameId, sticker: update.sticker });
           break;

@@ -71,6 +71,10 @@ export const userActions =
       case 'INGRESS_LOBBY_PLAYERS':
       case 'INGRESS_LOBBY_PLAYER_MUTE':
       case 'INGRESS_LOBBY_MODERATION_FAILED':
+      case 'INGRESS_AUTOMATION':
+        next(action);
+        saveDrawDiscard(mw.getState().automation?.drawDiscard ?? false);
+        break;
       case 'INGRESS_PLAYER_COSMETICS':
       case 'REPLAY_STATE':
         next(action);
@@ -90,9 +94,16 @@ export const userActions =
         break;
       }
       case 'TOGGLE_AUTOMATION':
-        next(action);
-        if (action.payload === 'drawDiscard')
-          saveDrawDiscard(mw.getState().automation?.drawDiscard ?? false);
+        if (
+          !api.setAutomation(
+            action.payload,
+            !(mw.getState().automation?.[action.payload] ?? action.payload === 'sortHand')
+          )
+        ) {
+          next(action);
+          if (action.payload === 'drawDiscard')
+            saveDrawDiscard(mw.getState().automation?.drawDiscard ?? false);
+        }
         break;
       case 'SET_CREDENTIALS':
         api.setPlayerId(action.payload.playerId).setAuthToken(action.payload.authToken);
@@ -173,6 +184,9 @@ export const userActions =
         );
         api.on('playerSticker', (data) =>
           mw.dispatch({ type: 'INGRESS_PLAYER_STICKER', payload: data })
+        );
+        api.on('matchAutomation', (data) =>
+          mw.dispatch({ type: 'INGRESS_AUTOMATION', payload: data })
         );
         api.on('playerCosmetics', (data) =>
           mw.dispatch({ type: 'INGRESS_PLAYER_COSMETICS', payload: data })

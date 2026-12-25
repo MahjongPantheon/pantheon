@@ -64,7 +64,10 @@ type DiscardWaits = Record<number, TileWait[]>;
 /** Live sessions need only the ID; full actions remain accepted by the retired generic adapter. */
 type SocketResponseReference = { requestId: number } | EgressActionRequiringResponse;
 
+type MatchAutomation = { sortHand: boolean; win: boolean; passMelds: boolean; drawDiscard: boolean };
+
 type ClientSideClientToServerPayloads = {
+  setAutomation: { key: keyof MatchAutomation; enabled: boolean };
   sendSticker: { stickerId: string };
   updateCosmetics: PlayerCosmetics;
   latencyReply: { id: number; clientReceivedAt: number };
@@ -101,6 +104,7 @@ type ClientSideClientToServerPayloads = {
 };
 
 type ServerSideServerToClientPayloads = {
+  matchAutomation: { matchId: string; automation: MatchAutomation };
   playerSticker: { matchId: string; sticker: import('./stickers').PlayerSticker };
   playerCosmetics: { matchId: string; cosmetics: Record<number, PlayerCosmetics> };
   latencyProbe: { id: number; sentAt: number };
@@ -137,6 +141,7 @@ type ServerSideServerToClientPayloads = {
   };
   matchEnded: { matchId: string; result?: SessionResult };
   gameSnapshot: import('./gameAssistance').GameAssistance & {
+    automation?: MatchAutomation;
     botPlayers?: number[];
     poolBots?: import('./botPool').PoolBotProfile[];
     stickerAccess?: import('./stickers').StickerAccess;
@@ -233,6 +238,7 @@ type ClientSideServerToClientListeners = {
   tournamentLobby: (data: ServerSideServerToClientPayloads['tournamentLobby']) => void;
   latencyProbe: (data: ServerSideServerToClientPayloads['latencyProbe']) => void;
   connectionQuality: (data: ServerSideServerToClientPayloads['connectionQuality']) => void;
+  matchAutomation: (data: ServerSideServerToClientPayloads['matchAutomation']) => void;
   gameSnapshot: (data: ServerSideServerToClientPayloads['gameSnapshot']) => void;
   matchEnded: (data: ServerSideServerToClientPayloads['matchEnded']) => void;
   clientAuthResult: (data: ServerSideServerToClientPayloads['clientAuthResult']) => void;
@@ -286,6 +292,7 @@ type ServerSideClientToServerListeners = {
   syncGame: (data: ClientSideClientToServerPayloads['syncGame']) => void;
   readyToPlay: () => void;
   leaveCharacterChallenge: () => void;
+  setAutomation: (data: ClientSideClientToServerPayloads['setAutomation']) => void;
   leaveAiMatch: (data: ClientSideClientToServerPayloads['leaveAiMatch']) => void;
   decisionPresented: (data: ClientSideClientToServerPayloads['decisionPresented']) => void;
   clientAuth: (data: ClientSideClientToServerPayloads['clientAuth']) => void;
