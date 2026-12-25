@@ -136,6 +136,11 @@ type SceneDescription = {
 declare global {
   interface Window {
     __skadiSceneTest: {
+      declarationBackdrop(): {
+        captures: number;
+        draws: number;
+        size: { width: number; height: number } | null;
+      };
       yakuInkHeights(): Promise<Record<string, number>>;
       tileBounds(): Promise<Array<{ seat: number; zone: string; right: number }>>;
       watchAnnouncements(): Promise<void>;

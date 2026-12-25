@@ -1468,7 +1468,10 @@ impl Client {
             .renderer
             .table(&mut self.ui.a, &self.state, self.ui.v.hover, &pose);
         }
-        self.renderer.cut_in_backgrounds(&self.cuts, time);
+        self.renderer.cut_in_backgrounds(
+          if self.state["zen"].yes() { &[] } else { &self.cuts },
+          time,
+        );
         for cut in &self.cuts {
           self.renderer.cut_in(cut, (time - cut.start).max(0.) as f32);
         }

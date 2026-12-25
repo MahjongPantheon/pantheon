@@ -324,6 +324,11 @@ test('ZEN-002: gameplay uses names and plain declaration labels without stickers
   const declarations = await page.evaluate(() => window.__skadiSceneTest.announcements());
   expect(declarations.length).toBeGreaterThan(0);
   expect(declarations.every((declaration) => !declaration.portraitLoaded)).toBe(true);
+  expect(await page.evaluate(() => window.__skadiSceneTest.declarationBackdrop())).toMatchObject({
+    captures: 0,
+    draws: 0,
+    size: null,
+  });
   expect((await page.evaluate(() => window.__skadiSceneTest.customization())).effects).toEqual([]);
   await page
     .locator('.applicationCanvas')

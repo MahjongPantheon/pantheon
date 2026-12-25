@@ -898,6 +898,9 @@ export function scenePreview() {
     async pausePresentation(paused: boolean) {
       currentScene()!.client.pause_presentation(paused);
     },
+    declarationBackdrop() {
+      return JSON.parse(currentScene()!.client.cut_in_blur_state());
+    },
     async pointForTile(query: { tileId?: number; seat?: number; zone?: string }, wait = true) {
       if (wait) await whenIdle();
       return pointForTile(currentScene()!, query);
