@@ -38,16 +38,17 @@ import { PlatformType } from 'tsclients/proto/atoms.pb';
 
 type OnlineSettingsProps = {
   form: FormHandle;
+  eventId?: number;
   i18n: I18nService;
 };
 
-export const OnlineSettings: React.FC<OnlineSettingsProps> = ({ form, i18n }) => {
+export const OnlineSettings: React.FC<OnlineSettingsProps> = ({ form, i18n, eventId }) => {
   const addonEnabled = usePantheonAddon();
   const { privilegesLevel } = useContext(authCtx);
   const platform = form.useWatchValue('event.platformId');
   const type = form.useWatchValue('event.type');
   if (addonEnabled && isPantheonEvent({ type, platformId: platform }))
-    return <PantheonSettings form={form} i18n={i18n} />;
+    return <PantheonSettings form={form} i18n={i18n} eventId={eventId} />;
   const LobbyInput = addonEnabled ? NumberInput : TextInput;
   return (
     <>

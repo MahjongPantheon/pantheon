@@ -18,6 +18,10 @@ import * as protoAtoms from "./atoms.pb";
 
 export interface NjordTournamentUpdatePayload {}
 
+export interface NjordLobbyPlayersResponse {
+  playerIds: number[];
+}
+
 //========================================//
 //         Njord Protobuf Client          //
 //========================================//
@@ -25,6 +29,18 @@ export interface NjordTournamentUpdatePayload {}
 /**
  * Internal invalidation after Mimir commits a tournament state change.
  */
+export async function GetPantheonLobbyPlayers(
+  genericEventPayload: protoAtoms.GenericEventPayload,
+  config?: ClientConfiguration,
+): Promise<NjordLobbyPlayersResponse> {
+  const response = await PBrequest(
+    "/common.Njord/GetPantheonLobbyPlayers",
+    protoAtoms.GenericEventPayload.encode(genericEventPayload),
+    config,
+  );
+  return NjordLobbyPlayersResponse.decode(response);
+}
+
 export async function UpdatePantheonTournaments(
   njordTournamentUpdatePayload: NjordTournamentUpdatePayload,
   config?: ClientConfiguration,
@@ -44,6 +60,18 @@ export async function UpdatePantheonTournaments(
 /**
  * Internal invalidation after Mimir commits a tournament state change.
  */
+export async function GetPantheonLobbyPlayersJSON(
+  genericEventPayload: protoAtoms.GenericEventPayload,
+  config?: ClientConfiguration,
+): Promise<NjordLobbyPlayersResponse> {
+  const response = await JSONrequest(
+    "/common.Njord/GetPantheonLobbyPlayers",
+    protoAtoms.GenericEventPayloadJSON.encode(genericEventPayload),
+    config,
+  );
+  return NjordLobbyPlayersResponseJSON.decode(response);
+}
+
 export async function UpdatePantheonTournamentsJSON(
   njordTournamentUpdatePayload: NjordTournamentUpdatePayload,
   config?: ClientConfiguration,
@@ -64,6 +92,10 @@ export interface Njord<Context = unknown> {
   /**
    * Internal invalidation after Mimir commits a tournament state change.
    */
+  GetPantheonLobbyPlayers: (
+    genericEventPayload: protoAtoms.GenericEventPayload,
+    context: Context,
+  ) => Promise<NjordLobbyPlayersResponse> | NjordLobbyPlayersResponse;
   UpdatePantheonTournaments: (
     njordTournamentUpdatePayload: NjordTournamentUpdatePayload,
     context: Context,
@@ -76,6 +108,18 @@ export function createNjord<Context>(service: Njord<Context>) {
   return {
     name: "common.Njord",
     methods: {
+      GetPantheonLobbyPlayers: {
+        name: "GetPantheonLobbyPlayers",
+        handler: service.GetPantheonLobbyPlayers,
+        input: {
+          protobuf: protoAtoms.GenericEventPayload,
+          json: protoAtoms.GenericEventPayloadJSON,
+        },
+        output: {
+          protobuf: NjordLobbyPlayersResponse,
+          json: NjordLobbyPlayersResponseJSON,
+        },
+      },
       UpdatePantheonTournaments: {
         name: "UpdatePantheonTournaments",
         handler: service.UpdatePantheonTournaments,
@@ -145,6 +189,80 @@ export const NjordTournamentUpdatePayload = {
   },
 };
 
+export const NjordLobbyPlayersResponse = {
+  /**
+   * Serializes NjordLobbyPlayersResponse to protobuf.
+   */
+  encode: function (msg: PartialDeep<NjordLobbyPlayersResponse>): Uint8Array {
+    return NjordLobbyPlayersResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes NjordLobbyPlayersResponse from protobuf.
+   */
+  decode: function (bytes: ByteSource): NjordLobbyPlayersResponse {
+    return NjordLobbyPlayersResponse._readMessage(
+      NjordLobbyPlayersResponse.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes NjordLobbyPlayersResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<NjordLobbyPlayersResponse>,
+  ): NjordLobbyPlayersResponse {
+    return {
+      playerIds: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<NjordLobbyPlayersResponse>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.playerIds?.length) {
+      writer.writePackedInt32(1, msg.playerIds);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: NjordLobbyPlayersResponse,
+    reader: protoscript.BinaryReader,
+  ): NjordLobbyPlayersResponse {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          if (reader.isDelimited()) {
+            msg.playerIds.push(...reader.readPackedInt32());
+          } else {
+            msg.playerIds.push(reader.readInt32());
+          }
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
 //========================================//
 //          JSON Encode / Decode          //
 //========================================//
@@ -191,6 +309,64 @@ export const NjordTournamentUpdatePayloadJSON = {
     msg: NjordTournamentUpdatePayload,
     _json: any,
   ): NjordTournamentUpdatePayload {
+    return msg;
+  },
+};
+
+export const NjordLobbyPlayersResponseJSON = {
+  /**
+   * Serializes NjordLobbyPlayersResponse to JSON.
+   */
+  encode: function (msg: PartialDeep<NjordLobbyPlayersResponse>): string {
+    return JSON.stringify(NjordLobbyPlayersResponseJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes NjordLobbyPlayersResponse from JSON.
+   */
+  decode: function (json: string): NjordLobbyPlayersResponse {
+    return NjordLobbyPlayersResponseJSON._readMessage(
+      NjordLobbyPlayersResponseJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes NjordLobbyPlayersResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<NjordLobbyPlayersResponse>,
+  ): NjordLobbyPlayersResponse {
+    return {
+      playerIds: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<NjordLobbyPlayersResponse>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.playerIds?.length) {
+      json["playerIds"] = msg.playerIds;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: NjordLobbyPlayersResponse,
+    json: any,
+  ): NjordLobbyPlayersResponse {
+    const _playerIds_ = json["playerIds"] ?? json["player_ids"];
+    if (_playerIds_) {
+      msg.playerIds = _playerIds_.map(protoscript.parseNumber);
+    }
     return msg;
   },
 };

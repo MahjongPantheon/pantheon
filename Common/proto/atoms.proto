@@ -167,6 +167,7 @@ message GameConfig {
   int32 lobby_id = 54;
   bool allow_view_other_tables = 55;
   optional WindShuffleMode wind_shuffle_mode = 56;
+  bool free_participation = 57;
 }
 
 message PlayerInRating {
@@ -483,6 +484,7 @@ message EventData {
   optional WindShuffleMode wind_shuffle_mode = 21;
   optional string request_id = 22; // required by CreateEvent; reuse across retries
   optional int32 spectator_delay_seconds = 23; // Pantheon broadcasts: 0..900; default 300
+  optional bool free_participation = 24; // Any signed-in player may enter the tournament lobby
 }
 
 message TableState {

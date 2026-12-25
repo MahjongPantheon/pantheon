@@ -175,6 +175,7 @@ export interface GameConfig {
   lobbyId: number;
   allowViewOtherTables: boolean;
   windShuffleMode?: WindShuffleMode | null | undefined;
+  freeParticipation: boolean;
 }
 
 export interface PlayerInRating {
@@ -487,6 +488,7 @@ export interface EventData {
   windShuffleMode?: WindShuffleMode | null | undefined;
   requestId?: string | null | undefined;
   spectatorDelaySeconds?: number | null | undefined;
+  freeParticipation?: boolean | null | undefined;
 }
 
 export interface TableState {
@@ -2146,6 +2148,7 @@ export const GameConfig = {
       lobbyId: 0,
       allowViewOtherTables: false,
       windShuffleMode: undefined,
+      freeParticipation: false,
       ...msg,
     };
   },
@@ -2231,6 +2234,9 @@ export const GameConfig = {
     }
     if (msg.windShuffleMode != undefined) {
       writer.writeEnum(56, WindShuffleMode._toInt(msg.windShuffleMode));
+    }
+    if (msg.freeParticipation) {
+      writer.writeBool(57, msg.freeParticipation);
     }
     return writer;
   },
@@ -2343,6 +2349,10 @@ export const GameConfig = {
         }
         case 56: {
           msg.windShuffleMode = WindShuffleMode._fromInt(reader.readEnum());
+          break;
+        }
+        case 57: {
+          msg.freeParticipation = reader.readBool();
           break;
         }
         default: {
@@ -5969,6 +5979,7 @@ export const EventData = {
       windShuffleMode: undefined,
       requestId: undefined,
       spectatorDelaySeconds: undefined,
+      freeParticipation: undefined,
       ...msg,
     };
   },
@@ -6039,6 +6050,9 @@ export const EventData = {
     }
     if (msg.spectatorDelaySeconds != undefined) {
       writer.writeInt32(23, msg.spectatorDelaySeconds);
+    }
+    if (msg.freeParticipation != undefined) {
+      writer.writeBool(24, msg.freeParticipation);
     }
     return writer;
   },
@@ -6131,6 +6145,10 @@ export const EventData = {
         }
         case 23: {
           msg.spectatorDelaySeconds = reader.readInt32();
+          break;
+        }
+        case 24: {
+          msg.freeParticipation = reader.readBool();
           break;
         }
         default: {
@@ -9414,6 +9432,7 @@ export const GameConfigJSON = {
       lobbyId: 0,
       allowViewOtherTables: false,
       windShuffleMode: undefined,
+      freeParticipation: false,
       ...msg,
     };
   },
@@ -9504,6 +9523,9 @@ export const GameConfigJSON = {
     }
     if (msg.windShuffleMode != undefined) {
       json["windShuffleMode"] = msg.windShuffleMode;
+    }
+    if (msg.freeParticipation) {
+      json["freeParticipation"] = msg.freeParticipation;
     }
     return json;
   },
@@ -9616,6 +9638,11 @@ export const GameConfigJSON = {
       json["windShuffleMode"] ?? json["wind_shuffle_mode"];
     if (_windShuffleMode_) {
       msg.windShuffleMode = WindShuffleMode._fromInt(_windShuffleMode_);
+    }
+    const _freeParticipation_ =
+      json["freeParticipation"] ?? json["free_participation"];
+    if (_freeParticipation_) {
+      msg.freeParticipation = _freeParticipation_;
     }
     return msg;
   },
@@ -12744,6 +12771,7 @@ export const EventDataJSON = {
       windShuffleMode: undefined,
       requestId: undefined,
       spectatorDelaySeconds: undefined,
+      freeParticipation: undefined,
       ...msg,
     };
   },
@@ -12819,6 +12847,9 @@ export const EventDataJSON = {
     }
     if (msg.spectatorDelaySeconds != undefined) {
       json["spectatorDelaySeconds"] = msg.spectatorDelaySeconds;
+    }
+    if (msg.freeParticipation != undefined) {
+      json["freeParticipation"] = msg.freeParticipation;
     }
     return json;
   },
@@ -12913,6 +12944,11 @@ export const EventDataJSON = {
       msg.spectatorDelaySeconds = protoscript.parseNumber(
         _spectatorDelaySeconds_,
       );
+    }
+    const _freeParticipation_ =
+      json["freeParticipation"] ?? json["free_participation"];
+    if (_freeParticipation_) {
+      msg.freeParticipation = _freeParticipation_;
     }
     return msg;
   },

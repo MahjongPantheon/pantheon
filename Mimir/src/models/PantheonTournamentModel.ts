@@ -15,6 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
+import { TournamentChanges } from '../services/TournamentChanges.js';
 import { randomUUID } from 'node:crypto';
 import { LockMode, TransactionPropagation } from '@mikro-orm/core';
 import {
@@ -180,7 +181,9 @@ export class PantheonTournamentModel extends Model {
       event: event.id,
       playerId: payload.playerId,
     });
-    if (!registered) throw new Error('Player is not registered');
+    if (event.finished) throw new Error('Event is finished');
+    if (payload.playerId <= 0 || (!registered && !event.freeParticipation))
+      throw new Error('Player is not registered');
     const run = await this.repo.em.findOne(PantheonTournamentEntity, { event: event.id });
     const state = await this.state(event, run);
     // Even an internal caller gets only this player's next table through the lobby RPC.
@@ -400,6 +403,34 @@ export class PantheonTournamentModel extends Model {
             run.disconnectedPlayers = [...run.disconnectedPlayers, key];
             this.repo.em.persist(run);
           }
+        }
+        return { success: true };
+      },
+      { propagation: TransactionPropagation.REQUIRED }
+    );
+  }
+
+  async registerLobbyPlayers(eventId: number) {
+    return this.repo.em.transactional(
+      async () => {
+        const event = await this.event(eventId, true);
+        if (!this.repo.meta.personId || !(await this.getModel(PlayerModel).isEventAdmin(eventId)))
+          throw new Error('Event administrator required');
+        if (!event.freeParticipation) throw new Error('Free participation is not enabled');
+        if (await this.repo.em.count(SessionEntity, { event: eventId }))
+          throw new Error('Register lobby players before generating seating');
+        const { playerIds } = await new TournamentChanges(this.repo.config).onlinePlayers(eventId);
+        const ids = [...new Set(playerIds)];
+        if (ids.length > 10000 || ids.some((id) => !Number.isSafeInteger(id) || id <= 0))
+          throw new Error('Invalid lobby player list');
+        const existing = await this.getModel(EventRegistrationModel).findByEventId([eventId]);
+        const registered = new Set(existing.map((reg) => reg.playerId));
+        // Frey validates that these are actual enabled accounts; guests never appear in the snapshot.
+        const people = ids.length ? await this.getModel(PlayerModel).findById(ids) : [];
+        if (people.length !== ids.length) throw new Error('Lobby player accounts unavailable');
+        for (const id of ids) {
+          if (registered.has(id)) continue;
+          await this.getModel(EventRegistrationModel).registerPlayer(eventId, id);
         }
         return { success: true };
       },

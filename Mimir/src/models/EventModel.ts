@@ -246,6 +246,7 @@ export class EventModel extends Model {
   async getMyEvents(personId: number): Promise<PlayersGetMyEventsResponse> {
     return this.repo.em.transactional(
       async () => {
+        if (!Number.isSafeInteger(personId) || personId <= 0) return { events: [] };
         const regs = await this.repo.em.findAll(EventRegisteredPlayersEntity, {
           where: {
             playerId: personId,
@@ -253,19 +254,24 @@ export class EventModel extends Model {
           fields: ['event'],
         });
 
-        const events =
-          regs.length === 0
-            ? []
-            : await this.repo.em.findAll(EventEntity, {
-                where: {
-                  id: regs.map((r) => r.event.id),
-                  finished: 0,
-                },
-                fields: ['id', 'title', 'isOnline', 'description', 'onlinePlatform'],
-                orderBy: {
-                  id: -1,
-                },
-              });
+        const events = await this.repo.em.findAll(EventEntity, {
+          where: {
+            $or: [
+              { id: { $in: regs.map((r) => r.event.id) } },
+              {
+                freeParticipation: true,
+                isOnline: 1,
+                syncStart: 1,
+                onlinePlatform: PlatformType.PLATFORM_TYPE_PANTHEON,
+              },
+            ],
+            finished: 0,
+          },
+          fields: ['id', 'title', 'isOnline', 'description', 'onlinePlatform'],
+          orderBy: {
+            id: -1,
+          },
+        });
         return {
           events: events.map((e) => ({
             id: e.id,
@@ -313,6 +319,7 @@ export class EventModel extends Model {
           hideResults: !!data.hideResults,
           isFinished: !!data.finished,
           isOnline: !!data.isOnline,
+          freeParticipation: data.freeParticipation,
           isPrescripted: !!data.isPrescripted,
           isTeam: !!data.isTeam,
           lobbyId: data.lobbyId ?? 0,
@@ -882,6 +889,7 @@ export class EventModel extends Model {
             isRatingShown: event.hideResults === 0,
             achievementsShown: event.hideAchievements === 0,
             allowViewOtherTables: event.allowViewOtherTables === 1,
+            freeParticipation: event.freeParticipation,
             platformId: event.onlinePlatform ?? PlatformType.PLATFORM_TYPE_UNSPECIFIED,
             allowManualAddReplay: !!event.allowManualAddReplay,
             windShuffleMode: event.windShuffleMode ?? WindShuffleMode.WIND_SHUFFLE_MODE_UNSPECIFIED,
@@ -948,6 +956,9 @@ export class EventModel extends Model {
               throw new Error('Spectator delay must be between 0 and 900 seconds');
             event.spectatorDelaySeconds = eventData.spectatorDelaySeconds;
           }
+          event.freeParticipation =
+            eventData.type === EventType.EVENT_TYPE_ONLINE_TOURNAMENT &&
+            !!eventData.freeParticipation;
           event.finished = 0;
 
           switch (eventData.type) {
@@ -1087,6 +1098,22 @@ export class EventModel extends Model {
         }
 
         const statHost = this.repo.config.sigrunUrl + '/event/' + ID_PLACEHOLDER + '/info';
+        if (eventData.event.freeParticipation !== undefined) {
+          const free = !!eventData.event.freeParticipation;
+          if (
+            free &&
+            (!event.isOnline ||
+              !event.syncStart ||
+              event.onlinePlatform !== PlatformType.PLATFORM_TYPE_PANTHEON)
+          )
+            throw new Error('Free participation requires a Pantheon online tournament');
+          if (
+            free !== event.freeParticipation &&
+            (await this.repo.em.count(SessionEntity, { event: event.id }))
+          )
+            throw new Error('Cannot change participation after seating has been created');
+          event.freeParticipation = free;
+        }
         event.title = eventData.event.title;
         event.description = eventData.event.description;
         event.gameDuration = eventData.event.duration;

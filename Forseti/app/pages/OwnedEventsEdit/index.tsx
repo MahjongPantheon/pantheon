@@ -388,7 +388,7 @@ export const OwnedEventsEdit: React.FC<{ params: { id?: string; copyId?: string 
                   (addonEnabled &&
                     (eventType === EventType.EVENT_TYPE_PANTHEON ||
                       eventType === EventType.EVENT_TYPE_ONLINE_TOURNAMENT))) && (
-                  <OnlineSettings form={form} i18n={i18n} />
+                  <OnlineSettings form={form} i18n={i18n} eventId={id ? Number(id) : undefined} />
                 )}
                 {eventType === EventType.EVENT_TYPE_LOCAL && (
                   <LocalSettings form={form} i18n={i18n} />

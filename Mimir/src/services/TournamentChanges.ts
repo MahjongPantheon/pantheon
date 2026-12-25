@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { UpdatePantheonTournaments } from 'tsclients/proto/njord.pb.js';
+import { UpdatePantheonTournaments, GetPantheonLobbyPlayers } from 'tsclients/proto/njord.pb.js';
 import type { ConfigService } from './Config.js';
 
 const pending = new WeakMap<ConfigService, { dirty: boolean }>();
@@ -23,6 +23,23 @@ const pending = new WeakMap<ConfigService, { dirty: boolean }>();
 /** Push committed changes to Njord, retrying an unavailable server or game consumers. */
 export class TournamentChanges {
   constructor(private readonly config: ConfigService) {}
+
+  async onlinePlayers(eventId: number) {
+    return GetPantheonLobbyPlayers(
+      { eventId },
+      {
+        baseURL: this.config.njordUrl,
+        prefix: '/v2',
+        headers: { 'X-Internal-Query-Secret': this.config.internalQuerySecret },
+        rpcTransport: (url, options) =>
+          fetch(url, {
+            ...options,
+            body: options.body instanceof Uint8Array ? new Uint8Array(options.body) : options.body,
+            signal: AbortSignal.timeout(5000),
+          }),
+      }
+    );
+  }
 
   async notify() {
     if (!this.config.pantheonAddonEnabled) return;

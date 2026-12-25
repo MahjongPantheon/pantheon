@@ -20,6 +20,7 @@ import "proto/atoms.proto";
 import "proto/frey.proto";
 
 service Mimir {
+  rpc RegisterPantheonLobbyPlayers(GenericEventPayload) returns (GenericSuccessResponse);
   rpc AddPantheonTournamentBots(GenericEventPayload)
       returns (GenericSuccessResponse);
   rpc ListPantheonTournaments(OnlineAccountPayload)
@@ -164,6 +165,7 @@ message GamingProfile {
 message PantheonEventConfigPayload {
   int32 event_id = 1;
   repeated int32 player_ids = 2;
+  optional bool lobby_only = 3; // Allow entry before registration in free-participation tournaments
 }
 
 message PantheonEventConfigResponse {

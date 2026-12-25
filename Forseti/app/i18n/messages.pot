@@ -3012,3 +3012,19 @@ msgstr ""
 #: app/pages/ProfileManageAdmin.tsx:267:24
 msgid "Little Sparrow nickname"
 msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:37:18
+msgid "Free participation"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:38:24
+msgid "All signed-in players can enter this lobby. Register the players currently online before generating seating."
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:48:18
+msgid "Tournament lobby link"
+msgstr ""
+
+#: app/pages/PlayersManage/ManagementTab.tsx:186:14
+msgid "Register all players online in this lobby"
+msgstr ""

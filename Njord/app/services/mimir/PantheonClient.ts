@@ -35,7 +35,7 @@ import type { RulesetConfig } from 'tsclients/proto/atoms.pb';
 import type { ClientConfiguration } from 'twirpscript';
 
 export interface PantheonEvents {
-  config(eventId: number, playerIds: number[]): Promise<RulesetConfig>;
+  config(eventId: number, playerIds: number[], lobbyOnly?: boolean): Promise<RulesetConfig>;
   spectatorDelay?(eventId: number, playerIds: number[]): Promise<number>;
   record(data: PantheonSessionPayload): Promise<unknown>;
   tournamentLobby?(payload: PantheonTournamentPlayerPayload): Promise<PantheonTournamentState>;
@@ -68,14 +68,20 @@ export class PantheonClient implements PantheonEvents {
     };
   }
 
-  async config(eventId: number, playerIds: number[]) {
-    const response = await GetPantheonEventConfig({ eventId, playerIds }, this.configuration);
+  async config(eventId: number, playerIds: number[], lobbyOnly = false) {
+    const response = await GetPantheonEventConfig(
+      { eventId, playerIds, lobbyOnly },
+      this.configuration
+    );
     if (!response.ruleset) throw new Error('Event ruleset missing');
     return response.ruleset;
   }
 
   async spectatorDelay(eventId: number, playerIds: number[]) {
-    const response = await GetPantheonEventConfig({ eventId, playerIds }, this.configuration);
+    const response = await GetPantheonEventConfig(
+      { eventId, playerIds, lobbyOnly: false },
+      this.configuration
+    );
     return response.spectatorDelaySeconds ?? 300;
   }
 

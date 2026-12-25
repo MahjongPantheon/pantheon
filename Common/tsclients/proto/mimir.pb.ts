@@ -71,6 +71,7 @@ export interface GamingProfile {
 export interface PantheonEventConfigPayload {
   eventId: number;
   playerIds: number[];
+  lobbyOnly?: boolean | null | undefined;
 }
 
 export interface PantheonEventConfigResponse {
@@ -682,6 +683,18 @@ export interface PantheonTournamentDisconnectPayload {
 //========================================//
 //         Mimir Protobuf Client          //
 //========================================//
+
+export async function RegisterPantheonLobbyPlayers(
+  genericEventPayload: protoAtoms.GenericEventPayload,
+  config?: ClientConfiguration,
+): Promise<protoAtoms.GenericSuccessResponse> {
+  const response = await PBrequest(
+    "/common.Mimir/RegisterPantheonLobbyPlayers",
+    protoAtoms.GenericEventPayload.encode(genericEventPayload),
+    config,
+  );
+  return protoAtoms.GenericSuccessResponse.decode(response);
+}
 
 export async function AddPantheonTournamentBots(
   genericEventPayload: protoAtoms.GenericEventPayload,
@@ -1749,6 +1762,18 @@ export async function GetCurrentStateForPlayer(
 //========================================//
 //           Mimir JSON Client            //
 //========================================//
+
+export async function RegisterPantheonLobbyPlayersJSON(
+  genericEventPayload: protoAtoms.GenericEventPayload,
+  config?: ClientConfiguration,
+): Promise<protoAtoms.GenericSuccessResponse> {
+  const response = await JSONrequest(
+    "/common.Mimir/RegisterPantheonLobbyPlayers",
+    protoAtoms.GenericEventPayloadJSON.encode(genericEventPayload),
+    config,
+  );
+  return protoAtoms.GenericSuccessResponseJSON.decode(response);
+}
 
 export async function AddPantheonTournamentBotsJSON(
   genericEventPayload: protoAtoms.GenericEventPayload,
@@ -2832,6 +2857,12 @@ export async function GetCurrentStateForPlayerJSON(
 //========================================//
 
 export interface Mimir<Context = unknown> {
+  RegisterPantheonLobbyPlayers: (
+    genericEventPayload: protoAtoms.GenericEventPayload,
+    context: Context,
+  ) =>
+    | Promise<protoAtoms.GenericSuccessResponse>
+    | protoAtoms.GenericSuccessResponse;
   AddPantheonTournamentBots: (
     genericEventPayload: protoAtoms.GenericEventPayload,
     context: Context,
@@ -3287,6 +3318,18 @@ export function createMimir<Context>(service: Mimir<Context>) {
   return {
     name: "common.Mimir",
     methods: {
+      RegisterPantheonLobbyPlayers: {
+        name: "RegisterPantheonLobbyPlayers",
+        handler: service.RegisterPantheonLobbyPlayers,
+        input: {
+          protobuf: protoAtoms.GenericEventPayload,
+          json: protoAtoms.GenericEventPayloadJSON,
+        },
+        output: {
+          protobuf: protoAtoms.GenericSuccessResponse,
+          json: protoAtoms.GenericSuccessResponseJSON,
+        },
+      },
       AddPantheonTournamentBots: {
         name: "AddPantheonTournamentBots",
         handler: service.AddPantheonTournamentBots,
@@ -4899,6 +4942,7 @@ export const PantheonEventConfigPayload = {
     return {
       eventId: 0,
       playerIds: [],
+      lobbyOnly: undefined,
       ...msg,
     };
   },
@@ -4915,6 +4959,9 @@ export const PantheonEventConfigPayload = {
     }
     if (msg.playerIds?.length) {
       writer.writePackedInt32(2, msg.playerIds);
+    }
+    if (msg.lobbyOnly != undefined) {
+      writer.writeBool(3, msg.lobbyOnly);
     }
     return writer;
   },
@@ -4939,6 +4986,10 @@ export const PantheonEventConfigPayload = {
           } else {
             msg.playerIds.push(reader.readInt32());
           }
+          break;
+        }
+        case 3: {
+          msg.lobbyOnly = reader.readBool();
           break;
         }
         default: {
@@ -13881,6 +13932,7 @@ export const PantheonEventConfigPayloadJSON = {
     return {
       eventId: 0,
       playerIds: [],
+      lobbyOnly: undefined,
       ...msg,
     };
   },
@@ -13897,6 +13949,9 @@ export const PantheonEventConfigPayloadJSON = {
     }
     if (msg.playerIds?.length) {
       json["playerIds"] = msg.playerIds;
+    }
+    if (msg.lobbyOnly != undefined) {
+      json["lobbyOnly"] = msg.lobbyOnly;
     }
     return json;
   },
@@ -13915,6 +13970,10 @@ export const PantheonEventConfigPayloadJSON = {
     const _playerIds_ = json["playerIds"] ?? json["player_ids"];
     if (_playerIds_) {
       msg.playerIds = _playerIds_.map(protoscript.parseNumber);
+    }
+    const _lobbyOnly_ = json["lobbyOnly"] ?? json["lobby_only"];
+    if (_lobbyOnly_) {
+      msg.lobbyOnly = _lobbyOnly_;
     }
     return msg;
   },

@@ -70,6 +70,7 @@ export const ManagementTab: React.FC<{
   const [replPlayerData, setReplPlayerData] = useState<RegisteredPlayer | null>(null);
   const [includeSeatingLoading, setIncludeSeatingLoading] = useState<Record<number, boolean>>({});
   const [unregisterLoading, setUnregisterLoading] = useState<Record<number, boolean>>({});
+  const [registeringLobby, setRegisteringLobby] = useState(false);
   const [botsLoading, setBotsLoading] = useState(false);
   const onlineTournament = addonEnabled && isOnlineTournament(config ?? {});
   const theme = useMantineTheme();
@@ -160,6 +161,31 @@ export const ManagementTab: React.FC<{
 
   return (
     <>
+      {onlineTournament &&
+        config?.freeParticipation &&
+        privilegesLevel >= PrivilegesLevel.ADMIN && (
+          <Button
+            data-testid='forseti-players-register-lobby'
+            loading={registeringLobby}
+            disabled={
+              !!event?.tournamentStarted ||
+              !!config.isFinished ||
+              !canChangeSeating(config, event, tables)
+            }
+            onClick={() => {
+              setRegisteringLobby(true);
+              api
+                .registerLobbyPlayers(eventId)
+                .then(async () => setPlayers(await api.getAllPlayers(eventId)))
+                .catch((error: Error) =>
+                  notifications.show({ color: 'red', message: error.message })
+                )
+                .finally(() => setRegisteringLobby(false));
+            }}
+          >
+            {i18n._t('Register all players online in this lobby')}
+          </Button>
+        )}
       {onlineTournament && privilegesLevel >= PrivilegesLevel.ADMIN && (
         <Button
           data-testid='forseti-players-add-tournament-bots'

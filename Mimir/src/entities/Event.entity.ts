@@ -26,7 +26,7 @@ import { PlatformType, TournamentGamesStatus, WindShuffleMode } from 'tsclients/
 @Index({ properties: ['lobbyId'] })
 @Index({ properties: ['title'] })
 export class EventEntity {
-  [OptionalProps]?: 'spectatorDelaySeconds';
+  [OptionalProps]?: 'spectatorDelaySeconds' | 'freeParticipation';
   @PrimaryKey()
   id!: number;
 
@@ -99,6 +99,9 @@ export class EventEntity {
     nullable: true,
   })
   lobbyId?: number;
+
+  @Property({ fieldName: 'free_participation', default: false })
+  freeParticipation = false;
 
   @Property({ fieldName: 'spectator_delay_seconds', type: 'integer', default: 300 })
   @Check({

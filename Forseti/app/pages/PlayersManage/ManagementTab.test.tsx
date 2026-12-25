@@ -37,6 +37,7 @@ const { api } = vi.hoisted(() => ({
     unregisterPlayer: vi.fn(),
     updatePlayerReplacement: vi.fn(),
     registerPlayer: vi.fn(),
+    registerLobbyPlayers: vi.fn(),
     getAllPlayers: vi.fn(),
   },
 }));
@@ -285,3 +286,18 @@ it.each([false, true])(
     else expect(setPlayers).not.toHaveBeenCalled();
   }
 );
+
+it('registers online lobby players through the server and refreshes the list', async () => {
+  api.registerLobbyPlayers.mockResolvedValue(true);
+  api.getAllPlayers.mockResolvedValue(players);
+  await render({
+    config: GameConfig.initialize({ isOnline: true, syncStart: true, freeParticipation: true }),
+  });
+  await act(async () =>
+    container
+      .querySelector<HTMLButtonElement>('[data-testid="forseti-players-register-lobby"]')!
+      .click()
+  );
+  expect(api.registerLobbyPlayers).toHaveBeenCalledWith(42);
+  expect(setPlayers).toHaveBeenCalledWith(players);
+});

@@ -113,3 +113,10 @@ Online-game navigation links, profile fields and event controls default to off b
 code-account completion and the superadmin message page remain available by direct
 URL so the game can be tested before announcement. See [the rollout guide](../docs/technical/optional-online-addon.md)
 for production configuration, late delivery and validation.
+
+Online tournaments can enable **Free participation**. They appear in every signed-in
+player's event lobbies until finished. The settings page supplies an invitation URL
+using `VITE_SKADI_URL` (the public Skadi origin). **Register all players online in
+this lobby** on the Players page snapshots connected participants before seating;
+repeat clicks keep one registration per player. Anonymous identities cannot enter.
+Then fill spare seats with bots and use the usual seating and ready check.

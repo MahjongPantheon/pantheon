@@ -20,6 +20,7 @@ import { v4 } from 'uuid';
 import {
   AddExtraTime,
   AddPantheonTournamentBots,
+  RegisterPantheonLobbyPlayers,
   AddPenalty,
   AddRefereeNote,
   CancelGame,
@@ -206,6 +207,10 @@ export class ApiService {
     return GetAllRegisteredPlayers({ eventIds: [eventId] }, this._clientConfMimir).then(
       (val) => val.players
     );
+  }
+
+  registerLobbyPlayers(eventId: number) {
+    return RegisterPantheonLobbyPlayers({ eventId }, this._clientConfMimir).then((r) => r.success);
   }
 
   addTournamentBots(eventId: number) {

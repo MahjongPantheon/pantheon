@@ -19,7 +19,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { MantineProvider } from '@mantine/core';
 import { useForm } from '@mantine/form';
-import { EventData, RulesetConfig } from 'tsclients/proto/atoms.pb';
+import { EventData, EventType, RulesetConfig } from 'tsclients/proto/atoms.pb';
 import { PantheonSettings } from './PantheonSettings';
 import type { FormFields, FormHandle } from './types';
 import type { I18nService } from '../../services/i18n';
@@ -103,4 +103,12 @@ it('loads saved disabled choices and restores defaults on reset', () => {
   act(() => form.reset());
   expect(checkbox('dora-highlights').checked).toBe(true);
   expect(checkbox('wait-popups').checked).toBe(true);
+});
+
+it('offers free participation only for tournaments', () => {
+  expect(checkbox('free-participation')).toBeNull();
+  act(() => form.setFieldValue('event.type', EventType.EVENT_TYPE_ONLINE_TOURNAMENT));
+  expect(checkbox('free-participation').checked).toBe(false);
+  act(() => checkbox('free-participation').click());
+  expect(form.getValues().event.freeParticipation).toBe(true);
 });

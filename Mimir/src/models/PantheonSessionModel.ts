@@ -42,7 +42,11 @@ export class PantheonSessionModel extends Model {
     if (!this.repo.meta.isInternalQuery) throw new Error('Internal query required');
   }
 
-  private async eventForPlayers(data: PantheonEventConfigPayload, allowFinished = false) {
+  private async eventForPlayers(
+    data: PantheonEventConfigPayload,
+    allowFinished = false,
+    lobbyOnly = false
+  ) {
     const event = await this.repo.em.findOne(
       EventEntity,
       { id: data.eventId },
@@ -58,6 +62,13 @@ export class PantheonSessionModel extends Model {
       throw new Error('Duplicate players');
     // Completed sessions were authorized at seating time; later unregistration must not lose results.
     if (allowFinished) return event;
+    if (
+      lobbyOnly &&
+      data.playerIds.length === 1 &&
+      event.freeParticipation &&
+      isOnlineTournament(event)
+    )
+      return event;
     const registrations = await this.repo.em.findAll(EventRegisteredPlayersEntity, {
       where: { event: event.id, playerId: data.playerIds },
     });
@@ -67,7 +78,7 @@ export class PantheonSessionModel extends Model {
 
   async getConfig(data: PantheonEventConfigPayload) {
     this.requireInternal();
-    const event = await this.eventForPlayers(data);
+    const event = await this.eventForPlayers(data, false, !!data.lobbyOnly);
     return { ruleset: event.ruleset.rules, spectatorDelaySeconds: event.spectatorDelaySeconds };
   }
 

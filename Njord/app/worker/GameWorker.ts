@@ -779,7 +779,7 @@ export class GameWorker implements IGameWorker {
   ) {
     switch (action.type) {
       case 'enter':
-        if (lobbyId !== 0 && this.events) await this.events.config(lobbyId, [playerId]);
+        if (lobbyId !== 0 && this.events) await this.events.config(lobbyId, [playerId], true);
         const previousLobby = await this._redisClient
           .hGet<number>(playerInLobby(), String(playerId))
           .catch(() => undefined);

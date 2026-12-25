@@ -16,18 +16,41 @@
  */
 
 import * as React from 'react';
-import { Checkbox, Select, Stack } from '@mantine/core';
+import { Checkbox, Select, Stack, TextInput } from '@mantine/core';
+import { EventType } from 'tsclients/proto/atoms.pb';
+import { env } from '../../env';
 import { NumberInput } from '../../components/NumberInput';
 import { FormHandle } from './types';
 import { turnDurations } from '../../../../Common/onlineRules';
 import { I18nService } from '../../services/i18n';
 
-export const PantheonSettings: React.FC<{ form: FormHandle; i18n: I18nService }> = ({
-  form,
-  i18n,
-}) => {
+export const PantheonSettings: React.FC<{
+  form: FormHandle;
+  i18n: I18nService;
+  eventId?: number;
+}> = ({ form, i18n, eventId }) => {
+  const tournament = form.useWatchValue('event.type') === EventType.EVENT_TYPE_ONLINE_TOURNAMENT;
   return (
     <Stack>
+      {tournament && (
+        <Checkbox
+          label={i18n._t('Free participation')}
+          description={i18n._t(
+            'All signed-in players can enter this lobby. Register the players currently online before generating seating.'
+          )}
+          data-testid='forseti-pantheon-free-participation'
+          key={form.key('event.freeParticipation')}
+          {...form.getInputProps('event.freeParticipation', { type: 'checkbox' })}
+        />
+      )}
+      {tournament && eventId && env.urls.skadi && (
+        <TextInput
+          label={i18n._t('Tournament lobby link')}
+          readOnly
+          value={`${env.urls.skadi.replace(/\/$/, '')}/?lobby=${eventId}`}
+          data-testid='forseti-pantheon-lobby-link'
+        />
+      )}
       <NumberInput
         label={i18n._t('Spectator delay (seconds)')}
         description={i18n._t(

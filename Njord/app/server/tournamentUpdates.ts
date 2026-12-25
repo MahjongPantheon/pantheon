@@ -22,9 +22,25 @@ import type { IRedisClient } from '../util/RedisClient';
 import { tournamentChanges } from '../util/redisSchema';
 
 /** Internal Mimir callback on the existing HTTP listener, fanned out to game consumers. */
-export function tournamentUpdates(redis: IRedisClient, secret: string) {
+export function tournamentUpdates(
+  redis: IRedisClient,
+  secret: string,
+  onlinePlayers?: (lobby: number) => Promise<number[]>
+) {
   const services = [
     createNjord({
+      GetPantheonLobbyPlayers: async ({ eventId }) => {
+        if (!Number.isSafeInteger(eventId) || eventId <= 0)
+          throw new TwirpError({ code: 'invalid_argument', msg: 'Invalid lobby' });
+        if (!onlinePlayers)
+          throw new TwirpError({ code: 'unavailable', msg: 'Lobby presence unavailable' });
+        const ids = await onlinePlayers(eventId);
+        return {
+          playerIds: [...new Set(ids.filter((id) => Number.isSafeInteger(id) && id > 0))].sort(
+            (a, b) => a - b
+          ),
+        };
+      },
       UpdatePantheonTournaments: async () => {
         const consumers = await redis.publish(tournamentChanges(), true);
         if (!consumers)

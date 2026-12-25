@@ -426,3 +426,10 @@ starting points, tonpuusen, agariyame, bankruptcy, atamahane, kazoe yakuman,
 kiriage mangan, kuitan, akadora and the selected turn duration at matchmaking.
 Forseti's online settings tab and Sigrun's rules preview show the same options.
 See [defaults, local scoring-library setup and review assumptions](../docs/reviews/gameplay-customization.md).
+
+Free-participation Pantheon tournaments require `Migration20261225000000`.
+Their active lobbies are included in every authenticated player's `GetMyEvents`.
+`RegisterPantheonLobbyPlayers` requires event admin access and registers Njord's
+connected-player snapshot atomically before any seating exists. Repeated requests
+preserve existing registrations. Lobby-only access never authorizes an unregistered
+player for a game or Ready confirmation.

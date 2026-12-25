@@ -3522,3 +3522,7 @@ msgstr "앱 설치"
 #: app/pwaInstall.ts
 msgid "Open your browser’s Share or main menu, then choose “Add to Home Screen” or “Install app”."
 msgstr "브라우저의 공유 메뉴나 기본 메뉴를 열고 “홈 화면에 추가” 또는 “앱 설치”를 선택하세요."
+
+#: app/gui/application/MenuModel.ts:983:26
+msgid "Sign in to enter tournament lobbies."
+msgstr ""
