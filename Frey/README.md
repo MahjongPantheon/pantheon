@@ -344,3 +344,12 @@ success response. Replays return the original draw result and current balances.
 and ticket offers. [Skadi](../Skadi/app/i18n/characters.ts) owns the names and stories.
 `GetPlayerCharacters` exposes only public selected IDs using the same bounded
 lookup policy as online ratings. See [review notes](../docs/reviews/skadi-character-collection.md).
+
+#### Tournament prizes
+
+Apply `20261225-tournament-prizes` before deploying prize delivery. The internal
+`DeliverTournamentPrize` RPC keeps a permanent receipt for each event/place and
+its original recipient, so retries cannot duplicate a gift, even after inbox
+cleanup. Prize messages do not expire until claimed. Their first atomic claim
+sets a seven-day deadline; repeated claims and delivery retries never extend it.
+The existing expiration cron removes deliveries while preserving those receipts.

@@ -3443,3 +3443,7 @@ msgstr "安装应用"
 #: app/pwaInstall.ts
 msgid "Open your browser’s Share or main menu, then choose “Add to Home Screen” or “Install app”."
 msgstr "打开浏览器的分享菜单或主菜单，然后选择“添加到主屏幕”或“安装应用”。"
+
+#: app/gui/application/MenuModel.ts:983:26
+msgid "Sign in to enter tournament lobbies."
+msgstr ""

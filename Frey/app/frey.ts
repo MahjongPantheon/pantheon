@@ -18,6 +18,7 @@
 import { getOnlineShop, buyOnlineShopItem, selectOnlineShopItems } from './models/onlineShop';
 import {
   getOnlineMessages,
+  deliverTournamentPrize,
   getOnlineUnreadCount,
   openOnlineMessage,
   claimOnlineMessage,
@@ -143,6 +144,7 @@ export const freyClient: Frey<Context> = {
     wrapError(updateOnlineNickname(context.db, context.redisClient, payload, context)),
   CreditGamingAchievement: (payload, context) =>
     wrapError(creditGamingAchievement(context, payload)),
+  DeliverTournamentPrize: (data, context) => wrapError(deliverTournamentPrize(context, data)),
   GetOnlineMessages: (payload, context) => wrapError(getOnlineMessages(context, payload)),
   GetOnlineUnreadCount: (_payload, context) => wrapError(getOnlineUnreadCount(context)),
   OpenOnlineMessage: (payload, context) => wrapError(openOnlineMessage(context, payload)),

@@ -3275,3 +3275,75 @@ msgstr "якуман!"
 #: app/pages/EmbeddedNickname.tsx:165:47
 msgid "How do we call you?"
 msgstr "Як вас называць?"
+
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:51:35
+msgid "Ongoing club rating (in person)"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:53:38
+msgid "Ongoing rating in Little Sparrow"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:52:36
+msgid "Ongoing rating on an external online platform"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:55:40
+msgid "Tournament (in person)"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/BasicSettings.tsx:54:47
+msgid "Tournament in Little Sparrow"
+msgstr ""
+
+#: app/pages/ProfileManage.tsx:241:44
+msgid "General information"
+msgstr ""
+
+#: app/pages/ProfileManage.tsx:355:30 app/pages/ProfileManageAdmin.tsx:267:24
+msgid "Little Sparrow nickname"
+msgstr ""
+
+#: app/pages/ProfileManage.tsx:242:46
+msgid "Nicknames"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:38:24
+msgid ""
+"All signed-in players can enter this lobby. Register the players currently "
+"online before generating seating."
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:37:18
+msgid "Free participation"
+msgstr ""
+
+#: app/pages/PlayersManage/ManagementTab.tsx:186:14
+msgid "Register all players online in this lobby"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx:48:18
+msgid "Tournament lobby link"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PrizeSettings.tsx:28:19
+msgid "1st place"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PrizeSettings.tsx:28:41
+msgid "2nd place"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PrizeSettings.tsx:28:63
+msgid "3rd place"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PrizeSettings.tsx:33:14
+msgid "Crystals"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PrizeSettings.tsx:38:10
+msgid ""
+"Prizes are sent when the tournament is finished. They can be claimed once "
+"and disappear seven days after claiming."
+msgstr ""

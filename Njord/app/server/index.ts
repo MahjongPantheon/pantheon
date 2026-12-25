@@ -135,7 +135,10 @@ export function runServer(env: Record<string, string>) {
       );
 
       redis.connect().then(() => {
-        updates = tournamentUpdates(redis, env.INTERNAL_QUERY_SECRET ?? '');
+        updates = tournamentUpdates(redis, env.INTERNAL_QUERY_SECRET ?? '', async (lobby) => {
+          const sockets = await io.in('chat-lobby:' + lobby).fetchSockets();
+          return sockets.map((socket) => socket.data.lobbyPlayerId as number);
+        });
         attachConnections(io, redis, freyClient, new PantheonClient(env));
       });
     } catch (e) {

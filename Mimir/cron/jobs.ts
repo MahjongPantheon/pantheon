@@ -15,7 +15,13 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-export const jobNames = ['achievements', 'playerStats', 'metrics', 'scoring'] as const;
+export const jobNames = [
+  'tournamentPrizes',
+  'achievements',
+  'playerStats',
+  'metrics',
+  'scoring',
+] as const;
 export type JobName = (typeof jobNames)[number];
 
 export function isJobName(value: string | undefined): value is JobName {
@@ -24,6 +30,7 @@ export function isJobName(value: string | undefined): value is JobName {
 
 export const jobLockNamespace = 1346457172;
 const jobLockKeys: Record<JobName, number> = {
+  tournamentPrizes: 5,
   achievements: 1,
   playerStats: 2,
   metrics: 3,

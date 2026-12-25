@@ -44,6 +44,7 @@ async function profile(page: Page, account: { email: string; password: string })
   await page.getByTestId('forseti-login-submit').click();
   await page.waitForURL((url) => url.pathname !== '/profile/login');
   await page.goto(`${process.env.FORSETI_URL}/profile/manage`);
+  await page.getByRole('tab', { name: 'Nicknames', exact: true }).click();
   await expect(page.getByTestId('forseti-profile-manage-nickname')).toBeEditable();
   await expect(page.getByTestId('forseti-profile-manage-title')).not.toHaveValue('');
 }
@@ -68,6 +69,8 @@ test('AUTH-006: unique Unicode nicknames persist in Forseti and appear in Skadi'
   await page.getByTestId('forseti-profile-save').click();
   expect((await saved).ok()).toBe(true);
   await page.reload();
+  await page.getByRole('tab', { name: 'Nicknames', exact: true }).click();
+  await expect(page.getByLabel('Little Sparrow nickname', { exact: true })).toBeVisible();
   await expect(field).toHaveValue(nickname);
   await expect(page.getByTestId('forseti-profile-manage-title')).toHaveValue(first.title);
   await page.screenshot({ path: test.info().outputPath('profile-nickname.png') });

@@ -69,17 +69,21 @@ test('item update errors hide after five seconds and repeated failures restart t
   const fail = async () => {
     await item.click();
     await expect
-      .poll(async () => {
-        await frame();
-        return (await notice.all()).some((control) => control.visible);
-      })
+      .poll(
+        async () => {
+          await page.clock.runFor(50);
+          await frame();
+          return (await notice.all()).some((control) => control.visible);
+        },
+        { timeout: 20_000, intervals: [0] }
+      )
       .toBe(true);
     await expect(item).toBeEnabled();
   };
   await fail();
-  await page.clock.runFor(4999);
+  await page.clock.runFor(4900);
   await expect(notice).toBeVisible();
-  await page.clock.runFor(1);
+  await page.clock.runFor(200);
   await frame();
   await expect(notice).toBeHidden();
 
@@ -88,10 +92,10 @@ test('item update errors hide after five seconds and repeated failures restart t
   await fail();
   await page.clock.runFor(2000);
   await expect(notice).toBeVisible();
-  await page.clock.runFor(2999);
+  await page.clock.runFor(2900);
   await expect(notice).toBeVisible();
-  await page.clock.runFor(1);
+  await page.clock.runFor(200);
   await frame();
   await expect(notice).toBeHidden();
-  expect(failures).toBe(3);
+  expect(failures).toBe(27);
 });

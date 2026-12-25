@@ -31,7 +31,8 @@ export async function createPantheonEvent(
     doraHighlights?: boolean;
     waitPopups?: boolean;
   },
-  tournament = false
+  tournament = false,
+  freeParticipation = false
 ) {
   const administrator = people[0];
   const title = `TEST Pantheon ${randomUUID()}`;
@@ -63,6 +64,7 @@ export async function createPantheonEvent(
   await expect(page.getByTestId('forseti-pantheon-withTobi')).not.toBeChecked();
   await expect(page.getByTestId('forseti-pantheon-withLeadingDealerGameOver')).not.toBeChecked();
   await expect(page.getByTestId('forseti-pantheon-turn-duration')).toHaveValue('20+5');
+  if (freeParticipation) await page.getByTestId('forseti-pantheon-free-participation').check();
   if (customization) {
     await page
       .getByTestId('forseti-pantheon-tonpuusen')
@@ -85,6 +87,10 @@ export async function createPantheonEvent(
   await expect(row).toBeVisible();
   const id = Number((await row.getAttribute('data-testid'))!.split('-').pop());
   await page.goto(`${process.env.FORSETI_URL}/ownedEvents/edit/${id}`);
+  if (freeParticipation) {
+    await page.getByTestId('forseti-event-settings-tab-online').click();
+    await expect(page.getByTestId('forseti-pantheon-free-participation')).toBeChecked();
+  }
   if (customization) {
     await page.getByTestId('forseti-event-settings-tab-online').click();
     await expect(page.getByTestId('forseti-pantheon-dora-highlights')).toBeChecked({
@@ -112,7 +118,7 @@ export async function createPantheonEvent(
     await preview.close();
   }
   await page.getByTestId('forseti-menu-sidebar-event-players').click();
-  for (const person of people) {
+  for (const person of freeParticipation ? [] : people) {
     await page.getByTestId('forseti-players-add-selector').fill(person.title);
     await page
       .getByRole('option')

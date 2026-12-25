@@ -169,3 +169,100 @@ test('SKADI-104: online tournament uses seated readiness and non-login bot playe
     await Promise.allSettled([participant.close(), secondParticipant.close(), organizer.close()]);
   }
 });
+
+test('free tournament invitations admit signed-in players and register the live lobby once', async ({
+  browser,
+  request,
+}) => {
+  test.setTimeout(150_000);
+  const people = await createTestAccounts(request, 3);
+  const organizer = await addonContext(browser);
+  const first = await addonContext(browser);
+  const second = await addonContext(browser);
+  const anonymous = await addonContext(browser);
+  let eventId = 0;
+  try {
+    const setup = await organizer.newPage();
+    const event = await createPantheonEvent(setup, people, undefined, true, true);
+    eventId = event.id;
+    await expect(setup.getByTestId(/^forseti-players-row-\d+$/)).toHaveCount(0);
+    const game = await first.newPage();
+    await game.goto(`${process.env.SKADI_URL}/?lobby=${event.id}`);
+    await interfaceScreen(game, 'login');
+    await authUi(game).getByLabel('Email', { exact: true }).fill(people[0].email);
+    await authUi(game).getByLabel('Password', { exact: true }).fill(people[0].password);
+    await clickInterface(game, 'login-submit');
+    await interfaceScreen(game, 'lobby');
+    const storeModule = await skadiStoreModule(game);
+    await expect
+      .poll(
+        async () =>
+          game.evaluate(async (path) => {
+            const { store } = await import(path);
+            const state = store.redux.getState();
+            return {
+              lobby: state.lobby?.current,
+              blocked: !!state.lobbyEnterError,
+              tournament: state.tournamentLobby,
+            };
+          }, storeModule),
+        { timeout: 30_000 }
+      )
+      .toMatchObject({ lobby: event.id, blocked: false, tournament: { isTournament: true } });
+    await expect(canvasUi(game).getByRole('button', { name: 'Ready', exact: true })).toBeDisabled();
+    const other = await second.newPage();
+    await other.goto(process.env.SKADI_URL!);
+    await interfaceScreen(other, 'login');
+    await authUi(other).getByLabel('Email', { exact: true }).fill(people[1].email);
+    await authUi(other).getByLabel('Password', { exact: true }).fill(people[1].password);
+    await clickInterface(other, 'login-submit');
+    await interfaceScreen(other, 'home');
+    await clickInterface(other, 'event-lobbies');
+    await interfaceScreen(other, 'events');
+    await clickInterface(other, 'event-' + event.id);
+    await interfaceScreen(other, 'lobby');
+    // Duplicate tabs still represent a single registered player.
+    const duplicate = await first.newPage();
+    await duplicate.goto(`${process.env.SKADI_URL}/?lobby=${event.id}`);
+    await interfaceScreen(duplicate, 'lobby');
+    const guest = await anonymous.newPage();
+    await guest.goto(`${process.env.SKADI_URL}/?lobby=${event.id}`);
+    await interfaceScreen(guest, 'login');
+    await authUi(guest).getByRole('button', { name: 'Play anonymously', exact: true }).click();
+    await expect(authUi(guest).getByRole('alert')).toContainText(
+      'Sign in to enter tournament lobbies.'
+    );
+    await interfaceScreen(guest, 'login');
+    await setup.getByTestId('forseti-players-register-lobby').click();
+    await expect(setup.getByTestId(/^forseti-players-row-\d+$/)).toHaveCount(2);
+    await expect(setup.getByTestId(`forseti-players-row-${people[2].id}`)).toHaveCount(0);
+    await setup.getByTestId('forseti-players-register-lobby').click();
+    await expect(setup.getByTestId(/^forseti-players-row-\d+$/)).toHaveCount(2);
+    await setup.getByTestId('forseti-players-add-tournament-bots').click();
+    await expect(setup.getByTestId(/^forseti-players-row-\d+$/)).toHaveCount(4);
+    await setup.goto(`${process.env.FORSETI_URL}/event/${event.id}/games`);
+    await setup.getByTestId('forseti-tournament-random-seating-open').click();
+    await setup.getByTestId('forseti-tournament-random-seating-confirm').click();
+    await expect(canvasUi(game).getByRole('button', { name: 'Ready', exact: true })).toBeEnabled({
+      timeout: 30_000,
+    });
+    await expect(canvasUi(other).getByRole('button', { name: 'Ready', exact: true })).toBeEnabled({
+      timeout: 30_000,
+    });
+  } finally {
+    if (eventId) {
+      const authorization = await request.post(`${process.env.FREY_URL}/v2/common.Frey/Authorize`, {
+        data: { email: people[0].email, password: people[0].password },
+      });
+      const credentials = await authorization.json();
+      await request.post(`${process.env.MIMIR_URL}/v2/common.Mimir/FinishEvent`, {
+        headers: {
+          'X-Current-Person-Id': String(credentials.personId),
+          'X-Auth-Token': credentials.authToken,
+        },
+        data: { eventId },
+      });
+    }
+    await Promise.allSettled([organizer.close(), first.close(), second.close(), anonymous.close()]);
+  }
+});

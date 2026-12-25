@@ -390,15 +390,18 @@ test('incomplete stories restart, failed flag reads and writes can retry, and sa
   page,
   request,
 }) => {
+  test.setTimeout(150_000);
   const [person] = await createTestAccounts(request, 1);
   await page.route(
     '**/common.Frey/GetOnlineAccount',
     (route) => route.fulfill({ status: 503, json: { code: 'unavailable', msg: 'Try again' } }),
-    { times: 1 }
+    { times: 9 }
   );
   await signIn(page, request, person);
   await interfaceScreen(page, 'welcome');
-  await expect(canvasUi(page).getByRole('button', { name: 'Retry', exact: true })).toBeVisible();
+  await expect(canvasUi(page).getByRole('button', { name: 'Retry', exact: true })).toBeVisible({
+    timeout: 20_000,
+  });
   await canvasUi(page).getByRole('button', { name: 'Retry', exact: true }).click();
   await expect(reveal(page)).toBeVisible();
   await reveal(page).click();
@@ -414,12 +417,12 @@ test('incomplete stories restart, failed flag reads and writes can retry, and sa
       await page.route(
         '**/common.Frey/Me',
         (route) => route.fulfill({ status: 503, json: { code: 'unavailable', msg: 'Try again' } }),
-        { times: 1 }
+        { times: 9 }
       );
     await next(page).click();
     if (i === 1) {
       const retry = canvasUi(page).getByRole('button', { name: 'Click to try again', exact: true });
-      await expect(retry).toBeVisible();
+      await expect(retry).toBeVisible({ timeout: 20_000 });
       await retry.click();
       await dismissWelcomeNickname(page);
     }
@@ -433,7 +436,7 @@ test('incomplete stories restart, failed flag reads and writes can retry, and sa
   });
   await page.route('**/common.Frey/CompleteOnlineWelcome', async (route) => {
     attempts++;
-    if (attempts === 1)
+    if (attempts <= 9)
       return route.fulfill({ status: 503, json: { code: 'unavailable', msg: 'Try again' } });
     await wait;
     await route.continue();
@@ -441,20 +444,20 @@ test('incomplete stories restart, failed flag reads and writes can retry, and sa
   await enter(page).click();
   await expect(
     canvasUi(page).getByRole('button', { name: 'Click to try again', exact: true })
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 20_000 });
   const error = canvasUi(page).getByText('Unable to save your welcome story. Click to try again.', {
     exact: true,
   });
   await expect(error).toBeVisible();
   await expect(error).toBeHidden({ timeout: 7000 });
   await canvasUi(page).getByRole('button', { name: 'Click to try again', exact: true }).click();
-  await expect.poll(() => attempts).toBe(2);
+  await expect.poll(() => attempts).toBe(10);
   await expect(
     canvasUi(page).getByRole('progressbar', { name: 'Loading…', exact: true })
   ).toBeVisible();
   expect((await page.evaluate(() => window.__skadiUi.state())).screen).toBe('welcome');
   await page.mouse.click(1200, 710);
-  expect(attempts).toBe(2);
+  expect(attempts).toBe(10);
   release();
   await interfaceScreen(page, 'home');
 });

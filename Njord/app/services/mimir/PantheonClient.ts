@@ -15,6 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
+import { fetchWithBackoff, retryableRpc } from '../../../../Common/httpRetry';
 import {
   GetPantheonEventConfig,
   ListPantheonTournaments,
@@ -34,7 +35,7 @@ import type { RulesetConfig } from 'tsclients/proto/atoms.pb';
 import type { ClientConfiguration } from 'twirpscript';
 
 export interface PantheonEvents {
-  config(eventId: number, playerIds: number[]): Promise<RulesetConfig>;
+  config(eventId: number, playerIds: number[], lobbyOnly?: boolean): Promise<RulesetConfig>;
   spectatorDelay?(eventId: number, playerIds: number[]): Promise<number>;
   record(data: PantheonSessionPayload): Promise<unknown>;
   tournamentLobby?(payload: PantheonTournamentPlayerPayload): Promise<PantheonTournamentState>;
@@ -52,25 +53,35 @@ export class PantheonClient implements PantheonEvents {
       prefix: '/v2',
       baseURL: env.MIMIR_URL_INTERNAL ?? env.MIMIR_URL ?? 'http://mimir.pantheon.internal',
       rpcTransport: (url, options) =>
-        fetch(url, {
-          ...options,
-          headers: {
-            ...options.headers,
-            'X-Internal-Query-Secret': env.INTERNAL_QUERY_SECRET ?? '',
-          },
-          signal: AbortSignal.timeout(10_000),
-        }),
+        fetchWithBackoff(
+          () =>
+            fetch(url, {
+              ...options,
+              headers: {
+                ...options.headers,
+                'X-Internal-Query-Secret': env.INTERNAL_QUERY_SECRET ?? '',
+              },
+              signal: AbortSignal.timeout(10_000),
+            }),
+          retryableRpc(url)
+        ),
     };
   }
 
-  async config(eventId: number, playerIds: number[]) {
-    const response = await GetPantheonEventConfig({ eventId, playerIds }, this.configuration);
+  async config(eventId: number, playerIds: number[], lobbyOnly = false) {
+    const response = await GetPantheonEventConfig(
+      { eventId, playerIds, lobbyOnly },
+      this.configuration
+    );
     if (!response.ruleset) throw new Error('Event ruleset missing');
     return response.ruleset;
   }
 
   async spectatorDelay(eventId: number, playerIds: number[]) {
-    const response = await GetPantheonEventConfig({ eventId, playerIds }, this.configuration);
+    const response = await GetPantheonEventConfig(
+      { eventId, playerIds, lobbyOnly: false },
+      this.configuration
+    );
     return response.spectatorDelaySeconds ?? 300;
   }
 

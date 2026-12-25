@@ -3,6 +3,14 @@ import { JSONrequest, PBrequest } from "twirpscript";
 export { MIN_SUPPORTED_VERSION_0_0_56 } from "twirpscript";
 import * as protoFrey from "./frey.pb";
 import * as protoAtoms from "./atoms.pb";
+export async function RegisterPantheonLobbyPlayers(genericEventPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/RegisterPantheonLobbyPlayers",
+    protoAtoms.GenericEventPayload.encode(genericEventPayload),
+    config
+  );
+  return protoAtoms.GenericSuccessResponse.decode(response);
+}
 export async function AddPantheonTournamentBots(genericEventPayload, config) {
   const response = await PBrequest(
     "/common.Mimir/AddPantheonTournamentBots",
@@ -714,6 +722,14 @@ export async function GetCurrentStateForPlayer(getCurrentStatePayload, config) {
     config
   );
   return GetCurrentStateResponse.decode(response);
+}
+export async function RegisterPantheonLobbyPlayersJSON(genericEventPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/RegisterPantheonLobbyPlayers",
+    protoAtoms.GenericEventPayloadJSON.encode(genericEventPayload),
+    config
+  );
+  return protoAtoms.GenericSuccessResponseJSON.decode(response);
 }
 export async function AddPantheonTournamentBotsJSON(genericEventPayload, config) {
   const response = await JSONrequest(
@@ -1445,6 +1461,18 @@ export function createMimir(service) {
   return {
     name: "common.Mimir",
     methods: {
+      RegisterPantheonLobbyPlayers: {
+        name: "RegisterPantheonLobbyPlayers",
+        handler: service.RegisterPantheonLobbyPlayers,
+        input: {
+          protobuf: protoAtoms.GenericEventPayload,
+          json: protoAtoms.GenericEventPayloadJSON
+        },
+        output: {
+          protobuf: protoAtoms.GenericSuccessResponse,
+          json: protoAtoms.GenericSuccessResponseJSON
+        }
+      },
       AddPantheonTournamentBots: {
         name: "AddPantheonTournamentBots",
         handler: service.AddPantheonTournamentBots,
@@ -2985,6 +3013,7 @@ export const PantheonEventConfigPayload = {
     return {
       eventId: 0,
       playerIds: [],
+      lobbyOnly: void 0,
       ...msg
     };
   },
@@ -2997,6 +3026,9 @@ export const PantheonEventConfigPayload = {
     }
     if (msg.playerIds?.length) {
       writer.writePackedInt32(2, msg.playerIds);
+    }
+    if (msg.lobbyOnly != void 0) {
+      writer.writeBool(3, msg.lobbyOnly);
     }
     return writer;
   },
@@ -3017,6 +3049,10 @@ export const PantheonEventConfigPayload = {
           } else {
             msg.playerIds.push(reader.readInt32());
           }
+          break;
+        }
+        case 3: {
+          msg.lobbyOnly = reader.readBool();
           break;
         }
         default: {
@@ -10592,6 +10628,7 @@ export const PantheonEventConfigPayloadJSON = {
     return {
       eventId: 0,
       playerIds: [],
+      lobbyOnly: void 0,
       ...msg
     };
   },
@@ -10606,6 +10643,9 @@ export const PantheonEventConfigPayloadJSON = {
     if (msg.playerIds?.length) {
       json["playerIds"] = msg.playerIds;
     }
+    if (msg.lobbyOnly != void 0) {
+      json["lobbyOnly"] = msg.lobbyOnly;
+    }
     return json;
   },
   /**
@@ -10619,6 +10659,10 @@ export const PantheonEventConfigPayloadJSON = {
     const _playerIds_ = json["playerIds"] ?? json["player_ids"];
     if (_playerIds_) {
       msg.playerIds = _playerIds_.map(protoscript.parseNumber);
+    }
+    const _lobbyOnly_ = json["lobbyOnly"] ?? json["lobby_only"];
+    if (_lobbyOnly_) {
+      msg.lobbyOnly = _lobbyOnly_;
     }
     return msg;
   }

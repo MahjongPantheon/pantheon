@@ -702,3 +702,16 @@ it('queues a completed tournament game and prints its four named final scores on
     await match.close();
   }
 });
+
+it('authorizes free lobby entry as a visit rather than game registration', async () => {
+  const redis = new RedisClientMock();
+  const config = vi.fn().mockResolvedValue({});
+  const worker = new (class extends GameWorker {
+    enter() {
+      return this._processIngressLobbyEvents(100, 99, { type: 'enter' });
+    }
+  })(redis, factory({}), { config, record: vi.fn() });
+  await worker.enter();
+  expect(config).toHaveBeenCalledWith(99, [100], true);
+  expect(await redis.hGet(playerInLobby(), '100')).toBe(99);
+});

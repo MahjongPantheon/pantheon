@@ -19,7 +19,7 @@ import { usePantheonAddon } from '../../hooks/pantheonAddon';
 
 import { I18nService } from '../../services/i18n';
 import * as React from 'react';
-import { Text, Select, Stack, Textarea, TextInput, Radio, Group, Checkbox } from '@mantine/core';
+import { Text, Select, Stack, Textarea, TextInput, Radio, Checkbox } from '@mantine/core';
 import { IconAbc, IconChecklist, IconMap2 } from '@tabler/icons-react';
 import { EventCustom, FormHandle } from './types';
 import { EventType, RulesetConfig, PlatformType } from 'tsclients/proto/atoms.pb';
@@ -48,11 +48,11 @@ export const BasicSettings: React.FC<BasicSettingsProps> = ({
   );
   const typeMap: Record<EventType, string> = {
     [EventType.EVENT_TYPE_UNSPECIFIED]: '',
-    [EventType.EVENT_TYPE_LOCAL]: i18n._t('Local rating'),
-    [EventType.EVENT_TYPE_ONLINE]: i18n._t('Online event'),
-    [EventType.EVENT_TYPE_PANTHEON]: i18n._t('Pantheon online game'),
-    [EventType.EVENT_TYPE_ONLINE_TOURNAMENT]: i18n._t('Online tournament'),
-    [EventType.EVENT_TYPE_TOURNAMENT]: i18n._t('Tournament'),
+    [EventType.EVENT_TYPE_LOCAL]: i18n._t('Ongoing club rating (in person)'),
+    [EventType.EVENT_TYPE_ONLINE]: i18n._t('Ongoing rating on an external online platform'),
+    [EventType.EVENT_TYPE_PANTHEON]: i18n._t('Ongoing rating in Little Sparrow'),
+    [EventType.EVENT_TYPE_ONLINE_TOURNAMENT]: i18n._t('Tournament in Little Sparrow'),
+    [EventType.EVENT_TYPE_TOURNAMENT]: i18n._t('Tournament (in person)'),
   };
   return (
     <>
@@ -95,7 +95,7 @@ export const BasicSettings: React.FC<BasicSettingsProps> = ({
                 );
               }}
             >
-              <Group mt='xs'>
+              <Stack mt='xs'>
                 {(Object.keys(typeMap) as EventType[])
                   .filter(
                     (v) =>
@@ -112,7 +112,7 @@ export const BasicSettings: React.FC<BasicSettingsProps> = ({
                       label={typeMap[k]}
                     />
                   ))}
-              </Group>
+              </Stack>
             </Radio.Group>
           </>
         )}

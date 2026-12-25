@@ -361,6 +361,7 @@ export class MenuModel {
       const result = await this.api.openOnlineMessage(id);
       if (session !== this.inboxRevision) return;
       this.inbox = this.inbox.map((entry) => (entry === item ? result : entry));
+      this.expireMessages();
       if (revision === this.messageRevision) this.selectedMessage = result;
     } catch (error) {
       if (session !== this.inboxRevision) return;
@@ -402,6 +403,7 @@ export class MenuModel {
       if (session !== this.inboxRevision || personId !== this.credentials.getPersonId()) return;
       if (this.selectedMessageId === selected.id) this.selectedMessage = result;
       this.inbox = this.inbox.map((item) => (item.id === selected.id ? result : item));
+      this.expireMessages();
       ++this.accountRevision;
       ++this.collectionRevision;
       ++this.shopRevision;
@@ -976,6 +978,14 @@ export class MenuModel {
 
   private enter(personId: number, authToken: string) {
     if (this.disposed || this.authenticated) return;
+    if (
+      isGuestId(personId) &&
+      Number(new URLSearchParams(window.location.search).get('lobby')) > 0
+    ) {
+      this.error = () => i18n._t('Sign in to enter tournament lobbies.');
+      this.changed();
+      return;
+    }
     resetShopSelection(personId);
     this.api.setCredentials(personId, authToken);
     this.authenticated = true;
@@ -1002,6 +1012,10 @@ export class MenuModel {
     this.store.dispatch({ type: 'SET_CREDENTIALS', payload: { playerId: personId, authToken } });
     this.store.dispatch({ type: 'SETUP_LISTENERS' });
     const lobby = Number(query.get('lobby') ?? 0);
+    if (!this.guest && Number.isSafeInteger(lobby) && lobby > 0) {
+      this.currentLobby = lobby;
+      this.welcomeDestination = 'lobby';
+    }
     const watchList = query.has('watchList') && Number.isSafeInteger(lobby) && lobby >= 0;
     if (!watchList) this.connectPlayer();
     if (!zenMode()) {

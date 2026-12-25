@@ -69,6 +69,15 @@ Alternatively, provide both `E2E_SUPERADMIN_EMAIL` and `E2E_SUPERADMIN_PASSWORD`
 
 The CI production-build flow uses `.pantheon.internal` hosts from `Env/.env.e2e`. Its workflow bootstraps the default administrator in the fresh CI database, writes its fixture credentials to the ignored local file, and selects the guarded API path. Browser actions still use newly created ordinary accounts. Production server builds receive the e2e configuration as their runtime `.env.production` file. Development runs use `Env/.env.development` and the already-running `.pantheon.local` services instead.
 
+CI first runs `skadi-startup.spec.ts` against the compiled production client with
+`SKADI_EXPECT_MODE=production`. This checks the actual login form and verifies
+that inspection hooks are absent. `./run e2e skadi` then recreates only Skadi with
+Vite using `compose.e2e.yaml`; all other services keep their compiled builds.
+The same startup case runs with `SKADI_EXPECT_MODE=development` before the full
+suite. Canvas controls, preview routes and source-module fixtures require this
+server. Run these steps after `./run e2e prepare` when reproducing CI locally;
+`./run e2e dev` already uses the development client.
+
 Follow the root README's development `./run e2e dev` flow. To run only this case inside the running Fenrir container, enter it with `./run shell Fenrir`, then run from `/var/www/html/Fenrir`:
 
 ```sh

@@ -6,8 +6,8 @@
 
 Features:
 
-- Allows user profile management
-- With the optional add-on enabled, profiles include a separate **Pantheon nickname** for online games and chat.
+- Allows user profile management with General information and Nicknames tabs
+- With the optional add-on enabled, profiles include a separate **Little Sparrow nickname** for online games and chat.
   Nicknames contain at most 12 Unicode characters and are unique regardless of
   case. Leaving this field empty displays **NoName**. Users can edit their own
   nickname; superadmins can also set it when creating or editing an account.
@@ -113,3 +113,18 @@ Online-game navigation links, profile fields and event controls default to off b
 code-account completion and the superadmin message page remain available by direct
 URL so the game can be tested before announcement. See [the rollout guide](../docs/technical/optional-online-addon.md)
 for production configuration, late delivery and validation.
+
+Online tournaments can enable **Free participation**. They appear in every signed-in
+player's event lobbies until finished. The settings page supplies an invitation URL
+using `VITE_SKADI_URL` (the public Skadi origin). **Register all players online in
+this lobby** on the Players page snapshots connected participants before seating;
+repeat clicks keep one registration per player. Anonymous identities cannot enter.
+Then fill spare seats with bots and use the usual seating and ready check.
+
+Superadmins can configure silver/gold tickets, coins and crystals for first,
+second and third place on a Pantheon online tournament's settings page. Other
+administrators can save unrelated settings but cannot change prize amounts.
+Finishing waits for all sessions to be recorded, then freezes the rating-table
+order and prizes. Bot placements receive no gifts and do not move the other
+places' prizes. Each winner receives one Skadi message, without a deadline until
+claimed; claiming credits all resources once and starts a seven-day inbox lifetime.

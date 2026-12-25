@@ -171,6 +171,11 @@ infra_test() (
   ENV_FILENAME=.env.e2e CONTAINER_ARCH=amd64 COMPOSE_PROJECT_NAME=pantheon PANTHEON_STACK_MODE=source \
     PANTHEON_LOCAL=false SOURCE_RUNTIME_MODE=production SOURCE_NODE_ENV=production PANTHEON_PRODUCTION_WORKERS=true \
     compose --profile '*' config --format json > "$rendered/source-production.json"
+  for arch in amd64 arm64; do
+    ENV_FILENAME=.env.e2e CONTAINER_ARCH=$arch COMPOSE_PROJECT_NAME=pantheon PANTHEON_STACK_MODE=source \
+      PANTHEON_LOCAL=false SOURCE_RUNTIME_MODE=production SOURCE_NODE_ENV=production PANTHEON_PRODUCTION_WORKERS=true \
+      PANTHEON_E2E_SKADI_DEV=true compose --profile '*' config --format json > "$rendered/e2e-skadi-$arch.json"
+  done
   ENV_FILENAME=.env.e2e CONTAINER_ARCH=amd64 COMPOSE_PROJECT_NAME=pantheon PANTHEON_STACK_MODE=image \
     PANTHEON_LOCAL=true PANTHEON_BUILD=true compose --profile '*' config --format json > "$rendered/local.json"
   ENV_FILENAME=.env.e2e CONTAINER_ARCH=amd64 "${provider[@]}" -f docker-compose-production.yml \

@@ -57,8 +57,23 @@ jobs:
         env:
           ENV_FILENAME: .env.e2e
 
+      - name: Check compiled Skadi startup
+        id: skadi_production
+        run: |
+          bin/pantheon exec Fenrir env SKADI_EXPECT_MODE=production bash tasks.sh run skadi-startup.spec.ts --project=chromium --workers=1 --retries=0
+        env:
+          ENV_FILENAME: .env.e2e
+
+      - name: Start Skadi browser-test server
+        id: skadi_setup
+        run: |
+          bin/pantheon e2e skadi
+          bin/pantheon exec Fenrir env SKADI_EXPECT_MODE=development bash tasks.sh run skadi-startup.spec.ts --project=chromium --workers=1 --retries=0
+        env:
+          ENV_FILENAME: .env.e2e
+
       - name: Collect failed startup diagnostics
-        if: ${{ !cancelled() && steps.setup.outcome == 'failure' }}
+        if: ${{ !cancelled() && (steps.setup.outcome == 'failure' || steps.skadi_production.outcome == 'failure' || steps.skadi_setup.outcome == 'failure') }}
         run: bash .github/scripts/collect-container-logs.sh .ci-e2e-results
         env:
           ENV_FILENAME: .env.e2e
@@ -67,7 +82,7 @@ jobs:
 
       - name: Run all tests
         id: tests
-        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' && steps.skadi_production.outcome == 'success' && steps.skadi_setup.outcome == 'success' }}
         run: |
           bin/pantheon bootstrap-admin
           printf '%s\n' \
@@ -82,7 +97,7 @@ jobs:
         run: bash .github/scripts/report-e2e.sh
         env:
           CHECK_RESULT: ${{ job.status }}
-          SETUP_RESULT: ${{ steps.setup.outcome }}
+          SETUP_RESULT: ${{ steps.setup.outcome == 'success' && steps.skadi_production.outcome == 'success' && steps.skadi_setup.outcome == 'success' && 'success' || 'failure' }}
           CODE_CHECK_RESULT: ${{ steps.code_checks.outcome }}
           E2E_RESULT: ${{ steps.tests.outcome }}
 

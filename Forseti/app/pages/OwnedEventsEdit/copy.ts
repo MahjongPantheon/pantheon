@@ -32,5 +32,9 @@ export async function loadEventCopy(
 
   // The edit contract contains settings only, without participants, games or event identity.
   const { event } = await api.getEventForEdit(eventId);
-  return { ...event, title: `${event.title} [copy]` };
+  return {
+    ...event,
+    tournamentPrizes: isSuperadmin ? event.tournamentPrizes : undefined,
+    title: `${event.title} [copy]`,
+  };
 }

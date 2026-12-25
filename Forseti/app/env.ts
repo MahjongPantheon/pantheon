@@ -29,6 +29,9 @@ export const env = {
   rootHost: import.meta.env.VITE_ROOT_HOST as string,
   adminEmail: import.meta.env.VITE_ADMIN_EMAIL as string,
   urls: {
+    skadi: proxyAppend(
+      import.meta.env.VITE_SKADI_URL ?? (import.meta.env.DEV ? 'http://skadi.pantheon.local' : '')
+    ),
     gullveig: proxyAppend(import.meta.env.VITE_GULLVEIG_URL),
     meili: proxyAppend(import.meta.env.VITE_MEILI_URL),
     sigrun: proxyAppend(import.meta.env.VITE_SIGRUN_URL),

@@ -17,14 +17,16 @@
 
 import { createServer } from 'node:http';
 import { once } from 'node:events';
-import { UpdatePantheonTournaments } from 'tsclients/proto/njord.pb';
+import { UpdatePantheonTournaments, GetPantheonLobbyPlayers } from 'tsclients/proto/njord.pb';
 import { RedisClientMock } from '../util/RedisClient';
 import { tournamentChanges } from '../util/redisSchema';
 import { tournamentUpdates } from './tournamentUpdates';
 
 it('authenticates the internal callback and broadcasts to game consumers over Redis', async () => {
   const redis = new RedisClientMock();
-  const server = createServer(tournamentUpdates(redis, 'test-secret'));
+  const server = createServer(
+    tournamentUpdates(redis, 'test-secret', async () => [12, 12, 8, 0, -100])
+  );
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const address = server.address();
@@ -32,6 +34,15 @@ it('authenticates the internal callback and broadcasts to game consumers over Re
   const config = { baseURL: `http://127.0.0.1:${address.port}`, prefix: '/v2' };
   const authorized = { ...config, headers: { 'X-Internal-Query-Secret': 'test-secret' } };
   try {
+    await expect(GetPantheonLobbyPlayers({ eventId: 99 }, config)).rejects.toMatchObject({
+      code: 'permission_denied',
+    });
+    expect(await GetPantheonLobbyPlayers({ eventId: 99 }, authorized)).toEqual({
+      playerIds: [8, 12],
+    });
+    await expect(GetPantheonLobbyPlayers({ eventId: 0 }, authorized)).rejects.toMatchObject({
+      code: 'invalid_argument',
+    });
     await expect(UpdatePantheonTournaments({}, config)).rejects.toMatchObject({
       code: 'permission_denied',
     });

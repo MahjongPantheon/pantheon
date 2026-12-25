@@ -19,7 +19,11 @@ import "proto/atoms.proto";
 
 service Njord {
   // Internal invalidation after Mimir commits a tournament state change.
+  rpc GetPantheonLobbyPlayers(GenericEventPayload) returns (NjordLobbyPlayersResponse);
   rpc UpdatePantheonTournaments(NjordTournamentUpdatePayload) returns (GenericSuccessResponse);
 }
 
 message NjordTournamentUpdatePayload {}
+message NjordLobbyPlayersResponse {
+  repeated int32 player_ids = 1;
+}

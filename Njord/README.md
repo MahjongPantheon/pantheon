@@ -796,3 +796,13 @@ drain the available prefix and then see an interruption after the stale-owner
 timeout. No ports, proxies or Compose mappings change.
 
 See [behavior, review questions and manual checks](../docs/reviews/spectator-mode.md).
+
+Mimir data reads and completed-session imports retry transient failures eight times,
+starting at 50 ms and doubling each delay. Imports retain the same match ID, whose
+Mimir receipt prevents duplicate sessions. Each attempt has its own HTTP timeout.
+
+Free tournament invitations use Skadi's `/?lobby=EVENT_ID` URL. Lobby authorization
+permits signed-in visitors before registration only for events with free
+participation enabled. Game authorization and readiness still require registration.
+The internal `GetPantheonLobbyPlayers` RPC snapshots connected Socket.IO rooms
+across server workers, excludes anonymous identities and deduplicates tabs.

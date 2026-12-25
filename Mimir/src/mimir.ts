@@ -122,6 +122,8 @@ import { AchievementsModel } from './models/AchievementsModel.js';
 import { SeatingModel } from './models/SeatingModel.js';
 
 export const mimirServer: Mimir<Context> = {
+  RegisterPantheonLobbyPlayers: (data, context) =>
+    Model.getModel(context.repository, PantheonTournamentModel).registerLobbyPlayers(data.eventId),
   AddPantheonTournamentBots: (data, context) =>
     Model.getModel(context.repository, PantheonTournamentModel).addBots(data.eventId),
   ListPantheonTournaments: (_data, context) =>

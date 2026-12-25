@@ -33,7 +33,12 @@ export default {
       'workbox-window': path('./node_modules/workbox-window/build/workbox-window.prod.mjs'),
     },
   },
-  server: { host: '0.0.0.0', port: 4014, strictPort: true, allowedHosts: ['skadi.pantheon.local'] },
+  server: {
+    host: '0.0.0.0',
+    port: 4014,
+    strictPort: true,
+    allowedHosts: ['skadi.pantheon.local', 'skadi.pantheon.internal'],
+  },
   optimizeDeps: { exclude: ['tsclients'] },
   build: { assetsInlineLimit: 0 },
   plugins: [

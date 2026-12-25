@@ -175,6 +175,7 @@ export interface GameConfig {
   lobbyId: number;
   allowViewOtherTables: boolean;
   windShuffleMode?: WindShuffleMode | null | undefined;
+  freeParticipation: boolean;
 }
 
 export interface PlayerInRating {
@@ -487,6 +488,19 @@ export interface EventData {
   windShuffleMode?: WindShuffleMode | null | undefined;
   requestId?: string | null | undefined;
   spectatorDelaySeconds?: number | null | undefined;
+  freeParticipation?: boolean | null | undefined;
+  tournamentPrizes?: TournamentPrizes | null | undefined;
+}
+
+export interface TournamentPrize {
+  coins: number;
+  gems: number;
+  silverTickets: number;
+  goldTickets: number;
+}
+
+export interface TournamentPrizes {
+  places: TournamentPrize[];
 }
 
 export interface TableState {
@@ -2146,6 +2160,7 @@ export const GameConfig = {
       lobbyId: 0,
       allowViewOtherTables: false,
       windShuffleMode: undefined,
+      freeParticipation: false,
       ...msg,
     };
   },
@@ -2231,6 +2246,9 @@ export const GameConfig = {
     }
     if (msg.windShuffleMode != undefined) {
       writer.writeEnum(56, WindShuffleMode._toInt(msg.windShuffleMode));
+    }
+    if (msg.freeParticipation) {
+      writer.writeBool(57, msg.freeParticipation);
     }
     return writer;
   },
@@ -2343,6 +2361,10 @@ export const GameConfig = {
         }
         case 56: {
           msg.windShuffleMode = WindShuffleMode._fromInt(reader.readEnum());
+          break;
+        }
+        case 57: {
+          msg.freeParticipation = reader.readBool();
           break;
         }
         default: {
@@ -5969,6 +5991,8 @@ export const EventData = {
       windShuffleMode: undefined,
       requestId: undefined,
       spectatorDelaySeconds: undefined,
+      freeParticipation: undefined,
+      tournamentPrizes: undefined,
       ...msg,
     };
   },
@@ -6039,6 +6063,16 @@ export const EventData = {
     }
     if (msg.spectatorDelaySeconds != undefined) {
       writer.writeInt32(23, msg.spectatorDelaySeconds);
+    }
+    if (msg.freeParticipation != undefined) {
+      writer.writeBool(24, msg.freeParticipation);
+    }
+    if (msg.tournamentPrizes != undefined) {
+      writer.writeMessage(
+        25,
+        msg.tournamentPrizes,
+        TournamentPrizes._writeMessage,
+      );
     }
     return writer;
   },
@@ -6131,6 +6165,184 @@ export const EventData = {
         }
         case 23: {
           msg.spectatorDelaySeconds = reader.readInt32();
+          break;
+        }
+        case 24: {
+          msg.freeParticipation = reader.readBool();
+          break;
+        }
+        case 25: {
+          msg.tournamentPrizes = TournamentPrizes.initialize();
+          reader.readMessage(
+            msg.tournamentPrizes,
+            TournamentPrizes._readMessage,
+          );
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const TournamentPrize = {
+  /**
+   * Serializes TournamentPrize to protobuf.
+   */
+  encode: function (msg: PartialDeep<TournamentPrize>): Uint8Array {
+    return TournamentPrize._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes TournamentPrize from protobuf.
+   */
+  decode: function (bytes: ByteSource): TournamentPrize {
+    return TournamentPrize._readMessage(
+      TournamentPrize.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes TournamentPrize with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<TournamentPrize>): TournamentPrize {
+    return {
+      coins: 0,
+      gems: 0,
+      silverTickets: 0,
+      goldTickets: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<TournamentPrize>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.coins) {
+      writer.writeUint32(1, msg.coins);
+    }
+    if (msg.gems) {
+      writer.writeUint32(2, msg.gems);
+    }
+    if (msg.silverTickets) {
+      writer.writeUint32(3, msg.silverTickets);
+    }
+    if (msg.goldTickets) {
+      writer.writeUint32(4, msg.goldTickets);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: TournamentPrize,
+    reader: protoscript.BinaryReader,
+  ): TournamentPrize {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.coins = reader.readUint32();
+          break;
+        }
+        case 2: {
+          msg.gems = reader.readUint32();
+          break;
+        }
+        case 3: {
+          msg.silverTickets = reader.readUint32();
+          break;
+        }
+        case 4: {
+          msg.goldTickets = reader.readUint32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
+
+export const TournamentPrizes = {
+  /**
+   * Serializes TournamentPrizes to protobuf.
+   */
+  encode: function (msg: PartialDeep<TournamentPrizes>): Uint8Array {
+    return TournamentPrizes._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes TournamentPrizes from protobuf.
+   */
+  decode: function (bytes: ByteSource): TournamentPrizes {
+    return TournamentPrizes._readMessage(
+      TournamentPrizes.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes TournamentPrizes with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<TournamentPrizes>): TournamentPrizes {
+    return {
+      places: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<TournamentPrizes>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.places?.length) {
+      writer.writeRepeatedMessage(
+        1,
+        msg.places as any,
+        TournamentPrize._writeMessage,
+      );
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: TournamentPrizes,
+    reader: protoscript.BinaryReader,
+  ): TournamentPrizes {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          const m = TournamentPrize.initialize();
+          reader.readMessage(m, TournamentPrize._readMessage);
+          msg.places.push(m);
           break;
         }
         default: {
@@ -9414,6 +9626,7 @@ export const GameConfigJSON = {
       lobbyId: 0,
       allowViewOtherTables: false,
       windShuffleMode: undefined,
+      freeParticipation: false,
       ...msg,
     };
   },
@@ -9504,6 +9717,9 @@ export const GameConfigJSON = {
     }
     if (msg.windShuffleMode != undefined) {
       json["windShuffleMode"] = msg.windShuffleMode;
+    }
+    if (msg.freeParticipation) {
+      json["freeParticipation"] = msg.freeParticipation;
     }
     return json;
   },
@@ -9616,6 +9832,11 @@ export const GameConfigJSON = {
       json["windShuffleMode"] ?? json["wind_shuffle_mode"];
     if (_windShuffleMode_) {
       msg.windShuffleMode = WindShuffleMode._fromInt(_windShuffleMode_);
+    }
+    const _freeParticipation_ =
+      json["freeParticipation"] ?? json["free_participation"];
+    if (_freeParticipation_) {
+      msg.freeParticipation = _freeParticipation_;
     }
     return msg;
   },
@@ -12744,6 +12965,8 @@ export const EventDataJSON = {
       windShuffleMode: undefined,
       requestId: undefined,
       spectatorDelaySeconds: undefined,
+      freeParticipation: undefined,
+      tournamentPrizes: undefined,
       ...msg,
     };
   },
@@ -12819,6 +13042,15 @@ export const EventDataJSON = {
     }
     if (msg.spectatorDelaySeconds != undefined) {
       json["spectatorDelaySeconds"] = msg.spectatorDelaySeconds;
+    }
+    if (msg.freeParticipation != undefined) {
+      json["freeParticipation"] = msg.freeParticipation;
+    }
+    if (msg.tournamentPrizes != undefined) {
+      const _tournamentPrizes_ = TournamentPrizesJSON._writeMessage(
+        msg.tournamentPrizes,
+      );
+      json["tournamentPrizes"] = _tournamentPrizes_;
     }
     return json;
   },
@@ -12913,6 +13145,154 @@ export const EventDataJSON = {
       msg.spectatorDelaySeconds = protoscript.parseNumber(
         _spectatorDelaySeconds_,
       );
+    }
+    const _freeParticipation_ =
+      json["freeParticipation"] ?? json["free_participation"];
+    if (_freeParticipation_) {
+      msg.freeParticipation = _freeParticipation_;
+    }
+    const _tournamentPrizes_ =
+      json["tournamentPrizes"] ?? json["tournament_prizes"];
+    if (_tournamentPrizes_) {
+      msg.tournamentPrizes = TournamentPrizesJSON.initialize();
+      TournamentPrizesJSON._readMessage(
+        msg.tournamentPrizes,
+        _tournamentPrizes_,
+      );
+    }
+    return msg;
+  },
+};
+
+export const TournamentPrizeJSON = {
+  /**
+   * Serializes TournamentPrize to JSON.
+   */
+  encode: function (msg: PartialDeep<TournamentPrize>): string {
+    return JSON.stringify(TournamentPrizeJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes TournamentPrize from JSON.
+   */
+  decode: function (json: string): TournamentPrize {
+    return TournamentPrizeJSON._readMessage(
+      TournamentPrizeJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes TournamentPrize with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<TournamentPrize>): TournamentPrize {
+    return {
+      coins: 0,
+      gems: 0,
+      silverTickets: 0,
+      goldTickets: 0,
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<TournamentPrize>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.coins) {
+      json["coins"] = msg.coins;
+    }
+    if (msg.gems) {
+      json["gems"] = msg.gems;
+    }
+    if (msg.silverTickets) {
+      json["silverTickets"] = msg.silverTickets;
+    }
+    if (msg.goldTickets) {
+      json["goldTickets"] = msg.goldTickets;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (msg: TournamentPrize, json: any): TournamentPrize {
+    const _coins_ = json["coins"];
+    if (_coins_) {
+      msg.coins = protoscript.parseNumber(_coins_);
+    }
+    const _gems_ = json["gems"];
+    if (_gems_) {
+      msg.gems = protoscript.parseNumber(_gems_);
+    }
+    const _silverTickets_ = json["silverTickets"] ?? json["silver_tickets"];
+    if (_silverTickets_) {
+      msg.silverTickets = protoscript.parseNumber(_silverTickets_);
+    }
+    const _goldTickets_ = json["goldTickets"] ?? json["gold_tickets"];
+    if (_goldTickets_) {
+      msg.goldTickets = protoscript.parseNumber(_goldTickets_);
+    }
+    return msg;
+  },
+};
+
+export const TournamentPrizesJSON = {
+  /**
+   * Serializes TournamentPrizes to JSON.
+   */
+  encode: function (msg: PartialDeep<TournamentPrizes>): string {
+    return JSON.stringify(TournamentPrizesJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes TournamentPrizes from JSON.
+   */
+  decode: function (json: string): TournamentPrizes {
+    return TournamentPrizesJSON._readMessage(
+      TournamentPrizesJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes TournamentPrizes with all fields set to their default value.
+   */
+  initialize: function (msg?: Partial<TournamentPrizes>): TournamentPrizes {
+    return {
+      places: [],
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<TournamentPrizes>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.places?.length) {
+      json["places"] = msg.places.map(TournamentPrizeJSON._writeMessage);
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (msg: TournamentPrizes, json: any): TournamentPrizes {
+    const _places_ = json["places"];
+    if (_places_) {
+      for (const item of _places_) {
+        const m = TournamentPrizeJSON.initialize();
+        TournamentPrizeJSON._readMessage(m, item);
+        msg.places.push(m);
+      }
     }
     return msg;
   },

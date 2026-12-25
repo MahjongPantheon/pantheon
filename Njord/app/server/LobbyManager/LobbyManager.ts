@@ -401,7 +401,7 @@ export class LobbyManager {
   private async checkLobby(lobby: number) {
     if (!Number.isSafeInteger(lobby) || lobby < 0) throw new Error('Invalid lobby');
     if (isGuestId(this._personId!) && lobby !== 0) throw new Error('Guests use the common lobby');
-    if (lobby !== 0 && this.events) await this.events.config(lobby, [this._personId!]);
+    if (lobby !== 0 && this.events) await this.events.config(lobby, [this._personId!], true);
   }
 
   private async sendModeration() {

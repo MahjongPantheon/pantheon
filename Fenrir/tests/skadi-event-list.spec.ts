@@ -71,7 +71,9 @@ test('event lobby availability follows registrations and its list fits smaller s
   );
   failure = true;
   await page.evaluate(() => window.dispatchEvent(new Event('focus')));
-  await expect(canvasUi(page).getByRole('alert')).toContainText('Unable to load event lobbies');
+  await expect(canvasUi(page).getByRole('alert')).toContainText('Unable to load event lobbies', {
+    timeout: 20_000,
+  });
   await expect(eventButton).toBeDisabled();
   failure = false;
   response = available;

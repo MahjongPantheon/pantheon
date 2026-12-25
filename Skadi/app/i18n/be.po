@@ -3570,3 +3570,7 @@ msgstr "Усталяваць праграму"
 #: app/pwaInstall.ts
 msgid "Open your browser’s Share or main menu, then choose “Add to Home Screen” or “Install app”."
 msgstr "Адкрыйце меню «Падзяліцца» або галоўнае меню браўзера і выберыце «На галоўны экран» або «Усталяваць праграму»."
+
+#: app/gui/application/MenuModel.ts:983:26
+msgid "Sign in to enter tournament lobbies."
+msgstr ""

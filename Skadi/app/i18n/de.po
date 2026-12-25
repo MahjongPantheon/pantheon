@@ -3615,3 +3615,7 @@ msgstr "Anwendung installieren"
 #: app/pwaInstall.ts
 msgid "Open your browser’s Share or main menu, then choose “Add to Home Screen” or “Install app”."
 msgstr "Im Teilen-Menü oder Hauptmenü des Browsers „Zum Home-Bildschirm“ oder „App installieren“ auswählen."
+
+#: app/gui/application/MenuModel.ts:983:26
+msgid "Sign in to enter tournament lobbies."
+msgstr ""

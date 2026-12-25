@@ -24,6 +24,7 @@ import {
 } from './entities/Gaming.entity.js';
 import { defineConfig, PostgreSqlDriver } from '@mikro-orm/postgresql';
 import { AchievementsEntity } from './entities/Achievements.entity.js';
+import { TournamentPrizeEntity } from './entities/TournamentPrize.entity.js';
 import { EventEntity } from './entities/Event.entity.js';
 import { EventPrescriptEntity } from './entities/EventPrescript.entity.js';
 import { EventRegisteredPlayersEntity } from './entities/EventRegisteredPlayers.entity.js';
@@ -64,6 +65,7 @@ export const createBaseConfig = () =>
       GamingAchievementEntity,
       AchievementsEntity,
       EventEntity,
+      TournamentPrizeEntity,
       EventPrescriptEntity,
       EventRegisteredPlayersEntity,
       HandEntity,

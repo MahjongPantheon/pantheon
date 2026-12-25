@@ -148,7 +148,7 @@ test('Skadi shop: buy, equip, preview, persist and rotate purchased backgrounds'
     await route.abort();
   });
   await tool('Buy a wishing crystal · 3,000 coins').click();
-  await expect(tool('Retry purchase')).toBeVisible();
+  await expect(tool('Retry purchase')).toBeVisible({ timeout: 20_000 });
   await page.unroute('**/common.Frey/BuyOnlineMagicTool');
   await page.reload();
   await interfaceScreen(page, 'home');

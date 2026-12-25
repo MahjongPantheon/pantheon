@@ -15,6 +15,8 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
+import { Model } from '../src/models/Model.js';
+import { TournamentPrizeModel } from '../src/models/TournamentPrizeModel.js';
 import { FlushMode } from '@mikro-orm/core';
 import { MikroORM, Options } from '@mikro-orm/postgresql';
 import { Repository } from '../src/services/Repository.js';
@@ -25,6 +27,8 @@ import { sendStats } from './send_stats.js';
 import { JobName, jobLockKey, jobLockNamespace } from './jobs.js';
 
 const handlers = {
+  tournamentPrizes: (repo: Repository) =>
+    Model.getModel(repo, TournamentPrizeModel).deliverPending(),
   achievements: rebuildAchievements,
   playerStats: rebuildPlayerStats,
   metrics: sendStats,

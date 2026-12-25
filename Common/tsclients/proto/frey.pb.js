@@ -34,6 +34,14 @@ export async function ClaimOnlineMessage(onlineMessageRequest, config) {
   );
   return OnlineMessage.decode(response);
 }
+export async function DeliverTournamentPrize(deliverTournamentPrizePayload, config) {
+  const response = await PBrequest(
+    "/common.Frey/DeliverTournamentPrize",
+    DeliverTournamentPrizePayload.encode(deliverTournamentPrizePayload),
+    config
+  );
+  return protoAtoms.GenericSuccessResponse.decode(response);
+}
 export async function SendOnlineMessage(sendOnlineMessagePayload, config) {
   const response = await PBrequest(
     "/common.Frey/SendOnlineMessage",
@@ -553,6 +561,14 @@ export async function ClaimOnlineMessageJSON(onlineMessageRequest, config) {
     config
   );
   return OnlineMessageJSON.decode(response);
+}
+export async function DeliverTournamentPrizeJSON(deliverTournamentPrizePayload, config) {
+  const response = await JSONrequest(
+    "/common.Frey/DeliverTournamentPrize",
+    DeliverTournamentPrizePayloadJSON.encode(deliverTournamentPrizePayload),
+    config
+  );
+  return protoAtoms.GenericSuccessResponseJSON.decode(response);
 }
 export async function SendOnlineMessageJSON(sendOnlineMessagePayload, config) {
   const response = await JSONrequest(
@@ -1090,6 +1106,18 @@ export function createFrey(service) {
           json: OnlineMessageRequestJSON
         },
         output: { protobuf: OnlineMessage, json: OnlineMessageJSON }
+      },
+      DeliverTournamentPrize: {
+        name: "DeliverTournamentPrize",
+        handler: service.DeliverTournamentPrize,
+        input: {
+          protobuf: DeliverTournamentPrizePayload,
+          json: DeliverTournamentPrizePayloadJSON
+        },
+        output: {
+          protobuf: protoAtoms.GenericSuccessResponse,
+          json: protoAtoms.GenericSuccessResponseJSON
+        }
       },
       SendOnlineMessage: {
         name: "SendOnlineMessage",
@@ -8058,6 +8086,102 @@ export const SelectOnlineShopItemsPayload = {
     return msg;
   }
 };
+export const DeliverTournamentPrizePayload = {
+  /**
+   * Serializes DeliverTournamentPrizePayload to protobuf.
+   */
+  encode: function(msg) {
+    return DeliverTournamentPrizePayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes DeliverTournamentPrizePayload from protobuf.
+   */
+  decode: function(bytes) {
+    return DeliverTournamentPrizePayload._readMessage(
+      DeliverTournamentPrizePayload.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes DeliverTournamentPrizePayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      place: 0,
+      personId: 0,
+      eventTitle: "",
+      resources: OnlineMessageResources.initialize(),
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.eventId) {
+      writer.writeInt32(1, msg.eventId);
+    }
+    if (msg.place) {
+      writer.writeInt32(2, msg.place);
+    }
+    if (msg.personId) {
+      writer.writeInt32(3, msg.personId);
+    }
+    if (msg.eventTitle) {
+      writer.writeString(4, msg.eventTitle);
+    }
+    if (msg.resources) {
+      writer.writeMessage(
+        5,
+        msg.resources,
+        OnlineMessageResources._writeMessage
+      );
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.eventId = reader.readInt32();
+          break;
+        }
+        case 2: {
+          msg.place = reader.readInt32();
+          break;
+        }
+        case 3: {
+          msg.personId = reader.readInt32();
+          break;
+        }
+        case 4: {
+          msg.eventTitle = reader.readString();
+          break;
+        }
+        case 5: {
+          reader.readMessage(
+            msg.resources,
+            OnlineMessageResources._readMessage
+          );
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
 export const OnlineMessageResources = {
   /**
    * Serializes OnlineMessageResources to protobuf.
@@ -13956,6 +14080,89 @@ export const SelectOnlineShopItemsPayloadJSON = {
     const _itemIds_ = json["itemIds"] ?? json["item_ids"];
     if (_itemIds_) {
       msg.itemIds = _itemIds_;
+    }
+    return msg;
+  }
+};
+export const DeliverTournamentPrizePayloadJSON = {
+  /**
+   * Serializes DeliverTournamentPrizePayload to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(DeliverTournamentPrizePayloadJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes DeliverTournamentPrizePayload from JSON.
+   */
+  decode: function(json) {
+    return DeliverTournamentPrizePayloadJSON._readMessage(
+      DeliverTournamentPrizePayloadJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes DeliverTournamentPrizePayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      eventId: 0,
+      place: 0,
+      personId: 0,
+      eventTitle: "",
+      resources: OnlineMessageResourcesJSON.initialize(),
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.eventId) {
+      json["eventId"] = msg.eventId;
+    }
+    if (msg.place) {
+      json["place"] = msg.place;
+    }
+    if (msg.personId) {
+      json["personId"] = msg.personId;
+    }
+    if (msg.eventTitle) {
+      json["eventTitle"] = msg.eventTitle;
+    }
+    if (msg.resources) {
+      const _resources_ = OnlineMessageResourcesJSON._writeMessage(
+        msg.resources
+      );
+      if (Object.keys(_resources_).length > 0) {
+        json["resources"] = _resources_;
+      }
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _eventId_ = json["eventId"] ?? json["event_id"];
+    if (_eventId_) {
+      msg.eventId = protoscript.parseNumber(_eventId_);
+    }
+    const _place_ = json["place"];
+    if (_place_) {
+      msg.place = protoscript.parseNumber(_place_);
+    }
+    const _personId_ = json["personId"] ?? json["person_id"];
+    if (_personId_) {
+      msg.personId = protoscript.parseNumber(_personId_);
+    }
+    const _eventTitle_ = json["eventTitle"] ?? json["event_title"];
+    if (_eventTitle_) {
+      msg.eventTitle = _eventTitle_;
+    }
+    const _resources_ = json["resources"];
+    if (_resources_) {
+      OnlineMessageResourcesJSON._readMessage(msg.resources, _resources_);
     }
     return msg;
   }

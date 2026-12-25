@@ -100,7 +100,7 @@ it('checks event registration before entering or matchmaking and keeps AI practi
     expect(enter).not.toHaveBeenCalled();
     expect(failed).toHaveBeenCalledTimes(1);
     await socket.triggerClientEvent('enterLobby', [{ lobby: 99 }]);
-    expect(config).toHaveBeenLastCalledWith(99, [12]);
+    expect(config).toHaveBeenLastCalledWith(99, [12], true);
     expect(enter).toHaveBeenCalledTimes(1);
     await socket.triggerClientEvent('requestMatchmaking', [{ lobby: 99, withAi: true }]);
     expect(join).not.toHaveBeenCalled();
