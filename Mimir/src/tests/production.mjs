@@ -29,6 +29,22 @@ let child;
 let scheduler;
 let output = '';
 let lock;
+// The public installation must boot with the add-on disabled and no game URLs.
+const environment = {
+  ...process.env,
+  NODE_ENV: 'production',
+  TEST: 'true',
+  VITE_ENABLE_PANTHEON_ADDON: 'false',
+};
+for (const key of [
+  'NJORD_URL_INTERNAL',
+  'NJORD_URL',
+  'VITE_NJORD_URL',
+  'SKADI_URL',
+  'VITE_SKADI_URL',
+  'REPLAY_STORAGE_DIR',
+])
+  delete environment[key];
 try {
   await Promise.all([
     ...['server.js', 'cron.js', 'worker.js', 'metadata.json'].map((file) =>
@@ -56,7 +72,7 @@ export async function resolve(specifier, context, nextResolve) {
   const runtimeArguments = ['--experimental-loader', './runtime-loader.mjs'];
   child = spawn(process.execPath, [...runtimeArguments, 'server.js'], {
     cwd: directory,
-    env: { ...process.env, NODE_ENV: 'production', TEST: 'true', PORT: '0' },
+    env: { ...environment, PORT: '0' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   const address = await new Promise((resolveAddress, reject) => {
@@ -108,7 +124,7 @@ export async function resolve(specifier, context, nextResolve) {
   await lock.query('select pg_advisory_xact_lock(1346457172, 1)');
   const worker = spawn(process.execPath, [...runtimeArguments, 'worker.js', 'achievements'], {
     cwd: directory,
-    env: { ...process.env, NODE_ENV: 'production', TEST: 'true' },
+    env: environment,
     stdio: ['ignore', 'pipe', 'pipe'],
     timeout: 30000,
     killSignal: 'SIGKILL',
@@ -131,7 +147,7 @@ export async function resolve(specifier, context, nextResolve) {
   }
   scheduler = spawn(process.execPath, [...runtimeArguments, 'cron.js'], {
     cwd: directory,
-    env: { ...process.env, NODE_ENV: 'production', TEST: 'true' },
+    env: environment,
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   await new Promise((resolveTick, reject) => {
@@ -178,7 +194,9 @@ export async function resolve(specifier, context, nextResolve) {
       reject(new Error(`Compiled scheduler exited early (${exitCode}): ${schedulerOutput}`));
     });
   });
-  console.log('Production scheduler launches and reaps all four compiled workers');
+  console.log(
+    'Production scheduler launches and reaps all five compiled workers without add-on configuration'
+  );
 } catch (error) {
   console.error(output);
   throw error;

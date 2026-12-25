@@ -58,6 +58,8 @@ describe('Service configuration', () => {
     expect(config.gullveigUrl).toBe('http://gullveig.pantheon.internal');
     expect(config.freyUrl).toBe('http://frey.pantheon.internal');
     expect(config.huginUrl).toBe('hugin.pantheon.internal');
+    expect(config.njordUrl).toBe('http://njord.pantheon.internal');
+    expect(config.pantheonAddonEnabled).toBe(false);
     expect(config.skirnirUrl).toBe('skirnir.pantheon.internal');
     expect(config.sigrunUrl).toBe('http://sigrun.pantheon.internal');
     expect(config.userinfoHook).toBeNull();
@@ -71,6 +73,18 @@ describe('Service configuration', () => {
     process.env.MIMIR_CRON_CONCURRENCY = '4';
     expect(new ConfigService().cronConcurrency).toBe(4);
   });
+
+  it.each([undefined, '', 'false'])(
+    'keeps the production add-on disabled with flag %s and no game configuration',
+    (flag) => {
+      process.env.NODE_ENV = 'production';
+      if (flag !== undefined) process.env.VITE_ENABLE_PANTHEON_ADDON = flag;
+      const config = new ConfigService();
+      expect(config.development).toBe(false);
+      expect(config.pantheonAddonEnabled).toBe(false);
+      expect(config.njordUrl).toBe('http://njord.pantheon.internal');
+    }
+  );
 
   it.each(['', '0', '-1', '1.5', 'invalid', 'Infinity'])(
     'rejects invalid cron concurrency %s',

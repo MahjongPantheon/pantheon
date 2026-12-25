@@ -51,6 +51,13 @@ bundle. Recreate/restart the production workers after changing their environment
 Source builds use Vite's normal environment handling and require rebuilding the
 frontend when build-time values change.
 
+A base production deployment (`./run prod start`) can omit `NJORD_URL_INTERNAL`,
+`NJORD_URL`, `VITE_NJORD_URL`, `SKADI_URL` and `REPLAY_STORAGE_DIR`. Keep the flag
+off in Mimir and the frontend services. Base startup excludes Njord and Skadi;
+Mimir skips their tournament notifications. The database's replay backup mount
+uses `./data/replays` when no storage directory is configured. Full-stack commands
+such as `prod_full` still explicitly include both game services.
+
 Runtime configuration announces `pantheon:environment` after installing its values.
 Mounted views subscribe through `useSyncExternalStore`: they stay in the legacy
 state until configuration is available, then update without polling or reloading.
@@ -64,6 +71,11 @@ Focused frontend tests cover missing/false flags, late updates, profile-field
 preservation, unchanged legacy forms, explicit opt-in and server rendering. Runtime
 tests cover passing the flag to both Forseti and Sigrun while excluding secrets.
 The public branch must contain no game implementation or game-only test paths.
+
+The compiled Mimir API and cron smoke check removes the optional game settings
+and explicitly disables the add-on. The legacy event browser smoke check also
+pins the flag off, removes public game URLs and fails if a game service is
+contacted while creating an event, registering players or finishing the event.
 
 The 15 December 2026 split was checked against `public/master` (`bd3b39db`).
 Twelve baseline/candidate views had zero differing pixels: Forseti login at

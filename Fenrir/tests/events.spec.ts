@@ -15,12 +15,14 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './utils/addon-test';
 import { randomUUID } from 'node:crypto';
 import { createTestAccounts } from './utils/accounts';
 import { withScreenshotsOnTestFail } from './utils/screenshots';
 
 withScreenshotsOnTestFail();
+test.use({ addonEnabled: false });
 
 // Case: ../testcases/smoke-004-create-event-with-users.md
 test('SMOKE-004: Create a local event and add players there', async ({
@@ -30,6 +32,31 @@ test('SMOKE-004: Create a local event and add players there', async ({
 }) => {
   let page = initialPage;
   test.setTimeout(120_000);
+  const gameRequests: string[] = [];
+  const gameOrigins = new Set(
+    ['NJORD_URL', 'VITE_NJORD_URL', 'SKADI_URL', 'VITE_SKADI_URL']
+      .map((key) => process.env[key])
+      .filter((url): url is string => !!url)
+      .map((url) => new URL(url).origin)
+  );
+  await context.route(
+    (url) => gameOrigins.has(url.origin) || /(?:njord|skadi)/.test(url.hostname),
+    async (route) => {
+      gameRequests.push(route.request().url());
+      await route.abort('connectionrefused');
+    }
+  );
+  await context.addInitScript(() => {
+    const removeGameUrls = () => {
+      const runtime = globalThis as typeof globalThis & {
+        __PANTHEON_ENV__?: Record<string, string>;
+      };
+      for (const key of ['VITE_NJORD_URL', 'VITE_SKADI_URL'])
+        if (runtime.__PANTHEON_ENV__) delete runtime.__PANTHEON_ENV__[key];
+    };
+    removeGameUrls();
+    window.addEventListener('pantheon:environment', removeGameUrls);
+  });
   const [administrator, ...players] = await test.step('Create independent account fixtures', () =>
     createTestAccounts(request, 9));
   const eventTitle = `TEST SMOKE-004 ${randomUUID()}`;
@@ -66,6 +93,12 @@ test('SMOKE-004: Create a local event and add players there', async ({
     await page.getByRole('option', { name: 'Europe/Moscow', exact: true }).click();
     await expect(title).toHaveValue(eventTitle);
     await expect(localType).toBeChecked();
+    await expect(
+      page.getByTestId('forseti-event-settings-event-type-EVENT_TYPE_PANTHEON')
+    ).toHaveCount(0);
+    await expect(
+      page.getByTestId('forseti-event-settings-event-type-EVENT_TYPE_ONLINE_TOURNAMENT')
+    ).toHaveCount(0);
     await expect(ruleset).toHaveValue(rulesetName);
     await expect(timezone).toHaveValue('Europe/Moscow');
     await expect(page.getByTestId('forseti-event-settings-tab-basic')).toHaveAttribute(
@@ -175,4 +208,8 @@ test('SMOKE-004: Create a local event and add players there', async ({
     await expect(ongoing).toHaveAttribute('aria-pressed', 'true');
     await expect(row).toHaveCount(0);
   });
+  expect(
+    gameRequests,
+    'The legacy event flow must not contact either optional game service'
+  ).toEqual([]);
 });
