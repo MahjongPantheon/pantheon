@@ -3612,8 +3612,8 @@ msgid "Red fives"
 msgstr "적도라 5"
 
 #: app/i18n/lobbyRules.ts:32:9
-msgid "Leading dealer may end the game"
-msgstr "선두인 친의 대국 종료 허용"
+msgid "Game ends when dealer is leading in last hand"
+msgstr "마지막 국에서 친이 선두이면 대국 종료"
 
 #: app/i18n/lobbyRules.ts:33:9
 msgid "Multiple yakuman"

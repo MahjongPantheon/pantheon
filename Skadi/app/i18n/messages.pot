@@ -2679,7 +2679,7 @@ msgid "Red fives"
 msgstr ""
 
 #: app/i18n/lobbyRules.ts:32:9
-msgid "Leading dealer may end the game"
+msgid "Game ends when dealer is leading in last hand"
 msgstr ""
 
 #: app/i18n/lobbyRules.ts:33:9

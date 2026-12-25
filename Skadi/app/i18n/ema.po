@@ -3640,8 +3640,8 @@ msgid "Red fives"
 msgstr "Red fives"
 
 #: app/i18n/lobbyRules.ts:32:9
-msgid "Leading dealer may end the game"
-msgstr "Leading dealer may end the game"
+msgid "Game ends when dealer is leading in last hand"
+msgstr "Game ends when dealer is leading in last hand"
 
 #: app/i18n/lobbyRules.ts:33:9
 msgid "Multiple yakuman"

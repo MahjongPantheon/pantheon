@@ -3660,8 +3660,8 @@ msgid "Red fives"
 msgstr "Чырвоныя пяцёркі"
 
 #: app/i18n/lobbyRules.ts:32:9
-msgid "Leading dealer may end the game"
-msgstr "Дылер-лідар можа завяршыць гульню"
+msgid "Game ends when dealer is leading in last hand"
+msgstr "Гульня заканчваецца, калі дылер лідзіруе ў апошняй раздачы"
 
 #: app/i18n/lobbyRules.ts:33:9
 msgid "Multiple yakuman"

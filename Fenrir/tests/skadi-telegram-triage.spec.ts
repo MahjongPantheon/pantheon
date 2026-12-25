@@ -426,63 +426,116 @@ test('SK-16: rank and spectator links have visible explanations and copy feedbac
     .toBe('Link copied');
 });
 
-test('SK-20: common-lobby rules show authoritative values, survive stats updates and close cleanly', async ({
-  page,
-}) => {
-  await page.goto(new URL('/screen-preview?embedded=1&screen=lobby', process.env.SKADI_URL).href);
-  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
-  await page.evaluate(async () => {
-    const path = '/app/testing/sceneInspection.ts';
-    const rulesPath = '/app/i18n/lobbyRules.ts';
-    const { lobbyRuleRows } = await import(rulesPath);
-    const scene = (await import(path)).currentScene();
-    const rules = {
-      title: 'Server fixture',
-      startPoints: 32000,
-      goalPoints: 40000,
-      uma: [15000, 5000, -5000, -15000],
-      oka: 10000,
-      equalizeUma: false,
-      excludedYaku: [],
-      playAdditionalRounds: false,
-      riichiGoesToWinner: true,
-      atamahane: true,
-      tobi: false,
-      kazoeYakuman: true,
-      kiriageMangan: false,
-      kuitan: true,
-      akadora: false,
-      agariyame: true,
-      stackingYakumans: true,
-      nagashiMangan: false,
-      yakuWithPao: ['daisangen'],
-      tonpuusen: true,
-    };
-    const reducerPath = '/app/backend/store/reducers.ts';
-    const { basicReducer } = await import(reducerPath);
-    const reduced = basicReducer(
-      { lobby: { current: 0, rules, usersOnline: 1, usersWaiting: 0 } } as any,
-      { type: 'INGRESS_LOBBY_CHANGE_STATS', payload: { lobby: 0, usersOnline: 2, usersWaiting: 1 } }
+for (const [language, width, dealerRule] of [
+  ['en', 1280, 'Game ends when dealer is leading in last hand'],
+  ['ru', 960, 'Игра заканчивается, если дилер лидирует в последней раздаче'],
+  ['de', 1600, 'Das Spiel endet, wenn der Geber in der letzten Hand führt'],
+] as const) {
+  test(`SK-20: common-lobby rules stay compact and show authoritative values in ${language} at ${width}px`, async ({
+    page,
+    context,
+  }) => {
+    await context.addCookies([{ name: 'lng', value: language, url: process.env.SKADI_URL! }]);
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(new URL('/screen-preview?embedded=1&screen=lobby', process.env.SKADI_URL).href);
+    await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
+    const labels = await page.evaluate(async () => {
+      const i18nPath = '/app/i18n.ts';
+      const { i18n } = await import(i18nPath);
+      const path = '/app/testing/sceneInspection.ts';
+      const rulesPath = '/app/i18n/lobbyRules.ts';
+      const { lobbyRuleRows } = await import(rulesPath);
+      const scene = (await import(path)).currentScene();
+      const rules = {
+        title: 'Server fixture',
+        startPoints: 32000,
+        goalPoints: 40000,
+        uma: [15000, 5000, -5000, -15000],
+        oka: 10000,
+        equalizeUma: false,
+        excludedYaku: [],
+        playAdditionalRounds: false,
+        riichiGoesToWinner: true,
+        atamahane: true,
+        tobi: false,
+        kazoeYakuman: true,
+        kiriageMangan: false,
+        kuitan: true,
+        akadora: false,
+        agariyame: true,
+        stackingYakumans: true,
+        nagashiMangan: false,
+        yakuWithPao: ['daisangen'],
+        tonpuusen: true,
+      };
+      const reducerPath = '/app/backend/store/reducers.ts';
+      const { basicReducer } = await import(reducerPath);
+      const reduced = basicReducer(
+        { lobby: { current: 0, rules, usersOnline: 1, usersWaiting: 0 } } as any,
+        {
+          type: 'INGRESS_LOBBY_CHANGE_STATS',
+          payload: { lobby: 0, usersOnline: 2, usersWaiting: 1 },
+        }
+      );
+      if (reduced.lobby.rules.startPoints !== rules.startPoints)
+        throw new Error('Stats discarded lobby rules');
+      const state = scene.state();
+      state.lobbyRules = lobbyRuleRows(reduced.lobby.rules);
+      scene.client.update(JSON.stringify(state), performance.now());
+      return {
+        title: i18n._t('Common lobby rules'),
+        back: i18n._t('Go back'),
+        join: i18n._t('Join match'),
+        east: i18n._t('East only'),
+        equalUma: i18n._t('Equal uma on ties'),
+      };
+    });
+    await canvasUi(page).getByRole('button', { name: labels.title, exact: true }).click();
+    const controls = await canvasUi(page).all();
+    expect(controls.find((c) => c.name === 'lobby-rules-title')?.text).toBe(labels.title);
+    expect(controls.find((c) => c.name === 'lobby-rule-value-0')?.text).toBe(labels.east);
+    expect(controls.find((c) => c.name === 'lobby-rule-value-1')?.text).toBe(
+      new Intl.NumberFormat(language).format(32000)
     );
-    if (reduced.lobby.rules.startPoints !== rules.startPoints)
-      throw new Error('Stats discarded lobby rules');
-    const state = scene.state();
-    state.lobbyRules = lobbyRuleRows(reduced.lobby.rules);
-    scene.client.update(JSON.stringify(state), performance.now());
+    expect(controls.find((c) => c.name === 'lobby-rule-value-2')?.text).toBe(
+      new Intl.NumberFormat(language).format(40000)
+    );
+    expect(
+      controls.filter((c) => c.name.startsWith('lobby-rule-value-') && c.visible)
+    ).toHaveLength(22);
+    expect(controls.find((c) => c.name === 'lobby-rule-label-5')?.text).toBe(labels.equalUma);
+    expect(controls.find((c) => c.name === 'lobby-rule-label-15')?.text).toBe(dealerRule);
+    expect(controls.find((c) => c.name === 'lobby-rule-value-5')?.text).toBe('—');
+    expect(controls.find((c) => c.name === 'lobby-rule-value-6')?.text).toBe('✓');
+    const dialog = controls.find((c) => c.name === 'lobby-rules-dialog')!.bounds;
+    const box = (await page.locator('.applicationCanvas').boundingBox())!;
+    const scale = box.width / 1280;
+    expect(dialog.height).toBeLessThan(600 * scale);
+    expect(Math.abs(dialog.y + dialog.height / 2 - box.y - box.height / 2)).toBeLessThan(2);
+    for (let i = 0; i < 22; i++) {
+      const label = controls.find((c) => c.name === `lobby-rule-label-${i}`)!;
+      const value = controls.find((c) => c.name === `lobby-rule-value-${i}`)!;
+      expect(Math.abs(label.bounds.y - value.bounds.y)).toBeLessThan(2);
+      expect(label.bounds.x + label.bounds.width).toBeLessThan(value.bounds.x);
+      expect(value.bounds.x + value.bounds.width).toBeLessThan(dialog.x + dialog.width);
+      expect(value.bounds.y + value.bounds.height).toBeLessThan(dialog.y + dialog.height);
+    }
+    const last = controls.find((c) => c.name === 'lobby-rule-value-21')!.bounds;
+    expect(Math.abs(dialog.y + dialog.height - last.y - last.height - 24 * scale)).toBeLessThan(2);
+    const colors = await page.locator('.applicationCanvas').evaluate((canvas: any) =>
+      canvas
+        .skadiControls()
+        .filter((c: any) => c.name.startsWith('lobby-rule-value-'))
+        .map((c: any) => c.color)
+    );
+    expect(colors).toEqual(Array(22).fill('#F1D39B'));
+    await page.screenshot({ path: test.info().outputPath(`lobby-rules-${language}-${width}.png`) });
+    await canvasUi(page).getByRole('button', { name: labels.back, exact: true }).click();
+    await expect(
+      canvasUi(page).getByRole('button', { name: labels.join, exact: true })
+    ).toBeVisible();
   });
-  await canvasUi(page).getByRole('button', { name: 'Common lobby rules', exact: true }).click();
-  const controls = await canvasUi(page).all();
-  expect(controls.find((c) => c.name === 'lobby-rule-value-0')?.text).toBe('East only');
-  expect(controls.find((c) => c.name === 'lobby-rule-value-1')?.text).toBe('32,000');
-  expect(controls.find((c) => c.name === 'lobby-rule-value-2')?.text).toBe('40,000');
-  expect(controls.filter((c) => c.name.startsWith('lobby-rule-value-') && c.visible)).toHaveLength(
-    22
-  );
-  await canvasUi(page).getByRole('button', { name: 'Go back', exact: true }).click();
-  await expect(
-    canvasUi(page).getByRole('button', { name: 'Join match', exact: true })
-  ).toBeVisible();
-});
+}
 
 test('BACKLOG-01: cancellation and spectator links remain separate controls', async ({ page }) => {
   await page.goto(

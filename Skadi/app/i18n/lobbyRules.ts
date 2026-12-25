@@ -8,7 +8,7 @@ import { i18n } from '../i18n';
 export function lobbyRuleRows(r: LobbyRules) {
   const number = (value: number) => new Intl.NumberFormat(i18n.locale).format(value);
   const row = (label: string, value: string | number | boolean) => ({
-    label: typeof value === 'boolean' ? i18n._t(value ? '%1: on' : '%1: off', [label]) : label,
+    label,
     value: typeof value === 'boolean' ? (value ? '✓' : '—') : typeof value === 'number' ? number(value) : value,
   });
   const yaku = (value: string) => value === 'daisangen' ? i18n._t('Daisangen') : value === 'daisuushi' ? i18n._t('Daisuushii') : value;
@@ -29,7 +29,7 @@ export function lobbyRuleRows(r: LobbyRules) {
     row(i18n._t('Kiriage mangan'), r.kiriageMangan),
     row(i18n._t('Open tanyao'), r.kuitan),
     row(i18n._t('Red fives'), r.akadora),
-    row(i18n._t('Leading dealer may end the game'), r.agariyame),
+    row(i18n._t('Game ends when dealer is leading in last hand'), r.agariyame),
     row(i18n._t('Multiple yakuman'), r.stackingYakumans),
     row(i18n._t('Nagashi mangan'), r.nagashiMangan),
     row(i18n._t('Pao'), r.yakuWithPao.map(yaku).join(', ') || '—'),

@@ -3705,8 +3705,8 @@ msgid "Red fives"
 msgstr "Rote Fünfer"
 
 #: app/i18n/lobbyRules.ts:32:9
-msgid "Leading dealer may end the game"
-msgstr "Führender Geber darf Spiel beenden"
+msgid "Game ends when dealer is leading in last hand"
+msgstr "Das Spiel endet, wenn der Geber in der letzten Hand führt"
 
 #: app/i18n/lobbyRules.ts:33:9
 msgid "Multiple yakuman"

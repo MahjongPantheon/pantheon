@@ -3533,8 +3533,8 @@ msgid "Red fives"
 msgstr "赤五"
 
 #: app/i18n/lobbyRules.ts:32:9
-msgid "Leading dealer may end the game"
-msgstr "领先庄家可和了终局"
+msgid "Game ends when dealer is leading in last hand"
+msgstr "最后一局庄家领先时对局结束"
 
 #: app/i18n/lobbyRules.ts:33:9
 msgid "Multiple yakuman"

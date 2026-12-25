@@ -518,31 +518,43 @@ impl Ui {
     }
   }
   pub fn lobby_rules(&mut self, s: &V) {
+    let rows = s["lobbyRules"]["rows"].list();
+    let height = 104. + rows.len().div_ceil(2) as f64 * 40.;
+    let top = (768. - height) / 2.;
+    let rect = [32., top, 1216., height];
     self.shade();
     self.region(
       "lobby-rules-dialog",
       &self.tr("Common lobby rules"),
       "dialog",
-      [0., 0., 1280., 768.],
+      rect,
     );
-    self.panel([32., 110., 1216., 642.], PANEL, LINE);
+    self.panel(rect, PANEL, LINE);
     self.left(
-      &format!(
-        "{} · {}",
-        self.tr("Common lobby rules"),
-        s["lobbyRules"]["title"].s()
-      ),
-      [48., 22., 1070., 64.],
+      &self.tr("Common lobby rules"),
+      [52., top + 12., 1100., 56.],
       30.,
       GOLD,
     );
-    self.icon("close", "Go back", "close.svg", 1190., 14., 72.);
-    for (i, row) in s["lobbyRules"]["rows"].list().iter().enumerate() {
+    self.tag("lobby-rules-title");
+    self.icon("close", "Go back", "close.svg", 1176., top + 8., 64.);
+    for (i, row) in rows.iter().enumerate() {
       let x = 52. + (i % 2) as f64 * 600.;
-      let y = 124. + (i / 2) as f64 * 54.;
-      self.left(row["label"].s(), [x, y, 560., 22.], 18., TEXT);
+      let y = top + 88. + (i / 2) as f64 * 40.;
+      let value_width = (self.text_width(row["value"].s(), 20.) + 4.).clamp(28., 260.);
+      self.left(
+        row["label"].s(),
+        [x, y, 560. - value_width - 16., 32.],
+        18.,
+        TEXT,
+      );
       self.tag(&format!("lobby-rule-label-{i}"));
-      self.left(row["value"].s(), [x, y + 22., 560., 28.], 22., GOLD);
+      self.right(
+        row["value"].s(),
+        [x + 560. - value_width, y, value_width, 32.],
+        20.,
+        GOLD,
+      );
       self.tag(&format!("lobby-rule-value-{i}"));
     }
   }
