@@ -175,6 +175,8 @@ function menuData(m: MenuModel, pendingAction: string) {
     pending: m.pending,
     pendingAction: m.pending ? pendingAction : '',
     claimingAchievement: m.claimingAchievement,
+    achievementRewards:
+      m.profile?.achievements.filter((item) => item.unlockedAt && !item.claimedAt).length ?? 0,
     retry: !!m.retry,
     magicRetry: m.magicToolRetry?.itemId,
     error: popup?.key === 'refillNotice' ? m.message : (popup?.message ?? m.message),

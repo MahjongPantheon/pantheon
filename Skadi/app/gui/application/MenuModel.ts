@@ -1125,7 +1125,7 @@ export class MenuModel {
       this.refreshCollection(),
       this.refreshShop(),
       this.refreshEvents(),
-      ...(this.screen === 'profile' ? [this.refreshProfile()] : []),
+      this.refreshProfile(),
     ]);
   }
 

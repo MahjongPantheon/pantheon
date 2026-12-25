@@ -110,7 +110,7 @@ impl Ui {
         if guest { 272. } else { 400. },
         false,
         !guest && screen != "profile",
-        json!({"kind":"profile","title":s["title"],"guest":guest,"rating":account["rating"]}),
+        json!({"kind":"profile","title":s["title"],"guest":guest,"rating":account["rating"],"rewards":s["achievementRewards"]}),
       );
     }
     if main && (guest || s["codeAccount"].yes()) {
@@ -307,6 +307,16 @@ impl Ui {
             self.panel_content(rect, "#3c294a", "#89729f", contents);
           } else {
             self.btn_content(&item.command, "", rect, false, contents);
+          }
+          if data["rewards"].n() > 0 {
+            self.text_badge(
+              "achievements-ready",
+              &data["rewards"].n().min(99).to_string(),
+              [x + w - 24., y - 5., 28., 24.],
+              "#c64c32",
+              14.,
+            );
+            self.accessible_label(&self.tr("Achievements"));
           }
           self.groups.pop();
         }

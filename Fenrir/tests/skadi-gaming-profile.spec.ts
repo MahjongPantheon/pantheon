@@ -29,7 +29,16 @@ test('completed achievements offer one 2,000-coin reward and keep the claimed st
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(new URL('/screen-preview?embedded=1&screen=profile', process.env.SKADI_URL).href);
   await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
+  const rewards = async () =>
+    Number((await interfaceControls(page)).find((c) => c.name === 'achievements-ready')?.text ?? 0);
+  const beforeRewards = await rewards();
+  expect(beforeRewards).toBeGreaterThan(0);
   await clickInterface(page, 'profile-tab-achievements');
+  expect(
+    (await interfaceControls(page)).some(
+      (c) => c.name === 'profile-achievements-ready' && c.visible
+    )
+  ).toBe(true);
   const balance = () =>
     page.evaluate(async () => {
       const path = '/app/testing/sceneInspection.ts';
@@ -85,6 +94,7 @@ test('completed achievements offer one 2,000-coin reward and keep the claimed st
     )
   ).toBe(false);
   await expect.poll(balance).toBe(14345);
+  await expect.poll(rewards).toBe(beforeRewards - 1);
   const claimed = async () =>
     (await interfaceControls(page)).find((item) => item.name === claim.name);
   await expect.poll(async () => (await claimed())?.label).toBe('Reward claimed');
