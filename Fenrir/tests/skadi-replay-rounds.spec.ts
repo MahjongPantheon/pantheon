@@ -278,6 +278,14 @@ test('SKADI-079: round list remains available over round and session results', a
   for (let round = 3; round < 8; round++)
     await ui.getByRole('button', { name: 'Next round', exact: true }).click();
   await expect.poll(() => position(page)).toMatchObject({ phase: 'sessionResults' });
+  const returnButton = await ui
+    .getByRole('button', { name: 'Return to lobby', exact: true })
+    .boundingBox();
+  for (const name of ['Previous round', 'Previous turn', 'Play', 'Next turn', 'Next round']) {
+    const transport = await ui.getByRole('button', { name, exact: true }).boundingBox();
+    expect(transport.y).toBeGreaterThanOrEqual(returnButton.y + returnButton.height);
+    expect(transport.y + transport.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+  }
   await ui.getByRole('button', { name: 'Played rounds', exact: true }).click();
   await expect(dialog).toBeVisible();
   await dialog.getByRole('button', { name: 'East 1 · 0 honba · Ron', exact: true }).click();

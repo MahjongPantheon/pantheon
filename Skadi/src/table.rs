@@ -953,6 +953,8 @@ impl Ui {
         582.
       } else if phase == "roundResults" {
         694.
+      } else if phase == "sessionResults" {
+        704.
       } else {
         650.
       };
