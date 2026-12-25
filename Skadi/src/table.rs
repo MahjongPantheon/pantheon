@@ -538,7 +538,7 @@ impl Ui {
       let rect = if results {
         [490., 716., 300., 44.]
       } else {
-        [952., 600., 144., 48.]
+        crate::kit::layout::DECISION_CLOCK
       };
       let color = match clock["phase"].s() {
         "urgent" => "#ff858f",
@@ -617,11 +617,9 @@ impl Ui {
       return;
     }
     keys.push("pass");
-    // Reserve the outer right margin for decisions; rivers and waits stay visible.
-    let top = 310.;
+    let top = crate::kit::layout::action_cell(keys.len(), 0)[1];
     for (i, key) in keys.iter().enumerate() {
-      let x = 1110.;
-      let y = top + i as f64 * 72.;
+      let rect = crate::kit::layout::action_cell(keys.len(), i);
       let (title, color) = match *key {
         "pon" => ("Pon", "#24582e"),
         "chi" => ("Chi", "#21427c"),
@@ -640,7 +638,7 @@ impl Ui {
       self.action_button(
         id,
         &self.tr(title),
-        [x, y, 152., 64.],
+        rect,
         color,
         "#ffffff",
         *key == "riichi" && r["riichiDeclaration"].yes(),
@@ -666,8 +664,8 @@ impl Ui {
     if choices.len() < 2 {
       return;
     }
-    let height = (choices.len() as f64 * 82. + 12.).min(410.);
-    let y = (top - 17. - height).max(170.);
+    let height = (choices.len() as f64 * 82. + 12.).min(410.).min(top - 28.);
+    let y = top - 12. - height;
     self.panel([792., y, 252., height], PANEL, LINE);
     self.v.limit = (choices.len() as f64 * 82. - 6. - (height - 16.)).max(0.) as usize;
     self.v.scroll = self.v.scroll.min(self.v.limit);
@@ -767,7 +765,7 @@ impl Ui {
     self.c.restore();
     self.text(
       label,
-      [rect[0] + 16., rect[1], rect[2] - 32., rect[3]],
+      [rect[0] + 8., rect[1], rect[2] - 16., rect[3]],
       28.,
       ink,
     );

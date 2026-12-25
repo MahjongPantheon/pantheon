@@ -40,6 +40,27 @@ impl Grid {
   }
 }
 
+/// Calls occupy the lower row first. Four/five choices put the first pair above it.
+pub const ACTION_LEFT: f64 = 792.;
+pub const ACTION_UPPER: f64 = 432.;
+pub const ACTION_LOWER: f64 = 496.;
+pub const ACTION_SIZE: [f64; 2] = [112., 56.];
+pub const DECISION_CLOCK: Rect = [1110., 600., 152., 48.];
+pub fn action_cell(count: usize, index: usize) -> Rect {
+  let upper = count > 3 && index < 2;
+  let column = if count > 3 && !upper {
+    index - 2
+  } else {
+    index
+  };
+  [
+    ACTION_LEFT + column as f64 * 120.,
+    if upper { ACTION_UPPER } else { ACTION_LOWER },
+    ACTION_SIZE[0],
+    ACTION_SIZE[1],
+  ]
+}
+
 pub struct ScrollLayout {
   pub outer: Rect,
   pub padding: f64,
@@ -92,6 +113,35 @@ pub fn tab_target(enabled: &[bool], selected: usize, key: &str) -> Option<usize>
 #[cfg(test)]
 mod tests {
   use super::*;
+  #[test]
+  fn action_rows_fill_below_then_move_the_first_pair_above_without_overlaps() {
+    for count in 1..=5 {
+      let cells: Vec<_> = (0..count).map(|i| action_cell(count, i)).collect();
+      assert_eq!(
+        cells.iter().filter(|r| r[1] == ACTION_UPPER).count(),
+        if count > 3 { 2 } else { 0 }
+      );
+      assert_eq!(
+        cells.iter().filter(|r| r[1] == ACTION_LOWER).count(),
+        if count > 3 { count - 2 } else { count }
+      );
+      for (i, a) in cells.iter().enumerate() {
+        assert!(a[1] + a[3] < DECISION_CLOCK[1]);
+        for b in &cells[i + 1..] {
+          assert!(
+            a[0] + a[2] <= b[0]
+              || b[0] + b[2] <= a[0]
+              || a[1] + a[3] <= b[1]
+              || b[1] + b[3] <= a[1]
+          );
+        }
+      }
+      if count > 3 {
+        assert_eq!(cells[0][1], ACTION_UPPER);
+        assert_eq!(cells[1][1], ACTION_UPPER);
+      }
+    }
+  }
   #[test]
   fn grids_keep_padding_and_do_not_reserve_an_empty_row() {
     let grid = Grid {

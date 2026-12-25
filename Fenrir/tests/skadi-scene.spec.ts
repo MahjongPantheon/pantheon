@@ -1057,7 +1057,7 @@ test.describe('Skadi deterministic scene', () => {
     });
   }
 
-  test('SKADI-067: thirteen-sided Kokushi waits wrap into three columns without clipping', async ({
+  test('SKADI-067: thirteen-sided live waits grow left while revealed waits wrap without clipping', async ({
     page,
   }, info) => {
     const checkGrid = async (label: string) => {
@@ -1076,9 +1076,13 @@ test.describe('Skadi deterministic scene', () => {
         expect(y + height).toBeLessThanOrEqual(panel.y + panel.height + 1);
         rows.set(Math.round(y), (rows.get(Math.round(y)) ?? 0) + 1);
       }
-      expect([...rows.values()]).toEqual([3, 3, 3, 3, 1]);
-      const last = cards.at(-1)!.bounds;
-      expect(Math.abs(last.x + last.width / 2 - panel.x - panel.width / 2)).toBeLessThanOrEqual(1);
+      expect([...rows.values()]).toEqual(label === 'Ron waits' ? [13] : [3, 3, 3, 3, 1]);
+      if (label !== 'Ron waits') {
+        const last = cards.at(-1)!.bounds;
+        expect(Math.abs(last.x + last.width / 2 - panel.x - panel.width / 2)).toBeLessThanOrEqual(
+          1
+        );
+      }
       const text = await popup.textContent();
       expect(text).not.toContain('Waits');
       expect(text).not.toContain('Ron waits');
@@ -4264,8 +4268,8 @@ test.describe('Skadi deterministic scene', () => {
     );
     await page.clock.setFixedTime(Date.now());
     await page.evaluate(() => {
-      window.__skadiSceneTest.offerMelds(true);
       window.__skadiSceneTest.previewTiming('decision');
+      window.__skadiSceneTest.offerMelds(true);
     });
     await page.evaluate(() => window.__skadiSceneTest.whenIdle());
     for (const viewport of [
@@ -4288,23 +4292,21 @@ test.describe('Skadi deterministic scene', () => {
       )!.bounds;
       for (const [index, button] of controls.entries()) {
         expect(button.enabled).toBe(true);
-        expect(button.x + button.width / 2).toBeLessThan(clock.left);
+        expect(button.y + button.height / 2).toBeLessThan(clock.top);
         expect(button.x - button.width / 2).toBeGreaterThan(avatar.x + avatar.width);
         expect(button.x - button.width / 2).toBeGreaterThan(nameplate.x + nameplate.width);
         expect(button.x + button.width / 2).toBeLessThan(viewport.width);
         expect(button.y - button.height / 2).toBeGreaterThan(0);
         expect(button.y + button.height / 2).toBeLessThan(viewport.height);
-        if (index % 2) {
+        if (index === 1 || index > 2) {
           const previous = controls[index - 1];
           expect(button.x - button.width / 2).toBeGreaterThan(previous.x + previous.width / 2);
-        } else if (index) {
-          const previous = controls[index - 1];
-          expect(button.y - button.height / 2).toBeGreaterThan(previous.y + previous.height / 2);
         }
       }
       expect(controls[0].y).toBeCloseTo(controls[1].y);
       expect(controls[2].y).toBeCloseTo(controls[3].y);
-      expect(controls[4].y).toBeGreaterThan(controls[3].y);
+      expect(controls[4].y).toBeCloseTo(controls[3].y);
+      expect(controls[2].y).toBeGreaterThan(controls[1].y);
       const styles = await page.evaluate(() => window.__skadiSceneTest.actionAppearance());
       expect(styles.map((style) => style.background)).toEqual([
         '#24582e',
@@ -4319,8 +4321,12 @@ test.describe('Skadi deterministic scene', () => {
         path: test.info().outputPath(`five-actions-${viewport.width}x${viewport.height}.png`),
       });
     }
+    const previousResponses = await page.evaluate(() =>
+      window.__skadiSceneTest.automaticResponses()
+    );
     await ui.getByRole('button', { name: 'Pass', exact: true }).click();
     expect(await page.evaluate(() => window.__skadiSceneTest.automaticResponses())).toEqual([
+      ...previousResponses,
       'pass',
     ]);
     await page.evaluate(() => window.__skadiSceneTest.load('initial-deal'));

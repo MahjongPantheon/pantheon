@@ -177,8 +177,44 @@ test('SK-01: settled coins and rating remain visible at tables with filler bots'
   await expect.poll(() => text('session-rating--1000')).toContain('100 (-10)');
 });
 
+test('action buttons fill the bottom row before placing the first pair above it', async ({
+  page,
+}) => {
+  await page.goto(
+    new URL('/screen-preview?embedded=1&screen=game-actions', process.env.SKADI_URL).href
+  );
+  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
+  for (const count of [2, 3, 4, 5]) {
+    await page.evaluate(async (total) => {
+      const path = '/app/testing/sceneInspection.ts';
+      const scene = (await import(path)).currentScene();
+      const state = scene.state();
+      state.currentRound.actions = {
+        canDoRon: true,
+        canDoPon: total >= 3 ? [[33, 34]] : undefined,
+        canDoChi: total >= 4 ? [[24, 28]] : undefined,
+        canDoDaiminkan: total >= 5,
+      };
+      scene.client.update(JSON.stringify(state), performance.now());
+      await window.__skadiSceneTest.whenIdle();
+    }, count);
+    const buttons = (await canvasUi(page).all()).filter(
+      (c) => ['pon', 'chi', 'ron', 'kan', 'pass'].includes(c.name) && c.visible
+    );
+    expect(buttons).toHaveLength(count);
+    const ys = buttons.map((c) => Math.round(c.bounds.y));
+    if (count <= 3) expect(new Set(ys).size).toBe(1);
+    else {
+      expect(ys[0]).toBe(ys[1]);
+      expect(ys[0]).toBeLessThan(ys[2]);
+      expect(new Set(ys.slice(2)).size).toBe(1);
+      expect(buttons[0].bounds.x).toBeCloseTo(buttons[2].bounds.x, 0);
+    }
+  }
+});
+
 for (const width of [960, 1600]) {
-  test(`SK-05: Russian waits and decisions have separate space at ${width}px`, async ({
+  test(`SK-05: Russian waits grow left near the discard without covering controls or hand at ${width}px`, async ({
     page,
     context,
   }) => {
@@ -188,43 +224,80 @@ for (const width of [960, 1600]) {
       new URL('/screen-preview?embedded=1&screen=game-actions', process.env.SKADI_URL).href
     );
     await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true', {
-      timeout: 30_000,
+      timeout: 30000,
     });
-    await page.evaluate(() => window.__skadiSceneTest.whenIdle());
-    const buttons = (await canvasUi(page).all()).filter(
+    await page.evaluate(() => {
+      window.__skadiSceneTest.previewTiming('decision');
+      window.__skadiSceneTest.offerMelds(true);
+      return window.__skadiSceneTest.whenIdle();
+    });
+    const timer = (await canvasUi(page).all()).find(
+      (c) => c.name === 'hud-clock-panel' && c.visible
+    )!.bounds;
+    let buttons = (await canvasUi(page).all()).filter(
       (c) => ['ron', 'pon', 'chi', 'kan', 'pass'].includes(c.name) && c.visible
     );
     expect(buttons).toHaveLength(5);
+    const box = (await page.locator('.applicationCanvas').boundingBox())!;
+    const scale = box.width / 1280;
+    expect(buttons[0].bounds.y).toBeCloseTo(buttons[1].bounds.y, 0);
+    expect(new Set(buttons.slice(2).map((c) => Math.round(c.bounds.y))).size).toBe(1);
     for (const button of buttons) {
-      const box = await page.locator('.applicationCanvas').boundingBox();
-      expect(button.bounds.x).toBeGreaterThan(box!.x + box!.width * 0.86);
-      expect(button.bounds.height).toBeCloseTo((64 * box!.width) / 1280, 0);
-      expect(button.bounds.x + button.bounds.width).toBeLessThanOrEqual(box!.x + box!.width);
+      expect(Math.abs(button.bounds.height - 56 * scale)).toBeLessThan(2);
+      expect(Math.abs(button.bounds.width - 112 * scale)).toBeLessThan(2);
     }
-    await page.evaluate(() => {
-      window.__skadiSceneTest.previewWaits(true, true);
-      return window.__skadiSceneTest.whenIdle();
-    });
-    const point = await page.evaluate(() =>
-      window.__skadiSceneTest.pointForTile({ tileId: 20, seat: 0, zone: 'hand' })
-    );
-    await page.mouse.move(point.x, point.y);
-    await expect
-      .poll(
-        async () =>
-          (await canvasUi(page).all()).filter(
-            (c) => c.name.startsWith('hud-wait-preview-count-') && c.visible
-          ).length
-      )
-      .toBe(13);
-    const all = await canvasUi(page).all();
-    const cards = all.filter((c) => c.name.startsWith('hud-wait-preview-wait-') && c.visible);
-    expect(cards).toHaveLength(13);
-    for (const card of cards) {
-      const box = await page.locator('.applicationCanvas').boundingBox();
-      expect(card.bounds.x + card.bounds.width).toBeLessThanOrEqual(
-        box!.x + box!.width * 0.857 + 1
+    let smaller: { x: number; y: number; width: number; height: number } | undefined;
+    for (const kokushi of [false, true]) {
+      await page.evaluate((thirteen) => {
+        window.__skadiSceneTest.previewWaits(thirteen, true);
+        return window.__skadiSceneTest.whenIdle();
+      }, kokushi);
+      const point = await page.evaluate(
+        (tileId) => window.__skadiSceneTest.pointForTile({ tileId, seat: 0, zone: 'hand' }),
+        kokushi ? 20 : 104
       );
+      await page.mouse.move(point.x, point.y);
+      await expect
+        .poll(
+          async () =>
+            (await canvasUi(page).all()).filter(
+              (c) => c.name.startsWith('hud-wait-preview-count-') && c.visible
+            ).length
+        )
+        .toBe(kokushi ? 13 : 3);
+      const all = await canvasUi(page).all();
+      const popup = all.find((c) => c.name === 'hud-wait-preview')!.bounds;
+      const cards = all.filter((c) => c.name.startsWith('hud-wait-preview-wait-') && c.visible);
+      expect(cards).toHaveLength(kokushi ? 13 : 3);
+      expect(new Set(cards.map((c) => Math.round(c.bounds.y))).size).toBe(1);
+      expect(popup.x).toBeGreaterThanOrEqual(box.x);
+      expect(popup.x + popup.width).toBeLessThanOrEqual(box.x + box.width);
+      buttons = all.filter((c) => ['riichi', 'pass'].includes(c.name) && c.visible);
+      expect(buttons).toHaveLength(2);
+      expect(timer.x).toBeGreaterThan(popup.x + popup.width);
+      expect(timer.y).toBeGreaterThan(
+        Math.max(...buttons.map((c) => c.bounds.y + c.bounds.height))
+      );
+      for (const button of buttons)
+        expect(popup.y).toBeGreaterThan(button.bounds.y + button.bounds.height);
+      const tiles = await page.evaluate(async () => {
+        const path = '/app/testing/sceneInspection.ts';
+        return (await import(path))
+          .currentScene()
+          .inspect()
+          .tiles.filter((t: any) => t.zone === 'hand' && t.seat === 0 && t.visible)
+          .map((t: any) => t.bounds as number[]);
+      });
+      for (const bounds of tiles)
+        expect(popup.y + popup.height).toBeLessThan(box.y + bounds[1] * scale);
+      expect(Math.abs(popup.x + popup.width - point.x)).toBeLessThan(82 * scale);
+      if (kokushi) {
+        expect(popup.x).toBeLessThan(smaller!.x);
+        expect(popup.x + popup.width).toBeCloseTo(smaller!.x + smaller!.width, 0);
+      } else smaller = popup;
+      await page.screenshot({
+        path: test.info().outputPath(`waits-${kokushi ? 13 : 3}-${width}.png`),
+      });
     }
   });
 }

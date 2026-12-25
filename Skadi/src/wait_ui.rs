@@ -25,7 +25,7 @@ use serde_json::{json, Value as V};
 use std::collections::HashSet;
 
 fn dimensions(count: usize, faces_only: bool) -> [f64; 5] {
-  let columns = count.min(3);
+  let columns = if faces_only { count.min(3) } else { count };
   let tile = if faces_only {
     if count > 9 {
       28.
@@ -33,17 +33,17 @@ fn dimensions(count: usize, faces_only: bool) -> [f64; 5] {
       32.
     }
   } else {
-    40.
+    24.
   };
-  let cell = if faces_only { tile + 12. } else { 112. };
+  let cell = if faces_only { tile + 12. } else { 80. };
   let row = if faces_only {
     (tile * 71_f64 / 50.).ceil() + 9.
   } else {
-    106.
+    64.
   };
   [
-    (columns as f64 * cell + 16.).max(if faces_only { 60. } else { 160. }),
-    16. + count.div_ceil(columns.max(1)) as f64 * row,
+    (columns as f64 * cell + 16.).max(if faces_only { 60. } else { 96. }),
+    (if faces_only { 16. } else { 8. }) + count.div_ceil(columns.max(1)) as f64 * row,
     tile,
     cell,
     row,
@@ -100,13 +100,17 @@ impl Ui {
         visible.extend(meld["tileIds"].list().iter().map(Data::n));
       }
     }
-    let columns = entries.len().min(3);
+    let columns = if faces_only {
+      entries.len().min(3)
+    } else {
+      entries.len()
+    };
     for (index, wait) in entries.iter().enumerate() {
       let col = index % columns;
       let row_index = index / columns;
       let row_columns = columns.min(entries.len() - row_index * columns);
       let cx = x + (w - row_columns as f64 * cell) / 2. + col as f64 * cell;
-      let cy = y + 8. + row_index as f64 * row;
+      let cy = y + if faces_only { 8. } else { 4. } + row_index as f64 * row;
       let group = format!("{name}-wait-{index}");
       self.region(
         &group,
@@ -129,7 +133,7 @@ impl Ui {
         } else {
           self.tr("No yaku")
         };
-        self.text(&value, [cx, cy, cell, 20.], 16., "#fff");
+        self.text(&value, [cx, cy, cell, 14.], 14., "#fff");
         self.tag(&format!("{name}-value-{index}"));
         let remaining = 4
           - visible
@@ -139,8 +143,8 @@ impl Ui {
             .min(4);
         self.text(
           &self.format("%1 left", &[&remaining.to_string()]),
-          [cx, cy + 85., cell, 20.],
-          16.,
+          [cx, cy + 50., cell, 14.],
+          14.,
           "#fff",
         );
         self.tag(&format!("{name}-count-{index}"));
@@ -148,7 +152,7 @@ impl Ui {
       self.mini(
         wait["tileType"].n() * 4,
         cx + (cell - tile) / 2.,
-        cy + if faces_only { 4. } else { 23. },
+        cy + if faces_only { 4. } else { 15. },
         tile,
       );
       self.groups.pop();
@@ -174,10 +178,25 @@ impl Ui {
       crate::scene::hand_matrix(index, model::separate_draw(r, id), s["replay"].is_object()),
       [0.; 3],
     );
-    let x = (point[0] as f64 - w / 2.).clamp(12., 1096. - w).round();
-    let y = (point[1] as f64 - h - 60.)
-      .clamp(12., 768. - h - 12.)
-      .round();
+    // Anchor the last wait near the selected tile; additional waits grow left.
+    let right_limit = crate::kit::layout::DECISION_CLOCK[0] - 14.;
+    let right = (point[0] as f64 + 40.).clamp(w + 12., right_limit);
+    let x = (right - w).round();
+    let hand_top = hand
+      .iter()
+      .enumerate()
+      .map(|(i, &tile)| {
+        let matrix =
+          crate::scene::hand_matrix(i, model::separate_draw(r, tile), s["replay"].is_object());
+        let matrix = if tile == id {
+          math::mul(matrix, math::translation([-0.6, 0., 0.]))
+        } else {
+          matrix
+        };
+        math::bounds(matrix)[1]
+      })
+      .fold(f64::INFINITY, f64::min);
+    let y = (hand_top - 4. - h).floor().max(12.);
     self.wait_panel(
       s,
       entries,
@@ -254,5 +273,29 @@ impl Ui {
       record["metadata"] = json!({"shadow":{"color":self.c.shadow_color(),"blur":self.c.shadow_blur()/density,"x":self.c.shadow_offset_x()/density,"y":self.c.shadow_offset_y()/density,"clipped":false}});
     }
     self.c.restore();
+  }
+}
+
+#[cfg(test)]
+mod layout_tests {
+  use super::*;
+  #[test]
+  fn live_waits_grow_horizontally_and_fit_between_calls_and_the_raised_hand() {
+    let mut previous = 0.;
+    for count in 1..=13 {
+      let [w, h, ..] = dimensions(count, false);
+      assert!(w > previous);
+      previous = w;
+      assert_eq!(h, 72.);
+      assert!(w + 12. <= crate::kit::layout::DECISION_CLOCK[0] - 14.);
+      for i in 0..14 {
+        let matrix = math::mul(
+          crate::scene::hand_matrix(i, i == 13, false),
+          math::translation([-0.6, 0., 0.]),
+        );
+        let y = math::bounds(matrix)[1] - 4. - h;
+        assert!(y > crate::kit::layout::ACTION_LOWER + crate::kit::layout::ACTION_SIZE[1]);
+      }
+    }
   }
 }
