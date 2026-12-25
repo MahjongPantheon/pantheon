@@ -111,6 +111,13 @@ impl Results {
   }
 }
 
+/// Settlement starts before this hand's declarations; those sticks are already
+/// on the table when the payment presentation begins.
+pub fn riichi_points(result: &V) -> i32 {
+  result["settlement"]["riichiPool"]["before"].n()
+    + result["status"]["riichi"].list().len() as i32 * 1000
+}
+
 /// Result cards use the artwork's 71:50 aspect, independently of 3D tile spacing.
 pub struct CallTile {
   pub id: Option<i32>,
@@ -213,5 +220,21 @@ mod tests {
     s["replay"] = json!({"watching":true});
     r.tick(&s, 30., 8000., false);
     assert_eq!(r.seconds, 7);
+  }
+}
+
+#[cfg(test)]
+mod deposit_tests {
+  use super::*;
+  #[test]
+  fn combines_current_and_carried_deposits_without_changing_honba_or_balances() {
+    for carried in [0, 1000, 3000] {
+      for current in [0, 1, 3] {
+        let result = serde_json::json!({"settlement":{"riichiPool":{"before":carried,"after":0}},
+          "status":{"riichi":(0..current).collect::<Vec<_>>(),"honbaCount":2}});
+        assert_eq!(riichi_points(&result), carried + current * 1000);
+        assert_eq!(result["status"]["honbaCount"], 2);
+      }
+    }
   }
 }

@@ -1487,7 +1487,8 @@ impl Ui {
     );
     let pool = &result["settlement"]["riichiPool"];
     self.left(
-      &self.result_score(self.payment_score(pool["before"].n(), pool["after"].n())),
+      &self
+        .result_score(self.payment_score(crate::results::riichi_points(result), pool["after"].n())),
       [
         self.unit(20.) + 1280. / self.c.canvas().unwrap().width() as f64 + self.unit(57.),
         self.unit(20.) + 1280. / self.c.canvas().unwrap().width() as f64 + self.unit(77.),
@@ -2013,8 +2014,7 @@ impl Ui {
         GOLD,
       );
       self.tag("round-results-payment");
-      let pool = result["settlement"]["riichiPool"]["before"].n() / 1000
-        + status["riichi"].list().len() as i32;
+      let pool = crate::results::riichi_points(result);
       for (name, file, x, value) in [
         ("riichi", "indicator_riichi.avif", 362., pool),
         (
@@ -2029,7 +2029,12 @@ impl Ui {
           &format!("round-results-{name}-icon"),
           [x, 606., 24., 40.],
         );
-        self.left(&value.to_string(), [x + 38., 608., 80., 40.], 24., TEXT);
+        self.left(
+          &self.result_score(value),
+          [x + 38., 608., 100., 40.],
+          24.,
+          TEXT,
+        );
         self.tag(&format!("round-results-{name}"));
       }
     } else {
