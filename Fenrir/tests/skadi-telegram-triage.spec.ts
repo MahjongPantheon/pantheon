@@ -302,3 +302,38 @@ test('SK-12: an exhausted nickname read is visible and stale account reads canno
     afterSwitch: 'New account',
   });
 });
+
+test('SK-16: rank and spectator links have visible explanations and copy feedback', async ({
+  page,
+}) => {
+  await page.goto(new URL('/screen-preview?embedded=1&screen=profile', process.env.SKADI_URL).href);
+  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
+  expect((await canvasUi(page).all()).find((c) => c.name === 'profile-rank')?.text).toContain(
+    'Rank:'
+  );
+  await page.goto(
+    new URL('/screen-preview?embedded=1&screen=game-table', process.env.SKADI_URL).href
+  );
+  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
+  const feedback = async (value: string) =>
+    page.evaluate(async (value) => {
+      const path = '/app/testing/sceneInspection.ts';
+      const scene = (await import(path)).currentScene();
+      const state = scene.state();
+      state.isAiMatch = false;
+      state.watchCopyStatus = value;
+      scene.client.update(JSON.stringify(state), performance.now());
+    }, value);
+  await feedback('');
+  await expect
+    .poll(
+      async () => (await canvasUi(page).all()).find((c) => c.name === 'watch-link-caption')?.text
+    )
+    .toBe('Copy watch link');
+  await feedback('Link copied');
+  await expect
+    .poll(
+      async () => (await canvasUi(page).all()).find((c) => c.name === 'watch-link-caption')?.text
+    )
+    .toBe('Link copied');
+});

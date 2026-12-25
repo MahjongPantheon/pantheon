@@ -3635,3 +3635,7 @@ msgid ""
 "Finish the full East-only game with more points than the visitor to recruit "
 "them. Winning one hand is not enough."
 msgstr "Beende das gesamte Ostspiel mit mehr Punkten als der Gast, um ihn ins Team einzuladen. Eine einzelne gewonnene Hand reicht nicht aus."
+
+#: app/i18n.ts:151:35
+msgid "Rank: %1"
+msgstr "Rang: %1"

@@ -3538,3 +3538,7 @@ msgid ""
 "Finish the full East-only game with more points than the visitor to recruit "
 "them. Winning one hand is not enough."
 msgstr "仲間に迎えるには東風戦を最後まで遊び、訪問者より高い点数を獲得してください。1局勝つだけでは達成できません。"
+
+#: app/i18n.ts:151:35
+msgid "Rank: %1"
+msgstr "段位：%1"

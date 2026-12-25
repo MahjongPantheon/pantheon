@@ -271,7 +271,7 @@ impl Ui {
       "rank",
       &format!(
         "{} · {} RP",
-        self.tr(label),
+        self.format("Rank: %1", &[&self.tr(label)]),
         self.tr(&format!("score:{}", rp.round()))
       ),
       [x + width + 12., y, w - width - 12., 40.],

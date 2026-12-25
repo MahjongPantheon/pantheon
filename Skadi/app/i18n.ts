@@ -148,6 +148,7 @@ export function nativeText(text: string, args: string[] = []) {
     return i18n._t(
       'Declining or forfeiting ends this invitation. Closing all game windows pauses the game; you can resume while the invitation remains active.'
     );
+  if (text === 'Rank: %1') return i18n._t('Rank: %1', [args[0]]);
   if (text === 'Unlocked') return i18n._t('Unlocked');
   return i18n._t(text, args);
 }

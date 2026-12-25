@@ -2609,3 +2609,7 @@ msgstr ""
 #: app/i18n.ts:148:12
 msgid "Declining or forfeiting ends this invitation. Closing all game windows pauses the game; you can resume while the invitation remains active."
 msgstr ""
+
+#: app/i18n.ts:151:35
+msgid "Rank: %1"
+msgstr ""

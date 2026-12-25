@@ -3590,3 +3590,7 @@ msgid ""
 "Finish the full East-only game with more points than the visitor to recruit "
 "them. Winning one hand is not enough."
 msgstr "Каб запрасіць госця ў каманду, завяршыце ўсю гульню толькі на Усход, набраўшы больш ачкоў за госця. Адной выйгранай раздачы недастаткова."
+
+#: app/i18n.ts:151:35
+msgid "Rank: %1"
+msgstr "Ранг: %1"

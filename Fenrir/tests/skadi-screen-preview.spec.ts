@@ -493,7 +493,7 @@ test('preview Back follows the opened screen stack through nested menus', async 
       const rank = current.find((control) => control.name === 'profile-rank')!;
       expect(stars.visible).toBe(true);
       expect(stars.label).toBe('Grandmaster');
-      expect(rank.text).toBe('Grandmaster · 12,345 RP');
+      expect(rank.text).toBe('Rank: Grandmaster · 12,345 RP');
       expect(rank.bounds.x).toBeGreaterThan(stars.bounds.x + stars.bounds.width);
       await page.screenshot({ path: info.outputPath('gaming-profile-grandmaster.png') });
     }

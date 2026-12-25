@@ -441,6 +441,22 @@ impl Ui {
         );
         self.tag("copy-watch-icon");
         self.tag_button("copy-watch-link");
+        self.role_text(
+          "watch-link-caption",
+          &self.tr(if s["watchCopyStatus"].s().is_empty() {
+            "Copy watch link"
+          } else {
+            s["watchCopyStatus"].s()
+          }),
+          if s["watchCopyStatus"].s().is_empty() {
+            "text"
+          } else {
+            "status"
+          },
+          [994., 92., 270., 36.],
+          18.,
+          TEXT,
+        );
         if !s["watchCopyStatus"].s().is_empty() {
           if let Some(c) = self.controls.borrow_mut().last_mut() {
             c["role"] = "status".into();

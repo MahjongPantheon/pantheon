@@ -3570,3 +3570,7 @@ msgid ""
 "Finish the full East-only game with more points than the visitor to recruit "
 "them. Winning one hand is not enough."
 msgstr "Finish the full East-only game with more points than the visitor to recruit them. Winning one hand is not enough."
+
+#: app/i18n.ts:151:35
+msgid "Rank: %1"
+msgstr "Rank: %1"

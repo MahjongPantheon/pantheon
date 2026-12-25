@@ -3542,3 +3542,7 @@ msgid ""
 "Finish the full East-only game with more points than the visitor to recruit "
 "them. Winning one hand is not enough."
 msgstr "손님을 동료로 맞이하려면 동풍전 전체를 마치고 손님보다 높은 점수를 얻어야 합니다. 한 국만 이기는 것으로는 부족합니다."
+
+#: app/i18n.ts:151:35
+msgid "Rank: %1"
+msgstr "등급: %1"

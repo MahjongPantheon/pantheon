@@ -3463,3 +3463,7 @@ msgid ""
 "Finish the full East-only game with more points than the visitor to recruit "
 "them. Winning one hand is not enough."
 msgstr "要邀请来客加入队伍，必须完成整场东风战，并取得比来客更高的分数。只赢一局还不够。"
+
+#: app/i18n.ts:151:35
+msgid "Rank: %1"
+msgstr "段位：%1"
