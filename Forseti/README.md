@@ -128,3 +128,11 @@ Finishing waits for all sessions to be recorded, then freezes the rating-table
 order and prizes. Bot placements receive no gifts and do not move the other
 places' prizes. Each winner receives one Skadi message, without a deadline until
 claimed; claiming credits all resources once and starts a seven-day inbox lifetime.
+
+### Predefined seating examples
+
+Rows within each session assign table numbers in order. The short examples move
+player 1 to table 2 in the second session; they do not promise full table or
+opponent balancing. With predefined winds, positions within each row specify the
+winds. With balanced winds, the seating service uses the players' wind counts.
+Changing row order changes table numbers, independently of that wind policy.
