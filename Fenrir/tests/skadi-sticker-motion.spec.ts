@@ -16,7 +16,7 @@
  */
 
 import { test } from './utils/addon-test';
-import { expect } from '@playwright/test';
+import { expect, canvasUi } from './utils/skadi-canvas';
 
 test('live stickers bypass paused table playback and do not replay from queued packets', async ({
   page,
@@ -150,4 +150,28 @@ test('stickers ease in and out independently using cached GPU artwork', async ({
   });
   await page.clock.runFor(32);
   expect(await stickers()).toHaveLength(0);
+});
+
+test('SK-17: the reaction picker shows cooldown feedback and re-enables after playback', async ({
+  page,
+}) => {
+  await page.goto(
+    new URL('/screen-preview?embedded=1&screen=game-stickers', process.env.SKADI_URL).href
+  );
+  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
+  const available = async () =>
+    (await canvasUi(page).all()).filter(
+      (c) => c.role === 'button' && c.label.startsWith('Send sticker:') && c.visible
+    );
+  await expect.poll(async () => (await available()).some((c) => c.enabled)).toBe(true);
+  const sticker = (await available()).find((c) => c.enabled)!;
+  await canvasUi(page).getByRole('button', { name: sticker.label, exact: true }).click();
+  await expect
+    .poll(
+      async () => (await available()).length > 0 && (await available()).every((c) => !c.enabled)
+    )
+    .toBe(true);
+  await expect
+    .poll(async () => (await available()).some((c) => c.enabled), { timeout: 5000 })
+    .toBe(true);
 });

@@ -836,15 +836,21 @@ impl Ui {
       self.sticker(item, x, y, 96.);
       self.c.set_global_alpha(1.);
       self.input_blocked = !self.v.stickers_open || cooling;
-      self.hit(
-        &format!("sticker:{}", item["id"].s()),
-        &format!(
-          "{}: {}",
-          self.tr("Send sticker"),
-          self.tr(item["label"].s())
-        ),
-        [x, y, 96., 96.],
+      let command = format!("sticker:{}", item["id"].s());
+      let label = format!(
+        "{}: {}",
+        self.tr("Send sticker"),
+        self.tr(item["label"].s())
       );
+      let rect = [x, y, 96., 96.];
+      self.control(
+        &command,
+        "button",
+        &label,
+        rect,
+        !self.input_blocked && self.v.busy_action.is_empty(),
+      );
+      self.hit(&command, &label, rect);
       self.input_blocked = false;
     }
     self.available = items;
