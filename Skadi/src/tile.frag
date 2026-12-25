@@ -42,6 +42,7 @@ void main(){
  if((fx & 16)!=0)base*=.65;
  else if((fx & 8)!=0)base=mix(base,vec3(1.,.18,.22),.22);
  else if((fx & 2)!=0)base=mix(base,vec3(.15,.55,1.),.45);
+ if((fx & 128)!=0)base=mix(base,vec3(1.,.78,.30),.35);
  // The original dora sheen sweeps for 400 ms in each 3-second cycle.
  float phase=mod(time,3000.);
  if((fx & 4)!=0&&local.y>1.18&&phase<400.){

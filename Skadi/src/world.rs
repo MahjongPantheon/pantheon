@@ -907,7 +907,7 @@ impl World {
       serde_json::json!({
         "id":p.id,"tileId":p.id,"key":p.key,"side":p.side,"seat":(model::local(&state["currentRound"])+p.side)%4,"zone":zone,"matrix":p.matrix,"alpha":p.alpha,"bounds":bounds(p.matrix),"flying":flying,
         "visible":p.alpha>0.,"shadow":shadow,"dora":p.flags&4!=0,"shimmer":if p.flags&4!=0 {serde_json::json!({"count":1,"active":self.shimmer_started.is_some_and(|start|(now-start).max(0.)%3000.<400.),"pickable":false})}else{V::Null},
-        "locked":p.flags&16!=0,"matched":p.flags&2!=0,"dangerous":p.flags&8!=0,"tsumogiri":p.flags&32!=0,
+        "locked":p.flags&16!=0,"matched":p.flags&2!=0,"dangerous":p.flags&8!=0,"tsumogiri":p.flags&32!=0,"offered":p.flags&128!=0,
         "hoverOffset":hover_offset,"position":[snap(relative[12]),snap(relative[13]),snap(relative[14])],"renderPosition":[root.matrix[12],root.matrix[13],root.matrix[14]],"worldMatrix":canonical,"worldPosition":[canonical[12],canonical[13],canonical[14]],"rotation":rotation,
         "materials":[if p.flags&32!=0 {"tile_tsumogiri"}else{"tile"},format!("tile_back_{}",state["back"].s()),format!("tile_value_{}",p.id/4)],
         "backCrop":crop,

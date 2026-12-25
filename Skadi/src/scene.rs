@@ -357,6 +357,20 @@ pub fn pieces(s: &V, revealing: bool, discard_factors: &[f64; 4]) -> Vec<Piece> 
       continue;
     }
     let seat = (local + p.side) % 4;
+    if p.zone == Zone::River
+      && r["lastDiscard"] == p.id
+      && !r["canDiscard"].yes()
+      && replay.is_null()
+      && s["connection"]["connected"] != false
+      && !s["connection"]["resynchronizing"].yes()
+      && s["currentGame"]["roundConfirmationScreen"].is_null()
+      && s["currentGame"]["sessionResult"].is_null()
+      && model::offers(r)
+        .iter()
+        .any(|(kind, _)| matches!(*kind, "ron" | "chi" | "pon" | "daiminkan"))
+    {
+      p.flags |= 128;
+    }
     if r["redDora"] != false && matches!(p.id, 19 | 55 | 91) {
       p.flags |= 1;
     }
@@ -1163,6 +1177,38 @@ impl Scene {
 #[cfg(test)]
 mod tests {
   use super::*;
+  #[test]
+  fn call_highlight_marks_only_the_offered_river_tile_and_clears_with_the_decision() {
+    let mut state = serde_json::json!({"currentRound": {
+      "playerIndex":0,"hand":[],"handsLengths":[0,0,0,0],
+      "tableState":{"players":[101,102,103,104]},"discards":[[0],[28,32],[],[]],
+      "lastDiscard":32,"actions":{"canDoRon":true},"canDiscard":false
+    }});
+    let marked = |s: &V| {
+      pieces(s, false, &[0.5; 4])
+        .into_iter()
+        .filter(|p| p.flags & 128 != 0)
+        .map(|p| p.id)
+        .collect::<Vec<_>>()
+    };
+    assert_eq!(marked(&state), [32]);
+    for (field, value) in [
+      ("actions", serde_json::json!({})),
+      ("canDiscard", true.into()),
+    ] {
+      let mut next = state.clone();
+      next["currentRound"][field] = value;
+      assert!(marked(&next).is_empty());
+    }
+    state["connection"] = serde_json::json!({"connected":false});
+    assert!(marked(&state).is_empty());
+    state["connection"] = V::Null;
+    state["currentGame"] = serde_json::json!({"roundConfirmationScreen":{}});
+    assert!(marked(&state).is_empty());
+    state["currentGame"] = V::Null;
+    state["replay"] = serde_json::json!({});
+    assert!(marked(&state).is_empty());
+  }
   #[test]
   fn live_concealed_discards_use_the_public_draw_or_hand_origin() {
     for seat in 1..4 {

@@ -545,6 +545,7 @@ export function scenePreview() {
       });
     },
     offerMelds(canRon = false) {
+      store.dispatch({ type: 'EGRESS_PASS' });
       store.dispatch({
         type: 'INGRESS_TILE_DISCARDED',
         payload: {

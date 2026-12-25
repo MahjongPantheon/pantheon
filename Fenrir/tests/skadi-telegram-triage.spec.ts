@@ -32,6 +32,28 @@ test('SK-08: furiten belongs to the active table, not round or session results',
   await expect.poll(() => visible('hud-furiten')).toBe(true);
 });
 
+test('SK-06: call prompts highlight the offered physical discard and clear on pass', async ({
+  page,
+}) => {
+  await page.goto(
+    new URL('/screen-preview?embedded=1&screen=game-actions', process.env.SKADI_URL).href
+  );
+  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true', {
+    timeout: 30_000,
+  });
+  await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+  const offered = () =>
+    page.evaluate(async () =>
+      (await window.__skadiSceneTest.inspect()).tiles
+        .filter((tile: any) => tile.offered)
+        .map((tile: any) => tile.tileId)
+    );
+  await expect.poll(offered).toEqual([32]);
+  await page.screenshot({ path: test.info().outputPath('offered-discard.png') });
+  await canvasUi(page).getByRole('button', { name: 'Pass', exact: true }).click();
+  await expect.poll(offered).toEqual([]);
+});
+
 test('SK-09: selecting riichi explains a no-yaku wait without changing damaten legality', async ({
   page,
 }) => {
