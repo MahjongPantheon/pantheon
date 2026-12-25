@@ -115,6 +115,12 @@ available seasonal effect appear under Other. That section is omitted during gam
 Watching and replay Settings omit Skip & tsumogiri. The panel starts with its
 first option group and shrinks to fit the visible sections.
 
+On phones and tablets, tap a hand tile to select and lift it, then tap the same
+physical tile again to discard it. Tapping another tile moves the selection.
+Dropping a tile away from the hand discards immediately; returning a drag to its
+starting place selects it. Horizontal hand reordering remains available. Desktop
+mouse and touch input retain their existing single-click discard behavior.
+
 `src` owns the specialized WebGL2 renderer, Canvas 2D menus/HUD, Web Audio,
 physical animations, picking and replay presentation. Shared 2D controls live in
 the native [UI kit](src/kit/README.md) and are reused by the menus and HUD.

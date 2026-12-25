@@ -42,11 +42,13 @@ test.beforeEach(async ({ request }) => {
   );
 });
 
-for (const [name, userAgent, platform, mobile] of [
+const deviceProfiles = [
   ['Android phone', android, 'Linux armv8l', true],
   ['iPad desktop mode', ipad, 'MacIntel', true],
   ['Windows touch laptop', windows, 'Win32', false],
-] as const)
+] as const;
+
+for (const [name, userAgent, platform, mobile] of deviceProfiles)
   test(`${name}: common lobby actions and event chat follow the device type`, async ({
     browser,
   }) => {
@@ -84,6 +86,165 @@ for (const [name, userAgent, platform, mobile] of [
       await context.close();
     }
   });
+
+for (const [name, userAgent, platform, mobile] of deviceProfiles)
+  test(`${name}: tile taps and returned or outgoing drags follow the device selection rules`, async ({
+    browser,
+  }) => {
+    test.setTimeout(90_000);
+    const context = await addonContext(browser, { ...options, userAgent, isMobile: mobile });
+    await context.addInitScript((value) => {
+      Object.defineProperty(navigator, 'platform', { value });
+      Object.defineProperty(navigator, 'maxTouchPoints', { value: 5 });
+    }, platform);
+    try {
+      const page = await context.newPage();
+      await page.goto(new URL('/__scene-tests__', process.env.SKADI_URL).href);
+      await page.waitForFunction(() => !!window.__skadiSceneTest);
+      await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+      const inspect = () => page.evaluate(() => window.__skadiSceneTest.inspect());
+      const point = (tileId: number) =>
+        page.evaluate(
+          (id) => window.__skadiSceneTest.pointForTile({ tileId: id, seat: 0, zone: 'hand' }),
+          tileId
+        );
+      const selected = async () =>
+        (await inspect()).tiles
+          .filter(
+            (tile) =>
+              tile.visible && tile.seat === 0 && tile.zone === 'hand' && tile.hoverOffset !== 0
+          )
+          .map((tile) => tile.tileId);
+      const tap = async (id: number) => {
+        const target = await point(id);
+        await page.touchscreen.tap(target.x, target.y);
+        await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+      };
+      const hand = (await inspect()).tiles.filter(
+        (tile) => tile.visible && tile.seat === 0 && tile.zone === 'hand'
+      );
+      const first = hand[3].tileId;
+      const second = hand[5].tileId;
+      await tap(first);
+      if (mobile) {
+        expect((await inspect()).actions).toEqual([]);
+        await expect.poll(selected).toEqual([first]);
+        await tap(second);
+        expect((await inspect()).actions).toEqual([]);
+        await expect.poll(selected).toEqual([second]);
+        await tap(second);
+      }
+      expect((await inspect()).actions).toEqual([
+        { type: 'discard', tile: mobile ? second : first, riichi: false },
+      ]);
+      const session = await context.newCDPSession(page);
+      try {
+        for (const returned of [true, false]) {
+          await page.evaluate(() => window.__skadiSceneTest.load('initial-deal'));
+          if (mobile && returned) await tap(first);
+          const target = await point(first);
+          await session.send('Input.dispatchTouchEvent', {
+            type: 'touchStart',
+            touchPoints: [target],
+          });
+          await session.send('Input.dispatchTouchEvent', {
+            type: 'touchMove',
+            touchPoints: [{ x: target.x, y: target.y - 120 }],
+          });
+          if (returned)
+            await session.send('Input.dispatchTouchEvent', {
+              type: 'touchMove',
+              touchPoints: [target],
+            });
+          await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+          await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+          if (mobile && returned) {
+            expect((await inspect()).actions).toEqual([]);
+            await expect.poll(selected).toEqual([first]);
+            await tap(first);
+          }
+          expect((await inspect()).actions).toEqual([
+            { type: 'discard', tile: first, riichi: false },
+          ]);
+        }
+        if (mobile) {
+          await page.evaluate(() => window.__skadiSceneTest.load('initial-deal'));
+          const order = (await inspect()).tiles
+            .filter((tile) => tile.visible && tile.seat === 0 && tile.zone === 'hand')
+            .sort((a, b) => a.position[2] - b.position[2])
+            .map((tile) => tile.tileId);
+          const moved = order[13];
+          const from = await point(moved);
+          const to = await point(order[4]);
+          await session.send('Input.dispatchTouchEvent', {
+            type: 'touchStart',
+            touchPoints: [from],
+          });
+          await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [to] });
+          await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+          await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+          const expected = order.filter((id) => id !== moved);
+          expected.splice(4, 0, moved);
+          expect(
+            (await inspect()).tiles
+              .filter((tile) => tile.visible && tile.seat === 0 && tile.zone === 'hand')
+              .sort((a, b) => a.position[2] - b.position[2])
+              .map((tile) => tile.tileId)
+          ).toEqual(expected);
+          expect((await inspect()).actions).toEqual([]);
+          await expect.poll(selected).toEqual([moved]);
+          const target = await point(moved);
+          await session.send('Input.dispatchTouchEvent', {
+            type: 'touchStart',
+            touchPoints: [target],
+          });
+          await session.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
+          await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+          await expect.poll(selected).toEqual([]);
+          await tap(moved);
+          expect((await inspect()).actions).toEqual([]);
+          await page.evaluate(() => window.__skadiSceneTest.load('round-reset'));
+          await expect.poll(selected).toEqual([]);
+        }
+      } finally {
+        await session.detach();
+      }
+    } finally {
+      await context.close();
+    }
+  });
+
+test('mobile mouse input selects tiles without invoking the desktop double-click shortcut', async ({
+  browser,
+}) => {
+  const context = await addonContext(browser, { ...options, hasTouch: false });
+  try {
+    const page = await context.newPage();
+    await page.goto(new URL('/__scene-tests__', process.env.SKADI_URL).href);
+    await page.waitForFunction(() => !!window.__skadiSceneTest);
+    await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+    expect(await page.evaluate(() => matchMedia('(pointer: fine)').matches)).toBe(true);
+    const canvas = (await page.locator('.applicationCanvas').boundingBox())!;
+    await page.mouse.dblclick(canvas.x + canvas.width / 2, canvas.y + canvas.height / 2);
+    expect((await page.evaluate(() => window.__skadiSceneTest.inspect())).actions).toEqual([]);
+    const tile = (await page.evaluate(() => window.__skadiSceneTest.inspect())).tiles.find(
+      (candidate) => candidate.visible && candidate.seat === 0 && candidate.zone === 'hand'
+    )!.tileId;
+    for (const confirm of [false, true]) {
+      const target = await page.evaluate(
+        (id) => window.__skadiSceneTest.pointForTile({ tileId: id, seat: 0, zone: 'hand' }),
+        tile
+      );
+      await page.mouse.click(target.x, target.y);
+      await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+      expect((await page.evaluate(() => window.__skadiSceneTest.inspect())).actions).toEqual(
+        confirm ? [{ type: 'discard', tile, riichi: false }] : []
+      );
+    }
+  } finally {
+    await context.close();
+  }
+});
 
 test('SKADI-064: mobile passphrases use a native password input without a custom keyboard', async ({
   browser,

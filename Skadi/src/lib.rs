@@ -25,6 +25,7 @@ mod cut_in_blur;
 mod declarations;
 mod effects;
 mod greeting;
+mod hand_selection;
 mod hand_sort;
 mod header;
 mod inbox;
@@ -110,6 +111,7 @@ pub struct Client {
   reconnect: reconnect::Indicator,
   commands: Vec<String>,
   down: Option<(f64, f64)>,
+  hand_selection: hand_selection::Selection,
   scroll_grab: Option<f64>,
   content_drag: Option<kit::scroll::Drag>,
   auto: Option<(String, f64)>,
@@ -198,6 +200,7 @@ impl Client {
       reconnect: Default::default(),
       commands: vec![],
       down: None,
+      hand_selection: Default::default(),
       scroll_grab: None,
       content_drag: None,
       auto: None,
@@ -423,6 +426,27 @@ impl Client {
       || s["replay"]["epoch"] != old["replay"]["epoch"]
       || s["connection"]["presentationEpoch"] != old["connection"]["presentationEpoch"]
       || blocked(&s);
+    let mobile_tile_pressed = old["mobile"].yes() && self.ui.v.pressed.starts_with("tile:");
+    if (self.hand_selection.tile.is_some() || mobile_tile_pressed)
+      && (restore
+        || navigation
+        || !s["mobile"].yes()
+        || !active(&s)
+        || !model::same_hand_round(&s, old)
+        || self.hand_selection.tile.is_some_and(|id| {
+          !s["currentRound"]["hand"]
+            .list()
+            .iter()
+            .any(|tile| tile.n() == id)
+        }))
+    {
+      self.hand_selection.clear();
+      self.down = None;
+      self.drag = None;
+      self.ui.v.pressed.clear();
+      self.ui.v.hover = -1;
+      self.ui.v.focus.clear();
+    }
     if restore {
       self.last_hand = None;
     } else if !self.audio.hidden && last_hand::starts(&s, old, false) {
@@ -1504,6 +1528,16 @@ impl Client {
   }
   pub fn pointer(&mut self, kind: &str, x: f64, y: f64, button: i32, touch: bool, _time: f64) {
     self.ui.v.pointer = [x, y];
+    let mobile_hand = self.state["mobile"].yes()
+      && active(&self.state)
+      && self.state["replay"].is_null()
+      && self.ui.v.modal.is_empty();
+    if kind == "down" {
+      self.hand_selection.begin();
+    }
+    if let Some((a, b)) = self.down {
+      self.hand_selection.travel(x - a, y - b);
+    }
     if kind == "down" && self.ui.v.modal == "portrait" {
       self.ui.v.portrait_fit = None;
     }
@@ -1667,7 +1701,10 @@ impl Client {
       self.down = None;
       self.ui.v.pressed.clear();
       self.ui.v.focus.clear();
-      self.ui.v.hover = -1;
+      if kind == "cancel" || !mobile_hand {
+        self.hand_selection.clear();
+      }
+      self.ui.v.hover = self.hand_selection.tile.unwrap_or(-1);
       self.dirty = true;
       return;
     }
@@ -1769,13 +1806,18 @@ impl Client {
             }
           }
           self.ui.v.focus.clear();
-          self.ui.v.hover = -1;
+          if mobile_hand {
+            self.hand_selection.select(id);
+          }
+          self.ui.v.hover = self.hand_selection.tile.unwrap_or(-1);
           self.dirty = true;
           return;
         }
       }
       let r = &self.state["currentRound"];
-      let action = if button == 2
+      let drag_discard =
+        pressed.starts_with("tile:") && (b - y > 56. || mobile_hand && (b - y).abs() > 56.);
+      let mut action = if button == 2
         && self.state["input"]["rightClick"] != false
         && self.state["input"]["mouseMode"] != false
         && !touch
@@ -1792,10 +1834,16 @@ impl Client {
         }
       } else if button != 0 {
         String::new()
-      } else if pressed.starts_with("tile:") && b - y > 56. {
+      } else if drag_discard {
         pressed
-      } else if (x - a).abs() < 32. && (b - y).abs() < 32. && pressed == hit {
-        if let Some(key) = hit.strip_prefix("volume:") {
+      } else if (x - a).abs() < 32.
+        && (b - y).abs() < 32.
+        && (pressed == hit || mobile_hand && pressed.starts_with("tile:"))
+      {
+        if mobile_hand && pressed.starts_with("tile:") {
+          // A returning tile may still have the previous frame's lifted hit box.
+          pressed
+        } else if let Some(key) = hit.strip_prefix("volume:") {
           let old = self.audio.prefs[format!("{key}Volume")]
             .as_f64()
             .unwrap_or(0.);
@@ -1815,12 +1863,24 @@ impl Client {
       } else {
         String::new()
       };
+      let mobile_tile = if mobile_hand && button == 0 {
+        action.strip_prefix("tile:").and_then(|id| id.parse().ok())
+      } else {
+        None
+      };
+      if let Some(id) = mobile_tile {
+        if !self.hand_selection.release(id, drag_discard) {
+          action.clear();
+        }
+      } else if mobile_hand {
+        self.hand_selection.clear();
+      }
       if button == 0 {
         self.audio.cue("click");
       }
       let was_sent = self.sent;
       self.activate(&action);
-      if !was_sent && self.sent && button == 0 && b - y > 56. {
+      if !was_sent && self.sent && button == 0 && drag_discard {
         if let Some(id) = action.strip_prefix("tile:").and_then(|id| id.parse().ok()) {
           self
             .renderer
@@ -1831,7 +1891,24 @@ impl Client {
           self.ui.v.focus.clear();
         }
       }
-      if touch {
+      if mobile_hand {
+        if self.sent {
+          self.hand_selection.clear();
+        } else if let Some(id) = mobile_tile.filter(|id| {
+          self.state["currentRound"]["hand"]
+            .list()
+            .iter()
+            .any(|tile| tile.n() == *id)
+        }) {
+          self.hand_selection.select(id);
+        }
+        self.ui.v.hover = self.hand_selection.tile.unwrap_or(-1);
+        self.ui.v.focus = self
+          .hand_selection
+          .tile
+          .map(|id| format!("tile:{id}"))
+          .unwrap_or_default();
+      } else if touch {
         self.ui.v.hover = -1;
         self.ui.v.focus.clear();
       }
@@ -2138,7 +2215,8 @@ impl Client {
       return;
     }
     let hit = self.ui.pick(self.ui.v.pointer[0], self.ui.v.pointer[1]);
-    if self.state["input"]["doubleClick"] == false
+    if self.state["mobile"].yes()
+      || self.state["input"]["doubleClick"] == false
       || self.state["input"]["mouseMode"] == false
       || !active(&self.state)
       || self.obscured()

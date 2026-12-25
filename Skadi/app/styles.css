@@ -142,6 +142,7 @@ body,
   height: 100%;
   outline: none;
   touch-action: none;
+  -webkit-tap-highlight-color: transparent;
   box-shadow: 0 0 24px rgb(255 255 255 / 35%);
 }
 .applicationCanvas[hidden],

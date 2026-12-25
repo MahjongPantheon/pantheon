@@ -161,7 +161,6 @@ function menuData(m: MenuModel, pendingAction: string) {
     canJoin: !m.currentLobby || s.tournamentLobby?.isTournament === false,
     games: m.watchGames,
     count: m.playingTables,
-    mobile: isMobileDevice(),
     chat:
       m.currentLobby === 0
         ? []
@@ -358,6 +357,7 @@ export class Bridge {
       ...this.feedback,
       deterministicBacks: !!preview && !params.has('randomBacks'),
       zen: zenMode(),
+      mobile: isMobileDevice(),
       input: inputSettings(),
       audioEnabled: location.pathname !== '/__scene-tests__' || params.has('audio'),
       settingsAvailable: location.pathname !== '/__scene-tests__' || params.has('audio'),
