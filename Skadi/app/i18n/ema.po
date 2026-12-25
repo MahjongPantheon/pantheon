@@ -3558,3 +3558,15 @@ msgstr ""
 #: app/i18n.ts:138:35
 msgid "Unlocked"
 msgstr "Unlocked"
+
+#: app/i18n.ts:148:12
+msgid ""
+"Declining or forfeiting ends this invitation. Closing all game windows "
+"pauses the game; you can resume while the invitation remains active."
+msgstr "Declining or forfeiting ends this invitation. Closing all game windows pauses the game; you can resume while the invitation remains active."
+
+#: app/i18n.ts:141:12
+msgid ""
+"Finish the full East-only game with more points than the visitor to recruit "
+"them. Winning one hand is not enough."
+msgstr "Finish the full East-only game with more points than the visitor to recruit them. Winning one hand is not enough."

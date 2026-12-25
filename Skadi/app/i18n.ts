@@ -134,6 +134,20 @@ export const i18n = new I18nService(storage);
 /** Native labels must use the same plural-aware catalogue lookup as DOM views. */
 export function nativeText(text: string, args: string[] = []) {
   if (text === '%1 left') return i18n._nt(['%1 left', '%1 left'], Number(args[0]), args);
+  if (
+    text ===
+    'Finish the full East-only game with more points than the visitor to recruit them. Winning one hand is not enough.'
+  )
+    return i18n._t(
+      'Finish the full East-only game with more points than the visitor to recruit them. Winning one hand is not enough.'
+    );
+  if (
+    text ===
+    'Declining or forfeiting ends this invitation. Closing all game windows pauses the game; you can resume while the invitation remains active.'
+  )
+    return i18n._t(
+      'Declining or forfeiting ends this invitation. Closing all game windows pauses the game; you can resume while the invitation remains active.'
+    );
   if (text === 'Unlocked') return i18n._t('Unlocked');
   return i18n._t(text, args);
 }

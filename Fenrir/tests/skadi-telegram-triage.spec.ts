@@ -4,8 +4,7 @@
  */
 
 import { test } from './utils/addon-test';
-import { expect } from '@playwright/test';
-import { canvasUi } from './utils/skadi-canvas';
+import { expect, canvasUi } from './utils/skadi-canvas';
 import { clickHud } from './utils/skadi-hud';
 
 test('SK-08: furiten belongs to the active table, not round or session results', async ({
@@ -228,3 +227,22 @@ for (const width of [960, 1600]) {
     }
   });
 }
+
+test('SK-13: challenge invitations explain full-game victory and leaving before commitment', async ({
+  page,
+}) => {
+  await page.goto(
+    new URL('/screen-preview?embedded=1&screen=challenge-offer', process.env.SKADI_URL).href
+  );
+  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
+  const all = await canvasUi(page).all();
+  expect(all.find((c) => c.name === 'challenge-win-condition')?.text).toContain(
+    'Winning one hand is not enough'
+  );
+  expect(all.find((c) => c.name === 'challenge-leaving-rules')?.text).toContain(
+    'while the invitation remains active'
+  );
+  await expect(
+    canvasUi(page).getByRole('button', { name: 'Play challenge', exact: true })
+  ).toBeVisible();
+});

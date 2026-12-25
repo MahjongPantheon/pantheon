@@ -3578,3 +3578,15 @@ msgstr ""
 #: app/i18n.ts:138:35
 msgid "Unlocked"
 msgstr "Выканана"
+
+#: app/i18n.ts:148:12
+msgid ""
+"Declining or forfeiting ends this invitation. Closing all game windows "
+"pauses the game; you can resume while the invitation remains active."
+msgstr "Адмова або здача завяршае гэтае запрашэнне. Закрыццё ўсіх вокнаў гульні ставіць яе на паўзу; працягнуць можна, пакуль запрашэнне актыўнае."
+
+#: app/i18n.ts:141:12
+msgid ""
+"Finish the full East-only game with more points than the visitor to recruit "
+"them. Winning one hand is not enough."
+msgstr "Каб запрасіць госця ў каманду, завяршыце ўсю гульню толькі на Усход, набраўшы больш ачкоў за госця. Адной выйгранай раздачы недастаткова."

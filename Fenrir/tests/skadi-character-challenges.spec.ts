@@ -214,6 +214,14 @@ test('the target replaces one Eidolon, reconnect resumes the same game and expli
   ).toBe(false);
   await page.screenshot({ path: test.info().outputPath('challenge-table.png') });
   await ui.getByRole('button', { name: 'Forfeit challenge · +5 crystals', exact: true }).click();
+  const confirmation = ui.getByRole('dialog', {
+    name: 'Forfeit challenge · +5 crystals',
+    exact: true,
+  });
+  await expect(confirmation).toBeVisible();
+  await confirmation
+    .getByRole('button', { name: 'Forfeit challenge · +5 crystals', exact: true })
+    .click();
   await expect(ui.getByRole('button', { name: 'Return to lobby', exact: true })).toBeVisible({
     timeout: 30000,
   });

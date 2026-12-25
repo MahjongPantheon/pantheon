@@ -3623,3 +3623,15 @@ msgstr ""
 #: app/i18n.ts:138:35
 msgid "Unlocked"
 msgstr "Erreicht"
+
+#: app/i18n.ts:148:12
+msgid ""
+"Declining or forfeiting ends this invitation. Closing all game windows "
+"pauses the game; you can resume while the invitation remains active."
+msgstr "Ablehnen oder Aufgeben beendet diese Einladung. Wenn du alle Spielfenster schließt, pausiert das Spiel. Solange die Einladung aktiv ist, kannst du fortsetzen."
+
+#: app/i18n.ts:141:12
+msgid ""
+"Finish the full East-only game with more points than the visitor to recruit "
+"them. Winning one hand is not enough."
+msgstr "Beende das gesamte Ostspiel mit mehr Punkten als der Gast, um ihn ins Team einzuladen. Eine einzelne gewonnene Hand reicht nicht aus."

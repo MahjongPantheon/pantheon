@@ -3526,3 +3526,15 @@ msgstr ""
 #: app/i18n.ts:138:35
 msgid "Unlocked"
 msgstr "達成済み"
+
+#: app/i18n.ts:148:12
+msgid ""
+"Declining or forfeiting ends this invitation. Closing all game windows "
+"pauses the game; you can resume while the invitation remains active."
+msgstr "辞退または棄権すると、この招待は終了します。すべてのゲーム画面を閉じると一時停止し、招待が有効な間は再開できます。"
+
+#: app/i18n.ts:141:12
+msgid ""
+"Finish the full East-only game with more points than the visitor to recruit "
+"them. Winning one hand is not enough."
+msgstr "仲間に迎えるには東風戦を最後まで遊び、訪問者より高い点数を獲得してください。1局勝つだけでは達成できません。"

@@ -1162,6 +1162,14 @@ impl Ui {
     );
     self.tag("challenge-speech");
 
+    if matches!(status, "OFFERED" | "PLAYING") {
+      self.panel([24., 650., 1232., 102.], PANEL, LINE);
+      self.paragraph(&self.tr("Finish the full East-only game with more points than the visitor to recruit them. Winning one hand is not enough."), [40., 658., 1200., 42.], 18., TEXT, 22.);
+      self.tag("challenge-win-condition");
+      self.paragraph(&self.tr("Declining or forfeiting ends this invitation. Closing all game windows pauses the game; you can resume while the invitation remains active."), [40., 702., 1200., 44.], 18., TEXT, 22.);
+      self.tag("challenge-leaving-rules");
+    }
+
     let action = [x, 480., width, 64.];
     if matches!(status, "OFFERED" | "PLAYING") {
       self.button(
@@ -1191,6 +1199,23 @@ impl Ui {
         action,
       );
     }
+  }
+  pub fn forfeit_confirmation(&mut self) {
+    self.shade();
+    self.region(
+      "challenge-forfeit-confirmation",
+      &self.tr("Forfeit challenge · +5 crystals"),
+      "dialog",
+      [250., 240., 780., 280.],
+    );
+    self.panel([250., 240., 780., 280.], PANEL, LINE);
+    self.paragraph(&self.tr("Declining or forfeiting ends this invitation. Closing all game windows pauses the game; you can resume while the invitation remains active."), [282., 264., 716., 130.], 22., TEXT, 30.);
+    self.button("close", "Go back", [282., 432., 220., 56.]);
+    self.button(
+      "forfeit-confirm",
+      "Forfeit challenge · +5 crystals",
+      [518., 432., 480., 56.],
+    );
   }
   fn draw_ticket_result(&mut self, d: &V) {
     let name = d["characterName"].s();

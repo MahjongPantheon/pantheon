@@ -3530,3 +3530,15 @@ msgstr ""
 #: app/i18n.ts:138:35
 msgid "Unlocked"
 msgstr "달성"
+
+#: app/i18n.ts:148:12
+msgid ""
+"Declining or forfeiting ends this invitation. Closing all game windows "
+"pauses the game; you can resume while the invitation remains active."
+msgstr "거절하거나 기권하면 이 초대가 종료됩니다. 모든 게임 창을 닫으면 게임이 일시 중지되며, 초대가 유효한 동안 이어서 할 수 있습니다."
+
+#: app/i18n.ts:141:12
+msgid ""
+"Finish the full East-only game with more points than the visitor to recruit "
+"them. Winning one hand is not enough."
+msgstr "손님을 동료로 맞이하려면 동풍전 전체를 마치고 손님보다 높은 점수를 얻어야 합니다. 한 국만 이기는 것으로는 부족합니다."

@@ -2883,6 +2883,11 @@ impl Client {
         }
         self.commands.push(action.into());
       }
+      "forfeit" => v.modal = "forfeit".into(),
+      "forfeit-confirm" => {
+        v.modal.clear();
+        self.commands.push("forfeit".into());
+      }
       "stickers" => v.set_stickers_open(!v.stickers_open),
       "sticker-panel" => {}
       "settings" | "portrait" => {
@@ -3151,6 +3156,7 @@ impl Client {
       u.menu(&self.state);
     }
     match u.v.modal.as_str() {
+      "forfeit" => u.forfeit_confirmation(),
       "language" => u.language_popup(&self.state),
       "settings" => u.settings(
         &self.state,
