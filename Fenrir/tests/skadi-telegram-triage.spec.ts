@@ -30,3 +30,24 @@ test('SK-08: furiten belongs to the active table, not round or session results',
   await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
   await expect.poll(() => visible('hud-furiten')).toBe(true);
 });
+
+test('SK-01: settled coins and rating remain visible at tables with filler bots', async ({
+  page,
+}) => {
+  await page.goto(
+    new URL('/screen-preview?embedded=1&screen=game-results', process.env.SKADI_URL).href
+  );
+  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true', {
+    timeout: 30_000,
+  });
+  await page.evaluate(() =>
+    window.__skadiSceneTest.finishSession(true, undefined, [101, -1000, -1001, -1002])
+  );
+  const text = (name: string) =>
+    canvasUi(page)
+      .all()
+      .then((items) => items.find((item) => item.name === name)?.text);
+  await expect.poll(() => text('session-coins-101')).toBe('Coins: +1,350');
+  await expect.poll(() => text('session-rating-101')).toContain('120 (+30)');
+  await expect.poll(() => text('session-rating--1000')).toContain('100 (-10)');
+});

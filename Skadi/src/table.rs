@@ -1193,8 +1193,6 @@ impl Ui {
     let local = model::local(&s["currentRound"]);
     let mut players: Vec<_> = result["players"].list().iter().enumerate().collect();
     players.sort_by_key(|(_, id)| std::cmp::Reverse(result["scores"][id.to_string()].n()));
-    let ranked =
-      !s["isAiMatch"].yes() && players.iter().all(|(_, id)| id.n() > 0 || id.n() <= -10000);
     for (index, (seat, id)) in players.into_iter().enumerate() {
       let p = player(s, id);
       let y = row_top + self.unit(index as f64 * 108.);
@@ -1256,14 +1254,11 @@ impl Ui {
         GOLD,
       );
       self.tag(&format!("session-title-{id}"));
-      let change = if ranked {
-        result["ratingChanges"]
-          .list()
-          .iter()
-          .find(|c| c["personId"] == *id)
-      } else {
-        None
-      };
+      // Settlement is authoritative, including general-lobby filler bots.
+      let change = result["ratingChanges"]
+        .list()
+        .iter()
+        .find(|c| c["personId"] == *id);
       let delta = change.map_or(0., |c| {
         c["after"].as_f64().unwrap_or(0.) - c["before"].as_f64().unwrap_or(0.)
       });
@@ -1290,7 +1285,7 @@ impl Ui {
         || p["rating"]["rating"].as_f64().unwrap_or(0.),
         |c| c["after"].as_f64().unwrap_or(0.),
       );
-      let rating = if id.n() > 0 || id.n() <= -10000 {
+      let rating = if change.is_some() || p["rating"].is_object() {
         format!(
           "{rank} · {} ({})",
           self.tr(&format!("score:{}", after.round() as i32)),

@@ -260,7 +260,7 @@ declare global {
       >;
       previewFuriten: (isFuriten: boolean) => void;
       offerMelds: (canRon?: boolean) => void;
-      finishSession: (ranked?: boolean, replayLink?: string) => void;
+      finishSession: (ranked?: boolean, replayLink?: string, rankedPlayers?: number[]) => void;
       previewTiming: (
         kind: DecisionClock['kind'],
         options?: { seat?: number; reserveMs?: number }

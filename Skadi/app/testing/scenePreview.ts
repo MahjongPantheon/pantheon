@@ -562,10 +562,10 @@ export function scenePreview() {
         },
       });
     },
-    finishSession(ranked = false, replayLink?: string) {
+    finishSession(ranked = false, replayLink?: string, rankedPlayers?: number[]) {
       const sessionState = store.redux.getState();
       const players = ranked
-        ? [fixturePlayer, 102, 103, 104]
+        ? (rankedPlayers ?? [fixturePlayer, 102, 103, 104])
         : sessionState.currentRound.tableState.players;
       if (ranked)
         players.forEach((id, index) => {
