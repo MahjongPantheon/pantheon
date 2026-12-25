@@ -191,11 +191,21 @@ test('SKADI-065: interface navigation stays interactive while page artwork loads
   });
   let stickRequests = 0;
   let faceRequests = 0;
-  await page.route('**/assets/cosmetics/stick-*.svg', async (route) => {
-    ++stickRequests;
-    await artworkHeld;
-    await route.continue();
-  });
+  const stickSources = await page.evaluate(async (path) => {
+    const { imageSources } = await import(path);
+    return Object.entries(imageSources)
+      .filter(([name]) => name.includes('/cosmetics/stick-'))
+      .map(([, source]) => new URL(String(source), location.href).href);
+  }, '/app/gui/helpers/graphicsSources.ts');
+  expect(stickSources.length).toBeGreaterThan(0);
+  await page.route(
+    (url) => stickSources.includes(url.href),
+    async (route) => {
+      ++stickRequests;
+      await artworkHeld;
+      await route.continue();
+    }
+  );
   await page.route('**/assets/MAN_5.avif', async (route) => {
     ++faceRequests;
     await artworkHeld;

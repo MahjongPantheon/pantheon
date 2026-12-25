@@ -18,7 +18,7 @@
 import { randomUUID } from 'node:crypto';
 import { test, addonContext } from './utils/addon-test';
 import { type Page } from '@playwright/test';
-import { createTestAccounts } from './utils/accounts';
+import { createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { withScreenshotsOnTestFail } from './utils/screenshots';
 import { skadiStoreModule } from './utils/skadi-hud';

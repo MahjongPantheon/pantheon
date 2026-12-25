@@ -24,7 +24,7 @@ import { skadiStoreModule } from './utils/skadi-hud';
 
 withScreenshotsOnTestFail();
 
-test('SKADI-062: Babylon menu, lobby, persistent account row and character selection', async ({
+test('SKADI-062: menu, lobby, persistent account row and character selection', async ({
   page,
   request,
 }, info) => {
@@ -162,7 +162,7 @@ test('SKADI-062: Babylon menu, lobby, persistent account row and character selec
     .getByRole('button', { name: 'Settings', exact: true })
     .boundingBox();
   const canvasBounds = (await canvas.boundingBox())!;
-  // Babylon rounds each scaled edge to canvas pixels independently.
+  // Scaled edges are rounded to canvas pixels independently.
   expect(
     Math.abs(
       settingsPosition.x +
@@ -192,7 +192,8 @@ test('SKADI-062: Babylon menu, lobby, persistent account row and character selec
     canvasUi(page).getByRole('button', { name: 'Play with AI', exact: true })
   ).toBeEnabled();
   const lobbyControls = await interfaceControls(page);
-  const actions = ['join-match', 'practice', 'watch-games'].map((name) =>
+  expect(lobbyControls.some((control) => control.name === 'watch-games')).toBe(false);
+  const actions = ['join-match', 'practice'].map((name) =>
     lobbyControls.find((control) => control.name === name)!
   );
   expect(new Set(actions.map((control) => control.bounds.x)).size).toBe(1);
@@ -211,7 +212,7 @@ test('SKADI-062: Babylon menu, lobby, persistent account row and character selec
   }
   expect(lobbyControls.some((control) => control.name === 'lobby-chat')).toBe(false);
   await expect(canvasUi(page).getByLabel('Message', { exact: true })).toHaveCount(0);
-  for (const name of ['join-match', 'practice', 'watch-games'])
+  for (const name of ['join-match', 'practice'])
     expect(lobbyControls.find((control) => control.name === name + '-label')?.text).toBeTruthy();
   await page.screenshot({ path: info.outputPath('common-lobby-desktop.png') });
   await clickInterface(page, 'characters-open');

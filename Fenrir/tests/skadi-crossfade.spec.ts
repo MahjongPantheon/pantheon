@@ -115,6 +115,7 @@ test('screen and overlay crossfades last 200 ms and playback reuses prepared pix
   expect((await fade()).duration).toBe(200);
   expect((await fade()).progress).toBeLessThan(0.1);
   await page.setViewportSize({ width: 960, height: 720 });
+  await expect(page.locator('.applicationCanvas')).toHaveJSProperty('width', 960);
   await page.clock.runFor(32);
   expect((await fade()).progress).toBe(1);
 });

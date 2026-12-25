@@ -284,9 +284,15 @@ test('zooms and pans loading artwork for ten seconds and crossfades for half a s
       const paint = buffer.getContext('2d')!;
       for (const control of [previous, image]) {
         if (!control.isVisible || !control.isLoaded) continue;
+        // Compare the uploaded bitmap; a separate HTML AVIF decode can shift colors.
+        const bitmap = EngineStore.LastCreatedScene.textures
+          .find((entry: { name: string }) => entry.name === control.source)
+          ?.getInternalTexture()._buffer;
+        if (!(bitmap instanceof ImageBitmap) || !bitmap.width)
+          throw new Error('Missing prepared loading artwork');
         paint.globalAlpha = control.opacity;
         paint.drawImage(
-          control.domImage,
+          bitmap,
           control.sourceLeft,
           control.sourceTop,
           control.sourceWidth,

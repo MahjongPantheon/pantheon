@@ -49,9 +49,12 @@ test('replay export opens the whole game as strict Tenhou6 JSON', async ({ page 
   await expect(button).toBeEnabled({ timeout: 30_000 });
   await replayIdle(page);
   const bounds = await button.boundingBox();
-  for (const name of ['Played rounds', 'Settings', 'Exit replay']) {
+  const rounds = await ui.getByRole('button', { name: 'Played rounds', exact: true }).boundingBox();
+  expect(bounds.x + bounds.width).toBeLessThan(rounds.x);
+  expect(bounds.y).toBe(rounds.y);
+  for (const name of ['Settings', 'Exit replay']) {
     const neighbor = await ui.getByRole('button', { name, exact: true }).boundingBox();
-    expect(bounds.x + bounds.width).toBeLessThan(neighbor.x);
+    expect(bounds.y).toBeGreaterThan(neighbor.y + neighbor.height);
   }
   await ui.getByRole('button', { name: 'Next turn', exact: true }).click();
   await replayIdle(page);

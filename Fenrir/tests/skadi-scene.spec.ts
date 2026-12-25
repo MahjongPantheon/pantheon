@@ -471,9 +471,10 @@ async function expectDrawAnnouncementArtwork(page: Page) {
   ).toMatchObject({
     role: 'img',
     visible: true,
-    naturalWidth: 360,
-    naturalHeight: 200,
-    source: expect.stringContaining('/assets/draw_announcement.svg'),
+    naturalWidth: 720,
+    naturalHeight: 400,
+    asset: 'draw_announcement.svg',
+    source: expect.stringMatching(/\.png$/),
   });
   const artwork = await page.request.get(
     new URL('/assets/draw_announcement.svg', process.env.SKADI_URL).href
@@ -2358,6 +2359,8 @@ test.describe('Skadi deterministic scene', () => {
   test('opponent discard keeps the same back texture placement throughout its flight', async ({
     page,
   }) => {
+    await page.clock.install();
+    await page.clock.pauseAt(new Date(Date.now() + 1000));
     for (const seat of [1, 2, 3]) {
       const before = await page.evaluate(() => window.__skadiSceneTest.inspect());
       const source = visibleHand(before, seat)
@@ -2366,7 +2369,7 @@ test.describe('Skadi deterministic scene', () => {
       expect(source.backCrop).toHaveLength(4);
       await page.evaluate((id) => window.__skadiSceneTest.watchTile(id), [0, 20, 60, 96][seat]);
       await page.evaluate((value) => window.__skadiSceneTest.declareRiichi(value), seat);
-      await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+      await settlePresentation(page);
       const motion = await page.evaluate(() => window.__skadiSceneTest.tileMotion());
       const flight = motion.filter((frame) => frame.flying);
       expect(flight.length).toBeGreaterThan(5);
@@ -3841,6 +3844,13 @@ test.describe('Skadi deterministic scene', () => {
   test('SKADI-050: yaku fade one by one before the timer and confirmation skips ongoing reveals', async ({
     page,
   }) => {
+    const fade = async () => {
+      const metadata = (await interfaceControls(page)).find(
+        (control) => control.name === 'interface-transition'
+      )!.metadata as { duration: number; progress: number };
+      expect(metadata.duration).toBe(200);
+      return metadata.progress;
+    };
     await page.clock.install();
     await page.clock.pauseAt(new Date(Date.now() + 1000));
     await page.evaluate(() => window.__skadiSceneTest.previewRoundResult('ron', 3, true, [], true));
@@ -3850,7 +3860,7 @@ test.describe('Skadi deterministic scene', () => {
       shown = await page.evaluate(() => window.__skadiSceneTest.roundResults());
     }
     expect(shown.visible).toBe(true);
-    expect(shown.alpha).toBeLessThan(1);
+    expect(await fade()).toBeLessThan(1);
     expect(shown.yaku.rows[1]).toBe(0);
     const timer = canvasUi(page).getByRole('timer', { name: 'Results confirmation time' });
     await expect(timer).toBeHidden();
@@ -3861,7 +3871,7 @@ test.describe('Skadi deterministic scene', () => {
     expect(shown.yaku.rows[1]).toBe(0);
     await page.clock.runFor(200);
     shown = await page.evaluate(() => window.__skadiSceneTest.roundResults());
-    expect(shown.alpha).toBe(1);
+    expect(await fade()).toBe(1);
     expect(shown.yaku.rows).toEqual([1, 0]);
     await page.clock.runFor(300);
     shown = await page.evaluate(() => window.__skadiSceneTest.roundResults());
@@ -3877,8 +3887,7 @@ test.describe('Skadi deterministic scene', () => {
     await page.clock.runFor(100);
     shown = await page.evaluate(() => window.__skadiSceneTest.roundResults());
     expect(shown.page).toBe(1);
-    expect(shown.alpha).toBeGreaterThan(0);
-    expect(shown.alpha).toBeLessThan(1);
+    expect(await fade()).toBe(1);
     expect(shown.yaku.rows.at(-1)).toBe(0);
     await canvasUi(page).getByRole('button', { name: 'Continue', exact: true }).press('Enter');
     await page.clock.runFor(32);
@@ -3887,8 +3896,7 @@ test.describe('Skadi deterministic scene', () => {
     await page.clock.runFor(100);
     shown = await page.evaluate(() => window.__skadiSceneTest.roundResults());
     expect(shown.payments).toBe(true);
-    expect(shown.alpha).toBeGreaterThan(0);
-    expect(shown.alpha).toBeLessThan(1);
+    expect(await fade()).toBe(1);
     expect(shown.confirmations).toBe(0);
     const confirm = canvasUi(page).getByRole('button', {
       name: 'Continue to results',

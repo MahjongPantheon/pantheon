@@ -22,10 +22,10 @@ import { canvasUi, expect } from './utils/skadi-canvas';
 import { interfaceControls } from './utils/skadi-interface';
 import { withScreenshotsOnTestFail } from './utils/screenshots';
 import {
-  OnlineCharacterCollection,
   OnlineTicketResultJSON,
   GetPlayerCharactersResponseJSON,
   OnlineCharacterCollectionJSON,
+  RecordOnlineSessionResponseJSON,
 } from '../../Common/tsclients/proto/frey.pb';
 
 withScreenshotsOnTestFail();
@@ -45,10 +45,19 @@ test('gems earned from real tickets unlock persistent outfits visible in public 
   await expect(authorization).toBeOK();
   const auth = await authorization.json();
   const headers = { 'X-Current-Person-Id': String(person.id), 'X-Auth-Token': auth.authToken };
+  const catalog = await request.post(frey + 'GetOnlineCharacters', { headers, data: {} });
+  await expect(catalog).toBeOK();
+  let collection = OnlineCharacterCollectionJSON.decode(await catalog.text());
+  const silver = collection.ticketOffers.find((offer) => offer.type === 'SILVER');
+  expect(silver).toBeDefined();
+  const maxDraws = 20;
+  // Fund every possible one-gem draw so random challenge offers cannot exhaust the wallet.
+  const ticketBudget = silver!.price * maxDraws;
+  let coins = 0;
   // Earn coins through the trusted settlement contract, then collect ticket gems.
   // Character offers are declined for their existing two-gem reward.
   expect(process.env.INTERNAL_QUERY_SECRET).toBeTruthy();
-  for (let session = 0; session < 33; session++) {
+  for (let session = 0; coins < ticketBudget && session < 100; session++) {
     const response = await request.post(frey + 'RecordOnlineSession', {
       headers: { 'X-Internal-Query-Secret': process.env.INTERNAL_QUERY_SECRET! },
       data: {
@@ -62,9 +71,14 @@ test('gems earned from real tickets unlock persistent outfits visible in public 
       },
     });
     await expect(response).toBeOK();
+    const funded = RecordOnlineSessionResponseJSON.decode(await response.text()).changes.find(
+      (change) => change.personId === person.id
+    )!.coinsAfter;
+    expect(funded).toEqual(expect.any(Number));
+    coins = funded!;
   }
-  let collection = OnlineCharacterCollection.initialize();
-  for (let draw = 0; collection.gems < 20 && draw < 20; draw++) {
+  expect(coins).toBeGreaterThanOrEqual(ticketBudget);
+  for (let draw = 0; collection.gems < 20 && draw < maxDraws; draw++) {
     const bought = await request.post(frey + 'BuyOnlineTicket', {
       headers,
       data: { type: 'SILVER', requestId: randomUUID() },

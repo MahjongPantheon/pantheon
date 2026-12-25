@@ -136,20 +136,23 @@ test('menu header and gaming profile show the same stars for every rank', async 
               badge.visible &&
               badge.label === title &&
               (badge.naturalWidth ?? 0) > 0 &&
-              badge.source?.includes(`/ranks/rating-stars-${stars}.svg`)
+              badge.asset === `ranks/rating-stars-${stars}.svg`
           )
         );
       })
       .toBe(true);
     const sources = [...new Set((await badges()).map((badge) => badge.source!))];
     expect(sources).toHaveLength(1);
-    const count = await page.evaluate(async (source) => {
-      const artwork = new DOMParser().parseFromString(
-        await (await fetch(source)).text(),
-        'image/svg+xml'
-      );
-      return artwork.querySelectorAll('svg > use').length;
-    }, sources[0]);
+    const count = await page.evaluate(
+      async (asset) => {
+        const artwork = new DOMParser().parseFromString(
+          await (await fetch(`/assets/${asset}`)).text(),
+          'image/svg+xml'
+        );
+        return artwork.querySelectorAll('svg > use').length;
+      },
+      (await badges())[0].asset!
+    );
     expect(count, `${title} has the same star artwork in both places`).toBe(stars);
   }
   await page.screenshot({ path: test.info().outputPath('consistent-grandmaster-stars.png') });
@@ -361,9 +364,10 @@ test('gaming profile opens from the player name on home and lobby screens, with 
   await expect(canvasUi(page).getByRole('img', { name: 'Advanced', exact: true })).toBeVisible();
   const rankStars = profileControls.find((control) => control.name === 'profile-rank-stars')!;
   const rankText = profileControls.find((control) => control.name === 'profile-rank')!;
+  expect(rankStars.asset).toBe('ranks/rating-stars-3.svg');
   const artwork = await page.evaluate(
-    async (source) => (await fetch(source)).text(),
-    rankStars.source!
+    async (asset) => (await fetch(`/assets/${asset}`)).text(),
+    rankStars.asset!
   );
   expect(artwork.match(/<use\b[^>]*href="#star"/g)).toHaveLength(3);
   expect(rankStars.naturalWidth).toBeGreaterThan(0);

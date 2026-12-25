@@ -15,9 +15,8 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { authUi } from './utils/skadi-auth';
+import { authUi, createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
 import { test, addonContext } from './utils/addon-test';
-import { createTestAccounts } from './utils/accounts';
 import { createPantheonEvent } from './utils/pantheon-event';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { interfaceControls, clickInterface, interfaceScreen } from './utils/skadi-interface';
