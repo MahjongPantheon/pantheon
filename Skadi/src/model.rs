@@ -216,6 +216,11 @@ pub fn offers(r: &V) -> Vec<(&'static str, V)> {
   }
   out
 }
+/// Automatic meld passing applies to optional calls on another player's discard.
+/// Closed and added kans remain decisions made on the player's own turn.
+pub fn passable_meld(kind: &str) -> bool {
+  matches!(kind, "chi" | "pon" | "daiminkan")
+}
 pub fn automatic(state: &V) -> Option<String> {
   let r = &state["currentRound"];
   let opt = &state["automation"];
@@ -253,13 +258,11 @@ pub fn automatic(state: &V) -> Option<String> {
   if opt["drawDiscard"].yes() && !choices.is_empty() && !r["canDiscard"].yes() {
     return Some("pass".into());
   }
-  if opt["passMelds"].yes() && choices.iter().any(|(_, m)| !m.is_null()) {
-    if r["canDiscard"].yes() {
-      return Some("decline".into());
-    }
-    if !a["canDoRon"].yes() {
-      return Some("pass".into());
-    }
+  if opt["passMelds"].yes()
+    && choices.iter().any(|(kind, _)| passable_meld(kind))
+    && !a["canDoRon"].yes()
+  {
+    return Some("pass".into());
   }
   None
 }
@@ -419,6 +422,66 @@ mod tests {
     assert_eq!(choices.len(), 2);
     assert_eq!(choices[1].1["tileIds"], json!([16, 19, 18]));
     assert_eq!(choices[1].1["takenFrom"], -2);
+  }
+  #[test]
+  fn kan_choices_keep_all_physical_tiles_and_the_original_pon_supplier() {
+    let r = json!({"playerIndex":1,"lastDiscard":120,"lastDiscardFrom":101,
+      "hand":[0,1,2,3,16,17,18,19,123],
+      "melds":[[],[{"type":"pon","tileIds":[108,109,110],"takenId":109,"takenFrom":104}],[],[]],
+      "actions":{"canDoAnkan":[[0,1,2,3],[16,17,18,19]],"canDoShominkan":[[[108,109,110],111]]}});
+    let choices = offers(&r);
+    assert_eq!(
+      choices,
+      vec![
+        ("ankan", json!({"type":"ankan","tileIds":[0,1,2,3]})),
+        ("ankan", json!({"type":"ankan","tileIds":[16,17,18,19]})),
+        (
+          "shominkan",
+          json!({"type":"shominkan","tileIds":[108,109,110,111],"takenId":109,"takenFrom":104,"upgradeTileId":111})
+        ),
+      ]
+    );
+  }
+  #[test]
+  fn automatic_meld_passing_keeps_own_kans_including_after_riichi() {
+    let mut s = json!({"playerId":101,"automation":{"passMelds":true},
+      "currentRound":{"canDiscard":true,"playerIndex":0,"riichi":[false],
+      "tableState":{"players":[101],"currentTurn":0},"hand":[0,1,2,3],
+      "drawnTile":{"player":101,"tile":3},"actions":{"canDoAnkan":[[0,1,2,3]]}}});
+    assert_eq!(automatic(&s), None);
+    s["currentRound"]["riichi"][0] = true.into();
+    assert_eq!(automatic(&s), None);
+    s["currentRound"]["riichi"][0] = false.into();
+    s["currentRound"]["melds"] =
+      json!([[{"type":"pon","tileIds":[0,1,2],"takenId":1,"takenFrom":102}]]);
+    s["currentRound"]["actions"] = json!({"canDoShominkan":[[[0,1,2],3]]});
+    assert_eq!(automatic(&s), None);
+    assert!(!passable_meld("ankan"));
+    assert!(!passable_meld("shominkan"));
+  }
+  #[test]
+  fn automatic_meld_passing_only_passes_calls_from_another_players_discard() {
+    for action in [
+      json!({"canDoChi":[[0,4]]}),
+      json!({"canDoPon":[[0,1]]}),
+      json!({"canDoDaiminkan":true}),
+    ] {
+      let mut s = json!({"automation":{"passMelds":true},"currentRound":{
+        "hand":[0,1,2],"lastDiscard":3,"lastDiscardFrom":102,"actions":action}});
+      assert_eq!(automatic(&s).as_deref(), Some("pass"));
+      s["currentRound"]["actions"]["canDoRon"] = true.into();
+      assert_eq!(automatic(&s), None);
+    }
+    for action in [
+      json!({"canDoRiichi":{"0":[4]}}),
+      json!({"canDoTsumo":true}),
+      json!({"canDoRon":true}),
+      json!({"canDoAbort":true}),
+    ] {
+      let s = json!({"automation":{"passMelds":true},"currentRound":{"canDiscard":true,"actions":action}});
+      assert_eq!(automatic(&s), None);
+      assert_eq!(offers(&s["currentRound"]).len(), 1);
+    }
   }
   #[test]
   fn submitted_decisions_never_redisplay_a_stale_clock() {

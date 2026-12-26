@@ -141,6 +141,12 @@ its cached snapshot, and reduced-motion final standings paint once on arrival.
 `skadi-redraw.spec.ts` compares partial updates with full-paint framebuffer pixels
 and hit targets at the same timestamp, alongside upload/cache regressions.
 
+Automatic pass of melds skips optional chi, pon and open-kan calls on another
+player's discard. Closed and added kan remain available on the player's own
+turn, with their normal action cue, choice picker and reconnect behavior.
+Ron, tsumo, riichi and abortive-draw offers remain manual unless their separate
+automatic-play option applies.
+
 Before each final scheduled hand, the table shows untranslated オーラス for one
 second, including 200 ms fades at either end. Its prepared GPU artwork uses
 outlined Source Han Sans JP Bold glyphs (SIL OFL, `assets/table-font/OFL.txt`),

@@ -2852,7 +2852,8 @@ impl Client {
         .iter()
         .enumerate()
         .filter(|(_, (key, _))| {
-          *key == cmd || cmd == "kan" && matches!(*key, "ankan" | "shominkan" | "daiminkan")
+          !(self.state["automation"]["passMelds"].yes() && model::passable_meld(key))
+            && (*key == cmd || cmd == "kan" && matches!(*key, "ankan" | "shominkan" | "daiminkan"))
         })
         .map(|(index, _)| index)
         .collect();

@@ -2124,6 +2124,71 @@ for (const scenario of ['pon', 'daiminkan', 'ankan', 'shominkan'] as const) {
   });
 }
 
+for (const scenario of ['ankan', 'shominkan'] as const) {
+  test(`${scenario} remains available with automatic meld passing, including after reconnect`, async ({
+    browser,
+    request,
+  }) => {
+    test.setTimeout(150000);
+    const game = await table(browser, request, scenario, `own-kan-pass-${scenario}`, false, {
+      turnMs: 120000,
+    });
+    try {
+      const page = game.pages[0];
+      const kan = canvasUi(page).getByRole('button', { name: 'Kan', exact: true });
+      const original = await status(page);
+      await expect(kan).toBeVisible();
+      await clickHud(page, 'Automatic pass of melds');
+      await expect.poll(async () => (await status(page)).state.automation?.passMelds).toBe(true);
+      // The former client hid the button immediately, then cleared the offer
+      // after its one-second automatic reaction delay.
+      await page.waitForTimeout(1400);
+      await expect(kan).toBeVisible();
+      expect((await status(page)).request?.requestId).toBe(original.request?.requestId);
+      await page.reload();
+      await page.waitForFunction(() => !!window.__skadiMultiplayer);
+      await idle(page);
+      expect((await status(page)).state.automation?.passMelds).toBe(true);
+      await expect(kan).toBeVisible();
+      await clickHud(page, 'Kan');
+      await answerOthers(game.pages, 0);
+      await expect
+        .poll(async () => (await status(page)).snapshot!.melds[game.players[0]].at(-1)?.type)
+        .toBe(scenario);
+      for (const client of game.pages) {
+        await idle(client);
+        const current = await status(client);
+        expect(current.snapshot!.tilesRemaining).toBe(original.snapshot!.tilesRemaining! - 1);
+        expect(current.snapshot!.melds[game.players[0]].at(-1)?.type).toBe(scenario);
+      }
+      expect(game.errors).toEqual([]);
+    } finally {
+      await game.close();
+    }
+  });
+}
+
+test('automatic meld passing still skips chi, pon and open kan', async ({ browser, request }) => {
+  test.setTimeout(180000);
+  for (const scenario of ['chi', 'pon', 'daiminkan'] as const) {
+    const game = await table(browser, request, scenario, `discard-call-pass-${scenario}`, false, {
+      turnMs: 120000,
+    });
+    try {
+      const caller = game.pages[1];
+      await clickHud(caller, 'Automatic pass of melds');
+      await expect.poll(async () => (await status(caller)).state.automation?.passMelds).toBe(true);
+      await discard(game.pages[0], (await status(game.pages[0])).snapshot!.hand.at(-1)!);
+      await answerOthers(game.pages, 1);
+      await expect.poll(async () => (await status(caller)).request?.type).toBe('egress_tileTaken');
+      expect((await status(caller)).snapshot!.melds[game.players[1]] ?? []).toEqual([]);
+      expect(game.errors).toEqual([]);
+    } finally {
+      await game.close();
+    }
+  }
+});
+
 for (const scenario of ['riichi', 'ron', 'tsumo'] as const) {
   test(`SKADI-008: ${scenario} declaration reaches all four players`, async ({
     browser,

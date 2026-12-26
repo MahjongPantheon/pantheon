@@ -32,6 +32,7 @@ type Tile = {
 };
 type Status = {
   state: {
+    automation?: MatchAutomation;
     isAiMatch?: boolean;
     currentBotPlayers?: number[];
     playersDataCache: Record<

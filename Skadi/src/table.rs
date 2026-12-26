@@ -591,11 +591,9 @@ impl Ui {
     let offers = model::offers(r);
     let mut keys: Vec<&str> = vec![];
     for key in ["pon", "chi", "riichi", "ron", "tsumo", "kan", "abort"] {
-      if pass_melds && matches!(key, "pon" | "chi" | "kan") {
-        continue;
-      }
       if offers.iter().any(|(cmd, _)| {
-        *cmd == key || key == "kan" && matches!(*cmd, "ankan" | "shominkan" | "daiminkan")
+        !(pass_melds && model::passable_meld(cmd))
+          && (*cmd == key || key == "kan" && matches!(*cmd, "ankan" | "shominkan" | "daiminkan"))
       }) {
         keys.push(key);
       }
@@ -645,8 +643,9 @@ impl Ui {
       .iter()
       .enumerate()
       .filter(|(_, (key, _))| {
-        *key == self.v.choosing
-          || self.v.choosing == "kan" && matches!(*key, "ankan" | "shominkan" | "daiminkan")
+        !(pass_melds && model::passable_meld(key))
+          && (*key == self.v.choosing
+            || self.v.choosing == "kan" && matches!(*key, "ankan" | "shominkan" | "daiminkan"))
       })
       .collect();
     if choices.len() < 2 {

@@ -34,10 +34,9 @@ impl ActionCue {
       || !state["currentGame"]["sessionResult"].is_null()
       || state["forced"].yes()
       || state["automation"]["drawDiscard"].yes()
-      || !model::offers(round).iter().any(|(kind, _)| {
-        !state["automation"]["passMelds"].yes()
-          || matches!(*kind, "ron" | "tsumo" | "riichi" | "abort")
-      })
+      || !model::offers(round)
+        .iter()
+        .any(|(kind, _)| !state["automation"]["passMelds"].yes() || !model::passable_meld(kind))
     {
       return false;
     }
@@ -99,5 +98,19 @@ mod tests {
     assert!(!cue.present(&state, true));
     state["currentGame"]["greeting"] = V::Null;
     assert!(cue.present(&state, true));
+  }
+  #[test]
+  fn own_kan_cues_remain_audible_when_discard_calls_are_automatically_passed() {
+    for actions in [
+      json!({"canDoAnkan":[[0,1,2,3]]}),
+      json!({"canDoShominkan":[[[0,1,2],3]]}),
+    ] {
+      let state = json!({"currentMatchId":"m","currentGame":{},"automation":{"passMelds":true},
+        "currentRound":{"canDiscard":true,"actions":actions,"melds":[[{"type":"pon","tileIds":[0,1,2]}]]}});
+      let mut cue = ActionCue::default();
+      assert!(!cue.present(&state, false));
+      assert!(cue.present(&state, true));
+      assert!(!cue.present(&state, true));
+    }
   }
 }
