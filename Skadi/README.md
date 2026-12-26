@@ -92,6 +92,12 @@ These previews live outside `assets` and are excluded from the game build;
 the runtime PNGs contain no guides. Regenerate the previews after changing atlas
 geometry with `./run exec Skadi node web/tile-atlas-guides.mjs --write`.
 
+For editing individual tile elements, use the self-contained
+[FluffyStuff vector atlas](artwork/tile-values-fluffystuff.svg). Its 34 named tile
+groups contain editable paths and shapes, with independent copies of repeated
+elements and separate guide/background layers. See the [editing and export guide](artwork/README.md)
+for source attribution and transparent PNG export without guides.
+
 ## Development
 
 Use the root runner with the development stack described in [README](../README.md).

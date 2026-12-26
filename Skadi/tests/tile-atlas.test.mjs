@@ -20,6 +20,29 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { spec, frame, rgba, cropPixels, originalUrl } from '../web/tile-atlas.mjs';
+import { vectorAtlasPng, vectorAtlasUrl } from '../web/export-vector-tiles.mjs';
+
+test('editable vector atlas exports all tile values without guides, background or padding ink', async () => {
+  const source = await readFile(vectorAtlasUrl, 'utf8');
+  assert.doesNotMatch(source, /<(?:[\w.-]+:)?(?:image|use|script|foreignObject)\b/i);
+  assert.doesNotMatch(source, /data:image/);
+  assert.equal((source.match(/data-kind="\d+"/g) ?? []).length, 34);
+  const image = rgba(vectorAtlasPng(source));
+  for (let kind = 0; kind < 40; kind++) {
+    const bytes = cropPixels(image, frame(kind));
+    assert.equal(
+      bytes.some((value, index) => index % 4 === 3 && value > 0),
+      kind < 34 && kind !== 31,
+      spec.frames[kind]?.name ?? 'Unused cell'
+    );
+  }
+  for (let y = 0; y < image.height; y++) {
+    for (let x = 0; x < image.width; x++) {
+      if (x % 232 < 16 || x % 232 >= 216 || y % 332 < 16 || y % 332 >= 316)
+        assert.equal(image.pixels[(y * image.width + x) * 4 + 3], 0, 'Padding remains transparent');
+    }
+  }
+});
 
 test('one original atlas preserves all 34 source images exactly', async () => {
   const image = rgba(await readFile(originalUrl));
