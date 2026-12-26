@@ -27,6 +27,27 @@ import { saveGuestMatch } from '../util/guest';
 
 export class WebSocketApi {
   constructor(private readonly url = import.meta.env.VITE_NJORD_URL) {}
+  private requestedFriendly?: string;
+  private friendlyTimer?: ReturnType<typeof setInterval>;
+  private readonly sendFriendly = () => {
+    if (!this._authenticated || this.matchId || !this.requestedFriendly) return;
+    if (this.requestedFriendly === 'create') this.socket?.emit('createFriendlyRoom');
+    else this.socket?.emit('joinFriendlyRoom', { roomId: this.requestedFriendly });
+  };
+  friendlyRoom(roomId?: string) {
+    this.requestedFriendly = roomId ?? 'create';
+    clearInterval(this.friendlyTimer);
+    this.friendlyTimer = setInterval(this.sendFriendly, 5000);
+    this.sendFriendly();
+  }
+  leaveFriendlyRoom(roomId?: string) {
+    this.requestedFriendly = undefined;
+    clearInterval(this.friendlyTimer);
+    if (roomId) this.socket?.emit('leaveFriendlyRoom', { roomId });
+  }
+  setFriendlyReady(roomId: string, ready: boolean) {
+    if (this._authenticated) this.socket?.emit('setFriendlyReady', { roomId, ready });
+  }
   sendSticker(stickerId: string) {
     if (this.matchId && this._authenticated && !this.recovering && !this.completed)
       this.socket?.emit('sendSticker', { stickerId });
@@ -66,6 +87,9 @@ export class WebSocketApi {
   protected _lastAction?: EgressActionRequiringResponse;
 
   protected _listeners: ClientSideListenersSets = {
+    friendlyRoom: new Set(),
+    friendlyRoomLeft: new Set(),
+    friendlyRoomFailed: new Set(),
     latencyProbe: new Set([
       ({ id }) => {
         this.socket?.emit('latencyReply', { id, clientReceivedAt: Date.now() });
@@ -122,6 +146,26 @@ export class WebSocketApi {
   };
 
   protected _internalListeners: ClientSideServerToClientListeners = {
+    friendlyRoom: (data) => {
+      if (
+        !this.requestedFriendly ||
+        (this.requestedFriendly !== 'create' && this.requestedFriendly !== data.id)
+      )
+        return;
+      this.requestedFriendly = data.id;
+      this._listeners.friendlyRoom.forEach((cb) => cb(data));
+    },
+    friendlyRoomLeft: () => {
+      this.leaveFriendlyRoom();
+      this._listeners.friendlyRoomLeft.forEach((cb) => cb());
+    },
+    friendlyRoomFailed: (data) => {
+      if (data.reason !== 'unavailable') {
+        this.requestedFriendly = undefined;
+        clearInterval(this.friendlyTimer);
+      }
+      this._listeners.friendlyRoomFailed.forEach((cb) => cb(data));
+    },
     latencyProbe: (data) => this._listeners.latencyProbe.forEach((cb) => cb(data)),
     connectionQuality: (data) => this._listeners.connectionQuality.forEach((cb) => cb(data)),
     playerSticker: (data) => {
@@ -173,6 +217,7 @@ export class WebSocketApi {
       if (data.success && this._requestedLobby !== undefined) {
         this.socket?.emit('enterLobby', { lobby: this._requestedLobby });
       }
+      if (data.success) this.sendFriendly();
       this._listeners.clientAuthResult.forEach((cb) => cb(data));
     },
     deadWallReady: (data) => this._listeners.deadWallReady.forEach((cb) => cb(data)),
@@ -194,6 +239,7 @@ export class WebSocketApi {
     lobbyEntered: (data) => this._listeners.lobbyEntered.forEach((cb) => cb(data)),
     lobbyExited: (data) => this._listeners.lobbyExited.forEach((cb) => cb(data)),
     matchReady: (data) => {
+      this.leaveFriendlyRoom();
       if (isGuestId(this._playerId!)) saveGuestMatch(this._playerId!, data.matchId);
       this.completed = false;
       if (this.matchId !== data.matchId) this.sharedAutomation = false;
@@ -330,6 +376,9 @@ export class WebSocketApi {
         autoConnect: false,
       });
       this.socket.on('connect', this._onConnect);
+      this.socket.on('friendlyRoom', this._internalListeners.friendlyRoom);
+      this.socket.on('friendlyRoomLeft', this._internalListeners.friendlyRoomLeft);
+      this.socket.on('friendlyRoomFailed', this._internalListeners.friendlyRoomFailed);
       this.socket.on('latencyProbe', this._internalListeners.latencyProbe);
       this.socket.on('connectionQuality', this._internalListeners.connectionQuality);
       this.socket.on('matchAutomation', this._internalListeners.matchAutomation);
@@ -382,6 +431,9 @@ export class WebSocketApi {
   }
 
   disconnect() {
+    this.leaveFriendlyRoom(
+      this.requestedFriendly === 'create' ? undefined : this.requestedFriendly
+    );
     this.cosmeticUnsubscribe?.();
     this.cosmeticUnsubscribe = undefined;
     window.removeEventListener('blur', this.onInactive);

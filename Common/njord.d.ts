@@ -67,6 +67,10 @@ type SocketResponseReference = { requestId: number } | EgressActionRequiringResp
 type MatchAutomation = { sortHand: boolean; win: boolean; passMelds: boolean; drawDiscard: boolean };
 
 type ClientSideClientToServerPayloads = {
+  createFriendlyRoom: undefined;
+  joinFriendlyRoom: { roomId: string };
+  leaveFriendlyRoom: { roomId: string };
+  setFriendlyReady: { roomId: string; ready: boolean };
   setAutomation: { key: keyof MatchAutomation; enabled: boolean };
   sendSticker: { stickerId: string };
   updateCosmetics: PlayerCosmetics;
@@ -104,6 +108,9 @@ type ClientSideClientToServerPayloads = {
 };
 
 type ServerSideServerToClientPayloads = {
+  friendlyRoom: import('./friendlyMatch').FriendlyRoom;
+  friendlyRoomLeft: undefined;
+  friendlyRoomFailed: import('./friendlyMatch').FriendlyRoomFailure;
   matchAutomation: { matchId: string; automation: MatchAutomation };
   playerSticker: { matchId: string; sticker: import('./stickers').PlayerSticker };
   playerCosmetics: { matchId: string; cosmetics: Record<number, PlayerCosmetics> };
@@ -236,6 +243,9 @@ type ServerSideServerToClientPayloads = {
 };
 
 type ClientSideServerToClientListeners = {
+  friendlyRoom: (data: ServerSideServerToClientPayloads['friendlyRoom']) => void;
+  friendlyRoomLeft: () => void;
+  friendlyRoomFailed: (data: ServerSideServerToClientPayloads['friendlyRoomFailed']) => void;
   playerSticker: (data: ServerSideServerToClientPayloads['playerSticker']) => void;
   playerCosmetics: (data: ServerSideServerToClientPayloads['playerCosmetics']) => void;
   tournamentLobby: (data: ServerSideServerToClientPayloads['tournamentLobby']) => void;
@@ -286,6 +296,10 @@ type ToSetValues<T> = { [P in keyof T]: Set<T[P]> };
 type ClientSideListenersSets = ToSetValues<ClientSideServerToClientListeners>;
 
 type ServerSideClientToServerListeners = {
+  createFriendlyRoom: () => void;
+  joinFriendlyRoom: (data: ClientSideClientToServerPayloads['joinFriendlyRoom']) => void;
+  leaveFriendlyRoom: (data: ClientSideClientToServerPayloads['leaveFriendlyRoom']) => void;
+  setFriendlyReady: (data: ClientSideClientToServerPayloads['setFriendlyReady']) => void;
   sendSticker: (data: ClientSideClientToServerPayloads['sendSticker']) => void;
   updateCosmetics: (data: ClientSideClientToServerPayloads['updateCosmetics']) => void;
   tournamentReady: (data: ClientSideClientToServerPayloads['tournamentReady']) => void;

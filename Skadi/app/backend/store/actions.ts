@@ -301,6 +301,15 @@ export type AppActionTypes =
   | { type: 'EGRESS_LOBBY_PLAYERS'; payload: { lobby: number } }
   | { type: 'EGRESS_LOBBY_MUTE'; payload: ClientSideClientToServerPayloads['setLobbyChatMute'] }
   | { type: 'DISCONNECT' }
+  | { type: 'EGRESS_FRIENDLY_ROOM'; payload: { roomId?: string } }
+  | { type: 'EGRESS_FRIENDLY_READY'; payload: { roomId: string; ready: boolean } }
+  | { type: 'EGRESS_FRIENDLY_LEAVE' }
+  | { type: 'INGRESS_FRIENDLY_ROOM'; payload: ServerSideServerToClientPayloads['friendlyRoom'] }
+  | {
+      type: 'INGRESS_FRIENDLY_FAILED';
+      payload: ServerSideServerToClientPayloads['friendlyRoomFailed'];
+    }
+  | { type: 'INGRESS_FRIENDLY_LEFT' }
   | {
       type: 'INGRESS_TOURNAMENT_LOBBY';
       payload: ServerSideServerToClientPayloads['tournamentLobby'];

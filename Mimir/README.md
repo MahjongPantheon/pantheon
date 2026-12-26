@@ -48,6 +48,15 @@ or runtime reflection tooling. Deploy `server.js`, `cron.js`, `worker.js` and `m
 the latter contains the ORM metadata generated from the source entities during the build.
 Register new entities in `src/orm.config.ts` so they are included in the bundle and its metadata.
 
+### Friendly match history
+
+Apply `Migration20261226000000` before enabling friendly matches. The internal
+`RecordFriendlySession` RPC stores an idempotent result and per-player history
+with the friendly marker. It does not update ratings, ranked statistics or
+achievements, and does not call Frey's coin settlement. Registered players see
+friendly results in their history; the rating graph and counters retain ranked
+sessions only.
+
 ### Request metrics
 
 Completed RPCs enqueue duration gauges without waiting for Hugin. Each API worker

@@ -3571,3 +3571,47 @@ msgstr "完成一场东风战，取得比新朋友更高的分数，对方就会
 #: app/i18n/lobbyRules.ts:44:16
 msgid "Lobby rules"
 msgstr "大厅规则"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Friendly match"
+msgstr "友人场"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Copy join link"
+msgstr "复制邀请链接"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Join link copied"
+msgstr "已复制邀请链接"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Waiting for player"
+msgstr "等待玩家"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Starting match…"
+msgstr "正在开始对局…"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Share the join link. The game starts when all four players are ready."
+msgstr "分享邀请链接。四名玩家全部准备就绪后，对局将自动开始。"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "This friendly room is full."
+msgstr "此房间已满。"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Leave your current room or matchmaking queue before joining a friendly match."
+msgstr "请先退出当前房间或匹配队列，再加入友人场。"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "This friendly room is no longer available."
+msgstr "此房间已不可用。"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Unable to update the friendly room. Please try again."
+msgstr "无法更新房间，请重试。"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Unable to copy the join link."
+msgstr "无法复制邀请链接。"

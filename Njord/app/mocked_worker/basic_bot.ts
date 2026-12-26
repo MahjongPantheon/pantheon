@@ -16,6 +16,7 @@
  */
 
 import { v4 } from 'uuid';
+import { friendlyPlayer } from '../friendly/FriendlyRooms';
 import { IRedisClient } from '../util/RedisClient';
 import { aiGameInfo, lobbyEventsEgress, playerInGame } from '../util/redisSchema';
 import { BotMatch } from './BotMatch';
@@ -40,9 +41,17 @@ export async function createBotMatch(
   options: BotMatchOptions = {}
 ) {
   const gameId = v4();
-  if (!(await client.setNX(playerInGame(human), gameId))) {
+  if (await client.get(friendlyPlayer(human), null))
+    throw new Error('Player is in a friendly room');
+  if (
+    !(await client.compareAndSet([
+      { key: playerInGame(human), before: null, after: gameId },
+      { key: friendlyPlayer(human), before: null, after: null },
+    ]))
+  ) {
     const existingId = await client.get<string>(playerInGame(human));
     const existing = await client.get<BotMatchInfo>(aiGameInfo(existingId));
+    if (existing.human !== human) throw new Error('Finish the current session first');
     if (options.challenge && existing.characterChallenge?.id !== options.challenge.id)
       throw new Error('Finish the current session first');
     await client.publish(lobbyEventsEgress(), {

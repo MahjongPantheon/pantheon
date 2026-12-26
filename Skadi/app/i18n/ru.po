@@ -3712,3 +3712,47 @@ msgstr "Завершите тонпусэн с большим количеств
 #: app/i18n/lobbyRules.ts:44:16
 msgid "Lobby rules"
 msgstr "Правила лобби"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Friendly match"
+msgstr "Дружеская игра"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Copy join link"
+msgstr "Копировать ссылку"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Join link copied"
+msgstr "Ссылка скопирована"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Waiting for player"
+msgstr "Ожидание игрока"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Starting match…"
+msgstr "Начинаем игру…"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Share the join link. The game starts when all four players are ready."
+msgstr "Пригласите друзей по ссылке. Игра начнётся, когда все четверо будут готовы."
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "This friendly room is full."
+msgstr "В этой комнате уже четыре игрока."
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Leave your current room or matchmaking queue before joining a friendly match."
+msgstr "Перед дружеской игрой покиньте текущую комнату или очередь."
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "This friendly room is no longer available."
+msgstr "Эта комната больше недоступна."
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Unable to update the friendly room. Please try again."
+msgstr "Не удалось обновить комнату. Попробуйте ещё раз."
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Unable to copy the join link."
+msgstr "Не удалось скопировать ссылку."

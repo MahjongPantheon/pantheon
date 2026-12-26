@@ -36,6 +36,19 @@ Go back then shows the two-crystal reward reveal. After an unsuccessful challeng
 Go back shows its five-crystal reward reveal. Both reward screens
 return to the main screen with the player’s currently selected teammate on the right.
 
+Friendly matches are available from the main page and common lobby. Share the
+room's join link to fill its four portrait columns. Each player toggles their
+Ready flag with the bottom-right button; the game starts with shuffled winds
+when all four are ready. Room portraits use the main page's face scale and crop
+to their columns, with each player's name, rank and stars below. Zen keeps the
+room controls and player information without loading portraits.
+Friendly matches use common-lobby rules and cost nothing to enter. Their results
+and replays appear in history with a Friendly match label, without RP, coins,
+ranked statistics or achievement rewards. Guests can join with the link.
+The `/screen-preview?screen=friendly` gallery shows the four-column layout.
+`bash Skadi/tests/friendly-matches.sh` checks the real room flow in an isolated
+Redis namespace; its fast engine fixture also verifies history and reward isolation.
+
 ## Development
 
 Use the root runner with the development stack described in [README](../README.md).

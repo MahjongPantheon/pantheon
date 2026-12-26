@@ -101,6 +101,14 @@ export async function RecordGamingSession(recordOnlineSessionPayload, config) {
   );
   return protoFrey.RecordOnlineSessionResponse.decode(response);
 }
+export async function RecordFriendlySession(recordOnlineSessionPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/RecordFriendlySession",
+    protoFrey.RecordOnlineSessionPayload.encode(recordOnlineSessionPayload),
+    config
+  );
+  return protoFrey.RecordOnlineSessionResponse.decode(response);
+}
 export async function GetPantheonEventConfig(pantheonEventConfigPayload, config) {
   const response = await PBrequest(
     "/common.Mimir/GetPantheonEventConfig",
@@ -818,6 +826,14 @@ export async function ClaimGamingAchievementJSON(claimGamingAchievementPayload, 
 export async function RecordGamingSessionJSON(recordOnlineSessionPayload, config) {
   const response = await JSONrequest(
     "/common.Mimir/RecordGamingSession",
+    protoFrey.RecordOnlineSessionPayloadJSON.encode(recordOnlineSessionPayload),
+    config
+  );
+  return protoFrey.RecordOnlineSessionResponseJSON.decode(response);
+}
+export async function RecordFriendlySessionJSON(recordOnlineSessionPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/RecordFriendlySession",
     protoFrey.RecordOnlineSessionPayloadJSON.encode(recordOnlineSessionPayload),
     config
   );
@@ -1593,6 +1609,18 @@ export function createMimir(service) {
       RecordGamingSession: {
         name: "RecordGamingSession",
         handler: service.RecordGamingSession,
+        input: {
+          protobuf: protoFrey.RecordOnlineSessionPayload,
+          json: protoFrey.RecordOnlineSessionPayloadJSON
+        },
+        output: {
+          protobuf: protoFrey.RecordOnlineSessionResponse,
+          json: protoFrey.RecordOnlineSessionResponseJSON
+        }
+      },
+      RecordFriendlySession: {
+        name: "RecordFriendlySession",
+        handler: service.RecordFriendlySession,
         input: {
           protobuf: protoFrey.RecordOnlineSessionPayload,
           json: protoFrey.RecordOnlineSessionPayloadJSON
@@ -2531,6 +2559,7 @@ export const GamingPlacement = {
       place: 0,
       score: 0,
       finishedAt: "",
+      friendly: void 0,
       ...msg
     };
   },
@@ -2552,6 +2581,9 @@ export const GamingPlacement = {
     }
     if (msg.finishedAt) {
       writer.writeString(5, msg.finishedAt);
+    }
+    if (msg.friendly != void 0) {
+      writer.writeBool(6, msg.friendly);
     }
     return writer;
   },
@@ -2580,6 +2612,10 @@ export const GamingPlacement = {
         }
         case 5: {
           msg.finishedAt = reader.readString();
+          break;
+        }
+        case 6: {
+          msg.friendly = reader.readBool();
           break;
         }
         default: {
@@ -10202,6 +10238,7 @@ export const GamingPlacementJSON = {
       place: 0,
       score: 0,
       finishedAt: "",
+      friendly: void 0,
       ...msg
     };
   },
@@ -10224,6 +10261,9 @@ export const GamingPlacementJSON = {
     }
     if (msg.finishedAt) {
       json["finishedAt"] = msg.finishedAt;
+    }
+    if (msg.friendly != void 0) {
+      json["friendly"] = msg.friendly;
     }
     return json;
   },
@@ -10250,6 +10290,10 @@ export const GamingPlacementJSON = {
     const _finishedAt_ = json["finishedAt"] ?? json["finished_at"];
     if (_finishedAt_) {
       msg.finishedAt = _finishedAt_;
+    }
+    const _friendly_ = json["friendly"];
+    if (_friendly_) {
+      msg.friendly = _friendly_;
     }
     return msg;
   }

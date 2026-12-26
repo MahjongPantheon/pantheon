@@ -37,7 +37,8 @@ export async function completeEventSession(
   eventId: number,
   ids: number[],
   ranked = false,
-  poolBots?: PoolBot[]
+  poolBots?: PoolBot[],
+  friendly = false
 ) {
   const client = new PantheonClient(process.env);
   let recording: ReturnType<PantheonClient['record']> | undefined;
@@ -59,6 +60,7 @@ export async function completeEventSession(
     {
       lobbyId: eventId,
       players: ids,
+      ...(friendly ? { friendly: true } : {}),
       ...(poolBots ? { poolBots, botPlayers: poolBots.map((bot) => bot.id) } : {}),
     },
     {
@@ -69,12 +71,13 @@ export async function completeEventSession(
         payload = data;
         await sessions.enqueue(data);
       },
-      onRankedCompleted: ranked
-        ? async (data) => {
-            ratingChanges = await ratings.record(data);
-            return ratingChanges;
-          }
-        : undefined,
+      onRankedCompleted:
+        ranked || friendly
+          ? async (data) => {
+              ratingChanges = await ratings.record(data);
+              return ratingChanges;
+            }
+          : undefined,
     }
   );
   if (eventId) {

@@ -436,10 +436,11 @@ impl Ui {
     self.header(s);
     match screen {
       "home" => {
-        self.region("home-choices", "", "group", [112., 280., 416., 208.]);
-        self.button("lobby:0", "Common lobby", [120., 288., 400., 72.]);
+        self.region("home-choices", "", "group", [112., 252., 416., 336.]);
+        self.button("lobby:0", "Common lobby", [120., 260., 400., 72.]);
+        self.button("friendly", "Friendly match", [120., 364., 400., 72.]);
         if s["guest"].yes() {
-          self.button("login", "Log in", [120., 408., 400., 72.]);
+          self.button("login", "Log in", [120., 468., 400., 72.]);
         } else {
           self.button(
             if s["events"].list().is_empty() {
@@ -448,12 +449,13 @@ impl Ui {
               "open:events"
             },
             "Event lobbies",
-            [120., 408., 400., 72.],
+            [120., 468., 400., 72.],
           );
         }
       }
       "events" => self.events(s),
       "lobby" => self.lobby(s),
+      "friendly" => self.friendly(s),
       "watch" => {
         self.panel([16., 104., 720., 648.], PANEL, LINE);
         self.label("Ongoing games", [30., 116., 690., 56.], 32., GOLD);

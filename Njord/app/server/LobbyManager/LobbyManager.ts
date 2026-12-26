@@ -36,6 +36,7 @@ import { rulesets } from '../../rulesets/Rulesets';
 import { sortLobbyPlayers } from '../../../../Common/lobbyModeration';
 import { eventRuleset } from '../../services/mimir/eventRuleset';
 import type { Ruleset } from '../../rulesets/Ruleset';
+import { friendlyPlayer } from '../../friendly/FriendlyRooms';
 
 class ModerationForbidden extends Error {}
 
@@ -204,6 +205,8 @@ export class LobbyManager {
         return;
       }
       try {
+        if (await this.client.get(friendlyPlayer(this._personId), null))
+          throw new Error('Player is in a friendly room');
         if (
           challengeId !== undefined &&
           (lobby !== 0 ||
@@ -395,6 +398,7 @@ export class LobbyManager {
           break;
         case 'egress_lobbyMatchReady':
           if (
+            !event.friendly &&
             event.lobbyId === this._currentLobby &&
             event.players.includes(this._personId) &&
             !event.botPlayers?.includes(this._personId)

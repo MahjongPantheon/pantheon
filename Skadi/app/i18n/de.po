@@ -3743,3 +3743,47 @@ msgstr "Beende ein Tonpuusen-Spiel mit mehr Punkten als deine neue Bekanntschaft
 #: app/i18n/lobbyRules.ts:44:16
 msgid "Lobby rules"
 msgstr "Lobby-Regeln"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Friendly match"
+msgstr "Freundschaftsspiel"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Copy join link"
+msgstr "Beitrittslink kopieren"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Join link copied"
+msgstr "Beitrittslink kopiert"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Waiting for player"
+msgstr "Warte auf Spieler"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Starting match…"
+msgstr "Partie startet…"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Share the join link. The game starts when all four players are ready."
+msgstr "Teile den Beitrittslink. Die Partie beginnt, wenn alle vier bereit sind."
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "This friendly room is full."
+msgstr "Dieser Raum ist voll."
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Leave your current room or matchmaking queue before joining a friendly match."
+msgstr "Verlasse zuerst deinen Raum oder die Warteschlange."
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "This friendly room is no longer available."
+msgstr "Dieser Raum ist nicht mehr verfügbar."
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Unable to update the friendly room. Please try again."
+msgstr "Der Raum konnte nicht aktualisiert werden. Bitte versuche es erneut."
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Unable to copy the join link."
+msgstr "Der Beitrittslink konnte nicht kopiert werden."

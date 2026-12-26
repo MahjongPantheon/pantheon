@@ -120,6 +120,13 @@ export const userActions =
         if (mw.getState().listenersAlreadySetUp) {
           return;
         }
+        api.on('friendlyRoom', (data) =>
+          mw.dispatch({ type: 'INGRESS_FRIENDLY_ROOM', payload: data })
+        );
+        api.on('friendlyRoomFailed', (data) =>
+          mw.dispatch({ type: 'INGRESS_FRIENDLY_FAILED', payload: data })
+        );
+        api.on('friendlyRoomLeft', () => mw.dispatch({ type: 'INGRESS_FRIENDLY_LEFT' }));
         api.onConnectionStatus((data) =>
           mw.dispatch({ type: 'SET_CONNECTION_STATUS', payload: data })
         );
@@ -405,6 +412,20 @@ export const userActions =
         next(action);
         break;
 
+      case 'EGRESS_FRIENDLY_ROOM':
+        next(action);
+        api.friendlyRoom(action.payload.roomId);
+        break;
+      case 'EGRESS_FRIENDLY_READY':
+        next(action);
+        api.setFriendlyReady(action.payload.roomId, action.payload.ready);
+        break;
+      case 'EGRESS_FRIENDLY_LEAVE': {
+        const roomId = mw.getState().friendlyRoom?.id;
+        next(action);
+        api.leaveFriendlyRoom(roomId);
+        break;
+      }
       case 'EGRESS_TOURNAMENT_READY':
         next(action);
         api.tournamentReady(action.payload.lobby, action.payload.seatingId);
@@ -566,6 +587,9 @@ export const userActions =
       case 'INGRESS_FINAL_DATA_READY':
       case 'INGRESS_HAND_READY':
       case 'INGRESS_TOURNAMENT_LOBBY':
+      case 'INGRESS_FRIENDLY_ROOM':
+      case 'INGRESS_FRIENDLY_LEFT':
+      case 'INGRESS_FRIENDLY_FAILED':
       case 'INGRESS_LOBBY_CHANGE_STATS':
       case 'INGRESS_LOBBY_ENTERED':
       case 'INGRESS_LOBBY_EXITED':

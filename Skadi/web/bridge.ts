@@ -120,6 +120,19 @@ function menuData(m: MenuModel, pendingAction: string) {
   const matchmaking = matchmakingLabels();
   return {
     screen: m.screen,
+    friendlyRoom:
+      m.screen === 'friendly' && s.friendlyRoom
+        ? {
+            id: s.friendlyRoom.id,
+            status: s.friendlyRoom.status,
+            players: s.friendlyRoom.players,
+            matchId: s.friendlyRoom.matchId,
+          }
+        : undefined,
+    friendlyPending: s.friendlyPending,
+    friendlyConnected: s.connection?.connected,
+    friendlyError: m.friendlyError,
+    friendlyLinkCopied: m.friendlyLinkCopied,
     welcome:
       m.screen === 'welcome'
         ? {
@@ -773,6 +786,27 @@ export class Bridge {
         break;
       case 'lobby':
         m.openLobby(id);
+        break;
+      case 'friendly':
+        m.openFriendly();
+        break;
+      case 'friendly-retry':
+        m.openFriendly(m.friendlyTarget);
+        break;
+      case 'friendly-ready':
+        m.readyFriendly();
+        break;
+      case 'friendly-link':
+        if (m.friendlyLink)
+          void copyText(m.friendlyLink)
+            .then(() => {
+              m.friendlyLinkCopied = true;
+              m.changed();
+            })
+            .catch(() => {
+              m.error = () => i18n._t('Unable to copy the join link.');
+              m.changed();
+            });
         break;
       case 'join':
         m.matchmaking();

@@ -26,6 +26,7 @@ export interface GamingPlacement {
   place: number;
   score: number;
   finishedAt: string;
+  friendly?: boolean | null | undefined;
 }
 
 export interface GamingAchievement {
@@ -827,6 +828,21 @@ export async function RecordGamingSession(
 ): Promise<protoFrey.RecordOnlineSessionResponse> {
   const response = await PBrequest(
     "/common.Mimir/RecordGamingSession",
+    protoFrey.RecordOnlineSessionPayload.encode(recordOnlineSessionPayload),
+    config,
+  );
+  return protoFrey.RecordOnlineSessionResponse.decode(response);
+}
+
+/**
+ * Separate endpoint prevents older rating services from treating friendly results as ranked.
+ */
+export async function RecordFriendlySession(
+  recordOnlineSessionPayload: protoFrey.RecordOnlineSessionPayload,
+  config?: ClientConfiguration,
+): Promise<protoFrey.RecordOnlineSessionResponse> {
+  const response = await PBrequest(
+    "/common.Mimir/RecordFriendlySession",
     protoFrey.RecordOnlineSessionPayload.encode(recordOnlineSessionPayload),
     config,
   );
@@ -1914,6 +1930,21 @@ export async function RecordGamingSessionJSON(
   return protoFrey.RecordOnlineSessionResponseJSON.decode(response);
 }
 
+/**
+ * Separate endpoint prevents older rating services from treating friendly results as ranked.
+ */
+export async function RecordFriendlySessionJSON(
+  recordOnlineSessionPayload: protoFrey.RecordOnlineSessionPayload,
+  config?: ClientConfiguration,
+): Promise<protoFrey.RecordOnlineSessionResponse> {
+  const response = await JSONrequest(
+    "/common.Mimir/RecordFriendlySession",
+    protoFrey.RecordOnlineSessionPayloadJSON.encode(recordOnlineSessionPayload),
+    config,
+  );
+  return protoFrey.RecordOnlineSessionResponseJSON.decode(response);
+}
+
 export async function GetPantheonEventConfigJSON(
   pantheonEventConfigPayload: PantheonEventConfigPayload,
   config?: ClientConfiguration,
@@ -2918,6 +2949,15 @@ export interface Mimir<Context = unknown> {
   ) =>
     | Promise<protoFrey.RecordOnlineSessionResponse>
     | protoFrey.RecordOnlineSessionResponse;
+  /**
+   * Separate endpoint prevents older rating services from treating friendly results as ranked.
+   */
+  RecordFriendlySession: (
+    recordOnlineSessionPayload: protoFrey.RecordOnlineSessionPayload,
+    context: Context,
+  ) =>
+    | Promise<protoFrey.RecordOnlineSessionResponse>
+    | protoFrey.RecordOnlineSessionResponse;
   GetPantheonEventConfig: (
     pantheonEventConfigPayload: PantheonEventConfigPayload,
     context: Context,
@@ -3450,6 +3490,18 @@ export function createMimir<Context>(service: Mimir<Context>) {
       RecordGamingSession: {
         name: "RecordGamingSession",
         handler: service.RecordGamingSession,
+        input: {
+          protobuf: protoFrey.RecordOnlineSessionPayload,
+          json: protoFrey.RecordOnlineSessionPayloadJSON,
+        },
+        output: {
+          protobuf: protoFrey.RecordOnlineSessionResponse,
+          json: protoFrey.RecordOnlineSessionResponseJSON,
+        },
+      },
+      RecordFriendlySession: {
+        name: "RecordFriendlySession",
+        handler: service.RecordFriendlySession,
         input: {
           protobuf: protoFrey.RecordOnlineSessionPayload,
           json: protoFrey.RecordOnlineSessionPayloadJSON,
@@ -4395,6 +4447,7 @@ export const GamingPlacement = {
       place: 0,
       score: 0,
       finishedAt: "",
+      friendly: undefined,
       ...msg,
     };
   },
@@ -4420,6 +4473,9 @@ export const GamingPlacement = {
     }
     if (msg.finishedAt) {
       writer.writeString(5, msg.finishedAt);
+    }
+    if (msg.friendly != undefined) {
+      writer.writeBool(6, msg.friendly);
     }
     return writer;
   },
@@ -4452,6 +4508,10 @@ export const GamingPlacement = {
         }
         case 5: {
           msg.finishedAt = reader.readString();
+          break;
+        }
+        case 6: {
+          msg.friendly = reader.readBool();
           break;
         }
         default: {
@@ -13456,6 +13516,7 @@ export const GamingPlacementJSON = {
       place: 0,
       score: 0,
       finishedAt: "",
+      friendly: undefined,
       ...msg,
     };
   },
@@ -13481,6 +13542,9 @@ export const GamingPlacementJSON = {
     }
     if (msg.finishedAt) {
       json["finishedAt"] = msg.finishedAt;
+    }
+    if (msg.friendly != undefined) {
+      json["friendly"] = msg.friendly;
     }
     return json;
   },
@@ -13508,6 +13572,10 @@ export const GamingPlacementJSON = {
     const _finishedAt_ = json["finishedAt"] ?? json["finished_at"];
     if (_finishedAt_) {
       msg.finishedAt = _finishedAt_;
+    }
+    const _friendly_ = json["friendly"];
+    if (_friendly_) {
+      msg.friendly = _friendly_;
     }
     return msg;
   },

@@ -1222,6 +1222,7 @@ export class LiveMatch {
     if (!this.onRankedCompleted || !this.recorder) return;
     try {
       this.rankedPayload ??= {
+        ...(this.info.friendly ? { friendly: true } : {}),
         matchId: this.gameId,
         lobbyId: this.info.lobbyId,
         game: JSON.stringify(

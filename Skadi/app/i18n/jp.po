@@ -3646,3 +3646,47 @@ msgstr "東風戦を最後まで遊び、新しい知り合いより高い点数
 #: app/i18n/lobbyRules.ts:44:16
 msgid "Lobby rules"
 msgstr "ロビーのルール"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Friendly match"
+msgstr "友人対局"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Copy join link"
+msgstr "招待リンクをコピー"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Join link copied"
+msgstr "招待リンクをコピーしました"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Waiting for player"
+msgstr "参加者を待っています"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Starting match…"
+msgstr "対局を開始しています…"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Share the join link. The game starts when all four players are ready."
+msgstr "招待リンクを共有してください。4人全員の準備ができると対局が始まります。"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "This friendly room is full."
+msgstr "このルームは満員です。"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Leave your current room or matchmaking queue before joining a friendly match."
+msgstr "友人対局に参加する前に、現在のルームまたは待機列から退出してください。"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "This friendly room is no longer available."
+msgstr "このルームは利用できなくなりました。"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Unable to update the friendly room. Please try again."
+msgstr "ルームを更新できませんでした。もう一度お試しください。"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Unable to copy the join link."
+msgstr "招待リンクをコピーできませんでした。"

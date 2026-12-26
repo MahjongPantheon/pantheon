@@ -40,6 +40,7 @@ export const previewGroups = [
       ['guest', 'Common lobby · guest'],
       ['events', 'Event list'],
       ['lobby', 'Common lobby'],
+      ['friendly', 'Friendly match · four players'],
       ['lobby-search', 'Common lobby · matchmaking'],
       ['event-lobby', 'Event lobby'],
       ['tournament-seated', 'Tournament · seated / ready'],

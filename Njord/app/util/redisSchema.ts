@@ -22,6 +22,7 @@ export const aiGameInfo = (gameId: string) => `njord:ai_game:${gameId}`;
 export const aiGameIngress = (gameId: string) => `njord:channel_ingress:ai_game:${gameId}`;
 export const aiGameEgress = (gameId: string) => `njord:channel_egress:ai_game:${gameId}`;
 export type LiveMatchInfo = {
+  friendly?: boolean;
   poolBots?: import('../players/botPool').PoolBot[];
   characterChallenge?: CharacterChallengeMatch;
   human?: number;
@@ -142,6 +143,7 @@ export type LobbyEventEgressChat = {
   title?: string;
 };
 export type LobbyEventEgressMatchReady = {
+  friendly?: boolean;
   poolBots?: import('../../../Common/botPool').PoolBotProfile[];
   characterChallenge?: CharacterChallengeMatch;
   type: 'egress_lobbyMatchReady';

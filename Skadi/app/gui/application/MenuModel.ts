@@ -55,6 +55,7 @@ export type MenuScreen =
   | 'home'
   | 'events'
   | 'lobby'
+  | 'friendly'
   | 'watch'
   | 'shop'
   | 'characters'
@@ -106,7 +107,58 @@ export class MenuModel {
   welcomeSaving = false;
   welcomeFailed = false;
   welcomeNicknamePending = false;
-  private welcomeDestination: 'home' | 'lobby' | 'watch' = 'home';
+  private welcomeDestination: 'home' | 'lobby' | 'watch' | 'friendly' = 'home';
+  friendlyTarget?: string;
+  friendlyLinkCopied = false;
+  private friendlyGame = false;
+  get friendlyError() {
+    switch (this.store.redux.getState().friendlyFailure) {
+      case 'full':
+        return i18n._t('This friendly room is full.');
+      case 'busy':
+        return i18n._t(
+          'Leave your current room or matchmaking queue before joining a friendly match.'
+        );
+      case 'missing':
+        return i18n._t('This friendly room is no longer available.');
+      case 'unavailable':
+        return i18n._t('Unable to update the friendly room. Please try again.');
+      case undefined:
+        return '';
+    }
+  }
+  get friendlyLink() {
+    const id = this.store.redux.getState().friendlyRoom?.id;
+    return id ? new URL('/?friendly=' + id, window.location.origin).href : '';
+  }
+  openFriendly(roomId?: string) {
+    if (!this.authenticated || this.store.redux.getState().currentMatchId || this.waitingForMatch)
+      return;
+    this.friendlyTarget = roomId;
+    this.friendlyLinkCopied = false;
+    this.screen = 'friendly';
+    this.stopWatch();
+    this.connectPlayer();
+    this.store.dispatch({ type: 'EGRESS_FRIENDLY_ROOM', payload: { roomId } });
+    this.changed();
+  }
+  readyFriendly() {
+    const state = this.store.redux.getState(),
+      room = state.friendlyRoom;
+    const own = room?.players.find((player) => player?.id === this.credentials.getPersonId());
+    if (
+      !own ||
+      !room ||
+      room.status !== 'waiting' ||
+      state.friendlyPending ||
+      !state.connection?.connected
+    )
+      return;
+    this.store.dispatch({
+      type: 'EGRESS_FRIENDLY_READY',
+      payload: { roomId: room.id, ready: !own.ready },
+    });
+  }
   private welcomeWatchLobby = 0;
   get welcomeText() {
     return welcomeMessage(this.welcomePage);
@@ -490,8 +542,8 @@ export class MenuModel {
         rows: [...this.profile.placements]
           .sort(
             (a, b) =>
-              b.number - a.number ||
               b.finishedAt.localeCompare(a.finishedAt) ||
+              b.number - a.number ||
               b.matchId.localeCompare(a.matchId)
           )
           .slice(0, 20)
@@ -828,6 +880,13 @@ export class MenuModel {
         this.matchmakingExitApproved = false;
       }
       this.wasWaiting = !!state.isWaitingForMatch;
+      if (this.screen === 'friendly' && state.currentMatchId) this.friendlyGame = true;
+      if (this.friendlyGame && !state.currentMatchId) {
+        this.friendlyGame = false;
+        this.screen = 'home';
+      }
+      if (state.friendlyRoom && this.screen === 'friendly')
+        this.friendlyTarget = state.friendlyRoom.id;
       this.changed();
     });
     window.addEventListener('focus', this.focus);
@@ -999,6 +1058,7 @@ export class MenuModel {
     this.screen = this.guest ? 'lobby' : 'welcome';
     if (this.guest) this.currentLobby = 0;
     const query = new URLSearchParams(window.location.search);
+    const friendly = query.get('friendly');
     const watch = query.get('watch');
     if (watch && spectatorMatchPattern.test(watch)) {
       const destination = Number(query.get('lobby') ?? 0);
@@ -1019,6 +1079,12 @@ export class MenuModel {
     }
     const watchList = query.has('watchList') && Number.isSafeInteger(lobby) && lobby >= 0;
     if (!watchList) this.connectPlayer();
+    if (friendly) {
+      this.friendlyTarget = friendly;
+      this.welcomeDestination = 'friendly';
+      if (this.guest) this.screen = 'friendly';
+      this.store.dispatch({ type: 'EGRESS_FRIENDLY_ROOM', payload: { roomId: friendly } });
+    }
     if (!zenMode()) {
       this.restoreTicketRequest(personId);
       this.restoreMagicToolRequest(personId);
@@ -1043,7 +1109,7 @@ export class MenuModel {
       this.welcomeDestination = 'watch';
       this.welcomeWatchLobby = lobby;
       if (this.screen !== 'welcome') this.openWatch(lobby);
-    } else if (this.guest && this.screen !== 'welcome') this.pollLobbyGames();
+    } else if (this.guest && this.screen === 'lobby') this.pollLobbyGames();
   }
 
   private connectPlayer() {
@@ -1417,7 +1483,13 @@ export class MenuModel {
         ? navigation.profileReturnScreen
         : 'home',
     };
-    if (this.guest && !['home', 'lobby', 'watch'].includes(navigation.screen)) return;
+    if (this.guest && !['home', 'lobby', 'watch', 'friendly'].includes(navigation.screen)) return;
+    if (this.screen === 'friendly' && navigation.screen !== 'friendly')
+      this.store.dispatch({ type: 'EGRESS_FRIENDLY_LEAVE' });
+    if (navigation.screen === 'friendly' && this.screen !== 'friendly') {
+      this.openFriendly(this.friendlyTarget);
+      return;
+    }
     if (navigation.screen === 'events' && !this.hasEventLobbies)
       navigation = { ...navigation, screen: 'home', lobby: 0 };
     if (
@@ -1485,6 +1557,12 @@ export class MenuModel {
   }
 
   back() {
+    if (this.screen === 'friendly') {
+      this.store.dispatch({ type: 'EGRESS_FRIENDLY_LEAVE' });
+      this.screen = 'home';
+      this.changed();
+      return;
+    }
     if (this.screen === 'welcome') return;
     if (this.matchmakingLeaveConfirmation) {
       this.resolveMatchmakingExit(false);

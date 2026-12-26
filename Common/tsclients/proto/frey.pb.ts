@@ -202,6 +202,10 @@ export interface RecordOnlineSessionPayload {
    * Authoritative completed ReplayGame, supplied by Njord for new gaming statistics.
    */
   game?: string | null | undefined;
+  /**
+   * Friendly matches are recorded in history without rating, statistics or wallet rewards.
+   */
+  friendly?: boolean | null | undefined;
 }
 
 export interface GamingAccountsClaimPayload {
@@ -5686,6 +5690,7 @@ export const RecordOnlineSessionPayload = {
       lobbyId: 0,
       players: [],
       game: undefined,
+      friendly: undefined,
       ...msg,
     };
   },
@@ -5712,6 +5717,9 @@ export const RecordOnlineSessionPayload = {
     }
     if (msg.game != undefined) {
       writer.writeString(4, msg.game);
+    }
+    if (msg.friendly != undefined) {
+      writer.writeBool(5, msg.friendly);
     }
     return writer;
   },
@@ -5742,6 +5750,10 @@ export const RecordOnlineSessionPayload = {
         }
         case 4: {
           msg.game = reader.readString();
+          break;
+        }
+        case 5: {
+          msg.friendly = reader.readBool();
           break;
         }
         default: {
@@ -13631,6 +13643,7 @@ export const RecordOnlineSessionPayloadJSON = {
       lobbyId: 0,
       players: [],
       game: undefined,
+      friendly: undefined,
       ...msg,
     };
   },
@@ -13653,6 +13666,9 @@ export const RecordOnlineSessionPayloadJSON = {
     }
     if (msg.game != undefined) {
       json["game"] = msg.game;
+    }
+    if (msg.friendly != undefined) {
+      json["friendly"] = msg.friendly;
     }
     return json;
   },
@@ -13683,6 +13699,10 @@ export const RecordOnlineSessionPayloadJSON = {
     const _game_ = json["game"];
     if (_game_) {
       msg.game = _game_;
+    }
+    const _friendly_ = json["friendly"];
+    if (_friendly_) {
+      msg.friendly = _friendly_;
     }
     return msg;
   },

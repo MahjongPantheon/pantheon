@@ -255,8 +255,8 @@ test('common lobby actions are centered without a panel and event actions stay b
   test.setTimeout(120000);
   const observed = errorsAndConnections(page);
   for (const [screen, names] of [
-    ['lobby', ['join-match', 'practice']],
-    ['guest', ['join-match', 'practice']],
+    ['lobby', ['join-match', 'practice', 'friendly-match']],
+    ['guest', ['join-match', 'practice', 'friendly-match']],
     ['event-lobby', ['lobby-rules', 'watch-games', 'join-match']],
     ['tournament-seated', ['lobby-rules', 'watch-games']],
   ] as const) {
@@ -332,7 +332,7 @@ test('common lobby actions are centered without a panel and event actions stay b
         expect(action.bounds.height).toBeCloseTo(72 * scale, 0);
         if (common) {
           expect(action.bounds.x - canvas.x).toBeCloseTo(120 * scale, 0);
-          expect(action.bounds.y - canvas.y).toBeCloseTo((288 + index * 120) * scale, 0);
+          expect(action.bounds.y - canvas.y).toBeCloseTo((240 + index * 104) * scale, 0);
           const label = current.find((control) => control.name === name + '-label')!;
           expect(label.text).toBe(action.label);
           expect(label.visible).toBe(true);
@@ -345,7 +345,7 @@ test('common lobby actions are centered without a panel and event actions stay b
         if (index) {
           const previous = current.find((control) => control.name === names[index - 1])!;
           expect(action.bounds.y - previous.bounds.y - previous.bounds.height).toBeCloseTo(
-            (common ? 48 : 16) * scale,
+            (common ? 32 : 16) * scale,
             0
           );
         } else if (!common && screen !== 'tournament-seated')

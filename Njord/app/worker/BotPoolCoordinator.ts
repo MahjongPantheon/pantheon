@@ -17,6 +17,7 @@
 
 import { v4 } from 'uuid';
 import type { IRedisClient } from '../util/RedisClient';
+import { friendlyPlayer } from '../friendly/FriendlyRooms';
 import {
   lobbyEventsEgress,
   matchmakingData,
@@ -66,7 +67,12 @@ export class BotPoolCoordinator {
       const humans: number[] = [];
       for (const id of queue) {
         const lobby = await this.redis.hGet<number | undefined>(playerInLobby(), String(id));
-        if (lobby === 0 && !(await this.redis.get(playerInGame(id), ''))) humans.push(id);
+        if (
+          lobby === 0 &&
+          !(await this.redis.get(playerInGame(id), '')) &&
+          !(await this.redis.get(friendlyPlayer(id), null))
+        )
+          humans.push(id);
         else await this.removed(id);
       }
       if (humans.length !== queue.length) await this.redis.set(matchmakingData(0), humans);
@@ -80,6 +86,7 @@ export class BotPoolCoordinator {
         if (humans.includes(id)) continue;
         if (
           (await this.redis.hGet<number | undefined>(playerInLobby(), String(id))) === 0 &&
+          !(await this.redis.get(friendlyPlayer(id), null)) &&
           !(await this.redis.get(playerInGame(id), ''))
         )
           return;
@@ -106,8 +113,15 @@ export class BotPoolCoordinator {
           acquired.push(bot);
           await this.redis.expire(poolBotLease(bot.id), poolLeaseSeconds);
         }
+        const reservations = humans.flatMap((human) => [
+          { key: playerInGame(human), before: null, after: id },
+          { key: friendlyPlayer(human), before: null, after: null },
+        ]);
+        if (!(await this.redis.compareAndSet(reservations))) {
+          for (const owned of acquired) await this.redis.remove(poolBotLease(owned.id));
+          return;
+        }
         claim = { id, humans, bots };
-        for (const human of humans) await this.redis.set(playerInGame(human), id);
         await this.redis.set(matchmakingData(0), []);
       } catch (error) {
         for (const owned of acquired) await this.redis.remove(poolBotLease(owned.id));

@@ -114,6 +114,38 @@ export function basicReducer(state: IClientState, action: AppActionTypes): IClie
         lobbyMutePending: action.payload.connected ? state.lobbyMutePending : undefined,
         stickers: action.payload.resynchronizing ? undefined : state.stickers,
       };
+    case 'EGRESS_FRIENDLY_ROOM':
+      return {
+        ...state,
+        friendlyPending: true,
+        friendlyFailure: undefined,
+        friendlyRoom:
+          action.payload.roomId === state.friendlyRoom?.id ? state.friendlyRoom : undefined,
+      };
+    case 'EGRESS_FRIENDLY_READY':
+      return { ...state, friendlyPending: true, friendlyFailure: undefined };
+    case 'INGRESS_FRIENDLY_ROOM':
+      if (
+        state.friendlyRoom?.id === action.payload.id &&
+        state.friendlyRoom.revision > action.payload.revision
+      )
+        return state;
+      return {
+        ...state,
+        friendlyRoom: action.payload,
+        friendlyPending: false,
+        friendlyFailure: undefined,
+      };
+    case 'INGRESS_FRIENDLY_FAILED':
+      return { ...state, friendlyPending: false, friendlyFailure: action.payload.reason };
+    case 'INGRESS_FRIENDLY_LEFT':
+    case 'EGRESS_FRIENDLY_LEAVE':
+      return {
+        ...state,
+        friendlyRoom: undefined,
+        friendlyPending: false,
+        friendlyFailure: action.type === 'INGRESS_FRIENDLY_LEFT' ? 'missing' : undefined,
+      };
     case 'EGRESS_TOURNAMENT_READY':
     case 'EGRESS_TOURNAMENT_UNREADY':
       return {
@@ -491,6 +523,9 @@ export function basicReducer(state: IClientState, action: AppActionTypes): IClie
       if (state.currentMatchId === action.payload.matchId) return state;
       return {
         ...state,
+        friendlyRoom: undefined,
+        friendlyPending: false,
+        friendlyFailure: undefined,
         tournamentReadyPending: false,
         tournamentReadyRequested: undefined,
         characterChallenge: action.payload.characterChallenge,

@@ -15,14 +15,15 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { RecordGamingSession } from 'tsclients/proto/mimir.pb';
+import { RecordGamingSession, RecordFriendlySession } from 'tsclients/proto/mimir.pb';
 import type { RecordOnlineSessionPayload } from 'tsclients/proto/frey.pb';
 import type { ClientConfiguration } from 'twirpscript';
 import type { IRedisClient } from '../../util/RedisClient';
 
 export const pendingGamingSessions = 'njord:completed_gaming_sessions';
+export const pendingFriendlySessions = 'njord:completed_friendly_sessions';
 
-/** Retain completed common games until Mimir and Frey's wallet have both acknowledged them. */
+/** Retain history and ranked awards until acknowledged; old workers cannot consume friendly jobs. */
 export class GamingSessions {
   private readonly configuration: ClientConfiguration;
   private running?: Promise<void>;
@@ -45,20 +46,26 @@ export class GamingSessions {
     };
   }
   async record(payload: RecordOnlineSessionPayload) {
-    await this.redis?.hSet(pendingGamingSessions, payload.matchId, payload);
-    const result = await RecordGamingSession(payload, this.configuration);
-    await this.redis?.hDel(pendingGamingSessions, payload.matchId);
+    const pending = payload.friendly ? pendingFriendlySessions : pendingGamingSessions;
+    await this.redis?.hSet(pending, payload.matchId, payload);
+    const result = await (payload.friendly ? RecordFriendlySession : RecordGamingSession)(
+      payload,
+      this.configuration
+    );
+    await this.redis?.hDel(pending, payload.matchId);
     return result.changes;
   }
   flush(): Promise<void> {
     this.running ??= (async () => {
-      const pending =
-        (await this.redis?.hGetAll<RecordOnlineSessionPayload>(pendingGamingSessions)) ?? {};
-      for (const payload of Object.values(pending)) {
-        try {
-          await this.record(payload);
-        } catch (error) {
-          console.error('Gaming session recording will be retried', payload.matchId, error);
+      for (const key of [pendingGamingSessions, pendingFriendlySessions]) {
+        const pending = (await this.redis?.hGetAll<RecordOnlineSessionPayload>(key)) ?? {};
+        for (const saved of Object.values(pending)) {
+          const payload = key === pendingFriendlySessions ? { ...saved, friendly: true } : saved;
+          try {
+            await this.record(payload);
+          } catch (error) {
+            console.error('Gaming session recording will be retried', payload.matchId, error);
+          }
         }
       }
     })().finally(() => {

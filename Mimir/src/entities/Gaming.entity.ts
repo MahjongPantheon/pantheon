@@ -49,6 +49,7 @@ export class GamingSessionEntity {
   ],
 })
 export class GamingSessionPlayerEntity {
+  @Property({ default: false }) friendly = false;
   @ManyToOne(() => GamingSessionEntity, {
     primary: true,
     mapToPk: true,

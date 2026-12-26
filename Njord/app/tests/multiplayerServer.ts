@@ -36,6 +36,7 @@ import { SpectatorFeed } from '../services/spectator/SpectatorFeed';
 import { loadBotPool } from '../players/botPool';
 import { RustBotWorker } from '../players/RustBotWorker';
 import { publicPoolBot } from '../../../Common/botPool';
+import { QuickAuthorize } from 'tsclients/proto/frey.pb';
 
 async function main() {
   console.log('NJORD_MULTIPLAYER_PID', process.pid);
@@ -127,6 +128,10 @@ async function main() {
         res.end(JSON.stringify(await completeEventSession(redis, data.eventId, data.players)));
       } else if (req.url === '/completeRanked') {
         res.end(JSON.stringify(await completeEventSession(redis, 0, data.players, true)));
+      } else if (req.url === '/completeFriendly') {
+        res.end(
+          JSON.stringify(await completeEventSession(redis, 0, data.players, false, undefined, true))
+        );
       } else if (req.url === '/completePoolRanked') {
         if (!Number.isInteger(data.player) || data.player <= 0)
           throw new Error('Registered fixture player required');
@@ -176,7 +181,19 @@ async function main() {
   });
   const io = new Server(http, { parser, cors: { origin: '*' } });
   attachConnections(io, redis, {
-    authorize: async (id, token) => Number.isInteger(id) && id > 0 && token === `test-player-${id}`,
+    authorize: async (id, token) =>
+      Number.isInteger(id) &&
+      id > 0 &&
+      (token === `test-player-${id}` ||
+        (
+          await QuickAuthorize(
+            { personId: id, authToken: token },
+            {
+              prefix: '/v2',
+              baseURL: process.env.FREY_URL_INTERNAL ?? 'http://frey.pantheon.internal',
+            }
+          )
+        ).authSuccess),
   });
   await new Promise<void>((resolve) => {
     http.listen(0, '0.0.0.0', resolve);

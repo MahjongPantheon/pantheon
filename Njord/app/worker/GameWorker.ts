@@ -76,6 +76,13 @@ import { BotPoolCoordinator } from './BotPoolCoordinator';
 import type { BotPoolConfig, PoolBot } from '../players/botPool';
 import { publicPoolBot } from '../../../Common/botPool';
 import { isLobbyChatMuted } from '../util/lobbyChat';
+import {
+  FriendlyRooms,
+  friendlyPlayer,
+  friendlyLaunchLease,
+  friendlyLaunchQueue,
+  friendlyLaunchRequests,
+} from '../friendly/FriendlyRooms';
 
 const WAIT_TIMEOUT_MS = 1000;
 
@@ -509,11 +516,12 @@ export class GameWorker implements IGameWorker {
     lobbyId: number,
     players: number[],
     tournament?: PantheonTournamentTable,
-    poolMatch?: { id: string; bots: PoolBot[] }
+    poolMatch?: { id: string; bots: PoolBot[] },
+    friendly?: { id: string }
   ) {
-    const newGameId = tournament?.matchId ?? poolMatch?.id ?? v4();
+    const newGameId = friendly?.id ?? tournament?.matchId ?? poolMatch?.id ?? v4();
     if (
-      tournament &&
+      (tournament || friendly) &&
       (await this._redisClient.get<LiveMatchInfo | null>(liveGameInfo(newGameId), null))
     )
       return newGameId;
@@ -525,6 +533,7 @@ export class GameWorker implements IGameWorker {
     const info: LiveMatchInfo = {
       lobbyId,
       players,
+      ...(friendly ? { friendly: true } : {}),
       ...(poolMatch
         ? {
             poolBots: structuredClone(poolMatch.bots),
@@ -575,6 +584,19 @@ export class GameWorker implements IGameWorker {
         )
       );
     }
+    const reservations = [];
+    // A worker whose launch lease expired while preparing profiles cannot overwrite its successor.
+    if (friendly) reservations.push({ key: liveGameInfo(newGameId), before: null, after: info });
+    for (const playerId of players) {
+      const membership = await this._redisClient.get<string | null>(friendlyPlayer(playerId), null);
+      if (!friendly && membership) throw new Error('Player is in a friendly room');
+      reservations.push({ key: friendlyPlayer(playerId), before: membership, after: membership });
+      const current = await this._redisClient.get<string | null>(playerInGame(playerId), null);
+      if (current && current !== newGameId) throw new Error('Player already has a game');
+      reservations.push({ key: playerInGame(playerId), before: current, after: newGameId });
+    }
+    if (!(await this._redisClient.compareAndSet(reservations)))
+      throw new Error('Player reservation changed');
     try {
       await this._redisClient.set(liveGameInfo(newGameId), info);
       await this._storeGameData(newGameId, match.engine.state, 5);
@@ -642,6 +664,18 @@ export class GameWorker implements IGameWorker {
       }
       if (!acquired) throw new Error('Matchmaking queue lock timed out');
       let queue = await this._redisClient.get<number[]>(matchmakingData(lobbyId), []);
+      const available = [];
+      for (const id of queue) {
+        if (
+          !(await this._redisClient.get(friendlyPlayer(id), null)) &&
+          !(await this._redisClient.get(playerInGame(id), null))
+        )
+          available.push(id);
+        else if (lobbyId === 0) await this.botPool?.removed(id);
+      }
+      if (available.length !== queue.length)
+        await this._redisClient.set(matchmakingData(lobbyId), available);
+      queue = available;
       if (action === 'remove') {
         queue = queue.filter((id) => id !== playerId);
         await this._redisClient.set(matchmakingData(lobbyId), queue);
@@ -649,6 +683,14 @@ export class GameWorker implements IGameWorker {
         return;
       }
       if (queue.includes(playerId)) return;
+      if (await this._redisClient.get(friendlyPlayer(playerId), null)) {
+        if (lobbyId === 0) await this.botPool?.removed(playerId);
+        await this._redisClient.publish(lobbyEventsEgress(), {
+          type: 'egress_matchmakingFailed',
+          playerId,
+        });
+        return;
+      }
       if (await this._redisClient.get(playerInGame(playerId), '')) {
         if (lobbyId === 0) await this.botPool?.removed(playerId);
         return;
@@ -729,11 +771,52 @@ export class GameWorker implements IGameWorker {
           // no elements in list, suppress error and continue
         });
     });
+    const stopFriendly = await this._redisClient.subscribe(friendlyLaunchRequests, () => {
+      void this._redisClient
+        .rPop<string>(friendlyLaunchQueue)
+        .then((id) => this.startFriendlyRoom(id))
+        .catch((error: unknown) => console.error('Friendly session launch will be retried', error));
+    });
     const stopPool = this.botPool?.start();
     return async () => {
       await stopPool?.();
+      await stopFriendly();
       await unsubscribe();
     };
+  }
+
+  public async startFriendlyRoom(roomId: string) {
+    const rooms = new FriendlyRooms(this._redisClient);
+    const room = await rooms.get(roomId);
+    if (!room || room.status !== 'starting' || !room.matchId) return;
+    const lease = friendlyLaunchLease(room.matchId),
+      token = v4();
+    if (
+      !(await this._redisClient.compareAndSet([
+        { key: lease, before: null, after: token, ttl: 30 },
+      ]))
+    )
+      return;
+    try {
+      const players = this._assignStartingSeats(room.players.map((player) => player!.id));
+      await this._startNewGame(0, players, undefined, undefined, { id: room.matchId });
+      const info = await this._redisClient.get<LiveMatchInfo>(liveGameInfo(room.matchId));
+      await rooms.finishStarting(roomId, room.matchId, true);
+      await this._redisClient.publish<LobbyEventEgressMatchReady>(lobbyEventsEgress(), {
+        type: 'egress_lobbyMatchReady',
+        lobbyId: 0,
+        gameId: room.matchId,
+        players: info.players,
+        friendly: true,
+      });
+      this._onNewGameStarted?.(room.matchId);
+    } catch (error) {
+      if (!(await this._redisClient.get(liveGameInfo(room.matchId), null)))
+        await rooms.finishStarting(roomId, room.matchId, false);
+      throw error;
+    } finally {
+      await this._redisClient.compareAndSet([{ key: lease, before: token, after: null }]);
+    }
   }
 
   //</editor-fold>

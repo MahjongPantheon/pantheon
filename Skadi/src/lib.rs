@@ -24,6 +24,7 @@ mod crossfade;
 mod cut_in_blur;
 mod declarations;
 mod effects;
+mod friendly;
 mod greeting;
 mod hand_selection;
 mod hand_sort;

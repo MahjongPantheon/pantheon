@@ -157,25 +157,41 @@ export class GamingModel extends Model {
       { playerId: id },
       { orderBy: { finishedAt: 'DESC', matchId: 'DESC' }, limit: 100 }
     );
-    const wins = recent.flatMap((row) => row.wins);
+    const ranked = await this.repo.em.find(
+      GamingSessionPlayerEntity,
+      { playerId: id, friendly: false },
+      { orderBy: { finishedAt: 'DESC', matchId: 'DESC' }, limit: 100 }
+    );
+    const wins = ranked.flatMap((row) => row.wins);
     const best = [...wins].sort((a, b) => b.value - a.value || b.han - a.han || b.fu - a.fu)[0];
     const unlocked = await this.repo.em.find(GamingAchievementEntity, { playerId: id });
     const bounds = ratingBounds(rating.rank);
+    const timeline = [
+      ...ranked
+        .slice(0, 50)
+        .map((row, index) => ({ row, number: player.counters.matches - index })),
+      ...recent
+        .filter((row) => row.friendly)
+        .slice(0, 50)
+        .map((row) => ({ row, number: 0 })),
+    ].sort(
+      (a, b) =>
+        a.row.finishedAt.getTime() - b.row.finishedAt.getTime() ||
+        a.row.matchId.localeCompare(b.row.matchId)
+    );
     return {
       rating,
       rankMin: bounds.min,
       rankMax: bounds.max,
       matches: player.counters.matches,
-      placements: recent
-        .slice(0, 50)
-        .reverse()
-        .map((row, index, rows) => ({
-          matchId: row.matchId,
-          number: player.counters.matches - rows.length + index + 1,
-          place: row.place,
-          score: row.score,
-          finishedAt: row.finishedAt.toISOString(),
-        })),
+      placements: timeline.map(({ row, number }) => ({
+        matchId: row.matchId,
+        number,
+        place: row.place,
+        score: row.score,
+        finishedAt: row.finishedAt.toISOString(),
+        ...(row.friendly ? { friendly: true } : {}),
+      })),
       bestHand: best ? JSON.stringify(best) : undefined,
       riichiWins: wins.filter((win) => win.style === 'riichi').length,
       openWins: wins.filter((win) => win.style === 'open').length,
@@ -216,6 +232,7 @@ export class GamingModel extends Model {
       )
     )
       invalid('Provide a completed common-lobby session with four valid participants');
+    if (payload.friendly) return this.recordFriendly(payload);
     const legacyFingerprint = onlineSessionFingerprint(payload);
     const fingerprint = createHash('sha256')
       .update(legacyFingerprint + (payload.game ?? ''))
@@ -374,5 +391,80 @@ export class GamingModel extends Model {
         return { ...change, coinsBefore: award?.coinsBefore, coinsAfter: award?.coinsAfter };
       }),
     };
+  }
+
+  private async recordFriendly(payload: RecordOnlineSessionPayload) {
+    if (payload.players.some((player) => player.bot))
+      invalid('Friendly matches require human players');
+    let game: ReplayGame;
+    try {
+      game = JSON.parse(payload.game ?? '') as ReplayGame;
+    } catch {
+      return invalid('Completed game facts required');
+    }
+    if (
+      !game ||
+      game.version !== 1 ||
+      game.id !== payload.matchId ||
+      !game.rounds?.length ||
+      !game.finishedAt ||
+      !Number.isFinite(Date.parse(game.finishedAt)) ||
+      game.players?.length !== 4 ||
+      payload.players.some(
+        (player, seat) =>
+          game.players[seat].id !== player.personId || game.scores[seat] !== player.finalScore
+      ) ||
+      game.rounds.some((round) => !round.result)
+    )
+      invalid('Completed game facts do not match the result');
+    const fingerprint = createHash('sha256')
+      .update('friendly:' + onlineSessionFingerprint(payload) + payload.game)
+      .digest('hex');
+    await this.ensurePlayers(
+      payload.players.filter((player) => player.personId > 0).map((player) => player.personId)
+    );
+    return this.repo.em.transactional(
+      async () => {
+        await this.lock('match:' + payload.matchId);
+        const saved = await this.repo.em.findOne(
+          GamingSessionEntity,
+          { matchId: payload.matchId },
+          { refresh: true }
+        );
+        if (saved) {
+          if (saved.fingerprint !== fingerprint)
+            invalid('Session ID already has a different result');
+          return { changes: saved.changes };
+        }
+        const session = new GamingSessionEntity();
+        Object.assign(session, {
+          matchId: payload.matchId,
+          fingerprint,
+          finishedAt: new Date(game.finishedAt!),
+          changes: [],
+        });
+        this.repo.em.persist(session);
+        const standings = payload.players
+          .map((player, seat) => ({ ...player, seat }))
+          .sort((a, b) => b.finalScore - a.finalScore || a.seat - b.seat);
+        for (const [index, player] of standings.entries()) {
+          if (player.personId <= 0) continue;
+          const history = new GamingSessionPlayerEntity();
+          Object.assign(history, {
+            matchId: session.matchId,
+            playerId: player.personId,
+            place: index + 1,
+            score: player.finalScore,
+            finishedAt: session.finishedAt,
+            wins: [],
+            friendly: true,
+          });
+          this.repo.em.persist(history);
+        }
+        await this.repo.em.flush();
+        return { changes: [] };
+      },
+      { propagation: TransactionPropagation.REQUIRED }
+    );
   }
 }

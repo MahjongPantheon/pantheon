@@ -257,6 +257,8 @@ message RecordOnlineSessionPayload {
   repeated OnlineSessionPlayer players = 3;
   // Authoritative completed ReplayGame, supplied by Njord for new gaming statistics.
   optional string game = 4;
+  // Friendly matches are recorded in history without rating, statistics or wallet rewards.
+  optional bool friendly = 5;
 }
 
 message GamingAccountsClaimPayload {

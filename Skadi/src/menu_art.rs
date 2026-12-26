@@ -56,6 +56,7 @@ pub struct MenuArt {
   reduced: bool,
   mirrored: bool,
   challenge_key: String,
+  friendly: Vec<(usize, String)>,
 }
 impl MenuArt {
   pub fn new(gl: &Gl) -> Self {
@@ -77,6 +78,7 @@ impl MenuArt {
       reduced: false,
       mirrored: false,
       challenge_key: String::new(),
+      friendly: vec![],
     }
   }
   fn upload_pixels(&self, pixels: &crate::assets::Pixels) -> Result<WebGlTexture, JsValue> {
@@ -152,6 +154,7 @@ impl MenuArt {
         }
       }
     }
+    self.prepare_friendly(a, s, width);
     let wanted = Self::desired(s).unwrap_or_default();
     let mirrored = s["screen"] == "draw-result" && s["draw"]["challenge"].is_object();
     let challenge_key = if mirrored {
@@ -240,6 +243,69 @@ impl MenuArt {
       t * t * (3. - 2. * t)
     }
   }
+  fn prepare_friendly(&mut self, a: &mut Assets, s: &V, width: u32) {
+    self.friendly.clear();
+    if s["screen"] != "friendly" || s["zen"].yes() {
+      return;
+    }
+    self.sequence += 1;
+    for (slot, player) in s["friendlyRoom"]["players"]
+      .list()
+      .iter()
+      .take(4)
+      .enumerate()
+    {
+      if !player.is_object() {
+        continue;
+      }
+      let id = player["characterId"]
+        .as_str()
+        .filter(|id| !id.is_empty())
+        .unwrap_or("female1");
+      let key = format!("friendly:{id}:{width}");
+      if !self.cache.contains_key(&key) {
+        if let Some(img) = a.image(&format!("characters/{id}.avif")).cloned() {
+          let frame = a.data["frames"][id].clone();
+          let head = frame["headSize"].as_f64().unwrap_or(1.).max(1.);
+          let scale = 182.4 / head;
+          let density = width as f64 / 1280.;
+          let pixels = a.pixels(&format!("friendly-portrait-{slot}"), &img, json!({
+            "width": (300.*density).ceil() as u32,
+            "height": (crate::friendly::ART_HEIGHT*density).ceil() as u32,
+            "scale": density,
+            "rect": [150.-scale*frame["headCenter"].n() as f64, 16.-scale*frame["headTop"].n() as f64, img.natural_width() as f64*scale, img.natural_height() as f64*scale],
+          }));
+          if let Some(texture) = pixels.and_then(|pixels| self.upload_pixels(&pixels).ok()) {
+            let uploads = self.uploads.entry(format!("friendly:{id}")).or_default();
+            *uploads += 1;
+            self.cache.insert(key.clone(), Art { texture, quad:[0.,0.,300.,crate::friendly::ART_HEIGHT as f32],
+              bounds:[0.,0.,300.,crate::friendly::ART_HEIGHT as f32], source:img.src(), natural:[img.natural_width(),img.natural_height()],
+              metadata:json!({"characterId":id,"headSize":head,"faceHeight":182.4,"artworkUploads":*uploads}), uploads:*uploads, used:self.sequence });
+          }
+        }
+      }
+      if let Some(art) = self.cache.get_mut(&key) {
+        art.used = self.sequence;
+        self.friendly.push((slot, key));
+      }
+    }
+    while self.cache.len() > 7 {
+      let stale = self
+        .cache
+        .iter()
+        .filter(|(key, _)| {
+          **key != self.current
+            && **key != self.outgoing
+            && !self.friendly.iter().any(|(_, active)| active == *key)
+        })
+        .min_by_key(|(_, art)| art.used)
+        .map(|(key, _)| key.clone());
+      let Some(stale) = stale else { break };
+      if let Some(art) = self.cache.remove(&stale) {
+        self.gl.delete_texture(Some(&art.texture));
+      }
+    }
+  }
   fn pending(&self) -> bool {
     self.visible && !self.failed && !self.current.starts_with(&format!("{}:", self.wanted))
   }
@@ -307,6 +373,22 @@ impl MenuArt {
         }
       }
     }
+    for (slot, key) in &self.friendly {
+      if let Some(art) = self.cache.get(key) {
+        let rect = crate::friendly::column(*slot);
+        quads.push(Quad {
+          texture: art.texture.clone(),
+          rect: [
+            rect[0] as f32,
+            rect[1] as f32,
+            300.,
+            crate::friendly::ART_HEIGHT as f32,
+          ],
+          layer: 0,
+          alpha: 1.,
+        });
+      }
+    }
     quads
   }
   pub fn inspect(&self, now: f64) -> Vec<V> {
@@ -334,6 +416,13 @@ impl MenuArt {
         nodes.push(json!({"name":"menu-portrait","role":"img","label":"","text":"","rect":rect,"source":art.source,"naturalWidth":art.natural[0],"naturalHeight":art.natural[1],"metadata":metadata,"enabled":true,"alpha":alpha}));
       }
       nodes.push(json!({"name":"portrait-loading","role":"progressbar","label":"","text":"","rect":self.spinner_rect(),"enabled":true,"alpha":if self.pending()&&now-self.requested>=1000.{1}else{0}}));
+    }
+    for (slot, key) in &self.friendly {
+      if let Some(art) = self.cache.get(key) {
+        let rect = crate::friendly::column(*slot);
+        nodes.push(json!({"name":format!("friendly-portrait-{slot}"),"role":"img","label":"","text":"",
+          "rect":[rect[0],rect[1],300.,crate::friendly::ART_HEIGHT],"source":art.source,"naturalWidth":art.natural[0],"naturalHeight":art.natural[1],"metadata":art.metadata,"enabled":true,"alpha":1.}));
+      }
     }
     nodes
   }

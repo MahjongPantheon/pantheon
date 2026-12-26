@@ -323,6 +323,43 @@ export function menuPreview(screen: PreviewScreen, portrait: string) {
     model.open('lobby');
   };
   model.openWatch = () => model.open('watch');
+  const friendly = () => ({
+    id: '00000000-0000-4000-8000-000000000001',
+    revision: 1,
+    status: 'waiting' as const,
+    players: ['female1', 'female2', 'male1', 'female5_bond'].map((characterId, slot) => ({
+      id: slot === 0 ? personId : 1000 + slot,
+      name: slot === 0 ? model.nickname : `Player ${slot + 1}`,
+      characterId,
+      bondUnlocked: characterId.endsWith('_bond'),
+      ready: slot === 1 || slot === 3,
+      onlineRating: {
+        personId: slot === 0 ? personId : 1000 + slot,
+        rank: 'NOVICE' as const,
+        rating: 0,
+      },
+    })),
+  });
+  model.openFriendly = () => {
+    model.screen = 'friendly';
+    store.dispatch({ type: 'INGRESS_FRIENDLY_ROOM', payload: friendly() });
+    store.dispatch({ type: 'SET_CONNECTION_STATUS', payload: { connected: true } });
+    model.changed();
+  };
+  model.readyFriendly = () => {
+    const room = store.redux.getState().friendlyRoom;
+    if (room)
+      store.dispatch({
+        type: 'INGRESS_FRIENDLY_ROOM',
+        payload: {
+          ...room,
+          revision: room.revision + 1,
+          players: room.players.map((player) =>
+            player?.id === personId ? { ...player, ready: !player.ready } : player
+          ),
+        },
+      });
+  };
   model.readyTournament = () => {
     const current = store.redux.getState().tournamentLobby;
     if (!current || !['seated', 'waiting'].includes(current.phase)) return;
@@ -496,6 +533,7 @@ export function menuPreview(screen: PreviewScreen, portrait: string) {
     };
   }
   const menuScreens: Partial<Record<PreviewScreen, MenuScreen>> = {
+    friendly: 'friendly',
     welcome: 'welcome',
     'welcome-haruka': 'welcome',
     'welcome-team': 'welcome',
@@ -533,6 +571,7 @@ export function menuPreview(screen: PreviewScreen, portrait: string) {
     'profile-error': 'profile',
   };
   model.screen = menuScreens[screen] ?? 'home';
+  if (screen === 'friendly') model.openFriendly();
   if (model.screen === 'welcome') {
     model.welcomePage = screen === 'welcome-team' ? 2 : screen === 'welcome-haruka' ? 1 : 0;
   }

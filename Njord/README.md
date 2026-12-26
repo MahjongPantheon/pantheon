@@ -48,12 +48,33 @@ and random token; subsequent connections reuse them. Redis stores only a token
 hash and renews the session's 30-day expiry on authentication. `probe: true`
 verifies credentials without joining an active game. Normal connections resume
 through the existing player-to-game mapping. Guests can enter only the common
-lobby, use Haruka Saeki, and have the literal handle `NoName`.
+lobby or friendly rooms, use Haruka Saeki, and have the literal handle `NoName`.
 
 Mixed games retain normal registered-player settlement, with guest seats included
 when calculating places. Guest seats never receive persistent ratings, coins or
 achievements. All-guest games skip account settlement. Replays and spectators
 receive guest profiles locally without requesting nonexistent Frey people.
+
+### Friendly matches
+
+Any authenticated player or temporary guest can create a room and share its
+`/?friendly=<room UUID>` Skadi link. Rooms have four human seats, no entry cost,
+and the common-lobby rules. Multiple tabs share one seat and Ready flag. Each
+player can toggle Ready; the fourth ready player reserves one session atomically,
+then the worker shuffles the starting winds and uses the normal live-game owner.
+Room mutations and player reservations use Redis compare-and-set transactions.
+Socket-owned heartbeats retain background tabs; disconnects free the last tab's
+seat, and stale connections from crashed workers expire after 30 seconds.
+Empty rooms disappear; inactive room records expire after one day.
+
+Completed friendly sessions retain their replay and appear in registered players'
+history, without RP, coins, ranked statistics or achievement rewards. The durable
+friendly outbox calls Mimir's dedicated `RecordFriendlySession` endpoint, so an
+older provider cannot interpret the result as ranked. Guests retain their existing
+temporary-identity behavior. Apply Mimir's `Migration20261226000000` before deploying.
+
+Run `bash Skadi/tests/friendly-matches.sh` for the isolated real-Redis room and
+unrewarded-history flow, including full-room rejection and reconnection.
 
 ### Event lobby chat moderation
 

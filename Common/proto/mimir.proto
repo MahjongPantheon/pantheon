@@ -40,6 +40,8 @@ service Mimir {
   rpc GetGamingProfile(OnlineAccountPayload) returns (GamingProfile);
   rpc ClaimGamingAchievement(ClaimGamingAchievementPayload) returns (ClaimGamingAchievementResponse);
   rpc RecordGamingSession(RecordOnlineSessionPayload) returns (RecordOnlineSessionResponse);
+  // Separate endpoint prevents older rating services from treating friendly results as ranked.
+  rpc RecordFriendlySession(RecordOnlineSessionPayload) returns (RecordOnlineSessionResponse);
   rpc GetPantheonEventConfig(PantheonEventConfigPayload)
       returns (PantheonEventConfigResponse);
   rpc RecordPantheonSession(PantheonSessionPayload)
@@ -130,6 +132,7 @@ message GamingPlacement {
   int32 place = 3;
   int32 score = 4;
   string finished_at = 5;
+  optional bool friendly = 6;
 }
 message GamingAchievement {
   string id = 1;

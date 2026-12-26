@@ -3805,6 +3805,7 @@ export const RecordOnlineSessionPayload = {
       lobbyId: 0,
       players: [],
       game: void 0,
+      friendly: void 0,
       ...msg
     };
   },
@@ -3827,6 +3828,9 @@ export const RecordOnlineSessionPayload = {
     }
     if (msg.game != void 0) {
       writer.writeString(4, msg.game);
+    }
+    if (msg.friendly != void 0) {
+      writer.writeBool(5, msg.friendly);
     }
     return writer;
   },
@@ -3853,6 +3857,10 @@ export const RecordOnlineSessionPayload = {
         }
         case 4: {
           msg.game = reader.readString();
+          break;
+        }
+        case 5: {
+          msg.friendly = reader.readBool();
           break;
         }
         default: {
@@ -10470,6 +10478,7 @@ export const RecordOnlineSessionPayloadJSON = {
       lobbyId: 0,
       players: [],
       game: void 0,
+      friendly: void 0,
       ...msg
     };
   },
@@ -10489,6 +10498,9 @@ export const RecordOnlineSessionPayloadJSON = {
     }
     if (msg.game != void 0) {
       json["game"] = msg.game;
+    }
+    if (msg.friendly != void 0) {
+      json["friendly"] = msg.friendly;
     }
     return json;
   },
@@ -10515,6 +10527,10 @@ export const RecordOnlineSessionPayloadJSON = {
     const _game_ = json["game"];
     if (_game_) {
       msg.game = _game_;
+    }
+    const _friendly_ = json["friendly"];
+    if (_friendly_) {
+      msg.friendly = _friendly_;
     }
     return msg;
   }

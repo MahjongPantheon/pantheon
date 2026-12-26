@@ -59,6 +59,8 @@ export async function recordOnlineSession(
 ): Promise<RecordOnlineSessionResponse> {
   if (!context.isInternalQuery)
     throw new ActionNotAllowedError('Only Njord may record online results');
+  if (payload.friendly)
+    throw new DataMalformedError('Friendly matches do not award ratings or coins');
   const { players, matchId, lobbyId } = payload;
   if (
     lobbyId !== 0 ||

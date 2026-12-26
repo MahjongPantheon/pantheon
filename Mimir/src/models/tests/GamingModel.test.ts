@@ -55,6 +55,47 @@ const payload = (id = 'gaming-test'): RecordOnlineSessionPayload => {
     })),
   };
 };
+
+it('saves friendly results exactly once in history without changing ratings, statistics, achievements or coins', async () => {
+  const data = { ...payload('friendly-history'), friendly: true };
+  await model.ratings({ personIds: [1, 2, 3, 4] });
+  const before = (await repo.em.find(GamingPlayerEntity, {})).map((row) => ({
+    id: row.playerId,
+    points: row.points,
+    counters: structuredClone(row.counters),
+  }));
+  expect(await model.record(data)).toEqual({ changes: [] });
+  expect(await model.record(data)).toEqual({ changes: [] });
+  expect(coins).not.toHaveBeenCalled();
+  expect(await repo.em.count(GamingSessionEntity, {})).toBe(1);
+  expect(await repo.em.count(GamingSessionPlayerEntity, { friendly: true })).toBe(4);
+  expect(await repo.em.count(GamingAchievementEntity, {})).toBe(0);
+  repo.em.clear();
+  expect(
+    (await repo.em.find(GamingPlayerEntity, {})).map((row) => ({
+      id: row.playerId,
+      points: row.points,
+      counters: row.counters,
+    }))
+  ).toEqual(before);
+  const profile = await model.profile();
+  expect(profile.matches).toBe(0);
+  expect(profile.placements).toEqual([
+    expect.objectContaining({ matchId: data.matchId, friendly: true, number: 0 }),
+  ]);
+  await expect(model.record({ ...data, friendly: false })).rejects.toMatchObject({
+    code: 'invalid_argument',
+  });
+  await expect(
+    model.record({
+      ...data,
+      players: data.players.map((player, index) => ({
+        ...player,
+        finalScore: player.finalScore + (index === 0 ? 100 : 0),
+      })),
+    })
+  ).rejects.toMatchObject({ code: 'invalid_argument' });
+});
 beforeAll(async () => {
   await orm.schema.create();
 });

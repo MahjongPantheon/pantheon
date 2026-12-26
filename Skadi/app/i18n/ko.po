@@ -3650,3 +3650,47 @@ msgstr "동풍전을 끝낼 때 새로 만난 사람보다 점수가 높으면 �
 #: app/i18n/lobbyRules.ts:44:16
 msgid "Lobby rules"
 msgstr "로비 규칙"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Friendly match"
+msgstr "친선 대국"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Copy join link"
+msgstr "참가 링크 복사"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Join link copied"
+msgstr "참가 링크 복사됨"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Waiting for player"
+msgstr "플레이어 대기 중"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Starting match…"
+msgstr "대국 시작 중…"
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Share the join link. The game starts when all four players are ready."
+msgstr "참가 링크를 공유하세요. 네 명 모두 준비되면 대국이 시작됩니다."
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "This friendly room is full."
+msgstr "이 대기실은 가득 찼습니다."
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Leave your current room or matchmaking queue before joining a friendly match."
+msgstr "친선 대국에 참가하려면 현재 대기실이나 대기열에서 먼저 나가세요."
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "This friendly room is no longer available."
+msgstr "이 대기실은 더 이상 이용할 수 없습니다."
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Unable to update the friendly room. Please try again."
+msgstr "대기실을 업데이트할 수 없습니다. 다시 시도해 주세요."
+
+#: app/gui/application/MenuModel.ts app/i18n.ts
+msgid "Unable to copy the join link."
+msgstr "참가 링크를 복사할 수 없습니다."

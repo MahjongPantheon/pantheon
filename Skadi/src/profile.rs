@@ -183,7 +183,11 @@ impl Ui {
       self.region(&name, game["date"].s(), "row", [left, top, w, 144.]);
       self.groups.push(name);
       self.left(
-        game["date"].s(),
+        &if game["friendly"].yes() {
+          format!("{} · {}", game["date"].s(), self.tr("Friendly match"))
+        } else {
+          game["date"].s().into()
+        },
         [left + 16., top + 12., w - 456., 28.],
         18.,
         SUB,
@@ -302,7 +306,11 @@ impl Ui {
       26.,
       GOLD,
     );
-    let placements = p["placements"].list();
+    let placements: Vec<_> = p["placements"]
+      .list()
+      .iter()
+      .filter(|game| !game["friendly"].yes())
+      .collect();
     if placements.is_empty() {
       self.profile_text(
         "history-empty",

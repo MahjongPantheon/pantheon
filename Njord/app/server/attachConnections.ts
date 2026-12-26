@@ -26,13 +26,17 @@ import { SpectatorConnections } from './SpectatorConnections';
 import { GuestSessions } from './GuestSessions';
 import { isGuestId } from '../../../Common/guests';
 import type { IFreyClient } from '../services/frey/IFreyClient';
+import { FriendlyConnections } from './FriendlyConnections';
+import { friendlyProfiles } from '../friendly/profiles';
+import type { SpectatorPlayer } from '../../../Common/spectator';
 
 /** Shared by the clustered server and the real-Redis browser integration fixture. */
 export function attachConnections(
   io: Server,
   redis: IRedisClient,
   freyClient: IFreyClient,
-  events?: PantheonEvents
+  events?: PantheonEvents,
+  profiles: (ids: number[]) => Promise<SpectatorPlayer[]> = friendlyProfiles(process.env)
 ) {
   const connector = new WorkerConnector(redis);
   const spectators = new SpectatorConnections(io, redis);
@@ -52,15 +56,19 @@ export function attachConnections(
     const connection = new SocketConnection(socket);
     const lobbyMgr = new LobbyManager(connection, connector, redis, events, freyClient);
     const game = new LiveGameConnection(connection, redis, socket.id);
+    const friendly = new FriendlyConnections(connection, redis, socket.id, profiles, (id) =>
+      game.join(id)
+    );
     lobbyMgr.onMatchReady(async (gameId) => {
       await game.join(gameId);
     });
 
-    Promise.all([lobbyMgr.handleLobbyEvents()])
-      .then(([stopLobby]) => {
+    Promise.all([lobbyMgr.handleLobbyEvents(), friendly.start()])
+      .then(([stopLobby, stopFriendly]) => {
         socket.on('disconnect', () => {
           console.log('[srv] Client disconnected', socket.id);
           void stopLobby();
+          void stopFriendly();
         });
       })
       .catch((e) => console.error(e));
@@ -90,6 +98,7 @@ export function attachConnections(
         authenticated = true;
         lobbyMgr.setPersonId(personId);
         game.setPersonId(personId);
+        friendly.setPersonId(personId);
         await connection.emit('clientAuthResult', { success: true, ...(credentials ?? {}) });
         if (!probe) await game.resume();
       } catch {

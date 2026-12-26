@@ -474,6 +474,17 @@ impl Assets {
       }
     }
     if s["currentMatchId"].is_null() {
+      if s["screen"] == "friendly" && !s["zen"].yes() {
+        for player in s["friendlyRoom"]["players"].list() {
+          if player.is_object() {
+            let id = player["characterId"]
+              .as_str()
+              .filter(|id| !id.is_empty())
+              .unwrap_or("female1");
+            self.image(&format!("characters/{id}.avif"));
+          }
+        }
+      }
       if s["screen"] == "welcome" && !s["zen"].yes() {
         self.image("coin.svg");
         self.image("ticket-silver.svg");

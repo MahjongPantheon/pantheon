@@ -43,6 +43,9 @@ export type ConnectionStatus = {
 };
 
 export type IClientState = {
+  friendlyRoom?: import('../../Common/friendlyMatch').FriendlyRoom;
+  friendlyPending?: boolean;
+  friendlyFailure?: import('../../Common/friendlyMatch').FriendlyRoomFailure['reason'];
   characterChallenge?: CharacterChallengeMatch;
   stickers?: import('../../Common/stickers').PlayerSticker[];
   stickerAccess?: import('../../Common/stickers').StickerAccess;

@@ -2717,3 +2717,47 @@ msgstr ""
 #: app/i18n/lobbyRules.ts:44:16
 msgid "Lobby rules"
 msgstr ""
+
+#: app/gui/application/MenuModel.ts:116:16
+msgid "This friendly room is full."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:118:16
+msgid "Leave your current room or matchmaking queue before joining a friendly match."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:122:16
+msgid "This friendly room is no longer available."
+msgstr ""
+
+#: app/gui/application/MenuModel.ts:124:16
+msgid "Unable to update the friendly room. Please try again."
+msgstr ""
+
+#: app/i18n.ts:136:41
+msgid "Friendly match"
+msgstr ""
+
+#: app/i18n.ts:137:56
+msgid "Unable to copy the join link."
+msgstr ""
+
+#: app/i18n.ts:138:43
+msgid "Join link copied"
+msgstr ""
+
+#: app/i18n.ts:139:41
+msgid "Copy join link"
+msgstr ""
+
+#: app/i18n.ts:140:45
+msgid "Waiting for player"
+msgstr ""
+
+#: app/i18n.ts:141:42
+msgid "Starting match…"
+msgstr ""
+
+#: app/i18n.ts:143:12
+msgid "Share the join link. The game starts when all four players are ready."
+msgstr ""

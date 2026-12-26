@@ -17,7 +17,10 @@
 
 import { RedisClientType, createClient } from 'redis';
 
+export type RedisChange = { key: string; before: unknown; after: unknown; ttl?: number };
+
 export interface IRedisClient {
+  compareAndSet(changes: RedisChange[]): Promise<boolean>;
   connect(): Promise<void>;
   onReconnect?(listener: () => void): () => void;
   get<T>(key: string, onNotFound?: T): Promise<T>;
@@ -46,6 +49,32 @@ export interface IRedisClient {
 }
 
 export class RedisClient implements IRedisClient {
+  async compareAndSet(changes: RedisChange[]) {
+    const result = await this.clientBase.eval(
+      `for i,key in ipairs(KEYS) do
+        local expected=ARGV[(i-1)*3+1]
+        local actual=redis.call('GET',key) or ''
+        if actual~=expected then return 0 end
+      end
+      for i,key in ipairs(KEYS) do
+        local value=ARGV[(i-1)*3+2]
+        local ttl=tonumber(ARGV[(i-1)*3+3])
+        if value=='' then redis.call('DEL',key)
+        elseif ttl>0 then redis.call('SET',key,value,'EX',ttl)
+        else redis.call('SET',key,value) end
+      end
+      return 1`,
+      {
+        keys: changes.map((change) => this.namespace + change.key),
+        arguments: changes.flatMap(({ before, after, ttl }) => [
+          before == null ? '' : JSON.stringify(before),
+          after == null ? '' : JSON.stringify(after),
+          String(ttl ?? 0),
+        ]),
+      }
+    );
+    return result === 1;
+  }
   async hExists(key: string, hashkey: string) {
     return (await this.clientBase.hExists(this.namespace + key, hashkey)) > 0;
   }
@@ -222,6 +251,20 @@ export class RedisClient implements IRedisClient {
 }
 
 export class RedisClientMock implements IRedisClient {
+  async compareAndSet(changes: RedisChange[]) {
+    if (
+      changes.some(
+        ({ key, before }) =>
+          (this._data[key] ?? '') !== (before == null ? '' : JSON.stringify(before))
+      )
+    )
+      return false;
+    for (const { key, after } of changes) {
+      if (after == null) delete this._data[key];
+      else this._data[key] = JSON.stringify(after);
+    }
+    return true;
+  }
   async hExists(key: string, hashkey: string) {
     return this._data[key] !== undefined && Object.hasOwn(JSON.parse(this._data[key]), hashkey);
   }
