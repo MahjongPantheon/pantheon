@@ -18,7 +18,7 @@
 import { test } from './utils/addon-test';
 import { expect } from '@playwright/test';
 
-for (const style of ['original', 'aligned']) {
+for (const style of ['original', 'aligned', 'warlock']) {
   test(`${style} tile artwork stays readable in all suits at normal and compact sizes`, async ({
     page,
     request,

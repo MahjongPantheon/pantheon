@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-export const tileArtworks = ['original', 'aligned'] as const;
+export const tileArtworks = ['original', 'aligned', 'warlock'] as const;
 export type TileArtwork = (typeof tileArtworks)[number];
 const key = 'skadi.tileArtwork';
 const listeners = new Set<() => void>();

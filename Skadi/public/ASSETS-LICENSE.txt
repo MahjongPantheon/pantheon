@@ -26,6 +26,10 @@ THIRD-PARTY EXCEPTIONS AND ATTRIBUTION
    SOU_1.avif through SOU_9.avif, and TON.avif, NAN.avif, SHA.avif, PEI.avif,
    HAKU.avif, HATSU.avif and CHUN.avif. They are packed into
    tiles/tile-values-original.png, which retains GNU GPL version 3.
+   tiles/tile-values-warlock.png is rendered from the hand-edited
+   artwork/tile-values-warlock.svg, whose source vectors are simple_images/*.svg
+   from the same project at revision 72bc9f6d29f86cf2c9f516462fb34121f8b82d5d.
+   This separate WarL0ckNet option also retains GNU GPL version 3.
    Full GNU GPL v3 text is included below. The CC grant does not relicense
    this third-party artwork.
 

@@ -34,19 +34,23 @@ test('tile artwork validates, persists, notifies and survives unavailable storag
     assert.equal(values.get('skadi.tileArtwork'), 'aligned');
     assert.equal(prefs.tileArtwork(), 'aligned');
     assert.equal(notifications, 1);
+    prefs.setTileArtwork('warlock');
+    assert.equal(values.get('skadi.tileArtwork'), 'warlock');
+    assert.equal(prefs.tileArtwork(), 'warlock');
+    assert.equal(notifications, 2);
     prefs.setTileArtwork('unknown');
-    assert.equal(notifications, 1);
+    assert.equal(notifications, 2);
     stop();
     prefs.setTileArtwork('original');
-    assert.equal(notifications, 1);
+    assert.equal(notifications, 2);
     Object.defineProperty(globalThis, 'localStorage', {
       configurable: true,
       get() {
         throw new Error('Storage unavailable');
       },
     });
-    prefs.setTileArtwork('aligned');
-    assert.equal(prefs.tileArtwork(), 'aligned');
+    prefs.setTileArtwork('warlock');
+    assert.equal(prefs.tileArtwork(), 'warlock');
   } finally {
     if (descriptor) Object.defineProperty(globalThis, 'localStorage', descriptor);
     else delete globalThis.localStorage;

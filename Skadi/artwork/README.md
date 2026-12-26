@@ -3,7 +3,7 @@
 Open either editable atlas in an SVG editor:
 
 - [FluffyStuff](tile-values-fluffystuff.svg), the source of the aligned game PNG.
-- [WarL0ckNet](tile-values-warlock.svg), an alternate authoring atlas.
+- [WarL0ckNet](tile-values-warlock.svg), the source of the WarL0ckNet game PNG.
 
 Both files are self-contained vector artwork: paths, circles, ellipses and groups.
 They have no bitmap images, external resources or linked clones.
@@ -26,16 +26,23 @@ Keep the page size and cell positions when editing.
 The game export clips each artwork cell to its blue border, keeping the surrounding
 padding transparent even when an edited mark extends past that border.
 
-Save edits directly to this SVG. It is the source of the aligned **Photo layout**
-game artwork. Regenerate its PNG after saving:
+Save edits directly to the SVG. For the FluffyStuff source, regenerate the aligned
+**Photo layout** game PNG after saving:
 
 ```sh
 ./run exec Skadi node web/aligned-tiles.mjs --write
 ```
 
-This updates `assets/tiles/tile-values-aligned.png`, hiding both helper layers,
-and never rewrites the SVG. The guide-preview generator also leaves this SVG
-untouched.
+This updates `assets/tiles/tile-values-aligned.png`, hiding both helper layers.
+For the WarL0ckNet source, regenerate its separate game PNG:
+
+```sh
+./run exec Skadi node web/export-vector-tiles.mjs assets/tiles/tile-values-warlock.png artwork/tile-values-warlock.svg
+```
+
+This updates only `assets/tiles/tile-values-warlock.png`. Original and Photo layout
+remain available in Settings alongside WarL0ckNet. Neither exporter rewrites the
+editable SVGs, and the guide-preview generator also leaves them untouched.
 
 Export an ink-only transparent PNG with both helper layers automatically hidden:
 
@@ -54,8 +61,7 @@ To export the alternate WarL0ckNet source, pass its filename explicitly:
 ./run exec Skadi node web/export-vector-tiles.mjs test-results/tile-values-warlock.png artwork/tile-values-warlock.svg
 ```
 
-This leaves the current FluffyStuff SVG and game PNGs unchanged. The alternate
-atlas is not rewritten by the existing game-artwork or guide generators.
+This preview command leaves the game PNGs unchanged.
 
 ## FluffyStuff source and license
 
@@ -83,9 +89,10 @@ The alternate atlas uses the glyph-only SVGs from
 [revision `72bc9f6d29f86cf2c9f516462fb34121f8b82d5d`](https://github.com/WarL0ckNet/tile-art/tree/72bc9f6d29f86cf2c9f516462fb34121f8b82d5d).
 The sources are `simple_images/1man.svg`–`9man.svg`, `1pin.svg`–`9pin.svg`,
 `1sou.svg`–`9sou.svg`, `tan.svg`, `nan.svg`, `xia.svg`, `pei.svg`, `hatsu.svg`
-and `chun.svg`. Haku is an empty named tile group. The glyphs retain the source
-geometry and paint, with all symbol/use references expanded into independent
-groups and paths and one uniform placement transform per tile.
+and `chun.svg`. Haku is an empty named tile group. The initial import retained the
+source geometry and paint, with all symbol/use references expanded into independent
+groups and paths and one uniform placement transform per tile. The atlas includes
+subsequent hand edits to its artwork and placement.
 The undefined tile-body placeholder in upstream `8sou.svg` is omitted.
 
 Upstream credits raster drawings by Martin Persson, an unknown vectorization

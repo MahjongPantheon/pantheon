@@ -41,6 +41,15 @@ for (const [season, date, viewport] of [
       expect(bounds.y).toBeGreaterThan(bottom);
       bottom = bounds.y + bounds.height;
     }
+    const artwork = ui.getByRole('group', { name: 'Tile artwork', exact: true });
+    await expect(artwork.getByRole('radio')).toHaveCount(3);
+    const choices = await artwork.getByRole('radio').all();
+    for (const choice of choices) expect(choice.visible && choice.inViewport).toBe(true);
+    await artwork.getByRole('radio', { name: 'WarL0ckNet', exact: true }).click();
+    await expect(artwork.getByRole('radio', { name: 'WarL0ckNet', exact: true })).toHaveAttribute(
+      'aria-checked',
+      'true'
+    );
     const audio = ui.getByRole('group', { name: 'Sounds & music', exact: true });
     await expect(audio.getByRole('slider')).toHaveCount(3);
     const controls = ui.getByRole('group', { name: 'Skip & tsumogiri', exact: true });

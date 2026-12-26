@@ -68,17 +68,21 @@ ink batches. Face artwork preserves the original 200 × 300 source canvas for
 every value, fitted without stretching. The same fitting is used by waits,
 dora and result tiles.
 
-**Settings → Tile artwork** offers **Original** (the default) and **Photo layout**.
+**Settings → Tile artwork** offers **Original** (the default), **Photo layout**
+and **WarL0ckNet**.
 The selection is saved on this browser and applies to play, spectating, replays,
 waits, dora, result hands and replay walls, including Zen mode. Switching keeps
 using the prepared artwork until the selected atlas finishes loading.
 
-Both styles use one 1856 × 1660 atlas with 34 padded cells. The original atlas
+Each style uses one 1856 × 1660 atlas with 34 padded cells. The original atlas
 preserves every source RGBA pixel. The aligned Photo layout is exported from the
 hand-edited [FluffyStuff vector atlas](artwork/tile-values-fluffystuff.svg), with its
 guides and preview background hidden. Regenerate the game PNG after saving SVG
-edits with `./run exec Skadi node web/aligned-tiles.mjs --write`. The exporter never
-rewrites the SVG. Red-five tinting preserves white details in both 3D and canvas
+edits with `./run exec Skadi node web/aligned-tiles.mjs --write`.
+WarL0ckNet uses the edited [WarL0ckNet vector atlas](artwork/tile-values-warlock.svg);
+regenerate its game PNG with
+`./run exec Skadi node web/export-vector-tiles.mjs assets/tiles/tile-values-warlock.png artwork/tile-values-warlock.svg`.
+The exporters never rewrite the SVGs. Red-five tinting preserves white details in both 3D and canvas
 tiles. Source frame hashes and atlas geometry live in `artwork/tile-atlas.json`;
 asset attribution is recorded in `public/ASSETS-LICENSE.txt`.
 

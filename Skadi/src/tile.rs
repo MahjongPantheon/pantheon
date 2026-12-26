@@ -35,15 +35,16 @@ pub fn red_ink([r, g, b, a]: [u8; 4]) -> [u8; 4] {
   [channel(168.), channel(50.), channel(50.), a]
 }
 pub fn artwork(state: &serde_json::Value) -> &'static str {
-  if state["tileArtwork"] == "aligned" {
-    "aligned"
-  } else {
-    "original"
+  match state["tileArtwork"].as_str() {
+    Some("aligned") => "aligned",
+    Some("warlock") => "warlock",
+    _ => "original",
   }
 }
 pub fn atlas_name(style: &str) -> &'static str {
   match style {
     "aligned" => "tiles/tile-values-aligned.png",
+    "warlock" => "tiles/tile-values-warlock.png",
     _ => "tiles/tile-values-original.png",
   }
 }
@@ -95,6 +96,24 @@ pub fn corners() -> impl Iterator<Item = [f32; 3]> {
 #[cfg(test)]
 mod tests {
   use super::*;
+  #[test]
+  fn artwork_choices_use_their_own_atlas_and_default_to_original() {
+    for (style, name) in [
+      ("original", "tiles/tile-values-original.png"),
+      ("aligned", "tiles/tile-values-aligned.png"),
+      ("warlock", "tiles/tile-values-warlock.png"),
+    ] {
+      assert_eq!(artwork(&serde_json::json!({"tileArtwork": style})), style);
+      assert_eq!(atlas_name(style), name);
+    }
+    for state in [
+      serde_json::json!({}),
+      serde_json::json!({"tileArtwork": "unknown"}),
+    ] {
+      assert_eq!(artwork(&state), "original");
+    }
+    assert_eq!(atlas_name("unknown"), atlas_name("original"));
+  }
   #[test]
   fn red_ink_preserves_white_details_and_alpha() {
     assert_eq!(red_ink([0, 0, 0, 255]), [168, 50, 50, 255]);

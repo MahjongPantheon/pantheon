@@ -23,6 +23,7 @@ export const spec = JSON.parse(
 );
 export const originalUrl = new URL('../assets/tiles/tile-values-original.png', import.meta.url);
 export const alignedUrl = new URL('../assets/tiles/tile-values-aligned.png', import.meta.url);
+export const warlockUrl = new URL('../assets/tiles/tile-values-warlock.png', import.meta.url);
 export function frame(index) {
   const [w, h] = spec.cell,
     p = spec.padding;
@@ -33,7 +34,7 @@ export function frame(index) {
     h,
   ];
 }
-// The two authored atlases are noninterlaced, 8-bit RGBA PNGs. This small build/
+// The authored atlases are noninterlaced, 8-bit RGBA PNGs. This small build/
 // test reader preserves their exact straight-alpha bytes for source verification.
 export function rgba(png) {
   if (png.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') throw new Error('PNG required');

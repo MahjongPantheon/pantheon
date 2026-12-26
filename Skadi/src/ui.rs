@@ -644,12 +644,14 @@ impl Ui {
       "Tile artwork",
       [left, top + 376. + controls_height, width, 88.],
     );
-    for (index, (id, label)) in [("original", "Original"), ("aligned", "Photo layout")]
-      .into_iter()
-      .enumerate()
-    {
+    let artworks = [
+      ("original", "Original"),
+      ("aligned", "Photo layout"),
+      ("warlock", "WarL0ckNet"),
+    ];
+    let option_width = (width - 16. * (artworks.len() - 1) as f64) / artworks.len() as f64;
+    for (index, (id, label)) in artworks.into_iter().enumerate() {
       let label = self.tr(label);
-      let option_width = (width - 16.) / 2.;
       let rect = [
         left + index as f64 * (option_width + 16.),
         top + 416. + controls_height,

@@ -19,7 +19,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { spec, frame, rgba, cropPixels, originalUrl } from '../web/tile-atlas.mjs';
+import { spec, frame, rgba, cropPixels, originalUrl, warlockUrl } from '../web/tile-atlas.mjs';
 import { vectorAtlasPng, vectorAtlasUrl } from '../web/export-vector-tiles.mjs';
 
 for (const [name, url] of [
@@ -82,5 +82,15 @@ test('aligned game atlas matches the edited SVG export exactly', async () => {
     await readFile(alignedUrl),
     vectorAtlasPng(await readFile(vectorAtlasUrl, 'utf8')),
     'Regenerate with node web/aligned-tiles.mjs --write'
+  );
+});
+
+test('WarL0ckNet game atlas matches the edited SVG export exactly', async () => {
+  assert.deepEqual(
+    await readFile(warlockUrl),
+    vectorAtlasPng(
+      await readFile(new URL('../artwork/tile-values-warlock.svg', import.meta.url), 'utf8')
+    ),
+    'Regenerate with node web/export-vector-tiles.mjs assets/tiles/tile-values-warlock.png artwork/tile-values-warlock.svg'
   );
 });

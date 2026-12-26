@@ -115,7 +115,8 @@ supplier direction and player seat.
 
 Tile values share one padded atlas. The default Original style preserves the
 source image pixels and full canvases; Photo layout is rendered from the edited
-FluffyStuff vector atlas with its guide and background layers excluded. Settings
+FluffyStuff vector atlas with its guide and background layers excluded. WarL0ckNet
+is a third choice rendered from its separately edited vector atlas. Settings
 persist the selection across play, spectating, replay and Zen mode. Switching
 retains the prepared atlas until the replacement is ready. Canvas tiles and the
 instanced 3D face shader use the same cell geometry. Red fives occupy three unused
