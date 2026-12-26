@@ -43,12 +43,10 @@ impl Ui {
       );
     });
     if data["unread"].n() > 0 {
-      self.text_badge(
+      self.notification_badge(
         "messages-unread-count",
         &data["unread"].n().min(99).to_string(),
-        [x + 48., y - 5., 28., 24.],
-        "#ff3b30",
-        14.,
+        [x + w - 20., y - 5., 24., 24.],
       );
     }
   }
@@ -309,14 +307,11 @@ impl Ui {
             self.btn_content(&item.command, "", rect, false, contents);
           }
           if data["rewards"].n() > 0 {
-            self.text_badge(
+            self.notification_badge(
               "achievements-ready",
               &data["rewards"].n().min(99).to_string(),
-              [x + w - 24., y - 5., 28., 24.],
-              "#c64c32",
-              14.,
+              [x + w - 20., y - 5., 24., 24.],
             );
-            self.accessible_label(&self.tr("Achievements"));
           }
           self.groups.pop();
         }
@@ -1306,6 +1301,7 @@ impl Ui {
       name: command,
       label,
       enabled: true,
+      badge: None,
     });
     let selected = SHOP_TABS
       .iter()

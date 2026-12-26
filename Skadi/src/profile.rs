@@ -49,6 +49,7 @@ impl Ui {
     let achievements = self.v.selected == "achievements";
     let history = self.v.selected == "game-history";
     let selected = tab_index(&self.v.selected);
+    let rewards = s["achievementRewards"].n().min(99).to_string();
     let page = self.tabbed_panel(
       "profile",
       "Gaming profile",
@@ -58,31 +59,11 @@ impl Ui {
         name,
         label,
         enabled: true,
+        badge: (command == "achievements" && s["achievementRewards"].n() > 0)
+          .then_some(("profile-achievements-ready", rewards.as_str())),
       }),
       selected,
     );
-    let reward_tab = self
-      .controls
-      .borrow()
-      .iter()
-      .find(|c| {
-        c["semanticName"] == "profile-tab-achievements" || c["name"] == "profile-tab-achievements"
-      })
-      .map(|c| c["rect"].clone());
-    if s["achievementRewards"].n() > 0 {
-      if let Some(rect) = reward_tab {
-        if let Ok([x, y, w, _]) = serde_json::from_value::<Rect>(rect) {
-          self.text_badge(
-            "profile-achievements-ready",
-            &s["achievementRewards"].n().min(99).to_string(),
-            [x + w - 26., y + 4., 24., 24.],
-            "#c64c32",
-            14.,
-          );
-          self.accessible_label(&self.tr("Achievements"));
-        }
-      }
-    }
     self.groups.push("profile".into());
     let (tab, _, title) = TABS[selected];
     self.region(&format!("profile-page-{tab}"), title, "tabpanel", page);

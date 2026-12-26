@@ -72,6 +72,39 @@ impl Ui {
 }
 
 impl Ui {
+  pub fn notification_badge(&mut self, name: &str, value: &str, rect: Rect) {
+    self.count_badge(name, value, rect, "#ff3b30");
+  }
+  fn count_badge(&mut self, name: &str, value: &str, rect: Rect, color: &str) {
+    let [x, y, w, h] = self.measure_rect(rect);
+    let pixel = 1280. / self.c.canvas().unwrap().width() as f64;
+    let radius = h / 2. - pixel / 2.;
+    self.c.save();
+    self.c.begin_path();
+    let _ = self.c.arc(
+      x + h / 2.,
+      y + h / 2.,
+      radius,
+      std::f64::consts::FRAC_PI_2,
+      3. * std::f64::consts::FRAC_PI_2,
+    );
+    let _ = self.c.arc(
+      x + w - h / 2.,
+      y + h / 2.,
+      radius,
+      -std::f64::consts::FRAC_PI_2,
+      std::f64::consts::FRAC_PI_2,
+    );
+    self.c.close_path();
+    self.c.set_fill_style_str(color);
+    self.c.fill();
+    self.c.set_stroke_style_str("#ffffff");
+    self.c.set_line_width(pixel);
+    self.c.stroke();
+    self.c.restore();
+    self.text(value, rect, 14., TEXT);
+    self.tag(name);
+  }
   pub fn text_badge(&mut self, name: &str, value: &str, rect: Rect, color: &str, size: f64) {
     self.panel_content(rect, color, "#ffffff", |ui| {
       ui.text(value, rect, size, TEXT);

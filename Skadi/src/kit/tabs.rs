@@ -22,6 +22,7 @@ pub struct Tab<'a> {
   pub name: &'a str,
   pub label: &'a str,
   pub enabled: bool,
+  pub badge: Option<(&'a str, &'a str)>,
 }
 impl Ui {
   pub fn tabbed_panel(
@@ -79,12 +80,22 @@ impl Ui {
       if tab.enabled {
         self.hit(tab.command, &self.tr(tab.label), r);
       }
-      self.text(
-        &self.tr(tab.label),
-        r,
-        16.,
-        if active { GOLD } else { TEXT },
-      );
+      let label = self.tr(tab.label);
+      let color = if active { GOLD } else { TEXT };
+      if let Some((name, value)) = tab.badge {
+        let label_width = self.text_width(&label, 16.).min((r[2] - 56.).max(0.));
+        let left = r[0] + (r[2] - label_width - 32.) / 2.;
+        self.text(&label, [left, r[1], label_width, r[3]], 16., color);
+        self.tag(&format!("{}-label", tab.name));
+        self.notification_badge(
+          name,
+          value,
+          [left + label_width + 8., r[1] + (r[3] - 24.) / 2., 24., 24.],
+        );
+      } else {
+        self.text(&label, r, 16., color);
+        self.tag(&format!("{}-label", tab.name));
+      }
     }
     self.groups.pop();
     [x + 16., y + 64., (w - 32.).max(0.), (h - 80.).max(0.)]

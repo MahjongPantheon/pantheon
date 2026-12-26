@@ -23,6 +23,76 @@ import { withScreenshotsOnTestFail } from './utils/screenshots';
 import { GamingProfile } from '../../Common/tsclients/proto/mimir.pb';
 
 withScreenshotsOnTestFail();
+for (const language of ['en', 'ru']) {
+  test(`achievement counters share circular notification badges beside the tab title in ${language}`, async ({
+    page,
+    context,
+  }) => {
+    await context.addCookies([{ name: 'lng', value: language, url: process.env.SKADI_URL! }]);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const screen of ['home', 'profile']) {
+      await page.goto(
+        new URL(`/screen-preview?embedded=1&screen=${screen}`, process.env.SKADI_URL).href
+      );
+      await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
+      for (const width of [1280, 640]) {
+        await page.setViewportSize({ width, height: width === 1280 ? 800 : 420 });
+        for (const amount of [0, 1, 12, 100]) {
+          await page.evaluate(async (value) => {
+            const path = '/app/testing/sceneInspection.ts';
+            const scene = (await import(path)).currentScene();
+            const state = scene.state();
+            state.achievementRewards = value;
+            state.unread = value;
+            scene.client.update(JSON.stringify(state), performance.now());
+          }, amount);
+          const names = [
+            'achievements-ready',
+            screen === 'home' ? 'messages-unread-count' : 'profile-achievements-ready',
+          ];
+          await expect
+            .poll(async () => {
+              const current = await interfaceControls(page);
+              return names.every((name) =>
+                amount === 0
+                  ? !current.some((c) => c.name === name && c.visible)
+                  : current.find((c) => c.name === name && c.visible)?.text ===
+                    String(Math.min(99, amount))
+              );
+            })
+            .toBe(true);
+          if (!amount) continue;
+          const current = await interfaceControls(page);
+          const counters = names.map((name) => current.find((c) => c.name === name)!);
+          for (const counter of counters) {
+            expect(Math.abs(counter.bounds.width - counter.bounds.height)).toBeLessThan(2);
+            expect(counter.fontSize).toBe(counters[0].fontSize);
+            expect(counter.color).toBe(counters[0].color);
+          }
+          if (screen === 'profile') {
+            const badge = counters[1].bounds;
+            const caption = current.find(
+              (c) => c.name === 'profile-tab-achievements-label'
+            )!.bounds;
+            const tab = current.find((c) => c.name === 'profile-tab-achievements')!.bounds;
+            expect(badge.x).toBeGreaterThan(caption.x + caption.width);
+            expect(
+              Math.abs(badge.y + badge.height / 2 - caption.y - caption.height / 2)
+            ).toBeLessThan(2);
+            expect(badge.x + badge.width).toBeLessThan(tab.x + tab.width);
+            expect(
+              Math.abs((caption.x + badge.x + badge.width) / 2 - tab.x - tab.width / 2)
+            ).toBeLessThan(2);
+          }
+        }
+        await page.screenshot({
+          path: test.info().outputPath(`notification-badges-${screen}-${width}.png`),
+        });
+      }
+    }
+  });
+}
+
 test('completed achievements offer one 2,000-coin reward and keep the claimed state across tabs', async ({
   page,
 }) => {
@@ -95,6 +165,14 @@ test('completed achievements offer one 2,000-coin reward and keep the claimed st
   ).toBe(false);
   await expect.poll(balance).toBe(14345);
   await expect.poll(rewards).toBe(beforeRewards - 1);
+  await expect
+    .poll(async () =>
+      Number(
+        (await interfaceControls(page)).find((c) => c.name === 'profile-achievements-ready')
+          ?.text ?? 0
+      )
+    )
+    .toBe(beforeRewards - 1);
   const claimed = async () =>
     (await interfaceControls(page)).find((item) => item.name === claim.name);
   await expect.poll(async () => (await claimed())?.label).toBe('Reward claimed');
