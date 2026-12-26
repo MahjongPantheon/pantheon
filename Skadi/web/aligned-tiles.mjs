@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Reposition source sprites on a regular grid inspired by the tile photograph.
+// Recompose source sprites with the dense, varied spacing in the tile photograph.
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
@@ -34,87 +34,87 @@ export function layouts() {
   // Every lower 萬 component has one position and scale across the suit.
   for (let kind = 0; kind < 9; kind++) {
     const [x0, y0, x1, y1] = spec.frames[kind].numberBounds;
-    const scale = 176 / 170,
+    const scale = 1.2,
       w = x1 - x0,
       h = y1 - y0;
     part(kind, kind, [x0, y0, w, h], [(200 - w * scale) / 2, 12, w * scale, h * scale]);
-    part(kind, kind, [20, 131, 160, 140], [4, 126, 192, 168]);
+    part(kind, kind, [20, 131, 160, 140], [2, 124, 196, 172]);
   }
-  // Ordinary circles reuse one black and one red source motif. Dense patterns
-  // share a 64-pixel diameter, including six- and seven-pin.
-  part(9, 9, [9, 63, 177, 175], [15, 66, 170, 168]);
+  // Sparse patterns have larger circles. Diagonals and crowded rows overlap a
+  // little, as on the reference set; six/seven keep the same circle diameter.
+  part(9, 9, [9, 63, 177, 175], [4, 55, 192, 190]);
   const pins = [
+    {
+      size: 128,
+      points: [
+        [100, 82, 0],
+        [100, 218, 0],
+      ],
+    },
+    {
+      size: 106,
+      points: [
+        [53, 69, 0],
+        [100, 150, 1],
+        [147, 231, 0],
+      ],
+    },
+    {
+      size: 104,
+      points: [
+        [52, 76, 0],
+        [148, 76, 0],
+        [52, 224, 0],
+        [148, 224, 0],
+      ],
+    },
     {
       size: 100,
       points: [
-        [100, 62, 0],
-        [100, 238, 0],
+        [52, 76, 0],
+        [148, 76, 0],
+        [100, 150, 1],
+        [52, 224, 0],
+        [148, 224, 0],
       ],
     },
     {
       size: 80,
       points: [
-        [48, 52, 0],
-        [100, 150, 1],
-        [152, 248, 0],
-      ],
-    },
-    {
-      size: 76,
-      points: [
-        [48, 50, 0],
-        [152, 50, 0],
-        [48, 250, 0],
-        [152, 250, 0],
-      ],
-    },
-    {
-      size: 68,
-      points: [
-        [44, 46, 0],
-        [156, 46, 0],
-        [100, 150, 1],
-        [44, 254, 0],
-        [156, 254, 0],
-      ],
-    },
-    {
-      size: 64,
-      points: [
         ...[
-          [50, 44],
-          [150, 44],
+          [60, 63],
+          [140, 63],
         ].map((p) => [...p, 0]),
         ...[
-          [50, 150],
-          [150, 150],
-          [50, 256],
-          [150, 256],
+          [60, 150],
+          [140, 150],
+          [60, 237],
+          [140, 237],
         ].map((p) => [...p, 1]),
       ],
     },
     {
-      size: 64,
+      size: 80,
       points: [
-        [34, 44, 0],
-        [100, 82, 0],
-        [166, 120, 0],
-        [50, 190, 1],
-        [150, 190, 1],
-        [50, 256, 1],
-        [150, 256, 1],
+        [40, 40, 0],
+        [100, 76, 0],
+        [160, 112, 0],
+        [60, 184, 1],
+        [140, 184, 1],
+        [60, 260, 1],
+        [140, 260, 1],
       ],
     },
     {
-      size: 64,
-      points: Array.from({ length: 4 }, (_, row) => 44 + (row * 212) / 3).flatMap((y, row) =>
-        [50, 150].map((x) => [x, y, row >= 2 ? 1 : 0])
+      size: 76,
+      points: [42, 114, 186, 258].flatMap((y, row) =>
+        [62, 138].map((x) => [x, y, row >= 2 ? 1 : 0])
       ),
     },
     {
-      size: 64,
-      points: [44, 150, 256].flatMap((y, row) =>
-        [34, 100, 166].map((x) => [x, y, row === 1 ? 1 : 0])
+      size: 74,
+      points: [56, 150, 244].flatMap((y, row) =>
+        [37, 100, 163].map((x) => [x, y, row === 1 ? 1 : 0])
       ),
     },
   ];
@@ -125,34 +125,43 @@ export function layouts() {
   );
   // Long bamboo stems (2–6), short stems (7/9), the two compound eights and
   // the bird keep their authored outlines. Only their uniform scale/position changes.
-  part(18, 18, [19, 35, 166, 230], [12, 28, 176, 244]);
+  part(18, 18, [19, 35, 166, 230], [2, 11, 196, 278]);
+  const longWidth = 66,
+    longHeight = (longWidth * 110) / 54;
   const long = (kind, x, y, red = false) =>
     part(kind, red ? 22 : 19, red ? [75, 99, 52, 110] : [71, 38, 54, 110], [
-      x - 27,
-      y - 55,
-      54,
-      110,
+      x - longWidth / 2,
+      y - longHeight / 2,
+      longWidth,
+      longHeight,
     ]);
   [
-    [100, 67],
-    [100, 233],
+    [100, 79],
+    [100, 221],
   ].forEach(([x, y]) => long(19, x, y));
   [
-    [100, 67],
-    [45, 233],
-    [155, 233],
+    [100, 79],
+    [64, 221],
+    [136, 221],
   ].forEach(([x, y]) => long(20, x, y));
   for (const kind of [21, 22])
-    for (const y of [67, 233]) for (const x of [45, 155]) long(kind, x, y);
+    for (const y of [79, 221]) for (const x of [64, 136]) long(kind, x, y);
   long(22, 100, 150, true);
-  for (const y of [67, 233]) for (const x of [42, 100, 158]) long(23, x, y);
+  for (const y of [79, 221]) for (const x of [34, 100, 166]) long(23, x, y);
+  const shortWidth = 60,
+    shortHeight = (shortWidth * 78) / 44;
   const short = (kind, x, y, red = false) =>
-    part(kind, 26, [red ? 79 : 26, 31, 44, 78], [x - 22, y - 39, 44, 78]);
-  short(24, 100, 47, true);
-  for (const y of [153, 249]) for (const x of [45, 100, 155]) short(24, x, y);
-  part(25, 25, [15, 30, 170, 116], [12, 12, 176, 120]);
-  part(25, 25, [15, 155, 170, 116], [12, 168, 176, 120]);
-  for (const y of [51, 150, 249]) for (const x of [45, 100, 155]) short(26, x, y, x === 100);
+    part(
+      kind,
+      26,
+      [red ? 79 : 26, 31, 44, 78],
+      [x - shortWidth / 2, y - shortHeight / 2, shortWidth, shortHeight]
+    );
+  short(24, 100, 54, true);
+  for (const y of [150, 246]) for (const x of [40, 100, 160]) short(24, x, y);
+  part(25, 25, [15, 30, 170, 116], [2, 18, 196, 134]);
+  part(25, 25, [15, 155, 170, 116], [2, 148, 196, 134]);
+  for (const y of [54, 150, 246]) for (const x of [40, 100, 160]) short(26, x, y, x === 100);
   for (let kind = 27; kind < 34; kind++) {
     const b = spec.frames[kind].bounds;
     if (b) part(kind, kind, [b[0], b[1], b[2] - b[0], b[3] - b[1]], [2, 12, 196, 276]);

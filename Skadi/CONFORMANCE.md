@@ -115,10 +115,11 @@ supplier direction and player seat.
 
 Tile values share one padded atlas. The default Original style preserves the
 source image pixels and full canvases; Photo layout repositions their existing
-components on common baselines and grids. Settings persist the selection across
-play, spectating, replay and Zen mode. Switching retains the prepared atlas until
-the replacement is ready. Canvas tiles and the instanced 3D face shader use the
-same cell geometry; red fives share one prepared tinted atlas.
+components with shared baselines, larger sparse pin circles and the photograph's
+dense spacing, including small circle and bamboo overlaps. Settings persist the
+selection across play, spectating, replay and Zen mode. Switching retains the
+prepared atlas until the replacement is ready. Canvas tiles and the instanced 3D
+face shader use the same cell geometry; red fives share one prepared tinted atlas.
 
 Gameplay closes the sticker picker after sending. The development sticker gallery
 explicitly reopens the same real picker so repeated demonstrations remain possible.

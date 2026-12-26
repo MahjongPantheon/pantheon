@@ -87,3 +87,77 @@ test('photo layout preserves tile identities and uniform component proportions',
   for (const parts of values.slice(0, 9))
     assert.ok(Math.abs(parts[0].destination[1] - 12) < 1e-10, 'Shared numeral top edge');
 });
+
+test('photo spacing keeps larger sparse circles and slight overlaps in dense patterns', async () => {
+  const { layouts } = await import('../web/aligned-tiles.mjs');
+  const values = layouts();
+  const diameter = (kind) => values[kind][0].destination[2];
+  for (let kind = 9; kind < 14; kind++)
+    assert.ok(diameter(kind) > diameter(kind + 1), 'Sparse pin patterns use larger circles');
+  for (const [kind, pairs] of [
+    [
+      11,
+      [
+        [0, 1],
+        [1, 2],
+      ],
+    ],
+    [
+      12,
+      [
+        [0, 1],
+        [2, 3],
+      ],
+    ],
+    [
+      13,
+      [
+        [0, 2],
+        [1, 2],
+        [2, 3],
+        [2, 4],
+      ],
+    ],
+    [
+      15,
+      [
+        [0, 1],
+        [1, 2],
+        [3, 5],
+        [4, 6],
+      ],
+    ],
+    [
+      16,
+      [
+        [0, 2],
+        [2, 4],
+        [4, 6],
+      ],
+    ],
+    [
+      17,
+      [
+        [0, 1],
+        [1, 2],
+      ],
+    ],
+  ]) {
+    for (const [first, second] of pairs) {
+      const [x, y, w, h] = values[kind][first].destination;
+      const [nx, ny, nw, nh] = values[kind][second].destination;
+      const contact = Math.hypot(nx + nw / 2 - x - w / 2, ny + nh / 2 - y - h / 2) / ((w + nw) / 2);
+      assert.ok(contact > 0.82 && contact < 1, `${spec.frames[kind].name}: gentle circle overlap`);
+    }
+  }
+  for (const kind of [19, 20, 21, 22, 23, 24, 26])
+    assert.equal(values[kind].length, kind - 17, 'Bamboo count survives dense placement');
+  const top = values[19][0].destination,
+    bottom = values[19][1].destination;
+  const gap = bottom[1] - top[1] - top[3];
+  assert.ok(gap >= 0 && gap < top[3] * 0.1, 'Long bamboo rows nearly touch');
+  const first = values[26][0].destination,
+    next = values[26][3].destination;
+  const overlap = first[1] + first[3] - next[1];
+  assert.ok(overlap > 0 && overlap < first[3] * 0.15, 'Nine-sou rows overlap a little');
+});

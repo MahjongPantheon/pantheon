@@ -74,8 +74,10 @@ waits, dora, result hands and replay walls, including Zen mode. Switching keeps
 using the prepared artwork until the selected atlas finishes loading.
 
 Both styles use one 1856 × 1660 atlas with 34 padded cells. The original atlas
-preserves every source RGBA pixel. The photo layout rearranges existing numeral,
-萬, circle and bamboo sprites on common grids without stretching them. Regenerate
+preserves every source RGBA pixel. The photo layout resizes and repositions existing
+numeral, 萬, circle and bamboo sprites without stretching them. Sparse pin patterns
+use larger circles; diagonal circles and tightly packed bamboo rows overlap slightly,
+as on the photographed set. Six- and seven-pin retain matching circle sizes. Regenerate
 it with `./run exec Skadi node web/aligned-tiles.mjs --write` after editing that
 layout. Source frame hashes and atlas geometry live in `artwork/tile-atlas.json`.
 The GPL attribution applies to both atlases.
