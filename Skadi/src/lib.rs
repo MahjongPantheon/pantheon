@@ -22,6 +22,7 @@ mod backs;
 mod bloom;
 mod crossfade;
 mod cut_in_blur;
+mod damage;
 mod declarations;
 mod effects;
 mod friendly;
@@ -967,6 +968,12 @@ impl Client {
     scene["announcements"] = self.renderer.announcements(&self.cuts, self.now);
     scene["declarationTitles"] = self.renderer.title_draws();
     scene["paintCounts"] = self.renderer.paint_counts();
+    scene["playerArtworkVersions"] = serde_json::json!(self
+      .ui
+      .player_art
+      .groups
+      .each_ref()
+      .map(|group| group.as_ref().map_or(0, |group| group.version)));
     scene["paintCounts"]["skadi_hud"] = self.ui_revision.into();
     scene["characters"] = self.renderer.characters();
     let can_discard = serde_json::from_str::<V>(&self.status()).unwrap()["canDiscard"].yes();
@@ -1195,17 +1202,13 @@ impl Client {
       self.ui.v.sticker_ready_at = 0.;
       self.dirty = true;
     }
-    if self.ui.v.sticker_animating {
-      self.dirty = true;
-      if self.reduced || time >= self.ui.v.sticker_since + 200. {
-        self.ui.v.sticker_animating = false;
-      }
+    let sticker_animation = self.ui.v.sticker_animating;
+    if sticker_animation && (self.reduced || time >= self.ui.v.sticker_since + 200.) {
+      self.ui.v.sticker_animating = false;
     }
-    if self.ui.v.sidebar_animating {
-      self.dirty = true;
-      if self.reduced || time >= self.ui.v.sidebar_since + 200. {
-        self.ui.v.sidebar_animating = false;
-      }
+    let sidebar_animation = self.ui.v.sidebar_animating;
+    if sidebar_animation && (self.reduced || time >= self.ui.v.sidebar_since + 200.) {
+      self.ui.v.sidebar_animating = false;
     }
     let had_ripples = !self.ripples.is_empty();
     self.ripples.retain(|point| time - point.2 < 400.);
@@ -1443,13 +1446,20 @@ impl Client {
       {
         self.dirty |= self.ui.v.welcome.tick(time, self.reduced);
       }
-      let session_animating = self.state["currentGame"]["sessionResult"].is_object()
+      let session_animating = !self.reduced
+        && self.state["currentGame"]["sessionResult"].is_object()
         && time < self.ui.v.session_since + 2000.;
       self.dirty |= session_animating || self.ui.v.session_was_active;
       self.ui.v.session_was_active = session_animating;
       let header_animation = !table && self.ui.v.header.active(time);
-      self.dirty |= header_animation || self.ui.v.header_was_active;
+      let damage = damage::regions(
+        sticker_animation,
+        sidebar_animation,
+        header_animation || self.ui.v.header_was_active,
+      );
       self.ui.v.header_was_active = header_animation;
+      let partial = !self.dirty && !damage.is_empty();
+      self.dirty |= !damage.is_empty();
       // Pulse and dora shaders keep moving without re-rasterizing the HUD.
       let animate = (table && !self.portrait && !self.audio.hidden)
         || (!self.portrait
@@ -1498,7 +1508,26 @@ impl Client {
           self.renderer.cut_in(cut, (time - cut.start).max(0.) as f32);
         }
         if self.dirty {
+          if partial {
+            let canvas = self.ui.c.canvas().unwrap();
+            let scale = canvas.width() as f64 / 1280.;
+            self.ui.c.save();
+            self.ui.c.begin_path();
+            for rect in &damage {
+              let [x, y, w, h] = damage::pixels(*rect, canvas.width(), canvas.height());
+              self.ui.c.rect(
+                x as f64 / scale,
+                y as f64 / scale,
+                w as f64 / scale,
+                h as f64 / scale,
+              );
+            }
+            self.ui.c.clip();
+          }
           self.paint(table);
+          if partial {
+            self.ui.c.restore();
+          }
         }
         // Advance both halves of the reaction handoff before drawing cached avatars.
         let sticker_quads = if table && !self.portrait {
@@ -1512,10 +1541,16 @@ impl Client {
         self.ui.player_motion(&self.state);
         self.renderer.players(&self.ui, &self.state);
         if self.dirty {
-          let key = self.interface_key();
-          self
-            .renderer
-            .overlay(self.ui.c.canvas().as_ref(), key, time, self.reduced);
+          if partial {
+            self
+              .renderer
+              .overlay_regions(&self.ui.c.canvas().unwrap(), &damage, time);
+          } else {
+            let key = self.interface_key();
+            self
+              .renderer
+              .overlay(self.ui.c.canvas().as_ref(), key, time, self.reduced);
+          }
           self.ui_revision += 1;
         } else {
           self

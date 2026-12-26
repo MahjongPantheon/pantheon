@@ -166,6 +166,7 @@ export function scenePreview() {
       characterId: 'female5',
       hasAvatar: false,
       lastUpdate: '',
+      onlineRating: { personId: fixturePlayer, rating: 0, rank: 'NOVICE' },
     } as PlayerProfile,
   });
   api.store = store;

@@ -50,6 +50,9 @@ pub struct Crossfade {
   reduced: bool,
   finished: bool,
   uploads: u64,
+  full_uploads: u64,
+  patch_uploads: u64,
+  uploaded_pixels: u64,
 }
 impl Crossfade {
   pub fn new(gl: &Gl) -> Result<Self, JsValue> {
@@ -69,6 +72,9 @@ impl Crossfade {
       reduced: false,
       finished: true,
       uploads: 0,
+      full_uploads: 0,
+      patch_uploads: 0,
+      uploaded_pixels: 0,
     })
   }
   pub fn active(&self, now: f64) -> bool {
@@ -123,6 +129,41 @@ impl Crossfade {
         Gl::UNSIGNED_BYTE,
         canvas,
       );
+    self.uploads += 1;
+    self.full_uploads += 1;
+    self.uploaded_pixels += size[0] as u64 * size[1] as u64;
+  }
+  pub fn patch(&mut self, canvas: &HtmlCanvasElement, regions: &[crate::ui::Rect]) {
+    let g = &self.gl;
+    g.active_texture(Gl::TEXTURE0);
+    g.bind_texture(Gl::TEXTURE_2D, Some(&self.current));
+    // WebGL2 can crop a DOM source directly. A second Canvas copy would add
+    // alpha/color rounding and an unnecessary intermediate pixel buffer.
+    g.pixel_storei(Gl::UNPACK_ROW_LENGTH, canvas.width() as i32);
+    for rect in regions {
+      let [x, y, w, h] = crate::damage::pixels(*rect, canvas.width(), canvas.height());
+      if w == 0 || h == 0 {
+        continue;
+      }
+      g.pixel_storei(Gl::UNPACK_SKIP_PIXELS, x as i32);
+      g.pixel_storei(Gl::UNPACK_SKIP_ROWS, y as i32);
+      let _ = g.tex_sub_image_2d_with_i32_and_i32_and_u32_and_type_and_html_canvas_element(
+        Gl::TEXTURE_2D,
+        0,
+        x as i32,
+        y as i32,
+        w as i32,
+        h as i32,
+        Gl::RGBA,
+        Gl::UNSIGNED_BYTE,
+        canvas,
+      );
+      self.patch_uploads += 1;
+      self.uploaded_pixels += w as u64 * h as u64;
+    }
+    g.pixel_storei(Gl::UNPACK_ROW_LENGTH, 0);
+    g.pixel_storei(Gl::UNPACK_SKIP_PIXELS, 0);
+    g.pixel_storei(Gl::UNPACK_SKIP_ROWS, 0);
     self.uploads += 1;
   }
   fn capture(&self, now: f64) -> Result<WebGlTexture, JsValue> {
@@ -208,7 +249,7 @@ impl Crossfade {
     g.active_texture(Gl::TEXTURE0);
   }
   pub fn inspect(&self, now: f64) -> Value {
-    json!({"name":"interface-transition","role":"presentation","label":"","text":"","rect":[0,0,1280,768],"enabled":false,"alpha":1,"metadata":{"duration":self.duration,"progress":if self.previous.is_some(){progress(now,self.since,self.duration,self.reduced)}else{1.},"uploads":self.uploads}})
+    json!({"name":"interface-transition","role":"presentation","label":"","text":"","rect":[0,0,1280,768],"enabled":false,"alpha":1,"metadata":{"duration":self.duration,"progress":if self.previous.is_some(){progress(now,self.since,self.duration,self.reduced)}else{1.},"uploads":self.uploads,"fullUploads":self.full_uploads,"patchUploads":self.patch_uploads,"uploadedPixels":self.uploaded_pixels}})
   }
 }
 impl Drop for Crossfade {

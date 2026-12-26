@@ -31,6 +31,23 @@ use web_sys::{
   CanvasRenderingContext2d as C, HtmlCanvasElement, WebGl2RenderingContext as Gl, WebGlBuffer,
   WebGlTexture, WebGlVertexArrayObject,
 };
+/// Every input that can change the displayed console, including a score-only
+/// update with no physical tile movement and terminal/recovery snapshots.
+fn center_inputs(s: &V) -> [&V; 11] {
+  [
+    &s["currentMatchId"],
+    &s["replay"]["epoch"],
+    &s["currentRound"]["tableState"],
+    &s["currentRound"]["tilesRemaining"],
+    &s["currentRound"]["riichi"],
+    &s["currentRound"]["playerIndex"],
+    &s["currentGame"]["scores"],
+    &s["currentGame"]["greeting"],
+    &s["currentGame"]["roundConfirmationScreen"],
+    &s["currentGame"]["sessionResult"],
+    &s["differences"],
+  ]
+}
 struct Mesh {
   vao: WebGlVertexArrayObject,
   _buffer: WebGlBuffer,
@@ -115,6 +132,9 @@ pub struct World {
   shimmer_started: Option<f64>,
   drag_gaps: std::collections::HashMap<i32, (Mat4, Mat4, f64)>,
   console_key: String,
+  next_console_key: String,
+  center_inputs: Option<[V; 11]>,
+  center_revisions: u64,
   displayed_center: V,
   score_values: [i32; 4],
   score_colors: [&'static str; 4],
@@ -208,6 +228,9 @@ impl World {
       shimmer_started: None,
       drag_gaps: Default::default(),
       console_key: String::new(),
+      next_console_key: String::new(),
+      center_inputs: None,
+      center_revisions: 0,
       displayed_center: V::Null,
       score_values: [0; 4],
       score_colors: ["#F6EED8"; 4],
@@ -479,51 +502,63 @@ impl World {
     let t = &state["currentRound"]["tableState"];
     let result = &state["currentGame"]["roundConfirmationScreen"];
     let terminal = result.is_object() || state["currentGame"]["sessionResult"].is_object();
-    let previous = &self.displayed_center;
-    let same_match = previous["currentMatchId"] == state["currentMatchId"];
-    let restore =
-      previous.is_null() || !same_match || previous["replayEpoch"] != state["replay"]["epoch"];
-    if !terminal || restore {
-      self.placed_sticks = std::array::from_fn(|seat| {
-        state["currentRound"]["riichi"][seat].yes()
-          || (terminal
-            && result["status"]["riichi"]
-              .list()
+    // Compare borrowed inputs: clock/animation frames must not clone and serialize
+    // the console snapshot. Keep the pending key until required artwork is ready.
+    let inputs = center_inputs(state);
+    if self.center_inputs.as_ref().is_none_or(|old| {
+      !inputs
+        .iter()
+        .zip(old)
+        .all(|(next, previous)| *next == previous)
+    }) {
+      self.center_inputs = Some(inputs.map(Clone::clone));
+      self.center_revisions += 1;
+      let previous = &self.displayed_center;
+      let same_match = previous["currentMatchId"] == state["currentMatchId"];
+      let restore =
+        previous.is_null() || !same_match || previous["replayEpoch"] != state["replay"]["epoch"];
+      if !terminal || restore {
+        self.placed_sticks = std::array::from_fn(|seat| {
+          state["currentRound"]["riichi"][seat].yes()
+            || (terminal
+              && result["status"]["riichi"]
+                .list()
+                .iter()
+                .any(|id| *id == t["players"][seat]))
+        });
+        let new_round = restore
+          || previous["currentRound"]["tableState"]["players"] != t["players"]
+          || previous["currentRound"]["tableState"]["currentRound"] != t["currentRound"]
+          || previous["currentRound"]["tableState"]["honbaCount"] != t["honbaCount"]
+          || state["currentGame"]["greeting"].is_object();
+        let mut scores = if new_round {
+          state["currentGame"]["scores"].clone()
+        } else {
+          previous["currentGame"]["scores"].clone()
+        };
+        let mut table = t.clone();
+        if terminal && restore && result.is_object() {
+          if let Some(settlement) = result["settlement"]["scores"].as_object() {
+            scores = serde_json::json!(settlement
               .iter()
-              .any(|id| *id == t["players"][seat]))
-      });
-      let new_round = restore
-        || previous["currentRound"]["tableState"]["players"] != t["players"]
-        || previous["currentRound"]["tableState"]["currentRound"] != t["currentRound"]
-        || previous["currentRound"]["tableState"]["honbaCount"] != t["honbaCount"]
-        || state["currentGame"]["greeting"].is_object();
-      let mut scores = if new_round {
-        state["currentGame"]["scores"].clone()
-      } else {
-        previous["currentGame"]["scores"].clone()
-      };
-      let mut table = t.clone();
-      if terminal && restore && result.is_object() {
-        if let Some(settlement) = result["settlement"]["scores"].as_object() {
-          scores = serde_json::json!(settlement
-            .iter()
-            .map(|(id, v)| (id.clone(), v["before"].clone()))
-            .collect::<serde_json::Map<_, _>>());
+              .map(|(id, v)| (id.clone(), v["before"].clone()))
+              .collect::<serde_json::Map<_, _>>());
+          }
+          table["currentRound"] = result["status"]["roundIndex"].clone();
+          table["honbaCount"] = result["status"]["honbaCount"].clone();
+          table["riichiOnTable"] = (result["settlement"]["riichiPool"]["before"].n() / 1000
+            + result["status"]["riichi"].list().len() as i32)
+            .into();
         }
-        table["currentRound"] = result["status"]["roundIndex"].clone();
-        table["honbaCount"] = result["status"]["honbaCount"].clone();
-        table["riichiOnTable"] = (result["settlement"]["riichiPool"]["before"].n() / 1000
-          + result["status"]["riichi"].list().len() as i32)
-          .into();
+        self.displayed_center = serde_json::json!({"currentMatchId":state["currentMatchId"],"replayEpoch":state["replay"]["epoch"],"currentRound":{"tableState":table,"tilesRemaining":state["currentRound"]["tilesRemaining"]},"currentGame":{"scores":scores}});
       }
-      self.displayed_center = serde_json::json!({"currentMatchId":state["currentMatchId"],"replayEpoch":state["replay"]["epoch"],"currentRound":{"tableState":table,"tilesRemaining":state["currentRound"]["tilesRemaining"]},"currentGame":{"scores":scores}});
+      self.displayed_center["differences"] = state["differences"].clone();
+      // The local seat is also needed by the console's four oriented rows.
+      self.displayed_center["currentRound"]["playerIndex"] =
+        state["currentRound"]["playerIndex"].clone();
+      self.next_console_key = self.displayed_center.to_string();
     }
-    self.displayed_center["differences"] = state["differences"].clone();
-    // The local seat is also needed by the console's four oriented rows.
-    self.displayed_center["currentRound"]["playerIndex"] =
-      state["currentRound"]["playerIndex"].clone();
-    let key = self.displayed_center.to_string();
-    if key != self.console_key && a.ready() {
+    if self.next_console_key != self.console_key && a.ready() {
       let state = &self.displayed_center;
       let t = &state["currentRound"]["tableState"];
       let scores = &state["currentGame"]["scores"];
@@ -540,7 +575,7 @@ impl World {
         Gl::LINEAR_MIPMAP_LINEAR as i32,
       );
       g.generate_mipmap(Gl::TEXTURE_2D);
-      self.console_key = key;
+      self.console_key.clone_from(&self.next_console_key);
     }
     self.scene.settle(now);
     let pieces_visible = revealing || !s["currentGame"]["roundConfirmationScreen"].is_object();
@@ -927,6 +962,7 @@ impl World {
       norm([information[4], information[5], information[6]]),
     ];
     serde_json::json!({
+      "consoleRevisions":self.center_revisions,
       "infoAxes":info_axes,"projection":vp(),"view":view(),"lighting":{"cameraLight":transform(camera(), [0.,12.,0.])},
       "shadows":{"patches":self.contact_state.patches,"uploads":self.contact_state.uploads,"maps":0,"renderTargets":[],"batches":usize::from(!self.contact_state.patches.is_empty()),"center":true,"contacts":self.contact_state.patches.len(),"zones":zones},
       "backPlacements":self.backs.physical.iter().enumerate().map(|(id,crop)|serde_json::json!({"id":id,"crop":crop})).collect::<Vec<_>>(),
@@ -1498,4 +1534,32 @@ fn effect_width(matrix: Mat4) -> f64 {
   let length =
     ((matrix[8] as f64).powi(2) + (matrix[9] as f64).powi(2) + (matrix[10] as f64).powi(2)).sqrt();
   3.6 * length
+}
+
+#[cfg(test)]
+mod console_tests {
+  use super::*;
+  #[test]
+  fn console_inputs_ignore_clock_ticks_but_include_nonphysical_updates() {
+    let state = serde_json::json!({"currentMatchId":"one", "currentRound": {
+      "tableState":{"players":[1,2,3,4],"currentRound":0},"tilesRemaining":70,
+      "riichi":[false,false,false,false],"playerIndex":0
+    },"currentGame":{"scores":{"1":25000,"2":25000,"3":25000,"4":25000}}});
+    let mut next = state.clone();
+    next["clock"] = serde_json::json!({"deadline":10000});
+    assert_eq!(center_inputs(&state), center_inputs(&next));
+    next["currentGame"]["scores"]["1"] = 24000.into();
+    assert_ne!(center_inputs(&state), center_inputs(&next));
+    for field in ["greeting", "roundConfirmationScreen", "sessionResult"] {
+      next = state.clone();
+      next["currentGame"][field] = serde_json::json!({});
+      assert_ne!(center_inputs(&state), center_inputs(&next));
+    }
+    next = state.clone();
+    next["replay"] = serde_json::json!({"epoch":2});
+    assert_ne!(center_inputs(&state), center_inputs(&next));
+    next = state.clone();
+    next["differences"] = true.into();
+    assert_ne!(center_inputs(&state), center_inputs(&next));
+  }
 }

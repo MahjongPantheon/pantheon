@@ -132,6 +132,15 @@ entrance/hold/exit and avatar return without an overlapping fade or an idle gap.
 Reduced motion keeps the same handoffs and fades without scaling. Both layers
 reuse prepared GPU artwork throughout playback.
 
+Animation-only header and drawer frames repaint pixel-aligned damage regions and
+patch the existing interface texture. They retain the same Canvas painters,
+crossfade clock, clipping and input geometry; content, resource and layout changes
+still repaint the full interface. Replay player artwork keys use only that seat's
+interaction state. The table console compares borrowed inputs before rebuilding
+its cached snapshot, and reduced-motion final standings paint once on arrival.
+`skadi-redraw.spec.ts` compares partial updates with full-paint framebuffer pixels
+and hit targets at the same timestamp, alongside upload/cache regressions.
+
 Before each final scheduled hand, the table shows untranslated オーラス for one
 second, including 200 ms fades at either end. Its prepared GPU artwork uses
 outlined Source Han Sans JP Bold glyphs (SIL OFL, `assets/table-font/OFL.txt`),

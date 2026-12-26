@@ -326,6 +326,15 @@ impl Renderer {
     }
     self.interface.render(now, self.overlay_alpha);
   }
+  pub fn overlay_regions(
+    &mut self,
+    canvas: &HtmlCanvasElement,
+    regions: &[crate::ui::Rect],
+    now: f64,
+  ) {
+    self.interface.patch(canvas, regions);
+    self.interface.render(now, self.overlay_alpha);
+  }
   pub fn snow(
     &mut self,
     snow: &mut crate::snow::Snow,

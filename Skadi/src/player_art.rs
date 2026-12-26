@@ -56,6 +56,7 @@ impl Ui {
       let images: Vec<_> = (1..=6)
         .map(|rank| self.a.image_info(&format!("ranks/rating-stars-{rank}.svg")))
         .collect();
+      let seat_command = format!("seat:{}", (local + side) % 4);
       let key = json!([
         player,
         declarations::mirrored(&self.a, player["character"].s(), side),
@@ -75,9 +76,9 @@ impl Ui {
         images,
         if state["replay"].is_object() {
           vec![
-            self.v.focus.clone(),
-            self.v.pressed.clone(),
-            self.v.keyboard_focus.clone(),
+            self.v.focus == seat_command,
+            self.v.pressed == seat_command,
+            self.v.keyboard_focus == seat_command,
           ]
         } else {
           vec![]
