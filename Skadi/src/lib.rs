@@ -966,6 +966,14 @@ impl Client {
       .iter()
       .any(|c| c["name"] == "hud-connection")
       .into();
+    scene["tileArtwork"] = self.ui.a.value_style.clone().into();
+    scene["tileAtlas"] = self
+      .ui
+      .a
+      .value_image()
+      .map(|image| image.src())
+      .unwrap_or_default()
+      .into();
     scene["announcements"] = self.renderer.announcements(&self.cuts, self.now);
     scene["declarationTitles"] = self.renderer.title_draws();
     scene["paintCounts"] = self.renderer.paint_counts();
@@ -1130,6 +1138,12 @@ impl Client {
   }
   pub fn result_face_image(&self, id: i32) -> JsValue {
     self.ui.a.prepared_face(id, self.ui.v.red)
+  }
+  pub fn result_face_rect(&self, id: i32) -> js_sys::Array {
+    crate::tile::frame(id / 4)
+      .into_iter()
+      .map(JsValue::from_f64)
+      .collect()
   }
   pub fn set_preparation(&mut self, preparer: js_sys::Function) {
     self.ui.a.preparer = Some(preparer);

@@ -123,6 +123,7 @@ pub struct World {
   instances: WebGlBuffer,
   atlas: WebGlTexture,
   back: WebGlTexture,
+  back_key: String,
   fabric: WebGlTexture,
   floor: WebGlTexture,
   console: WebGlTexture,
@@ -219,6 +220,7 @@ impl World {
       instances,
       atlas: texture(g)?,
       back: texture(g)?,
+      back_key: String::new(),
       fabric: texture(g)?,
       floor: texture(g)?,
       console: texture(g)?,
@@ -468,21 +470,19 @@ impl World {
     drag: Option<(i32, f32, f32)>,
     revealing: bool,
   ) {
-    if a.atlas_key != s["back"].s()
-      && a
-        .image(&format!("cosmetics/back-{}.avif", s["back"].s()))
-        .is_some()
-    {
-      let c = a.atlas(s["back"].s());
-      Self::canvas(g, &self.atlas, &c);
-      g.tex_parameteri(
-        Gl::TEXTURE_2D,
-        Gl::TEXTURE_MIN_FILTER,
-        Gl::LINEAR_MIPMAP_LINEAR as i32,
-      );
-      g.generate_mipmap(Gl::TEXTURE_2D);
+    if a.atlas_key != a.value_style {
+      if let Some(image) = a.value_image() {
+        Self::image(g, &self.atlas, image);
+        for axis in [Gl::TEXTURE_WRAP_S, Gl::TEXTURE_WRAP_T] {
+          g.tex_parameteri(Gl::TEXTURE_2D, axis, Gl::CLAMP_TO_EDGE as i32);
+        }
+        a.atlas_key.clone_from(&a.value_style);
+      }
+    }
+    if self.back_key != s["back"].s() {
       if let Some(image) = a.image(&format!("cosmetics/back-{}.avif", s["back"].s())) {
         Self::image(g, &self.back, image);
+        self.back_key = s["back"].s().into();
       }
     }
     if self.style != s["surface"].s() {
@@ -799,7 +799,7 @@ impl World {
     g.use_program(Some(&self.tiles));
     g.uniform1i(
       self.tiles.location(g, "backRotation").as_ref(),
-      i32::from(a.atlas_key == "cedar"),
+      i32::from(self.back_key == "cedar"),
     );
     g.bind_vertex_array(Some(&self.tile_vao));
     g.bind_buffer(Gl::ARRAY_BUFFER, Some(&self.instances));

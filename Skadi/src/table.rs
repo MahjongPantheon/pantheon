@@ -1670,38 +1670,14 @@ impl Ui {
     self.c.fill();
     self.c.clip();
     if let Some(id) = id {
-      let [sx, sy, sw, sh] = crate::tile::crop(id / 4);
       let [fx, fy, fw, fh] =
         crate::tile::fit(id / 4, crate::tile::face_rect([-bw / 2., -bh / 2., bw, bh]));
-      if self.v.red && matches!(id, 19 | 55 | 91) {
-        if let Some(face) = self.a.red_image(id) {
-          let _ = self
-            .c
-            .draw_image_with_html_image_element_and_sw_and_sh_and_dx_and_dy_and_dw_and_dh(
-              face, sx, sy, sw, sh, fx, fy, fw, fh,
-            );
-          let width = face.natural_width();
-          let height = face.natural_height();
-          self.region(
-            &format!("{name}-face"),
-            "",
-            "img",
-            [bx + bw / 2. + fx, by + bh / 2. + fy, fw, fh],
-          );
-          if let Some(record) = self.controls.borrow_mut().last_mut() {
-            record["naturalWidth"] = width.into();
-            record["naturalHeight"] = height.into();
-          }
-        }
-      } else if let Some(face) = self.a.image(&model::face(id / 4)) {
-        let _ = self
-          .c
-          .draw_image_with_html_image_element_and_sw_and_sh_and_dx_and_dy_and_dw_and_dh(
-            face, sx, sy, sw, sh, fx, fy, fw, fh,
-          );
-        let source = face.src();
-        let width = face.natural_width();
-        let height = face.natural_height();
+      if self.a.draw_value(&self.c, id, self.v.red, [fx, fy, fw, fh]) {
+        let source = self
+          .a
+          .value_image()
+          .map(|image| image.src())
+          .unwrap_or_default();
         self.region(
           &format!("{name}-face"),
           "",
@@ -1710,8 +1686,9 @@ impl Ui {
         );
         if let Some(record) = self.controls.borrow_mut().last_mut() {
           record["source"] = source.into();
-          record["naturalWidth"] = width.into();
-          record["naturalHeight"] = height.into();
+          record["naturalWidth"] = crate::tile::ATLAS_WIDTH.into();
+          record["naturalHeight"] = crate::tile::ATLAS_HEIGHT.into();
+          record["sourceRect"] = serde_json::json!(crate::tile::frame(id / 4));
         }
       }
     } else if let Some(back) = self

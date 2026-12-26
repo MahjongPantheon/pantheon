@@ -25,6 +25,23 @@ pub const FACE_WIDTH: f32 = WIDTH - 2. * (RADIUS + INK_INSET);
 pub const PITCH: f32 = WIDTH + GAP;
 pub const ASPECT: f64 = LENGTH as f64 / WIDTH as f64;
 
+pub const ATLAS_WIDTH: u32 = 1856;
+pub const ATLAS_HEIGHT: u32 = 1660;
+pub fn atlas_name(style: &str) -> &'static str {
+  match style {
+    "aligned" => "tiles/tile-values-aligned.png",
+    _ => "tiles/tile-values-original.png",
+  }
+}
+pub fn frame(kind: i32) -> [f64; 4] {
+  let kind = kind.clamp(0, 33);
+  [
+    (kind % 8 * 232 + 16) as f64,
+    (kind / 8 * 332 + 16) as f64,
+    200.,
+    300.,
+  ]
+}
 // Keep the authored 200 × 300 canvas intact for every tile value.
 // Value-specific cropping and enlargement made the original artwork inconsistent.
 pub fn crop(_kind: i32) -> [f64; 4] {

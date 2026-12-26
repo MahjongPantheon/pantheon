@@ -18,7 +18,7 @@
 pub use crate::kit::theme::*;
 use crate::{
   assets::{surface, Assets},
-  model::{face, Data},
+  model::Data,
 };
 use js_sys::Function;
 use serde::Serialize;
@@ -431,23 +431,8 @@ impl Ui {
     self.c.fill();
     self.c.clip();
     if id >= 0 {
-      let [sx, sy, sw, sh] = crate::tile::crop(id / 4);
-      let [dx, dy, dw, dh] = crate::tile::fit(id / 4, crate::tile::face_rect([x, y, w, h]));
-      if self.v.red && matches!(id, 19 | 55 | 91) {
-        if let Some(face) = self.a.red_face(id) {
-          let _ = self
-            .c
-            .draw_image_with_html_canvas_element_and_sw_and_sh_and_dx_and_dy_and_dw_and_dh(
-              face, sx, sy, sw, sh, dx, dy, dw, dh,
-            );
-        }
-      } else if let Some(image) = self.a.image(&face(id / 4)) {
-        let _ = self
-          .c
-          .draw_image_with_html_image_element_and_sw_and_sh_and_dx_and_dy_and_dw_and_dh(
-            image, sx, sy, sw, sh, dx, dy, dw, dh,
-          );
-      }
+      let target = crate::tile::fit(id / 4, crate::tile::face_rect([x, y, w, h]));
+      self.a.draw_value(&self.c, id, self.v.red, target);
     }
     self.c.restore();
   }

@@ -34,10 +34,12 @@ test('physical tile artwork stays readable in all suits at normal and compact si
   await page.waitForFunction(() => !!(window as any).__skadiSceneTest);
   await page.evaluate(() => (window as any).__skadiSceneTest.whenIdle());
   for (const start of [0, 9, 18]) {
-    await page.evaluate(async (first) => {
-      const path = '/app/testing/sceneInspection.ts';
-      const scene = (await import(path)).currentScene();
-      const state = scene.state();
+    await page.evaluate((first) => {
+      const canvas = document.querySelector('.applicationCanvas') as HTMLCanvasElement & {
+        skadiState(): any;
+        skadiApply(state: any): void;
+      };
+      const state = canvas.skadiState();
       const hand = Array.from({ length: 9 }, (_, i) => (first + i) * 4);
       hand.push(
         ...[19, 55, 91].filter((id) => Math.floor(id / 4 / 9) !== Math.floor(first / 9)),
@@ -53,7 +55,7 @@ test('physical tile artwork stays readable in all suits at normal and compact si
       state.currentRound.discards = [Array.from({ length: 18 }, (_, i) => i * 4 + 2), [], [], []];
       state.currentRound.riichiOnTile = [2, -1, -1, -1];
       state.currentRound.melds = [[], [], [], []];
-      scene.client.update(JSON.stringify(state), performance.now());
+      canvas.skadiApply(state);
     }, start);
     for (const width of [1280, 640]) {
       await page.setViewportSize({ width, height: width === 1280 ? 768 : 480 });

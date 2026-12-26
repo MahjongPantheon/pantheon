@@ -24,7 +24,9 @@ THIRD-PARTY EXCEPTIONS AND ATTRIBUTION
    vectorization author, and refinements by WarL0ckNet. This includes
    MAN_1.avif through MAN_9.avif, PIN_1.avif through PIN_9.avif,
    SOU_1.avif through SOU_9.avif, and TON.avif, NAN.avif, SHA.avif, PEI.avif,
-   HAKU.avif, HATSU.avif and CHUN.avif, and derivatives of that artwork.
+   HAKU.avif, HATSU.avif and CHUN.avif. They are packed into
+   tiles/tile-values-original.png, which retains GNU GPL version 3.
+   Derivatives of this artwork retain the same license.
    Full GNU GPL v3 text is included below. The CC grant does not relicense
    this third-party artwork.
 

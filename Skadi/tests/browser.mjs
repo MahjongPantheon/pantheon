@@ -214,7 +214,7 @@ try {
       await page.waitForLoadState('networkidle');
       await page.waitForFunction(async () => {
         const cache = await caches.open('skadi-resources');
-        return (await cache.keys()).some((r) => r.url.includes('/assets/MAN_1-'));
+        return (await cache.keys()).some((r) => r.url.includes('/assets/tile-values-original-'));
       });
       await shot('online');
       const beforeArt = await tileArtwork(),

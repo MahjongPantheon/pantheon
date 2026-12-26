@@ -211,10 +211,11 @@ export function sceneObservers() {
             | HTMLCanvasElement
             | HTMLImageElement;
           const canvas = document.createElement('canvas');
-          canvas.width = image instanceof HTMLImageElement ? image.naturalWidth : image.width;
-          canvas.height = image instanceof HTMLImageElement ? image.naturalHeight : image.height;
+          const [sx, sy, sw, sh] = client.result_face_rect(c.metadata.tileId).map(Number);
+          canvas.width = sw;
+          canvas.height = sh;
           const context = canvas.getContext('2d')!;
-          context.drawImage(image, 0, 0);
+          context.drawImage(image, sx, sy, sw, sh, 0, 0, sw, sh);
           const data = context.getImageData(0, 0, canvas.width, canvas.height).data;
           let ink = 0,
             red = 0,

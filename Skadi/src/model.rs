@@ -55,20 +55,6 @@ pub fn rank(value: &str) -> (usize, &'static str) {
   }
 }
 
-pub fn face(i: i32) -> String {
-  match i {
-    0..=26 => format!(
-      "{}_{}.avif",
-      ["MAN", "PIN", "SOU"][i as usize / 9],
-      i % 9 + 1
-    ),
-    27..=33 => format!(
-      "{}.avif",
-      ["TON", "NAN", "SHA", "PEI", "HAKU", "HATSU", "CHUN"][i as usize - 27]
-    ),
-    _ => String::new(),
-  }
-}
 pub fn dora(id: i32, r: &V) -> bool {
   (r["redDora"] != false && matches!(id, 19 | 55 | 91))
     || r["doraIndicators"].list().iter().any(|v| {
@@ -516,9 +502,20 @@ mod tests {
 
 #[test]
 fn atlas_covers_all_tile_types() {
-  let names: std::collections::HashSet<_> = (0..34).map(face).collect();
-  assert_eq!(names.len(), 34);
-  assert!(names.contains("CHUN.avif"));
+  let frames: std::collections::HashSet<_> = (0..34)
+    .map(|kind| {
+      let [x, y, w, h] = crate::tile::frame(kind);
+      assert!(
+        x >= 16.
+          && y >= 16.
+          && x + w < crate::tile::ATLAS_WIDTH as f64
+          && y + h < crate::tile::ATLAS_HEIGHT as f64
+      );
+      (x as u32, y as u32)
+    })
+    .collect();
+  assert_eq!(frames.len(), 34);
+  assert_eq!(crate::tile::frame(33), [248., 1344., 200., 300.]);
 }
 
 /// Authored physical meld coordinates in Tile.W/Tile.H world units.
