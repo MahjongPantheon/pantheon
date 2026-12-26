@@ -36,3 +36,4 @@ export function detectPlatform(source: BrowserNavigator) {
 
 export const clientPlatform = detectPlatform(navigator);
 export const isMobileDevice = () => clientPlatform.mobile;
+export const needsLandscapeOrientation = () => isMobileDevice() && innerWidth < innerHeight;

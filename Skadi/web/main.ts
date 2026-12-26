@@ -31,6 +31,7 @@ import { canvasControls, applicationInspection } from './inspection';
 import { cacheStartupResources } from '../app/gui/helpers/startupResourceCache';
 import { storage } from '../app/storage';
 import { spectatorMatchPattern } from '../../Common/spectator';
+import { needsLandscapeOrientation } from '../app/platform';
 
 const assets = import.meta.glob<string>('../assets/**/*.{avif,svg,mp3,png,woff2,glb}', {
   eager: true,
@@ -180,7 +181,7 @@ async function mount() {
     client.resize(
       Math.round(canvas.parentElement!.getBoundingClientRect().width * devicePixelRatio),
       Math.round(canvas.parentElement!.getBoundingClientRect().height * devicePixelRatio),
-      innerWidth < innerHeight,
+      needsLandscapeOrientation(),
       matchMedia('(prefers-reduced-motion: reduce)').matches
     );
   };
@@ -207,7 +208,8 @@ async function mount() {
     probe?.beforeRustFrame();
     const commands = client.frame(time, Date.now());
     probe?.afterRustFrame();
-    if (innerWidth < innerHeight && !orientationHost) {
+    const portrait = needsLandscapeOrientation();
+    if (portrait && !orientationHost) {
       const screen = canvas.closest('.gameScreen')!;
       orientationHost = document.createElement('div');
       orientationHost.className = 'menuCanvas';
@@ -221,7 +223,7 @@ async function mount() {
       // Preserve the actual WebGL surface and context while moving it out of
       // the hidden gameplay viewport. Rust draws the orientation UI on it.
       orientationHost.append(canvas);
-    } else if (innerWidth >= innerHeight && orientationHost) {
+    } else if (!portrait && orientationHost) {
       document.querySelector('.gameTable')!.append(canvas);
       orientationHost.remove();
       orientationHost = undefined;

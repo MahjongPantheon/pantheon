@@ -170,7 +170,14 @@ try {
         'Context restoration must preserve all tile transforms'
       );
       await page.setViewportSize({ width: 576, height: 960 });
-      await wait('fullscreen');
+      await page.evaluate(
+        () =>
+          new Promise((resolve) => {
+            requestAnimationFrame(() => requestAnimationFrame(resolve));
+          })
+      );
+      await wait('tile:0');
+      assert.ok(!(await controls()).some((control) => control.name === 'orientation-required'));
       await shot('portrait');
       await page.setViewportSize({ width: 960, height: 576 });
       await wait('tile:0');

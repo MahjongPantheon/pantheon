@@ -633,8 +633,8 @@ test('SKADI-060: character portraits retain framing, animation and local biograp
   await clickInterface(page, 'menu-back');
   await interfaceScreen(page, 'home');
   await page.setViewportSize({ width: 390, height: 844 });
-  await interfaceScreen(page, 'rotate');
+  await interfaceScreen(page, 'home');
   await expect(
     canvasUi(page).getByRole('dialog', { name: 'Landscape orientation required' })
-  ).toBeVisible();
+  ).toHaveCount(0);
 });

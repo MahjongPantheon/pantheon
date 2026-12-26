@@ -48,6 +48,116 @@ const deviceProfiles = [
   ['Windows touch laptop', windows, 'Win32', false],
 ] as const;
 
+for (const [name, userAgent, platform, mobile, touch] of [
+  ['Desktop browser', windows, 'Win32', false, false],
+  ...deviceProfiles.map(
+    ([device, agent, system, handheld]) => [device, agent, system, handheld, true] as const
+  ),
+] as const) {
+  test(`${name}: portrait orientation is restricted only on phones and tablets`, async ({
+    browser,
+  }, info) => {
+    test.setTimeout(60_000);
+    const context = await addonContext(browser, {
+      ...options,
+      userAgent,
+      isMobile: mobile,
+      hasTouch: touch,
+      viewport: mobile ? { width: 1100, height: 700 } : { width: 700, height: 1100 },
+    });
+    await context.addInitScript(
+      ({ system, points }) => {
+        Object.defineProperty(navigator, 'platform', { value: system });
+        Object.defineProperty(navigator, 'maxTouchPoints', { value: points });
+      },
+      { system: platform, points: touch ? 5 : 0 }
+    );
+    try {
+      const page = await context.newPage();
+      const ui = canvasUi(page);
+      const prompt = ui.getByRole('dialog', {
+        name: 'Landscape orientation required',
+        exact: true,
+      });
+      for (const screen of ['home', 'game-table']) {
+        await page.goto(
+          new URL(`/screen-preview?embedded=1&screen=${screen}`, process.env.SKADI_URL).href
+        );
+        await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true', {
+          timeout: 30_000,
+        });
+        const canvas = page.locator('.applicationCanvas');
+        const original = await canvas.elementHandle();
+        await canvas.evaluate((element) => {
+          element.dataset.orientationLosses = '0';
+          element.addEventListener('webglcontextlost', () => {
+            element.dataset.orientationLosses = String(
+              Number(element.dataset.orientationLosses) + 1
+            );
+          });
+        });
+        const contents =
+          screen === 'home'
+            ? ui.getByRole('button', { name: 'Common lobby', exact: true })
+            : ui.getByRole('group', { name: 'Game HUD', exact: true });
+        await canvasExpect(contents).toBeVisible();
+        for (const viewport of [
+          { width: 700, height: 1100 },
+          { width: 1100, height: 700 },
+          { width: 700, height: 1100 },
+        ]) {
+          await page.setViewportSize(viewport);
+          await page.evaluate(
+            () =>
+              new Promise<void>((resolve) => {
+                requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+              })
+          );
+          const blocked = mobile && viewport.height > viewport.width;
+          if (blocked) {
+            await canvasExpect(prompt).toBeVisible();
+            await expect
+              .poll(() => page.evaluate(() => window.__skadiUi.state().screen))
+              .toBe('rotate');
+            await expect(page.locator('.gameTable canvas')).toBeHidden();
+          } else {
+            await canvasExpect(prompt).toHaveCount(0);
+            await expect
+              .poll(() => page.evaluate(() => window.__skadiUi.state().screen === 'rotate'))
+              .toBe(false);
+            await expect(page.locator('.gameTable canvas')).toBeVisible();
+            await canvasExpect(contents).toBeVisible();
+            const bounds = (await canvas.boundingBox())!;
+            expect(bounds.width / bounds.height).toBeCloseTo(1280 / 768, 2);
+            expect(bounds.x + bounds.width).toBeLessThanOrEqual(viewport.width + 1);
+            expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height + 1);
+          }
+          expect(
+            await original.evaluate(
+              (element) => document.querySelector('.applicationCanvas') === element
+            )
+          ).toBe(true);
+          await expect(canvas).toHaveAttribute('data-orientation-losses', '0');
+        }
+        await page.screenshot({ path: info.outputPath(`${screen}-portrait.png`) });
+        if (!mobile) {
+          await ui.getByRole('button', { name: 'Settings', exact: true }).click();
+          await canvasExpect(
+            ui.getByRole('dialog', { name: 'Game settings', exact: true })
+          ).toBeVisible();
+          await ui.getByRole('button', { name: 'Close settings', exact: true }).click();
+          await canvasExpect(contents).toBeVisible();
+        }
+        await page.setViewportSize({ width: 1100, height: 700 });
+        await canvasExpect(prompt).toHaveCount(0);
+        await canvasExpect(contents).toBeVisible();
+      }
+    } finally {
+      await context.close();
+    }
+  });
+}
+
 for (const [name, userAgent, platform, mobile] of deviceProfiles)
   test(`${name}: common lobby actions and event chat follow the device type`, async ({
     browser,

@@ -17,6 +17,7 @@
 
 import type { Client } from '../pkg/skadi_rust';
 import type { Bridge } from './bridge';
+import { needsLandscapeOrientation } from '../app/platform';
 
 type Rect = [number, number, number, number];
 type Node = {
@@ -148,7 +149,7 @@ export function applicationInspection(
       headerPhase: JSON.parse(client.status()).headerPhase,
       screen: JSON.parse(client.status()).loading
         ? 'loading'
-        : innerHeight > innerWidth
+        : needsLandscapeOrientation()
           ? 'rotate'
           : bridge.inspectMenu().screen,
     }),

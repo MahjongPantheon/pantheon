@@ -563,6 +563,13 @@ test('text blocks fade smoothly on the GPU before letters start, while Haruka st
 test('the welcome waits behind the orientation prompt before starting its appearance and text', async ({
   page,
 }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'userAgent', {
+      value:
+        'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
+    });
+    Object.defineProperty(navigator, 'userAgentData', { value: undefined });
+  });
   await page.setViewportSize({ width: 640, height: 960 });
   await page.goto(new URL('/?preview=welcome', process.env.SKADI_URL).href);
   await expect(

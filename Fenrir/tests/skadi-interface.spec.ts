@@ -314,12 +314,12 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
   await interfaceScreen(page, 'home');
   await page.setViewportSize({ width: 390, height: 640 });
   await page.waitForTimeout(200);
-  await interfaceScreen(page, 'rotate');
+  await interfaceScreen(page, 'home');
   await expect(
     canvasUi(page).getByRole('dialog', { name: 'Landscape orientation required' })
-  ).toBeVisible();
-  await expect(canvasUi(page).getByRole('button', { name: 'My team', exact: true })).toHaveCount(0);
-  await page.screenshot({ path: info.outputPath('rotate-required.png') });
+  ).toHaveCount(0);
+  await expect(canvasUi(page).getByRole('button', { name: 'My team', exact: true })).toBeVisible();
+  await page.screenshot({ path: info.outputPath('home-desktop-portrait.png') });
   await page.setViewportSize({ width: 844, height: 390 });
   await interfaceScreen(page, 'home');
   await page.screenshot({ path: info.outputPath('home-small-landscape.png') });
@@ -336,10 +336,9 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
   });
   await sameCanvas();
   await page.setViewportSize({ width: 390, height: 844 });
-  await interfaceScreen(page, 'rotate');
-  await expect(page.locator('.gameTable canvas')).toBeHidden();
+  await expect(page.locator('.gameTable canvas')).toBeVisible();
   await expect(canvas).toBeVisible();
-  await expect(canvasUi(page).getByRole('group', { name: 'Game HUD' })).toBeHidden();
+  await expect(canvasUi(page).getByRole('group', { name: 'Game HUD' })).toBeVisible();
   await sameCanvas();
   await expect
     .poll(() =>
@@ -350,7 +349,7 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
         )
     )
     .toBeLessThan(0.01);
-  await page.screenshot({ path: info.outputPath('rotate-during-game.png') });
+  await page.screenshot({ path: info.outputPath('game-desktop-portrait.png') });
   await page.setViewportSize({ width: 844, height: 390 });
   await expect(page.locator('.gameTable canvas')).toBeVisible();
   await expect(

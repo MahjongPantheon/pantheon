@@ -280,10 +280,10 @@ test('SKADI-001: Player starts a practice game with three policy bots', async ({
     expect(hasDraw()).toBe(false);
     await page.screenshot({ path: test.info().outputPath('greeting.png') });
     await page.setViewportSize({ width: 390, height: 844 });
-    await expect(page.locator('.gameTable canvas')).toBeHidden();
+    await expect(page.locator('.gameTable canvas')).toBeVisible();
     await expect(
       canvasUi(page).getByRole('dialog', { name: 'Landscape orientation required' })
-    ).toBeVisible();
+    ).toHaveCount(0);
     await page.setViewportSize({ width: 960, height: 720 });
     await expect(page.locator('.gameTable canvas')).toBeVisible();
     await expect(

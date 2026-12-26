@@ -72,7 +72,9 @@ The replay screen also exports the complete loaded game as standard Tenhou6 JSON
 in a new tab. This works offline and for external replay URLs; exported JSON
 contains no Pantheon extension or player-profile metadata.
 
-The portrait-orientation fallback includes **Install application**. It opens the
+Phones and tablets show the orientation fallback in portrait. Desktop browsers
+keep menus and games available in tall windows, using the fitted landscape canvas.
+The mobile portrait-orientation fallback includes **Install application**. It opens the
 browser's saved PWA installation prompt when available and otherwise explains
 manual installation through the Share or main menu. The button is hidden when
 running as an installed application.
