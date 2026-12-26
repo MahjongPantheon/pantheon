@@ -491,28 +491,19 @@ impl Ui {
     self.groups.pop();
   }
   fn cafe_actions(&mut self, s: &V) {
-    self.region("lobby-choices", "", "group", [112., 232., 416., 400.]);
+    self.region("lobby-choices", "", "group", [112., 232., 416., 296.]);
     if s["lobbyRules"].is_object() {
       self.lobby_action(
         "lobby-rules",
         "lobby-rules",
         &self.tr("Common lobby rules"),
         "replay/rounds.svg",
-        [120., 552., 400., 72.],
+        [120., 448., 400., 72.],
         true,
         false,
       );
     }
     let waiting = s["waiting"].yes();
-    self.lobby_action(
-      "friendly",
-      "friendly-match",
-      &self.tr("Friendly match"),
-      "characters.svg",
-      [120., 448., 400., 72.],
-      !waiting,
-      false,
-    );
     for (index, (cmd, name, label, file, enabled)) in [
       (
         if waiting { "cancel" } else { "join" },

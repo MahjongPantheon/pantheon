@@ -21,7 +21,7 @@ Each issue has its own commit. References below are local Git commit IDs.
 | SK-09 | `f5612693c` | Show prospective Riichi instead of No yaku while selecting a riichi discard; preserve damaten legality and authoritative scoring. |
 | SK-10 | `7dcc44a63` | Animate current-hand and carried riichi deposits together and show points on both result pages. Preserve honba and settlement totals. |
 | SK-11 | `f67fe271c` | Separate replay transport controls from the final-results return button. |
-| SK-12 | `2bd733181` | Expose exhausted nickname reads, recover on a later successful refresh, and reject stale account responses. Earlier bounded retries and nickname setup already existed. |
+| SK-12 | `2bd733181` | Expose exhausted nickname reads, recover on a later successful refresh, and reject In cstale account responses. Earlier bounded retries and nickname setup already existed. |
 | SK-13 | `6144d2de2`, `9d411f8db` | Explain full East-only challenge victory, decline/forfeit consequences and resumability; require confirmation for an explicit forfeit. |
 | SK-14 | `2d2a833cb` | Derive navigation badges from authoritative unclaimed achievements; refresh the profile when returning and update after claims. |
 | SK-15 | `114b859e7` | Show the existing crystal balance in the main menu/lobby, preserving Zen behavior. |

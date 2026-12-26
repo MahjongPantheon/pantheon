@@ -255,8 +255,8 @@ test('common lobby actions are centered without a panel and event actions stay b
   test.setTimeout(120000);
   const observed = errorsAndConnections(page);
   for (const [screen, names] of [
-    ['lobby', ['join-match', 'practice', 'friendly-match']],
-    ['guest', ['join-match', 'practice', 'friendly-match']],
+    ['lobby', ['join-match', 'practice']],
+    ['guest', ['join-match', 'practice']],
     ['event-lobby', ['lobby-rules', 'watch-games', 'join-match']],
     ['tournament-seated', ['lobby-rules', 'watch-games']],
   ] as const) {
@@ -313,6 +313,7 @@ test('common lobby actions are centered without a panel and event actions stay b
         expect(heading).toBeUndefined();
         expect(chat).toBeUndefined();
         expect(current.some((control) => control.name === 'watch-games')).toBe(false);
+        expect(current.some((control) => control.name === 'friendly-match')).toBe(false);
         expect(
           current.some((control) =>
             ['cafe-welcome', 'chat-message', 'chat-scrollbar', 'send-message'].includes(
