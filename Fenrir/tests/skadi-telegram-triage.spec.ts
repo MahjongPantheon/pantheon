@@ -391,7 +391,7 @@ test('SK-12: an exhausted nickname read is visible and stale account reads canno
   });
 });
 
-test('SK-16: rank and spectator links have visible explanations and copy feedback', async ({
+test('SK-16: rank has an explanation and spectator links show feedback only after copying', async ({
   page,
 }) => {
   await page.goto(new URL('/screen-preview?embedded=1&screen=profile', process.env.SKADI_URL).href);
@@ -413,17 +413,15 @@ test('SK-16: rank and spectator links have visible explanations and copy feedbac
       scene.client.update(JSON.stringify(state), performance.now());
     }, message);
   await feedback('');
+  expect((await canvasUi(page).all()).some((c) => c.name === 'watch-link-caption')).toBe(false);
+  await feedback('Watch link copied');
   await expect
     .poll(
       async () => (await canvasUi(page).all()).find((c) => c.name === 'watch-link-caption')?.text
     )
-    .toBe('Copy watch link');
-  await feedback('Link copied');
-  await expect
-    .poll(
-      async () => (await canvasUi(page).all()).find((c) => c.name === 'watch-link-caption')?.text
-    )
-    .toBe('Link copied');
+    .toBe('Watch link copied');
+  await feedback('');
+  expect((await canvasUi(page).all()).some((c) => c.name === 'watch-link-caption')).toBe(false);
 });
 
 for (const [language, width, dealerRule] of [

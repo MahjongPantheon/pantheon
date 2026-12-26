@@ -558,6 +558,17 @@ test.describe('Skadi deterministic scene', () => {
     await page.setViewportSize({ width: 1280, height: 816 });
     await page.goto(new URL('/__scene-tests__?online&audio', process.env.SKADI_URL).href);
     await expect(copy).toBeVisible();
+    expect((await ui.all()).some((item) => item.name === 'watch-link-caption')).toBe(false);
+    await expect
+      .poll(() =>
+        page
+          .locator('.applicationCanvas')
+          .evaluate(
+            (canvas: any) =>
+              canvas.skadiControls().find((item: any) => item.name === 'copy-watch-icon')?.asset
+          )
+      )
+      .toBe('watch-link.svg');
     await page.evaluate(async () => {
       const scene = window.__skadiSceneTest;
       await scene.load('after-discard');
@@ -601,10 +612,14 @@ test.describe('Skadi deterministic scene', () => {
       });
     });
     await copy.click();
-    await expect(ui.getByRole('status', { name: 'Link copied' })).toBeVisible();
+    const success = ui.getByRole('status', { name: 'Watch link copied' });
+    await expect(success).toBeVisible();
+    await page.screenshot({ path: info.outputPath('watch-link-copied.png') });
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
       new URL('/watch/scene-harness?lobby=0', process.env.SKADI_URL).href
     );
+    await expect(success).toBeHidden();
+    expect((await ui.all()).some((item) => item.name === 'watch-link-caption')).toBe(false);
     await page.evaluate(() => {
       Object.defineProperty(navigator, 'clipboard', { value: undefined });
       document.execCommand = () => false;

@@ -157,5 +157,6 @@ export function nativeText(text: string, args: string[] = []) {
     );
   if (text === 'Rank: %1') return i18n._t('Rank: %1', [args[0]]);
   if (text === 'Unlocked') return i18n._t('Unlocked');
+  if (text === 'Watch link copied') return i18n._t('Watch link copied');
   return i18n._t(text, args);
 }

@@ -705,7 +705,9 @@ export class Bridge {
         const field = url.pathname.startsWith('/watch/') ? 'watchCopyStatus' : 'sessionCopyLabel';
         void copyText(url.href).then(
           () =>
-            this.showFeedback({ [field]: field === 'watchCopyStatus' ? 'Link copied' : 'Copied' }),
+            this.showFeedback({
+              [field]: field === 'watchCopyStatus' ? 'Watch link copied' : 'Copied',
+            }),
           () => this.showFeedback({ [field]: 'Copy unavailable' })
         );
         clearTimeout(this.resetCopy);

@@ -431,9 +431,9 @@ impl Ui {
           ),
           "Copy watch link",
           match s["watchCopyStatus"].s() {
-            "Link copied" => "ready.svg",
+            "Watch link copied" => "ready.svg",
             "Copy unavailable" => "close.svg",
-            _ => "link.svg",
+            _ => "watch-link.svg",
           },
           1110.,
           14.,
@@ -441,27 +441,15 @@ impl Ui {
         );
         self.tag("copy-watch-icon");
         self.tag_button("copy-watch-link");
-        self.role_text(
-          "watch-link-caption",
-          &self.tr(if s["watchCopyStatus"].s().is_empty() {
-            "Copy watch link"
-          } else {
-            s["watchCopyStatus"].s()
-          }),
-          if s["watchCopyStatus"].s().is_empty() {
-            "text"
-          } else {
-            "status"
-          },
-          [994., 92., 270., 36.],
-          18.,
-          TEXT,
-        );
         if !s["watchCopyStatus"].s().is_empty() {
-          if let Some(c) = self.controls.borrow_mut().last_mut() {
-            c["role"] = "status".into();
-            c["label"] = self.tr(s["watchCopyStatus"].s()).into();
-          }
+          self.role_text(
+            "watch-link-caption",
+            &self.tr(s["watchCopyStatus"].s()),
+            "status",
+            [994., 92., 270., 36.],
+            18.,
+            TEXT,
+          );
         }
       }
       if !s["forced"].yes() {
