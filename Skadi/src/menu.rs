@@ -161,10 +161,10 @@ impl Ui {
           false,
           order,
           "account",
-          144.,
-          true,
+          72.,
+          false,
           !s["waiting"].yes(),
-          json!({"kind":"ticket","ticket":kind,"count":account[key],"source":source}),
+          json!({"kind":"inventory","value":account[key],"source":source,"label":if kind == "GOLD" {"Gold tickets: %1"} else {"Silver tickets: %1"},"icon":format!("ticket-icon-{kind}")}),
         );
       }
       let refill = account["coins"] == 0;
@@ -211,10 +211,10 @@ impl Ui {
         false,
         2.5,
         "account",
-        158.4,
+        72.,
         false,
         true,
-        json!({"kind":"counter","value":s["gems"],"source":"gem.svg","label":"Wishing crystals: %1","icon":"gem-icon"}),
+        json!({"kind":"inventory","value":s["gems"],"source":"gem.svg","label":"Wishing crystals: %1","icon":"gem-icon"}),
       );
     }
     self
@@ -316,27 +316,31 @@ impl Ui {
           self.groups.pop();
         }
         "icon" => self.menu_action(&item, rect),
-        "ticket" => {
-          let count = data["count"].n().to_string();
-          let label = self.format(
-            if data["ticket"] == "GOLD" {
-              "Gold tickets: %1"
+        "inventory" => {
+          let count = self.tr(&format!("score:{}", data["value"].n()));
+          let label = self.format(data["label"].s(), &[&count]);
+          let contents = |ui: &mut Self| {
+            if item.command.is_empty() {
+              ui.region(&item.id, &label, "text", rect);
+              if let Some(record) = ui.controls.borrow_mut().last_mut() {
+                record["text"] = count.clone().into();
+              }
             } else {
-              "Silver tickets: %1"
-            },
-            &[&count],
-          );
-          self.btn_content(&item.command, "", rect, false, |ui| {
-            ui.tag(&item.id);
-            ui.accessible_label(&label);
+              ui.tag(&item.id);
+              ui.accessible_label(&label);
+            }
             ui.uniform_image(
               data["source"].s(),
-              &format!("ticket-icon-{}", data["ticket"].s()),
-              [x + 16., y + 21., 30., 30.],
+              data["icon"].s(),
+              [x + (w - 30.) / 2., y + 21., 30., 30.],
             );
-            ui.text(&count, [x + 58., y, w - 74., 72.], 30., TEXT);
-            ui.tag(&format!("{}-label", item.id));
-          });
+            ui.inventory_badge(&format!("{}-label", item.id), &count, rect);
+          };
+          if item.command.is_empty() {
+            self.panel_content(rect, "#3C294A", "#89729F", contents);
+          } else {
+            self.btn_content(&item.command, "", rect, false, contents);
+          }
         }
         "counter" => {
           let value = self.tr(&format!("score:{}", data["value"].n()));

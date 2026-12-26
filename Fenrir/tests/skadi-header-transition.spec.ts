@@ -40,6 +40,61 @@ async function home(page: Page) {
   await interfaceScreen(page, 'home');
 }
 
+test('ticket and crystal controls show complete counts in bottom-right badges', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(new URL('/screen-preview?embedded=1&screen=home', process.env.SKADI_URL).href);
+  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
+  for (const width of [1280, 640]) {
+    await page.setViewportSize({ width, height: width === 1280 ? 800 : 420 });
+    for (const amount of [0, 12, 123456]) {
+      await page.evaluate(async (value) => {
+        const path = '/app/testing/sceneInspection.ts';
+        const scene = (await import(path)).currentScene();
+        const state = scene.state();
+        state.account.silverTickets = value;
+        state.account.goldTickets = value;
+        state.gems = value;
+        scene.client.update(JSON.stringify(state), performance.now());
+      }, amount);
+      const value = new Intl.NumberFormat('en').format(amount);
+      await expect
+        .poll(async () => {
+          const current = await interfaceControls(page);
+          return ['ticket-SILVER', 'ticket-GOLD', 'gem-count'].every(
+            (name) => current.find((c) => c.name === name + '-label')?.text === value
+          );
+        })
+        .toBe(true);
+      const current = await interfaceControls(page);
+      for (const [name, iconName] of [
+        ['ticket-SILVER', 'ticket-icon-SILVER'],
+        ['ticket-GOLD', 'ticket-icon-GOLD'],
+        ['gem-count', 'gem-icon'],
+      ]) {
+        const button = current.find((c) => c.name === name)!.bounds;
+        const icon = current.find((c) => c.name === iconName)!.bounds;
+        const badge = current.find((c) => c.name === name + '-label')!.bounds;
+        const scale = button.height / 72;
+        expect(Math.abs(button.width - button.height)).toBeLessThan(2);
+        expect(Math.abs(icon.x + icon.width / 2 - button.x - button.width / 2)).toBeLessThan(2);
+        expect(Math.abs(icon.y + icon.height / 2 - button.y - button.height / 2)).toBeLessThan(2);
+        expect(badge.y).toBeGreaterThan(button.y + button.height / 2);
+        expect(Math.abs(button.x + button.width - badge.x - badge.width + 4 * scale)).toBeLessThan(
+          2
+        );
+        expect(
+          Math.abs(button.y + button.height - badge.y - badge.height + 5 * scale)
+        ).toBeLessThan(2);
+        expect(badge.x).toBeGreaterThan(button.x);
+        expect(icon.y + icon.height).toBeLessThanOrEqual(badge.y + 2);
+      }
+    }
+    await page.screenshot({ path: test.info().outputPath(`inventory-count-badges-${width}.png`) });
+  }
+});
+
 test('menu headers fade out, move shared controls, then fade in new controls in sequence', async ({
   page,
 }, info) => {
@@ -283,7 +338,7 @@ async function checkBalanceTransition(page: Page, screen: 'shop' | 'messages') {
     expect(badge.ancestors).toContain(header.id);
   }
   expect(
-    Math.abs(controls.find((control) => control.name === 'gem-count')!.bounds.width - 158.4)
+    Math.abs(controls.find((control) => control.name === 'gem-count')!.bounds.width - 72)
   ).toBeLessThan(1);
   await canvasUi(page).getByRole('button', { name: 'Back', exact: true }).click();
   await interfaceScreen(page, 'home');

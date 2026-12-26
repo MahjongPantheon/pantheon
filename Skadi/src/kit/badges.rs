@@ -75,6 +75,16 @@ impl Ui {
   pub fn notification_badge(&mut self, name: &str, value: &str, rect: Rect) {
     self.count_badge(name, value, rect, "#ff3b30");
   }
+  pub fn inventory_badge(&mut self, name: &str, value: &str, [x, y, w, h]: Rect) {
+    let width = (self.text_width(value, 14.) + 16.).clamp(28., (w - 8.).max(28.));
+    self.text_badge(
+      name,
+      value,
+      [x + w + 4. - width, y + h - 19., width, 24.],
+      "#3c294a",
+      14.,
+    );
+  }
   fn count_badge(&mut self, name: &str, value: &str, rect: Rect, color: &str) {
     let [x, y, w, h] = self.measure_rect(rect);
     let pixel = 1280. / self.c.canvas().unwrap().width() as f64;

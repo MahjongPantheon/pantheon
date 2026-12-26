@@ -891,7 +891,7 @@ test('Magic tools show coin prices and update ticket, coin and crystal badges', 
       current.find((control) => control.name === name)!
     );
     for (const badge of badges) expect(badge.bounds.height).toBeCloseTo(72 * scale, 0);
-    expect(Math.abs(badges[3].bounds.width - 158.4 * scale)).toBeLessThan(2);
+    expect(Math.abs(badges[3].bounds.width - 72 * scale)).toBeLessThan(2);
     for (let index = 1; index < badges.length; index++)
       expect(
         Math.abs(
