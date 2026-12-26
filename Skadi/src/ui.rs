@@ -415,40 +415,38 @@ impl Ui {
     self.mini_colored(id, x, y, w, None);
   }
   pub fn mini_colored(&mut self, id: i32, x: f64, y: f64, w: f64, background: Option<&str>) {
-    let [x, y, w, h] = self.measure_rect([x, y, w, w * 71. / 50.]);
+    let [x, y, w, h] = self.measure_rect([x, y, w, w * crate::tile::ASPECT]);
     self.c.save();
     self.c.begin_path();
-    let _ = self.c.round_rect_with_f64(x, y, w, h, 4.);
+    let _ = self.c.round_rect_with_f64(
+      x,
+      y,
+      w,
+      h,
+      w * (crate::tile::RADIUS / crate::tile::WIDTH) as f64,
+    );
     self
       .c
       .set_fill_style_str(background.unwrap_or(if id < 0 { "#c39559" } else { "#eee9e0" }));
     self.c.fill();
     self.c.clip();
     if id >= 0 {
-      let ix = x + self.unit(2.);
-      let iy = y + self.unit(2.);
-      let iw = self.unit(w - 4.);
-      let ih = self.unit(h - 4.);
-      let width = iw.min(ih * 2. / 3.);
-      let height = width * 1.5;
+      let [sx, sy, sw, sh] = crate::tile::crop(id / 4);
+      let [dx, dy, dw, dh] = crate::tile::fit(id / 4, crate::tile::face_rect([x, y, w, h]));
       if self.v.red && matches!(id, 19 | 55 | 91) {
         if let Some(face) = self.a.red_face(id) {
-          let _ = self.c.draw_image_with_html_canvas_element_and_dw_and_dh(
-            face,
-            ix + (iw - width) / 2.,
-            iy + (ih - height) / 2.,
-            width,
-            height,
-          );
+          let _ = self
+            .c
+            .draw_image_with_html_canvas_element_and_sw_and_sh_and_dx_and_dy_and_dw_and_dh(
+              face, sx, sy, sw, sh, dx, dy, dw, dh,
+            );
         }
       } else if let Some(image) = self.a.image(&face(id / 4)) {
-        let _ = self.c.draw_image_with_html_image_element_and_dw_and_dh(
-          image,
-          ix + (iw - width) / 2.,
-          iy + (ih - height) / 2.,
-          width,
-          height,
-        );
+        let _ = self
+          .c
+          .draw_image_with_html_image_element_and_sw_and_sh_and_dx_and_dy_and_dw_and_dh(
+            image, sx, sy, sw, sh, dx, dy, dw, dh,
+          );
       }
     }
     self.c.restore();

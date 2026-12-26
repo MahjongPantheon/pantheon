@@ -37,7 +37,7 @@ fn dimensions(count: usize, faces_only: bool) -> [f64; 5] {
   };
   let cell = if faces_only { tile + 12. } else { 80. };
   let row = if faces_only {
-    (tile * 71_f64 / 50.).ceil() + 9.
+    (tile * crate::tile::ASPECT).ceil() + 9.
   } else {
     64.
   };

@@ -2,6 +2,8 @@
 precision highp float;
 uniform sampler2D atlas;
 uniform sampler2D tileBack;
+uniform vec2 tileSize;
+uniform vec2 faceSize;
 in vec2 backUV;
 uniform vec3 eye;
 uniform float time;
@@ -19,12 +21,11 @@ void main(){
  int fx=int(paint.y);
  vec3 base=(fx & 32)!=0 ? vec3(200.,191.,206.)/255. : vec3(245.,239.,229.)/255.;
  vec4 ink=vec4(0.);
- vec2 uv=vec2(local.z/3.6+.5,local.x/4.8+.5);
+
  if(rear>1.5){
   if(paint.x<0.)discard;
-  vec2 f=(uv-.5)/.8+.5;
+  vec2 f=local.zx/faceSize+.5;
   vec2 at=vec2(mod(paint.x,8.),floor(paint.x/8.));
-  f=vec2(f.x+.005,f.y*.89+.055);
   ink=texture(atlas,(at*vec2(232.,332.)+16.+f*vec2(200.,300.))/2048.);
   if((fx & 1)!=0)ink.rgb=vec3(.659,.196,.196);
  }else if(rear>.5){
@@ -34,20 +35,24 @@ void main(){
   }
  }
  vec3 n=normalize(normalW),view=normalize(eye-positionW);
- base=skadiIllustrated(base,positionW,n,view);
+ // Ivory plastic: soft diffuse shading and a restrained rounded-edge highlight.
+ float light=.72+.28*min(1.,skadiLight(positionW,n));
+ vec3 lamp=normalize(vec3(-15.,35.,0.)-positionW);
+ float gloss=pow(max(0.,dot(n,normalize(lamp+view))),64.)*.10;
+ base=base*light+vec3(gloss);
  // Sweep the complete front, including its bevel and the separate ink decal.
  // The authored mesh clips the rounded outline; do not crop to the artwork.
  float sheen=0.;
  float phase=mod(time,3000.);
  if((fx & 4)!=0&&faceUp>0.&&phase<400.){
-  float extent=dot(vec2(1.8,2.4),vec2(.5,.866));
+  float extent=dot(tileSize*.5,vec2(.5,.866));
   float center=mix(extent+.84,-extent-.84,phase/400.);
   float band=1.-smoothstep(.697,.84,abs(dot(local.zx,vec2(.5,.866))-center));
   sheen=band*smoothstep(0.,.5,faceUp)*.38;
  }
- // The face is a plain StandardMaterial decal, separate from the illustrated body.
+ // Ink shares the front illumination, without adding plastic gloss to its marks.
  if(rear>1.5){
-  color=vec4(mix(ink.rgb*min(1.,skadiLight(positionW,n)),vec3(1.),sheen),ink.a*paint.z);
+  color=vec4(mix(ink.rgb*light,vec3(1.),sheen),ink.a*paint.z);
   return;
  }
  if((fx & 16)!=0)base*=.65;

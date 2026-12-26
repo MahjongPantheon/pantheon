@@ -550,36 +550,32 @@ pub fn meld_layout(r: &V, seat: usize, m: &V) -> (Vec<MeldTile>, f32) {
   } else if m["takenId"].is_number() {
     ids.push(m["takenId"].n());
   }
-  let w = 3.6;
-  let h = 4.8;
   let from = r["tableState"]["players"]
     .list()
     .iter()
     .position(|v| *v == m["takenFrom"])
     .unwrap_or((seat + 1) % 4);
   let supplier = (from + 4 - seat) % 4;
-  let kan = m["type"] == "daiminkan";
-  // Match SimpleSet/Ankan/Daiminkan's tile-center offsets, including their
-  // 0.03 seams. Preserve the owned tile order; only the claimed tile moves.
-  let positions = if concealed {
-    vec![0., w + 0.03, 2. * w + 0.03, 3. * w + 0.03]
-  } else if kan {
-    match supplier {
-      3 => vec![h + 0.03, w + h + 0.03, 2. * w + h + 0.03, (h - w) / 2.],
-      2 => vec![0., 2. * w + h + 0.03, h + w + 0.03, (h + w) / 2. + 0.03],
-      _ => vec![0., w + 0.03, 2. * w + 0.03, 2. * w + (h + w) / 2. + 0.03],
-    }
-  } else {
-    match supplier {
-      3 => vec![h + 0.03, w + h + 0.03, (h - w) / 2. + 0.03],
-      2 => vec![0.03, h + w + 0.03, (h + w) / 2. + 0.03],
-      _ => vec![0.03, w + 0.03, 2. * w + (h - w) / 2. + 0.03],
-    }
-  };
+  if !concealed && ids.len() > 1 {
+    let called = ids.pop().unwrap();
+    let index = match supplier {
+      3 => 0,
+      2 => 1,
+      _ => ids.len(),
+    };
+    ids.insert(index.min(ids.len()), called);
+  }
   let mut items = Vec::with_capacity(4);
+  let mut cursor = 0.;
   for (i, id) in ids.into_iter().enumerate() {
     let turned = !concealed && m["takenId"] == id;
-    let x = positions.get(i).copied().unwrap_or(0.);
+    let span = if turned {
+      crate::tile::LENGTH
+    } else {
+      crate::tile::WIDTH
+    };
+    let x = cursor + span / 2.;
+    cursor += span + crate::tile::GAP;
     items.push(MeldTile {
       id,
       x,
@@ -599,16 +595,9 @@ pub fn meld_layout(r: &V, seat: usize, m: &V) -> (Vec<MeldTile>, f32) {
       });
     }
   }
-  items.sort_by(|a, b| a.x.total_cmp(&b.x));
-  (
-    items,
-    if concealed {
-      4. * w
-    } else {
-      h + if kan { 3. * w } else { 2. * w }
-    },
-  )
+  (items, (cursor - crate::tile::GAP).max(0.))
 }
+
 #[test]
 fn called_tiles_show_the_supplier_and_red_five() {
   let r = json!({"tableState":{"players":[101,-1,-2,-3]}});

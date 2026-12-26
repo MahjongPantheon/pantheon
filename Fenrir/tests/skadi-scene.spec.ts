@@ -1897,12 +1897,17 @@ test.describe('Skadi deterministic scene', () => {
           [0, 1, 2, 3].map((row) =>
             p.reduce((sum, value, col) => sum + m[col * 4 + row] * value, 0)
           );
+        const length = (26 / 19) * 3.6,
+          width = 3.6,
+          top = ((15 / 19) * 3.6) / 2;
+        const radius = (1.25 / 19) * 3.6;
+        const rimY = top - radius * (1 - Math.sqrt(0.75));
         const points = [
-          [-2, 1.2, 0],
-          [2, 1.2, 0],
-          [0, 1.15, -1.55],
-          [0, 1.15, 1.55],
-          ...[-0.8, 0, 0.8].flatMap((x) => [-0.6, 0, 0.6].map((z) => [x, 1.212, z])),
+          [-length / 2 + radius / 2, rimY, 0],
+          [length / 2 - radius / 2, rimY, 0],
+          [0, rimY, -width / 2 + radius / 2],
+          [0, rimY, width / 2 - radius / 2],
+          ...[-0.8, 0, 0.8].flatMap((x) => [-0.6, 0, 0.6].map((z) => [x, top + 0.002, z])),
         ];
         return [4, 8].map((id) => {
           const tile = scene.tiles.find(
@@ -3444,7 +3449,7 @@ test.describe('Skadi deterministic scene', () => {
     expect(river).toHaveLength(18);
     expect(hand.every((tile) => tile.shadow)).toBe(true);
     expect(Math.min(...hand.map((tile) => tile.worldPosition[0]))).toBeGreaterThan(
-      Math.max(...river.map((tile) => tile.worldPosition[0])) + 4.8
+      Math.max(...river.map((tile) => tile.worldPosition[0])) + (26 / 19) * 3.6 * 0.925
     );
     expect((await page.evaluate(() => window.__skadiSceneTest.roundResults())).visible).toBe(false);
     await expect(page.getByTestId('game-table')).toHaveScreenshot(

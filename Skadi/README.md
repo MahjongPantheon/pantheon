@@ -53,6 +53,21 @@ The `/screen-preview?screen=friendly` gallery shows the four-column layout.
 `bash Skadi/tests/friendly-matches.sh` checks the real room flow in an isolated
 Redis namespace; its fast engine fixture also verifies history and reward isolation.
 
+## Physical tiles
+
+Tiles use 26 × 19 × 15 mm proportions with 1.25 mm rounded edges and corners.
+The specification in `assets/models/tile-dimensions.json` also generates the Rust
+dimensions used by hands, rivers, riichi tiles, melds, opening hinges, picking,
+contact shadows and sorting clearance. Meld rows reserve room for the remaining
+revealed hand, including the pair beside four open kans. After changing it, regenerate the source
+asset with `node web/tile-model.mjs`, then run the normal Wasm build. Unit tests
+reject an asset that no longer matches the specification.
+
+The tile mesh is shared by all instances and retains separate ivory, back and
+ink batches. Face artwork fits the flat front without stretching. Shared frames
+preserve man numeral baselines and bamboo rows. Each pin layout and honor fills
+its own bounds, keeping circles round while enlarging the sparser patterns. The same fitting is used by waits, dora and result tiles.
+
 ## Development
 
 Use the root runner with the development stack described in [README](../README.md).

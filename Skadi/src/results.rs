@@ -166,7 +166,7 @@ pub fn meld(players: &[V], winner: usize, m: &V) -> (Vec<CallTile>, f64) {
   let claimed = claimed.min(ids.len());
   ids.insert(claimed, m["takenId"].n());
   let mut x = 0.;
-  let h = 71. / 50.;
+  let h = crate::tile::ASPECT;
   let mut tiles: Vec<_> = ids
     .into_iter()
     .map(|id| {

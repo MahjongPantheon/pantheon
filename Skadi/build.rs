@@ -20,6 +20,7 @@
 fn main() {
   println!("cargo:rerun-if-changed=assets/models");
   println!("cargo:rerun-if-changed=web/prepare-models.mjs");
+  println!("cargo:rerun-if-changed=web/tile-model.mjs");
   let status = std::process::Command::new("node")
     .args(["web/prepare-models.mjs", &std::env::var("OUT_DIR").unwrap()])
     .status()

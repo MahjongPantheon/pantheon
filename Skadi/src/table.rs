@@ -364,31 +364,43 @@ impl Ui {
             self.c.set_line_width(3.);
             self.c.set_stroke_style_str("#a5ceff");
             self.c.begin_path();
-            let [bx, by, bw, bh] = self.measure_rect([x, y, 40., 56.8]);
+            let [bx, by, bw, bh] = self.measure_rect([x, y, 40., 40. * crate::tile::ASPECT]);
             let _ = self
               .c
               .round_rect_with_f64(bx + 1.5, by + 1.5, bw - 3., bh - 3., 4.);
             self.c.stroke();
             self.c.restore();
           }
-          let width = self.unit(36.).min(self.unit(52.8) * 2. / 3.);
-          let height = width * 1.5;
-          self.region(&format!("hud-dora-{i}"), "", "img", [x, y, 40., 56.8]);
+          let content = crate::tile::fit(
+            id as i32 / 4,
+            crate::tile::face_rect(self.measure_rect([x, y, 40., 40. * crate::tile::ASPECT])),
+          );
+          self.region(
+            &format!("hud-dora-{i}"),
+            "",
+            "img",
+            [x, y, 40., 40. * crate::tile::ASPECT],
+          );
           if let Some(record) = self.controls.borrow_mut().last_mut() {
-            record["metadata"] = serde_json::json!({"border":if matched{3}else{0},"background":if matched{"#a5ceff"}else{"#eee9e0"},"content":[x+self.unit(2.)+(self.unit(36.)-width)/2.,y+self.unit(2.)+(self.unit(52.8)-height)/2.,width,height]});
+            record["metadata"] = serde_json::json!({"border":if matched{3}else{0},"background":if matched{"#a5ceff"}else{"#eee9e0"},"content":content});
           }
         } else {
           self.c.save();
           self.c.begin_path();
-          let [bx, by, bw, bh] = self.measure_rect([x, y, 40., 56.8]);
+          let [bx, by, bw, bh] = self.measure_rect([x, y, 40., 40. * crate::tile::ASPECT]);
           let _ = self.c.round_rect_with_f64(bx, by, bw, bh, 4.);
           self.c.clip();
           self.image(
             &format!("cosmetics/back-{}.avif", s["back"].s()),
-            [x, y, 40., 56.8],
+            [x, y, 40., 40. * crate::tile::ASPECT],
           );
           self.c.restore();
-          self.region(&format!("hud-dora-{i}"), "", "img", [x, y, 40., 56.8]);
+          self.region(
+            &format!("hud-dora-{i}"),
+            "",
+            "img",
+            [x, y, 40., 40. * crate::tile::ASPECT],
+          );
           if let Some(record) = self.controls.borrow_mut().last_mut() {
             record["metadata"] = serde_json::json!({"border":0,"background":"#c39559"});
           }
@@ -1620,7 +1632,7 @@ impl Ui {
     sideways: bool,
     s: &V,
   ) {
-    let height = width * 71. / 50.;
+    let height = width * crate::tile::ASPECT;
     let bounds = if sideways {
       [x, y, height - 1., width - 1.]
     } else {
@@ -1658,17 +1670,16 @@ impl Ui {
     self.c.fill();
     self.c.clip();
     if let Some(id) = id {
-      let iw = self.unit(width - 5.);
-      let ih = self.unit(height - 5.);
-      let fw = iw.min(ih * 2. / 3.);
-      let fh = fw * 1.5;
-      let fx = -bw / 2. + self.unit(2.) + (iw - fw) / 2.;
-      let fy = -bh / 2. + self.unit(2.) + (ih - fh) / 2.;
+      let [sx, sy, sw, sh] = crate::tile::crop(id / 4);
+      let [fx, fy, fw, fh] =
+        crate::tile::fit(id / 4, crate::tile::face_rect([-bw / 2., -bh / 2., bw, bh]));
       if self.v.red && matches!(id, 19 | 55 | 91) {
         if let Some(face) = self.a.red_image(id) {
           let _ = self
             .c
-            .draw_image_with_html_image_element_and_dw_and_dh(face, fx, fy, fw, fh);
+            .draw_image_with_html_image_element_and_sw_and_sh_and_dx_and_dy_and_dw_and_dh(
+              face, sx, sy, sw, sh, fx, fy, fw, fh,
+            );
           let width = face.natural_width();
           let height = face.natural_height();
           self.region(
@@ -1685,7 +1696,9 @@ impl Ui {
       } else if let Some(face) = self.a.image(&model::face(id / 4)) {
         let _ = self
           .c
-          .draw_image_with_html_image_element_and_dw_and_dh(face, fx, fy, fw, fh);
+          .draw_image_with_html_image_element_and_sw_and_sh_and_dx_and_dy_and_dw_and_dh(
+            face, sx, sy, sw, sh, fx, fy, fw, fh,
+          );
         let source = face.src();
         let width = face.natural_width();
         let height = face.natural_height();

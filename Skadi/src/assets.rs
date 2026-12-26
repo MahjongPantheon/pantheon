@@ -628,12 +628,30 @@ impl Assets {
         face(i)
       };
       if let Some(img) = self.image(&name) {
-        let _ = ctx.draw_image_with_html_image_element_and_dw_and_dh(
+        let [sx, sy, sw, sh] = crate::tile::crop(i);
+        let [x, y, w, h] = crate::tile::fit(
+          i,
+          [
+            0.,
+            0.,
+            crate::tile::FACE_WIDTH as f64,
+            crate::tile::FACE_LENGTH as f64,
+          ],
+        );
+        let fw = crate::tile::FACE_WIDTH as f64;
+        let fh = crate::tile::FACE_LENGTH as f64;
+        // Fit in physical space first, then map to the atlas cell. The cell's
+        // 2:3 pixel ratio must never determine the on-tile artwork proportions.
+        let _ = ctx.draw_image_with_html_image_element_and_sw_and_sh_and_dx_and_dy_and_dw_and_dh(
           img,
-          (i % 8 * 232 + 16) as f64,
-          (i / 8 * 332 + 16) as f64,
-          200.,
-          300.,
+          sx,
+          sy,
+          sw,
+          sh,
+          (i % 8 * 232 + 16) as f64 + x / fw * 200.,
+          (i / 8 * 332 + 16) as f64 + y / fh * 300.,
+          w / fw * 200.,
+          h / fh * 300.,
         );
       }
     }

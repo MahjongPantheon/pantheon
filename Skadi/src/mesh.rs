@@ -140,9 +140,19 @@ impl MeshData {
         {
           let material = &j["materials"][p["material"].n() as usize];
           let color = material["pbrMetallicRoughness"]["baseColorFactor"].list();
-          let count = j["accessors"][p["indices"].n() as usize]["count"].n() as usize;
+          let indexed = p["indices"].is_number();
+          let accessor = if indexed {
+            &p["indices"]
+          } else {
+            &p["attributes"]["POSITION"]
+          };
+          let count = j["accessors"][accessor.n() as usize]["count"].n() as usize;
           for i in 0..count {
-            let idx = read(&p["indices"], i, 1)[0] as usize;
+            let idx = if indexed {
+              read(&p["indices"], i, 1)[0] as usize
+            } else {
+              i
+            };
             let point = read(&p["attributes"]["POSITION"], idx, 3);
             let normal = read(&p["attributes"]["NORMAL"], idx, 3);
             let pos = transform(mat, point.try_into().unwrap());
@@ -168,8 +178,8 @@ impl MeshData {
             let uv = if tile {
               // Match the reference's Number arithmetic followed by Float32 storage.
               [
-                (pos[0] as f64 / 4.8 + 0.5) as f32,
-                (pos[2] as f64 / 3.6 + 0.5) as f32,
+                (pos[0] as f64 / crate::tile::LENGTH as f64 + 0.5) as f32,
+                (pos[2] as f64 / crate::tile::WIDTH as f64 + 0.5) as f32,
               ]
             } else {
               [0., 0.]
@@ -211,13 +221,13 @@ impl MeshData {
     )
   }
   pub fn tile_face() -> Self {
-    // The face is a decal 0.012 units above the illustrated tile body, not
-    // artwork sampled on its bevelled top. This matters when lying in a river.
+    use crate::tile::{FACE_LENGTH, FACE_WIDTH, HALF_THICKNESS};
+    // Ink stays on the flat front, immediately above the ivory surface.
     let corners = [
-      [-1.92, 1.212, -1.44],
-      [1.92, 1.212, -1.44],
-      [1.92, 1.212, 1.44],
-      [-1.92, 1.212, 1.44],
+      [-FACE_LENGTH / 2., HALF_THICKNESS + 0.002, -FACE_WIDTH / 2.],
+      [FACE_LENGTH / 2., HALF_THICKNESS + 0.002, -FACE_WIDTH / 2.],
+      [FACE_LENGTH / 2., HALF_THICKNESS + 0.002, FACE_WIDTH / 2.],
+      [-FACE_LENGTH / 2., HALF_THICKNESS + 0.002, FACE_WIDTH / 2.],
     ];
     let mut vertices = Vec::with_capacity(78);
     for i in [0, 2, 1, 0, 3, 2] {
@@ -256,6 +266,57 @@ impl MeshData {
 #[cfg(test)]
 mod tests {
   use super::*;
+  #[test]
+  fn physical_tile_preparation_keeps_dimensions_uvs_and_batch_order() {
+    let data = PreparedMesh::from_glb(
+      include_bytes!(concat!(env!("OUT_DIR"), "/tile.glb")),
+      "tile",
+    );
+    let vertices = data.vertices.as_chunks::<13>().0;
+    for (axis, expected) in [
+      crate::tile::LENGTH,
+      crate::tile::THICKNESS,
+      crate::tile::WIDTH,
+    ]
+    .into_iter()
+    .enumerate()
+    {
+      let low = vertices
+        .iter()
+        .map(|v| v[axis])
+        .fold(f32::INFINITY, f32::min);
+      let high = vertices
+        .iter()
+        .map(|v| v[axis])
+        .fold(f32::NEG_INFINITY, f32::max);
+      assert!((high - low - expected).abs() < 0.000001);
+    }
+    let mut back = false;
+    for vertex in vertices {
+      assert!(
+        (dot(
+          [vertex[3], vertex[4], vertex[5]],
+          [vertex[3], vertex[4], vertex[5]]
+        )
+        .sqrt()
+          - 1.)
+          .abs()
+          < 0.000001
+      );
+      assert!(vertex[10] >= 0. && vertex[10] <= 1. && vertex[11] >= 0. && vertex[11] <= 1.);
+      if vertex[12] == 1. {
+        back = true;
+      } else {
+        assert!(!back);
+      }
+    }
+    assert!(back);
+    for vertex in MeshData::tile_face().vertices.as_chunks::<13>().0 {
+      assert!(vertex[0].abs() < crate::tile::HALF_LENGTH - crate::tile::RADIUS);
+      assert!(vertex[2].abs() < crate::tile::HALF_WIDTH - crate::tile::RADIUS);
+      assert_eq!(vertex[12], 2.);
+    }
+  }
   #[test]
   fn authored_quantized_models_keep_real_dimensions() {
     for (b, axis, extent) in [

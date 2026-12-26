@@ -817,6 +817,16 @@ impl World {
     g.bind_texture(Gl::TEXTURE_2D, Some(&self.atlas));
     g.uniform_matrix4fv_with_f32_array(self.tiles.location(g, "vp").as_ref(), false, &vp());
     g.uniform3fv_with_f32_array(self.tiles.location(g, "eye").as_ref(), &eye());
+    g.uniform2f(
+      self.tiles.location(g, "tileSize").as_ref(),
+      crate::tile::WIDTH,
+      crate::tile::LENGTH,
+    );
+    g.uniform2f(
+      self.tiles.location(g, "faceSize").as_ref(),
+      crate::tile::FACE_WIDTH,
+      crate::tile::FACE_LENGTH,
+    );
     g.uniform3fv_with_f32_array(
       self.tiles.location(g, "cameraLight").as_ref(),
       &transform(camera(), [0., 12., 0.]),
@@ -1516,15 +1526,8 @@ fn win_pose(
 }
 
 fn ron_anchor(matrix: Mat4) -> Vec3 {
-  let bottom = [-2.4, 2.4]
-    .into_iter()
-    .flat_map(|x| {
-      [-1.2, 1.2].into_iter().flat_map(move |y| {
-        [-1.8, 1.8]
-          .into_iter()
-          .map(move |z| transform(matrix, [x, y, z])[1])
-      })
-    })
+  let bottom = crate::tile::corners()
+    .map(|point| transform(matrix, point)[1])
     .fold(f32::INFINITY, f32::min);
   [matrix[12], bottom + 0.025, matrix[14]]
 }
@@ -1533,7 +1536,7 @@ fn effect_width(matrix: Mat4) -> f64 {
   // Decomposition in the reference operates on Number components of a Float32 matrix.
   let length =
     ((matrix[8] as f64).powi(2) + (matrix[9] as f64).powi(2) + (matrix[10] as f64).powi(2)).sqrt();
-  3.6 * length
+  crate::tile::WIDTH as f64 * length
 }
 
 #[cfg(test)]

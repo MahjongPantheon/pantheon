@@ -59,6 +59,7 @@ mod snow;
 mod snow_render;
 mod sticker_art;
 mod table;
+mod tile;
 mod ui;
 mod wait_ui;
 mod waits;
@@ -3148,15 +3149,11 @@ impl Client {
         .filter(|piece| piece.side == side && piece.zone == scene::Zone::Reveal)
       {
         found = true;
-        for x in [-2.4, 2.4] {
-          for y in [-1.2, 1.2] {
-            for z in [-1.8, 1.8] {
-              let point = math::transform(piece.matrix, [x, y, z]);
-              for axis in 0..3 {
-                low[axis] = low[axis].min(point[axis]);
-                high[axis] = high[axis].max(point[axis]);
-              }
-            }
+        for [x, y, z] in crate::tile::corners() {
+          let point = math::transform(piece.matrix, [x, y, z]);
+          for axis in 0..3 {
+            low[axis] = low[axis].min(point[axis]);
+            high[axis] = high[axis].max(point[axis]);
           }
         }
       }

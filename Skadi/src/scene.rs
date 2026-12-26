@@ -58,7 +58,7 @@ pub fn hand_matrix(index: usize, drawn: bool, replay: bool) -> Mat4 {
     translation([
       0.,
       0.,
-      (-27.25 + index as f64 * 3.6 + if drawn { 0.5 } else { 0. }) as f32,
+      (-27.25 + index as f64 * crate::tile::PITCH as f64 + if drawn { 0.5 } else { 0. }) as f32,
     ]),
   )
 }
@@ -81,10 +81,10 @@ pub fn relative_pose(p: &Piece, replay: bool) -> Mat4 {
     Zone::River => mul(
       translation(
         [
-          [11., 1.2, -10.7],
-          [10.7, 1.2, 11.],
-          [-11., 1.2, 10.7],
-          [-10.7, 1.2, -11.],
+          [11., crate::tile::HALF_THICKNESS, -10.7],
+          [10.7, crate::tile::HALF_THICKNESS, 11.],
+          [-11., crate::tile::HALF_THICKNESS, 10.7],
+          [-10.7, crate::tile::HALF_THICKNESS, -11.],
         ][p.side],
       ),
       rotation([0., -(p.side as f32) * Q, 0.]),
@@ -94,51 +94,48 @@ pub fn relative_pose(p: &Piece, replay: bool) -> Mat4 {
   mul(inverse_affine(parent), p.matrix)
 }
 fn hand_world(side: usize) -> Mat4 {
-  mul(seat(side), trs([30., 1.9, 12.], [0., 0., -Q], [1.; 3]))
+  mul(
+    seat(side),
+    trs(
+      [30., crate::tile::HALF_LENGTH * 0.85, 12.],
+      [0., 0., -Q],
+      [1.; 3],
+    ),
+  )
 }
 fn reveal_matrix(side: usize, index: usize, drawn: bool, elapsed: f64) -> Mat4 {
-  let pivot = [2.4, -1.2, 0.];
+  use crate::tile::{HALF_LENGTH, HALF_THICKNESS, PITCH, WIDTH};
+  let pivot = [HALF_LENGTH, -HALF_THICKNESS, 0.];
   let slide = (elapsed / 200.).clamp(0., 1.) as f32;
   let opening = (((elapsed - 200.) / 350.).clamp(0., 1.) as f32).powi(2);
-  let mut root = mul(
-    translation(pivot),
-    mul(
-      rotation([0., 0., Q * opening]),
-      mul(scaling([0.85; 3]), translation(scale(pivot, -1.))),
-    ),
-  );
-  // Pivot composition is Float32, then the node adds its Number position.
-  // Rounding the position into another translation matrix first loses a ULP.
-  let position = [
-    2.4 * (0.85 - 1.),
-    -1.2 * (0.85 - 1.) + 2. * slide as f64,
-    0.,
-  ];
-  for axis in 0..3 {
-    root[12 + axis] = (root[12 + axis] as f64 + position[axis]) as f32;
-  }
-  let row = translation([
-    0.,
-    0.,
-    (-39.85 + index as f64 * 3.6 + if drawn { 2.16 } else { 0. }) as f32,
-  ]);
-  let tile = if drawn {
-    let angle = if elapsed < 200. {
-      Q * slide * slide
-    } else {
-      Q * (1. - opening)
-    };
+  let angle = if drawn && elapsed < 200. {
+    Q * slide * slide
+  } else if drawn {
+    Q
+  } else {
+    Q * opening
+  };
+  let root = mul(
+    translation([0., WIDTH * 0.5 * slide, 0.]),
     mul(
       translation(pivot),
       mul(rotation([0., 0., angle]), translation(scale(pivot, -1.))),
-    )
-  } else {
-    ID
-  };
-  mul(mul(hand_world(side), root), mul(row, tile))
+    ),
+  );
+  mul(
+    mul(hand_world(side), scaling([0.85; 3])),
+    mul(
+      root,
+      translation([
+        0.,
+        0.,
+        -39.85 + index as f32 * PITCH + if drawn { WIDTH * 0.6 } else { 0. },
+      ]),
+    ),
+  )
 }
-/// The reference's small, stable rotation for a physical discard. CRC is only
-/// a cosmetic integer mixer; the per-river random factor is retained for its lifetime.
+
+/// Stable cosmetic variation stays within the physical tile seams.
 fn jitter(factor: f64) -> f64 {
   let mut crc = u32::MAX;
   for byte in factor.to_string().bytes() {
@@ -147,7 +144,7 @@ fn jitter(factor: f64) -> f64 {
       crc = (crc >> 1) ^ (0xedb88320 & 0u32.wrapping_sub(crc & 1));
     }
   }
-  -0.05 + 0.01 * ((!crc) % 10) as f64
+  (-0.05 + 0.01 * ((!crc) % 10) as f64) * (crate::tile::GAP / crate::tile::LENGTH) as f64 * 16.
 }
 #[cfg(target_arch = "wasm32")]
 fn cosmetic_random() -> f64 {
@@ -220,12 +217,21 @@ pub fn pieces(s: &V, revealing: bool, discard_factors: &[f64; 4]) -> Vec<Piece> 
         hand_matrix(i, drawn, replay.is_object())
       } else {
         mul(
-          mul(root, scaling([0.85; 3])),
+          mul(
+            if replay["showAll"].yes() {
+              let mut flat = root;
+              flat[13] = crate::tile::HALF_THICKNESS * 0.85;
+              flat
+            } else {
+              root
+            },
+            scaling([0.85; 3]),
+          ),
           mul(
             translation([
               0.,
               0.,
-              (-39.85 + i as f64 * 3.6 + if drawn { 0.5 } else { 0. }) as f32,
+              (-39.85 + i as f64 * crate::tile::PITCH as f64 + if drawn { 0.5 } else { 0. }) as f32,
             ]),
             rotation([0., 0., if replay["showAll"].yes() { Q } else { 0. }]),
           ),
@@ -252,37 +258,38 @@ pub fn pieces(s: &V, revealing: bool, discard_factors: &[f64; 4]) -> Vec<Piece> 
       });
     }
     let dis_pos = [
-      [11., 1.2, -10.7],
-      [10.7, 1.2, 11.],
-      [-11., 1.2, 10.7],
-      [-10.7, 1.2, -11.],
+      [11., crate::tile::HALF_THICKNESS, -10.7],
+      [10.7, crate::tile::HALF_THICKNESS, 11.],
+      [-11., crate::tile::HALF_THICKNESS, 10.7],
+      [-10.7, crate::tile::HALF_THICKNESS, -11.],
     ];
     let dis = mul(
       translation(dis_pos[side]),
       rotation([0., -(side as f32) * Q, 0.]),
     );
-    let mut added = false;
+    let mut cursor = 0.;
     for (i, t) in r["discards"][j].list().iter().enumerate() {
       if i == 6 || i == 12 {
-        added = false;
+        cursor = 0.;
       }
       let row = (i / 6).min(2);
-      let col = if row < 2 { i % 6 } else { i - 12 };
       let sideways = r["riichiOnTile"][j] == i;
-      let x = 2.4 + 4.8 * row as f32 + 0.03 + if sideways { 0.6 } else { 0. };
-      let z = if sideways { 2.4 } else { 1.8 }
-        + 3.6 * col as f32
-        + 0.03
+      let span = if sideways {
+        crate::tile::LENGTH
+      } else {
+        crate::tile::WIDTH
+      };
+      // All front edges align, including the shorter, sideways riichi tile.
+      let x = crate::tile::HALF_LENGTH
+        + (crate::tile::LENGTH + crate::tile::GAP) * row as f32
+        + crate::tile::GAP
         + if sideways {
-          0.
-        } else if added {
-          1.2
+          (crate::tile::LENGTH - crate::tile::WIDTH) / 2.
         } else {
           0.
         };
-      if sideways {
-        added = true;
-      }
+      let z = cursor + span / 2. + crate::tile::GAP;
+      cursor += span + crate::tile::GAP;
       let matrix = mul(
         dis,
         trs(
@@ -315,15 +322,45 @@ pub fn pieces(s: &V, revealing: bool, discard_factors: &[f64; 4]) -> Vec<Piece> 
         drawn: false,
       });
     }
-    let mut z = 23.5;
-    for m in r["melds"][j].list() {
-      let (tiles, width) = model::meld_layout(r, j, m);
-      z -= width;
+    let melds: Vec<_> = r["melds"][j]
+      .list()
+      .iter()
+      .map(|m| model::meld_layout(r, j, m))
+      .collect();
+    let mut z = 23.5 - crate::tile::HALF_WIDTH;
+    let mut meld_scale = 0.8;
+    if !melds.is_empty() {
+      // Preserve the corner anchor and reserve the remaining hand's widest
+      // final pose. Four open kans need a slightly smaller row to fit both.
+      let row_end = 16.2 + meld_scale * z;
+      let count = 14usize.saturating_sub(3 * melds.len()).max(1);
+      let hand_end = reveal_matrix(0, count - 1, true, 550.)[14] + crate::tile::HALF_WIDTH * 0.85;
+      let occupied = melds
+        .iter()
+        .map(|(_, width)| width + crate::tile::GAP)
+        .sum::<f32>();
+      meld_scale = ((row_end - hand_end - crate::tile::GAP * 2.) / occupied).min(meld_scale);
+      if meld_scale < 0.8 {
+        z = (row_end - 16.2) / meld_scale;
+      }
+    }
+    for (tiles, width) in melds {
+      z -= width + crate::tile::GAP;
       for p in tiles {
         let pos = [
-          31.56 + 0.8 * (if p.turned { 0.6 } else { 0. } - if p.stacked { 3.6 } else { 0. }),
-          0.94,
-          16.2 + 0.8 * (z + p.x),
+          33.48
+            - meld_scale
+              * (if p.turned {
+                crate::tile::HALF_WIDTH
+              } else {
+                crate::tile::HALF_LENGTH
+              } + if p.stacked {
+                crate::tile::WIDTH + crate::tile::GAP
+              } else {
+                0.
+              }),
+          crate::tile::HALF_THICKNESS * meld_scale,
+          16.2 + meld_scale * (z + p.x),
         ];
         let matrix = mul(
           seat(side),
@@ -335,7 +372,7 @@ pub fn pieces(s: &V, revealing: bool, discard_factors: &[f64; 4]) -> Vec<Piece> 
                 + jitter((p.source_index + 1) as f64 * discard_factors[j])) as f32,
               0.,
             ],
-            [0.8; 3],
+            [meld_scale; 3],
           ),
         );
         out.push(Piece {
@@ -783,7 +820,11 @@ impl Scene {
               hand_world(p.side),
               mul(
                 scaling([0.85; 3]),
-                translation([0., 0., (-39.85 + p.index as f64 * 3.6) as f32]),
+                translation([
+                  0.,
+                  0.,
+                  (-39.85 + p.index as f64 * crate::tile::PITCH as f64) as f32,
+                ]),
               ),
             );
           } else if p
@@ -1751,23 +1792,106 @@ mod tests {
     }
   }
   #[test]
-  fn winning_draw_hinge_matches_the_reference_effect_anchor() {
-    let matrix = reveal_matrix(0, 13, true, 200.);
-    assert_eq!(
-      &matrix[12..15],
-      &[
-        28.940000534057617_f64 as f32,
-        0.8800000548362732_f64 as f32,
-        19.743499755859375_f64 as f32
-      ]
-    );
+  fn reveal_hinge_keeps_every_tile_on_the_table() {
+    for side in 0..4 {
+      for drawn in [false, true] {
+        for elapsed in (0..=550).step_by(5) {
+          let matrix = reveal_matrix(side, 13, drawn, elapsed as f64);
+          let bottom = crate::tile::corners()
+            .map(|p| transform(matrix, p)[1])
+            .fold(f32::INFINITY, f32::min);
+          assert!(
+            bottom.abs() < 0.00001,
+            "side {side}, drawn {drawn}, time {elapsed}, bottom {bottom}"
+          );
+        }
+      }
+    }
+  }
+  #[test]
+  fn four_open_kans_leave_room_for_the_last_pair_at_every_seat() {
+    let players = [101, -1, -2, -3];
+    let extent = |piece: &Piece| {
+      let local = mul(inverse_affine(seat(piece.side)), piece.matrix);
+      let mut low = [f32::INFINITY; 3];
+      let mut high = [f32::NEG_INFINITY; 3];
+      for point in crate::tile::corners().map(|p| transform(local, p)) {
+        for axis in 0..3 {
+          low[axis] = low[axis].min(point[axis]);
+          high[axis] = high[axis].max(point[axis]);
+        }
+      }
+      (low, high)
+    };
+    for side in 0..4 {
+      for supplier in 1..4 {
+        for revealed in [false, true] {
+          if side == 0 && !revealed {
+            continue;
+          }
+          let mut state = json!({"currentRound": {"hand":[0,1], "handsLengths":[0,0,0,0],
+            "tableState":{"players":players}, "drawnTile":{"player":players[side],"tile":1},
+            "melds":[[],[],[],[]]}});
+          state["currentRound"]["handsLengths"][side] = json!(2);
+          state["currentRound"]["melds"][side] = json!([24, 36, 48, 60].map(
+            |id| json!({"type":"daiminkan","tileIds":[id,id+1,id+2,id+3],"takenId":id+1,
+              "takenFrom":players[(side+supplier)%4]})
+          ));
+          if revealed {
+            state["currentGame"] = json!({"roundConfirmationScreen":{"revealedHands":{
+              (players[side].to_string()): {"hand":[0,1],"drawnTile":1}
+            }}});
+          }
+          let tiles = pieces(&state, revealed, &[0.5; 4]);
+          let melds: Vec<_> = tiles.iter().filter(|p| p.zone == Zone::Meld).collect();
+          assert_eq!(melds.len(), 16);
+          for hand in tiles
+            .iter()
+            .filter(|p| p.zone != Zone::Meld && p.side == side)
+          {
+            let (low, high) = extent(hand);
+            for meld in &melds {
+              let (other_low, other_high) = extent(meld);
+              assert!(
+                (0..3).any(|axis| high[axis] < other_low[axis] || other_high[axis] < low[axis]),
+                "side {side}, supplier {supplier}, revealed {revealed}, hand {}, meld {}",
+                hand.index,
+                meld.id
+              );
+            }
+          }
+          for meld in melds {
+            let (low, high) = extent(meld);
+            assert!(low[0] > -37.5 && high[0] < 37.5 && low[2] > -37.5 && high[2] < 37.5);
+          }
+        }
+      }
+    }
+  }
+  #[test]
+  fn open_hand_clears_three_full_discard_rows() {
+    let state = json!({"currentRound":{"handsLengths":[0,0,0,0],"tableState":{"players":[101,-1,-2,-3]},"discards":[(0..18).map(|i|i*4).collect::<Vec<_>>(),[],[],[]]}});
+    let river_edge = pieces(&state, false, &[0.5; 4])
+      .iter()
+      .flat_map(|p| crate::tile::corners().map(move |corner| transform(p.matrix, corner)[0]))
+      .fold(f32::NEG_INFINITY, f32::max);
+    let matrix = reveal_matrix(0, 0, false, 550.);
+    let hand_edge = crate::tile::corners()
+      .map(|corner| transform(matrix, corner)[0])
+      .fold(f32::INFINITY, f32::min);
+    assert!(hand_edge > river_edge + crate::tile::GAP);
   }
   #[test]
   fn discard_rotation_is_stable_and_the_first_tile_is_not_flat() {
-    // Independently captured from the reference's deterministic 0.5 river seed.
+    // Stable CRC variation is scaled down to fit the physical seams.
     let expected = [0.04, 0.04, -0.02, 0.03, 0.02, -0.02, -0.04, -0.01];
     for (index, angle) in expected.into_iter().enumerate() {
-      assert!((jitter(index as f64 * 0.5) - angle).abs() < 1e-12);
+      assert!(
+        (jitter(index as f64 * 0.5)
+          - angle * (crate::tile::GAP / crate::tile::LENGTH) as f64 * 16.)
+          .abs()
+          < 1e-12
+      );
     }
     let state = json!({"currentMatchId":"table","deterministicBacks":true,
       "currentRound":{"handsLengths":[0,0,0,0],"tableState":{"players":[101,-1,-2,-3]},"discards":[[0,4],[],[],[]]}});
@@ -1789,7 +1913,57 @@ mod tests {
     );
     let root = pieces(&state, false, &[0.5; 4]).remove(0);
     let local = relative_pose(&root, false);
-    assert!((local[8].atan2(local[0]) - 0.04).abs() < 1e-6);
+    assert!((local[8].atan2(local[0]) as f64 - jitter(0.)).abs() < 1e-6);
+  }
+  #[test]
+  fn riichi_rivers_and_melds_have_clearance_at_every_seat() {
+    let state = json!({"currentRound": {"tableState":{"players":[101,102,103,104]}, "handsLengths":[0,0,0,0],
+      "discards":[[0,4,8,12,16,20,24,28,32,36,40,44,48,52],[],[],[]], "riichiOnTile":[2,-1,-1,-1]}});
+    let river = pieces(&state, false, &[0.5; 4]);
+    for p in &river {
+      let low = crate::tile::corners()
+        .map(|point| transform(p.matrix, point)[1])
+        .fold(f32::INFINITY, f32::min);
+      assert!(low.abs() < 0.00001);
+    }
+    // First row has one longer sideways tile, and a real seam after every tile.
+    for pair in river[..6].windows(2) {
+      let a = relative_pose(&pair[0], false);
+      let b = relative_pose(&pair[1], false);
+      let half_a = if pair[0].index == 2 {
+        crate::tile::HALF_LENGTH
+      } else {
+        crate::tile::HALF_WIDTH
+      };
+      let half_b = if pair[1].index == 2 {
+        crate::tile::HALF_LENGTH
+      } else {
+        crate::tile::HALF_WIDTH
+      };
+      assert!((b[14] - a[14] - half_a - half_b - crate::tile::GAP).abs() < 0.00001);
+    }
+    assert!(
+      (relative_pose(&river[6], false)[12]
+        - relative_pose(&river[0], false)[12]
+        - crate::tile::LENGTH
+        - crate::tile::GAP)
+        .abs()
+        < 0.00001
+    );
+    for side in 0..4 {
+      for kind in ["chi", "pon", "ankan", "daiminkan", "shominkan"] {
+        let mut s = state.clone();
+        s["currentRound"]["discards"] = json!([[], [], [], []]);
+        s["currentRound"]["melds"] = json!([[], [], [], []]);
+        s["currentRound"]["melds"][side] = json!([{"type":kind,"tileIds":if kind=="chi"||kind=="pon"{vec![0,1,2]}else{vec![0,1,2,3]},"takenId":2,"takenFrom":101,"upgradeTileId":3}]);
+        for p in pieces(&s, false, &[0.5; 4]) {
+          let low = crate::tile::corners()
+            .map(|point| transform(p.matrix, point)[1])
+            .fold(f32::INFINITY, f32::min);
+          assert!(low.abs() < 0.00001, "{kind} seat {side}");
+        }
+      }
+    }
   }
   #[test]
   fn local_hand_is_perspective_geometry_and_river_has_depth() {
@@ -1798,7 +1972,7 @@ mod tests {
     assert_eq!(p.len(), 3);
     let rect = bounds(p[0].matrix);
     assert!(rect[0] > 100. && rect[2] > 50.);
-    assert_eq!(p[2].matrix[13], 1.2);
+    assert_eq!(p[2].matrix[13], crate::tile::HALF_THICKNESS);
     assert!((p[0].matrix[13] - p[2].matrix[13]).abs() > 5.);
   }
 }
