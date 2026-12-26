@@ -74,7 +74,7 @@ import { startingSeats } from '../util/startingSeats';
 import type { CharacterChallenges } from '../services/frey/CharacterChallenges';
 import { BotPoolCoordinator } from './BotPoolCoordinator';
 import type { BotPoolConfig, PoolBot } from '../players/botPool';
-import { publicPoolBot } from '../../../Common/botPool';
+import { publicPoolBot, isPracticeBotId, practiceBotName } from '../../../Common/botPool';
 import { isLobbyChatMuted } from '../util/lobbyChat';
 import {
   FriendlyRooms,
@@ -526,14 +526,14 @@ export class GameWorker implements IGameWorker {
     )
       return newGameId;
     await Promise.all(
-      players.map((playerId) =>
-        this._redisClient.hDel(playerLobbyStatus(playerId), lobbyId.toString())
-      )
+      players
+        .filter((id) => !friendly || !isPracticeBotId(id))
+        .map((playerId) => this._redisClient.hDel(playerLobbyStatus(playerId), lobbyId.toString()))
     );
     const info: LiveMatchInfo = {
       lobbyId,
       players,
-      ...(friendly ? { friendly: true } : {}),
+      ...(friendly ? { friendly: true, botPlayers: players.filter(isPracticeBotId) } : {}),
       ...(poolMatch
         ? {
             poolBots: structuredClone(poolMatch.bots),
@@ -573,6 +573,9 @@ export class GameWorker implements IGameWorker {
           lobbyId,
           players.map((id) => ({
             ...(profiles.find((player) => player.id === id) ?? { id, name: `Player ${id}` }),
+            ...(friendly && isPracticeBotId(id)
+              ? { name: practiceBotName(id)!, characterId: 'charbot' }
+              : {}),
             ...(info.botPlayers?.includes(id) && !info.poolBots?.some((bot) => bot.id === id)
               ? { characterId: 'charbot' }
               : {}),
@@ -588,6 +591,7 @@ export class GameWorker implements IGameWorker {
     // A worker whose launch lease expired while preparing profiles cannot overwrite its successor.
     if (friendly) reservations.push({ key: liveGameInfo(newGameId), before: null, after: info });
     for (const playerId of players) {
+      if (friendly && isPracticeBotId(playerId)) continue;
       const membership = await this._redisClient.get<string | null>(friendlyPlayer(playerId), null);
       if (!friendly && membership) throw new Error('Player is in a friendly room');
       reservations.push({ key: friendlyPlayer(playerId), before: membership, after: membership });

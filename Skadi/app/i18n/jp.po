@@ -3693,3 +3693,9 @@ msgstr "招待リンクをコピーできませんでした。"
 
 msgid "Room is full"
 msgstr "満室です"
+
+msgid "Add bot"
+msgstr "ボットを追加"
+
+msgid "Remove bot"
+msgstr "ボットを削除"

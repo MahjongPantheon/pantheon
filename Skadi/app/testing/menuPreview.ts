@@ -39,6 +39,8 @@ import {
 import { isMobileDevice } from '../platform';
 import { navigatePreview, type PreviewScreen } from './screenPreviewCatalog';
 import type { LobbyRules } from '../../../Common/lobbyRules';
+import type { FriendlyRoom } from '../../../Common/friendlyMatch';
+import { practiceBotName } from '../../../Common/botPool';
 
 const previewHumans = Object.keys(portraitFraming);
 const eventLobbyRules: LobbyRules = {
@@ -323,7 +325,7 @@ export function menuPreview(screen: PreviewScreen, portrait: string) {
     model.open('lobby');
   };
   model.openWatch = () => model.open('watch');
-  const friendly = () => ({
+  const friendly = (): FriendlyRoom => ({
     id: '00000000-0000-4000-8000-000000000001',
     revision: 1,
     status: 'waiting' as const,
@@ -359,6 +361,34 @@ export function menuPreview(screen: PreviewScreen, portrait: string) {
           ),
         },
       });
+  };
+  model.setFriendlyBot = (slot, bot) => {
+    const room = store.redux.getState().friendlyRoom;
+    if (!room) return;
+    const id = [-1, -2, -3].find(
+      (candidate) => !room.players.some((player) => player?.id === candidate)
+    )!;
+    store.dispatch({
+      type: 'INGRESS_FRIENDLY_ROOM',
+      payload: {
+        ...room,
+        revision: room.revision + 1,
+        players: room.players.map((player, index) =>
+          index !== slot
+            ? player
+            : bot
+              ? {
+                  id,
+                  name: practiceBotName(id)!,
+                  characterId: 'charbot',
+                  bot: true,
+                  botKey: `preview-bot-${room.revision + 1}-${slot}`,
+                  ready: true,
+                }
+              : null
+        ),
+      },
+    });
   };
   model.readyTournament = () => {
     const current = store.redux.getState().tournamentLobby;
@@ -534,6 +564,7 @@ export function menuPreview(screen: PreviewScreen, portrait: string) {
   }
   const menuScreens: Partial<Record<PreviewScreen, MenuScreen>> = {
     friendly: 'friendly',
+    'friendly-bots': 'friendly',
     welcome: 'welcome',
     'welcome-haruka': 'welcome',
     'welcome-team': 'welcome',
@@ -572,6 +603,19 @@ export function menuPreview(screen: PreviewScreen, portrait: string) {
   };
   model.screen = menuScreens[screen] ?? 'home';
   if (screen === 'friendly') model.openFriendly();
+  if (screen === 'friendly-bots') {
+    model.openFriendly();
+    const room = store.redux.getState().friendlyRoom!;
+    store.dispatch({
+      type: 'INGRESS_FRIENDLY_ROOM',
+      payload: {
+        ...room,
+        revision: room.revision + 1,
+        players: [room.players[0], null, null, null],
+      },
+    });
+    model.setFriendlyBot(1, true);
+  }
   if (model.screen === 'welcome') {
     model.welcomePage = screen === 'welcome-team' ? 2 : screen === 'welcome-haruka' ? 1 : 0;
   }

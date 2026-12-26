@@ -44,6 +44,8 @@ to the bright card borders, including their cut corners. Frosted café backgroun
 sit behind the portraits. Each player's name, rank stars and RP count overlap the
 portrait at the bottom, with a green ready checkmark above the right edge. Zen keeps the
 room controls and player information without loading portraits.
+Empty seats offer Add bot. Eidolon bots are ready immediately and can be removed
+until the game starts. Their player blocks show a robot icon and omit RP.
 Friendly matches use common-lobby rules and cost nothing to enter. Their results
 and replays appear in history with a Friendly match label, without RP, coins,
 ranked statistics or achievement rewards. Guests can join with the link.

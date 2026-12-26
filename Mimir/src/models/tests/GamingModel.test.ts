@@ -56,6 +56,32 @@ const payload = (id = 'gaming-test'): RecordOnlineSessionPayload => {
   };
 };
 
+it('records friendly games with local Eidolon seats, includes bots in places, and never awards or persists bot accounts', async () => {
+  const data = { ...payload('friendly-eidolons'), friendly: true };
+  const ids = [2, -1, -2, -3];
+  const game = JSON.parse(data.game!);
+  game.players = game.players.map((player: { id: number }, seat: number) => ({
+    ...player,
+    id: ids[seat],
+  }));
+  data.game = JSON.stringify(game);
+  data.players = data.players.map((player, seat) => ({ ...player, personId: ids[seat] }));
+  expect(await model.record(data)).toEqual({ changes: [] });
+  expect(await model.record(data)).toEqual({ changes: [] });
+  expect(await repo.em.count(GamingSessionPlayerEntity, {})).toBe(1);
+  expect(await repo.em.count(GamingPlayerEntity, { playerId: { $lt: 0 } })).toBe(0);
+  expect(coins).not.toHaveBeenCalled();
+  const own = await model.profile();
+  expect(own.placements).toContainEqual(
+    expect.objectContaining({ matchId: data.matchId, place: 3, friendly: true })
+  );
+  expect(own.matches).toBe(0);
+  expect(own.rating.rating).toBe(432.125);
+  expect(claim.mock.calls.every(([call]) => call.personIds.every((id) => id > 0))).toBe(true);
+  await expect(model.record({ ...data, friendly: false })).rejects.toMatchObject({
+    code: 'invalid_argument',
+  });
+});
 it('saves friendly results exactly once in history without changing ratings, statistics, achievements or coins', async () => {
   const data = { ...payload('friendly-history'), friendly: true };
   await model.ratings({ personIds: [1, 2, 3, 4] });

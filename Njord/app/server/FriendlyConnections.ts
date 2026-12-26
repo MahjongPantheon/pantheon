@@ -81,6 +81,12 @@ export class FriendlyConnections {
         );
       })
     );
+    socket.on('setFriendlyBot', (data) =>
+      this.run(async () => {
+        if (data?.roomId !== this.roomId) throw new FriendlyRoomError('missing');
+        await this.deliver(await this.rooms.bot(this.personId!, connectionId, data));
+      })
+    );
     socket.on('leaveFriendlyRoom', (data) =>
       this.run(async () => {
         if (data?.roomId !== this.roomId) return;

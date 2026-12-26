@@ -3725,3 +3725,9 @@ msgstr "Unable to copy the join link."
 
 msgid "Room is full"
 msgstr "Room is full"
+
+msgid "Add bot"
+msgstr "Add bot"
+
+msgid "Remove bot"
+msgstr "Remove bot"

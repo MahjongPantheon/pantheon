@@ -58,10 +58,14 @@ receive guest profiles locally without requesting nonexistent Frey people.
 ### Friendly matches
 
 Any authenticated player or temporary guest can create a room and share its
-`/?friendly=<room UUID>` Skadi link. Rooms have four human seats, no entry cost,
+`/?friendly=<room UUID>` Skadi link. Rooms have four seats, no entry cost,
 and the common-lobby rules. Multiple tabs share one seat and Ready flag. Each
 player can toggle Ready; the fourth ready player reserves one session atomically,
 then the worker shuffles the starting winds and uses the normal live-game owner.
+Any room member can fill an empty seat with an Eidolon or remove it before start.
+Eidolon 1–3 use the shared robot character and are always ready. They are local
+to the session and never reserve a global player/game mapping. The last human
+leaving removes the room and its bots. Bot placement keys reject stale removals.
 Room mutations and player reservations use Redis compare-and-set transactions.
 Socket-owned heartbeats retain background tabs; disconnects free the last tab's
 seat, and stale connections from crashed workers expire after 30 seconds.

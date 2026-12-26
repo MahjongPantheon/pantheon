@@ -133,6 +133,8 @@ export const i18n = new I18nService(storage);
 
 /** Native labels must use the same plural-aware catalogue lookup as DOM views. */
 export function nativeText(text: string, args: string[] = []) {
+  if (text === 'Add bot') return i18n._t('Add bot');
+  if (text === 'Remove bot') return i18n._t('Remove bot');
   if (text === 'Friendly match') return i18n._t('Friendly match');
   if (text === 'Unable to copy the join link.') return i18n._t('Unable to copy the join link.');
   if (text === 'Join link copied') return i18n._t('Join link copied');

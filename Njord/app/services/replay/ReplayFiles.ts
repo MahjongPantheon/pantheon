@@ -20,6 +20,7 @@ import { dirname, join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { GetPersonalInfo, GetPlayerCharacters } from 'tsclients/proto/frey.pb';
 import { guestName, guestCharacter, isGuestId } from '../../../../Common/guests';
+import { isPracticeBotId, practiceBotName } from '../../../../Common/botPool';
 import type { ClientConfiguration } from 'twirpscript';
 import type { IRedisClient } from '../../util/RedisClient';
 import { encodeTenhou6 } from '../../../../Common/replay/encode';
@@ -122,6 +123,14 @@ export function replayProfiles(env: Record<string, string | undefined>) {
     const guestProfiles = ids
       .filter(isGuestId)
       .map((id) => ({ id, name: guestName, characterId: guestCharacter, bondUnlocked: false }));
+    guestProfiles.push(
+      ...ids.filter(isPracticeBotId).map((id) => ({
+        id,
+        name: practiceBotName(id)!,
+        characterId: 'charbot',
+        bondUnlocked: false,
+      }))
+    );
     ids = ids.filter((id) => id > 0);
     if (!ids.length) return guestProfiles;
     const [people, characters] = await Promise.all([

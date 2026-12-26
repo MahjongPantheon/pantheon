@@ -796,6 +796,12 @@ export class Bridge {
       case 'friendly-ready':
         m.readyFriendly();
         break;
+      case 'friendly-add-bot':
+        m.setFriendlyBot(id, true);
+        break;
+      case 'friendly-remove-bot':
+        m.setFriendlyBot(id, false);
+        break;
       case 'friendly-link':
         if (m.friendlyLink)
           void copyText(m.friendlyLink)

@@ -38,6 +38,8 @@ const roomState = async (page: Page) =>
         playerId: s.auth?.playerId as number | undefined,
         matchId: s.currentMatchId as string | undefined,
         players: s.currentRound.tableState.players as number[],
+        bots: s.currentBotPlayers,
+        handLength: s.currentRound.hand.length,
       };
     },
     await skadiStoreModule(page)
@@ -211,6 +213,135 @@ test('friendly rooms remain usable in Zen without requesting portraits', async (
     .poll(async () => (await interfaceControls(page)).some((c) => c.name === 'friendly-ready-0'))
     .toBe(true);
   expect(portraits).toEqual([]);
+});
+
+test('friendly Eidolon slots show robot rank, hide RP, and can be added and removed', async ({
+  page,
+}, info) => {
+  await page.goto(
+    new URL('/screen-preview?embedded=1&screen=friendly-bots', process.env.SKADI_URL).href
+  );
+  await expect(
+    canvasUi(page).getByRole('button', { name: 'Remove bot', exact: true })
+  ).toBeVisible();
+  await expect
+    .poll(
+      async () =>
+        (await interfaceControls(page)).find((c) => c.name === 'friendly-portrait-1')?.source
+    )
+    .toContain('/charbot.avif');
+  const controls = await interfaceControls(page);
+  expect(controls.find((c) => c.name === 'friendly-bot-rank-1')?.asset).toBe('practice.svg');
+  expect(controls.some((c) => c.name === 'friendly-rating-1' || c.name === 'friendly-rank-1')).toBe(
+    false
+  );
+  expect(controls.find((c) => c.name === 'friendly-ready-1')?.text).toBe('✓');
+  await canvasUi(page).getByRole('button', { name: 'Remove bot', exact: true }).click();
+  await expect
+    .poll(async () => (await interfaceControls(page)).some((c) => c.name === 'friendly-ready-1'))
+    .toBe(false);
+  await clickInterface(page, 'friendly-add-bot-1');
+  await expect(canvasUi(page).getByText('Eidolon 1', { exact: true })).toBeVisible();
+  await expect
+    .poll(async () => (await interfaceControls(page)).some((c) => c.name === 'friendly-bot-rank-1'))
+    .toBe(true);
+  await page.screenshot({ path: info.outputPath('friendly-eidolon-slots.png') });
+});
+
+test('a friendly room starts with one human and three ready Eidolons and keeps reward-free history', async ({
+  browser,
+  request,
+}, info) => {
+  test.skip(
+    !process.env.NJORD_MULTIPLAYER_URL,
+    'Run Skadi/tests/friendly-matches.sh with its isolated real-Redis fixture.'
+  );
+  test.setTimeout(180000);
+  const server = process.env.NJORD_MULTIPLAYER_URL!;
+  const [person] = await createReturningSkadiAccounts(request, 1);
+  const context = await addonContext(browser, { viewport: { width: 1280, height: 768 } });
+  let matchId: string | undefined;
+  try {
+    await context.route(/\/(WebSocketApi|guestSession)\.ts(?:\?|$)/, async (route) => {
+      const response = await route.fetch();
+      const source = await response.text();
+      expect(source).toContain('import.meta.env.VITE_NJORD_URL');
+      await route.fulfill({
+        response,
+        body: source.replaceAll('import.meta.env.VITE_NJORD_URL', JSON.stringify(server)),
+      });
+    });
+    const page = await context.newPage();
+    await page.goto(process.env.SKADI_URL!);
+    await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
+    await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
+    await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
+    await expect(
+      canvasUi(page).getByRole('button', { name: 'Friendly match', exact: true })
+    ).toBeVisible();
+    const account = await rpc<OnlineAccount>(request, page, 'Frey', 'GetOnlineAccount');
+    const profile = await rpc<GamingProfile>(request, page, 'Mimir', 'GetGamingProfile');
+    await canvasUi(page).getByRole('button', { name: 'Friendly match', exact: true }).click();
+    await expect
+      .poll(async () => (await roomState(page)).room?.players.filter(Boolean).length)
+      .toBe(1);
+    await clickInterface(page, 'friendly-add-bot-1');
+    await expect.poll(async () => (await roomState(page)).room?.players[1]?.ready).toBe(true);
+    const original = (await roomState(page)).room!.players[1]!;
+    await clickInterface(page, 'friendly-remove-bot-1');
+    await expect.poll(async () => (await roomState(page)).room?.players[1]).toBeNull();
+    for (const slot of [1, 2, 3]) {
+      await clickInterface(page, `friendly-add-bot-${slot}`);
+      await expect.poll(async () => (await roomState(page)).room?.players[slot]?.ready).toBe(true);
+    }
+    const room = (await roomState(page)).room!;
+    expect(room.status).toBe('waiting');
+    expect(room.players[0]?.ready).toBe(false);
+    expect(room.players[1]!.botKey).not.toBe(original.botKey);
+    expect(
+      room.players
+        .slice(1)
+        .map((player) => [player?.name, player?.characterId, player?.bot, player?.ready])
+    ).toEqual([1, 2, 3].map((id) => [`Eidolon ${id}`, 'charbot', true, true]));
+    await expect
+      .poll(
+        async () =>
+          (await interfaceControls(page)).filter((c) => c.name.startsWith('friendly-portrait-'))
+            .length
+      )
+      .toBe(4);
+    await page.screenshot({ path: info.outputPath('friendly-three-eidolons.png') });
+    await canvasUi(page).getByRole('button', { name: 'Ready', exact: true }).click();
+    await expect.poll(async () => (await roomState(page)).players.length).toBe(4);
+    matchId = (await roomState(page)).matchId;
+    await canvasUi(page).getByRole('button', { name: 'Ready to play', exact: true }).click();
+    await expect
+      .poll(async () => (await roomState(page)).handLength, { timeout: 20000 })
+      .toBeGreaterThanOrEqual(13);
+    expect((await roomState(page)).bots).toEqual(expect.arrayContaining([-1, -2, -3]));
+    const own = (await roomState(page)).playerId!;
+    await request.post(`${server}/close`, { data: { matchId } });
+    matchId = undefined;
+    const completion = await request.post(`${server}/completeFriendly`, {
+      data: { players: [own, -1, -2, -3] },
+      timeout: 90000,
+    });
+    await expect(completion).toBeOK();
+    const completed = await completion.json();
+    expect(completed.ratingChanges).toEqual([]);
+    expect((await rpc<OnlineAccount>(request, page, 'Frey', 'GetOnlineAccount')).coins).toBe(
+      account.coins
+    );
+    const after = await rpc<GamingProfile>(request, page, 'Mimir', 'GetGamingProfile');
+    expect(after.matches).toBe(profile.matches);
+    expect(after.rating).toEqual(profile.rating);
+    expect(after.placements).toContainEqual(
+      expect.objectContaining({ matchId: completed.matchId, friendly: true })
+    );
+  } finally {
+    if (matchId) await request.post(`${server}/close`, { data: { matchId } });
+    await context.close();
+  }
 });
 
 test('friendly join links enforce four seats, share ready flags, reconnect and start a human game; history gives no rewards', async ({

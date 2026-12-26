@@ -30,6 +30,7 @@ import { GamingSessions } from '../services/mimir/GamingSessions';
 import type { OnlineRatingChange } from 'tsclients/proto/frey.pb';
 import { ReplayFiles, replayProfiles, replayLink } from '../services/replay/ReplayFiles';
 import type { PoolBot } from '../players/botPool';
+import { isPracticeBotId } from '../../../Common/botPool';
 
 /** Development fixture: play the real engine quickly, then use the production durable importer. */
 export async function completeEventSession(
@@ -60,7 +61,7 @@ export async function completeEventSession(
     {
       lobbyId: eventId,
       players: ids,
-      ...(friendly ? { friendly: true } : {}),
+      ...(friendly ? { friendly: true, botPlayers: ids.filter(isPracticeBotId) } : {}),
       ...(poolBots ? { poolBots, botPlayers: poolBots.map((bot) => bot.id) } : {}),
     },
     {

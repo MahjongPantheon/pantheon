@@ -3618,3 +3618,9 @@ msgstr "无法复制邀请链接。"
 
 msgid "Room is full"
 msgstr "房间已满"
+
+msgid "Add bot"
+msgstr "添加机器人"
+
+msgid "Remove bot"
+msgstr "移除机器人"

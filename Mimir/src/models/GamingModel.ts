@@ -36,6 +36,7 @@ import {
 } from '../../../Common/gaming/model.js';
 import { advanceOnlineRating, ratingBounds } from '../../../Common/gaming/rating.js';
 import type { ReplayGame } from '../../../Common/replay/model.js';
+import { isPracticeBotId } from '../../../Common/botPool.js';
 import {
   GamingPlayerEntity,
   GamingSessionEntity,
@@ -225,7 +226,9 @@ export class GamingModel extends Model {
           !Number.isSafeInteger(player.personId) ||
           (player.bot !== undefined
             ? !validPoolBot(player)
-            : player.personId <= 0 && !isGuestId(player.personId)) ||
+            : player.personId <= 0 &&
+              !isGuestId(player.personId) &&
+              !(payload.friendly && isPracticeBotId(player.personId))) ||
           !Number.isSafeInteger(player.startingScore) ||
           player.startingScore <= 0 ||
           !Number.isSafeInteger(player.finalScore)
@@ -395,7 +398,7 @@ export class GamingModel extends Model {
 
   private async recordFriendly(payload: RecordOnlineSessionPayload) {
     if (payload.players.some((player) => player.bot))
-      invalid('Friendly matches require human players');
+      invalid('Friendly matches use local Eidolon bots');
     let game: ReplayGame;
     try {
       game = JSON.parse(payload.game ?? '') as ReplayGame;

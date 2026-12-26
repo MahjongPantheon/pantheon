@@ -57,7 +57,7 @@ import type { SpectatorTable } from '../../../../Common/spectator';
 import { tournamentGraceMs } from '../../../../Common/pantheonTournament';
 import { BotStickers, type BotSticker } from './BotStickers';
 import { isGuestId } from '../../../../Common/guests';
-import { isPoolBotId, publicPoolBot } from '../../../../Common/botPool';
+import { isPoolBotId, isPracticeBotId, publicPoolBot } from '../../../../Common/botPool';
 import { poolBotLease, poolLeaseSeconds } from '../../players/botPool';
 
 export type LiveMatchInfo = import('../../util/redisSchema').LiveMatchInfo;
@@ -197,10 +197,15 @@ export class LiveMatch {
         (id) =>
           id > 0 ||
           isGuestId(id) ||
+          (info.friendly === true && isPracticeBotId(id)) ||
           (isPoolBotId(id) && info.poolBots?.some((bot) => bot.id === id))
       ) &&
       info.players.some((id) => id > 0) &&
       (!this.bots.length ||
+        (info.friendly === true &&
+          this.bots.every(
+            (bot) => isPracticeBotId(bot.playerId) && info.botPlayers?.includes(bot.playerId)
+          )) ||
         (info.poolBots?.length === this.bots.length &&
           this.bots.every((bot) =>
             info.poolBots?.some((profile) => profile.id === bot.playerId)

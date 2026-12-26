@@ -19,8 +19,8 @@ import type { OnlineRank } from './tsclients/proto/frey.pb';
 import { guestIdBoundary } from './guests';
 
 /** Practice opponents keep their names across seat changes, locales and replays. */
-export const practiceBotName = (id: number) =>
-  id === -1 || id === -2 || id === -3 ? `Eidolon ${-id}` : undefined;
+export const isPracticeBotId = (id: number) => id === -1 || id === -2 || id === -3;
+export const practiceBotName = (id: number) => (isPracticeBotId(id) ? `Eidolon ${-id}` : undefined);
 
 /** Disjoint from practice bots (-1..-3), tournament people, and browser guests. */
 export const isPoolBotId = (id: number) =>

@@ -64,13 +64,19 @@ type DiscardWaits = Record<number, TileWait[]>;
 /** Live sessions need only the ID; full actions remain accepted by the retired generic adapter. */
 type SocketResponseReference = { requestId: number } | EgressActionRequiringResponse;
 
-type MatchAutomation = { sortHand: boolean; win: boolean; passMelds: boolean; drawDiscard: boolean };
+type MatchAutomation = {
+  sortHand: boolean;
+  win: boolean;
+  passMelds: boolean;
+  drawDiscard: boolean;
+};
 
 type ClientSideClientToServerPayloads = {
   createFriendlyRoom: undefined;
   joinFriendlyRoom: { roomId: string };
   leaveFriendlyRoom: { roomId: string };
   setFriendlyReady: { roomId: string; ready: boolean };
+  setFriendlyBot: import('./friendlyMatch').FriendlyBotChange;
   setAutomation: { key: keyof MatchAutomation; enabled: boolean };
   sendSticker: { stickerId: string };
   updateCosmetics: PlayerCosmetics;
@@ -300,6 +306,7 @@ type ServerSideClientToServerListeners = {
   joinFriendlyRoom: (data: ClientSideClientToServerPayloads['joinFriendlyRoom']) => void;
   leaveFriendlyRoom: (data: ClientSideClientToServerPayloads['leaveFriendlyRoom']) => void;
   setFriendlyReady: (data: ClientSideClientToServerPayloads['setFriendlyReady']) => void;
+  setFriendlyBot: (data: ClientSideClientToServerPayloads['setFriendlyBot']) => void;
   sendSticker: (data: ClientSideClientToServerPayloads['sendSticker']) => void;
   updateCosmetics: (data: ClientSideClientToServerPayloads['updateCosmetics']) => void;
   tournamentReady: (data: ClientSideClientToServerPayloads['tournamentReady']) => void;

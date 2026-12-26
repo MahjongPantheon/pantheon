@@ -3697,3 +3697,9 @@ msgstr "참가 링크를 복사할 수 없습니다."
 
 msgid "Room is full"
 msgstr "방이 가득 찼습니다"
+
+msgid "Add bot"
+msgstr "봇 추가"
+
+msgid "Remove bot"
+msgstr "봇 제거"

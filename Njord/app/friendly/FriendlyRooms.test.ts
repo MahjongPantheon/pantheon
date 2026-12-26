@@ -49,6 +49,100 @@ async function table(redis = new RedisClientMock()) {
 }
 
 describe('friendly rooms', () => {
+  it('lets room members add ready Eidolons, deduplicates adds, and rejects stale removals and human replacements', async () => {
+    const redis = new RedisClientMock(),
+      rooms = new FriendlyRooms(redis);
+    const room = await rooms.create(1, 'one', profile(1));
+    const change = { roomId: room.id, slot: 1, bot: true };
+    await expect(rooms.bot(2, 'outsider', change)).rejects.toMatchObject({ reason: 'missing' });
+    expect((await rooms.bot(1, 'one', { ...change, slot: 0 })).players[0]!.id).toBe(1);
+    await expect(rooms.bot(1, 'one', { ...change, slot: 4 })).rejects.toMatchObject({
+      reason: 'missing',
+    });
+    const results = await Promise.all([rooms.bot(1, 'one', change), rooms.bot(1, 'one', change)]);
+    const first = results.at(-1)!.players[1]!;
+    expect(first).toMatchObject({
+      id: -1,
+      name: 'Eidolon 1',
+      characterId: 'charbot',
+      bot: true,
+      ready: true,
+    });
+    expect(results[0].players[1]!.botKey).toBe(first.botKey);
+    expect(await redis.get(friendlyPlayer(-1), null)).toBeNull();
+    await rooms.bot(1, 'one', { ...change, bot: false, botKey: first.botKey });
+    await rooms.join(room.id, 2, 'two', profile(2));
+    expect(
+      (await rooms.bot(1, 'one', { ...change, bot: false, botKey: first.botKey })).players[1]!.id
+    ).toBe(2);
+    expect((await rooms.get(room.id))!.players[1]!.id).toBe(2);
+    await rooms.leave(room.id, 2, 'two');
+    const replacement = await rooms.bot(1, 'one', change);
+    expect(replacement.players[1]!.botKey).not.toBe(first.botKey);
+    expect(
+      (await rooms.bot(1, 'one', { ...change, bot: false, botKey: first.botKey })).players[1]!
+        .botKey
+    ).toBe(replacement.players[1]!.botKey);
+    expect((await rooms.get(room.id))!.players[1]!.botKey).toBe(replacement.players[1]!.botKey);
+  });
+  it('keeps bots ready on launch recovery and removes a room when its last human leaves', async () => {
+    const redis = new RedisClientMock(),
+      rooms = new FriendlyRooms(redis);
+    const room = await rooms.create(1, 'one', profile(1));
+    for (const slot of [1, 2, 3]) await rooms.bot(1, 'one', { roomId: room.id, slot, bot: true });
+    expect((await rooms.get(room.id))!.status).toBe('waiting');
+    const started = await rooms.ready(room.id, 1, 'one', true);
+    expect(started.status).toBe('starting');
+    for (const id of [-1, -2, -3]) expect(await redis.get(playerInGame(id), null)).toBeNull();
+    await expect(
+      rooms.bot(1, 'one', {
+        roomId: room.id,
+        slot: 1,
+        bot: false,
+        botKey: started.players[1]!.botKey,
+      })
+    ).resolves.toMatchObject({ status: 'starting', matchId: started.matchId });
+    await rooms.finishStarting(room.id, started.matchId!, false);
+    expect((await rooms.get(room.id))!.players.map((player) => player!.ready)).toEqual([
+      false,
+      true,
+      true,
+      true,
+    ]);
+    await rooms.leave(room.id, 1, 'one', true);
+    expect(await rooms.get(room.id)).toBeNull();
+  });
+  it('starts independent friendly games with the same local Eidolon IDs and reserves only human accounts', async () => {
+    const redis = new RedisClientMock(),
+      rooms = new FriendlyRooms(redis);
+    class Worker extends GameWorker {
+      matches: LiveMatch[] = [];
+      protected override _createLiveMatch(id: string, info: LiveMatchInfo) {
+        const match = super._createLiveMatch(id, info);
+        this.matches.push(match);
+        return match;
+      }
+    }
+    const worker = new Worker(redis, factory);
+    try {
+      for (const id of [1, 2]) {
+        const room = await rooms.create(id, String(id), profile(id));
+        for (const slot of [1, 2, 3])
+          await rooms.bot(id, String(id), { roomId: room.id, slot, bot: true });
+        await rooms.ready(room.id, id, String(id), true);
+        await worker.startFriendlyRoom(room.id);
+        const info = await redis.get<LiveMatchInfo>(
+          liveGameInfo((await rooms.get(room.id))!.matchId!)
+        );
+        expect(info.botPlayers).toEqual(expect.arrayContaining([-1, -2, -3]));
+        expect(await redis.get(playerInGame(id))).toBe((await rooms.get(room.id))!.matchId);
+      }
+      expect(worker.matches).toHaveLength(2);
+      for (const id of [-1, -2, -3]) expect(await redis.get(playerInGame(id), null)).toBeNull();
+    } finally {
+      for (const match of worker.matches) await match.close();
+    }
+  });
   it('prevents practice games from stealing a seat in a waiting friendly room', async () => {
     const { redis } = await table();
     await expect(createBotMatch(redis, 1, 0)).rejects.toThrow('friendly room');

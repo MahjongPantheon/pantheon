@@ -43,6 +43,13 @@ impl Ui {
   pub fn friendly(&mut self, s: &V) {
     self.label("Friendly match", [112., 20., 600., 56.], 36., GOLD);
     let room = &s["friendlyRoom"];
+    let editable = room["status"] == "waiting"
+      && !s["friendlyPending"].yes()
+      && s["friendlyConnected"].yes()
+      && room["players"]
+        .list()
+        .iter()
+        .any(|player| player["id"] == s["playerId"] && !player["bot"].yes());
     self.button(
       if room["id"].s().is_empty() {
         ""
@@ -77,7 +84,30 @@ impl Ui {
           25.,
           SUB,
         );
+        let command = if editable {
+          format!("friendly-add-bot:{slot}")
+        } else {
+          String::new()
+        };
+        self.button(&command, "Add bot", [rect[0] + 32., 396., 236., 64.]);
+        self.tag(&format!("friendly-add-bot-{slot}"));
         continue;
+      }
+      if player["bot"].yes() {
+        let command = if editable {
+          format!("friendly-remove-bot:{slot}")
+        } else {
+          String::new()
+        };
+        self.icon(
+          &command,
+          "Remove bot",
+          "close.svg",
+          rect[0] + 236.,
+          124.,
+          52.,
+        );
+        self.tag_button(&format!("friendly-remove-bot-{slot}"));
       }
       if player["ready"].yes() {
         self.draw_text_weight(
@@ -109,6 +139,14 @@ impl Ui {
         27.,
         TEXT,
       );
+      if player["bot"].yes() {
+        self.uniform_image(
+          "practice.svg",
+          &format!("friendly-bot-rank-{slot}"),
+          [rect[0] + 132., 618., 36., 28.],
+        );
+        continue;
+      }
       let (stars, _) = model::rank(player["onlineRating"]["rank"].s());
       let source = format!("ranks/rating-stars-{stars}.svg");
       self.uniform_image(

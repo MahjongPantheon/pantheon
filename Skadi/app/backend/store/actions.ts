@@ -303,6 +303,7 @@ export type AppActionTypes =
   | { type: 'DISCONNECT' }
   | { type: 'EGRESS_FRIENDLY_ROOM'; payload: { roomId?: string } }
   | { type: 'EGRESS_FRIENDLY_READY'; payload: { roomId: string; ready: boolean } }
+  | { type: 'EGRESS_FRIENDLY_BOT'; payload: ClientSideClientToServerPayloads['setFriendlyBot'] }
   | { type: 'EGRESS_FRIENDLY_LEAVE' }
   | { type: 'INGRESS_FRIENDLY_ROOM'; payload: ServerSideServerToClientPayloads['friendlyRoom'] }
   | {

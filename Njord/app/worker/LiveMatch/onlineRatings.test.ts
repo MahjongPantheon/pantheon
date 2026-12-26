@@ -50,31 +50,37 @@ const changes = [1, 2, 3, 4].map((personId, index) => ({
   coinsAfter: [5500, 3100, 2250, 1650][index],
 }));
 
-it('submits friendly game history with an explicit unranked flag and no award changes', async () => {
-  const redis = new RedisClientMock(),
-    record = vi.fn().mockResolvedValue([]);
-  const match = new LiveMatch(
-    redis,
-    'friendly-result',
-    { players: [1, 2, 3, 4], lobbyId: 0, friendly: true },
-    { onRankedCompleted: record }
-  );
-  try {
-    await match.connect();
-    match.engine.state.currentRound = 12;
-    for (const player of [1, 2, 3, 4])
-      await match.receive({ type: 'ready', player, connectionId: String(player) });
-    expect(record).toHaveBeenCalledTimes(1);
-    expect(record.mock.calls[0][0]).toMatchObject({
-      matchId: match.gameId,
-      friendly: true,
-      game: expect.any(String),
-      players: expect.any(Array),
-    });
-  } finally {
-    await match.close();
+it.each([{ players: [1, 2, 3, 4] }, { players: [1, -1, -2, -3] }])(
+  'submits friendly game history with an explicit unranked flag and no award changes ($players)',
+  async ({ players }) => {
+    const redis = new RedisClientMock(),
+      record = vi.fn().mockResolvedValue([]);
+    const match = new LiveMatch(
+      redis,
+      'friendly-result',
+      { players, lobbyId: 0, friendly: true, botPlayers: players.filter((id) => id < 0) },
+      {
+        onRankedCompleted: record,
+        bots: players.filter((id) => id < 0).map((id) => new RustBotWorker(id)),
+      }
+    );
+    try {
+      await match.connect();
+      match.engine.state.currentRound = 12;
+      for (const player of players)
+        await match.receive({ type: 'ready', player, connectionId: String(player) });
+      expect(record).toHaveBeenCalledTimes(1);
+      expect(record.mock.calls[0][0]).toMatchObject({
+        matchId: match.gameId,
+        friendly: true,
+        game: expect.any(String),
+        players: expect.any(Array),
+      });
+    } finally {
+      await match.close();
+    }
   }
-});
+);
 
 it('records a completed pool game, forwards virtual profiles on reconnect, and releases leased bots', async () => {
   const redis = new RedisClientMock();

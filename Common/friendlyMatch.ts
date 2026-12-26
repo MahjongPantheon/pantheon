@@ -19,7 +19,8 @@ import type { SpectatorPlayer } from './spectator';
 
 export const friendlyRoomPattern =
   /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
-export type FriendlyPlayer = SpectatorPlayer & { ready: boolean };
+export type FriendlyPlayer = SpectatorPlayer & { ready: boolean; bot?: boolean; botKey?: string };
+export type FriendlyBotChange = { roomId: string; slot: number; bot: boolean; botKey?: string };
 export type FriendlyRoom = {
   id: string;
   revision: number;

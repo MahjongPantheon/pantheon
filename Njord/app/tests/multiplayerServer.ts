@@ -64,9 +64,9 @@ async function main() {
     protected override _createLiveMatch(id: string, info: LiveMatchInfo, ruleset?: Ruleset) {
       const setup = setups.get(info.lobbyId);
       const match = new LiveMatch(redis, id, info, {
-        bots: info.poolBots?.map(
-          (bot) => new RustBotWorker(bot.id, bot.policy, bot.responseDelayMs)
-        ),
+        bots:
+          info.poolBots?.map((bot) => new RustBotWorker(bot.id, bot.policy, bot.responseDelayMs)) ??
+          (info.friendly ? info.botPlayers?.map((botId) => new RustBotWorker(botId)) : undefined),
         seed: setup?.seed ?? 'multiplayer-2026',
         ruleset: ruleset ?? rulesets.get('Tenhou'),
         // Visual-inspection cases need time to inspect four canvases. Timer cases opt into real defaults.

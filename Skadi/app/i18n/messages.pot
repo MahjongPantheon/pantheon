@@ -2765,3 +2765,11 @@ msgstr ""
 #: app/gui/application/MenuModel.ts:117:16
 msgid "Room is full"
 msgstr ""
+
+#: app/i18n.ts:136:34
+msgid "Add bot"
+msgstr ""
+
+#: app/i18n.ts:137:37
+msgid "Remove bot"
+msgstr ""

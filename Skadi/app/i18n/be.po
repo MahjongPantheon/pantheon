@@ -3745,3 +3745,9 @@ msgstr "Не ўдалося скапіраваць спасылку."
 
 msgid "Room is full"
 msgstr "Пакой запоўнены"
+
+msgid "Add bot"
+msgstr "Дадаць бота"
+
+msgid "Remove bot"
+msgstr "Выдаліць бота"

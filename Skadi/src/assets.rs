@@ -474,6 +474,10 @@ impl Assets {
       }
     }
     if s["currentMatchId"].is_null() {
+      if s["screen"] == "friendly" {
+        self.image("practice.svg");
+        self.image("close.svg");
+      }
       if s["screen"] == "friendly" && !s["zen"].yes() {
         for player in s["friendlyRoom"]["players"].list() {
           if player.is_object() {

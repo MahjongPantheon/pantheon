@@ -19,7 +19,7 @@ import { eventAssistance } from '../../../../Common/gameAssistance';
 import type { ReplayGame, ReplayRound } from '../../../../Common/replay/model';
 import type { CurrentState } from '../../worker/CurrentState';
 import { guestName, guestCharacter, isGuestId } from '../../../../Common/guests';
-import { practiceBotName, type PoolBotProfile } from '../../../../Common/botPool';
+import { practiceBotName, isPracticeBotId, type PoolBotProfile } from '../../../../Common/botPool';
 
 /** Observes authoritative engine actions once, before player-specific projections are made. */
 export class ReplayRecorder {
@@ -114,6 +114,7 @@ export class ReplayRecorder {
         id,
         name: isGuestId(id) ? guestName : (practiceBotName(id) ?? `Player ${id}`),
         ...(isGuestId(id) ? { characterId: guestCharacter } : {}),
+        ...(isPracticeBotId(id) ? { characterId: 'charbot' } : {}),
         ...(() => {
           const bot = this.poolBots?.find((profile) => profile.id === id);
           return bot

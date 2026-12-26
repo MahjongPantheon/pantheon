@@ -420,6 +420,10 @@ export const userActions =
         next(action);
         api.setFriendlyReady(action.payload.roomId, action.payload.ready);
         break;
+      case 'EGRESS_FRIENDLY_BOT':
+        next(action);
+        api.setFriendlyBot(action.payload);
+        break;
       case 'EGRESS_FRIENDLY_LEAVE': {
         const roomId = mw.getState().friendlyRoom?.id;
         next(action);

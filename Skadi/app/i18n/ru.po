@@ -3759,3 +3759,9 @@ msgstr "Не удалось скопировать ссылку."
 
 msgid "Room is full"
 msgstr "Комната заполнена"
+
+msgid "Add bot"
+msgstr "Добавить бота"
+
+msgid "Remove bot"
+msgstr "Удалить бота"

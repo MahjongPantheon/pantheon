@@ -52,7 +52,9 @@ Register new entities in `src/orm.config.ts` so they are included in the bundle 
 
 Apply `Migration20261226000000` before enabling friendly matches. The internal
 `RecordFriendlySession` RPC stores an idempotent result and per-player history
-with the friendly marker. It does not update ratings, ranked statistics or
+with the friendly marker, including games with local Eidolon practice seats.
+Bot seats contribute to placement order but never create accounts or history rows.
+It does not update ratings, ranked statistics or
 achievements, and does not call Frey's coin settlement. Registered players see
 friendly results in their history; the rating graph and counters retain ranked
 sessions only.

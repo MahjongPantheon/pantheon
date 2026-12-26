@@ -3790,3 +3790,9 @@ msgstr "Der Beitrittslink konnte nicht kopiert werden."
 
 msgid "Room is full"
 msgstr "Der Raum ist voll"
+
+msgid "Add bot"
+msgstr "Bot hinzufügen"
+
+msgid "Remove bot"
+msgstr "Bot entfernen"
