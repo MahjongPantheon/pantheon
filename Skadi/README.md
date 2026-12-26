@@ -82,6 +82,16 @@ it with `./run exec Skadi node web/aligned-tiles.mjs --write` after editing that
 layout. Source frame hashes and atlas geometry live in `artwork/tile-atlas.json`.
 The GPL attribution applies to both atlases.
 
+Open the authoring previews [Original](artwork/tile-values-original.guides.svg) or
+[Photo layout](artwork/tile-values-aligned.guides.svg) to see the atlas boundaries.
+Blue borders mark the 200 × 300 artwork cells; dashed gray borders include their
+16 px padding. Labels identify each tile kind, including the blank Haku cell.
+The SVGs have separate background, linked artwork and guides layers for editors.
+They reference the game PNGs, so artwork edits appear on reopening the preview.
+These previews live outside `assets` and are excluded from the game build;
+the runtime PNGs contain no guides. Regenerate the previews after changing atlas
+geometry with `./run exec Skadi node web/tile-atlas-guides.mjs --write`.
+
 ## Development
 
 Use the root runner with the development stack described in [README](../README.md).
