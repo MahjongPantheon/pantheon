@@ -1,8 +1,12 @@
 # Editable tile artwork
 
-Open [tile-values-fluffystuff.svg](tile-values-fluffystuff.svg) in an SVG editor
-to edit tile elements. The file is self-contained vector artwork: paths, circles,
-ellipses and groups. It has no bitmap images, external resources or linked clones.
+Open either editable atlas in an SVG editor:
+
+- [FluffyStuff](tile-values-fluffystuff.svg), the source of the aligned game PNG.
+- [WarL0ckNet](tile-values-warlock.svg), an alternate authoring atlas.
+
+Both files are self-contained vector artwork: paths, circles, ellipses and groups.
+They have no bitmap images, external resources or linked clones.
 
 The **Artwork** layer contains 34 independent groups named `00 MAN_1` through
 `33 CHUN`. Enter or ungroup a tile to select its paths and shapes. Copies of
@@ -16,7 +20,8 @@ artwork easy to see. These layers can be toggled in the editor. Keep their IDs
 
 The page is 1856 × 1660 px with eight columns, five rows and 16 px padding around
 each artwork cell. Its geometry and tile order match the game atlas. The initial
-import fitted 300 × 400 artwork uniformly into each cell to preserve proportions.
+import fitted the source artwork uniformly into each cell to preserve proportions:
+300 × 400 for FluffyStuff and 320 × 446 for WarL0ckNet.
 Keep the page size and cell positions when editing.
 The game export clips each artwork cell to its blue border, keeping the surrounding
 padding transparent even when an edited mark extends past that border.
@@ -43,7 +48,16 @@ ignored test-results directory and leaves the game PNGs unchanged. In a graphica
 editor, hide **Guides** and **Preview background**, then export the entire page at
 1856 × 1660 px with a transparent background.
 
-## Source and license
+To export the alternate WarL0ckNet source, pass its filename explicitly:
+
+```sh
+./run exec Skadi node web/export-vector-tiles.mjs test-results/tile-values-warlock.png artwork/tile-values-warlock.svg
+```
+
+This leaves the current FluffyStuff SVG and game PNGs unchanged. The alternate
+atlas is not rewritten by the existing game-artwork or guide generators.
+
+## FluffyStuff source and license
 
 The vector artwork comes from [FluffyStuff/riichi-mahjong-tiles](https://github.com/FluffyStuff/riichi-mahjong-tiles),
 [revision `26e127ba2117f45cdce5ea0225748cc0cfad3169`](https://github.com/FluffyStuff/riichi-mahjong-tiles/tree/26e127ba2117f45cdce5ea0225748cc0cfad3169).
@@ -59,5 +73,22 @@ states:
 > This work is in the public domain. For more information, visit https://creativecommons.org/publicdomain/zero/1.0/.
 
 The linked `tile-values-original.guides.svg` and `tile-values-aligned.guides.svg`
-files are previews of the existing game PNGs. The FluffyStuff SVG is the separate
-editable vector source.
+files are previews of the existing game PNGs. The FluffyStuff and WarL0ckNet SVGs
+are the separate editable vector sources.
+
+## WarL0ckNet source and license
+
+The alternate atlas uses the glyph-only SVGs from
+[WarL0ckNet/tile-art](https://github.com/WarL0ckNet/tile-art), pinned to
+[revision `72bc9f6d29f86cf2c9f516462fb34121f8b82d5d`](https://github.com/WarL0ckNet/tile-art/tree/72bc9f6d29f86cf2c9f516462fb34121f8b82d5d).
+The sources are `simple_images/1man.svg`–`9man.svg`, `1pin.svg`–`9pin.svg`,
+`1sou.svg`–`9sou.svg`, `tan.svg`, `nan.svg`, `xia.svg`, `pei.svg`, `hatsu.svg`
+and `chun.svg`. Haku is an empty named tile group. The glyphs retain the source
+geometry and paint, with all symbol/use references expanded into independent
+groups and paths and one uniform placement transform per tile.
+The undefined tile-body placeholder in upstream `8sou.svg` is omitted.
+
+Upstream credits raster drawings by Martin Persson, an unknown vectorization
+author, and refinements by WarL0ckNet. This artwork retains
+[GNU GPL version 3](https://github.com/WarL0ckNet/tile-art/blob/72bc9f6d29f86cf2c9f516462fb34121f8b82d5d/LICENSE).
+The full GPL text is also included in [the asset license file](../public/ASSETS-LICENSE.txt).

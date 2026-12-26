@@ -97,6 +97,8 @@ For editing individual tile elements, use the self-contained
 groups contain editable paths and shapes, with independent copies of repeated
 elements and separate guide/background layers. See the [editing and export guide](artwork/README.md)
 for source attribution and transparent PNG export without guides.
+An alternate [WarL0ckNet vector atlas](artwork/tile-values-warlock.svg) provides
+the same editable layers and cell geometry using that project's glyph artwork.
 
 ## Development
 

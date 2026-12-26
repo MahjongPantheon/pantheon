@@ -57,9 +57,11 @@ export function vectorAtlasPng(source) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const output = process.argv[2];
-  if (!output?.endsWith('.png') || process.argv.length !== 3)
-    throw new Error('Usage: node web/export-vector-tiles.mjs path/to/output.png');
-  const png = vectorAtlasPng(await readFile(vectorAtlasUrl, 'utf8'));
+  if (!output?.endsWith('.png') || ![3, 4].includes(process.argv.length))
+    throw new Error(
+      'Usage: node web/export-vector-tiles.mjs path/to/output.png [path/to/source.svg]'
+    );
+  const png = vectorAtlasPng(await readFile(process.argv[3] ?? vectorAtlasUrl, 'utf8'));
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, png);
 }
