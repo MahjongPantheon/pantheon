@@ -490,6 +490,7 @@ export interface EventData {
   spectatorDelaySeconds?: number | null | undefined;
   freeParticipation?: boolean | null | undefined;
   tournamentPrizes?: TournamentPrizes | null | undefined;
+  allowPlayerAppend?: boolean | null | undefined;
 }
 
 export interface TournamentPrize {
@@ -5993,6 +5994,7 @@ export const EventData = {
       spectatorDelaySeconds: undefined,
       freeParticipation: undefined,
       tournamentPrizes: undefined,
+      allowPlayerAppend: undefined,
       ...msg,
     };
   },
@@ -6073,6 +6075,9 @@ export const EventData = {
         msg.tournamentPrizes,
         TournamentPrizes._writeMessage,
       );
+    }
+    if (msg.allowPlayerAppend != undefined) {
+      writer.writeBool(26, msg.allowPlayerAppend);
     }
     return writer;
   },
@@ -6177,6 +6182,10 @@ export const EventData = {
             msg.tournamentPrizes,
             TournamentPrizes._readMessage,
           );
+          break;
+        }
+        case 26: {
+          msg.allowPlayerAppend = reader.readBool();
           break;
         }
         default: {
@@ -12967,6 +12976,7 @@ export const EventDataJSON = {
       spectatorDelaySeconds: undefined,
       freeParticipation: undefined,
       tournamentPrizes: undefined,
+      allowPlayerAppend: undefined,
       ...msg,
     };
   },
@@ -13051,6 +13061,9 @@ export const EventDataJSON = {
         msg.tournamentPrizes,
       );
       json["tournamentPrizes"] = _tournamentPrizes_;
+    }
+    if (msg.allowPlayerAppend != undefined) {
+      json["allowPlayerAppend"] = msg.allowPlayerAppend;
     }
     return json;
   },
@@ -13159,6 +13172,11 @@ export const EventDataJSON = {
         msg.tournamentPrizes,
         _tournamentPrizes_,
       );
+    }
+    const _allowPlayerAppend_ =
+      json["allowPlayerAppend"] ?? json["allow_player_append"];
+    if (_allowPlayerAppend_) {
+      msg.allowPlayerAppend = _allowPlayerAppend_;
     }
     return msg;
   },

@@ -19,7 +19,7 @@ import { act } from 'react';
 import { createRoot, Root } from 'react-dom/client';
 import { MantineProvider } from '@mantine/core';
 import { useForm } from '@mantine/form';
-import { EventData, RulesetConfig, UmaType } from 'tsclients/proto/atoms.pb';
+import { EventData, EventType, RulesetConfig, UmaType } from 'tsclients/proto/atoms.pb';
 import { RulesetSettings } from './RulesetSettings';
 import { FormFields, FormHandle } from './types';
 import { I18nService } from '../../services/i18n';
@@ -132,6 +132,15 @@ it('explains why sanma chombo payments are disabled and enables them with extra 
   act(() => input('ruleset-settings-ruleset-extra-chombo-payments')!.click());
   expect(paymentInput().disabled).toBe(false);
   expect(container.textContent).not.toContain('Requires extra chombo payments to be enabled.');
+});
+
+it('hides the sanma settings for external online events only', () => {
+  expect(container.textContent).toContain('Three-player game (sanma)');
+  act(() => form.setFieldValue('event.type', EventType.EVENT_TYPE_ONLINE));
+  expect(container.textContent).not.toContain('sanma');
+  expect(input('ruleset-settings-ruleset-start-points')).not.toBeNull();
+  act(() => form.setFieldValue('event.type', EventType.EVENT_TYPE_TOURNAMENT));
+  expect(container.textContent).toContain('Three-player game (sanma)');
 });
 
 it('keeps all abortive draw modes in sync with selection, preset updates and reset', () => {

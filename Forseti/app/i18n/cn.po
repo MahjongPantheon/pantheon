@@ -3219,3 +3219,13 @@ msgid ""
 "Prizes are sent when the tournament is finished. They can be claimed once "
 "and disappear seven days after claiming."
 msgstr "赛事结束后发放奖励。每份奖励只能领取一次，领取七天后，奖励消息将被删除。"
+
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:119:22
+msgid "Allow late registration"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:120:28
+msgid ""
+"If checked, event administrators will be able to register new players after "
+"the first game has been added."
+msgstr ""

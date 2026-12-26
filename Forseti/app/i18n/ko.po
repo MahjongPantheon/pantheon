@@ -3341,3 +3341,13 @@ msgid ""
 "Prizes are sent when the tournament is finished. They can be claimed once "
 "and disappear seven days after claiming."
 msgstr "대회가 끝나면 보상이 발송됩니다. 보상은 한 번만 받을 수 있으며, 받은 뒤 7일이 지나면 보상 메시지가 삭제됩니다."
+
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:119:22
+msgid "Allow late registration"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:120:28
+msgid ""
+"If checked, event administrators will be able to register new players after "
+"the first game has been added."
+msgstr ""

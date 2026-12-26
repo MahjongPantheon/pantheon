@@ -27,6 +27,7 @@ import { EventRegisteredPlayersEntity } from '../../entities/EventRegisteredPlay
 import { Repository } from '../../services/Repository.js';
 import { PlayerModel } from '../../models/PlayerModel.js';
 import { validateAndCreateFromOnlineData } from '../roundValidation.js';
+import { InvalidInputError } from '../errors.js';
 import { PlatformType, Round } from 'tsclients/proto/atoms.pb.js';
 
 export class OnlineParser {
@@ -269,13 +270,13 @@ export class OnlineParser {
         : await playerModel.findByTenhouId(playerKeys);
       const missedPlayers = playerKeys.filter((key) => !playersByKey[key]);
       if (missedPlayers.length > 0) {
-        throw new Error(
+        throw new InvalidInputError(
           `Not all ${isRonin ? 'Ronin' : 'tenhou'} nicknames were registered in the system: ${missedPlayers.join(', ')}`
         );
       }
       const players = playerKeys.map((key) => playersByKey[key]);
 
-      if (session.event.allowPlayerAppend) {
+      if (session.event.allowPlayerAppend && !session.event.isOnline) {
         const regModel = Model.getModel(this._repo, EventRegistrationModel);
         const regs = await regModel.findByEventId([session.event.id]);
         const registeredPlayers = regs.map((p) => p.playerId);

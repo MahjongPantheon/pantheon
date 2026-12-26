@@ -891,6 +891,7 @@ export class EventModel extends Model {
             achievementsShown: event.hideAchievements === 0,
             allowViewOtherTables: event.allowViewOtherTables === 1,
             freeParticipation: event.freeParticipation,
+            allowPlayerAppend: event.allowPlayerAppend === 1,
             tournamentPrizes: { places: event.tournamentPrizes },
             platformId: event.onlinePlatform ?? PlatformType.PLATFORM_TYPE_UNSPECIFIED,
             allowManualAddReplay: !!event.allowManualAddReplay,
@@ -989,7 +990,11 @@ export class EventModel extends Model {
               break;
             case EventType.EVENT_TYPE_PANTHEON:
             case EventType.EVENT_TYPE_ONLINE:
-              event.allowPlayerAppend = 0;
+              event.allowPlayerAppend =
+                eventData.platformId !== PlatformType.PLATFORM_TYPE_PANTHEON &&
+                eventData.allowPlayerAppend
+                  ? 1
+                  : 0;
               event.autoSeating = 0;
               event.syncStart = 0;
               event.syncEnd = 0;
@@ -1209,6 +1214,9 @@ export class EventModel extends Model {
           // should be online tournament
           event.isTeam = eventData.event.isTeam ? 1 : 0;
           event.lobbyId = eventData.event.lobbyId;
+          if (!pantheon && eventData.event.allowPlayerAppend !== undefined) {
+            event.allowPlayerAppend = eventData.event.allowPlayerAppend ? 1 : 0;
+          }
         } else {
           // should be local event, nothing to update here
         }

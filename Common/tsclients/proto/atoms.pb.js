@@ -4846,6 +4846,7 @@ export const EventData = {
       spectatorDelaySeconds: void 0,
       freeParticipation: void 0,
       tournamentPrizes: void 0,
+      allowPlayerAppend: void 0,
       ...msg
     };
   },
@@ -4922,6 +4923,9 @@ export const EventData = {
         msg.tournamentPrizes,
         TournamentPrizes._writeMessage
       );
+    }
+    if (msg.allowPlayerAppend != void 0) {
+      writer.writeBool(26, msg.allowPlayerAppend);
     }
     return writer;
   },
@@ -5022,6 +5026,10 @@ export const EventData = {
             msg.tournamentPrizes,
             TournamentPrizes._readMessage
           );
+          break;
+        }
+        case 26: {
+          msg.allowPlayerAppend = reader.readBool();
           break;
         }
         default: {
@@ -11257,6 +11265,7 @@ export const EventDataJSON = {
       spectatorDelaySeconds: void 0,
       freeParticipation: void 0,
       tournamentPrizes: void 0,
+      allowPlayerAppend: void 0,
       ...msg
     };
   },
@@ -11338,6 +11347,9 @@ export const EventDataJSON = {
         msg.tournamentPrizes
       );
       json["tournamentPrizes"] = _tournamentPrizes_;
+    }
+    if (msg.allowPlayerAppend != void 0) {
+      json["allowPlayerAppend"] = msg.allowPlayerAppend;
     }
     return json;
   },
@@ -11438,6 +11450,10 @@ export const EventDataJSON = {
         msg.tournamentPrizes,
         _tournamentPrizes_
       );
+    }
+    const _allowPlayerAppend_ = json["allowPlayerAppend"] ?? json["allow_player_append"];
+    if (_allowPlayerAppend_) {
+      msg.allowPlayerAppend = _allowPlayerAppend_;
     }
     return msg;
   }

@@ -204,6 +204,8 @@ with updating your nginx configs on host.
 
 Create `/srv/__pantheon/Env/.env.production` using `Env/.env.example.production`
 as a starting point. Configure service URLs, database credentials and mail settings.
+`RONIN_URL` is the Ronin address accepted in replay links of online Ronin events; Mimir
+downloads the replays from it, or from `RONIN_URL_INTERNAL` when that is set.
 Then run `./run prod pull <tag>` followed by
 `./run prod start <tag>` from the Pantheon folder for the eleven base applications.
 Use `./run prod_full` with the same commands to include Njord and Skadi.
