@@ -365,7 +365,7 @@ impl Client {
             .cloned()
         };
         if own(&s).is_some() && own(&s) != own(&self.state) {
-          self.ui.v.sticker_ready_at = now + 2200.;
+          self.ui.v.sticker_ready_at = now + sticker_art::DURATION_MS;
           self.dirty = true;
         }
       }
@@ -1500,13 +1500,13 @@ impl Client {
         if self.dirty {
           self.paint(table);
         }
-        // Prepare reactions before avatars draw so replacement starts in the same frame.
+        // Advance both halves of the reaction handoff before drawing cached avatars.
         let sticker_quads = if table && !self.portrait {
           self
             .renderer
             .sticker_quads(&mut self.ui, &self.state, time, self.reduced)
         } else {
-          self.ui.v.sticker_seats = 0;
+          self.ui.v.sticker_avatar_motion = [[1.; 2]; 4];
           vec![]
         };
         self.ui.player_motion(&self.state);
@@ -3017,7 +3017,7 @@ impl Client {
         if v.now < v.sticker_ready_at {
           return;
         }
-        v.sticker_ready_at = v.now + 2200.;
+        v.sticker_ready_at = v.now + sticker_art::DURATION_MS;
         v.set_stickers_open(false);
         self.commands.push(action.into());
       }

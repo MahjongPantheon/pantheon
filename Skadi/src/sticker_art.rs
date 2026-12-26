@@ -30,6 +30,8 @@ use web_sys::{HtmlCanvasElement, WebGl2RenderingContext as Gl, WebGlTexture};
 struct Entry {
   sticker: V,
   start: Option<f64>,
+  avatar_from: [f64; 2],
+  hide_ms: f64,
   prepared: Option<(u32, WebGlTexture, HtmlCanvasElement)>,
 }
 #[derive(Default)]
@@ -38,13 +40,35 @@ pub struct Stickers {
   seen: HashMap<i32, String>,
   entries: HashMap<i32, Entry>,
 }
-fn motion(elapsed: f64, reduced: bool) -> Option<(f64, f64)> {
-  if elapsed >= 2200. {
+pub const DURATION_MS: f64 = 2200.;
+const AVATAR_HIDE_MS: f64 = 100.;
+const AVATAR_SHOW_MS: f64 = 150.;
+const STICKER_END_MS: f64 = DURATION_MS - AVATAR_SHOW_MS;
+fn ease(progress: f64) -> f64 {
+  1. - (1. - progress.clamp(0., 1.)).powi(3)
+}
+fn motion(elapsed: f64, hide_ms: f64, reduced: bool) -> Option<(f64, f64)> {
+  if elapsed < hide_ms || elapsed >= STICKER_END_MS {
     return None;
   }
-  let progress = (elapsed / 100.).min((2200. - elapsed) / 100.).clamp(0., 1.);
-  let alpha = 1. - (1. - progress).powi(3);
+  let progress = ((elapsed - hide_ms) / 100.).min((STICKER_END_MS - elapsed) / 100.);
+  let alpha = ease(progress);
   Some((if reduced { 1. } else { alpha }, alpha))
+}
+fn avatar_motion(elapsed: f64, hide_ms: f64, from: [f64; 2], reduced: bool) -> [f64; 2] {
+  let alpha = if elapsed < hide_ms {
+    from[1] * (1. - ease(elapsed / hide_ms))
+  } else {
+    ease((elapsed - STICKER_END_MS) / AVATAR_SHOW_MS)
+  };
+  let scale = if reduced || alpha <= 0. {
+    1.
+  } else if elapsed < hide_ms {
+    from[0] * (1. - ease(elapsed / hide_ms))
+  } else {
+    alpha
+  };
+  [scale.max(0.001), alpha]
 }
 impl Stickers {
   fn clear(&mut self, gl: &Gl) {
@@ -55,7 +79,7 @@ impl Stickers {
     }
   }
   pub fn quads(&mut self, gl: &Gl, ui: &mut Ui, state: &V, now: f64, reduced: bool) -> Vec<Quad> {
-    ui.v.sticker_seats = 0;
+    ui.v.sticker_avatar_motion = [[1.; 2]; 4];
     ui.controls
       .borrow_mut()
       .retain(|record| record["stickerLayer"] != true);
@@ -82,17 +106,30 @@ impl Stickers {
         continue;
       }
       self.seen.insert(player, id.into());
-      if let Some(old) = self.entries.remove(&player) {
+      let avatar_from = if let Some(old) = self.entries.remove(&player) {
+        let pose = old
+          .start
+          .map(|at| avatar_motion(now - at, old.hide_ms, old.avatar_from, reduced))
+          .unwrap_or(old.avatar_from);
         if let Some((_, texture, _)) = old.prepared {
           gl.delete_texture(Some(&texture));
         }
-      }
+        pose
+      } else {
+        [1.; 2]
+      };
       if state["players"].list().iter().any(|p| p["id"] == player) && sticker["image"].is_object() {
         self.entries.insert(
           player,
           Entry {
             sticker: sticker.clone(),
             start: None,
+            avatar_from,
+            hide_ms: if avatar_from[1] > 0. {
+              AVATAR_HIDE_MS
+            } else {
+              0.
+            },
             prepared: None,
           },
         );
@@ -109,6 +146,7 @@ impl Stickers {
       let Some(entry) = self.entries.get_mut(&player) else {
         continue;
       };
+      ui.v.sticker_avatar_motion[side] = entry.avatar_from;
       let image = &entry.sticker["image"];
       let path = format!("stickers/{}/atlas.avif", image["characterId"].s());
       let Some(source) = ui.a.image(&path).cloned() else {
@@ -157,18 +195,27 @@ impl Stickers {
           gl.delete_texture(Some(&previous));
         }
       }
+      // An already hidden declaration/reaction avatar needs no second exit.
+      if entry.start.is_none() && ui.v.avatar_motion[side][1] <= 0. {
+        entry.avatar_from = [1., 0.];
+        entry.hide_ms = 0.;
+      }
       let start = *entry.start.get_or_insert(now);
-      let Some((movement, alpha)) = motion(now - start, reduced) else {
+      let elapsed = now - start;
+      if elapsed >= DURATION_MS {
         expired.push(player);
+        ui.v.sticker_avatar_motion[side] = [1.; 2];
+        continue;
+      }
+      ui.v.sticker_avatar_motion[side] =
+        avatar_motion(elapsed, entry.hide_ms, entry.avatar_from, reduced);
+      let Some((movement, alpha)) = motion(elapsed, entry.hide_ms, reduced) else {
         continue;
       };
       let scale = 0.25 + 0.75 * movement;
       let [anchor_x, anchor_y] = crate::player_art::origin(ui, side);
       // Replace the avatar at its center, with 30% more width and height.
       let size = 112. * 1.3 * scale;
-      if alpha > 0. {
-        ui.v.sticker_seats |= 1 << side;
-      }
       let x = anchor_x - size / 2.;
       let y = anchor_y - size / 2.;
       let rect = [left + x * zoom, top + y * zoom, size * zoom, size * zoom];
@@ -209,13 +256,45 @@ impl Stickers {
 mod tests {
   use super::*;
   #[test]
-  fn matches_babylon_cubic_entrance_hold_exit_and_reduced_motion_fade() {
-    assert_eq!(motion(0., false), Some((0., 0.)));
-    assert_eq!(motion(50., false), Some((0.875, 0.875)));
-    assert_eq!(motion(100., false), Some((1., 1.)));
-    assert_eq!(motion(2100., false), Some((1., 1.)));
-    assert_eq!(motion(2150., false), Some((0.875, 0.875)));
-    assert_eq!(motion(2150., true), Some((1., 0.875)));
-    assert_eq!(motion(2200., false), None);
+  fn consecutive_avatar_exit_sticker_and_avatar_return_share_exact_boundaries() {
+    assert_eq!(avatar_motion(0., 100., [1., 1.], false), [1., 1.]);
+    assert_eq!(avatar_motion(50., 100., [1., 1.], false), [0.125, 0.125]);
+    assert_eq!(motion(99.999, 100., false), None);
+    assert_eq!(motion(100., 100., false), Some((0., 0.)));
+    assert_eq!(motion(150., 100., false), Some((0.875, 0.875)));
+    assert_eq!(motion(200., 100., false), Some((1., 1.)));
+    assert_eq!(motion(1950., 100., false), Some((1., 1.)));
+    assert_eq!(motion(2000., 100., false), Some((0.875, 0.875)));
+    assert_eq!(motion(2050., 100., false), None);
+    assert_eq!(avatar_motion(2050., 100., [1., 1.], false), [1., 0.]);
+    assert!(avatar_motion(2050.001, 100., [1., 1.], false)[1] > 0.);
+    assert_eq!(avatar_motion(2125., 100., [1., 1.], false), [0.875, 0.875]);
+    assert_eq!(avatar_motion(2200., 100., [1., 1.], false), [1., 1.]);
+  }
+  #[test]
+  fn stages_never_overlap_or_insert_a_pause_and_reduced_motion_only_fades() {
+    for reduced in [false, true] {
+      for elapsed in 0..2200 {
+        let avatar = avatar_motion(elapsed as f64, 100., [1., 1.], reduced);
+        let sticker = motion(elapsed as f64, 100., reduced)
+          .map(|p| p.1)
+          .unwrap_or(0.);
+        assert!(avatar[1] == 0. || sticker == 0.);
+        if ![100, 2050].contains(&elapsed) {
+          assert!(avatar[1] > 0. || sticker > 0.);
+        }
+        if reduced {
+          assert_eq!(avatar[0], 1.);
+        }
+      }
+    }
+    assert_eq!(motion(150., 100., true), Some((1., 0.875)));
+  }
+  #[test]
+  fn replacing_a_visible_sticker_keeps_the_avatar_hidden_and_starts_the_next_entrance() {
+    assert_eq!(avatar_motion(0., 0., [1., 0.], false), [1., 0.]);
+    assert_eq!(motion(0., 0., false), Some((0., 0.)));
+    assert!(motion(0.001, 0., false).unwrap().1 > 0.);
+    assert_eq!(avatar_motion(0., 100., [0.5, 0.4], false), [0.5, 0.4]);
   }
 }

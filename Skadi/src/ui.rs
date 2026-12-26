@@ -109,7 +109,7 @@ pub struct View {
   pub greeting_visible: bool,
   pub stickers: Vec<V>,
   pub sticker_epoch: u64,
-  pub sticker_seats: u8,
+  pub sticker_avatar_motion: [[f64; 2]; 4],
   pub sticker_ready_at: f64,
   pub stickers_open: bool,
   pub sticker_from: f64,
@@ -172,6 +172,7 @@ impl Ui {
       v: View {
         hover: -1,
         avatar_motion: [[1.; 2]; 4],
+        sticker_avatar_motion: [[1.; 2]; 4],
         remaining: -1,
         zoom: 1.,
         ..View::default()

@@ -358,9 +358,6 @@ impl Renderer {
       let Some(group) = group else {
         continue;
       };
-      if ui.v.sticker_seats & (1 << side) != 0 {
-        continue;
-      }
       if self.players[side]
         .as_ref()
         .is_none_or(|(version, _)| *version != group.version)
@@ -372,11 +369,7 @@ impl Renderer {
           }
         }
       }
-      let [scale, alpha] = if state["zen"].yes() {
-        [1.; 2]
-      } else {
-        ui.v.avatar_motion[side]
-      };
+      let [scale, alpha] = ui.avatar_pose(state, side);
       if alpha <= 0. {
         continue;
       }

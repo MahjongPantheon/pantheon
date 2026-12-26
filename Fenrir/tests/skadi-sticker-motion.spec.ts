@@ -62,121 +62,152 @@ test('live stickers bypass paused table playback and do not replay from queued p
   expect(await stickers()).toHaveLength(0);
 });
 
-test('stickers ease in and out independently using cached GPU artwork', async ({ page }) => {
-  await page.addInitScript(() => {
-    (window as any).__hudUploads = 0;
-    const upload = WebGL2RenderingContext.prototype.texImage2D;
-    WebGL2RenderingContext.prototype.texImage2D = function (...args: any[]) {
-      const source = args.at(-1);
-      if (
-        source instanceof HTMLCanvasElement &&
-        source.width === this.canvas.width &&
-        source.height === this.canvas.height
-      )
-        (window as any).__hudUploads++;
-      return (upload as any).apply(this, args);
-    };
-  });
-  await page.goto(new URL('/__scene-tests__', process.env.SKADI_URL).href);
-  await page.waitForFunction(() => (window as any).__skadiSceneTest);
-  await page.evaluate(() => (window as any).__skadiSceneTest.whenIdle());
-  await page.clock.install();
-  await page.clock.pauseAt(new Date(Date.now() + 1000));
-  const send = (side: number) =>
-    page.evaluate(async (index) => {
-      const path = '/app/testing/sceneInspection.ts';
-      const catalogPath = '/@fs/var/www/html/Common/stickers.ts';
-      const { currentScene } = await import(path);
-      const { stickerCatalog } = await import(catalogPath);
-      const scene = currentScene();
-      const state = scene.state();
-      const player = state.players[index];
-      const image = stickerCatalog.find(
-        (entry: any) => entry.characterId === player.character.replace(/_bond$/, '')
+for (const reduced of [false, true])
+  test(`stickers hand off immediately between avatar and reaction using cached GPU artwork (${reduced ? 'reduced' : 'full'} motion)`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: reduced ? 'reduce' : 'no-preference' });
+    await page.addInitScript(() => {
+      (window as any).__hudUploads = 0;
+      const upload = WebGL2RenderingContext.prototype.texImage2D;
+      WebGL2RenderingContext.prototype.texImage2D = function (...args: any[]) {
+        const source = args.at(-1);
+        if (
+          source instanceof HTMLCanvasElement &&
+          source.width === this.canvas.width &&
+          source.height === this.canvas.height
+        )
+          (window as any).__hudUploads++;
+        return (upload as any).apply(this, args);
+      };
+    });
+    await page.goto(new URL('/__scene-tests__', process.env.SKADI_URL).href);
+    await page.waitForFunction(() => (window as any).__skadiSceneTest);
+    await page.evaluate(() => (window as any).__skadiSceneTest.whenIdle());
+    await page.clock.install();
+    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    const send = (side: number, sequence = '') =>
+      page.evaluate(
+        async ({ index, tag }) => {
+          const path = '/app/testing/sceneInspection.ts';
+          const catalogPath = '/@fs/var/www/html/Common/stickers.ts';
+          const { currentScene } = await import(path);
+          const { stickerCatalog } = await import(catalogPath);
+          const scene = currentScene();
+          const state = scene.state();
+          const player = state.players[index];
+          const image = stickerCatalog.find(
+            (entry: any) => entry.characterId === player.character.replace(/_bond$/, '')
+          );
+          state.stickers = [
+            ...(state.stickers ?? []).filter((entry: any) => entry.player !== player.id),
+            { id: 'motion-' + index + tag, player: player.id, stickerId: image.id, image },
+          ];
+          scene.client.update(JSON.stringify(state), performance.now());
+        },
+        { index: side, tag: sequence }
       );
-      state.stickers = [
-        ...(state.stickers ?? []).filter((entry: any) => entry.player !== player.id),
-        { id: 'motion-' + index, player: player.id, stickerId: image.id, image },
-      ];
-      scene.client.update(JSON.stringify(state), performance.now());
-    }, side);
-  const stickers = () =>
-    page
+    const stickers = () =>
+      page
+        .locator('.applicationCanvas')
+        .evaluate((canvas: any) =>
+          canvas.skadiControls().filter((c: any) => c.name.startsWith('player-sticker-'))
+        );
+    const avatarState = (seat: number) =>
+      page
+        .locator('.applicationCanvas')
+        .evaluate(
+          (canvas: any, side: number) =>
+            canvas.skadiControls().find((c: any) => c.name === `hud-avatar-${side}`),
+          seat
+        );
+    const avatarVisible = async (side: number) => (await avatarState(side))?.visible;
+    const original = await avatarState(0);
+    await send(0);
+    await page.clock.runFor(64);
+    expect(await stickers()).toHaveLength(0);
+    const exiting = await avatarState(0);
+    expect(exiting.alpha).toBeGreaterThan(0);
+    expect(exiting.alpha).toBeLessThan(1);
+    if (reduced) expect(exiting.bounds.width).toBe(original.bounds.width);
+    else expect(exiting.bounds.width).toBeLessThan(original.bounds.width);
+    await page.clock.runFor(64);
+    const [entering] = await stickers();
+    expect(entering.alpha).toBeGreaterThan(0);
+    expect(entering.alpha).toBeLessThan(1);
+    expect((await avatarState(0)).alpha).toBe(0);
+    await page.clock.runFor(96);
+    const [held] = await stickers();
+    expect(held.alpha).toBe(1);
+    const avatar = await page
       .locator('.applicationCanvas')
       .evaluate((canvas: any) =>
-        canvas.skadiControls().filter((c: any) => c.name.startsWith('player-sticker-'))
+        canvas.skadiControls().find((c: any) => c.name === 'hud-avatar-0')
       );
-  const avatarVisible = (seat: number) =>
-    page
-      .locator('.applicationCanvas')
-      .evaluate(
-        (canvas: any, side: number) =>
-          canvas.skadiControls().find((c: any) => c.name === `hud-avatar-${side}`)?.visible,
-        seat
-      );
-  await send(0);
-  await page.clock.runFor(64);
-  const [entering] = await stickers();
-  expect(entering.alpha).toBeGreaterThan(0);
-  expect(entering.alpha).toBeLessThan(1);
-  await page.clock.runFor(128);
-  const [held] = await stickers();
-  expect(held.alpha).toBe(1);
-  const avatar = await page
-    .locator('.applicationCanvas')
-    .evaluate((canvas: any) => canvas.skadiControls().find((c: any) => c.name === 'hud-avatar-0'));
-  expect(Math.abs(held.bounds.width - avatar.bounds.width * 1.3)).toBeLessThan(2);
-  expect(Math.abs(held.bounds.height - avatar.bounds.height * 1.3)).toBeLessThan(2);
-  expect(
-    Math.abs(held.bounds.x + held.bounds.width / 2 - avatar.bounds.x - avatar.bounds.width / 2)
-  ).toBeLessThan(2);
-  expect(
-    Math.abs(held.bounds.y + held.bounds.height / 2 - avatar.bounds.y - avatar.bounds.height / 2)
-  ).toBeLessThan(2);
-  expect(await avatarVisible(0)).toBe(false);
-  expect(await avatarVisible(1)).toBe(true);
-  expect(held.bounds.width).toBeGreaterThan(entering.bounds.width);
-  const uploads = await page.evaluate(() => (window as any).__hudUploads);
-  await page.clock.runFor(800);
-  expect(await page.evaluate(() => (window as any).__hudUploads)).toBe(uploads);
-  await send(1);
-  await page.clock.runFor(1152);
-  const fading = await stickers();
-  expect(fading).toHaveLength(2);
-  expect(fading[0].alpha).toBeGreaterThan(0);
-  expect(fading[0].alpha).toBeLessThan(1);
-  expect(fading[1].alpha).toBe(1);
-  expect(await avatarVisible(0)).toBe(false);
-  expect(await avatarVisible(1)).toBe(false);
-  await page.clock.runFor(160);
-  expect(await stickers()).toHaveLength(1);
-  expect(await avatarVisible(0)).toBe(true);
-  expect(await avatarVisible(1)).toBe(false);
-  await page.clock.runFor(1100);
-  expect(await stickers()).toHaveLength(0);
-  expect(await avatarVisible(1)).toBe(true);
-  await send(2);
-  await page.clock.runFor(160);
-  expect(await stickers()).toHaveLength(1);
-  expect(await avatarVisible(2)).toBe(false);
-  // Clearing reactions at a round boundary releases their layers immediately.
-  await page.evaluate(async () => {
-    const path = '/app/testing/sceneInspection.ts';
-    const { currentScene } = await import(path);
-    const scene = currentScene();
-    const state = scene.state();
-    state.stickers = [];
-    scene.client.update(JSON.stringify(state), performance.now());
+    expect(Math.abs(held.bounds.width - avatar.bounds.width * 1.3)).toBeLessThan(2);
+    expect(Math.abs(held.bounds.height - avatar.bounds.height * 1.3)).toBeLessThan(2);
+    expect(
+      Math.abs(held.bounds.x + held.bounds.width / 2 - avatar.bounds.x - avatar.bounds.width / 2)
+    ).toBeLessThan(2);
+    expect(
+      Math.abs(held.bounds.y + held.bounds.height / 2 - avatar.bounds.y - avatar.bounds.height / 2)
+    ).toBeLessThan(2);
+    expect(await avatarVisible(0)).toBe(false);
+    expect(await avatarVisible(1)).toBe(true);
+    if (reduced) expect(held.bounds.width).toBe(entering.bounds.width);
+    else expect(held.bounds.width).toBeGreaterThan(entering.bounds.width);
+    const uploads = await page.evaluate(() => (window as any).__hudUploads);
+    await page.clock.runFor(800);
+    expect(await page.evaluate(() => (window as any).__hudUploads)).toBe(uploads);
+    await send(1);
+    await page.clock.runFor(960);
+    const fading = await stickers();
+    expect(fading).toHaveLength(2);
+    expect(fading[0].alpha).toBeGreaterThan(0);
+    expect(fading[0].alpha).toBeLessThan(1);
+    expect(fading[1].alpha).toBe(1);
+    expect(await avatarVisible(0)).toBe(false);
+    expect(await avatarVisible(1)).toBe(false);
+    await page.clock.runFor(96);
+    expect(await stickers()).toHaveLength(1);
+    expect(await avatarVisible(0)).toBe(true);
+    expect((await avatarState(0)).alpha).toBeGreaterThan(0);
+    expect((await avatarState(0)).alpha).toBeLessThan(1);
+    expect(await avatarVisible(1)).toBe(false);
+    await page.clock.runFor(1200);
+    expect(await stickers()).toHaveLength(0);
+    expect(await avatarVisible(1)).toBe(true);
+    await send(2);
+    await page.clock.runFor(224);
+    expect(await stickers()).toHaveLength(1);
+    expect(await avatarVisible(2)).toBe(false);
+    // Clearing reactions at a round boundary releases their layers immediately.
+    await page.evaluate(async () => {
+      const path = '/app/testing/sceneInspection.ts';
+      const { currentScene } = await import(path);
+      const scene = currentScene();
+      const state = scene.state();
+      state.stickers = [];
+      scene.client.update(JSON.stringify(state), performance.now());
+    });
+    await page.clock.runFor(32);
+    expect(await stickers()).toHaveLength(0);
+    expect(await avatarVisible(2)).toBe(true);
+    await send(3);
+    await page.clock.runFor(224);
+    expect(await avatarVisible(3)).toBe(false);
+    await page.clock.runFor(2300);
+    expect(await avatarVisible(3)).toBe(true);
+    await send(0, '-first');
+    await page.clock.runFor(224);
+    expect((await avatarState(0)).alpha).toBe(0);
+    await send(0, '-replacement');
+    await page.clock.runFor(32);
+    expect((await avatarState(0)).alpha).toBe(0);
+    const [replacement] = await stickers();
+    expect(replacement.alpha).toBeGreaterThan(0);
+    expect(replacement.alpha).toBeLessThan(1);
   });
-  await page.clock.runFor(32);
-  expect(await stickers()).toHaveLength(0);
-  expect(await avatarVisible(2)).toBe(true);
-  await send(3);
-  await page.clock.runFor(160);
-  expect(await avatarVisible(3)).toBe(false);
-  await page.clock.runFor(2300);
-  expect(await avatarVisible(3)).toBe(true);
-});
 
 test('SK-17: the reaction picker shows cooldown feedback and re-enables after playback', async ({
   page,

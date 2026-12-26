@@ -127,6 +127,10 @@ starting takes priority over every menu and dismisses any leave confirmation.
 Live player stickers bypass the physical table presentation queue and retain
 their latest IDs through queued snapshots, so table animations never delay
 reactions or replay expired ones. Reconnects still suppress old reactions.
+The existing 2.2-second reaction lifetime sequences the avatar exit, sticker
+entrance/hold/exit and avatar return without an overlapping fade or an idle gap.
+Reduced motion keeps the same handoffs and fades without scaling. Both layers
+reuse prepared GPU artwork throughout playback.
 
 Before each final scheduled hand, the table shows untranslated オーラス for one
 second, including 200 ms fades at either end. Its prepared GPU artwork uses
