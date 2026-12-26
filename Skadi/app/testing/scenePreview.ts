@@ -542,7 +542,10 @@ export function scenePreview() {
       });
     },
     offerMelds(canRon = false) {
+      // Keep the synthetic setup pass out of the automation observations.
+      const responsesBeforeSetup = automaticResponses.length;
       store.dispatch({ type: 'EGRESS_PASS' });
+      automaticResponses.splice(responsesBeforeSetup);
       store.dispatch({
         type: 'INGRESS_TILE_DISCARDED',
         payload: {

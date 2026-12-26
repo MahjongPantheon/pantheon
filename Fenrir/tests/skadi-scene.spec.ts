@@ -2316,9 +2316,9 @@ test.describe('Skadi deterministic scene', () => {
     const assertPosition = async () => {
       const canvas = (await page.locator('canvas').boundingBox())!;
       const clock = (await statusWidget()).clock;
-      expect((clock.left - canvas.x) / canvas.width).toBeCloseTo(952 / 1280, 2);
+      expect((clock.left - canvas.x) / canvas.width).toBeCloseTo(1110 / 1280, 2);
       expect((clock.top - canvas.y) / canvas.height).toBeCloseTo(600 / 768, 2);
-      expect((clock.right - canvas.x) / canvas.width).toBeCloseTo(1096 / 1280, 2);
+      expect((clock.right - canvas.x) / canvas.width).toBeCloseTo(1262 / 1280, 2);
       expect(clock.bottom).toBeLessThan(canvas.y + (654 / 768) * canvas.height);
       for (const button of await hudControls(page)) {
         if (button.id === 'kan' || button.id === 'pass')
