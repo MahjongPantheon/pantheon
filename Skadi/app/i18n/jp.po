@@ -3699,3 +3699,15 @@ msgstr "ボットを追加"
 
 msgid "Remove bot"
 msgstr "ボットを削除"
+
+#: app/i18n.ts
+msgid "Tile artwork"
+msgstr "牌の絵柄"
+
+#: app/i18n.ts
+msgid "Original"
+msgstr "オリジナル"
+
+#: app/i18n.ts
+msgid "Photo layout"
+msgstr "写真の配置"

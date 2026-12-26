@@ -3624,3 +3624,15 @@ msgstr "添加机器人"
 
 msgid "Remove bot"
 msgstr "移除机器人"
+
+#: app/i18n.ts
+msgid "Tile artwork"
+msgstr "牌面图案"
+
+#: app/i18n.ts
+msgid "Original"
+msgstr "原版"
+
+#: app/i18n.ts
+msgid "Photo layout"
+msgstr "照片布局"

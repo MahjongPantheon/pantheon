@@ -3751,3 +3751,15 @@ msgstr "Дадаць бота"
 
 msgid "Remove bot"
 msgstr "Выдаліць бота"
+
+#: app/i18n.ts
+msgid "Tile artwork"
+msgstr "Малюнкі на тайлах"
+
+#: app/i18n.ts
+msgid "Original"
+msgstr "Арыгінал"
+
+#: app/i18n.ts
+msgid "Photo layout"
+msgstr "Паводле фота"

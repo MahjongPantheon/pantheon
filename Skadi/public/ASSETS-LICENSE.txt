@@ -26,7 +26,8 @@ THIRD-PARTY EXCEPTIONS AND ATTRIBUTION
    SOU_1.avif through SOU_9.avif, and TON.avif, NAN.avif, SHA.avif, PEI.avif,
    HAKU.avif, HATSU.avif and CHUN.avif. They are packed into
    tiles/tile-values-original.png, which retains GNU GPL version 3.
-   Derivatives of this artwork retain the same license.
+   tiles/tile-values-aligned.png rearranges parts of the same artwork
+   and retains the same license.
    Full GNU GPL v3 text is included below. The CC grant does not relicense
    this third-party artwork.
 

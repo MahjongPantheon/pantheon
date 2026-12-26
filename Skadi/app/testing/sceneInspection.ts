@@ -153,9 +153,8 @@ export async function inspectReplayLayout(scene = live!) {
     infoAxes: scene.inspect().infoAxes,
   };
 }
-export function projectedTileBounds(_scene = live) {
-  const scene = live!,
-    box = scene.canvas.getBoundingClientRect();
+export function projectedTileBounds(scene = live!) {
+  const box = scene.canvas.getBoundingClientRect();
   return scene
     .inspect()
     .tiles.filter((tile: any) => tile.visible)

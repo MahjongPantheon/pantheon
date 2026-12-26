@@ -534,7 +534,7 @@ impl Ui {
     let allow_zen = s["currentMatchId"].is_null();
     let allow_controls = s["replay"].is_null() && !s["watching"].yes();
     let controls_height = if allow_controls { 112. } else { 0. };
-    let height = if allow_zen { 496. } else { 392. } + controls_height;
+    let height = if allow_zen { 608. } else { 504. } + controls_height;
     let top = (768. - height) / 2.;
     let panel = [140., top, 1000., height];
     let left = 172.;
@@ -639,23 +639,50 @@ impl Ui {
     );
     self.language_choices(s, [left, top + 288. + controls_height, width, 72.], 0.5);
     self.groups.pop();
+    self.settings_section(
+      "settings-tile-artwork",
+      "Tile artwork",
+      [left, top + 376. + controls_height, width, 88.],
+    );
+    for (index, (id, label)) in [("original", "Original"), ("aligned", "Photo layout")]
+      .into_iter()
+      .enumerate()
+    {
+      let label = self.tr(label);
+      let option_width = (width - 16.) / 2.;
+      let rect = [
+        left + index as f64 * (option_width + 16.),
+        top + 416. + controls_height,
+        option_width,
+        48.,
+      ];
+      self.radio_option(
+        &format!("tileArtwork:{id}"),
+        &label,
+        rect,
+        crate::tile::artwork(s) == id,
+        true,
+        |ui, _| ui.text(&label, rect, 22., TEXT),
+      );
+    }
+    self.groups.pop();
     if allow_zen {
       self.settings_section(
         "settings-other",
         "Other",
-        [left, top + 376. + controls_height, width, 88.],
+        [left, top + 488. + controls_height, width, 88.],
       );
       self.btn(
         "zen",
         &self.tr("Zen mode"),
-        [left, top + 416. + controls_height, 320., 48.],
+        [left, top + 528. + controls_height, 320., 48.],
         s["zen"].yes(),
       );
       if let Some(option) = seasonal.into_iter().find(|option| option.available) {
         self.checkbox_button(
           option.kind.command(),
           &self.tr(option.kind.label()),
-          [left + 476., top + 416. + controls_height, width - 476., 48.],
+          [left + 476., top + 528. + controls_height, width - 476., 48.],
           option.enabled,
         );
       }

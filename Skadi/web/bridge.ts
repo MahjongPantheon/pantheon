@@ -28,6 +28,12 @@ import { zenMode, setZenMode } from '../app/gui/settings/zenMode';
 import { gameInputSettings, setGameInputSetting } from '../app/gui/settings/gameInput';
 import { cosmetics, onCosmetics } from '../app/gui/settings/cosmetics';
 import { tableSurface, onTableSurface } from '../app/gui/settings/tableSurface';
+import {
+  tileArtwork,
+  setTileArtwork,
+  isTileArtwork,
+  onTileArtwork,
+} from '../app/gui/settings/tileArtwork';
 import { selectedBackgrounds, onShopSelection } from '../app/gui/settings/shopSelection';
 import { activeClock, clockOffset } from '../app/gui/overlay/components/presentationTimer';
 import { playerCharacter } from '../app/gui/overlay/characters/playerCharacter';
@@ -318,6 +324,7 @@ export class Bridge {
     this.preferenceSubscriptions = [
       onCosmetics(this.refresh),
       onTableSurface(this.refresh),
+      onTileArtwork(this.refresh),
       onShopSelection(this.refresh),
       onApplicationInstallationChange(() =>
         this.showFeedback({ installation: applicationInstallation() })
@@ -330,6 +337,7 @@ export class Bridge {
     if (this.playback) {
       const preferences = JSON.stringify({
         surface: tableSurface(),
+        tileArtwork: tileArtwork(),
         back: cosmetics().tileBack,
         backgrounds: selectedBackgrounds(),
         input: inputSettings(),
@@ -395,6 +403,7 @@ export class Bridge {
       language: i18n.language,
       installation: applicationInstallation(),
       surface: tableSurface(),
+      tileArtwork: tileArtwork(),
       back: cosmetics().tileBack,
       backgrounds: selectedBackgrounds(),
       externalLoading: this.loadingReplay,
@@ -428,6 +437,7 @@ export class Bridge {
           language: i18n.language,
           installation: applicationInstallation(),
           surface: tableSurface(),
+          tileArtwork: tileArtwork(),
           back: cosmetics().tileBack,
           loadingStatus: /^\/replay(\/|$)/.test(location.pathname)
             ? i18n._t('Loading replay…')
@@ -636,6 +646,10 @@ export class Bridge {
     if (cmd === 'language' && isLanguage(arg)) {
       i18n.select(arg);
       this.refresh();
+      return;
+    }
+    if (cmd === 'tileArtwork' && isTileArtwork(arg)) {
+      setTileArtwork(arg);
       return;
     }
     if (cmd === 'input' && (arg === 'rightClick' || arg === 'doubleClick')) {

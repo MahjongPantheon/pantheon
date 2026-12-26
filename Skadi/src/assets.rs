@@ -501,7 +501,7 @@ impl Assets {
         self.image("characters/female1.avif");
       }
       if s["screen"] == "profile" {
-        self.prepare_values("original");
+        self.prepare_values(crate::tile::artwork(s));
       }
       if !s["zen"].yes()
         && s["collectionReady"].yes()
@@ -537,7 +537,7 @@ impl Assets {
     ] {
       self.image(icon);
     }
-    self.prepare_values("original");
+    self.prepare_values(crate::tile::artwork(s));
     self.image(&format!("cosmetics/back-{}.avif", s["back"].s()));
     for title in crate::declarations::TITLES {
       let ext = if title == "draw" { "svg" } else { "avif" };

@@ -3703,3 +3703,15 @@ msgstr "봇 추가"
 
 msgid "Remove bot"
 msgstr "봇 제거"
+
+#: app/i18n.ts
+msgid "Tile artwork"
+msgstr "패 그림"
+
+#: app/i18n.ts
+msgid "Original"
+msgstr "기본"
+
+#: app/i18n.ts
+msgid "Photo layout"
+msgstr "사진 배치"

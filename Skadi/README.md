@@ -68,6 +68,18 @@ ink batches. Face artwork preserves the original 200 × 300 source canvas for
 every value, fitted without stretching. The same fitting is used by waits,
 dora and result tiles.
 
+**Settings → Tile artwork** offers **Original** (the default) and **Photo layout**.
+The selection is saved on this browser and applies to play, spectating, replays,
+waits, dora, result hands and replay walls, including Zen mode. Switching keeps
+using the prepared artwork until the selected atlas finishes loading.
+
+Both styles use one 1856 × 1660 atlas with 34 padded cells. The original atlas
+preserves every source RGBA pixel. The photo layout rearranges existing numeral,
+萬, circle and bamboo sprites on common grids without stretching them. Regenerate
+it with `./run exec Skadi node web/aligned-tiles.mjs --write` after editing that
+layout. Source frame hashes and atlas geometry live in `artwork/tile-atlas.json`.
+The GPL attribution applies to both atlases.
+
 ## Development
 
 Use the root runner with the development stack described in [README](../README.md).

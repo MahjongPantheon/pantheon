@@ -3796,3 +3796,15 @@ msgstr "Bot hinzufügen"
 
 msgid "Remove bot"
 msgstr "Bot entfernen"
+
+#: app/i18n.ts
+msgid "Tile artwork"
+msgstr "Steinmotive"
+
+#: app/i18n.ts
+msgid "Original"
+msgstr "Original"
+
+#: app/i18n.ts
+msgid "Photo layout"
+msgstr "Nach Fotovorlage"

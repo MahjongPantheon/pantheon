@@ -7,47 +7,56 @@
     {
       "name": "MAN_1",
       "sha256": "f04b2ddd10b72a623987083e16af4cd51d0013190e0c14b38a311f7185b161f7",
-      "bounds": [32, 73, 169, 270]
+      "bounds": [32, 73, 169, 270],
+      "numberBounds": [34, 73, 169, 109]
     },
     {
       "name": "MAN_2",
       "sha256": "a75b2b1fbae3aa9c688a0207e6d187575a1b073685ff00fe584b8df6dd04e42b",
-      "bounds": [31, 48, 172, 268]
+      "bounds": [31, 48, 172, 268],
+      "numberBounds": [31, 48, 167, 112]
     },
     {
       "name": "MAN_3",
       "sha256": "5745d44364470565334d41d1fcdc54f3a620306fc362bdcca37e7d4e6c963bb5",
-      "bounds": [31, 39, 168, 270]
+      "bounds": [31, 39, 168, 270],
+      "numberBounds": [31, 39, 166, 119]
     },
     {
       "name": "MAN_4",
       "sha256": "bbfa04f18091b6ebd563ae98923de65c045e187e1fc284b38539b0bfe4d3c9cd",
-      "bounds": [28, 48, 172, 271]
+      "bounds": [28, 48, 172, 271],
+      "numberBounds": [28, 48, 172, 114]
     },
     {
       "name": "MAN_5",
       "sha256": "56b58268b9b931b582d70e92cbd48d64dd2e22a6826466bfe211bbb6f379bfa2",
-      "bounds": [19, 32, 175, 269]
+      "bounds": [19, 32, 175, 269],
+      "numberBounds": [19, 32, 175, 128]
     },
     {
       "name": "MAN_6",
       "sha256": "7018a79072cbb77bc734ed27ef450e6f8244a39683130e942f1b5ed7630cd7dd",
-      "bounds": [32, 35, 169, 269]
+      "bounds": [32, 35, 169, 269],
+      "numberBounds": [32, 35, 169, 128]
     },
     {
       "name": "MAN_7",
       "sha256": "0b90edda76f70b493a26b531c890e5348db29f63a7c0aa8c7d651c80bbab3afe",
-      "bounds": [32, 35, 168, 270]
+      "bounds": [32, 35, 168, 270],
+      "numberBounds": [40, 35, 160, 119]
     },
     {
       "name": "MAN_8",
       "sha256": "93e2b2c057dd9fc8537d7bbecdd00da9d99ed87cd6fc670a4cee634726a65635",
-      "bounds": [28, 44, 175, 269]
+      "bounds": [28, 44, 175, 269],
+      "numberBounds": [28, 44, 175, 122]
     },
     {
       "name": "MAN_9",
       "sha256": "b9ca4354d090c8b19c325719c5caf0e37ca2c83f304bb3a3ab0ca1d396e56b9e",
-      "bounds": [32, 33, 167, 270]
+      "bounds": [32, 33, 167, 270],
+      "numberBounds": [36, 33, 163, 126]
     },
     {
       "name": "PIN_1",

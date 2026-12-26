@@ -27,6 +27,13 @@ pub const ASPECT: f64 = LENGTH as f64 / WIDTH as f64;
 
 pub const ATLAS_WIDTH: u32 = 1856;
 pub const ATLAS_HEIGHT: u32 = 1660;
+pub fn artwork(state: &serde_json::Value) -> &'static str {
+  if state["tileArtwork"] == "aligned" {
+    "aligned"
+  } else {
+    "original"
+  }
+}
 pub fn atlas_name(style: &str) -> &'static str {
   match style {
     "aligned" => "tiles/tile-values-aligned.png",

@@ -3765,3 +3765,15 @@ msgstr "Добавить бота"
 
 msgid "Remove bot"
 msgstr "Удалить бота"
+
+#: app/i18n.ts
+msgid "Tile artwork"
+msgstr "Рисунки на тайлах"
+
+#: app/i18n.ts
+msgid "Original"
+msgstr "Оригинал"
+
+#: app/i18n.ts
+msgid "Photo layout"
+msgstr "По фотографии"

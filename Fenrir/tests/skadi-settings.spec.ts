@@ -32,7 +32,7 @@ for (const [season, date, viewport] of [
     const ui = canvasUi(page);
     await ui.getByRole('button', { name: 'Settings', exact: true }).click();
     await expect(ui.getByRole('text', { name: 'Game settings', exact: true })).toHaveCount(0);
-    const sections = ['Sounds & music', 'Skip & tsumogiri', 'Language', 'Other'];
+    const sections = ['Sounds & music', 'Skip & tsumogiri', 'Language', 'Tile artwork', 'Other'];
     let bottom = 0;
     for (const name of sections) {
       const group = ui.getByRole('group', { name, exact: true });
@@ -69,7 +69,13 @@ for (const [season, date, viewport] of [
     expect(closeBounds.y).toBeLessThan(panel.bounds.y);
     await page.screenshot({ path: info.outputPath('settings.png') });
     await languages.getByRole('radio', { name: 'Русский', exact: true }).click();
-    for (const name of ['Звуки и музыка', 'Пропуск и цумогири', 'Язык', 'Прочее']) {
+    for (const name of [
+      'Звуки и музыка',
+      'Пропуск и цумогири',
+      'Язык',
+      'Рисунки на тайлах',
+      'Прочее',
+    ]) {
       await expect(ui.getByRole('group', { name, exact: true })).toBeVisible();
     }
     await ui.getByRole('button', { name: 'Закрыть настройки', exact: true }).click();

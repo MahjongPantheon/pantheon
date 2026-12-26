@@ -2773,3 +2773,15 @@ msgstr ""
 #: app/i18n.ts:137:37
 msgid "Remove bot"
 msgstr ""
+
+#: app/i18n.ts
+msgid "Tile artwork"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Original"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Photo layout"
+msgstr ""
