@@ -270,7 +270,7 @@ export class Tenhou6OnlineParser {
 
       const regModel = Model.getModel(this._repo, EventRegistrationModel);
       const regs = await regModel.findByEventId([session.event.id]);
-      if (session.event.allowPlayerAppend) {
+      if (session.event.allowPlayerAppend && !session.event.isOnline) {
         const registeredPlayers = regs.map((p) => p.playerId);
 
         for (const player of players) {

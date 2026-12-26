@@ -20,6 +20,7 @@ import { HandEntity } from '../entities/Hand.entity.js';
 import { RoundEntity } from '../entities/Round.entity.js';
 import { RulesetEntity } from '../entities/Ruleset.entity.js';
 import { SessionEntity } from '../entities/Session.entity.js';
+import { InvalidInputError } from './errors.js';
 import {
   AbortResult,
   ChomboResult,
@@ -206,7 +207,7 @@ export function _checkChombo(players: number[], roundData: ChomboResult): void {
 export function _checkPlayers(playersInGame: number[], playersRegisteredInEvent: number[]): void {
   for (const playerId of playersInGame) {
     if (!playersRegisteredInEvent.includes(playerId)) {
-      throw new Error(`Player id #${playerId} is not registered for this event`);
+      throw new InvalidInputError(`Player id #${playerId} is not registered for this event`);
     }
   }
 }

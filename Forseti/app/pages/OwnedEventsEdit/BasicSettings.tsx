@@ -1,4 +1,4 @@
-import { eventTypeForPresentation } from '../../../../Common/onlineRules';
+import { eventTypeForPresentation, isOnlineEventType } from '../../../../Common/onlineRules';
 import { usePantheonAddon } from '../../hooks/pantheonAddon';
 /*  Forseti: personal area & event control panel
  *  Copyright (C) 2023  o.klimenko aka ctizen
@@ -89,6 +89,10 @@ export const BasicSettings: React.FC<BasicSettingsProps> = ({
                 ) {
                   form.setFieldValue('event.platformId', PlatformType.PLATFORM_TYPE_TENHOUNET);
                 }
+                if (value === EventType.EVENT_TYPE_ONLINE) {
+                  form.setFieldValue('ruleset.withSanma', false);
+                  form.setFieldValue('event.allowPlayerAppend', false);
+                }
                 form.setFieldValue(
                   'ruleset.useAggregatedYakuhai',
                   value === EventType.EVENT_TYPE_TOURNAMENT
@@ -137,7 +141,11 @@ export const BasicSettings: React.FC<BasicSettingsProps> = ({
               description={i18n._t(
                 'Ruleset to be used as a template for the event. Fine tuning is available in adjacent tabs. Please note that all ruleset settings will be reset when you select another ruleset here.'
               )}
-              data={rulesets.filter((r) => r.value !== 'pantheon')}
+              data={rulesets.filter(
+                (r) =>
+                  r.value !== 'pantheon' &&
+                  (r.value !== 'sanma' || eventType !== EventType.EVENT_TYPE_ONLINE)
+              )}
               data-testid='forseti-event-settings-basic-settings-event-ruleset'
               key={form.key('event.ruleset')}
               {...form.getInputProps('event.ruleset')}
@@ -205,15 +213,17 @@ export const BasicSettings: React.FC<BasicSettingsProps> = ({
           key={form.key('event.achievementsShown')}
           {...form.getInputProps('event.achievementsShown', { type: 'checkbox' })}
         />
-        <Checkbox
-          label={i18n._t('Allow viewing of other tables during ongoing game')}
-          description={i18n._t(
-            'If checked, players will be able to see other tables state even if they are currently in game. It is strongly recommended to keep this checkbox disabled for all tournament events.'
-          )}
-          data-testid='forseti-event-settings-basic-settings-event-allow-view-other-tables'
-          key={form.key('event.allowViewOtherTables')}
-          {...form.getInputProps('event.allowViewOtherTables', { type: 'checkbox' })}
-        />
+        {!isOnlineEventType(eventType) && (
+          <Checkbox
+            label={i18n._t('Allow viewing of other tables during ongoing game')}
+            description={i18n._t(
+              'If checked, players will be able to see other tables state even if they are currently in game. It is strongly recommended to keep this checkbox disabled for all tournament events.'
+            )}
+            data-testid='forseti-event-settings-basic-settings-event-allow-view-other-tables'
+            key={form.key('event.allowViewOtherTables')}
+            {...form.getInputProps('event.allowViewOtherTables', { type: 'checkbox' })}
+          />
+        )}
       </Stack>
     </>
   );

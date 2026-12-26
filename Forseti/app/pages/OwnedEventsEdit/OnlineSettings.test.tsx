@@ -188,3 +188,38 @@ it('keeps the original non-superadmin online form when the add-on is off', () =>
   expect(field('lobby-id')?.type).toBe('text');
   expect(container.querySelector('[data-testid="forseti-pantheon-turn-duration"]')).toBeNull();
 });
+
+it('hides the lobby, expiration and chips settings while the platform is Ronin', () => {
+  act(() => root.render(<Fixture platformId={PlatformType.PLATFORM_TYPE_TENHOUNET} />));
+  const hiddenForRonin = () => [
+    field('lobby-id'),
+    ...['game-expiration-time', 'chips-value'].map((name) =>
+      container.querySelector(
+        `[data-testid="forseti-event-settings-online-settings-ruleset-${name}"]`
+      )
+    ),
+  ];
+  expect(hiddenForRonin()).not.toContain(null);
+  act(() => form.setFieldValue('event.platformId', PlatformType.PLATFORM_TYPE_RONIN));
+  expect(hiddenForRonin()).toEqual([null, null, null]);
+  expect(field('allow-manual-add-replay')).not.toBeNull();
+  act(() => form.setFieldValue('event.platformId', PlatformType.PLATFORM_TYPE_MAHJONGSOUL));
+  expect(hiddenForRonin()).not.toContain(null);
+});
+
+it('offers late registration for external online events, off by default', () => {
+  act(() => root.render(<Fixture platformId={PlatformType.PLATFORM_TYPE_RONIN} />));
+  const checkbox = field('allow-player-append')!;
+  expect(checkbox.checked).toBe(false);
+  act(() => checkbox.click());
+  expect(form.getValues().event.allowPlayerAppend).toBe(true);
+  act(() => form.setFieldValue('event.platformId', PlatformType.PLATFORM_TYPE_PANTHEON));
+  expect(field('allow-player-append')).toBeNull();
+});
+
+it('hides late registration for Little Sparrow events while the add-on is off', () => {
+  vi.stubEnv('VITE_ENABLE_PANTHEON_ADDON', 'false');
+  act(() => root.render(<Fixture platformId={PlatformType.PLATFORM_TYPE_PANTHEON} />));
+  expect(field('allow-manual-add-replay')).not.toBeNull();
+  expect(field('allow-player-append')).toBeNull();
+});

@@ -295,6 +295,15 @@ reject unknown or repeated players and existing duplicate registrations. Both
 forms refresh registration data after saving, so switching tabs retains the saved
 values.
 
+### Late registration
+
+Events with `allowPlayerAppend` off refuse new registrations once they have a
+session. It is on for club ratings and off for tournaments and Little Sparrow
+events. External online events choose it in Forseti ("Allow late registration",
+off by default). Importing a replay registers its missing players only in
+in-person events with `allowPlayerAppend`; online events need an event admin to
+register them.
+
 ### Three-player events
 
 The `sanma` ruleset uses three real players and a local North ghost seat (`-1`)

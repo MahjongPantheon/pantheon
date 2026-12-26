@@ -3347,3 +3347,13 @@ msgid ""
 "Prizes are sent when the tournament is finished. They can be claimed once "
 "and disappear seven days after claiming."
 msgstr "Прызы адпраўляюцца пасля завяршэння турніру. Іх можна атрымаць толькі адзін раз. Паведамленні з прызамі выдаляюцца праз сем дзён пасля атрымання прызоў."
+
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:119:22
+msgid "Allow late registration"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:120:28
+msgid ""
+"If checked, event administrators will be able to register new players after "
+"the first game has been added."
+msgstr ""

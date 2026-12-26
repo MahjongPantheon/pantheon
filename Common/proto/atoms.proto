@@ -486,6 +486,7 @@ message EventData {
   optional int32 spectator_delay_seconds = 23; // Pantheon broadcasts: 0..900; default 300
   optional bool free_participation = 24; // Any signed-in player may enter the tournament lobby
   optional TournamentPrizes tournament_prizes = 25; // First, second and third place; superadmin-only edits
+  optional bool allow_player_append = 26;
 }
 
 message TournamentPrize {

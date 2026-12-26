@@ -49,3 +49,21 @@ export function isPantheonEvent(event: {
       event.platformId === PlatformType.PLATFORM_TYPE_PANTHEON)
   );
 }
+
+export function isOnlineEventType(type?: EventType | null) {
+  return (
+    type === EventType.EVENT_TYPE_ONLINE ||
+    type === EventType.EVENT_TYPE_PANTHEON ||
+    type === EventType.EVENT_TYPE_ONLINE_TOURNAMENT
+  );
+}
+
+export function isRoninEvent(event: {
+  type?: EventType | null;
+  platformId?: PlatformType | null;
+}) {
+  return (
+    event.type === EventType.EVENT_TYPE_ONLINE &&
+    event.platformId === PlatformType.PLATFORM_TYPE_RONIN
+  );
+}

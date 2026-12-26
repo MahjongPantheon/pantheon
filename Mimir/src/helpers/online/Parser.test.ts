@@ -483,7 +483,9 @@ describe('OnlinelogParserTest', () => {
           false,
           PlatformType.PLATFORM_TYPE_RONIN
         )
-      ).rejects.toThrow(`Not all Ronin nicknames were registered in the system: ${nicknames[3]}`);
+      ).rejects.toMatchObject({
+        msg: `Not all Ronin nicknames were registered in the system: ${nicknames[3]}`,
+      });
       await repo.destroy();
     });
 

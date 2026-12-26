@@ -1444,6 +1444,46 @@ describe('Mimir Twirp API', () => {
     expect(updatedEvent.event.title).toBe('Modified Online Tournament');
   });
 
+  test('allowPlayerAppend: fixed by event type, editable for external online events', async () => {
+    const create = async (type: EventType, allowPlayerAppend?: boolean) => {
+      const { eventId } = await mimirClient.CreateEvent({
+        type,
+        title: 'late registration event',
+        description: 'late registration event desc',
+        duration: 75,
+        timezone: 'UTC',
+        lobbyId: 0,
+        seriesLength: 0,
+        minGames: 0,
+        isTeam: false,
+        isPrescripted: false,
+        rulesetConfig: RulesetEntity.createRuleset('tenhounet').rules,
+        isListed: true,
+        isRatingShown: true,
+        achievementsShown: true,
+        allowViewOtherTables: true,
+        platformId: PlatformType.PLATFORM_TYPE_RONIN,
+        allowManualAddReplay: true,
+        allowPlayerAppend,
+      });
+      return eventId;
+    };
+    const saved = async (id: number) =>
+      (await mimirClient.GetEventForEdit(id)).event.allowPlayerAppend;
+
+    expect(await saved(await create(EventType.EVENT_TYPE_LOCAL, false))).toBe(true);
+    expect(await saved(await create(EventType.EVENT_TYPE_TOURNAMENT, true))).toBe(false);
+    expect(await saved(await create(EventType.EVENT_TYPE_ONLINE))).toBe(false);
+
+    const eventId = await create(EventType.EVENT_TYPE_ONLINE, true);
+    expect(await saved(eventId)).toBe(true);
+    const { event } = await mimirClient.GetEventForEdit(eventId);
+    await mimirClient.UpdateEvent(eventId, { ...event, allowPlayerAppend: undefined });
+    expect(await saved(eventId)).toBe(true);
+    await mimirClient.UpdateEvent(eventId, { ...event, allowPlayerAppend: false });
+    expect(await saved(eventId)).toBe(false);
+  });
+
   test('FinishEvent', async () => {
     const { eventId } = await mimirClient.CreateEvent({
       type: EventType.EVENT_TYPE_LOCAL,
