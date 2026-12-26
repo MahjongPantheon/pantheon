@@ -32,6 +32,7 @@ import { rulesets } from '../rulesets/Rulesets';
 import type { TimingOptions } from '../worker/LiveMatch/DecisionClocks';
 import { completeEventSession } from './completeEventSession';
 import { readFile } from 'node:fs/promises';
+import { liveGameInfo, gameData, playerInGame } from '../util/redisSchema';
 import { SpectatorFeed } from '../services/spectator/SpectatorFeed';
 import { loadBotPool } from '../players/botPool';
 import { RustBotWorker } from '../players/RustBotWorker';
@@ -109,6 +110,7 @@ async function main() {
   );
   const stopLobby = await worker.listenForLobbyEvents();
   const stopMatchmaking = await worker.listenForMatchmakingRequests();
+  const io = new Server({ parser, cors: { origin: '*' } });
   const http = createServer(async (req, res) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -165,6 +167,25 @@ async function main() {
         const index = matches.findIndex((match) => match.gameId === data.matchId);
         if (index >= 0) await matches.splice(index, 1)[0].close();
         res.end('{}');
+      } else if (req.url === '/disconnect') {
+        if (!Number.isSafeInteger(data.player)) throw new Error('Fixture player required');
+        let disconnected = 0;
+        for (const socket of io.sockets.sockets.values()) {
+          if (socket.data.lobbyPlayerId === data.player) {
+            socket.disconnect(true);
+            disconnected++;
+          }
+        }
+        res.end(JSON.stringify({ disconnected }));
+      } else if (req.url === '/matchStatus') {
+        if (typeof data.matchId !== 'string' || !Number.isSafeInteger(data.player))
+          throw new Error('Match and player required');
+        const [info, saved, playerGame] = await Promise.all([
+          redis.get(liveGameInfo(data.matchId), null),
+          redis.get(gameData(data.matchId), null),
+          redis.get(playerInGame(data.player), null),
+        ]);
+        res.end(JSON.stringify({ active: info !== null, saved: saved !== null, playerGame }));
       } else if (req.url === '/health') res.end(JSON.stringify({ ready: true, namespace }));
       else if (req.url === '/state')
         res.end(
@@ -179,7 +200,7 @@ async function main() {
       res.end(JSON.stringify({ error: String(error) }));
     }
   });
-  const io = new Server(http, { parser, cors: { origin: '*' } });
+  io.attach(http);
   attachConnections(io, redis, {
     authorize: async (id, token) =>
       Number.isInteger(id) &&

@@ -184,10 +184,13 @@ export class LiveGameConnection {
     });
   }
 
-  async resume() {
+  async resume(expectedMatchId?: string) {
     if (!this.personId) return;
     const id = await this.redis.get<string>(playerInGame(this.personId), '');
-    if (!id) return;
+    if (!id) {
+      if (expectedMatchId) await this.socket.emit('matchEnded', { matchId: expectedMatchId });
+      return;
+    }
     const info = await this.redis.get<LiveMatchInfo | null>(liveGameInfo(id), null);
     if (!info || !info.players.includes(this.personId) || info.botPlayers?.includes(this.personId))
       return;

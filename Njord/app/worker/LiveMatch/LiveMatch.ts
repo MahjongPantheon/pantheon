@@ -446,7 +446,11 @@ export class LiveMatch {
           ![...this.connections.values()].includes(command.player)
         )
           this.watchDisconnection(command.player);
-        if (removed && this.info.characterChallenge && !this.connections.size) {
+        if (
+          removed &&
+          (this.info.characterChallenge || this.info.friendly === true) &&
+          !this.connections.size
+        ) {
           this.pausedAt ??= Date.now();
           clearTimeout(this.decisionTimer);
           for (const timer of this.botTimers.values()) clearTimeout(timer);
@@ -472,6 +476,7 @@ export class LiveMatch {
         this.disconnectedTimers.delete(command.player);
         if (command.type === 'ready') this.readyPlayers.add(command.player);
         this.connections.set(command.connectionId, command.player);
+        if (this.info.friendly) this.cancelLeaveTimer();
         if (this.pausedAt !== undefined) {
           this.clocks.shift(Date.now() - this.pausedAt);
           this.pausedAt = undefined;
@@ -1166,12 +1171,16 @@ export class LiveMatch {
         const next = this.serial.then(async () => {
           if (this.timer !== timer) return;
           this.timer = undefined;
-          if (!this.started || (this.info.human !== undefined && !this.connections.size))
+          if (
+            this.info.friendly
+              ? !this.connections.size
+              : !this.started || (this.info.human !== undefined && !this.connections.size)
+          )
             await this.close();
         });
         this.serial = next.catch(console.error);
       },
-      this.info.characterChallenge ? 10 * 60 * 1000 : 30_000
+      this.info.friendly ? 60_000 : this.info.characterChallenge ? 10 * 60 * 1000 : 30_000
     );
     timer.unref?.();
     this.timer = timer;

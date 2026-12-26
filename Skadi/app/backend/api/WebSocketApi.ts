@@ -287,7 +287,11 @@ export class WebSocketApi {
 
   private readonly _onConnect = () => {
     this._authenticated = false;
-    this.socket?.emit('clientAuth', { personId: this._playerId!, authToken: this._authToken! });
+    this.socket?.emit('clientAuth', {
+      personId: this._playerId!,
+      authToken: this._authToken!,
+      ...(this.matchId ? { matchId: this.matchId } : {}),
+    });
   };
 
   private readonly _onDisconnect = () => {

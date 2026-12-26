@@ -70,6 +70,12 @@ Room mutations and player reservations use Redis compare-and-set transactions.
 Socket-owned heartbeats retain background tabs; disconnects free the last tab's
 seat, and stale connections from crashed workers expire after 30 seconds.
 Empty rooms disappear; inactive room records expire after one day.
+Once a friendly game is created, it pauses while no human has a connected tab.
+Any human reconnecting within one minute resumes the game and its remaining
+decision time. After a full minute without humans, the owner drops the game,
+stops its bots and frees all live game/player reservations. Dropped unfinished
+games do not enter history or publish a replay. Reconnecting after expiry clears
+the old table instead of waiting for a snapshot of the dropped game.
 
 Completed friendly sessions retain their replay and appear in registered players'
 history, without RP, coins, ranked statistics or achievement rewards. The durable

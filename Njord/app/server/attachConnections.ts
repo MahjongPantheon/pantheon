@@ -100,7 +100,14 @@ export function attachConnections(
         game.setPersonId(personId);
         friendly.setPersonId(personId);
         await connection.emit('clientAuthResult', { success: true, ...(credentials ?? {}) });
-        if (!probe) await game.resume();
+        if (!probe)
+          await game.resume(
+            typeof data.matchId === 'string' &&
+              data.matchId.length > 0 &&
+              data.matchId.length <= 128
+              ? data.matchId
+              : undefined
+          );
       } catch {
         await connection.emit('clientAuthResult', { success: false });
       } finally {

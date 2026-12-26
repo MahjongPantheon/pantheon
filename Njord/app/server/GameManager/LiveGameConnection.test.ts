@@ -212,6 +212,48 @@ it('keeps a newer match reservation when the old owner disappears', async () => 
   await connection.disconnect();
 });
 
+it('ends an expired match on reconnect without waiting for a snapshot', async () => {
+  const { redis, ended, ready, connection } = await savedMatch();
+  await connection.disconnect();
+  ready.mockClear();
+  await redis.remove(playerInGame(1));
+
+  await connection.resume('saved-match');
+
+  expect(ended).toHaveBeenCalledExactlyOnceWith({ matchId: 'saved-match' });
+  expect(ready).not.toHaveBeenCalled();
+  await connection.disconnect();
+});
+
+it('does not send a match-ended event when a fresh login has no match', async () => {
+  const { redis, ended, ready, connection } = await savedMatch();
+  await connection.disconnect();
+  ready.mockClear();
+  await redis.remove(playerInGame(1));
+
+  await connection.resume();
+
+  expect(ended).not.toHaveBeenCalled();
+  expect(ready).not.toHaveBeenCalled();
+  await connection.disconnect();
+});
+
+it('resumes the authoritative game when reconnecting with an older match ID', async () => {
+  const { ended, ready, connection } = await savedMatch();
+  await connection.disconnect();
+  ready.mockClear();
+
+  await connection.resume('expired-match');
+
+  expect(ended).not.toHaveBeenCalled();
+  expect(ready).toHaveBeenCalledExactlyOnceWith({
+    matchId: 'saved-match',
+    players: [1, -1, -2, -3],
+    withAi: true,
+  });
+  await connection.disconnect();
+});
+
 it('prevents a returning replaced player from joining or resuming the bot-controlled seat', async () => {
   const redis = new RedisClientMock();
   const socket = new ConnectionMock();

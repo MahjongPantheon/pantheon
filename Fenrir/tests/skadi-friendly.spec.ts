@@ -248,7 +248,7 @@ test('friendly Eidolon slots show robot rank, hide RP, and can be added and remo
   await page.screenshot({ path: info.outputPath('friendly-eidolon-slots.png') });
 });
 
-test('a friendly room starts with one human and three ready Eidolons and keeps reward-free history', async ({
+test('a friendly room starts with three ready Eidolons, drops after a minute without humans and keeps reward-free history', async ({
   browser,
   request,
 }, info) => {
@@ -320,8 +320,37 @@ test('a friendly room starts with one human and three ready Eidolons and keeps r
       .toBeGreaterThanOrEqual(13);
     expect((await roomState(page)).bots).toEqual(expect.arrayContaining([-1, -2, -3]));
     const own = (await roomState(page)).playerId!;
-    await request.post(`${server}/close`, { data: { matchId } });
+    const abandoned = matchId;
+    const status = async () => {
+      const response = await request.post(`${server}/matchStatus`, {
+        data: { matchId: abandoned, player: own },
+      });
+      await expect(response).toBeOK();
+      return response.json();
+    };
+    expect(await status()).toMatchObject({ active: true, saved: true, playerGame: abandoned });
+    const disconnectedAt = Date.now();
+    const disconnected = await request.post(`${server}/disconnect`, { data: { player: own } });
+    await expect(disconnected).toBeOK();
+    expect(await disconnected.json()).toEqual({ disconnected: 1 });
+    await expect.poll(async () => (await roomState(page)).connected).toBe(false);
+    await expect
+      .poll(status, { timeout: 75000, intervals: [250, 500, 1000] })
+      .toEqual({ active: false, saved: false, playerGame: null });
+    expect(Date.now() - disconnectedAt).toBeGreaterThanOrEqual(59000);
+    await page.evaluate(() => {
+      window.dispatchEvent(new Event('blur'));
+      window.dispatchEvent(new Event('focus'));
+    });
+    await expect.poll(async () => (await roomState(page)).matchId).toBeUndefined();
+    await expect(
+      canvasUi(page).getByRole('button', { name: 'Friendly match', exact: true })
+    ).toBeVisible();
     matchId = undefined;
+    const droppedProfile = await rpc<GamingProfile>(request, page, 'Mimir', 'GetGamingProfile');
+    expect(
+      (droppedProfile.placements ?? []).some((placement) => placement.matchId === abandoned)
+    ).toBe(false);
     const completion = await request.post(`${server}/completeFriendly`, {
       data: { players: [own, -1, -2, -3] },
       timeout: 90000,

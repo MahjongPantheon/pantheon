@@ -81,7 +81,7 @@ type ClientSideClientToServerPayloads = {
   sendSticker: { stickerId: string };
   updateCosmetics: PlayerCosmetics;
   latencyReply: { id: number; clientReceivedAt: number };
-  clientAuth: { personId: number; authToken: string; probe?: boolean };
+  clientAuth: { personId: number; authToken: string; probe?: boolean; matchId?: string };
   enterLobby: { lobby: number };
   exitLobby: { lobby: number };
   lobbyChatMessage: { lobby: number; message: string };

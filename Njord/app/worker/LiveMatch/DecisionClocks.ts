@@ -39,7 +39,7 @@ export class DecisionClocks {
     for (const player of players) this.reserves.set(player, this.options.reserveMs);
   }
 
-  /** Private challenge sessions freeze their clocks while the human reconnects. */
+  /** Private sessions freeze their clocks while humans reconnect. */
   shift(milliseconds: number) {
     for (const clock of this.active.values()) {
       clock.startedAt += milliseconds;
