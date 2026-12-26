@@ -3567,3 +3567,7 @@ msgstr "公共大厅规则"
 #: app/i18n.ts:155:12
 msgid "Finish a tonpuusen game with more points than your new acquaintance, and they will join your team. The AI players' scores don't matter. Declining or forfeiting ends the challenge."
 msgstr "完成一场东风战，取得比新朋友更高的分数，对方就会加入你的队伍。AI玩家的分数不影响结果。拒绝或弃权会结束挑战。"
+
+#: app/i18n/lobbyRules.ts:44:16
+msgid "Lobby rules"
+msgstr "大厅规则"

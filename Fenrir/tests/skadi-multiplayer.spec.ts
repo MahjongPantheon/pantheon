@@ -2534,6 +2534,21 @@ test('SKADI-031: registered Pantheon events are playable lobbies and completed s
       });
       throw error;
     }
+    await canvasUi(page).getByRole('button', { name: 'Lobby rules', exact: true }).click();
+    const lobbyRules = await canvasUi(page).all();
+    expect(lobbyRules.find((c) => c.name === 'lobby-rules-title')?.text).toBe('Lobby rules');
+    for (const [index, value] of [
+      [0, 'East only'],
+      [1, '35,000'],
+      [14, '—'],
+      [19, '30 + 10'],
+    ] as const)
+      expect(lobbyRules.find((c) => c.name === `lobby-rule-value-${index}`)?.text).toBe(value);
+    await page.screenshot({ path: test.info().outputPath('event-lobby-effective-rules.png') });
+    await canvasUi(page).getByRole('button', { name: 'Go back', exact: true }).click();
+    await expect(
+      canvasUi(page).getByRole('button', { name: 'Join match', exact: true })
+    ).toBeVisible();
     const unregistered = await outsider.newPage();
     await login(unregistered, people[4]);
     const outsiderStore = await skadiStoreModule(unregistered);
@@ -2544,6 +2559,15 @@ test('SKADI-031: registered Pantheon events are playable lobbies and completed s
       canvasUi(unregistered).getByRole('button', { name: event.title, exact: true })
     ).toHaveCount(0);
     await canvasUi(unregistered).getByRole('button', { name: 'Common lobby', exact: true }).click();
+    // Complete entry first: its acknowledgement clears any earlier lobby error.
+    await expect
+      .poll(() =>
+        unregistered.evaluate(async (path) => {
+          const { store } = await import(path);
+          return store.redux.getState().lobby?.current;
+        }, outsiderStore)
+      )
+      .toBe(0);
     await unregistered.evaluate(
       async ({ path, lobby }) => {
         const { store } = await import(path);
@@ -2551,6 +2575,17 @@ test('SKADI-031: registered Pantheon events are playable lobbies and completed s
       },
       { path: outsiderStore, lobby: event.id }
     );
+    // Historical access errors are HTTP 500 reads, so eight retries can take 12.75 seconds.
+    await expect
+      .poll(
+        () =>
+          unregistered.evaluate(async (path) => {
+            const { store } = await import(path);
+            return store.redux.getState().lobbyEnterError;
+          }, outsiderStore),
+        { timeout: 30_000 }
+      )
+      .toBeTruthy();
     await expect(canvasUi(unregistered).getByRole('alert')).toContainText('active registration');
     await canvasUi(page).getByRole('button', { name: 'Back', exact: true }).click();
     await canvasUi(page).getByRole('button', { name: 'Back', exact: true }).click();

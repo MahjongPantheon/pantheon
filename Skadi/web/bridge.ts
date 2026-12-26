@@ -143,7 +143,7 @@ function menuData(m: MenuModel, pendingAction: string) {
     lobby: m.currentLobby,
     stats: s.lobby,
     lobbyRules:
-      m.currentLobby === 0 && s.lobby?.current === 0 && s.lobby.rules
+      s.lobby?.current === m.currentLobby && s.lobby.rules
         ? lobbyRuleRows(s.lobby.rules)
         : undefined,
     lobbyBlocked: Boolean(s.lobbyEnterError),

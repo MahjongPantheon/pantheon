@@ -38,8 +38,31 @@ import {
 } from '../../../Common/gaming/model';
 import { isMobileDevice } from '../platform';
 import { navigatePreview, type PreviewScreen } from './screenPreviewCatalog';
+import type { LobbyRules } from '../../../Common/lobbyRules';
 
 const previewHumans = Object.keys(portraitFraming);
+const eventLobbyRules: LobbyRules = {
+  title: 'Preview event rules',
+  startPoints: 30000,
+  goalPoints: 35000,
+  uma: [15000, 5000, -5000, -15000],
+  oka: 0,
+  equalizeUma: true,
+  excludedYaku: [],
+  playAdditionalRounds: false,
+  riichiGoesToWinner: true,
+  atamahane: false,
+  tobi: false,
+  kazoeYakuman: true,
+  kiriageMangan: false,
+  kuitan: true,
+  akadora: false,
+  agariyame: true,
+  stackingYakumans: true,
+  nagashiMangan: false,
+  yakuWithPao: ['daisangen', 'daisuushi'],
+  tonpuusen: true,
+};
 
 /** All state stays in this frame. No real credentials, API clients or socket middleware. */
 export function menuPreview(screen: PreviewScreen, portrait: string) {
@@ -406,7 +429,12 @@ export function menuPreview(screen: PreviewScreen, portrait: string) {
     payload: {
       ...initial,
       auth: { playerId: personId, token },
-      lobby: { current: model.currentLobby, usersOnline: 18, usersWaiting: 3 },
+      lobby: {
+        current: model.currentLobby,
+        usersOnline: 18,
+        usersWaiting: 3,
+        rules: model.currentLobby > 0 ? eventLobbyRules : undefined,
+      },
       ...(screen === 'event-lobby'
         ? { lobbyChatModeration: { lobby: model.currentLobby, canModerate: true, muted: false } }
         : {}),

@@ -157,7 +157,10 @@ test('tournament previews show distinct seating, countdown and playing states', 
       lobby.bounds.y + lobby.bounds.height,
       0
     );
-    expect(chat.bounds.y).toBeCloseTo(watch.bounds.y, 0);
+    const rules = current.find((control) => control.name === 'lobby-rules')!;
+    expect(rules.enabled).toBe(true);
+    expect(chat.bounds.y).toBeCloseTo(rules.bounds.y, 0);
+    expect(watch.bounds.y - rules.bounds.y - rules.bounds.height).toBeCloseTo(16 * scale, 0);
     const rows = current.filter((control) => control.name.startsWith('tournament-player-'));
     rows.forEach((row, index) => {
       expect(row.bounds.x).toBe(rows[0].bounds.x);
@@ -254,8 +257,8 @@ test('common lobby actions are centered without a panel and event actions stay b
   for (const [screen, names] of [
     ['lobby', ['join-match', 'practice']],
     ['guest', ['join-match', 'practice']],
-    ['event-lobby', ['watch-games', 'join-match']],
-    ['tournament-seated', ['watch-games']],
+    ['event-lobby', ['lobby-rules', 'watch-games', 'join-match']],
+    ['tournament-seated', ['lobby-rules', 'watch-games']],
   ] as const) {
     await page.goto(
       new URL(`/screen-preview?embedded=1&screen=${screen}`, process.env.SKADI_URL).href
@@ -353,6 +356,31 @@ test('common lobby actions are centered without a panel and event actions stay b
       else
         expect(send.bounds.x + send.bounds.width).toBeCloseTo(chat.bounds.x + chat.bounds.width, 0);
       await page.screenshot({ path: info.outputPath(`lobby-actions-${screen}-${width}.png`) });
+      if (!common) {
+        const rules = current.find((control) => control.name === 'lobby-rules')!;
+        expect(rules.enabled).toBe(true);
+        await clickControl(page, page.mainFrame(), 'lobby-rules');
+        const popup = await controls(page.mainFrame());
+        expect(popup.find((control) => control.name === 'lobby-rules-title')?.text).toBe(
+          'Lobby rules'
+        );
+        for (const [index, value] of [
+          [0, 'East only'],
+          [1, '30,000'],
+          [2, '35,000'],
+          [14, '—'],
+        ] as const)
+          expect(popup.find((control) => control.name === `lobby-rule-value-${index}`)?.text).toBe(
+            value
+          );
+        await page.screenshot({ path: info.outputPath(`event-rules-${screen}-${width}.png`) });
+        await clickControl(page, page.mainFrame(), 'close');
+        expect(
+          (await controls(page.mainFrame())).some(
+            (control) => control.name === 'lobby-chat' && control.visible
+          )
+        ).toBe(true);
+      }
     }
   }
   expect(observed.errors).toEqual([]);

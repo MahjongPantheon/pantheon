@@ -79,6 +79,11 @@ the existing five-second popup lifetime. Socket contracts live in
 Validate with `./run test Njord Skadi`, `./run lint Njord Skadi Fenrir` and
 `./run task Fenrir run skadi-lobby-moderation.spec.ts --project=chromium --workers=1`.
 
+The lobby-entry response includes the effective game rules. Event lobbies read
+their authorized configuration from Mimir and use the same conversion as event
+sessions. Skadi shows these rules through the first action in the event lobby;
+the common lobby retains its separate rules button.
+
 ### Common-lobby bot pool
 
 `config/bot-pool.json` configures automatic queue filling. Workers load it on startup;

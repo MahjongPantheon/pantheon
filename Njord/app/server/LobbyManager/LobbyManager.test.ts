@@ -24,6 +24,8 @@ import { WorkerConnector } from '../WorkerConnector/WorkerConnector';
 import { GameWorker } from '../../worker/GameWorker';
 import { rulesets } from '../../rulesets/Rulesets';
 import { factory } from '../../worker/GameManager/testFactory';
+import { RulesetConfig } from 'tsclients/proto/atoms.pb';
+import { eventRuleset } from '../../services/mimir/eventRuleset';
 
 describe('LobbyManager', () => {
   it.each([0, 3])('should add player to lobby %s with its effective rules', async (lobby) => {
@@ -31,7 +33,15 @@ describe('LobbyManager', () => {
     const redis = new RedisClientMock();
     const stopWorker = await createWorker(redis);
     const connector = new WorkerConnector(redis);
-    const lobbyManager = new LobbyManager(sockets[0], connector, redis);
+    const config = RulesetConfig.initialize({
+      startPoints: 32000,
+      goalPoints: 40000,
+      tonpuusen: true,
+      withAkadora: false,
+      disableWaitPopups: true,
+    });
+    const events = { config: vi.fn().mockResolvedValue(config), record: vi.fn() };
+    const lobbyManager = new LobbyManager(sockets[0], connector, redis, events);
     lobbyManager.setPersonId(1);
     const spy = vi.fn();
     sockets[0].onServerEvent('lobbyEntered', spy);
@@ -47,10 +57,50 @@ describe('LobbyManager', () => {
       lobby,
       usersOnline: 1,
       usersWaiting: 0,
-      ...(lobby === 0 ? { rules: rulesets.get('Tenhou') } : {}),
+      rules: lobby === 0 ? rulesets.get('Tenhou') : eventRuleset(config),
     });
+    if (lobby === 0) expect(events.config).not.toHaveBeenCalled();
+    else {
+      expect(events.config).toHaveBeenLastCalledWith(lobby, [1], true);
+      expect(spy.mock.calls[0][0].rules).toMatchObject({
+        startPoints: 32000,
+        goalPoints: 40000,
+        tonpuusen: true,
+        akadora: false,
+        disableWaitPopups: true,
+      });
+    }
     await stop();
     await stopWorker();
+  });
+
+  it('reports failed event rule reads without substituting common-lobby rules', async () => {
+    const [socket] = await getNewConnections();
+    const redis = new RedisClientMock();
+    const stopWorker = await createWorker(redis);
+    const connector = new WorkerConnector(redis);
+    const config = vi
+      .fn()
+      .mockResolvedValueOnce(RulesetConfig.initialize())
+      .mockRejectedValue(new Error('Event rules unavailable'));
+    const manager = new LobbyManager(socket, connector, redis, { config, record: vi.fn() });
+    manager.setPersonId(1);
+    const entered = vi.fn(),
+      failed = vi.fn();
+    socket.onServerEvent('lobbyEntered', entered);
+    socket.onServerEvent('enterLobbyFailed', failed);
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const stop = await manager.handleLobbyEvents();
+    try {
+      await socket.triggerClientEvent('enterLobby', [{ lobby: 3 }]);
+      await vi.waitFor(() => expect(failed).toHaveBeenCalledOnce());
+      expect(entered).not.toHaveBeenCalled();
+      expect(config).toHaveBeenLastCalledWith(3, [1], true);
+    } finally {
+      log.mockRestore();
+      await stop();
+      await stopWorker();
+    }
   });
 
   it('should remove player from lobby', async () => {

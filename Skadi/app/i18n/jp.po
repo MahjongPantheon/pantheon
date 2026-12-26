@@ -3642,3 +3642,7 @@ msgstr "共通ロビーのルール"
 #: app/i18n.ts:155:12
 msgid "Finish a tonpuusen game with more points than your new acquaintance, and they will join your team. The AI players' scores don't matter. Declining or forfeiting ends the challenge."
 msgstr "東風戦を最後まで遊び、新しい知り合いより高い点数を獲得すると、仲間に加わってくれます。AIプレイヤーの点数は関係ありません。辞退または棄権するとチャレンジは終了します。"
+
+#: app/i18n/lobbyRules.ts:44:16
+msgid "Lobby rules"
+msgstr "ロビーのルール"

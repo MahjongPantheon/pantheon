@@ -3739,3 +3739,7 @@ msgstr "Regeln der allgemeinen Lobby"
 #: app/i18n.ts:155:12
 msgid "Finish a tonpuusen game with more points than your new acquaintance, and they will join your team. The AI players' scores don't matter. Declining or forfeiting ends the challenge."
 msgstr "Beende ein Tonpuusen-Spiel mit mehr Punkten als deine neue Bekanntschaft, dann schließt sie sich deinem Team an. Die Punkte der KI-Spieler spielen keine Rolle. Ablehnen oder Aufgeben beendet die Herausforderung."
+
+#: app/i18n/lobbyRules.ts:44:16
+msgid "Lobby rules"
+msgstr "Lobby-Regeln"

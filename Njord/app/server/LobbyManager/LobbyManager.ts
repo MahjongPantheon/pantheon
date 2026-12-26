@@ -34,6 +34,8 @@ import type { IFreyClient } from '../../services/frey/IFreyClient';
 import { isLobbyChatMuted } from '../../util/lobbyChat';
 import { rulesets } from '../../rulesets/Rulesets';
 import { sortLobbyPlayers } from '../../../../Common/lobbyModeration';
+import { eventRuleset } from '../../services/mimir/eventRuleset';
+import type { Ruleset } from '../../rulesets/Ruleset';
 
 class ModerationForbidden extends Error {}
 
@@ -326,13 +328,26 @@ export class LobbyManager {
           if (event.playerId === this._personId) {
             this._updateCurrentLobby()
               .then(async ({ online, waiting }) => {
-                await this.socket.setLobby(this._currentLobby, this._personId!);
+                const lobby = this._currentLobby!;
+                let rules: Ruleset | undefined;
+                try {
+                  rules =
+                    lobby === 0
+                      ? structuredClone(rulesets.get('Tenhou')!)
+                      : this.events
+                        ? eventRuleset(await this.events.config(lobby, [this._personId!], true))
+                        : undefined;
+                } catch (error) {
+                  if (this._currentLobby === lobby)
+                    await this.socket.emit('enterLobbyFailed', undefined);
+                  throw error;
+                }
+                if (this._currentLobby !== lobby) return;
+                await this.socket.setLobby(lobby, this._personId!);
                 await this.socket
                   .emit('lobbyEntered', {
-                    ...(this._currentLobby === 0
-                      ? { rules: structuredClone(rulesets.get('Tenhou')!) }
-                      : {}),
-                    lobby: this._currentLobby!,
+                    ...(rules ? { rules } : {}),
+                    lobby,
                     usersOnline: online,
                     usersWaiting: waiting,
                   })

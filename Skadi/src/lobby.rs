@@ -281,6 +281,15 @@ impl Ui {
       && ready_phase
       && (s["readyPending"].yes() || t["ready"].yes() || t["phase"] == "waiting");
     let action_x = x + chat_width + 16.;
+    self.lobby_action(
+      "lobby-rules",
+      "lobby-rules",
+      &self.tr("Lobby rules"),
+      "replay/rounds.svg",
+      [action_x, y, 72., 72.],
+      s["lobbyRules"].is_object(),
+      false,
+    );
     let watch = self.format(
       "Ongoing games · %1 tables playing",
       &[&s["count"].to_string()],
@@ -290,13 +299,13 @@ impl Ui {
       "watch-games",
       &watch,
       "replay/eye.svg",
-      [action_x, y, 72., 72.],
+      [action_x, y + 88., 72., 72.],
       !ready_active,
       false,
     );
     self.right(
       &s["count"].to_string(),
-      [action_x + 38., y + 42., 32., 28.],
+      [action_x + 38., y + 130., 32., 28.],
       20.,
       GOLD,
     );
@@ -314,7 +323,7 @@ impl Ui {
         "tournament-ready",
         &label,
         "ready.svg",
-        [action_x, y + 88., 72., 72.],
+        [action_x, y + 176., 72., 72.],
         seated && ready_phase && !s["readyPending"].yes(),
         ready_phase && t["ready"].yes(),
       );
@@ -323,7 +332,7 @@ impl Ui {
           &self.v.remaining.max(0).to_string(),
           [
             self.unit(action_x) + self.unit(72.) - self.unit(2.) - self.unit(32.),
-            self.unit(y + 88.) + self.unit(72.) - self.unit(2.) - self.unit(28.),
+            self.unit(y + 176.) + self.unit(72.) - self.unit(2.) - self.unit(28.),
             self.unit(32.),
             self.unit(28.),
           ],
@@ -350,7 +359,7 @@ impl Ui {
         } else {
           "join-match.svg"
         },
-        [action_x, y + 88., 72., 72.],
+        [action_x, y + 176., 72., 72.],
         s["canJoin"].yes(),
         false,
       );
@@ -361,7 +370,7 @@ impl Ui {
         "lobby-online-players-open",
         &self.tr("Online players"),
         "players.svg",
-        [action_x, y + 176., 72., 72.],
+        [action_x, y + 264., 72., 72.],
         true,
         s["onlinePlayersOpen"].yes(),
       );
@@ -518,24 +527,19 @@ impl Ui {
     }
   }
   pub fn lobby_rules(&mut self, s: &V) {
+    let title = self.tr(if s["lobby"].n() == 0 {
+      "Common lobby rules"
+    } else {
+      "Lobby rules"
+    });
     let rows = s["lobbyRules"]["rows"].list();
     let height = 104. + rows.len().div_ceil(2) as f64 * 40.;
     let top = (768. - height) / 2.;
     let rect = [32., top, 1216., height];
     self.shade();
-    self.region(
-      "lobby-rules-dialog",
-      &self.tr("Common lobby rules"),
-      "dialog",
-      rect,
-    );
+    self.region("lobby-rules-dialog", &title, "dialog", rect);
     self.panel(rect, PANEL, LINE);
-    self.left(
-      &self.tr("Common lobby rules"),
-      [52., top + 12., 1100., 56.],
-      30.,
-      GOLD,
-    );
+    self.left(&title, [52., top + 12., 1100., 56.], 30., GOLD);
     self.tag("lobby-rules-title");
     self.icon("close", "Go back", "close.svg", 1176., top + 8., 64.);
     for (i, row) in rows.iter().enumerate() {

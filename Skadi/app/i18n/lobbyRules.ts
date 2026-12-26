@@ -40,4 +40,5 @@ export function lobbyRuleRows(r: LobbyRules) {
 }
 
 /** Native modal title also participates in extraction. */
-export const lobbyRulesTitle = () => i18n._t('Common lobby rules');
+export const lobbyRulesTitle = (eventLobby = false) =>
+  eventLobby ? i18n._t('Lobby rules') : i18n._t('Common lobby rules');

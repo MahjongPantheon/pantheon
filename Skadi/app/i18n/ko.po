@@ -3646,3 +3646,7 @@ msgstr "공용 로비 규칙"
 #: app/i18n.ts:155:12
 msgid "Finish a tonpuusen game with more points than your new acquaintance, and they will join your team. The AI players' scores don't matter. Declining or forfeiting ends the challenge."
 msgstr "동풍전을 끝낼 때 새로 만난 사람보다 점수가 높으면 동료로 합류합니다. AI 플레이어의 점수는 상관없습니다. 거절하거나 기권하면 도전이 종료됩니다."
+
+#: app/i18n/lobbyRules.ts:44:16
+msgid "Lobby rules"
+msgstr "로비 규칙"
