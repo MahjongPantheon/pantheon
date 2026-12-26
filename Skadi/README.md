@@ -64,10 +64,9 @@ asset with `node web/tile-model.mjs`, then run the normal Wasm build. Unit tests
 reject an asset that no longer matches the specification.
 
 The tile mesh is shared by all instances and retains separate ivory, back and
-ink batches. Face artwork fits the flat front without stretching. Shared frames
-preserve man numeral baselines and bamboo rows. Pin layouts and honors use
-fitted bounds, keeping circles round while enlarging the sparser patterns. Six-pin
-uses seven-pin’s circle size. The same fitting is used by waits, dora and result tiles.
+ink batches. Face artwork preserves the original 200 × 300 source canvas for
+every value, fitted without stretching. The same fitting is used by waits,
+dora and result tiles.
 
 ## Development
 
