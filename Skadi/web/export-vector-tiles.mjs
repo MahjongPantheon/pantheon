@@ -19,17 +19,30 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
-import { spec } from './tile-atlas.mjs';
+import { spec, frame } from './tile-atlas.mjs';
 
 export const vectorAtlasUrl = new URL('../artwork/tile-values-fluffystuff.svg', import.meta.url);
 
 export function vectorAtlasPng(source) {
   const end = /<\/(?:[\w.-]+:)?svg>\s*$/;
-  if (!end.test(source)) throw new Error('An SVG document is required');
+  const start = /<(?:[\w.-]+:)?svg(?:\s[^>]*)?>/;
+  if (!end.test(source) || !start.test(source)) throw new Error('An SVG document is required');
+  // Keep the editable SVG intact, but clip the PNG to the game's artwork cells.
+  // Transformed editor clips and antialiased edges must not fill atlas padding.
+  const cells = spec.frames
+    .map((_, kind) => {
+      const [x, y, w, h] = frame(kind);
+      return `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+    })
+    .join('');
+  const clipped = source.replace(
+    start,
+    `$&<defs xmlns="http://www.w3.org/2000/svg"><clipPath id="game-atlas-export-bounds" clipPathUnits="userSpaceOnUse">${cells}</clipPath></defs><g xmlns="http://www.w3.org/2000/svg" clip-path="url(#game-atlas-export-bounds)">`
+  );
   const renderer = new Resvg(
-    source.replace(
+    clipped.replace(
       end,
-      '<style xmlns="http://www.w3.org/2000/svg">#background, #guides { display: none !important; }</style>$&'
+      '</g><style xmlns="http://www.w3.org/2000/svg">#background, #guides { display: none !important; }</style>$&'
     ),
     { font: { loadSystemFonts: false } }
   );

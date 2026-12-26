@@ -471,8 +471,14 @@ impl World {
     revealing: bool,
   ) {
     if a.atlas_key != a.value_style {
-      if let Some(image) = a.value_image() {
-        Self::image(g, &self.atlas, image);
+      if let Some(image) = a.prepared_values() {
+        Self::canvas(g, &self.atlas, image);
+        g.generate_mipmap(Gl::TEXTURE_2D);
+        g.tex_parameteri(
+          Gl::TEXTURE_2D,
+          Gl::TEXTURE_MIN_FILTER,
+          Gl::LINEAR_MIPMAP_LINEAR as i32,
+        );
         for axis in [Gl::TEXTURE_WRAP_S, Gl::TEXTURE_WRAP_T] {
           g.tex_parameteri(Gl::TEXTURE_2D, axis, Gl::CLAMP_TO_EDGE as i32);
         }

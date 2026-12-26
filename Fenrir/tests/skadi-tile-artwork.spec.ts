@@ -177,6 +177,8 @@ test('photo layout keeps red fives tinted in result hands and concealed kans', a
     expect(face.ink).toBeGreaterThan(1000);
     expect(face.red).toBeGreaterThan(0.99);
     expect(face.tint).toBeGreaterThan(0.99);
+    expect(face.white).toBe(face.sourceWhite);
+    if (id !== 19) expect(face.sourceWhite).toBeGreaterThan(1000);
   }
   expect(colors.find((tile: any) => tile.id === 17).red).toBeLessThan(0.95);
 });

@@ -590,6 +590,9 @@ impl Assets {
       .get(crate::tile::atlas_name(&self.value_style))
       .filter(|image| image.complete() && image.natural_width() > 0)
   }
+  pub fn prepared_values(&self) -> Option<&HtmlCanvasElement> {
+    self.red_atlas.as_ref()
+  }
   pub fn prepare_red_faces(&mut self) {
     if self.value_style == self.value_requested && self.red_atlas.is_some() {
       return;
@@ -609,14 +612,29 @@ impl Assets {
     {
       return;
     }
-    let _ = c.set_global_composite_operation("source-in");
-    c.set_fill_style_str("#a83232");
-    c.fill_rect(
-      0.,
-      0.,
-      crate::tile::ATLAS_WIDTH as f64,
-      crate::tile::ATLAS_HEIGHT as f64,
-    );
+    // Prepare only the three red-five cells once per selected atlas. White
+    // details in vector artwork must survive the tint, just as on the GPU.
+    for kind in [4, 13, 22] {
+      let [x, y, w, h] = crate::tile::frame(kind);
+      let Ok(data) = c.get_image_data(x, y, w, h) else {
+        return;
+      };
+      let mut pixels = data.data().0;
+      for pixel in pixels.as_chunks_mut::<4>().0 {
+        *pixel = crate::tile::red_ink(*pixel);
+      }
+      let Ok(data) = web_sys::ImageData::new_with_u8_clamped_array_and_sh(
+        wasm_bindgen::Clamped(pixels.as_slice()),
+        w as u32,
+        h as u32,
+      ) else {
+        return;
+      };
+      let [rx, ry, _, _] = crate::tile::value_frame(kind * 4 + 3, true);
+      if c.put_image_data(&data, rx, ry).is_err() {
+        return;
+      }
+    }
     self.value_style.clone_from(&self.value_requested);
     self.red_atlas = c.canvas();
     self.changed.set(true);
@@ -625,7 +643,7 @@ impl Assets {
     if !(0..136).contains(&id) {
       return false;
     }
-    let [sx, sy, sw, sh] = crate::tile::frame(id / 4);
+    let [sx, sy, sw, sh] = crate::tile::value_frame(id, red);
     if red && matches!(id, 19 | 55 | 91) {
       self.red_atlas.as_ref().is_some_and(|image| {
         c.draw_image_with_html_canvas_element_and_sw_and_sh_and_dx_and_dy_and_dw_and_dh(

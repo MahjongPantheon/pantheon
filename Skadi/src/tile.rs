@@ -27,6 +27,13 @@ pub const ASPECT: f64 = LENGTH as f64 / WIDTH as f64;
 
 pub const ATLAS_WIDTH: u32 = 1856;
 pub const ATLAS_HEIGHT: u32 = 1660;
+// Recolor pigment once for both canvas tiles and the shared GPU atlas.
+pub fn red_ink([r, g, b, a]: [u8; 4]) -> [u8; 4] {
+  let white = ((r.min(g).min(b) as f32 / 255. - 0.7) / 0.25).clamp(0., 1.);
+  let white = white * white * (3. - 2. * white);
+  let channel = |ink: f32| (ink + (255. - ink) * white).round() as u8;
+  [channel(168.), channel(50.), channel(50.), a]
+}
 pub fn artwork(state: &serde_json::Value) -> &'static str {
   if state["tileArtwork"] == "aligned" {
     "aligned"
@@ -41,13 +48,20 @@ pub fn atlas_name(style: &str) -> &'static str {
   }
 }
 pub fn frame(kind: i32) -> [f64; 4] {
-  let kind = kind.clamp(0, 33);
+  let kind = kind.clamp(0, 39);
   [
     (kind % 8 * 232 + 16) as f64,
     (kind / 8 * 332 + 16) as f64,
     200.,
     300.,
   ]
+}
+pub fn value_frame(id: i32, red: bool) -> [f64; 4] {
+  if red && matches!(id, 19 | 55 | 91) {
+    frame(34 + id / 36)
+  } else {
+    frame(id / 4)
+  }
 }
 // Keep the authored 200 × 300 canvas intact for every tile value.
 // Value-specific cropping and enlargement made the original artwork inconsistent.
@@ -81,6 +95,29 @@ pub fn corners() -> impl Iterator<Item = [f32; 3]> {
 #[cfg(test)]
 mod tests {
   use super::*;
+  #[test]
+  fn red_ink_preserves_white_details_and_alpha() {
+    assert_eq!(red_ink([0, 0, 0, 255]), [168, 50, 50, 255]);
+    assert_eq!(red_ink([185, 60, 60, 127]), [168, 50, 50, 127]);
+    assert_eq!(red_ink([0, 80, 0, 0]), [168, 50, 50, 0]);
+    assert_eq!(red_ink([255, 255, 255, 255]), [255, 255, 255, 255]);
+    let edge = red_ink([210, 210, 210, 200]);
+    assert!(edge[0] > 168 && edge[0] < 255);
+    assert!(edge[1] > 50 && edge[1] < 255);
+    assert_eq!(edge[1], edge[2]);
+    assert_eq!(edge[3], 200);
+  }
+  #[test]
+  fn red_variants_fit_in_unused_atlas_cells_without_replacing_normal_fives() {
+    let red = [19, 55, 91].map(|id| value_frame(id, true));
+    assert_eq!(red, [frame(34), frame(35), frame(36)]);
+    for (id, rect) in [19, 55, 91].into_iter().zip(red) {
+      assert_eq!(value_frame(id, false), frame(id / 4));
+      assert_ne!(rect, value_frame(id, false));
+      assert!(rect[0] + rect[2] <= ATLAS_WIDTH as f64);
+      assert!(rect[1] + rect[3] <= ATLAS_HEIGHT as f64);
+    }
+  }
   #[test]
   fn physical_dimensions_and_face_fitting() {
     assert!((LENGTH / WIDTH - 26. / 19.).abs() < 0.00001);

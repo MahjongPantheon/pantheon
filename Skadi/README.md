@@ -74,13 +74,13 @@ waits, dora, result hands and replay walls, including Zen mode. Switching keeps
 using the prepared artwork until the selected atlas finishes loading.
 
 Both styles use one 1856 × 1660 atlas with 34 padded cells. The original atlas
-preserves every source RGBA pixel. The photo layout resizes and repositions existing
-numeral, 萬, circle and bamboo sprites without stretching them. Sparse pin patterns
-use larger circles; diagonal circles and tightly packed bamboo rows overlap slightly,
-as on the photographed set. Six- and seven-pin retain matching circle sizes. Regenerate
-it with `./run exec Skadi node web/aligned-tiles.mjs --write` after editing that
-layout. Source frame hashes and atlas geometry live in `artwork/tile-atlas.json`.
-The GPL attribution applies to both atlases.
+preserves every source RGBA pixel. The aligned Photo layout is exported from the
+hand-edited [FluffyStuff vector atlas](artwork/tile-values-fluffystuff.svg), with its
+guides and preview background hidden. Regenerate the game PNG after saving SVG
+edits with `./run exec Skadi node web/aligned-tiles.mjs --write`. The exporter never
+rewrites the SVG. Red-five tinting preserves white details in both 3D and canvas
+tiles. Source frame hashes and atlas geometry live in `artwork/tile-atlas.json`;
+asset attribution is recorded in `public/ASSETS-LICENSE.txt`.
 
 Open the authoring previews [Original](artwork/tile-values-original.guides.svg) or
 [Photo layout](artwork/tile-values-aligned.guides.svg) to see the atlas boundaries.

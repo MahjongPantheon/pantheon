@@ -15,13 +15,22 @@ artwork easy to see. These layers can be toggled in the editor. Keep their IDs
 `guides` and `background` when renaming layer labels.
 
 The page is 1856 × 1660 px with eight columns, five rows and 16 px padding around
-each artwork cell. Its geometry and tile order match the game atlas. Source
-300 × 400 artwork is fitted uniformly into each cell to preserve its proportions.
+each artwork cell. Its geometry and tile order match the game atlas. The initial
+import fitted 300 × 400 artwork uniformly into each cell to preserve proportions.
 Keep the page size and cell positions when editing.
+The game export clips each artwork cell to its blue border, keeping the surrounding
+padding transparent even when an edited mark extends past that border.
 
-Save edits directly to this SVG. It is an authoring source and is not overwritten
-by the existing raster-atlas or guide-preview generators. Editing it does not
-automatically replace the game's current artwork.
+Save edits directly to this SVG. It is the source of the aligned **Photo layout**
+game artwork. Regenerate its PNG after saving:
+
+```sh
+./run exec Skadi node web/aligned-tiles.mjs --write
+```
+
+This updates `assets/tiles/tile-values-aligned.png`, hiding both helper layers,
+and never rewrites the SVG. The guide-preview generator also leaves this SVG
+untouched.
 
 Export an ink-only transparent PNG with both helper layers automatically hidden:
 
@@ -40,9 +49,9 @@ The vector artwork comes from [FluffyStuff/riichi-mahjong-tiles](https://github.
 [revision `26e127ba2117f45cdce5ea0225748cc0cfad3169`](https://github.com/FluffyStuff/riichi-mahjong-tiles/tree/26e127ba2117f45cdce5ea0225748cc0cfad3169).
 The imported sources are `Regular/Man1.svg`–`Man9.svg`, `Pin1.svg`–`Pin9.svg`,
 `Sou1.svg`–`Sou9.svg`, `Ton.svg`, `Nan.svg`, `Shaa.svg`, `Pei.svg`, `Haku.svg`,
-`Hatsu.svg` and `Chun.svg`. Their geometry and paint are retained, with clones
-expanded, unused editor definitions removed, IDs made unique and one uniform
-placement transform per tile.
+`Hatsu.svg` and `Chun.svg`. The initial import retained their geometry and paint,
+expanded clones, removed unused editor definitions and made IDs unique. The
+atlas includes subsequent hand edits to its artwork and placement.
 
 Upstream's [license](https://github.com/FluffyStuff/riichi-mahjong-tiles/blob/26e127ba2117f45cdce5ea0225748cc0cfad3169/LICENSE.md)
 states:

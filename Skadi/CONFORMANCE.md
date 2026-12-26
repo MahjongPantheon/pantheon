@@ -114,12 +114,14 @@ three-row river clearance and the remaining pair beside four open kans from ever
 supplier direction and player seat.
 
 Tile values share one padded atlas. The default Original style preserves the
-source image pixels and full canvases; Photo layout repositions their existing
-components with shared baselines, larger sparse pin circles and the photograph's
-dense spacing, including small circle and bamboo overlaps. Settings persist the
-selection across play, spectating, replay and Zen mode. Switching retains the
-prepared atlas until the replacement is ready. Canvas tiles and the instanced 3D
-face shader use the same cell geometry; red fives share one prepared tinted atlas.
+source image pixels and full canvases; Photo layout is rendered from the edited
+FluffyStuff vector atlas with its guide and background layers excluded. Settings
+persist the selection across play, spectating, replay and Zen mode. Switching
+retains the prepared atlas until the replacement is ready. Canvas tiles and the
+instanced 3D face shader use the same cell geometry. Red fives occupy three unused
+cells in the prepared atlas, shared by both painters. Tinting happens before GPU
+mipmapping so white details remain visible on small tiles. Texture size and tile
+draw counts stay unchanged.
 
 Gameplay closes the sticker picker after sending. The development sticker gallery
 explicitly reopens the same real picker so repeated demonstrations remain possible.

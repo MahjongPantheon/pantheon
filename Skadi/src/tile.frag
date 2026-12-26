@@ -27,9 +27,10 @@ void main(){
   float width=min(faceSize.x,faceSize.y*2./3.);
   vec2 f=local.zx/vec2(width,width*1.5)+.5;
   if(any(lessThan(f,vec2(0.)))||any(greaterThan(f,vec2(1.))))discard;
-  vec2 at=vec2(mod(paint.x,8.),floor(paint.x/8.));
+  // Prepare red variants before mipmapping so white detail survives minification.
+  float tile=(fx & 1)!=0 ? 34.+floor(paint.x/9.) : paint.x;
+  vec2 at=vec2(mod(tile,8.),floor(tile/8.));
   ink=texture(atlas,(at*vec2(232.,332.)+16.+f*vec2(200.,300.))/vec2(textureSize(atlas,0)));
-  if((fx & 1)!=0)ink.rgb=vec3(.659,.196,.196);
  }else if(rear>.5){
   if((fx & 32)!=0)base=vec3(170.,132.,91.)/255.;
   else {

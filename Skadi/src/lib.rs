@@ -1139,8 +1139,8 @@ impl Client {
   pub fn result_face_image(&self, id: i32) -> JsValue {
     self.ui.a.prepared_face(id, self.ui.v.red)
   }
-  pub fn result_face_rect(&self, id: i32) -> js_sys::Array {
-    crate::tile::frame(id / 4)
+  pub fn result_face_rect(&self, id: i32, tinted: bool) -> js_sys::Array {
+    crate::tile::value_frame(id, tinted && self.ui.v.red)
       .into_iter()
       .map(JsValue::from_f64)
       .collect()

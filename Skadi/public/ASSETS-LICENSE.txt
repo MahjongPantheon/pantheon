@@ -26,8 +26,6 @@ THIRD-PARTY EXCEPTIONS AND ATTRIBUTION
    SOU_1.avif through SOU_9.avif, and TON.avif, NAN.avif, SHA.avif, PEI.avif,
    HAKU.avif, HATSU.avif and CHUN.avif. They are packed into
    tiles/tile-values-original.png, which retains GNU GPL version 3.
-   tiles/tile-values-aligned.png rearranges parts of the same artwork
-   and retains the same license.
    Full GNU GPL v3 text is included below. The CC grant does not relicense
    this third-party artwork.
 
@@ -37,6 +35,15 @@ THIRD-PARTY EXCEPTIONS AND ATTRIBUTION
    Source: https://github.com/cyrealtype/Alice
    Full original copyright and OFL text is included below. The CC grant does
    not relicense the font software.
+
+3. The aligned tile atlas (tiles/tile-values-aligned.png) is rendered from
+   artwork/tile-values-fluffystuff.svg, edited by Pantheon contributors.
+   Its source vectors are FluffyStuff's Regular tile set at revision
+   26e127ba2117f45cdce5ea0225748cc0cfad3169:
+   https://github.com/FluffyStuff/riichi-mahjong-tiles
+   The upstream artwork is dedicated to the public domain under CC0 1.0:
+   https://creativecommons.org/publicdomain/zero/1.0/
+   This is separate from the GPL tile artwork in the Original atlas.
 
 Existing third-party rights and notices remain in effect. The historical
 assets/LICENSES.txt attribution is retained unchanged in the source tree.
