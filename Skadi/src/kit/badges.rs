@@ -76,19 +76,14 @@ impl Ui {
     self.count_badge(name, value, rect, "#ff3b30");
   }
   pub fn inventory_badge(&mut self, name: &str, value: &str, [x, y, w, h]: Rect) {
-    let width = (self.text_width(value, 14.) + 16.).clamp(28., (w - 8.).max(28.));
-    self.text_badge(
-      name,
-      value,
-      [x + w + 4. - width, y + h - 19., width, 24.],
-      "#3c294a",
-      14.,
-    );
+    let width = (self.text_width(value, 18.) + 16.).clamp(28., (w - 8.).max(28.));
+    let rect = [x + w - width - 2., y + h - 26., width, 24.];
+    self.text(value, rect, 18., TEXT);
+    self.tag(name);
   }
   fn count_badge(&mut self, name: &str, value: &str, rect: Rect, color: &str) {
     let [x, y, w, h] = self.measure_rect(rect);
-    let pixel = 1280. / self.c.canvas().unwrap().width() as f64;
-    let radius = h / 2. - pixel / 2.;
+    let radius = h / 2.;
     self.c.save();
     self.c.begin_path();
     let _ = self.c.arc(
@@ -108,11 +103,8 @@ impl Ui {
     self.c.close_path();
     self.c.set_fill_style_str(color);
     self.c.fill();
-    self.c.set_stroke_style_str("#ffffff");
-    self.c.set_line_width(pixel);
-    self.c.stroke();
     self.c.restore();
-    self.text(value, rect, 14., TEXT);
+    self.text(value, rect, 16., TEXT);
     self.tag(name);
   }
   pub fn text_badge(&mut self, name: &str, value: &str, rect: Rect, color: &str, size: f64) {

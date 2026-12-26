@@ -46,7 +46,7 @@ impl Ui {
       self.notification_badge(
         "messages-unread-count",
         &data["unread"].n().min(99).to_string(),
-        [x + w - 20., y - 5., 24., 24.],
+        [x + w - 20., y + h - 19., 24., 24.],
       );
     }
   }
@@ -310,7 +310,7 @@ impl Ui {
             self.notification_badge(
               "achievements-ready",
               &data["rewards"].n().min(99).to_string(),
-              [x + w - 20., y - 5., 24., 24.],
+              [x + w - 20., y + 53., 24., 24.],
             );
           }
           self.groups.pop();

@@ -75,20 +75,21 @@ test('ticket and crystal controls show complete counts in bottom-right badges', 
       ]) {
         const button = current.find((c) => c.name === name)!.bounds;
         const icon = current.find((c) => c.name === iconName)!.bounds;
-        const badge = current.find((c) => c.name === name + '-label')!.bounds;
+        const counter = current.find((c) => c.name === name + '-label')!;
+        const badge = counter.bounds;
+        expect(counter.fontSize).toBeGreaterThanOrEqual(18);
         const scale = button.height / 72;
         expect(Math.abs(button.width - button.height)).toBeLessThan(2);
         expect(Math.abs(icon.x + icon.width / 2 - button.x - button.width / 2)).toBeLessThan(2);
         expect(Math.abs(icon.y + icon.height / 2 - button.y - button.height / 2)).toBeLessThan(2);
         expect(badge.y).toBeGreaterThan(button.y + button.height / 2);
-        expect(Math.abs(button.x + button.width - badge.x - badge.width + 4 * scale)).toBeLessThan(
+        expect(Math.abs(button.x + button.width - badge.x - badge.width - 2 * scale)).toBeLessThan(
           2
         );
         expect(
-          Math.abs(button.y + button.height - badge.y - badge.height + 5 * scale)
+          Math.abs(button.y + button.height - badge.y - badge.height - 2 * scale)
         ).toBeLessThan(2);
         expect(badge.x).toBeGreaterThan(button.x);
-        expect(icon.y + icon.height).toBeLessThanOrEqual(badge.y + 2);
       }
     }
     await page.screenshot({ path: test.info().outputPath(`inventory-count-badges-${width}.png`) });

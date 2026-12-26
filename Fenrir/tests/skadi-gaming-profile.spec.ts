@@ -65,9 +65,29 @@ for (const language of ['en', 'ru']) {
           const current = await interfaceControls(page);
           const counters = names.map((name) => current.find((c) => c.name === name)!);
           for (const counter of counters) {
+            expect(counter.fontSize).toBeGreaterThanOrEqual(16);
             expect(Math.abs(counter.bounds.width - counter.bounds.height)).toBeLessThan(2);
             expect(counter.fontSize).toBe(counters[0].fontSize);
             expect(counter.color).toBe(counters[0].color);
+            if (counter.name !== 'profile-achievements-ready') {
+              const parent = current.find(
+                (c) =>
+                  c.name ===
+                  (counter.name === 'achievements-ready' ? 'player-nickname' : 'messages-open')
+              )!.bounds;
+              const scale = parent.height / 72;
+              expect(counter.bounds.y).toBeGreaterThan(parent.y + parent.height / 2);
+              expect(
+                Math.abs(
+                  counter.bounds.x + counter.bounds.width - parent.x - parent.width - 4 * scale
+                )
+              ).toBeLessThan(2);
+              expect(
+                Math.abs(
+                  counter.bounds.y + counter.bounds.height - parent.y - parent.height - 5 * scale
+                )
+              ).toBeLessThan(2);
+            }
           }
           if (screen === 'profile') {
             const badge = counters[1].bounds;
