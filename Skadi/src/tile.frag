@@ -8,6 +8,7 @@ uniform float time;
 uniform bool backRotation;
 #include "lighting"
 in vec3 local;
+in float faceUp;
 in vec3 normalW;
 in vec3 positionW;
 flat in float rear;
@@ -34,25 +35,25 @@ void main(){
  }
  vec3 n=normalize(normalW),view=normalize(eye-positionW);
  base=skadiIllustrated(base,positionW,n,view);
+ // Sweep the complete front, including its bevel and the separate ink decal.
+ // The authored mesh clips the rounded outline; do not crop to the artwork.
+ float sheen=0.;
+ float phase=mod(time,3000.);
+ if((fx & 4)!=0&&faceUp>0.&&phase<400.){
+  float extent=dot(vec2(1.8,2.4),vec2(.5,.866));
+  float center=mix(extent+.84,-extent-.84,phase/400.);
+  float band=1.-smoothstep(.697,.84,abs(dot(local.zx,vec2(.5,.866))-center));
+  sheen=band*smoothstep(0.,.5,faceUp)*.38;
+ }
  // The face is a plain StandardMaterial decal, separate from the illustrated body.
  if(rear>1.5){
-  color=vec4(ink.rgb*min(1.,skadiLight(positionW,n)),ink.a*paint.z);
+  color=vec4(mix(ink.rgb*min(1.,skadiLight(positionW,n)),vec3(1.),sheen),ink.a*paint.z);
   return;
  }
  if((fx & 16)!=0)base*=.65;
  else if((fx & 8)!=0)base=mix(base,vec3(1.,.18,.22),.22);
  else if((fx & 2)!=0)base=mix(base,vec3(.15,.55,1.),.45);
  if((fx & 128)!=0)base=mix(base,vec3(1.,.78,.30),.35);
- // The original dora sheen sweeps for 400 ms in each 3-second cycle.
- float phase=mod(time,3000.);
- if((fx & 4)!=0&&local.y>1.18&&phase<400.){
-  vec2 p=(uv-.5)*vec2(3.6,4.8);
-  float extent=dot(vec2(1.8,2.4),vec2(.5,.866));
-  float center=mix(extent+.84,-extent-.84,phase/400.);
-  float band=1.-smoothstep(.697,.84,abs(dot(p,vec2(.5,.866))-center));
-  vec2 corner=abs(p)-vec2(1.8,2.4)*.8+.16;
-  float edge=length(max(corner,0.))+min(max(corner.x,corner.y),0.)-.16;
-  base=mix(base,vec3(1.),band*(1.-smoothstep(-.025,0.,edge))*.38);
- }
+ base=mix(base,vec3(1.),sheen);
  color=vec4(base,paint.z);
 }

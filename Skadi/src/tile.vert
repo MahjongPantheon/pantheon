@@ -11,6 +11,7 @@ uniform bool backRotation;
 out vec2 backUV;
 uniform mat4 vp;
 out vec3 local;
+out float faceUp;
 out vec3 normalW;
 out vec3 positionW;
 flat out float rear;
@@ -20,7 +21,7 @@ void main(){
  backUV=backCoordinates*crop.z+crop.xy;
  if(backRotation)backUV=vec2(1.-backUV.y,backUV.x);
  backUV.y=1.-backUV.y;
- local=point;rear=part;paint=effects;backCrop=crop;
+ local=point;faceUp=normal.y;rear=part;paint=effects;backCrop=crop;
  vec4 p=model*vec4(point,1.);
  normalW=normalize(mat3(model)*normal);
  positionW=p.xyz;

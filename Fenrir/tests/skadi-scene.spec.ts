@@ -1880,6 +1880,81 @@ test.describe('Skadi deterministic scene', () => {
     ).toBe(true);
   });
 
+  test('dora shimmer crosses the full face rim and printed value', async ({ page }, info) => {
+    await page.setViewportSize({ width: 1280, height: 768 });
+    await page.clock.install();
+    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await page.evaluate(() => window.__skadiSceneTest.previewDora([], false));
+    await page.clock.runFor(64);
+    const sample = () =>
+      page.evaluate(async () => {
+        const path = '/app/testing/sceneInspection.ts';
+        const { client, canvas } = (await import(path)).currentScene();
+        client.frame(performance.now(), Date.now());
+        const scene = JSON.parse(client.scene_inspect());
+        const gl = canvas.getContext('webgl2')!;
+        const transform = (m: number[], p: number[]) =>
+          [0, 1, 2, 3].map((row) =>
+            p.reduce((sum, value, col) => sum + m[col * 4 + row] * value, 0)
+          );
+        const points = [
+          [-2, 1.2, 0],
+          [2, 1.2, 0],
+          [0, 1.15, -1.55],
+          [0, 1.15, 1.55],
+          ...[-0.8, 0, 0.8].flatMap((x) => [-0.6, 0, 0.6].map((z) => [x, 1.212, z])),
+        ];
+        return [4, 8].map((id) => {
+          const tile = scene.tiles.find(
+            (candidate: any) =>
+              candidate.id === id && candidate.seat === 0 && candidate.zone === 'hand'
+          );
+          return points.map((point) => {
+            const clip = transform(scene.projection, transform(tile.matrix, [...point, 1]));
+            const pixel = new Uint8Array(4);
+            gl.readPixels(
+              Math.floor(((clip[0] / clip[3] + 1) / 2) * canvas.width),
+              Math.floor(((clip[1] / clip[3] + 1) / 2) * canvas.height),
+              1,
+              1,
+              gl.RGBA,
+              gl.UNSIGNED_BYTE,
+              pixel
+            );
+            return (pixel[0] + pixel[1] + pixel[2]) / 3;
+          });
+        });
+      });
+    const baseline = await sample();
+    await page.evaluate(() => window.__skadiSceneTest.previewDora([0], false));
+    const frames: number[][][] = [];
+    for (let step = 0; step < 11; step++) {
+      await page.clock.runFor(40);
+      frames.push(await sample());
+      if (step === 4)
+        await page.screenshot({ path: info.outputPath('full-face-dora-shimmer.png') });
+    }
+    // The four rim probes lie outside the inset value rectangle. The darkest
+    // inner probe checks the printed ink, which is submitted as a separate decal.
+    for (let edge = 0; edge < 4; edge++) {
+      expect(
+        Math.max(...frames.map((frame) => frame[0][edge])) - baseline[0][edge]
+      ).toBeGreaterThan(3);
+    }
+    const ink = baseline[0].slice(4);
+    const darkest = ink.indexOf(Math.min(...ink)) + 4;
+    expect(baseline[0][darkest]).toBeLessThan(180);
+    expect(
+      Math.max(...frames.map((frame) => frame[0][darkest])) - baseline[0][darkest]
+    ).toBeGreaterThan(20);
+    for (const frame of frames) {
+      expect(
+        Math.max(...frame[1].map((value, i) => Math.abs(value - baseline[1][i])))
+      ).toBeLessThanOrEqual(1);
+    }
+    await page.clock.resume();
+  });
+
   test('SKADI-034: private furiten status appears at the bottom and clears with the hand', async ({
     page,
   }) => {
