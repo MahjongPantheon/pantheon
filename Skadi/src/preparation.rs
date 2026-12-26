@@ -51,6 +51,19 @@ pub fn paint_image(
   let context = crate::assets::surface(width, height);
   let scale = settings["scale"].as_f64().unwrap_or(1.);
   let _ = context.scale(scale, scale);
+  if let Ok(paths) = serde_json::from_value::<Vec<Vec<[f64; 2]>>>(settings["clipPaths"].clone()) {
+    context.begin_path();
+    for path in paths {
+      if let Some([x, y]) = path.first() {
+        context.move_to(*x, *y);
+        for [x, y] in path.iter().skip(1) {
+          context.line_to(*x, *y);
+        }
+        context.close_path();
+      }
+    }
+    context.clip();
+  }
   if let Some(filter) = settings["filter"].as_str() {
     context.set_filter(filter);
   }

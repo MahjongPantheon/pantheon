@@ -19,12 +19,25 @@ use crate::{
   model::{self, Data},
   ui::*,
 };
-use serde_json::Value as V;
+use serde_json::{json, Value as V};
 
 pub fn column(slot: usize) -> Rect {
   [16. + slot as f64 * 316., 112., 300., 544.]
 }
-pub const ART_HEIGHT: f64 = 450.;
+pub const ART_HEIGHT: f64 = 544.;
+pub const BORDER: &str = "#c5afe3";
+
+/// Keep prepared artwork inside the two-pixel border, including its cut corners.
+pub fn portrait_clip([x, y, w, h]: Rect) -> [[f64; 2]; 6] {
+  [
+    [x + 2., y + 2.],
+    [x + w - 10., y + 2.],
+    [x + w - 2., y + 10.],
+    [x + w - 2., y + h - 2.],
+    [x + 10., y + h - 2.],
+    [x + 2., y + h - 10.],
+  ]
+}
 
 impl Ui {
   pub fn friendly(&mut self, s: &V) {
@@ -51,7 +64,10 @@ impl Ui {
     );
     for slot in 0..4 {
       let rect = column(slot);
-      self.panel(rect, "rgba(18,12,26,0.12)", LINE);
+      self.c.save();
+      self.c.set_line_width(2.);
+      self.panel(rect, "rgba(18,12,26,0.12)", BORDER);
+      self.c.restore();
       self.region(&format!("friendly-slot-{slot}"), "", "group", rect);
       let player = &room["players"][slot];
       if !player.is_object() {
@@ -64,8 +80,21 @@ impl Ui {
         continue;
       }
       if player["ready"].yes() {
-        self.label("Ready", [rect[0] + 8., 552., 284., 32.], 26., GOLD);
+        self.draw_text_weight(
+          "✓",
+          [rect[0] + 244., 532., 48., 44.],
+          40.,
+          "#62ed91",
+          "right",
+          "sans-serif",
+          "bold ",
+          Some((INSET, 2.)),
+        );
         self.tag(&format!("friendly-ready-{slot}"));
+        if let Some(control) = self.controls.borrow_mut().last_mut() {
+          control["label"] = self.tr("Ready").into();
+          control["metadata"]["ready"] = json!(true);
+        }
       }
       self.panel([rect[0] + 8., 584., 284., 64.], PANEL, LINE);
       self.region(
@@ -80,14 +109,23 @@ impl Ui {
         27.,
         TEXT,
       );
-      let (stars, label) = model::rank(player["onlineRating"]["rank"].s());
+      let (stars, _) = model::rank(player["onlineRating"]["rank"].s());
       let source = format!("ranks/rating-stars-{stars}.svg");
       self.uniform_image(
         &source,
         &format!("friendly-rank-{slot}"),
         [rect[0] + 24., 623., 110., 20.],
       );
-      self.label(label, [rect[0] + 140., 620., 136., 28.], 18., GOLD);
+      let rating = player["onlineRating"]["rating"]
+        .as_f64()
+        .unwrap_or_default();
+      self.text(
+        &format!("{} RP", self.tr(&format!("score:{rating}"))),
+        [rect[0] + 140., 620., 136., 28.],
+        20.,
+        GOLD,
+      );
+      self.tag(&format!("friendly-rating-{slot}"));
     }
     let own = room["players"]
       .list()
@@ -131,7 +169,13 @@ mod tests {
     for slot in 0..4 {
       let [x, y, w, h] = column(slot);
       assert!(x >= 16. && x + w <= 1264.);
-      assert!(y + ART_HEIGHT <= 584. && y + h < 680.);
+      assert_eq!(ART_HEIGHT, h);
+      assert!(y + ART_HEIGHT > 648. && y + h < 680.);
+      let clip = portrait_clip(column(slot));
+      assert!(clip
+        .iter()
+        .all(|[a, b]| *a > x && *a < x + w && *b > y && *b < y + h));
+      assert!(clip[1][0] < clip[2][0] && clip[4][0] > clip[5][0]);
       if slot > 0 {
         let previous = column(slot - 1);
         assert!(previous[0] + previous[2] < x);

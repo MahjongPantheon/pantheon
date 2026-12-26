@@ -336,7 +336,7 @@ export function menuPreview(screen: PreviewScreen, portrait: string) {
       onlineRating: {
         personId: slot === 0 ? personId : 1000 + slot,
         rank: 'NOVICE' as const,
-        rating: 0,
+        rating: 125 * (slot + 1),
       },
     })),
   });

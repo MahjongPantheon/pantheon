@@ -83,6 +83,9 @@ test('friendly room portraits retain the main-page face scale, fit four columns 
           .length
     )
     .toBe(4);
+  await expect
+    .poll(async () => (await interfaceControls(page)).some((c) => c.name === 'friendly-background'))
+    .toBe(true);
   const controls = await interfaceControls(page);
   for (let slot = 0; slot < 4; slot++) {
     const portrait = controls.find((c) => c.name === `friendly-portrait-${slot}`)!;
@@ -92,10 +95,25 @@ test('friendly room portraits retain the main-page face scale, fit four columns 
     expect(portrait.bounds.x + portrait.bounds.width).toBeLessThanOrEqual(
       column.bounds.x + column.bounds.width + 1
     );
-    expect(portrait.bounds.y + portrait.bounds.height).toBeLessThan(
-      column.bounds.y + column.bounds.height
+    expect(portrait.bounds.y + portrait.bounds.height).toBe(column.bounds.y + column.bounds.height);
+    const player = controls.find((c) => c.name === `friendly-player-${slot}`)!;
+    expect(player.bounds.y).toBeLessThan(portrait.bounds.y + portrait.bounds.height);
+    expect(controls.find((c) => c.name === `friendly-rating-${slot}`)?.text).toBe(
+      `${125 * (slot + 1)} RP`
     );
   }
+  expect(controls.some((c) => c.text === 'Novice')).toBe(false);
+  const ready = controls.find((c) => c.name === 'friendly-ready-1')!;
+  const player = controls.find((c) => c.name === 'friendly-player-1')!;
+  expect(ready).toMatchObject({
+    text: '✓',
+    label: 'Ready',
+    fontWeight: 'bold',
+    color: '#62ED91',
+    textAlign: 'right',
+  });
+  expect(ready.bounds.x + ready.bounds.width).toBe(player.bounds.x + player.bounds.width);
+  expect(ready.bounds.y + ready.bounds.height).toBeLessThan(player.bounds.y);
   await clickInterface(page, 'friendly-ready-button');
   await expect
     .poll(async () => (await interfaceControls(page)).some((c) => c.name === 'friendly-ready-0'))
@@ -109,10 +127,69 @@ test('friendly room portraits retain the main-page face scale, fit four columns 
       .filter((c) => c.name.startsWith('friendly-portrait-'))
       .every((c) => c.metadata?.artworkUploads === 1)
   ).toBe(true);
+  expect(
+    (await interfaceControls(page)).find((c) => c.name === 'friendly-background')?.metadata
+  ).toMatchObject({ blur: 8, artworkUploads: 1 });
   await page.screenshot({ path: info.outputPath('friendly-room-four-portraits.png') });
   await page.setViewportSize({ width: 960, height: 576 });
   await expect(canvasUi(page).getByRole('button', { name: 'Ready', exact: true })).toBeVisible();
   await page.screenshot({ path: info.outputPath('friendly-room-small.png') });
+});
+
+test('friendly portrait preparation clips cut corners and blurs inside the mask', async ({
+  page,
+}) => {
+  await page.goto(
+    new URL('/screen-preview?embedded=1&screen=friendly', process.env.SKADI_URL).href
+  );
+  await page.waitForFunction(() => !!window.__skadiUi);
+  await expect
+    .poll(async () => (await interfaceControls(page)).some((c) => c.name === 'friendly-portrait-0'))
+    .toBe(true);
+  const result = await page.evaluate(async () => {
+    const path = '/web/preparation.ts';
+    const { Preparation } = await import(path);
+    const worker = await Preparation.create();
+    if (!worker) throw new Error('Preparation worker unavailable');
+    const source = document.createElement('canvas');
+    source.width = 300;
+    source.height = 544;
+    const c = source.getContext('2d')!;
+    c.fillStyle = '#ff0000';
+    c.fillRect(0, 0, 150, 544);
+    c.fillStyle = '#0000ff';
+    c.fillRect(150, 0, 150, 544);
+    const portrait = window.__skadiUi
+      .controls()
+      .find((control) => control.name === 'friendly-portrait-0')!;
+    try {
+      const { bitmap } = await worker.request(
+        'raster',
+        source.toDataURL(),
+        JSON.stringify({
+          width: 300,
+          height: 544,
+          clipPaths: [(portrait.metadata as any).clipPoints],
+          filter: 'blur(8px)',
+        })
+      );
+      c.clearRect(0, 0, 300, 544);
+      c.drawImage(bitmap, 0, 0);
+      bitmap.close();
+      const sample = (x: number, y: number) => Array.from(c.getImageData(x, y, 1, 1).data);
+      return {
+        corners: [sample(296, 3), sample(3, 540)],
+        center: sample(150, 200),
+        inside: sample(24, 40),
+      };
+    } finally {
+      worker.dispose();
+    }
+  });
+  expect(result.corners.every((rgba) => rgba[3] === 0)).toBe(true);
+  expect(result.inside[3]).toBe(255);
+  expect(result.center[0]).toBeGreaterThan(50);
+  expect(result.center[2]).toBeGreaterThan(50);
 });
 
 test('friendly rooms remain usable in Zen without requesting portraits', async ({ page }) => {

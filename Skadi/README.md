@@ -40,7 +40,9 @@ Friendly matches are available from the main page and common lobby. Share the
 room's join link to fill its four portrait columns. Each player toggles their
 Ready flag with the bottom-right button; the game starts with shuffled winds
 when all four are ready. Room portraits use the main page's face scale and crop
-to their columns, with each player's name, rank and stars below. Zen keeps the
+to the bright card borders, including their cut corners. Frosted café backgrounds
+sit behind the portraits. Each player's name, rank stars and RP count overlap the
+portrait at the bottom, with a green ready checkmark above the right edge. Zen keeps the
 room controls and player information without loading portraits.
 Friendly matches use common-lobby rules and cost nothing to enter. Their results
 and replays appear in history with a Friendly match label, without RP, coins,

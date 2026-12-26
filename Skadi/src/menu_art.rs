@@ -57,6 +57,8 @@ pub struct MenuArt {
   mirrored: bool,
   challenge_key: String,
   friendly: Vec<(usize, String)>,
+  friendly_visible: bool,
+  friendly_background: Option<WebGlTexture>,
 }
 impl MenuArt {
   pub fn new(gl: &Gl) -> Self {
@@ -79,6 +81,8 @@ impl MenuArt {
       mirrored: false,
       challenge_key: String::new(),
       friendly: vec![],
+      friendly_visible: false,
+      friendly_background: None,
     }
   }
   fn upload_pixels(&self, pixels: &crate::assets::Pixels) -> Result<WebGlTexture, JsValue> {
@@ -245,8 +249,27 @@ impl MenuArt {
   }
   fn prepare_friendly(&mut self, a: &mut Assets, s: &V, width: u32) {
     self.friendly.clear();
-    if s["screen"] != "friendly" || s["zen"].yes() {
+    self.friendly_visible = s["screen"] == "friendly" && !s["zen"].yes();
+    if !self.friendly_visible {
       return;
+    }
+    // Prepare the four frosted windows once; Ready updates only repaint the small GUI labels.
+    if self.friendly_background.is_none() {
+      if let Some(img) = a.image("mahjong-cafe-anime.avif").cloned() {
+        let w = 1672. * 768. / 941.;
+        let clips = (0..4)
+          .map(|slot| crate::friendly::portrait_clip(crate::friendly::column(slot)))
+          .collect::<Vec<_>>();
+        let pixels = a.pixels(
+          "friendly-background",
+          &img,
+          json!({
+            "width":1280, "height":768, "rect":[(1280.-w)/2.,0.,w,768.],
+            "filter":"brightness(0.55) blur(8px)", "clipPaths":clips,
+          }),
+        );
+        self.friendly_background = pixels.and_then(|pixels| self.upload_pixels(&pixels).ok());
+      }
     }
     self.sequence += 1;
     for (slot, player) in s["friendlyRoom"]["players"]
@@ -273,6 +296,7 @@ impl MenuArt {
             "width": (300.*density).ceil() as u32,
             "height": (crate::friendly::ART_HEIGHT*density).ceil() as u32,
             "scale": density,
+            "clipPaths": [crate::friendly::portrait_clip([0.,0.,300.,crate::friendly::ART_HEIGHT])],
             "rect": [150.-scale*frame["headCenter"].n() as f64, 16.-scale*frame["headTop"].n() as f64, img.natural_width() as f64*scale, img.natural_height() as f64*scale],
           }));
           if let Some(texture) = pixels.and_then(|pixels| self.upload_pixels(&pixels).ok()) {
@@ -280,7 +304,7 @@ impl MenuArt {
             *uploads += 1;
             self.cache.insert(key.clone(), Art { texture, quad:[0.,0.,300.,crate::friendly::ART_HEIGHT as f32],
               bounds:[0.,0.,300.,crate::friendly::ART_HEIGHT as f32], source:img.src(), natural:[img.natural_width(),img.natural_height()],
-              metadata:json!({"characterId":id,"headSize":head,"faceHeight":182.4,"artworkUploads":*uploads}), uploads:*uploads, used:self.sequence });
+              metadata:json!({"characterId":id,"headSize":head,"faceHeight":182.4,"artworkUploads":*uploads,"clipPoints":crate::friendly::portrait_clip([0.,0.,300.,crate::friendly::ART_HEIGHT])}), uploads:*uploads, used:self.sequence });
           }
         }
       }
@@ -373,6 +397,16 @@ impl MenuArt {
         }
       }
     }
+    if self.friendly_visible {
+      if let Some(texture) = &self.friendly_background {
+        quads.push(Quad {
+          texture: texture.clone(),
+          rect: [0., 0., 1280., 768.],
+          layer: 0,
+          alpha: 1.,
+        });
+      }
+    }
     for (slot, key) in &self.friendly {
       if let Some(art) = self.cache.get(key) {
         let rect = crate::friendly::column(*slot);
@@ -417,6 +451,9 @@ impl MenuArt {
       }
       nodes.push(json!({"name":"portrait-loading","role":"progressbar","label":"","text":"","rect":self.spinner_rect(),"enabled":true,"alpha":if self.pending()&&now-self.requested>=1000.{1}else{0}}));
     }
+    if self.friendly_visible && self.friendly_background.is_some() {
+      nodes.push(json!({"name":"friendly-background","role":"img","label":"","text":"","rect":[0.,0.,1280.,768.],"metadata":{"blur":8,"artworkUploads":1},"enabled":true,"alpha":1.}));
+    }
     for (slot, key) in &self.friendly {
       if let Some(art) = self.cache.get(key) {
         let rect = crate::friendly::column(*slot);
@@ -434,6 +471,9 @@ impl Drop for MenuArt {
     }
     if let Some(art) = &self.background {
       self.gl.delete_texture(Some(&art.texture));
+    }
+    if let Some(texture) = &self.friendly_background {
+      self.gl.delete_texture(Some(texture));
     }
   }
 }
