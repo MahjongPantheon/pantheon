@@ -16,12 +16,13 @@
 ARG CONTAINER_ARCH=amd64
 ARG BASE_TAG=latest
 FROM rust:1.100.0-alpine3.24 AS rust-toolchain
-RUN apk add --no-cache build-base pkgconf openssl-dev openssl-libs-static && \
+ARG TARGETARCH
+RUN apk add --no-cache curl && \
     rustup component add rustfmt clippy && \
-    rustup target add wasm32-unknown-unknown && \
-    cargo install wasm-pack --version 0.15.1 --locked && \
-    cargo install wasm-bindgen-cli --version 0.2.130 --locked && \
-    rm -rf /usr/local/cargo/registry /usr/local/cargo/git
+    rustup target add wasm32-unknown-unknown
+# Keep tooling independent of application sources so both image targets reuse it.
+COPY --chmod=755 Skadi/tools/install-wasm-tools.sh /usr/local/bin/install-wasm-tools
+RUN install-wasm-tools "$TARGETARCH" && wasm-pack --version && wasm-bindgen --version
 
 FROM ghcr.io/mahjongpantheon/pantheon-container-base-v4-${CONTAINER_ARCH}:${BASE_TAG} AS runtime
 COPY --chmod=755 Skadi/entrypoint.sh /entrypoint.sh

@@ -46,6 +46,18 @@ Skadi's development image includes Rust 1.100.0, the Wasm target, wasm-pack,
 wasm-bindgen, Node and the regular Pantheon frontend tools. Production images
 contain the static game and Nginx without the Rust toolchain.
 
+The independent `rust-toolchain` Docker stage downloads the official static musl
+releases of [wasm-pack 0.15.1](https://github.com/wasm-bindgen/wasm-pack/releases/tag/v0.15.1)
+and [wasm-bindgen 0.2.130](https://github.com/wasm-bindgen/wasm-bindgen/releases/tag/0.2.130)
+for AMD64 or ARM64, verifying pinned SHA-256 checksums before installation.
+Neither CLI nor its Rust dependencies are compiled during image construction.
+Keep the bindgen version in `tools/install-wasm-tools.sh` aligned with `Cargo.lock`
+when upgrading, and update the release checksums for both architectures.
+Application source changes reuse the tooling stage; the image publishing workflow
+also saves it in a separate GitHub Actions cache per architecture, shared by the
+development and production builds. A cold build still downloads Rust components
+and tooling, while warm builds reuse those layers without a separate base image.
+
 ```sh
 ./run dev --detach
 ./run task Skadi build development
