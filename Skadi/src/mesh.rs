@@ -30,7 +30,25 @@ pub struct PreparedMesh {
 impl PreparedMesh {
   pub fn from_glb(bytes: &[u8], name: &str) -> Self {
     let classic = name == "riichiStick";
-    let mut mesh = MeshData::glb(bytes, name == "tile" || classic);
+    let mut mesh = MeshData::glb(bytes, name == "tile" || name == "tile-rounded" || classic);
+    if name == "tile-rounded" {
+      // Restore the authored rounded shell, fitting the current shared bounds.
+      // Layout, contact, picking and animation keep one set of physical dimensions.
+      let scale = [
+        crate::tile::LENGTH / 4.8,
+        crate::tile::THICKNESS / 2.4,
+        crate::tile::WIDTH / 3.6,
+      ];
+      for v in mesh.vertices.as_chunks_mut::<13>().0 {
+        for axis in 0..3 {
+          v[axis] *= scale[axis];
+        }
+        let normal = norm([v[3] / scale[0], v[4] / scale[1], v[5] / scale[2]]);
+        v[3..6].copy_from_slice(&normal);
+        v[10] = v[0] / crate::tile::LENGTH + 0.5;
+        v[11] = v[2] / crate::tile::WIDTH + 0.5;
+      }
+    }
     let transform = if classic {
       MeshData::classic_stick_transform(bytes)
     } else {
@@ -220,14 +238,15 @@ impl MeshData {
       scaling(vector("scale", [1.; 3])),
     )
   }
-  pub fn tile_face() -> Self {
-    use crate::tile::{FACE_LENGTH, FACE_WIDTH, HALF_THICKNESS};
+  pub fn tile_face(style: &str) -> Self {
+    use crate::tile::HALF_THICKNESS;
+    let [width, length] = crate::tile::face_size(style);
     // Ink stays on the flat front, immediately above the ivory surface.
     let corners = [
-      [-FACE_LENGTH / 2., HALF_THICKNESS + 0.002, -FACE_WIDTH / 2.],
-      [FACE_LENGTH / 2., HALF_THICKNESS + 0.002, -FACE_WIDTH / 2.],
-      [FACE_LENGTH / 2., HALF_THICKNESS + 0.002, FACE_WIDTH / 2.],
-      [-FACE_LENGTH / 2., HALF_THICKNESS + 0.002, FACE_WIDTH / 2.],
+      [-length / 2., HALF_THICKNESS + 0.002, -width / 2.],
+      [length / 2., HALF_THICKNESS + 0.002, -width / 2.],
+      [length / 2., HALF_THICKNESS + 0.002, width / 2.],
+      [-length / 2., HALF_THICKNESS + 0.002, width / 2.],
     ];
     let mut vertices = Vec::with_capacity(78);
     for i in [0, 2, 1, 0, 3, 2] {
@@ -266,6 +285,44 @@ impl MeshData {
 #[cfg(test)]
 mod tests {
   use super::*;
+  #[test]
+  fn restored_rounded_model_shares_sharp_layout_bounds_and_has_a_different_shell() {
+    let sharp = PreparedMesh::from_glb(
+      include_bytes!(concat!(env!("OUT_DIR"), "/tile.glb")),
+      "tile",
+    );
+    let rounded = PreparedMesh::from_glb(
+      include_bytes!(concat!(env!("OUT_DIR"), "/tile-rounded.glb")),
+      "tile-rounded",
+    );
+    assert_ne!(sharp.vertices.len(), rounded.vertices.len());
+    for (axis, expected) in [
+      crate::tile::LENGTH,
+      crate::tile::THICKNESS,
+      crate::tile::WIDTH,
+    ]
+    .into_iter()
+    .enumerate()
+    {
+      for mesh in [&sharp, &rounded] {
+        let vertices = mesh.vertices.as_chunks::<13>().0;
+        let low = vertices
+          .iter()
+          .map(|v| v[axis])
+          .fold(f32::INFINITY, f32::min);
+        let high = vertices
+          .iter()
+          .map(|v| v[axis])
+          .fold(f32::NEG_INFINITY, f32::max);
+        assert!((high - low - expected).abs() < 0.00001);
+        assert!((high + low).abs() < 0.00001);
+      }
+    }
+    for v in rounded.vertices.as_chunks::<13>().0 {
+      assert!((dot([v[3], v[4], v[5]], [v[3], v[4], v[5]]) - 1.).abs() < 0.00001);
+      assert!((0. ..=1.).contains(&v[10]) && (0. ..=1.).contains(&v[11]));
+    }
+  }
   #[test]
   fn physical_tile_preparation_keeps_dimensions_uvs_and_batch_order() {
     let data = PreparedMesh::from_glb(
@@ -311,7 +368,7 @@ mod tests {
       }
     }
     assert!(back);
-    for vertex in MeshData::tile_face().vertices.as_chunks::<13>().0 {
+    for vertex in MeshData::tile_face("sharp").vertices.as_chunks::<13>().0 {
       assert!(vertex[0].abs() < crate::tile::HALF_LENGTH - crate::tile::RADIUS);
       assert!(vertex[2].abs() < crate::tile::HALF_WIDTH - crate::tile::RADIUS);
       assert_eq!(vertex[12], 2.);

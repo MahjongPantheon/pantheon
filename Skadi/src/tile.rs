@@ -24,6 +24,10 @@ pub const FACE_LENGTH: f32 = LENGTH - 2. * (RADIUS + INK_INSET);
 pub const FACE_WIDTH: f32 = WIDTH - 2. * (RADIUS + INK_INSET);
 pub const PITCH: f32 = WIDTH + GAP;
 pub const ASPECT: f64 = LENGTH as f64 / WIDTH as f64;
+pub const MAX_DISCARD_ANGLE: f32 = 0.05;
+// Reserve the original ±0.05-radian variation inside the existing river cells.
+// The same scale applies with tilt disabled, so toggling never moves tile centers.
+pub const RIVER_SCALE: f32 = WIDTH / (WIDTH + LENGTH * MAX_DISCARD_ANGLE);
 
 pub const ATLAS_WIDTH: u32 = 1856;
 pub const ATLAS_HEIGHT: u32 = 1660;
@@ -46,6 +50,37 @@ pub fn atlas_name(style: &str) -> &'static str {
     "aligned" => "tiles/tile-values-aligned.png",
     "warlock" => "tiles/tile-values-warlock.png",
     _ => "tiles/tile-values-original.png",
+  }
+}
+pub fn model(state: &serde_json::Value) -> &'static str {
+  if state["tileModel"] == "sharp" {
+    "sharp"
+  } else {
+    "rounded"
+  }
+}
+pub fn model_name(style: &str) -> &'static str {
+  if style == "sharp" {
+    "tile"
+  } else {
+    "tile-rounded"
+  }
+}
+pub fn sloppy(state: &serde_json::Value) -> bool {
+  state["sloppyDiscard"] != false
+}
+pub fn face_size(style: &str) -> [f32; 2] {
+  if style == "sharp" {
+    [FACE_WIDTH, FACE_LENGTH]
+  } else {
+    [WIDTH * 0.8, LENGTH * 0.8]
+  }
+}
+pub fn model_radius(style: &str) -> f32 {
+  if style == "sharp" {
+    RADIUS
+  } else {
+    WIDTH * 0.1
   }
 }
 pub fn frame(kind: i32) -> [f64; 4] {
@@ -82,6 +117,15 @@ pub fn face_rect([x, y, w, h]: [f64; 4]) -> [f64; 4] {
   let fh = h * (FACE_LENGTH / LENGTH) as f64;
   [x + (w - fw) / 2., y + (h - fh) / 2., fw, fh]
 }
+pub fn model_face_rect(style: &str, [x, y, w, h]: [f64; 4]) -> [f64; 4] {
+  if style == "sharp" {
+    return face_rect([x, y, w, h]);
+  }
+  let [fw, fh] = face_size(style);
+  let fw = w * (fw / WIDTH) as f64;
+  let fh = h * (fh / LENGTH) as f64;
+  [x + (w - fw) / 2., y + (h - fh) / 2., fw, fh]
+}
 pub fn corners() -> impl Iterator<Item = [f32; 3]> {
   [-HALF_LENGTH, HALF_LENGTH].into_iter().flat_map(|x| {
     [-HALF_THICKNESS, HALF_THICKNESS]
@@ -96,6 +140,15 @@ pub fn corners() -> impl Iterator<Item = [f32; 3]> {
 #[cfg(test)]
 mod tests {
   use super::*;
+  #[test]
+  fn sloppy_river_tiles_fit_the_existing_cells_through_the_full_original_angle_range() {
+    let c = MAX_DISCARD_ANGLE.cos();
+    let s = MAX_DISCARD_ANGLE.sin();
+    assert!(RIVER_SCALE * (WIDTH * c + LENGTH * s) < WIDTH + GAP);
+    assert!(RIVER_SCALE * (LENGTH * c + WIDTH * s) < LENGTH + GAP);
+    // Both ordinary and sideways riichi tiles have these same two bounds.
+    assert!(RIVER_SCALE > 0.93);
+  }
   #[test]
   fn artwork_choices_use_their_own_atlas_and_default_to_original() {
     for (style, name) in [

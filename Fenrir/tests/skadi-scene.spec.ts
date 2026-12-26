@@ -4825,7 +4825,7 @@ test('SKADI-021: loading covers the fitted, centered canvas without page scrolli
   const held = new Promise<void>((resolve) => {
     release = resolve;
   });
-  await page.route('**/assets/models/tile.glb*', async (route) => {
+  await page.route('**/assets/models/tile-rounded.glb*', async (route) => {
     if (route.request().resourceType() === 'script') return route.continue();
     await held;
     await route.continue();

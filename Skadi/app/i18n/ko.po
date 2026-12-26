@@ -3715,3 +3715,31 @@ msgstr "기본"
 #: app/i18n.ts
 msgid "Photo layout"
 msgstr "사진 배치"
+
+#: app/i18n.ts:136
+msgid "Tile model"
+msgstr "패 모양"
+
+#: app/i18n.ts:137
+msgid "Rounded"
+msgstr "둥근 모서리"
+
+#: app/i18n.ts:138
+msgid "Sharp"
+msgstr "각진 모서리"
+
+#: app/i18n.ts:139
+msgid "Sloppy discard"
+msgstr "흐트러진 버림패"
+
+#: app/i18n.ts:140
+msgid "On"
+msgstr "켜기"
+
+#: app/i18n.ts:141
+msgid "Off"
+msgstr "끄기"
+
+#: app/i18n.ts:142
+msgid "Tile preview"
+msgstr "패 미리보기"

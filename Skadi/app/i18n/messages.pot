@@ -2785,3 +2785,31 @@ msgstr ""
 #: app/i18n.ts
 msgid "Photo layout"
 msgstr ""
+
+#: app/i18n.ts:136
+msgid "Tile model"
+msgstr ""
+
+#: app/i18n.ts:137
+msgid "Rounded"
+msgstr ""
+
+#: app/i18n.ts:138
+msgid "Sharp"
+msgstr ""
+
+#: app/i18n.ts:139
+msgid "Sloppy discard"
+msgstr ""
+
+#: app/i18n.ts:140
+msgid "On"
+msgstr ""
+
+#: app/i18n.ts:141
+msgid "Off"
+msgstr ""
+
+#: app/i18n.ts:142
+msgid "Tile preview"
+msgstr ""

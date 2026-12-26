@@ -311,6 +311,9 @@ impl Renderer {
   pub fn surface_colors(&mut self, a: &mut Assets) -> Result<V, JsValue> {
     self.world.surface_colors(&self.gl, a)
   }
+  pub fn prepare_tile_preview(&self, assets: &mut Assets, state: &V) {
+    let _ = crate::tile_preview::prepare(&self.gl, &self.world, assets, state);
+  }
   pub fn prepare_models(&mut self, assets: &Assets) -> bool {
     self.world.install_model(&self.gl, assets)
   }

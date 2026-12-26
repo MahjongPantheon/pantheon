@@ -3777,3 +3777,31 @@ msgstr "Оригинал"
 #: app/i18n.ts
 msgid "Photo layout"
 msgstr "По фотографии"
+
+#: app/i18n.ts:136
+msgid "Tile model"
+msgstr "Модель тайла"
+
+#: app/i18n.ts:137
+msgid "Rounded"
+msgstr "Скруглённая"
+
+#: app/i18n.ts:138
+msgid "Sharp"
+msgstr "Угловатая"
+
+#: app/i18n.ts:139
+msgid "Sloppy discard"
+msgstr "Небрежный сброс"
+
+#: app/i18n.ts:140
+msgid "On"
+msgstr "Вкл."
+
+#: app/i18n.ts:141
+msgid "Off"
+msgstr "Выкл."
+
+#: app/i18n.ts:142
+msgid "Tile preview"
+msgstr "Предпросмотр тайла"

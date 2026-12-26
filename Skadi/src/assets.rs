@@ -53,6 +53,9 @@ pub struct Assets {
   errors: Rc<RefCell<Vec<String>>>,
   pub atlas_key: String,
   pub value_style: String,
+  pub tile_model: String,
+  pub tile_preview: Option<HtmlCanvasElement>,
+  pub tile_preview_key: String,
   value_requested: String,
   red_atlas: Option<HtmlCanvasElement>,
 }
@@ -73,6 +76,9 @@ impl Assets {
       errors: Rc::default(),
       atlas_key: String::new(),
       value_style: "original".into(),
+      tile_model: "rounded".into(),
+      tile_preview: None,
+      tile_preview_key: String::new(),
       value_requested: "original".into(),
       red_atlas: None,
     }
@@ -459,6 +465,7 @@ impl Assets {
     }
   }
   pub fn prepare(&mut self, s: &V) {
+    self.tile_model = crate::tile::model(s).into();
     self.image("tile-perch.png");
     if !s["zen"].yes() {
       if s["currentMatchId"].is_null() {
@@ -524,7 +531,12 @@ impl Assets {
       }
       return;
     }
-    for name in ["tableBorder", "center", "tile", "riichiStick"] {
+    for name in [
+      "tableBorder",
+      "center",
+      crate::tile::model_name(&self.tile_model),
+      "riichiStick",
+    ] {
       self.prepare_model(name);
     }
     for icon in [
@@ -583,6 +595,11 @@ impl Assets {
       self.image(name);
     }
     self.prepare_red_faces();
+  }
+  pub fn prepare_tile_settings(&mut self, s: &V) {
+    self.tile_model = crate::tile::model(s).into();
+    self.prepare_model(crate::tile::model_name(&self.tile_model));
+    self.prepare_values(crate::tile::artwork(s));
   }
   pub fn value_image(&self) -> Option<&Image> {
     self

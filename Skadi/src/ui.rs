@@ -423,7 +423,7 @@ impl Ui {
       y,
       w,
       h,
-      w * (crate::tile::RADIUS / crate::tile::WIDTH) as f64,
+      w * (crate::tile::model_radius(&self.a.tile_model) / crate::tile::WIDTH) as f64,
     );
     self
       .c
@@ -431,7 +431,10 @@ impl Ui {
     self.c.fill();
     self.c.clip();
     if id >= 0 {
-      let target = crate::tile::fit(id / 4, crate::tile::face_rect([x, y, w, h]));
+      let target = crate::tile::fit(
+        id / 4,
+        crate::tile::model_face_rect(&self.a.tile_model, [x, y, w, h]),
+      );
       self.a.draw_value(&self.c, id, self.v.red, target);
     }
     self.c.restore();
@@ -534,11 +537,11 @@ impl Ui {
     let allow_zen = s["currentMatchId"].is_null();
     let allow_controls = s["replay"].is_null() && !s["watching"].yes();
     let controls_height = if allow_controls { 112. } else { 0. };
-    let height = if allow_zen { 608. } else { 504. } + controls_height;
+    let height = 720.;
     let top = (768. - height) / 2.;
-    let panel = [140., top, 1000., height];
-    let left = 172.;
-    let width = 936.;
+    let panel = [60., top, 1100., height];
+    let left = 92.;
+    let width = 648.;
     self.region(
       "game-settings-screen",
       "Game settings",
@@ -639,25 +642,23 @@ impl Ui {
     );
     self.language_choices(s, [left, top + 288. + controls_height, width, 72.], 0.5);
     self.groups.pop();
+    let right = 772.;
+    let right_width = 356.;
     self.settings_section(
       "settings-tile-artwork",
       "Tile artwork",
-      [left, top + 376. + controls_height, width, 88.],
+      [right, top + 24., right_width, 176.],
     );
-    let artworks = [
-      ("original", "Original"),
-      ("aligned", "Photo layout"),
-      ("warlock", "WarL0ckNet"),
-    ];
-    let option_width = (width - 16. * (artworks.len() - 1) as f64) / artworks.len() as f64;
-    for (index, (id, label)) in artworks.into_iter().enumerate() {
+    for (index, (id, label)) in [
+      ("original", "Warl0ckNet S"),
+      ("warlock", "Warl0ckNet"),
+      ("aligned", "FluffyStuff"),
+    ]
+    .into_iter()
+    .enumerate()
+    {
       let label = self.tr(label);
-      let rect = [
-        left + index as f64 * (option_width + 16.),
-        top + 416. + controls_height,
-        option_width,
-        48.,
-      ];
+      let rect = [right, top + 64. + index as f64 * 48., right_width, 40.];
       self.radio_option(
         &format!("tileArtwork:{id}"),
         &label,
@@ -668,23 +669,79 @@ impl Ui {
       );
     }
     self.groups.pop();
+    self.settings_section(
+      "settings-tile-model",
+      "Tile model",
+      [right, top + 224., right_width, 88.],
+    );
+    for (index, (id, label)) in [("rounded", "Rounded"), ("sharp", "Sharp")]
+      .into_iter()
+      .enumerate()
+    {
+      let label = self.tr(label);
+      let rect = [right + index as f64 * 186., top + 264., 170., 48.];
+      self.radio_option(
+        &format!("tileModel:{id}"),
+        &label,
+        rect,
+        crate::tile::model(s) == id,
+        true,
+        |ui, _| ui.text(&label, rect, 22., TEXT),
+      );
+    }
+    self.groups.pop();
+    self.settings_section(
+      "settings-sloppy-discard",
+      "Sloppy discard",
+      [right, top + 336., right_width, 88.],
+    );
+    for (index, (id, label, enabled)) in [("on", "On", true), ("off", "Off", false)]
+      .into_iter()
+      .enumerate()
+    {
+      let label = self.tr(label);
+      let rect = [right + index as f64 * 186., top + 376., 170., 48.];
+      self.radio_option(
+        &format!("sloppyDiscard:{id}"),
+        &label,
+        rect,
+        crate::tile::sloppy(s) == enabled,
+        true,
+        |ui, _| ui.text(&label, rect, 22., TEXT),
+      );
+    }
+    self.groups.pop();
+    let preview_rect = [right, top + 448., right_width, 248.];
+    self.region("tile-settings-preview", "Tile preview", "img", preview_rect);
+    if let Some(control) = self.controls.borrow_mut().last_mut() {
+      control["metadata"] = serde_json::json!({"key":self.a.tile_preview_key,"tileId":72,"tileCount":1,"renderer":"table"});
+    }
+    if let Some(preview) = &self.a.tile_preview {
+      let _ = self.c.draw_image_with_html_canvas_element_and_dw_and_dh(
+        preview,
+        preview_rect[0],
+        preview_rect[1],
+        preview_rect[2],
+        preview_rect[3],
+      );
+    }
     if allow_zen {
       self.settings_section(
         "settings-other",
         "Other",
-        [left, top + 488. + controls_height, width, 88.],
+        [left, top + 384. + controls_height, width, 88.],
       );
       self.btn(
         "zen",
         &self.tr("Zen mode"),
-        [left, top + 528. + controls_height, 320., 48.],
+        [left, top + 424. + controls_height, 240., 48.],
         s["zen"].yes(),
       );
       if let Some(option) = seasonal.into_iter().find(|option| option.available) {
         self.checkbox_button(
           option.kind.command(),
           &self.tr(option.kind.label()),
-          [left + 476., top + 528. + controls_height, width - 476., 48.],
+          [left + 264., top + 424. + controls_height, width - 264., 48.],
           option.enabled,
         );
       }

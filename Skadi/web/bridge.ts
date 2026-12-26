@@ -34,6 +34,14 @@ import {
   isTileArtwork,
   onTileArtwork,
 } from '../app/gui/settings/tileArtwork';
+import {
+  tileModel,
+  isTileModel,
+  setTileModel,
+  sloppyDiscard,
+  setSloppyDiscard,
+  onTileAppearance,
+} from '../app/gui/settings/tileAppearance';
 import { selectedBackgrounds, onShopSelection } from '../app/gui/settings/shopSelection';
 import { activeClock, clockOffset } from '../app/gui/overlay/components/presentationTimer';
 import { playerCharacter } from '../app/gui/overlay/characters/playerCharacter';
@@ -325,6 +333,7 @@ export class Bridge {
       onCosmetics(this.refresh),
       onTableSurface(this.refresh),
       onTileArtwork(this.refresh),
+      onTileAppearance(this.refresh),
       onShopSelection(this.refresh),
       onApplicationInstallationChange(() =>
         this.showFeedback({ installation: applicationInstallation() })
@@ -338,6 +347,8 @@ export class Bridge {
       const preferences = JSON.stringify({
         surface: tableSurface(),
         tileArtwork: tileArtwork(),
+        tileModel: tileModel(),
+        sloppyDiscard: sloppyDiscard(),
         back: cosmetics().tileBack,
         backgrounds: selectedBackgrounds(),
         input: inputSettings(),
@@ -404,6 +415,8 @@ export class Bridge {
       installation: applicationInstallation(),
       surface: tableSurface(),
       tileArtwork: tileArtwork(),
+      tileModel: tileModel(),
+      sloppyDiscard: sloppyDiscard(),
       back: cosmetics().tileBack,
       backgrounds: selectedBackgrounds(),
       externalLoading: this.loadingReplay,
@@ -438,6 +451,8 @@ export class Bridge {
           installation: applicationInstallation(),
           surface: tableSurface(),
           tileArtwork: tileArtwork(),
+          tileModel: tileModel(),
+          sloppyDiscard: sloppyDiscard(),
           back: cosmetics().tileBack,
           loadingStatus: /^\/replay(\/|$)/.test(location.pathname)
             ? i18n._t('Loading replay…')
@@ -650,6 +665,14 @@ export class Bridge {
     }
     if (cmd === 'tileArtwork' && isTileArtwork(arg)) {
       setTileArtwork(arg);
+      return;
+    }
+    if (cmd === 'tileModel' && isTileModel(arg)) {
+      setTileModel(arg);
+      return;
+    }
+    if (cmd === 'sloppyDiscard' && ['on', 'off'].includes(arg)) {
+      setSloppyDiscard(arg === 'on');
       return;
     }
     if (cmd === 'input' && (arg === 'rightClick' || arg === 'doubleClick')) {

@@ -32,7 +32,7 @@ for (const [season, date, viewport] of [
     const ui = canvasUi(page);
     await ui.getByRole('button', { name: 'Settings', exact: true }).click();
     await expect(ui.getByRole('text', { name: 'Game settings', exact: true })).toHaveCount(0);
-    const sections = ['Sounds & music', 'Skip & tsumogiri', 'Language', 'Tile artwork', 'Other'];
+    const sections = ['Sounds & music', 'Skip & tsumogiri', 'Language', 'Other'];
     let bottom = 0;
     for (const name of sections) {
       const group = ui.getByRole('group', { name, exact: true });
@@ -45,8 +45,8 @@ for (const [season, date, viewport] of [
     await expect(artwork.getByRole('radio')).toHaveCount(3);
     const choices = await artwork.getByRole('radio').all();
     for (const choice of choices) expect(choice.visible && choice.inViewport).toBe(true);
-    await artwork.getByRole('radio', { name: 'WarL0ckNet', exact: true }).click();
-    await expect(artwork.getByRole('radio', { name: 'WarL0ckNet', exact: true })).toHaveAttribute(
+    await artwork.getByRole('radio', { name: 'Warl0ckNet', exact: true }).click();
+    await expect(artwork.getByRole('radio', { name: 'Warl0ckNet', exact: true })).toHaveAttribute(
       'aria-checked',
       'true'
     );
@@ -135,7 +135,7 @@ for (const screen of ['watch-table', 'replay-table']) {
     await expect(language.getByRole('radio')).toHaveCount(8);
     const above = await audio.boundingBox();
     const below = await language.boundingBox();
-    const scale = above.width / 936;
+    const scale = above.width / 648;
     expect(Math.abs(below.y - above.y - above.height - 24 * scale)).toBeLessThanOrEqual(1);
     await page.screenshot({ path: info.outputPath('settings.png') });
     await ui.getByRole('button', { name: 'Close settings', exact: true }).click();

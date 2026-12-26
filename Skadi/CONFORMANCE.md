@@ -113,9 +113,9 @@ rounding and uniformly fitted artwork. Geometry checks cover table contact,
 three-row river clearance and the remaining pair beside four open kans from every
 supplier direction and player seat.
 
-Tile values share one padded atlas. The default Original style preserves the
-source image pixels and full canvases; Photo layout is rendered from the edited
-FluffyStuff vector atlas with its guide and background layers excluded. WarL0ckNet
+Tile values share one padded atlas. The default Warl0ckNet S style preserves the
+source image pixels and full canvases; FluffyStuff is rendered from the edited
+FluffyStuff vector atlas with its guide and background layers excluded. Warl0ckNet
 is a third choice rendered from its separately edited vector atlas. Settings
 persist the selection across play, spectating, replay and Zen mode. Switching
 retains the prepared atlas until the replacement is ready. Canvas tiles and the
@@ -123,6 +123,14 @@ instanced 3D face shader use the same cell geometry. Red fives occupy three unus
 cells in the prepared atlas, shared by both painters. Tinting happens before GPU
 mipmapping so white details remain visible on small tiles. Texture size and tile
 draw counts stay unchanged.
+
+Tile models share the current physical bounds. Rounded restores the authored
+shell from before the physical-tile refinement, scaling positions and inverse
+normals into those bounds; Sharp retains the newer generated shell. Their flat
+face extents also drive the shader, canvas miniatures and prepared Settings preview.
+Sloppy discard defaults to On; Off removes only river jitter, preserving riichi
+orientation, melds and every tile center. All three appearance preferences persist
+in play, spectating, replay and Zen mode.
 
 Gameplay closes the sticker picker after sending. The development sticker gallery
 explicitly reopens the same real picker so repeated demonstrations remain possible.

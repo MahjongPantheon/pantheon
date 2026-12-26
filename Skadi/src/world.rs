@@ -120,6 +120,7 @@ pub struct World {
   _tile_buffer: WebGlBuffer,
   tile_count: i32,
   tile_base_count: i32,
+  pub tile_style: String,
   instances: WebGlBuffer,
   atlas: WebGlTexture,
   back: WebGlTexture,
@@ -217,6 +218,7 @@ impl World {
       _tile_buffer: tile_buffer,
       tile_count: (tile.vertices.len() / 13) as i32,
       tile_base_count: 0,
+      tile_style: String::new(),
       instances,
       atlas: texture(g)?,
       back: texture(g)?,
@@ -249,14 +251,18 @@ impl World {
     for (name, target) in [
       ("tableBorder", 0),
       ("center", 1),
-      ("tile", 2),
+      (crate::tile::model_name(&a.tile_model), 2),
       ("riichiStick", 3),
       ("cosmetic-wand", 4),
       ("cosmetic-fish", 5),
       ("cosmetic-feather", 6),
       ("cosmetic-drumstick", 7),
     ] {
-      if self.installed.contains(name) {
+      if if target == 2 {
+        self.tile_style == a.tile_model
+      } else {
+        self.installed.contains(name)
+      } {
         continue;
       }
       let Some(prepared) = a.model(name) else {
@@ -280,7 +286,10 @@ impl World {
           self.center.update(g, data);
         }
         2 => {
-          data.vertices.extend(MeshData::tile_face().vertices);
+          self.tile_style.clone_from(&a.tile_model);
+          data
+            .vertices
+            .extend(MeshData::tile_face(&self.tile_style).vertices);
           g.bind_buffer(Gl::ARRAY_BUFFER, Some(&self._tile_buffer));
           unsafe {
             g.buffer_data_with_array_buffer_view(
@@ -307,14 +316,97 @@ impl World {
   }
   pub fn models_ready(&self, s: &V) -> bool {
     s["currentMatchId"].is_null()
-      || (["tableBorder", "center", "tile", "riichiStick"]
-        .into_iter()
-        .all(|id| self.installed.contains(id))
+      || (self.tile_count > 0
+        && ["tableBorder", "center", "riichiStick"]
+          .into_iter()
+          .all(|id| self.installed.contains(id))
         && (s["zen"].yes()
           || s["players"].list().iter().all(|p| {
             let id = s["cosmetics"][p["id"].to_string()]["riichiStick"].s();
             matches!(id, "" | "classic") || self.installed.contains(&format!("cosmetic-{id}"))
           })))
+  }
+  pub fn draw_tile_preview(&self, g: &Gl, a: &mut Assets, s: &V, back: &WebGlTexture) {
+    if a.atlas_key != a.value_style {
+      if let Some(image) = a.prepared_values() {
+        Self::canvas(g, &self.atlas, image);
+        g.generate_mipmap(Gl::TEXTURE_2D);
+        g.tex_parameteri(
+          Gl::TEXTURE_2D,
+          Gl::TEXTURE_MIN_FILTER,
+          Gl::LINEAR_MIPMAP_LINEAR as i32,
+        );
+        a.atlas_key.clone_from(&a.value_style);
+      }
+    }
+    let mut instance =
+      rotation([0., -0.18 + crate::scene::discard_angle(s, 0.) as f32, 0.]).to_vec();
+    instance.extend([18., 0., 1., 0., 0., 0., 1., 1.]);
+    g.bind_vertex_array(Some(&self.tile_vao));
+    g.bind_buffer(Gl::ARRAY_BUFFER, Some(&self.instances));
+    unsafe {
+      g.buffer_sub_data_with_i32_and_array_buffer_view(
+        Gl::ARRAY_BUFFER,
+        0,
+        &js_sys::Float32Array::view(&instance),
+      );
+    }
+    g.use_program(Some(&self.tiles));
+    g.active_texture(Gl::TEXTURE0);
+    g.bind_texture(Gl::TEXTURE_2D, Some(&self.atlas));
+    g.uniform1i(self.tiles.location(g, "atlas").as_ref(), 0);
+    g.active_texture(Gl::TEXTURE1);
+    g.bind_texture(Gl::TEXTURE_2D, Some(back));
+    g.uniform1i(self.tiles.location(g, "tileBack").as_ref(), 1);
+    g.uniform1i(self.tiles.location(g, "backRotation").as_ref(), 0);
+    let view = norm([0.5225, 0.779, -0.099]);
+    let sx = 0.32 / (712. / 496.);
+    let sy = 0.32;
+    let projection = [
+      0.18 * sx,
+      -0.82 * sy,
+      -view[0] * 0.1,
+      0.,
+      0.,
+      0.55 * sy,
+      -view[1] * 0.1,
+      0.,
+      0.95 * sx,
+      0.,
+      -view[2] * 0.1,
+      0.,
+      0.,
+      0.,
+      0.,
+      1.,
+    ];
+    g.uniform_matrix4fv_with_f32_array(self.tiles.location(g, "vp").as_ref(), false, &projection);
+    g.uniform3fv_with_f32_array(self.tiles.location(g, "eye").as_ref(), &scale(view, 12.));
+    g.uniform3fv_with_f32_array(
+      self.tiles.location(g, "cameraLight").as_ref(),
+      &[10., 20., -10.],
+    );
+    g.uniform2f(
+      self.tiles.location(g, "tileSize").as_ref(),
+      crate::tile::WIDTH,
+      crate::tile::LENGTH,
+    );
+    let [width, length] = crate::tile::face_size(&self.tile_style);
+    g.uniform2f(self.tiles.location(g, "faceSize").as_ref(), width, length);
+    g.uniform1f(self.tiles.location(g, "time").as_ref(), 400.);
+    g.enable(Gl::CULL_FACE);
+    g.front_face(Gl::CW);
+    g.disable(Gl::BLEND);
+    g.draw_arrays_instanced(Gl::TRIANGLES, 0, self.tile_base_count, 1);
+    g.draw_arrays_instanced(
+      Gl::TRIANGLES,
+      self.tile_base_count,
+      self.tile_count - self.tile_base_count - 6,
+      1,
+    );
+    g.enable(Gl::BLEND);
+    g.depth_mask(false);
+    g.draw_arrays_instanced(Gl::TRIANGLES, self.tile_count - 6, 6, 1);
   }
   fn mask(g: &Gl, size: i32, pixels: &[u8]) -> Result<WebGlTexture, JsValue> {
     let tex = texture(g)?;
@@ -830,8 +922,8 @@ impl World {
     );
     g.uniform2f(
       self.tiles.location(g, "faceSize").as_ref(),
-      crate::tile::FACE_WIDTH,
-      crate::tile::FACE_LENGTH,
+      crate::tile::face_size(&self.tile_style)[0],
+      crate::tile::face_size(&self.tile_style)[1],
     );
     g.uniform3fv_with_f32_array(
       self.tiles.location(g, "cameraLight").as_ref(),

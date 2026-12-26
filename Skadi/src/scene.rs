@@ -81,10 +81,26 @@ pub fn relative_pose(p: &Piece, replay: bool) -> Mat4 {
     Zone::River => mul(
       translation(
         [
-          [11., crate::tile::HALF_THICKNESS, -10.7],
-          [10.7, crate::tile::HALF_THICKNESS, 11.],
-          [-11., crate::tile::HALF_THICKNESS, 10.7],
-          [-10.7, crate::tile::HALF_THICKNESS, -11.],
+          [
+            11.,
+            crate::tile::HALF_THICKNESS * crate::tile::RIVER_SCALE,
+            -10.7,
+          ],
+          [
+            10.7,
+            crate::tile::HALF_THICKNESS * crate::tile::RIVER_SCALE,
+            11.,
+          ],
+          [
+            -11.,
+            crate::tile::HALF_THICKNESS * crate::tile::RIVER_SCALE,
+            10.7,
+          ],
+          [
+            -10.7,
+            crate::tile::HALF_THICKNESS * crate::tile::RIVER_SCALE,
+            -11.,
+          ],
         ][p.side],
       ),
       rotation([0., -(p.side as f32) * Q, 0.]),
@@ -135,8 +151,8 @@ fn reveal_matrix(side: usize, index: usize, drawn: bool, elapsed: f64) -> Mat4 {
   )
 }
 
-/// Stable cosmetic variation stays within the physical tile seams.
-fn jitter(factor: f64) -> f64 {
+/// Stable original cosmetic rotation, retained for each river's lifetime.
+fn original_jitter(factor: f64) -> f64 {
   let mut crc = u32::MAX;
   for byte in factor.to_string().bytes() {
     crc ^= byte as u32;
@@ -144,7 +160,18 @@ fn jitter(factor: f64) -> f64 {
       crc = (crc >> 1) ^ (0xedb88320 & 0u32.wrapping_sub(crc & 1));
     }
   }
-  (-0.05 + 0.01 * ((!crc) % 10) as f64) * (crate::tile::GAP / crate::tile::LENGTH) as f64 * 16.
+  -0.05 + 0.01 * ((!crc) % 10) as f64
+}
+// Melds keep their existing subtle variation and layout.
+fn jitter(factor: f64) -> f64 {
+  original_jitter(factor) * (crate::tile::GAP / crate::tile::LENGTH) as f64 * 16.
+}
+pub(crate) fn discard_angle(s: &V, factor: f64) -> f64 {
+  if crate::tile::sloppy(s) {
+    original_jitter(factor)
+  } else {
+    0.
+  }
 }
 #[cfg(target_arch = "wasm32")]
 fn cosmetic_random() -> f64 {
@@ -258,10 +285,26 @@ pub fn pieces(s: &V, revealing: bool, discard_factors: &[f64; 4]) -> Vec<Piece> 
       });
     }
     let dis_pos = [
-      [11., crate::tile::HALF_THICKNESS, -10.7],
-      [10.7, crate::tile::HALF_THICKNESS, 11.],
-      [-11., crate::tile::HALF_THICKNESS, 10.7],
-      [-10.7, crate::tile::HALF_THICKNESS, -11.],
+      [
+        11.,
+        crate::tile::HALF_THICKNESS * crate::tile::RIVER_SCALE,
+        -10.7,
+      ],
+      [
+        10.7,
+        crate::tile::HALF_THICKNESS * crate::tile::RIVER_SCALE,
+        11.,
+      ],
+      [
+        -11.,
+        crate::tile::HALF_THICKNESS * crate::tile::RIVER_SCALE,
+        10.7,
+      ],
+      [
+        -10.7,
+        crate::tile::HALF_THICKNESS * crate::tile::RIVER_SCALE,
+        -11.,
+      ],
     ];
     let dis = mul(
       translation(dis_pos[side]),
@@ -300,10 +343,10 @@ pub fn pieces(s: &V, revealing: bool, discard_factors: &[f64; 4]) -> Vec<Piece> 
               std::f64::consts::FRAC_PI_2
             } else {
               0.
-            } + jitter(i as f64 * discard_factors[side])) as f32,
+            } + discard_angle(s, i as f64 * discard_factors[side])) as f32,
             0.,
           ],
-          [1.; 3],
+          [crate::tile::RIVER_SCALE; 3],
         ),
       );
       out.push(Piece {
@@ -1886,6 +1929,7 @@ mod tests {
     // Stable CRC variation is scaled down to fit the physical seams.
     let expected = [0.04, 0.04, -0.02, 0.03, 0.02, -0.02, -0.04, -0.01];
     for (index, angle) in expected.into_iter().enumerate() {
+      assert!((discard_angle(&json!({}), index as f64 * 0.5) - angle).abs() < 1e-12);
       assert!(
         (jitter(index as f64 * 0.5)
           - angle * (crate::tile::GAP / crate::tile::LENGTH) as f64 * 16.)
@@ -1913,7 +1957,24 @@ mod tests {
     );
     let root = pieces(&state, false, &[0.5; 4]).remove(0);
     let local = relative_pose(&root, false);
-    assert!((local[8].atan2(local[0]) as f64 - jitter(0.)).abs() < 1e-6);
+    assert!((local[8].atan2(local[0]) as f64 - discard_angle(&state, 0.)).abs() < 1e-6);
+  }
+  #[test]
+  fn tidy_discards_remove_only_cosmetic_tilt_and_keep_riichi_and_all_seat_positions() {
+    let mut state = json!({"currentRound":{"tableState":{"players":[101,102,103,104]},"handsLengths":[0,0,0,0],
+      "discards":[[0,4,8],[12,16,20],[24,28,32],[36,40,44]],"riichiOnTile":[1,1,1,1]}});
+    let sloppy = pieces(&state, false, &[0.5; 4]);
+    state["sloppyDiscard"] = false.into();
+    let tidy = pieces(&state, false, &[0.5; 4]);
+    assert_eq!(sloppy.len(), tidy.len());
+    for (before, after) in sloppy.iter().zip(&tidy) {
+      assert_eq!(&before.matrix[12..15], &after.matrix[12..15]);
+      let local = relative_pose(after, false);
+      let angle = local[8].atan2(local[0]);
+      let expected = if after.index == 1 { Q } else { 0. };
+      assert!((angle - expected).abs() < 0.00001);
+      assert_ne!(before.matrix, after.matrix);
+    }
   }
   #[test]
   fn riichi_rivers_and_melds_have_clearance_at_every_seat() {
@@ -1972,7 +2033,11 @@ mod tests {
     assert_eq!(p.len(), 3);
     let rect = bounds(p[0].matrix);
     assert!(rect[0] > 100. && rect[2] > 50.);
-    assert_eq!(p[2].matrix[13], crate::tile::HALF_THICKNESS);
+    let bottom = crate::tile::corners()
+      .map(|corner| transform(p[2].matrix, corner)[1])
+      .fold(f32::INFINITY, f32::min);
+    assert!(bottom.abs() < 0.00001);
+    assert!(p[2].matrix[13] > 0.);
     assert!((p[0].matrix[13] - p[2].matrix[13]).abs() > 5.);
   }
 }

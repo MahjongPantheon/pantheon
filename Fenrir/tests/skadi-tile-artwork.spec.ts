@@ -52,8 +52,8 @@ test('tile values use one atlas with all 34 original cells', async ({ page, requ
 });
 
 for (const [style, label] of [
-  ['aligned', 'Photo layout'],
-  ['warlock', 'WarL0ckNet'],
+  ['aligned', 'FluffyStuff'],
+  ['warlock', 'Warl0ckNet'],
 ]) {
   test(`${label} switches in settings without moving tiles, keeps the old atlas while loading and persists`, async ({
     page,
@@ -73,7 +73,7 @@ for (const [style, label] of [
     await ui.getByRole('button', { name: 'Settings', exact: true }).click();
     const artwork = ui.getByRole('group', { name: 'Tile artwork', exact: true });
     await canvasExpect(
-      artwork.getByRole('radio', { name: 'Original', exact: true })
+      artwork.getByRole('radio', { name: 'Warl0ckNet S', exact: true })
     ).toHaveAttribute('aria-checked', 'true');
     let release!: () => void,
       requested = false;
@@ -110,14 +110,14 @@ for (const [style, label] of [
     await page.evaluate(() => (window as any).__skadiSceneTest.whenIdle());
     await expect.poll(async () => (await inspect()).tileArtwork).toBe(style);
     await ui.getByRole('button', { name: 'Settings', exact: true }).click();
-    await artwork.getByRole('radio', { name: 'Original', exact: true }).click();
+    await artwork.getByRole('radio', { name: 'Warl0ckNet S', exact: true }).click();
     await expect.poll(async () => (await inspect()).tileArtwork).toBe('original');
   });
 }
 
 for (const [style, label] of [
-  ['aligned', 'Photo layout'],
-  ['warlock', 'WarL0ckNet'],
+  ['aligned', 'FluffyStuff'],
+  ['warlock', 'Warl0ckNet'],
 ]) {
   for (const screen of ['home', 'watch-table', 'replay-table']) {
     test(`${style} in ${screen} retains the artwork choice in Zen mode`, async ({ page }) => {
@@ -148,7 +148,7 @@ for (const [style, label] of [
             )
           )
           .toBe(style);
-      await group.getByRole('radio', { name: 'Original', exact: true }).click();
+      await group.getByRole('radio', { name: 'Warl0ckNet S', exact: true }).click();
       await expect
         .poll(() => page.evaluate(() => localStorage.getItem('skadi.tileArtwork')))
         .toBe('original');
@@ -156,7 +156,7 @@ for (const [style, label] of [
       await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
       await ui.getByRole('button', { name: 'Settings', exact: true }).click();
       await canvasExpect(
-        group.getByRole('radio', { name: 'Original', exact: true })
+        group.getByRole('radio', { name: 'Warl0ckNet S', exact: true })
       ).toHaveAttribute('aria-checked', 'true');
     });
   }

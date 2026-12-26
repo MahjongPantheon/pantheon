@@ -133,6 +133,13 @@ export const i18n = new I18nService(storage);
 
 /** Native labels must use the same plural-aware catalogue lookup as DOM views. */
 export function nativeText(text: string, args: string[] = []) {
+  if (text === 'Tile model') return i18n._t('Tile model');
+  if (text === 'Rounded') return i18n._t('Rounded');
+  if (text === 'Sharp') return i18n._t('Sharp');
+  if (text === 'Sloppy discard') return i18n._t('Sloppy discard');
+  if (text === 'On') return i18n._t('On');
+  if (text === 'Off') return i18n._t('Off');
+  if (text === 'Tile preview') return i18n._t('Tile preview');
   if (text === 'Tile artwork') return i18n._t('Tile artwork');
   if (text === 'Original') return i18n._t('Original');
   if (text === 'Photo layout') return i18n._t('Photo layout');

@@ -373,7 +373,10 @@ impl Ui {
           }
           let content = crate::tile::fit(
             id as i32 / 4,
-            crate::tile::face_rect(self.measure_rect([x, y, 40., 40. * crate::tile::ASPECT])),
+            crate::tile::model_face_rect(
+              &self.a.tile_model,
+              self.measure_rect([x, y, 40., 40. * crate::tile::ASPECT]),
+            ),
           );
           self.region(
             &format!("hud-dora-{i}"),
@@ -1663,15 +1666,23 @@ impl Ui {
     self.c.rect(-bw / 2., -bh / 2., bw, bh);
     self.c.clip();
     self.c.begin_path();
-    let _ = self.c.round_rect_with_f64(-bw / 2., -bh / 2., bw, bh, 3.);
+    let _ = self.c.round_rect_with_f64(
+      -bw / 2.,
+      -bh / 2.,
+      bw,
+      bh,
+      bw * (crate::tile::model_radius(&self.a.tile_model) / crate::tile::WIDTH) as f64,
+    );
     self
       .c
       .set_fill_style_str(if id.is_some() { "#eee9e0" } else { "#c39559" });
     self.c.fill();
     self.c.clip();
     if let Some(id) = id {
-      let [fx, fy, fw, fh] =
-        crate::tile::fit(id / 4, crate::tile::face_rect([-bw / 2., -bh / 2., bw, bh]));
+      let [fx, fy, fw, fh] = crate::tile::fit(
+        id / 4,
+        crate::tile::model_face_rect(&self.a.tile_model, [-bw / 2., -bh / 2., bw, bh]),
+      );
       if self.a.draw_value(&self.c, id, self.v.red, [fx, fy, fw, fh]) {
         let source = self
           .a

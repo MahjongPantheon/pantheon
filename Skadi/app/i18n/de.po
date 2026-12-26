@@ -3808,3 +3808,31 @@ msgstr "Original"
 #: app/i18n.ts
 msgid "Photo layout"
 msgstr "Nach Fotovorlage"
+
+#: app/i18n.ts:136
+msgid "Tile model"
+msgstr "Steinmodell"
+
+#: app/i18n.ts:137
+msgid "Rounded"
+msgstr "Abgerundet"
+
+#: app/i18n.ts:138
+msgid "Sharp"
+msgstr "Kantig"
+
+#: app/i18n.ts:139
+msgid "Sloppy discard"
+msgstr "Unordentliche Ablage"
+
+#: app/i18n.ts:140
+msgid "On"
+msgstr "An"
+
+#: app/i18n.ts:141
+msgid "Off"
+msgstr "Aus"
+
+#: app/i18n.ts:142
+msgid "Tile preview"
+msgstr "Steinvorschau"

@@ -27,7 +27,7 @@ The game export clips each artwork cell to its blue border, keeping the surround
 padding transparent even when an edited mark extends past that border.
 
 Save edits directly to the SVG. For the FluffyStuff source, regenerate the aligned
-**Photo layout** game PNG after saving:
+**FluffyStuff** game PNG after saving (the former Photo layout option):
 
 ```sh
 ./run exec Skadi node web/aligned-tiles.mjs --write
@@ -40,8 +40,8 @@ For the WarL0ckNet source, regenerate its separate game PNG:
 ./run exec Skadi node web/export-vector-tiles.mjs assets/tiles/tile-values-warlock.png artwork/tile-values-warlock.svg
 ```
 
-This updates only `assets/tiles/tile-values-warlock.png`. Original and Photo layout
-remain available in Settings alongside WarL0ckNet. Neither exporter rewrites the
+This updates only `assets/tiles/tile-values-warlock.png`. Warl0ckNet S (Original)
+and FluffyStuff remain available in Settings alongside Warl0ckNet. Neither exporter rewrites the
 editable SVGs, and the guide-preview generator also leaves them untouched.
 
 Export an ink-only transparent PNG with both helper layers automatically hidden:

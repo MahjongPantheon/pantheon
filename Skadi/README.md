@@ -55,7 +55,9 @@ Redis namespace; its fast engine fixture also verifies history and reward isolat
 
 ## Physical tiles
 
-Tiles use 26 × 19 × 15 mm proportions with 1.25 mm rounded edges and corners.
+Tiles use 26 × 19 × 15 mm proportions. **Rounded** restores the original authored
+shell, fitted to these shared bounds; **Sharp** keeps the newer model with its
+1.25 mm edge bevel. Both share all hand, river, meld, contact and picking dimensions.
 The specification in `assets/models/tile-dimensions.json` also generates the Rust
 dimensions used by hands, rivers, riichi tiles, melds, opening hinges, picking,
 contact shadows and sorting clearance. Meld rows reserve room for the remaining
@@ -68,14 +70,23 @@ ink batches. Face artwork preserves the original 200 × 300 source canvas for
 every value, fitted without stretching. The same fitting is used by waits,
 dora and result tiles.
 
-**Settings → Tile artwork** offers **Original** (the default), **Photo layout**
-and **WarL0ckNet**.
+**Settings → Tile artwork** offers **Warl0ckNet S** (the original default),
+**Warl0ckNet** (the edited WarL0ckNet atlas) and **FluffyStuff** (the edited
+FluffyStuff atlas). Existing saved artwork choices retain their stable IDs.
+**Tile model** offers **Rounded** (the original shell, restored as the default)
+and **Sharp**. **Sloppy discard** defaults to **On**; Off removes cosmetic river
+tilt while preserving sideways riichi tiles and all tile positions.
+On uses the original visible rotation range of up to about three degrees.
+River tiles reserve that clearance inside the same cells in both modes.
+The prepared preview on the right shows a single 1-sou tile using the selected
+mesh, artwork and discard tilt. It reuses the table shader and is regenerated
+only when its selected options change.
 The selection is saved on this browser and applies to play, spectating, replays,
 waits, dora, result hands and replay walls, including Zen mode. Switching keeps
 using the prepared artwork until the selected atlas finishes loading.
 
 Each style uses one 1856 × 1660 atlas with 34 padded cells. The original atlas
-preserves every source RGBA pixel. The aligned Photo layout is exported from the
+preserves every source RGBA pixel. The FluffyStuff style is exported from the
 hand-edited [FluffyStuff vector atlas](artwork/tile-values-fluffystuff.svg), with its
 guides and preview background hidden. Regenerate the game PNG after saving SVG
 edits with `./run exec Skadi node web/aligned-tiles.mjs --write`.
@@ -211,10 +222,11 @@ popup for purchases, gifts, refills or challenges.
 
 Settings uses the shared dimmed overlay with a centered panel and its close button
 at the top right of the screen. Options are grouped into Sounds & music,
-Skip & tsumogiri, Language and Other. Language flags are half size; Zen and the
+Skip & tsumogiri, Language and Other on the left, with tile appearance and its
+prepared preview on the right. Language flags are half size; Zen and the
 available seasonal effect appear under Other. That section is omitted during games.
 Watching and replay Settings omit Skip & tsumogiri. The panel starts with its
-first option group and shrinks to fit the visible sections.
+first option group and keeps the appearance preview visible in every mode.
 
 On phones and tablets, tap a hand tile to select and lift it, then tap the same
 physical tile again to discard it. Tapping another tile moves the selection.

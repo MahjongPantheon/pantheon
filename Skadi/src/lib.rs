@@ -60,6 +60,7 @@ mod snow_render;
 mod sticker_art;
 mod table;
 mod tile;
+mod tile_preview;
 mod ui;
 mod wait_ui;
 mod waits;
@@ -293,6 +294,7 @@ impl Client {
   pub fn update(&mut self, raw: &str, now: f64) -> Result<(), JsValue> {
     let s: V = serde_json::from_str(raw).map_err(|e| JsValue::from_str(&e.to_string()))?;
     if let Some(preferences) = s["preferences"].as_object() {
+      let was_sloppy = crate::tile::sloppy(&self.state);
       for (key, value) in preferences {
         self.state[key] = value.clone();
         self.renderer.world.scene.state[key] = value.clone();
@@ -302,6 +304,14 @@ impl Client {
       }
       if let Some(replay) = &mut self.replay {
         replay.preferences(&s["preferences"]);
+      }
+      if was_sloppy != crate::tile::sloppy(&self.state) && self.state["currentMatchId"].is_string()
+      {
+        self
+          .renderer
+          .world
+          .scene
+          .update(&self.state, now, false, self.reduced);
       }
       self.ui.a.prepare(&self.state);
       self.dirty = true;
@@ -967,6 +977,8 @@ impl Client {
       .any(|c| c["name"] == "hud-connection")
       .into();
     scene["tileArtwork"] = self.ui.a.value_style.clone().into();
+    scene["tileModel"] = self.renderer.world.tile_style.clone().into();
+    scene["sloppyDiscard"] = crate::tile::sloppy(&self.state).into();
     scene["tileAtlas"] = self
       .ui
       .a
@@ -1229,6 +1241,9 @@ impl Client {
     self.ripples.retain(|point| time - point.2 < 400.);
     let images_changed = self.ui.a.poll();
     self.dirty |= images_changed;
+    if self.dirty && self.ui.v.modal == "settings" {
+      self.ui.a.prepare_tile_settings(&self.state);
+    }
     if images_changed
       && (self.state["currentMatchId"].is_string() || self.state["screen"] == "profile")
     {
@@ -1236,6 +1251,11 @@ impl Client {
     }
 
     self.dirty |= self.renderer.prepare_models(&self.ui.a);
+    if self.dirty && self.ui.v.modal == "settings" {
+      self
+        .renderer
+        .prepare_tile_preview(&mut self.ui.a, &self.state);
+    }
     self.renderer.prepare_last_hand(&self.ui.a);
     self.renderer.greeting.prepare(
       &mut self.ui.a,

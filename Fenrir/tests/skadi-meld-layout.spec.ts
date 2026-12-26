@@ -20,6 +20,8 @@ import { expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import type captured from './fixtures/skadi-meld-layout.json';
 
+type NativeCanvas = HTMLCanvasElement & { skadiState(): any; skadiApply(state: any): void };
+
 const layout = JSON.parse(
   readFileSync(new URL('./fixtures/skadi-meld-layout.json', import.meta.url), 'utf8')
 ) as typeof captured;
@@ -47,10 +49,8 @@ test('all physical meld layouts fit the rounded tile dimensions for every viewpo
   for (let viewpoint = 0; viewpoint < 4; viewpoint++) {
     await page.evaluate(
       async ({ cases, viewpoint: localSeat }) => {
-        const path = '/app/testing/sceneInspection.ts';
-        const { currentScene } = await import(path);
-        const scene = currentScene();
-        const state = scene.state();
+        const canvas = document.querySelector('.applicationCanvas') as NativeCanvas;
+        const state = canvas.skadiState();
         state.connection = { ...state.connection, presentationEpoch: localSeat + 100 };
         state.currentRound.playerIndex = localSeat;
         state.playerId = state.currentRound.tableState.players[localSeat];
@@ -61,7 +61,7 @@ test('all physical meld layouts fit the rounded tile dimensions for every viewpo
         state.currentRound.melds = [0, 1, 2, 3].map((seat) =>
           cases.filter((entry) => entry.seat === seat).map((entry) => entry.meld)
         );
-        scene.client.update(JSON.stringify(state), performance.now());
+        canvas.skadiApply(state);
         await new Promise<void>((resolve) => {
           requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
         });
@@ -136,9 +136,8 @@ test('four open kans fit the table corner from every supplier and viewpoint', as
     for (const viewer of [0, 1, 2, 3]) {
       await page.evaluate(
         async ({ from, view }) => {
-          const path = '/app/testing/sceneInspection.ts';
-          const scene = (await import(path)).currentScene(),
-            state = scene.state();
+          const canvas = document.querySelector('.applicationCanvas') as NativeCanvas;
+          const state = canvas.skadiState();
           const players = state.currentRound.tableState.players;
           state.connection = { ...state.connection, presentationEpoch: 2000 + from * 10 + view };
           state.playerId = players[view];
@@ -158,7 +157,7 @@ test('four open kans fit the table corner from every supplier and viewpoint', as
             [],
             [],
           ];
-          scene.client.update(JSON.stringify(state), performance.now());
+          canvas.skadiApply(state);
           await new Promise<void>((resolve) => {
             requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
           });

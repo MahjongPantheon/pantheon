@@ -3711,3 +3711,31 @@ msgstr "オリジナル"
 #: app/i18n.ts
 msgid "Photo layout"
 msgstr "写真の配置"
+
+#: app/i18n.ts:136
+msgid "Tile model"
+msgstr "牌の形状"
+
+#: app/i18n.ts:137
+msgid "Rounded"
+msgstr "丸い"
+
+#: app/i18n.ts:138
+msgid "Sharp"
+msgstr "角ばった"
+
+#: app/i18n.ts:139
+msgid "Sloppy discard"
+msgstr "捨て牌のばらつき"
+
+#: app/i18n.ts:140
+msgid "On"
+msgstr "オン"
+
+#: app/i18n.ts:141
+msgid "Off"
+msgstr "オフ"
+
+#: app/i18n.ts:142
+msgid "Tile preview"
+msgstr "牌のプレビュー"
