@@ -360,6 +360,14 @@ test('common lobby actions are centered without a panel and event actions stay b
         const rules = current.find((control) => control.name === 'lobby-rules')!;
         expect(rules.enabled).toBe(true);
         await clickControl(page, page.mainFrame(), 'lobby-rules');
+        await expect
+          .poll(
+            async () =>
+              (await controls(page.mainFrame())).find(
+                (control) => control.name === 'lobby-rules-title'
+              )?.text
+          )
+          .toBe('Lobby rules');
         const popup = await controls(page.mainFrame());
         expect(popup.find((control) => control.name === 'lobby-rules-title')?.text).toBe(
           'Lobby rules'
@@ -375,11 +383,13 @@ test('common lobby actions are centered without a panel and event actions stay b
           );
         await page.screenshot({ path: info.outputPath(`event-rules-${screen}-${width}.png`) });
         await clickControl(page, page.mainFrame(), 'close');
-        expect(
-          (await controls(page.mainFrame())).some(
-            (control) => control.name === 'lobby-chat' && control.visible
+        await expect
+          .poll(async () =>
+            (await controls(page.mainFrame())).some(
+              (control) => control.name === 'lobby-chat' && control.visible
+            )
           )
-        ).toBe(true);
+          .toBe(true);
       }
     }
   }

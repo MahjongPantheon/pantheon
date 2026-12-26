@@ -488,6 +488,32 @@ for (const [language, width, dealerRule] of [
         equalUma: i18n._t('Equal uma on ties'),
       };
     });
+    await expect
+      .poll(() =>
+        page
+          .locator('.applicationCanvas')
+          .evaluate(
+            (canvas: any) =>
+              canvas.skadiControls().find((c: any) => c.name === 'lobby-rules-icon')?.asset
+          )
+      )
+      .toBe('replay/rounds.svg');
+    const actions = await canvasUi(page).all();
+    const button = actions.find((c) => c.name === 'lobby-rules')!.bounds;
+    for (const action of ['join-match', 'practice']) {
+      expect(
+        Math.abs(button.height - actions.find((c) => c.name === action)!.bounds.height)
+      ).toBeLessThan(2);
+    }
+    const icon = actions.find((c) => c.name === 'lobby-rules-icon')!.bounds;
+    const buttonLabel = actions.find((c) => c.name === 'lobby-rules-label')!.bounds;
+    expect(Math.abs(icon.y + icon.height / 2 - button.y - button.height / 2)).toBeLessThan(2);
+    expect(icon.x).toBeGreaterThan(button.x);
+    expect(icon.x + icon.width).toBeLessThan(buttonLabel.x);
+    expect(buttonLabel.x + buttonLabel.width).toBeLessThan(button.x + button.width);
+    await page.screenshot({
+      path: test.info().outputPath(`lobby-rules-button-${language}-${width}.png`),
+    });
     await canvasUi(page).getByRole('button', { name: labels.title, exact: true }).click();
     const controls = await canvasUi(page).all();
     expect(controls.find((c) => c.name === 'lobby-rules-title')?.text).toBe(labels.title);

@@ -42,7 +42,11 @@ impl Ui {
     if width > 72. {
       self.btn_content(cmd, "", rect, checked, |ui| {
         ui.accessible_label(label);
-        ui.uniform_image(file, &format!("{name}-icon"), [x + 20., y + 20., 32., 32.]);
+        ui.uniform_image(
+          file,
+          &format!("{name}-icon"),
+          [x + 20., y + (height - 32.) / 2., 32., 32.],
+        );
         ui.left(label, [x + 72., y, width - 88., height], 22., TEXT);
         ui.tag(&format!("{name}-label"));
       });
@@ -489,7 +493,15 @@ impl Ui {
   fn cafe_actions(&mut self, s: &V) {
     self.region("lobby-choices", "", "group", [112., 280., 416., 208.]);
     if s["lobbyRules"].is_object() {
-      self.button("lobby-rules", "Common lobby rules", [120., 528., 400., 56.]);
+      self.lobby_action(
+        "lobby-rules",
+        "lobby-rules",
+        &self.tr("Common lobby rules"),
+        "replay/rounds.svg",
+        [120., 528., 400., 72.],
+        true,
+        false,
+      );
     }
     let waiting = s["waiting"].yes();
     for (index, (cmd, name, label, file, enabled)) in [
