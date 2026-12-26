@@ -65,8 +65,9 @@ reject an asset that no longer matches the specification.
 
 The tile mesh is shared by all instances and retains separate ivory, back and
 ink batches. Face artwork fits the flat front without stretching. Shared frames
-preserve man numeral baselines and bamboo rows. Each pin layout and honor fills
-its own bounds, keeping circles round while enlarging the sparser patterns. The same fitting is used by waits, dora and result tiles.
+preserve man numeral baselines and bamboo rows. Pin layouts and honors use
+fitted bounds, keeping circles round while enlarging the sparser patterns. Six-pin
+uses seven-pin’s circle size. The same fitting is used by waits, dora and result tiles.
 
 ## Development
 
