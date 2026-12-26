@@ -3694,3 +3694,6 @@ msgstr "대기실을 업데이트할 수 없습니다. 다시 시도해 주세�
 #: app/gui/application/MenuModel.ts app/i18n.ts
 msgid "Unable to copy the join link."
 msgstr "참가 링크를 복사할 수 없습니다."
+
+msgid "Room is full"
+msgstr "방이 가득 찼습니다"

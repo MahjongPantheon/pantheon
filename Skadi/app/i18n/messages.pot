@@ -2761,3 +2761,7 @@ msgstr ""
 #: app/i18n.ts:143:12
 msgid "Share the join link. The game starts when all four players are ready."
 msgstr ""
+
+#: app/gui/application/MenuModel.ts:117:16
+msgid "Room is full"
+msgstr ""

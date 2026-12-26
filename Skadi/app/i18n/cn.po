@@ -3615,3 +3615,6 @@ msgstr "无法更新房间，请重试。"
 #: app/gui/application/MenuModel.ts app/i18n.ts
 msgid "Unable to copy the join link."
 msgstr "无法复制邀请链接。"
+
+msgid "Room is full"
+msgstr "房间已满"

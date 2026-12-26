@@ -322,7 +322,10 @@ test('friendly join links enforce four seats, share ready flags, reconnect and s
     }
     await guest.goto(link);
     await expect.poll(async () => (await roomState(guest)).failure).toBe('full');
+    await expect(canvasUi(guest).getByText('Room is full', { exact: true })).toBeVisible();
     expect((await roomState(guest)).room).toBeUndefined();
+    expect((await roomState(guest)).matchId).toBeUndefined();
+    expect((await roomState(first)).room?.players.filter(Boolean)).toHaveLength(4);
     await first.bringToFront();
     await canvasUi(first).getByRole('button', { name: 'Ready', exact: true }).click();
     await expect.poll(async () => (await roomState(pages[1])).room?.players[0]?.ready).toBe(true);

@@ -3742,3 +3742,6 @@ msgstr "Не ўдалося абнавіць пакой. Паспрабуйце 
 #: app/gui/application/MenuModel.ts app/i18n.ts
 msgid "Unable to copy the join link."
 msgstr "Не ўдалося скапіраваць спасылку."
+
+msgid "Room is full"
+msgstr "Пакой запоўнены"

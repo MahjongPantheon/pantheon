@@ -3690,3 +3690,6 @@ msgstr "ルームを更新できませんでした。もう一度お試しくだ
 #: app/gui/application/MenuModel.ts app/i18n.ts
 msgid "Unable to copy the join link."
 msgstr "招待リンクをコピーできませんでした。"
+
+msgid "Room is full"
+msgstr "満室です"

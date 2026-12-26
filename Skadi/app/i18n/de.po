@@ -3787,3 +3787,6 @@ msgstr "Der Raum konnte nicht aktualisiert werden. Bitte versuche es erneut."
 #: app/gui/application/MenuModel.ts app/i18n.ts
 msgid "Unable to copy the join link."
 msgstr "Der Beitrittslink konnte nicht kopiert werden."
+
+msgid "Room is full"
+msgstr "Der Raum ist voll"

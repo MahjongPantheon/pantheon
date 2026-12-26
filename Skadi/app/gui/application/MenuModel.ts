@@ -114,7 +114,7 @@ export class MenuModel {
   get friendlyError() {
     switch (this.store.redux.getState().friendlyFailure) {
       case 'full':
-        return i18n._t('This friendly room is full.');
+        return i18n._t('Room is full');
       case 'busy':
         return i18n._t(
           'Leave your current room or matchmaking queue before joining a friendly match.'

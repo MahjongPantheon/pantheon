@@ -3722,3 +3722,6 @@ msgstr "Unable to update the friendly room. Please try again."
 #: app/gui/application/MenuModel.ts app/i18n.ts
 msgid "Unable to copy the join link."
 msgstr "Unable to copy the join link."
+
+msgid "Room is full"
+msgstr "Room is full"

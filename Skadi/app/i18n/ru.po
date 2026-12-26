@@ -3756,3 +3756,6 @@ msgstr "Не удалось обновить комнату. Попробуйт�
 #: app/gui/application/MenuModel.ts app/i18n.ts
 msgid "Unable to copy the join link."
 msgstr "Не удалось скопировать ссылку."
+
+msgid "Room is full"
+msgstr "Комната заполнена"
