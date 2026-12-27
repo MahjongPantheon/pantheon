@@ -542,3 +542,68 @@ test('gaming profile opens from the player name on home and lobby screens, with 
   await clickInterface(page, 'menu-back');
   await interfaceScreen(page, 'lobby');
 });
+
+test('a single placement is visible as a point in the gaming profile graph', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(new URL('/screen-preview?embedded=1&screen=profile', process.env.SKADI_URL).href);
+  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
+  await page.evaluate(() => {
+    const canvas = document.querySelector<
+      HTMLCanvasElement & {
+        skadiState(): { profile: { placements: object[]; matches: number } };
+        skadiApply(state: object): void;
+      }
+    >('.applicationCanvas');
+    if (!canvas) throw new Error('The game canvas is unavailable');
+    const state = canvas.skadiState();
+    state.profile.placements = [
+      { ...state.profile.placements[0], number: 1, place: 2, friendly: false },
+    ];
+    state.profile.matches = 1;
+    canvas.skadiApply(state);
+  });
+  const graph = canvasUi(page).getByRole('img', {
+    name: 'Placements, oldest to newest: 2',
+    exact: true,
+  });
+  await expect(graph).toBeVisible();
+  const bounds = await graph.boundingBox();
+  const screenshot = await page.screenshot({
+    path: test.info().outputPath('single-placement.png'),
+    scale: 'css',
+  });
+  const gold = await page.evaluate(
+    async ({ source, center }) => {
+      const image = new Image();
+      image.src = 'data:image/png;base64,' + source;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const context = canvas.getContext('2d')!;
+      context.drawImage(image, 0, 0);
+      const { data } = context.getImageData(
+        Math.floor(center.x - 8),
+        Math.floor(center.y - 8),
+        17,
+        17
+      );
+      let count = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (
+          Math.abs(data[i] - 241) < 3 &&
+          Math.abs(data[i + 1] - 211) < 3 &&
+          Math.abs(data[i + 2] - 155) < 3
+        )
+          count++;
+      }
+      return count;
+    },
+    {
+      source: screenshot.toString('base64'),
+      center: { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 3 },
+    }
+  );
+  expect(gold).toBeGreaterThan(30);
+});
