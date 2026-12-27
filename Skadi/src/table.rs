@@ -333,6 +333,36 @@ impl Ui {
     } else {
       self.active_table(s);
     }
+    let greeting = &g["greeting"];
+    if self.v.ready && !self.v.greeting_visible && greeting.is_object() {
+      let players = s["currentRound"]["tableState"]["players"].list();
+      let count = players
+        .iter()
+        .filter(|id| greeting["readyPlayers"].list().contains(id))
+        .count();
+      let message = self.format(
+        "Waiting for players… (%1/%2 ready)",
+        &[&count.to_string(), &players.len().to_string()],
+      );
+      self.role_text(
+        "table-waiting",
+        &message,
+        "status",
+        [280., 320., 720., 80.],
+        28.,
+        TEXT,
+      );
+    } else if s["replay"]["waitingForNextRound"].yes() {
+      let message = self.tr("Waiting for next round…");
+      self.role_text(
+        "table-waiting",
+        &message,
+        "status",
+        [280., 320., 720., 80.],
+        28.,
+        TEXT,
+      );
+    }
     if self.v.reconnecting {
       self.shade();
       self.label("Reconnecting…", [300., 306., 680., 100.], 38., TEXT);

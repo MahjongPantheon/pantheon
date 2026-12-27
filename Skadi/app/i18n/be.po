@@ -3799,3 +3799,11 @@ msgstr "Пачаць гульню"
 #: app/i18n.ts
 msgid "When everyone is ready, the room owner can start the match."
 msgstr "Калі ўсе будуць гатовыя, уладальнік пакоя зможа пачаць гульню."
+
+#: app/i18n.ts
+msgid "Waiting for players… (%1/%2 ready)"
+msgstr "Чаканне гульцоў… (гатовыя %1/%2)"
+
+#: app/i18n.ts
+msgid "Waiting for next round…"
+msgstr "Чаканне наступнай раздачы…"

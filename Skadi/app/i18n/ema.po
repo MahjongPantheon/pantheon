@@ -3779,3 +3779,11 @@ msgstr "Start match"
 #: app/i18n.ts
 msgid "When everyone is ready, the room owner can start the match."
 msgstr "When everyone is ready, the room owner can start the match."
+
+#: app/i18n.ts
+msgid "Waiting for players… (%1/%2 ready)"
+msgstr "Waiting for players… (%1/%2 ready)"
+
+#: app/i18n.ts
+msgid "Waiting for next round…"
+msgstr "Waiting for next round…"

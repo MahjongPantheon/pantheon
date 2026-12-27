@@ -3747,3 +3747,11 @@ msgstr "対局開始"
 #: app/i18n.ts
 msgid "When everyone is ready, the room owner can start the match."
 msgstr "全員の準備ができたら、ルームの作成者が対局を開始できます。"
+
+#: app/i18n.ts
+msgid "Waiting for players… (%1/%2 ready)"
+msgstr "プレイヤーを待っています… (%1/%2 準備完了)"
+
+#: app/i18n.ts
+msgid "Waiting for next round…"
+msgstr "次の局を待っています…"

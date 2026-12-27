@@ -3672,3 +3672,11 @@ msgstr "开始对局"
 #: app/i18n.ts
 msgid "When everyone is ready, the room owner can start the match."
 msgstr "所有人准备就绪后，房主即可开始对局。"
+
+#: app/i18n.ts
+msgid "Waiting for players… (%1/%2 ready)"
+msgstr "等待玩家…（%1/%2 已准备）"
+
+#: app/i18n.ts
+msgid "Waiting for next round…"
+msgstr "等待下一局…"

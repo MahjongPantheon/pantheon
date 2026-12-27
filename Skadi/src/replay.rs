@@ -456,6 +456,7 @@ impl Replay {
     s["replay"] = json!({"watching":watch,"round":self.round,"cursor":self.cursor,"seat":seat,"showAll":self.all,
       "playing":self.playing,"wallOpen":self.wall,"roundsOpen":self.rounds,"page":self.page,"epoch":self.epoch,"frame":f,
       "rounds":game["rounds"].list().iter().map(|round|json!({"index":round["index"],"honba":round["honba"],"result":{"status":round["result"]["status"]}})).collect::<Vec<_>>(),"firstDraw":self.events().first().is_some_and(|e|e["type"]=="draw"),"phase":match self.phase {Phase::Table=>"table",Phase::Results=>"roundResults",Phase::Final=>"sessionResults"}});
+    s["replay"]["waitingForNextRound"] = (watch && self.watch["waitingForNextRound"].yes()).into();
     if rules["waitPopups"] != false {
       s["replay"]["waits"] = json!(crate::waits::frame(f));
     }
