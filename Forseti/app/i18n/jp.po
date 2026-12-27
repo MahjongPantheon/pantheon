@@ -3308,3 +3308,7 @@ msgstr "槓ドラの後めくり"
 #: app/pages/OwnedEventsEdit/PantheonSettings.tsx
 msgid "For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately."
 msgstr "大明槓・加槓の槓ドラは、打牌時または次の嶺上牌を引く直前にめくります。暗槓は即めくりです。"
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the next discard or kan declaration. Closed kans reveal immediately."
+msgstr "大明槓・加槓の槓ドラは、次の打牌または槓宣言と同時にめくります。暗槓は即めくりです。"

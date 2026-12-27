@@ -76,6 +76,7 @@ export class ReplayRecorder {
           type: 'meld',
           seat: seat(action.player),
           meld: structuredClone(action.meld),
+          indicators: [...indicators],
         });
       else if (action.type === 'ronDeclared')
         round.events.push({

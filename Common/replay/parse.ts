@@ -128,6 +128,15 @@ function parseRound(raw: unknown, game: ReplayGame): ReplayRound {
       takenFrom: game.players[last.seat].id,
     };
   };
+  const kanDeclared = (event: Extract<ReplayEvent, { type: 'meld' }>) => {
+    if (pendingIndicators) {
+      indicators += pendingIndicators;
+      event.indicators = dora.slice(0, indicators);
+    }
+    pendingIndicators = 1;
+    replacement = true;
+    delayedKan = event.meld.type !== 'ankan';
+  };
   for (let count = 0; count < 2000; count++) {
     {
       const item = takes[seat][incoming[seat]++];
@@ -144,11 +153,9 @@ function parseRound(raw: unknown, game: ReplayGame): ReplayRound {
         replacement = false;
       } else if (typeof item === 'string') {
         const meld = call(item, seat);
-        round.events.push({ type: 'meld', seat, meld });
-        if (meld.type === 'daiminkan') {
-          replacement = delayedKan = true;
-          pendingIndicators++;
-        }
+        const event: ReplayEvent = { type: 'meld', seat, meld };
+        if (meld.type === 'daiminkan') kanDeclared(event);
+        round.events.push(event);
       } else throw new Error('Invalid tenhou6 action');
     }
     const item = outs[seat][outgoing[seat]++];
@@ -156,10 +163,9 @@ function parseRound(raw: unknown, game: ReplayGame): ReplayRound {
     if (item === 0) continue; // Daiminkan placeholder, followed by the replacement draw.
     if (typeof item === 'string' && /[ak]/.test(item)) {
       const meld = call(item, seat);
-      round.events.push({ type: 'meld', seat, meld });
-      pendingIndicators++;
-      delayedKan = meld.type === 'shominkan';
-      replacement = true;
+      const event: ReplayEvent = { type: 'meld', seat, meld };
+      kanDeclared(event);
+      round.events.push(event);
       continue;
     }
     const riichi = typeof item === 'string' && item.startsWith('r');

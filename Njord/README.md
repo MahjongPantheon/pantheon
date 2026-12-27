@@ -310,13 +310,15 @@ Closed-kan robbery offers Ron only for Kokushi Musou, subject to furiten.
 If nobody is eligible, the replacement draw proceeds immediately. Added kans
 use the usual Chankan eligibility check.
 
-The Tenhou presets follow [Tenhou's kan-dora timing](https://tenhou.net/man/):
-closed-kan indicators open before the replacement draw; open/added-kan indicators
-open on the following discard or just before a subsequent replacement draw.
-A robbed kan adds no indicator. Pending indicators do not count as dora or ura
-on a replacement-draw win or during a later kan's robbery window. Serialized
-state, participant/spectator snapshots and replay events retain the same timing.
-Other presets keep immediate kan-dora timing.
+Closed-kan indicators open before the replacement draw. Open/added-kan indicators
+open either immediately after their robbery window or on the next discard or kan
+declaration, according to the reveal setting. The newly declared kan never adds
+dora or ura to Chankan. In delayed mode, each subsequent kan declaration opens
+the preceding indicator before its own robbery window; only the last open/added
+kan's new indicator remains hidden. Rinshan Tsumo counts all indicators already
+opened, including the current closed kan or an immediate-reveal open/added kan.
+Serialized state, participant/spectator snapshots and replay events retain the
+same timing. Other presets keep immediate kan-dora timing.
 Event administrators can choose **Delayed kan-dora reveal** in the Pantheon
 settings; the public rules preview and Skadi lobby rules show the saved choice.
 Existing event configurations without this field retain immediate reveal.

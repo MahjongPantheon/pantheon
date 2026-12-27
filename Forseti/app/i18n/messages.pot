@@ -3056,3 +3056,7 @@ msgstr ""
 #: app/pages/OwnedEventsEdit/PantheonSettings.tsx
 msgid "For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately."
 msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the next discard or kan declaration. Closed kans reveal immediately."
+msgstr ""

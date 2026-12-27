@@ -102,7 +102,7 @@ export const PantheonSettings: React.FC<{ config: GameConfig; i18n: I18nService 
       <Checkbox
         label={i18n._t('Delayed kan-dora reveal')}
         description={i18n._t(
-          'For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately.'
+          'For open and added kans, reveal kan-dora on the next discard or kan declaration. Closed kans reveal immediately.'
         )}
         readOnly
         checked={rules.delayedKanDora === true}

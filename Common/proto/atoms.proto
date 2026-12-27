@@ -676,8 +676,7 @@ message RulesetConfig {
   // Optional presentation aids for Pantheon games. Missing/false keeps them enabled.
   optional bool disable_dora_highlights = 49;
   optional bool disable_wait_popups = 50;
-  // Open/added-kan indicators open on discard or before the next
-  // replacement draw.
+  // Open/added-kan indicators open on the next discard or kan declaration.
   // Missing/false keeps immediate reveal for existing event configurations.
   optional bool delayed_kan_dora = 52;
 }

@@ -30,6 +30,11 @@ function recordedRound() {
   const pon: MeldPon = { type: 'pon', takenId: 0, takenFrom: 1, tileIds: [0, 1, 2] };
   emit({ type: 'meldDeclared', player: 2, meld: pon });
   emit({ type: 'tileDiscarded', player: 2, tile: 40 });
+  emit({ type: 'tileTaken', player: 3, tile: 51 });
+  emit({ type: 'tileDiscarded', player: 3, tile: 51 });
+  const secondPon: MeldPon = { type: 'pon', takenId: 51, takenFrom: 3, tileIds: [48, 49, 51] };
+  emit({ type: 'meldDeclared', player: 2, meld: secondPon });
+  emit({ type: 'tileDiscarded', player: 2, tile: 41 });
   for (const [player, tile] of [
     [3, 5],
     [4, 6],
@@ -54,8 +59,22 @@ function recordedRound() {
     player: 2,
     replacementTile: 4,
   });
-  emit({ type: 'tileDiscarded', player: 2, tile: 4 }, [100, 104]);
-  emit({ type: 'tileTaken', player: 3, tile: 8 }, [100, 104]);
+  emit(
+    {
+      type: 'meldDeclared',
+      player: 2,
+      meld: {
+        ...secondPon,
+        type: 'shominkan',
+        tileIds: [48, 49, 51, 50],
+        upgradeTileId: 50,
+      },
+    },
+    [100, 104]
+  );
+  emit({ type: 'replacementTileTaken', player: 2, replacementTile: 8 }, [100, 104]);
+  emit({ type: 'tileDiscarded', player: 2, tile: 8 }, [100, 104, 108]);
+  emit({ type: 'tileTaken', player: 3, tile: 9 }, [100, 104, 108]);
   const status: Draw = {
     type: 'draw',
     roundIndex: 0,
@@ -64,12 +83,12 @@ function recordedRound() {
     tenpaiIds: [],
     points: [],
   };
-  emit({ type: 'drawDeclared', outcome: status }, [100, 104]);
+  emit({ type: 'drawDeclared', outcome: status }, [100, 104, 108]);
   recorder.result({
     type: 'egress_endOfRoundConfirmation',
     status,
     indicators: [],
-    deadWall: { dora: [100, 104] },
+    deadWall: { dora: [100, 104, 108] },
     settlement: {
       scores: Object.fromEntries(
         state.players.map((id) => [id, { before: 25000, change: 0, after: 25000 }])
@@ -81,7 +100,7 @@ function recordedRound() {
 }
 
 it.each([false, true])(
-  'keeps delayed kan-dora on the discard in %s standard-tenhou round trips',
+  'reveals prior kan-dora on the next kan and the last on discard in %s standard-tenhou round trips',
   (standard) => {
     const original = recordedRound();
     const game = standard ? parseTenhou6(tenhou6Only(encodeTenhou6(original))) : original;
@@ -93,7 +112,13 @@ it.each([false, true])(
     const initial = round.indicators;
     expect(replayFrame(game, round, kan + 1).indicators).toEqual(initial);
     expect(replayFrame(game, round, kan + 2).indicators).toEqual(initial);
-    expect(replayFrame(game, round, kan + 3).indicators).toEqual(round.result.deadWall!.dora);
-    expect(round.result.deadWall!.dora).toHaveLength(2);
+    expect(replayFrame(game, round, kan + 3).indicators).toEqual(
+      round.result.deadWall!.dora.slice(0, 2)
+    );
+    expect(replayFrame(game, round, kan + 4).indicators).toEqual(
+      round.result.deadWall!.dora.slice(0, 2)
+    );
+    expect(replayFrame(game, round, kan + 5).indicators).toEqual(round.result.deadWall!.dora);
+    expect(round.result.deadWall!.dora).toHaveLength(3);
   }
 );

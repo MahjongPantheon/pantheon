@@ -2124,3 +2124,7 @@ msgstr "Verzögerte Kan-Dora-Aufdeckung"
 #: app/pages/EventRulesOverview/PantheonSettings.tsx
 msgid "For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately."
 msgstr "Bei offenen und hinzugefügten Kans wird Kan-Dora beim Abwurf oder vor der nächsten Ersatz-Ziehung aufgedeckt. Bei verdeckten Kans sofort."
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the next discard or kan declaration. Closed kans reveal immediately."
+msgstr "Bei offenen und hinzugefügten Kans wird Kan-Dora gleichzeitig mit dem nächsten Abwurf oder der nächsten Kan-Ansage aufgedeckt. Bei verdeckten Kans sofort."

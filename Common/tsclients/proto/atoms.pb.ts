@@ -674,8 +674,7 @@ export interface RulesetConfig {
   disableDoraHighlights?: boolean | null | undefined;
   disableWaitPopups?: boolean | null | undefined;
   /**
-   * Open/added-kan indicators open on discard or before the next
-   * replacement draw.
+   * Open/added-kan indicators open on the next discard or kan declaration.
    * Missing/false keeps immediate reveal for existing event configurations.
    */
   delayedKanDora?: boolean | null | undefined;

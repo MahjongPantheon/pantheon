@@ -149,7 +149,7 @@ export const PantheonSettings: React.FC<{
       <Checkbox
         label={i18n._t('Delayed kan-dora reveal')}
         description={i18n._t(
-          'For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately.'
+          'For open and added kans, reveal kan-dora on the next discard or kan declaration. Closed kans reveal immediately.'
         )}
         data-testid='forseti-pantheon-delayed-kan-dora'
         key={form.key('ruleset.delayedKanDora')}

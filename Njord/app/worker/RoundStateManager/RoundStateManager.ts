@@ -282,8 +282,8 @@ export class RoundStateManager {
    */
   public takeReplacementTile() {
     this.clearTemporaryFuriten();
-    // A previous open kan opens only after this kan's robbery window closes.
-    // This kan's own indicator stays hidden through its first replacement draw.
+    // The accepted open kan's own indicator stays hidden through its first
+    // replacement draw when delayed reveal is configured.
     this.state.roundState.pendingKanDora =
       this.state.roundState.pendingKanDraw === 'delayed' ? 1 : 0;
     delete this.state.roundState.pendingKanDraw;
@@ -1600,7 +1600,9 @@ export class RoundStateManager {
   private prepareKan(open: boolean) {
     const round = this.state.roundState;
     round.kanCount++;
-    round.pendingKanDora = (round.pendingKanDora ?? 0) + 1;
+    // This declaration opens any earlier pending indicator. The newly declared
+    // kan itself never contributes dora or ura while it can still be robbed.
+    round.pendingKanDora = 1;
     round.pendingKanDraw = open && this.state.ruleset.delayedKanDora ? 'delayed' : 'immediate';
   }
 

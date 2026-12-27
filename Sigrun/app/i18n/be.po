@@ -2126,3 +2126,7 @@ msgstr "Адкладзенае адкрыццё кандоры"
 #: app/pages/EventRulesOverview/PantheonSettings.tsx
 msgid "For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately."
 msgstr "Пры адкрытым і дададзеным кане кандора адкрываецца пры скідзе або перад наступным даборам з мёртвай сцяны. Пры закрытым кане — адразу."
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the next discard or kan declaration. Closed kans reveal immediately."
+msgstr "Пры адкрытым і дададзеным кане кандора адкрываецца адначасова з наступным скідам або абвяшчэннем кана. Пры закрытым кане — адразу."

@@ -24,6 +24,6 @@ export interface LobbyRules {
   turnDuration?: import('./tsclients/proto/atoms.pb').TurnDuration;
   disableDoraHighlights?: boolean;
   disableWaitPopups?: boolean;
-  /** Open/added-kan dora opens on the discard or before the next replacement draw. */
+  /** Open/added-kan dora opens on the next discard or kan declaration. */
   delayedKanDora?: boolean;
 }

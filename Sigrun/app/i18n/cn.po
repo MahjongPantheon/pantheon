@@ -2043,3 +2043,7 @@ msgstr "延迟翻开杠宝牌"
 #: app/pages/EventRulesOverview/PantheonSettings.tsx
 msgid "For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately."
 msgstr "大明杠和加杠的杠宝牌在打牌时或下次摸岭上牌前翻开。暗杠立即翻开。"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the next discard or kan declaration. Closed kans reveal immediately."
+msgstr "大明杠和加杠的杠宝牌在下次打牌或宣告杠时同时翻开。暗杠立即翻开。"
