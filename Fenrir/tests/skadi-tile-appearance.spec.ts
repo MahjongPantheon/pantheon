@@ -35,6 +35,20 @@ for (const width of [1280, 640]) {
     const ui = canvasUi(page);
     await ui.getByRole('button', { name: 'Settings', exact: true }).click();
     const preview = ui.getByRole('img', { name: 'Tile preview', exact: true });
+    const artwork = ui.getByRole('group', { name: 'Tile artwork', exact: true });
+    const previewBounds = await preview.boundingBox();
+    const artworkBounds = await artwork.boundingBox();
+    const choices = await artwork.getByRole('radio').all();
+    for (const { bounds } of choices) {
+      pwExpect(bounds.x + bounds.width).toBeLessThan(previewBounds.x);
+    }
+    pwExpect(previewBounds.y).toBeGreaterThanOrEqual(choices[0].bounds.y);
+    pwExpect(previewBounds.y + previewBounds.height).toBeLessThanOrEqual(
+      artworkBounds.y + artworkBounds.height
+    );
+    pwExpect(previewBounds.x + previewBounds.width).toBeLessThanOrEqual(
+      artworkBounds.x + artworkBounds.width
+    );
     const key = () =>
       page.evaluate(
         () =>

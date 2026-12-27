@@ -537,7 +537,8 @@ impl Ui {
     let allow_zen = s["currentMatchId"].is_null();
     let allow_controls = s["replay"].is_null() && !s["watching"].yes();
     let controls_height = if allow_controls { 112. } else { 0. };
-    let height = 720.;
+    let left_height: f64 = if allow_zen { 472. } else { 360. } + controls_height;
+    let height = left_height.max(424.) + 32.;
     let top = (768. - height) / 2.;
     let panel = [60., top, 1100., height];
     let left = 92.;
@@ -551,7 +552,14 @@ impl Ui {
     self.groups.push("game-settings-screen".into());
     self.panel(panel, PANEL, LINE);
     self.region("game-settings-panel", "", "presentation", panel);
-    self.icon("close", "Close settings", "close.svg", 1190., 14., 72.);
+    self.icon(
+      "close",
+      "Close settings",
+      "close.svg",
+      1190.,
+      top - 10.,
+      72.,
+    );
     self.tag("game-settings-close-icon");
     self.tag_button("game-settings-close");
     self.settings_section(
@@ -658,7 +666,7 @@ impl Ui {
     .enumerate()
     {
       let label = self.tr(label);
-      let rect = [right, top + 64. + index as f64 * 48., right_width, 40.];
+      let rect = [right, top + 64. + index as f64 * 48., 212., 40.];
       self.radio_option(
         &format!("tileArtwork:{id}"),
         &label,
@@ -666,6 +674,26 @@ impl Ui {
         crate::tile::artwork(s) == id,
         true,
         |ui, _| ui.text(&label, rect, 22., TEXT),
+      );
+    }
+    let preview_height = 128. / crate::tile_preview::ASPECT_RATIO as f64;
+    let preview_rect = [
+      right + 228.,
+      top + 64. + (136. - preview_height) / 2.,
+      128.,
+      preview_height,
+    ];
+    self.region("tile-settings-preview", "Tile preview", "img", preview_rect);
+    if let Some(control) = self.controls.borrow_mut().last_mut() {
+      control["metadata"] = serde_json::json!({"key":self.a.tile_preview_key,"tileId":72,"tileCount":1,"renderer":"table"});
+    }
+    if let Some(preview) = &self.a.tile_preview {
+      let _ = self.c.draw_image_with_html_canvas_element_and_dw_and_dh(
+        preview,
+        preview_rect[0],
+        preview_rect[1],
+        preview_rect[2],
+        preview_rect[3],
       );
     }
     self.groups.pop();
@@ -711,20 +739,6 @@ impl Ui {
       );
     }
     self.groups.pop();
-    let preview_rect = [right, top + 448., right_width, 248.];
-    self.region("tile-settings-preview", "Tile preview", "img", preview_rect);
-    if let Some(control) = self.controls.borrow_mut().last_mut() {
-      control["metadata"] = serde_json::json!({"key":self.a.tile_preview_key,"tileId":72,"tileCount":1,"renderer":"table"});
-    }
-    if let Some(preview) = &self.a.tile_preview {
-      let _ = self.c.draw_image_with_html_canvas_element_and_dw_and_dh(
-        preview,
-        preview_rect[0],
-        preview_rect[1],
-        preview_rect[2],
-        preview_rect[3],
-      );
-    }
     if allow_zen {
       self.settings_section(
         "settings-other",

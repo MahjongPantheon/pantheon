@@ -18,6 +18,21 @@
 import { test } from './utils/addon-test';
 import { canvasUi, expect } from './utils/skadi-canvas';
 
+async function expectCompactPanel(ui: ReturnType<typeof canvasUi>) {
+  const controls = await ui.all();
+  const panel = controls.find((control) => control.name === 'game-settings-panel')!.bounds;
+  const sections = controls.filter(
+    (control) => control.role === 'group' && control.name.startsWith('settings-')
+  );
+  const contentBottom = Math.max(...sections.map(({ bounds }) => bounds.y + bounds.height));
+  const scale = panel.width / 1100;
+  expect(panel.y + panel.height - contentBottom).toBeCloseTo(32 * scale, 0);
+  for (const section of sections) {
+    expect(section.inViewport).toBe(true);
+    expect(section.bounds.y).toBeGreaterThan(panel.y);
+  }
+}
+
 for (const [season, date, viewport] of [
   ['Snow effect', '2026-12-25T12:00:00Z', { width: 1280, height: 768 }],
   ['Sakura effect', '2027-04-01T12:00:00Z', { width: 640, height: 480 }],
@@ -76,6 +91,7 @@ for (const [season, date, viewport] of [
     const closeBounds = await close.boundingBox();
     expect(closeBounds.x).toBeGreaterThan(panel.bounds.x + panel.bounds.width);
     expect(closeBounds.y).toBeLessThan(panel.bounds.y);
+    await expectCompactPanel(ui);
     await page.screenshot({ path: info.outputPath('settings.png') });
     await languages.getByRole('radio', { name: 'Русский', exact: true }).click();
     for (const name of [
@@ -87,6 +103,7 @@ for (const [season, date, viewport] of [
     ]) {
       await expect(ui.getByRole('group', { name, exact: true })).toBeVisible();
     }
+    await page.screenshot({ path: info.outputPath('settings-ru.png') });
     await ui.getByRole('button', { name: 'Закрыть настройки', exact: true }).click();
     await expect(ui.getByRole('dialog', { name: 'Настройки игры', exact: true })).toBeHidden();
     await ui.getByRole('button', { name: 'Настройки', exact: true }).click();
@@ -112,6 +129,7 @@ test('in-game settings keep language and controls available without an empty Oth
     ui.getByRole('group', { name: 'Language', exact: true }).getByRole('radio')
   ).toHaveCount(8);
   await expect(ui.getByRole('group', { name: 'Other', exact: true })).toHaveCount(0);
+  await expectCompactPanel(ui);
   await ui.getByRole('button', { name: 'Close settings', exact: true }).click();
   await expect(ui.getByRole('dialog', { name: 'Game settings', exact: true })).toBeHidden();
 });
@@ -137,6 +155,7 @@ for (const screen of ['watch-table', 'replay-table']) {
     const below = await language.boundingBox();
     const scale = above.width / 648;
     expect(Math.abs(below.y - above.y - above.height - 24 * scale)).toBeLessThanOrEqual(1);
+    await expectCompactPanel(ui);
     await page.screenshot({ path: info.outputPath('settings.png') });
     await ui.getByRole('button', { name: 'Close settings', exact: true }).click();
     await expect(ui.getByRole('dialog', { name: 'Game settings', exact: true })).toBeHidden();

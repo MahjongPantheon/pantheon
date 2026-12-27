@@ -26,8 +26,9 @@ use serde_json::Value as V;
 use wasm_bindgen::{Clamped, JsValue};
 use web_sys::{WebGl2RenderingContext as Gl, WebGlFramebuffer, WebGlRenderbuffer, WebGlTexture};
 
-const WIDTH: i32 = 712;
+const WIDTH: i32 = 480;
 const HEIGHT: i32 = 496;
+pub const ASPECT_RATIO: f32 = WIDTH as f32 / HEIGHT as f32;
 struct Target {
   gl: Gl,
   color: Option<WebGlTexture>,

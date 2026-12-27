@@ -360,7 +360,7 @@ impl World {
     g.uniform1i(self.tiles.location(g, "tileBack").as_ref(), 1);
     g.uniform1i(self.tiles.location(g, "backRotation").as_ref(), 0);
     let view = norm([0.5225, 0.779, -0.099]);
-    let sx = 0.32 / (712. / 496.);
+    let sx = 0.32 / crate::tile_preview::ASPECT_RATIO;
     let sy = 0.32;
     let projection = [
       0.18 * sx,
