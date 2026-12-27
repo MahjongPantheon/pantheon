@@ -69,6 +69,7 @@ export class ReplayRecorder {
           seat: seat(action.player),
           tile: action.tile,
           riichi: action.riichi,
+          indicators: [...indicators],
         });
       else if (action.type === 'meldDeclared')
         round.events.push({

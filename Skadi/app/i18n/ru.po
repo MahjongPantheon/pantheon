@@ -3821,3 +3821,7 @@ msgstr "Ожидание игроков… (готовы %1/%2)"
 #: app/i18n.ts
 msgid "Waiting for next round…"
 msgstr "Ожидание следующей раздачи…"
+
+#: app/i18n/lobbyRules.ts
+msgid "Delayed kan-dora reveal"
+msgstr "Отложенное открытие кандоры"

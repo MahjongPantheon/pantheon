@@ -194,7 +194,8 @@ describe('Ron declaration', () => {
     manager.setupHands();
     const id3p = notationToId('3p')[0];
     // mock deadwall, discards and hands
-    manager.state.roundState.deadWall = notationToId('123z9m56677p567s5m5p'); // dead wall already updated like after kan
+    // Chankan happens before the replacement draw shifts the dead wall.
+    manager.state.roundState.deadWall = [135, ...notationToId('123z9m56677p567s5m5p').slice(0, 13)];
     manager.state.roundState.discards = {
       1: notationToId('123z'),
       2: notationToId('45p3s'),

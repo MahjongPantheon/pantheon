@@ -3300,3 +3300,11 @@ msgid ""
 "Prizes are sent when the tournament is finished. They can be claimed once "
 "and disappear seven days after claiming."
 msgstr "大会終了時に賞品が送られます。受け取れるのは一度だけで、受け取りから7日後に賞品メッセージが削除されます。"
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "Delayed kan-dora reveal"
+msgstr "槓ドラの後めくり"
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately."
+msgstr "大明槓・加槓の槓ドラは、打牌時または次の嶺上牌を引く直前にめくります。暗槓は即めくりです。"

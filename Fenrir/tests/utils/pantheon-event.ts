@@ -30,6 +30,7 @@ export async function createPantheonEvent(
     tonpuusen?: boolean;
     doraHighlights?: boolean;
     waitPopups?: boolean;
+    delayedKanDora?: boolean;
   },
   tournament = false,
   freeParticipation = false
@@ -59,6 +60,7 @@ export async function createPantheonEvent(
   await expect(page.getByTestId('forseti-pantheon-withAkadora')).toBeChecked();
   await expect(page.getByTestId('forseti-pantheon-dora-highlights')).toBeChecked();
   await expect(page.getByTestId('forseti-pantheon-wait-popups')).toBeChecked();
+  await expect(page.getByTestId('forseti-pantheon-delayed-kan-dora')).not.toBeChecked();
   await expect(page.getByTestId('forseti-pantheon-withKuitan')).toBeChecked();
   await expect(page.getByTestId('forseti-pantheon-withKazoe')).toBeChecked();
   await expect(page.getByTestId('forseti-pantheon-withTobi')).not.toBeChecked();
@@ -77,6 +79,9 @@ export async function createPantheonEvent(
     await page
       .getByTestId('forseti-pantheon-wait-popups')
       .setChecked(customization.waitPopups ?? true);
+    await page
+      .getByTestId('forseti-pantheon-delayed-kan-dora')
+      .setChecked(customization.delayedKanDora ?? false);
     await page.getByTestId('forseti-pantheon-turn-duration').click();
     await page.getByRole('option', { name: customization.turnDuration, exact: true }).click();
   }
@@ -99,6 +104,9 @@ export async function createPantheonEvent(
     await expect(page.getByTestId('forseti-pantheon-wait-popups')).toBeChecked({
       checked: customization.waitPopups ?? true,
     });
+    await expect(page.getByTestId('forseti-pantheon-delayed-kan-dora')).toBeChecked({
+      checked: customization.delayedKanDora ?? false,
+    });
     await expect(page.getByTestId('forseti-pantheon-start-points')).toHaveValue(
       String(customization.startPoints)
     );
@@ -113,6 +121,9 @@ export async function createPantheonEvent(
     await expect(preview.getByLabel('Turn duration', { exact: true })).toHaveValue(
       customization.turnDuration
     );
+    await expect(preview.getByLabel('Delayed kan-dora reveal', { exact: true })).toBeChecked({
+      checked: customization.delayedKanDora ?? false,
+    });
     await expect(preview.getByTestId('sigrun-rules-tab-yaku')).toHaveCount(0);
     await preview.screenshot({ path: 'test-results/pantheon-rules-preview.png', fullPage: true });
     await preview.close();

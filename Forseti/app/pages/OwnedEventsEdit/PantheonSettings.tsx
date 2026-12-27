@@ -147,6 +147,15 @@ export const PantheonSettings: React.FC<{
         }
       />
       <Checkbox
+        label={i18n._t('Delayed kan-dora reveal')}
+        description={i18n._t(
+          'For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately.'
+        )}
+        data-testid='forseti-pantheon-delayed-kan-dora'
+        key={form.key('ruleset.delayedKanDora')}
+        {...form.getInputProps('ruleset.delayedKanDora', { type: 'checkbox' })}
+      />
+      <Checkbox
         label={i18n._t('Wait popups')}
         description={i18n._t(
           'Show waits and hand values for tenpai hands. Changes apply to new games only.'

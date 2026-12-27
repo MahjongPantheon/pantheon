@@ -55,6 +55,7 @@ type Status = {
       canDiscard?: boolean;
       isFuriten?: boolean;
       hand: number[];
+      doraIndicators: number[];
       melds: Meld[][];
       discards: number[][];
       actions: { canDoChi?: number[][]; canDoPon?: number[][] };

@@ -310,6 +310,19 @@ Closed-kan robbery offers Ron only for Kokushi Musou, subject to furiten.
 If nobody is eligible, the replacement draw proceeds immediately. Added kans
 use the usual Chankan eligibility check.
 
+The Tenhou presets follow [Tenhou's kan-dora timing](https://tenhou.net/man/):
+closed-kan indicators open before the replacement draw; open/added-kan indicators
+open on the following discard or just before a subsequent replacement draw.
+A robbed kan adds no indicator. Pending indicators do not count as dora or ura
+on a replacement-draw win or during a later kan's robbery window. Serialized
+state, participant/spectator snapshots and replay events retain the same timing.
+Other presets keep immediate kan-dora timing.
+Event administrators can choose **Delayed kan-dora reveal** in the Pantheon
+settings; the public rules preview and Skadi lobby rules show the saved choice.
+Existing event configurations without this field retain immediate reveal.
+The common lobby, friendly sessions and Tenhou presets use delayed reveal.
+Changes to an event apply to new sessions; a running session retains its rules.
+
 Accepted calls stop waiting on lower-priority choices: Ron cancels Chi, Pon and
 open Kan; Pon/open Kan cancel Chi. Outstanding Ron offers remain valid for
 multiple winners or for overriding a meld, with their original request and clock.

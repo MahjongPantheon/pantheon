@@ -2116,3 +2116,11 @@ msgstr "yakuman!"
 
 #~ msgid "Uma bonus type"
 #~ msgstr "Uma Variante"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx
+msgid "Delayed kan-dora reveal"
+msgstr "Verzögerte Kan-Dora-Aufdeckung"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately."
+msgstr "Bei offenen und hinzugefügten Kans wird Kan-Dora beim Abwurf oder vor der nächsten Ersatz-Ziehung aufgedeckt. Bei verdeckten Kans sofort."

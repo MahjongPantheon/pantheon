@@ -25,7 +25,7 @@ import type {
 /** Portable replay data. Seats always refer to the initial East/South/West/North order. */
 export type ReplayEvent =
   | { type: 'draw'; seat: number; tile: number; replacement?: boolean; indicators?: number[] }
-  | { type: 'discard'; seat: number; tile: number; riichi?: boolean }
+  | { type: 'discard'; seat: number; tile: number; riichi?: boolean; indicators?: number[] }
   | { type: 'meld'; seat: number; meld: Meld; indicators?: number[] }
   | {
       type: 'end';
@@ -113,12 +113,12 @@ export function replayFrame(game: ReplayGame, round: ReplayRound, cursor: number
     }
     const seat = event.seat;
     frame.turn = seat;
+    if (event.indicators) frame.indicators = event.indicators;
     if (event.type === 'draw') {
       frame.hands[seat].push(event.tile);
       frame.obtained[seat].push(event.tile);
       frame.drawn = { seat, tile: event.tile };
       frame.remaining--;
-      if (event.indicators) frame.indicators = event.indicators;
     } else if (event.type === 'discard') {
       if (frame.drawn?.seat === seat && frame.drawn.tile === event.tile)
         frame.tsumogiri!.push(event.tile);
@@ -152,7 +152,6 @@ export function replayFrame(game: ReplayGame, round: ReplayRound, cursor: number
         seats: [seat],
         action: meld.type === 'chi' || meld.type === 'pon' ? meld.type : 'kan',
       };
-      if (event.indicators) frame.indicators = event.indicators;
     }
   }
   return frame;

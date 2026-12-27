@@ -51,6 +51,16 @@ it('copies the supported event rules including disabled red fives', () => {
   });
 });
 
+it.each([undefined, false, true])(
+  'preserves kan-dora timing through protobuf (%s)',
+  (delayedKanDora) => {
+    const decoded = RulesetConfig.decode(
+      RulesetConfig.encode(RulesetConfig.initialize({ delayedKanDora }))
+    );
+    expect(eventRuleset(decoded).delayedKanDora).toBe(delayedKanDora === true);
+  }
+);
+
 it('keeps assistance enabled for old configs and preserves independent optional flags through protobuf', () => {
   expect(eventAssistance(eventRuleset(RulesetConfig.initialize()))).toEqual({
     doraHighlights: true,

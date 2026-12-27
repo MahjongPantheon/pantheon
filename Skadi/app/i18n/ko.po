@@ -3759,3 +3759,7 @@ msgstr "플레이어 대기 중… (%1/%2 준비 완료)"
 #: app/i18n.ts
 msgid "Waiting for next round…"
 msgstr "다음 국을 기다리는 중…"
+
+#: app/i18n/lobbyRules.ts
+msgid "Delayed kan-dora reveal"
+msgstr "깡도라 지연 공개"

@@ -3341,3 +3341,11 @@ msgid ""
 "Prizes are sent when the tournament is finished. They can be claimed once "
 "and disappear seven days after claiming."
 msgstr "대회가 끝나면 보상이 발송됩니다. 보상은 한 번만 받을 수 있으며, 받은 뒤 7일이 지나면 보상 메시지가 삭제됩니다."
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "Delayed kan-dora reveal"
+msgstr "깡도라 지연 공개"
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately."
+msgstr "대명깡과 가깡은 버림패를 내거나 다음 영상패를 뽑기 직전에 깡도라를 공개합니다. 안깡은 즉시 공개합니다."

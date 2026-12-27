@@ -3807,3 +3807,7 @@ msgstr "Чаканне гульцоў… (гатовыя %1/%2)"
 #: app/i18n.ts
 msgid "Waiting for next round…"
 msgstr "Чаканне наступнай раздачы…"
+
+#: app/i18n/lobbyRules.ts
+msgid "Delayed kan-dora reveal"
+msgstr "Адкладзенае адкрыццё кандоры"

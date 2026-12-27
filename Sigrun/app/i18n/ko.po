@@ -2079,3 +2079,11 @@ msgstr "역만!"
 
 #~ msgid "Uma bonus type"
 #~ msgstr "우마 보너스 종류"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx
+msgid "Delayed kan-dora reveal"
+msgstr "깡도라 지연 공개"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately."
+msgstr "대명깡과 가깡은 버림패를 내거나 다음 영상패를 뽑기 직전에 깡도라를 공개합니다. 안깡은 즉시 공개합니다."

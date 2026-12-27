@@ -2829,3 +2829,7 @@ msgstr ""
 #: app/i18n.ts
 msgid "Waiting for next round…"
 msgstr ""
+
+#: app/i18n/lobbyRules.ts
+msgid "Delayed kan-dora reveal"
+msgstr ""

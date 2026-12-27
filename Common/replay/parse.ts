@@ -75,6 +75,8 @@ function parseRound(raw: unknown, game: ReplayGame): ReplayRound {
   let seat = round.index % 4;
   let replacement = false;
   let indicators = 1;
+  let pendingIndicators = 0;
+  let delayedKan = false;
   const frame = () => replayFrame(game, round, round.events.length);
   const valueMatches = (id: number, value: number) => tenhouTile(id, game.redDora) === value;
   const inHand = (who: number, value: number, excluded: number[] = []) => {
@@ -132,20 +134,31 @@ function parseRound(raw: unknown, game: ReplayGame): ReplayRound {
       if (item === undefined) break;
       if (typeof item === 'number') {
         const event: ReplayEvent = { type: 'draw', seat, tile: allocator.take(item), replacement };
-        if (replacement) event.indicators = dora.slice(0, ++indicators);
+        if (replacement) {
+          const retained = delayedKan ? 1 : 0;
+          indicators += pendingIndicators - retained;
+          pendingIndicators = retained;
+          event.indicators = dora.slice(0, indicators);
+        }
         round.events.push(event);
         replacement = false;
       } else if (typeof item === 'string') {
         const meld = call(item, seat);
         round.events.push({ type: 'meld', seat, meld });
-        if (meld.type === 'daiminkan') replacement = true;
+        if (meld.type === 'daiminkan') {
+          replacement = delayedKan = true;
+          pendingIndicators++;
+        }
       } else throw new Error('Invalid tenhou6 action');
     }
     const item = outs[seat][outgoing[seat]++];
     if (item === undefined) break; // Tsumo / robbed kan / last open call.
     if (item === 0) continue; // Daiminkan placeholder, followed by the replacement draw.
     if (typeof item === 'string' && /[ak]/.test(item)) {
-      round.events.push({ type: 'meld', seat, meld: call(item, seat) });
+      const meld = call(item, seat);
+      round.events.push({ type: 'meld', seat, meld });
+      pendingIndicators++;
+      delayedKan = meld.type === 'shominkan';
       replacement = true;
       continue;
     }
@@ -155,7 +168,13 @@ function parseRound(raw: unknown, game: ReplayGame): ReplayRound {
     const tile =
       value === 60 ? (drawn?.seat === seat ? drawn.tile : undefined) : inHand(seat, value);
     if (tile === undefined) throw new Error('Tsumogiri has no drawn tile');
-    round.events.push({ type: 'discard', seat, tile, ...(riichi ? { riichi: true } : {}) });
+    const event: ReplayEvent = { type: 'discard', seat, tile, ...(riichi ? { riichi: true } : {}) };
+    if (pendingIndicators) {
+      indicators += pendingIndicators;
+      pendingIndicators = 0;
+      event.indicators = dora.slice(0, indicators);
+    }
+    round.events.push(event);
     const caller = [0, 1, 2, 3].find((who) => {
       const next = takes[who][incoming[who]];
       if (who === seat || typeof next !== 'string' || !/[cpm]/.test(next)) return false;

@@ -3755,3 +3755,7 @@ msgstr "プレイヤーを待っています… (%1/%2 準備完了)"
 #: app/i18n.ts
 msgid "Waiting for next round…"
 msgstr "次の局を待っています…"
+
+#: app/i18n/lobbyRules.ts
+msgid "Delayed kan-dora reveal"
+msgstr "槓ドラの後めくり"

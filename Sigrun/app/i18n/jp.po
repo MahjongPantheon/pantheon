@@ -2068,3 +2068,11 @@ msgstr "役満！"
 
 #~ msgid "Uma bonus type"
 #~ msgstr "ウマの種類"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx
+msgid "Delayed kan-dora reveal"
+msgstr "槓ドラの後めくり"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately."
+msgstr "大明槓・加槓の槓ドラは、打牌時または次の嶺上牌を引く直前にめくります。暗槓は即めくりです。"

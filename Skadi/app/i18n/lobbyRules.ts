@@ -36,6 +36,7 @@ export function lobbyRuleRows(r: LobbyRules) {
     row(i18n._t('Decision time: reserve + turn'), `${timing.reserveMs / 1000} + ${timing.turnMs / 1000}`),
     row(i18n._t('Wait hints'), !r.disableWaitPopups),
     row(i18n._t('Dora highlights'), !r.disableDoraHighlights),
+    row(i18n._t('Delayed kan-dora reveal'), r.delayedKanDora === true),
   ]};
 }
 

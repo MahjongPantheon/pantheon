@@ -72,6 +72,7 @@ describe('Event creation', () => {
       startPoints: 40000,
       disableDoraHighlights: true,
       disableWaitPopups: true,
+      delayedKanDora: true,
       tonpuusen: true,
       withAkadora: false,
       turnDuration: TurnDuration.TURN_DURATION_60_20,
@@ -93,7 +94,12 @@ describe('Event creation', () => {
       event: {
         ...view.event,
         spectatorDelaySeconds: 0,
-        rulesetConfig: { ...rules, withAkadora: true, disableDoraHighlights: false },
+        rulesetConfig: {
+          ...rules,
+          withAkadora: true,
+          disableDoraHighlights: false,
+          delayedKanDora: false,
+        },
       },
     });
     expect((await model.getEventForEdit({ id: eventId })).event.rulesetConfig.withAkadora).toBe(
@@ -103,6 +109,7 @@ describe('Event creation', () => {
     expect((await model.getEventForEdit({ id: eventId })).event.rulesetConfig).toMatchObject({
       disableDoraHighlights: false,
       disableWaitPopups: true,
+      delayedKanDora: false,
     });
     for (const delay of [-1, 901, 0.5]) {
       await expect(

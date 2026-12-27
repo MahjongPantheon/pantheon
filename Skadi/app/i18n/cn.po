@@ -3680,3 +3680,7 @@ msgstr "等待玩家…（%1/%2 已准备）"
 #: app/i18n.ts
 msgid "Waiting for next round…"
 msgstr "等待下一局…"
+
+#: app/i18n/lobbyRules.ts
+msgid "Delayed kan-dora reveal"
+msgstr "延迟翻开杠宝牌"

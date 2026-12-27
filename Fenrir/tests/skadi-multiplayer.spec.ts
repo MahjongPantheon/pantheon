@@ -2194,6 +2194,11 @@ for (const scenario of ['pon', 'daiminkan', 'ankan', 'shominkan'] as const) {
       for (const client of game.pages) {
         await idle(client);
         const data = await status(client);
+        if (scenario !== 'pon') {
+          const count = scenario === 'ankan' ? 2 : 1;
+          expect(data.snapshot!.indicators).toHaveLength(count);
+          expect(data.state.currentRound.doraIndicators).toEqual(data.snapshot!.indicators);
+        }
         expect(data.state.currentRound.tilesRemaining).toBe(data.snapshot!.tilesRemaining);
         expect(data.snapshot!.tilesRemaining).toBe(wallBefore - (scenario === 'pon' ? 0 : 1));
         if (scenario !== 'pon') {
@@ -2227,6 +2232,12 @@ for (const scenario of ['pon', 'daiminkan', 'ankan', 'shominkan'] as const) {
       // A kan requires exactly one replacement draw, rather than an extra meld-discard window.
       if (scenario !== 'pon') expect(current.request?.type).toBe('egress_tileTaken');
       await discard(page, current.snapshot!.hand.at(-1)!);
+      if (scenario !== 'pon')
+        for (const client of game.pages) {
+          await expect.poll(async () => (await status(client)).snapshot!.indicators.length).toBe(2);
+          await idle(client);
+          expect((await status(client)).state.currentRound.doraIndicators).toHaveLength(2);
+        }
       expect(game.errors).toEqual([]);
     } finally {
       await game.close();
@@ -2659,6 +2670,7 @@ test('SKADI-031: registered Pantheon events are playable lobbies and completed s
       withAkadora: false,
       turnDuration: '30+10',
       tonpuusen: true,
+      delayedKanDora: true,
     });
     await setupContext.close();
     const login = async (
@@ -2717,6 +2729,7 @@ test('SKADI-031: registered Pantheon events are playable lobbies and completed s
       [1, '35,000'],
       [14, '—'],
       [19, '30 + 10'],
+      [22, '✓'],
     ] as const)
       expect(lobbyRules.find((c) => c.name === `lobby-rule-value-${index}`)?.text).toBe(value);
     await page.screenshot({ path: test.info().outputPath('event-lobby-effective-rules.png') });
@@ -2813,6 +2826,7 @@ test('SKADI-031: registered Pantheon events are playable lobbies and completed s
       tonpuusen: true,
       akadora: false,
       turnDuration: 'TURN_DURATION_30_10',
+      delayedKanDora: true,
     });
     expect(archive.entries.some((entry: { state?: unknown }) => entry.state)).toBe(true);
     expect(

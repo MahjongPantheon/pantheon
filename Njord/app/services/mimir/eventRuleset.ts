@@ -48,6 +48,7 @@ export function eventRuleset(rules: RulesetConfig): Ruleset {
     turnDuration: rules.turnDuration,
     disableDoraHighlights: rules.disableDoraHighlights === true,
     disableWaitPopups: rules.disableWaitPopups === true,
+    delayedKanDora: rules.delayedKanDora === true,
     agariyame: rules.withLeadingDealerGameOver,
     stackingYakumans: rules.withMultiYakumans,
     nagashiMangan: rules.withNagashiMangan,

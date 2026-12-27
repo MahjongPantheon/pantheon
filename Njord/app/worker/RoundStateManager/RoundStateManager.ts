@@ -21,7 +21,6 @@ import { calc, Tile, Yaku as YakuRRS } from 'riichi-rs-node';
 import {
   toClosedPart,
   toClosedPartRRS,
-  toDoraRRS,
   toDoraTypesRRS,
   toOpenPartRRS,
 } from '../../util/tileIdConversions';
@@ -283,6 +282,11 @@ export class RoundStateManager {
    */
   public takeReplacementTile() {
     this.clearTemporaryFuriten();
+    // A previous open kan opens only after this kan's robbery window closes.
+    // This kan's own indicator stays hidden through its first replacement draw.
+    this.state.roundState.pendingKanDora =
+      this.state.roundState.pendingKanDraw === 'delayed' ? 1 : 0;
+    delete this.state.roundState.pendingKanDraw;
     const replacementTile = this.state.roundState.deadWall.shift()!;
     const tile = this.state.roundState.wall.pop()!;
     this.state.roundState.deadWall.push(tile);
@@ -323,6 +327,7 @@ export class RoundStateManager {
    * @param riichi If riichi is declared on this discard
    */
   public discardTile(tile: number, riichi?: boolean) {
+    delete this.state.roundState.pendingKanDora;
     this.state.roundState.rinshan = false; // nullify rinshan indicator in case of any discard
     this.state.roundState.hands[this.state.players[this.state.roundState.currentMovePlayerIndex]] =
       this.state.roundState.hands[
@@ -478,7 +483,7 @@ export class RoundStateManager {
     for (const id in this.state.roundState.riichi) {
       this.state.roundState.ippatsuBroken[id] = true;
     }
-    this.state.roundState.kanCount++;
+    this.prepareKan(true);
     this.state.roundState.rinshan = true;
 
     this.onActionHandler?.({
@@ -516,7 +521,7 @@ export class RoundStateManager {
     for (const id in this.state.roundState.riichi) {
       this.state.roundState.ippatsuBroken[id] = true;
     }
-    this.state.roundState.kanCount++;
+    this.prepareKan(false);
     this.state.roundState.rinshan = true;
     this.state.roundState.tileToRob = tiles[0];
 
@@ -569,7 +574,7 @@ export class RoundStateManager {
       this.state.roundState.hands[
         this.state.players[this.state.roundState.currentMovePlayerIndex]
       ].filter((t) => t !== tile);
-    this.state.roundState.kanCount++;
+    this.prepareKan(true);
     this.state.roundState.rinshan = true;
 
     this.onActionHandler?.({
@@ -1592,22 +1597,30 @@ export class RoundStateManager {
     }
   }
 
+  private prepareKan(open: boolean) {
+    const round = this.state.roundState;
+    round.kanCount++;
+    round.pendingKanDora = (round.pendingKanDora ?? 0) + 1;
+    round.pendingKanDraw = open && this.state.ruleset.delayedKanDora ? 'delayed' : 'immediate';
+  }
+
   public getIndicatorTiles(ura = false) {
-    const { deadWall, kanCount } = this.state.roundState;
+    const { deadWall, kanCount, pendingKanDora = 0, pendingKanDraw } = this.state.roundState;
+    // The dead wall has not shifted yet while a declared kan can still be robbed.
+    const start = 4 - kanCount + (pendingKanDraw ? 1 : 0);
     return Array.from(
-      { length: kanCount + 1 },
-      (_, index) => deadWall[4 - kanCount + index * 2 + (ura ? 1 : 0)]
+      { length: kanCount - pendingKanDora + 1 },
+      (_, index) => deadWall[start + index * 2 + (ura ? 1 : 0)]
     );
   }
 
   public getIndicators(withUra = false) {
-    const { dora, uradora } = toDoraRRS(
-      this.state.roundState.deadWall,
-      this.state.roundState.kanCount,
-      withUra
+    return toDoraTypesRRS(
+      toClosedPartRRS([
+        ...this.getIndicatorTiles(),
+        ...(withUra ? this.getIndicatorTiles(true) : []),
+      ])
     );
-
-    return toDoraTypesRRS(withUra ? [...dora, ...uradora] : dora);
   }
 
   private winningYaku(result: ReturnType<typeof calc>, player: number, winningTile?: number) {
@@ -1615,12 +1628,7 @@ export class RoundStateManager {
     // Keep its han/fu/payments, but identify the ura portion for clients and replays.
     if (!result.yaku[YakuRRS.Dora] || this.state.roundState.riichi[player] === undefined)
       return result.yaku;
-    const { uradora } = toDoraRRS(
-      this.state.roundState.deadWall,
-      this.state.roundState.kanCount,
-      true
-    );
-    const bonuses = toDoraTypesRRS(uradora);
+    const bonuses = toDoraTypesRRS(toClosedPartRRS(this.getIndicatorTiles(true)));
     const hand = toClosedPartRRS([
       ...this.state.roundState.hands[player],
       ...(this.state.roundState.melds[player] ?? []).flatMap((meld) => meld.tileIds),

@@ -75,6 +75,17 @@ afterEach(() => {
 });
 const checkbox = (name: string) =>
   container.querySelector<HTMLInputElement>(`[data-testid="forseti-pantheon-${name}"]`)!;
+it('preserves immediate reveal for old events and saves either kan-dora timing', () => {
+  expect(checkbox('delayed-kan-dora').checked).toBe(false);
+  act(() => checkbox('delayed-kan-dora').click());
+  expect(form.getValues().ruleset.delayedKanDora).toBe(true);
+  act(() => checkbox('delayed-kan-dora').click());
+  expect(form.getValues().ruleset.delayedKanDora).toBe(false);
+  act(() => form.setFieldValue('ruleset.delayedKanDora', true));
+  expect(checkbox('delayed-kan-dora').checked).toBe(true);
+  act(() => form.reset());
+  expect(checkbox('delayed-kan-dora').checked).toBe(false);
+});
 it('enables both aids for older events and saves each control independently', () => {
   expect(checkbox('dora-highlights').checked).toBe(true);
   expect(checkbox('wait-popups').checked).toBe(true);

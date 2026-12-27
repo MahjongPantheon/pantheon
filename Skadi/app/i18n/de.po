@@ -3852,3 +3852,7 @@ msgstr "Warte auf Spieler… (%1/%2 bereit)"
 #: app/i18n.ts
 msgid "Waiting for next round…"
 msgstr "Warte auf die nächste Runde…"
+
+#: app/i18n/lobbyRules.ts
+msgid "Delayed kan-dora reveal"
+msgstr "Verzögerte Kan-Dora-Aufdeckung"

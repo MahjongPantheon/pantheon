@@ -244,6 +244,7 @@ it('previews exactly the Pantheon game choices and renders them on the server', 
       withKazoe: true,
       withKuitan: true,
       turnDuration: TurnDuration.TURN_DURATION_60_20,
+      delayedKanDora: true,
     },
   };
   const content = (
@@ -260,9 +261,10 @@ it('previews exactly the Pantheon game choices and renders them on the server', 
   expect(screen.getByLabelText<HTMLInputElement>('Akadora').checked).toBe(false);
   expect(screen.getByLabelText<HTMLInputElement>('Kazoe yakuman').checked).toBe(true);
   expect(screen.getByLabelText<HTMLInputElement>('Turn duration').value).toBe('60+20');
+  expect(screen.getByLabelText<HTMLInputElement>('Delayed kan-dora reveal').checked).toBe(true);
   expect(screen.queryByLabelText('Lobby ID')).toBeNull();
   expect(screen.queryByLabelText('Chips value')).toBeNull();
-  expect(container.querySelectorAll('input[type="checkbox"]')).toHaveLength(8);
+  expect(container.querySelectorAll('input[type="checkbox"]')).toHaveLength(9);
   for (const field of container.querySelectorAll('input')) expect(field.readOnly).toBe(true);
   expect(renderToString(content)).toContain('60+20');
 });
