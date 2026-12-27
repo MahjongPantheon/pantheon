@@ -85,26 +85,31 @@ The selection is saved on this browser and applies to play, spectating, replays,
 waits, dora, result hands and replay walls, including Zen mode. Switching keeps
 using the prepared artwork until the selected atlas finishes loading.
 
-Each style uses one 1856 × 1660 atlas with 34 padded cells. The original atlas
-preserves every source RGBA pixel. The FluffyStuff style is exported from the
-hand-edited [FluffyStuff vector atlas](artwork/tile-values-fluffystuff.svg), with its
-guides and preview background hidden. Regenerate the game PNG after saving SVG
-edits with `./run exec Skadi node web/aligned-tiles.mjs --write`.
+Each style uses one 1856 × 1660 AVIF atlas with 34 padded cells. All three use
+the character/background baseline: 10-bit YUV 4:2:2, quantizer 24 for color and
+alpha. The original atlas retains the original artwork layout. FluffyStuff is
+exported from the hand-edited [FluffyStuff vector atlas](artwork/tile-values-fluffystuff.svg), with its
+guides and preview background hidden. Export a temporary PNG after saving SVG
+edits with `./run exec Skadi node web/aligned-tiles.mjs --write`, then compress it with
+`node Skadi/web/compress-tile-atlas.mjs aligned Skadi/test-results/tile-values-aligned.png`.
 WarL0ckNet uses the edited [WarL0ckNet vector atlas](artwork/tile-values-warlock.svg);
-regenerate its game PNG with
-`./run exec Skadi node web/export-vector-tiles.mjs assets/tiles/tile-values-warlock.png artwork/tile-values-warlock.svg`.
+export its temporary PNG with
+`./run exec Skadi node web/export-vector-tiles.mjs test-results/tile-values-warlock.png artwork/tile-values-warlock.svg`,
+then run `node Skadi/web/compress-tile-atlas.mjs warlock Skadi/test-results/tile-values-warlock.png`.
+Compression runs on the authoring host with libavif's `avifenc` installed.
 The exporters never rewrite the SVGs. Red-five tinting preserves white details in both 3D and canvas
-tiles. Source frame hashes and atlas geometry live in `artwork/tile-atlas.json`;
-asset attribution is recorded in `public/ASSETS-LICENSE.txt`.
+tiles. Source frame hashes and atlas geometry live in `artwork/tile-atlas.json`.
+`artwork/tile-encodings.json` records source/export fingerprints and encoder settings.
+Asset attribution is recorded in `public/ASSETS-LICENSE.txt`.
 
 Open the authoring previews [Original](artwork/tile-values-original.guides.svg) or
 [Photo layout](artwork/tile-values-aligned.guides.svg) to see the atlas boundaries.
 Blue borders mark the 200 × 300 artwork cells; dashed gray borders include their
 16 px padding. Labels identify each tile kind, including the blank Haku cell.
 The SVGs have separate background, linked artwork and guides layers for editors.
-They reference the game PNGs, so artwork edits appear on reopening the preview.
+They reference the game AVIFs, so exported edits appear on reopening the preview.
 These previews live outside `assets` and are excluded from the game build;
-the runtime PNGs contain no guides. Regenerate the previews after changing atlas
+the runtime AVIFs contain no guides. Regenerate the previews after changing atlas
 geometry with `./run exec Skadi node web/tile-atlas-guides.mjs --write`.
 
 For editing individual tile elements, use the self-contained

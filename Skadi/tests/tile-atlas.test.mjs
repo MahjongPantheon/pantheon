@@ -19,7 +19,15 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { spec, frame, rgba, cropPixels, originalUrl, warlockUrl } from '../web/tile-atlas.mjs';
+import {
+  spec,
+  frame,
+  rgba,
+  cropPixels,
+  originalUrl,
+  alignedUrl,
+  warlockUrl,
+} from '../web/tile-atlas.mjs';
 import { vectorAtlasPng, vectorAtlasUrl } from '../web/export-vector-tiles.mjs';
 
 for (const [name, url] of [
@@ -53,20 +61,46 @@ for (const [name, url] of [
   });
 }
 
-test('one original atlas preserves all 34 source images exactly', async () => {
-  const image = rgba(await readFile(originalUrl));
-  assert.deepEqual([image.width, image.height], [1856, 1660]);
+test('all tile styles use fingerprinted AVIF atlases without retained runtime PNGs', async () => {
+  const encodings = JSON.parse(
+    await readFile(new URL('../artwork/tile-encodings.json', import.meta.url), 'utf8')
+  );
   assert.equal(spec.frames.length, 34);
-  for (const [kind, source] of spec.frames.entries()) {
-    const bytes = cropPixels(image, frame(kind));
-    assert.equal(createHash('sha256').update(bytes).digest('hex'), source.sha256, source.name);
-    const alpha = bytes.filter((_, index) => index % 4 === 3);
+  for (const [style, url] of [
+    ['original', originalUrl],
+    ['aligned', alignedUrl],
+    ['warlock', warlockUrl],
+  ]) {
+    const bytes = await readFile(url);
+    assert.equal(bytes.toString('ascii', 4, 12), 'ftypavif');
     assert.equal(
-      alpha.some((value) => value !== 0),
-      kind !== 31,
-      source.name
+      createHash('sha256').update(bytes).digest('hex'),
+      encodings[style].avifSha256,
+      style
     );
+    assert.deepEqual(encodings[style].encoderArgs, [
+      '-j',
+      '2',
+      '-d',
+      '10',
+      '-y',
+      '422',
+      '--min',
+      '24',
+      '--max',
+      '24',
+      '--minalpha',
+      '24',
+      '--maxalpha',
+      '24',
+    ]);
   }
+  assert.equal(
+    (await readdir(new URL('../assets/tiles/', import.meta.url))).some((name) =>
+      name.endsWith('.png')
+    ),
+    false
+  );
   const files = await readdir(new URL('../assets/', import.meta.url));
   assert.equal(
     files.some((name) =>
@@ -76,21 +110,19 @@ test('one original atlas preserves all 34 source images exactly', async () => {
   );
 });
 
-test('aligned game atlas matches the edited SVG export exactly', async () => {
-  const { alignedUrl } = await import('../web/tile-atlas.mjs');
-  assert.deepEqual(
-    await readFile(alignedUrl),
-    vectorAtlasPng(await readFile(vectorAtlasUrl, 'utf8')),
-    'Regenerate with node web/aligned-tiles.mjs --write'
-  );
-});
-
-test('WarL0ckNet game atlas matches the edited SVG export exactly', async () => {
-  assert.deepEqual(
-    await readFile(warlockUrl),
-    vectorAtlasPng(
-      await readFile(new URL('../artwork/tile-values-warlock.svg', import.meta.url), 'utf8')
-    ),
-    'Regenerate with node web/export-vector-tiles.mjs assets/tiles/tile-values-warlock.png artwork/tile-values-warlock.svg'
-  );
-});
+for (const [style, source] of [
+  ['aligned', vectorAtlasUrl],
+  ['warlock', new URL('../artwork/tile-values-warlock.svg', import.meta.url)],
+]) {
+  test(`${style} game atlas comes from the current edited SVG`, async () => {
+    const encodings = JSON.parse(
+      await readFile(new URL('../artwork/tile-encodings.json', import.meta.url), 'utf8')
+    );
+    const png = vectorAtlasPng(await readFile(source, 'utf8'));
+    assert.equal(
+      createHash('sha256').update(png).digest('hex'),
+      encodings[style].sourceSha256,
+      'Export the edited SVG and run web/compress-tile-atlas.mjs before committing'
+    );
+  });
+}

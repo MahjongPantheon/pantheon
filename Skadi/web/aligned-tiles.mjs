@@ -16,9 +16,15 @@
  */
 
 // The hand-edited SVG is the source of the aligned game atlas.
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { vectorAtlasPng, vectorAtlasUrl } from './export-vector-tiles.mjs';
-import { alignedUrl } from './tile-atlas.mjs';
 
 if (process.argv[2] !== '--write') throw new Error('Use --write to regenerate the aligned atlas');
-await writeFile(alignedUrl, vectorAtlasPng(await readFile(vectorAtlasUrl, 'utf8')));
+await mkdir(new URL('../test-results/', import.meta.url), { recursive: true });
+await writeFile(
+  new URL('../test-results/tile-values-aligned.png', import.meta.url),
+  vectorAtlasPng(await readFile(vectorAtlasUrl, 'utf8'))
+);
+console.log(
+  'PNG staged. From the repository root, run node Skadi/web/compress-tile-atlas.mjs aligned Skadi/test-results/tile-values-aligned.png'
+);

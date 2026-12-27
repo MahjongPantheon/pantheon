@@ -44,8 +44,8 @@
     <rect x="1408" y="1344" width="200" height="300" fill="#f1f5f9"/>
     <rect x="1640" y="1344" width="200" height="300" fill="#f1f5f9"/>
   </g>
-  <g id="artwork" inkscape:groupmode="layer" inkscape:label="Artwork (linked game PNG)">
-    <image href="../assets/tiles/tile-values-aligned.png" width="1856" height="1660"/>
+  <g id="artwork" inkscape:groupmode="layer" inkscape:label="Artwork (linked game AVIF)">
+    <image href="../assets/tiles/tile-values-aligned.avif" width="1856" height="1660"/>
   </g>
   <g id="guides" inkscape:groupmode="layer" inkscape:label="Guides" sodipodi:insensitive="true">
     <g id="cell-0">

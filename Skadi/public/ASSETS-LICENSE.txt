@@ -25,8 +25,8 @@ THIRD-PARTY EXCEPTIONS AND ATTRIBUTION
    MAN_1.avif through MAN_9.avif, PIN_1.avif through PIN_9.avif,
    SOU_1.avif through SOU_9.avif, and TON.avif, NAN.avif, SHA.avif, PEI.avif,
    HAKU.avif, HATSU.avif and CHUN.avif. They are packed into
-   tiles/tile-values-original.png, which retains GNU GPL version 3.
-   tiles/tile-values-warlock.png is rendered from the hand-edited
+   tiles/tile-values-original.avif, which retains GNU GPL version 3.
+   tiles/tile-values-warlock.avif is rendered from the hand-edited
    artwork/tile-values-warlock.svg, whose source vectors are simple_images/*.svg
    from the same project at revision 72bc9f6d29f86cf2c9f516462fb34121f8b82d5d.
    This separate WarL0ckNet option also retains GNU GPL version 3.
@@ -40,7 +40,7 @@ THIRD-PARTY EXCEPTIONS AND ATTRIBUTION
    Full original copyright and OFL text is included below. The CC grant does
    not relicense the font software.
 
-3. The aligned tile atlas (tiles/tile-values-aligned.png) is rendered from
+3. The aligned tile atlas (tiles/tile-values-aligned.avif) is rendered from
    artwork/tile-values-fluffystuff.svg, edited by Pantheon contributors.
    Its source vectors are FluffyStuff's Regular tile set at revision
    26e127ba2117f45cdce5ea0225748cc0cfad3169:

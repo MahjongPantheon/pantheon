@@ -206,7 +206,7 @@ test('SKADI-065: interface navigation stays interactive while page artwork loads
       await route.continue();
     }
   );
-  await page.route('**/assets/tiles/tile-values-original.png', async (route) => {
+  await page.route('**/assets/tiles/tile-values-original.avif', async (route) => {
     ++faceRequests;
     await artworkHeld;
     await route.continue();

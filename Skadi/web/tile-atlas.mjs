@@ -21,9 +21,9 @@ import { inflateSync } from 'node:zlib';
 export const spec = JSON.parse(
   await readFile(new URL('../artwork/tile-atlas.json', import.meta.url), 'utf8')
 );
-export const originalUrl = new URL('../assets/tiles/tile-values-original.png', import.meta.url);
-export const alignedUrl = new URL('../assets/tiles/tile-values-aligned.png', import.meta.url);
-export const warlockUrl = new URL('../assets/tiles/tile-values-warlock.png', import.meta.url);
+export const originalUrl = new URL('../assets/tiles/tile-values-original.avif', import.meta.url);
+export const alignedUrl = new URL('../assets/tiles/tile-values-aligned.avif', import.meta.url);
+export const warlockUrl = new URL('../assets/tiles/tile-values-warlock.avif', import.meta.url);
 export function frame(index) {
   const [w, h] = spec.cell,
     p = spec.padding;

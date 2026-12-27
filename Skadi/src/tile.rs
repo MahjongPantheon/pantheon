@@ -60,9 +60,9 @@ pub fn artwork(state: &serde_json::Value) -> &'static str {
 }
 pub fn atlas_name(style: &str) -> &'static str {
   match style {
-    "aligned" => "tiles/tile-values-aligned.png",
-    "warlock" => "tiles/tile-values-warlock.png",
-    _ => "tiles/tile-values-original.png",
+    "aligned" => "tiles/tile-values-aligned.avif",
+    "warlock" => "tiles/tile-values-warlock.avif",
+    _ => "tiles/tile-values-original.avif",
   }
 }
 pub fn model(state: &serde_json::Value) -> &'static str {
@@ -165,9 +165,9 @@ mod tests {
   #[test]
   fn artwork_choices_use_their_own_atlas_and_default_to_original() {
     for (style, name) in [
-      ("original", "tiles/tile-values-original.png"),
-      ("aligned", "tiles/tile-values-aligned.png"),
-      ("warlock", "tiles/tile-values-warlock.png"),
+      ("original", "tiles/tile-values-original.avif"),
+      ("aligned", "tiles/tile-values-aligned.avif"),
+      ("warlock", "tiles/tile-values-warlock.avif"),
     ] {
       assert_eq!(artwork(&serde_json::json!({"tileArtwork": style})), style);
       assert_eq!(atlas_name(style), name);

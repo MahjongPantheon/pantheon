@@ -51,8 +51,8 @@ for (const [style, title] of [
     <rect width="${width}" height="${height}" fill="#e2e8f0"/>
 ${backgrounds.join('\n')}
   </g>
-  <g id="artwork" inkscape:groupmode="layer" inkscape:label="Artwork (linked game PNG)">
-    <image href="../assets/tiles/tile-values-${style}.png" width="${width}" height="${height}"/>
+  <g id="artwork" inkscape:groupmode="layer" inkscape:label="Artwork (linked game AVIF)">
+    <image href="../assets/tiles/tile-values-${style}.avif" width="${width}" height="${height}"/>
   </g>
   <g id="guides" inkscape:groupmode="layer" inkscape:label="Guides" sodipodi:insensitive="true">
 ${guides.join('\n')}

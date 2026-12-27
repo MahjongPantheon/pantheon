@@ -37,7 +37,7 @@ test('tile values use one atlas with all 34 original cells', async ({ page, requ
   await page.waitForFunction(() => !!(window as any).__skadiSceneTest);
   await page.evaluate(() => (window as any).__skadiSceneTest.whenIdle());
   expect(images.filter((path) => path.includes('/tiles/tile-values-'))).toEqual([
-    '/assets/tiles/tile-values-original.png',
+    '/assets/tiles/tile-values-original.avif',
   ]);
   expect(
     images.some((path) =>
@@ -46,9 +46,59 @@ test('tile values use one atlas with all 34 original cells', async ({ page, requ
   ).toBe(false);
   const scene = await page.evaluate(() => (window as any).__skadiSceneTest.inspect());
   expect(scene.tileArtwork).toBe('original');
-  expect(new URL(scene.tileAtlas).pathname).toBe('/assets/tiles/tile-values-original.png');
-  const atlas = await (await request.get(scene.tileAtlas)).body();
-  expect([atlas.readUInt32BE(16), atlas.readUInt32BE(20)]).toEqual([1856, 1660]);
+  expect(new URL(scene.tileAtlas).pathname).toBe('/assets/tiles/tile-values-original.avif');
+  const atlas = await request.get(scene.tileAtlas);
+  expect(atlas.headers()['content-type']).toContain('image/avif');
+  const dimensions = await page.evaluate(async (source) => {
+    const image = new Image();
+    image.src = source;
+    await image.decode();
+    return [image.naturalWidth, image.naturalHeight];
+  }, scene.tileAtlas);
+  expect(dimensions).toEqual([1856, 1660]);
+});
+
+test('all compressed tile atlases retain transparent padding and the blank white dragon', async ({
+  page,
+}) => {
+  await page.goto(new URL('/__scene-tests__', process.env.SKADI_URL).href);
+  await page.waitForFunction(() => !!(window as any).__skadiSceneTest);
+  await page.evaluate(() => (window as any).__skadiSceneTest.whenIdle());
+  for (const style of ['original', 'aligned', 'warlock']) {
+    const decoded = await page.evaluate(async (artwork) => {
+      const image = new Image();
+      image.src = `/assets/tiles/tile-values-${artwork}.avif`;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const context = canvas.getContext('2d')!;
+      context.drawImage(image, 0, 0);
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      const cells = Array.from({ length: 40 }, () => 0);
+      let paddingAlpha = 0;
+      for (let y = 0; y < canvas.height; y++) {
+        for (let x = 0; x < canvas.width; x++) {
+          const alpha = pixels[(y * canvas.width + x) * 4 + 3];
+          const cx = x % 232,
+            cy = y % 332;
+          if (cx < 8 || cx >= 224 || cy < 8 || cy >= 324)
+            paddingAlpha = Math.max(paddingAlpha, alpha);
+          if (cx >= 16 && cx < 216 && cy >= 16 && cy < 316) {
+            const cell = Math.floor(y / 332) * 8 + Math.floor(x / 232);
+            cells[cell] = Math.max(cells[cell], alpha);
+          }
+        }
+      }
+      return { width: canvas.width, height: canvas.height, cells, paddingAlpha };
+    }, style);
+    expect([decoded.width, decoded.height]).toEqual([1856, 1660]);
+    expect(decoded.paddingAlpha).toBeLessThanOrEqual(4);
+    for (const [kind, alpha] of decoded.cells.entries()) {
+      if (kind < 34 && kind !== 31) expect(alpha).toBeGreaterThan(200);
+      else expect(alpha).toBeLessThanOrEqual(4);
+    }
+  }
 });
 
 for (const [style, label] of [
@@ -80,7 +130,7 @@ for (const [style, label] of [
     const held = new Promise<void>((resolve) => {
       release = resolve;
     });
-    await page.route(`**/assets/tiles/tile-values-${style}.png`, async (route) => {
+    await page.route(`**/assets/tiles/tile-values-${style}.avif`, async (route) => {
       requested = true;
       await held;
       await route.continue();

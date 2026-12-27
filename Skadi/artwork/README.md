@@ -2,8 +2,8 @@
 
 Open either editable atlas in an SVG editor:
 
-- [FluffyStuff](tile-values-fluffystuff.svg), the source of the aligned game PNG.
-- [WarL0ckNet](tile-values-warlock.svg), the source of the WarL0ckNet game PNG.
+- [FluffyStuff](tile-values-fluffystuff.svg), the source of the aligned game AVIF.
+- [WarL0ckNet](tile-values-warlock.svg), the source of the WarL0ckNet game AVIF.
 
 Both files are self-contained vector artwork: paths, circles, ellipses and groups.
 They have no bitmap images, external resources or linked clones.
@@ -27,22 +27,37 @@ The game export clips each artwork cell to its blue border, keeping the surround
 padding transparent even when an edited mark extends past that border.
 
 Save edits directly to the SVG. For the FluffyStuff source, regenerate the aligned
-**FluffyStuff** game PNG after saving (the former Photo layout option):
+**FluffyStuff** game atlas after saving (the former Photo layout option):
 
 ```sh
 ./run exec Skadi node web/aligned-tiles.mjs --write
+node Skadi/web/compress-tile-atlas.mjs aligned Skadi/test-results/tile-values-aligned.png
 ```
 
-This updates `assets/tiles/tile-values-aligned.png`, hiding both helper layers.
-For the WarL0ckNet source, regenerate its separate game PNG:
+The first command stages an ignored PNG with both helper layers hidden. The second
+encodes `assets/tiles/tile-values-aligned.avif`. Compression runs on the authoring
+host with libavif's `avifenc` installed. It uses the character/background baseline:
+10-bit YUV 4:2:2, quantizer 24 for both color and alpha:
 
 ```sh
-./run exec Skadi node web/export-vector-tiles.mjs assets/tiles/tile-values-warlock.png artwork/tile-values-warlock.svg
+avifenc -j 2 -d 10 -y 422 --min 24 --max 24 --minalpha 24 --maxalpha 24 input.png output.avif
 ```
 
-This updates only `assets/tiles/tile-values-warlock.png`. Warl0ckNet S (Original)
+For the WarL0ckNet source, regenerate its separate game AVIF:
+
+```sh
+./run exec Skadi node web/export-vector-tiles.mjs test-results/tile-values-warlock.png artwork/tile-values-warlock.svg
+node Skadi/web/compress-tile-atlas.mjs warlock Skadi/test-results/tile-values-warlock.png
+```
+
+This updates only `assets/tiles/tile-values-warlock.avif`. Warl0ckNet S (Original)
 and FluffyStuff remain available in Settings alongside Warl0ckNet. Neither exporter rewrites the
 editable SVGs, and the guide-preview generator also leaves them untouched.
+The compressor records source PNG and AVIF hashes in `tile-encodings.json`, so tests
+detect edited SVGs that have not been exported. Runtime assets contain only AVIFs;
+temporary PNGs stay in the ignored `test-results` directory. The original lossless
+raster atlas remains in Git history before the AVIF conversion; its per-cell
+fingerprints remain in `tile-atlas.json`.
 
 Export an ink-only transparent PNG with both helper layers automatically hidden:
 
@@ -51,7 +66,7 @@ Export an ink-only transparent PNG with both helper layers automatically hidden:
 ```
 
 The output destination is explicit. The command above creates a preview in the
-ignored test-results directory and leaves the game PNGs unchanged. In a graphical
+ignored test-results directory and leaves the game AVIFs unchanged. In a graphical
 editor, hide **Guides** and **Preview background**, then export the entire page at
 1856 × 1660 px with a transparent background.
 
@@ -61,7 +76,7 @@ To export the alternate WarL0ckNet source, pass its filename explicitly:
 ./run exec Skadi node web/export-vector-tiles.mjs test-results/tile-values-warlock.png artwork/tile-values-warlock.svg
 ```
 
-This preview command leaves the game PNGs unchanged.
+This preview command leaves the game AVIFs unchanged.
 
 ## FluffyStuff source and license
 
@@ -79,7 +94,7 @@ states:
 > This work is in the public domain. For more information, visit https://creativecommons.org/publicdomain/zero/1.0/.
 
 The linked `tile-values-original.guides.svg` and `tile-values-aligned.guides.svg`
-files are previews of the existing game PNGs. The FluffyStuff and WarL0ckNet SVGs
+files are previews of the existing game AVIFs. The FluffyStuff and WarL0ckNet SVGs
 are the separate editable vector sources.
 
 ## WarL0ckNet source and license
