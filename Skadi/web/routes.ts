@@ -65,10 +65,13 @@ export async function replay() {
   };
 }
 
-export function watch(show: (packet?: object, status?: string, waiting?: boolean) => void) {
-  const matchId = location.pathname.slice('/watch/'.length);
+export function watch(
+  show: (packet?: object, status?: string, waiting?: boolean) => void,
+  route?: { matchId: string; lobby: number; exit(): void }
+) {
+  const matchId = route?.matchId ?? location.pathname.slice('/watch/'.length);
   if (!spectatorMatchPattern.test(matchId)) throw Error(i18n._t('Game unavailable'));
-  let lobby = Number(new URLSearchParams(location.search).get('lobby')) || 0;
+  let lobby = route?.lobby ?? (Number(new URLSearchParams(location.search).get('lobby')) || 0);
   const id = storage.getPersonId(),
     token = storage.getAuthToken();
   const login = () => location.assign('/?watch=' + matchId + '&lobby=' + lobby);
@@ -199,7 +202,7 @@ export function watch(show: (packet?: object, status?: string, waiting?: boolean
   socket.connect();
   return {
     close: queue.closeResults,
-    exit: () => location.assign('/?lobby=' + lobby + '&watchList=1'),
+    exit: route?.exit ?? (() => location.assign('/?lobby=' + lobby + '&watchList=1')),
     stop: () => {
       clearTimeout(retry);
       clearInterval(countdown);

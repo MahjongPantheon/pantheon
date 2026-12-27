@@ -810,7 +810,7 @@ export class MenuModel {
     socket.connect();
     this.changed();
   }
-  private stopWatch() {
+  stopWatch() {
     clearInterval(this.watchTimer);
     this.watchSocket?.disconnect();
     this.watchSocket = undefined;

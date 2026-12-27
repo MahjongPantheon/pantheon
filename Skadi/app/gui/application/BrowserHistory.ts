@@ -17,7 +17,7 @@
 
 type Entry<T> = { state: T; key: string };
 
-/** Same-document navigation: history entries never contain credentials or change the URL. */
+/** Same-document navigation: history entries contain only an opaque session marker. */
 export class BrowserHistory<T> {
   private readonly session = Array.from(crypto.getRandomValues(new Uint32Array(4)), (value) =>
     value.toString(16)
@@ -61,6 +61,7 @@ export class BrowserHistory<T> {
       locked(): boolean;
       guard?(): boolean;
       canApply?(state: T): boolean;
+      url?(state: T): string;
     }
   ) {
     const state = options.read();
@@ -68,8 +69,8 @@ export class BrowserHistory<T> {
     this.entries.set(0, entry);
     this.entries.set(1, entry);
     // A same-document base also protects a game restored immediately after loading.
-    window.history.replaceState(this.marker(0), '');
-    window.history.pushState(this.marker(1), '');
+    window.history.replaceState(this.marker(0), '', options.url?.(state));
+    window.history.pushState(this.marker(1), '', options.url?.(state));
     window.addEventListener('popstate', this.pop);
   }
 
@@ -110,7 +111,7 @@ export class BrowserHistory<T> {
     }
     for (const index of this.entries.keys()) if (index > this.index) this.entries.delete(index);
     this.entries.set(++this.index, { state, key });
-    window.history.pushState(this.marker(this.index), '');
+    window.history.pushState(this.marker(this.index), '', this.options.url?.(state));
   }
 
   back(target?: { matches(state: T): boolean; fallback: T }) {
@@ -126,7 +127,11 @@ export class BrowserHistory<T> {
         const entry = { state: target.fallback, key: this.options.key(target.fallback) };
         this.entries.set(this.index, entry);
         if (this.index === 1) this.entries.set(0, entry);
-        window.history.replaceState(this.marker(this.index), '');
+        window.history.replaceState(
+          this.marker(this.index),
+          '',
+          this.options.url?.(target.fallback)
+        );
         this.restore(target.fallback);
         return true;
       }

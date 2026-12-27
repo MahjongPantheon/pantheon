@@ -68,6 +68,7 @@ import { env } from '../app/env';
 import { replay, watch } from './routes';
 import { replayIdPattern, type ReplayGame } from '../../Common/replay/model';
 import { encodeTenhou6, tenhou6Only } from '../../Common/replay/encode';
+import { spectatorMatchPattern } from '../../Common/spectator';
 
 const inputSettings = () => ({
   ...gameInputSettings(),
@@ -299,7 +300,10 @@ export class Bridge {
   get nativeModalOpen() {
     return this.nickname?.visible === true;
   }
-  private history?: BrowserHistory<MenuModel['navigation'] & { modal: string }>;
+  private history?: BrowserHistory<
+    MenuModel['navigation'] & { modal: string; watch?: { matchId: string; lobby: number } }
+  >;
+  private watchRoute?: { matchId: string; lobby: number };
   private readonly feedback: Record<string, unknown> = {};
   private sessionLink = '';
   private stopReplayCheck?: () => void;
@@ -346,6 +350,10 @@ export class Bridge {
 
   private readonly schedule = () => {
     if (this.disposed) return;
+    if (this.watchRoute && this.menu?.store.redux.getState().currentMatchId) {
+      this.stopWatching();
+      this.history?.sync();
+    }
     if (this.playback) {
       const preferences = JSON.stringify({
         surface: tableSurface(),
@@ -432,7 +440,7 @@ export class Bridge {
       watching: location.pathname.startsWith('/watch/') || this.previewWatching,
       ...(state?.currentMatchId
         ? tableData(state)
-        : m
+        : m && !this.watchRoute
           ? menuData(m, this.menuAction)
           : { screen: 'status' }),
     });
@@ -467,6 +475,31 @@ export class Bridge {
       );
     else this.schedule();
   };
+  private stopWatching() {
+    this.stop();
+    this.stop = () => {};
+    this.spectator = undefined;
+    this.watchRoute = undefined;
+    this.playback = false;
+    this.feedback.watchWaiting = false;
+    this.status = '';
+    this.lastPacket = '';
+  }
+  private startWatching(route: { matchId: string; lobby: number }) {
+    if (!spectatorMatchPattern.test(route.matchId)) return;
+    this.stopWatching();
+    this.menu?.stopWatch();
+    this.watchRoute = route;
+    this.show(undefined, i18n._t('Connecting to broadcast…'), true);
+    const spectator = watch(this.show, {
+      ...route,
+      exit: () => this.history?.back(),
+    });
+    if (spectator) {
+      this.spectator = spectator;
+      this.stop = spectator.stop;
+    }
+  }
   async start() {
     try {
       if (
@@ -566,8 +599,13 @@ export class Bridge {
         const m = new MenuModel(store, api, storage);
         this.menu = m;
         this.login = new LoginFrame(m);
+        const menuUrl = location.pathname + location.search + location.hash;
         this.history = new BrowserHistory({
-          read: () => ({ ...m.navigation, modal: this.nativeNavigation?.read() ?? '' }),
+          read: () => ({
+            ...m.navigation,
+            modal: this.nativeNavigation?.read() ?? '',
+            watch: this.watchRoute,
+          }),
           key: (n) =>
             JSON.stringify([
               n.screen === 'login'
@@ -577,10 +615,17 @@ export class Bridge {
                   : n.screen,
               n.lobby,
               n.modal,
+              n.watch?.matchId,
             ]),
+          url: (n) => (n.watch ? '/watch/' + n.watch.matchId + '?lobby=' + n.watch.lobby : menuUrl),
           apply: (n) => {
             m.restoreNavigation(n);
             this.nativeNavigation?.apply(n.modal);
+            if (n.watch) this.startWatching(n.watch);
+            else {
+              this.stopWatching();
+              this.schedule();
+            }
           },
           canApply: (n) => m.canRestoreNavigation(n),
           locked: () =>
@@ -885,7 +930,8 @@ export class Bridge {
           );
           break;
         }
-        location.assign('/watch/' + arg + '?lobby=' + m.currentLobby);
+        this.startWatching({ matchId: arg, lobby: m.currentLobby });
+        this.history?.sync();
         break;
       case 'draft':
         m.drafts.set(Number(args[0]), args.slice(1).join(':'));

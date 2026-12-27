@@ -843,6 +843,18 @@ test('SKADI-077: an unregistered signed-in viewer can browse a scoped lobby list
   const credentials: { personId: number; authToken: string } = await authorization.json();
   const context = await addonContext(browser, { viewport: { width: 1280, height: 768 } });
   const page = await context.newPage();
+  await page.addInitScript(() => {
+    const music: { source: AudioBufferSourceNode; ended: boolean }[] = [];
+    Object.assign(window, { __watchMusic: music });
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      start.apply(this, args);
+      if (!this.loop) return;
+      const entry = { source: this, ended: false };
+      music.push(entry);
+      this.addEventListener('ended', () => (entry.ended = true), { once: true });
+    };
+  });
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.route('**/app/watch/api.ts*', async (route) => {
@@ -904,6 +916,23 @@ test('SKADI-077: an unregistered signed-in viewer can browse a scoped lobby list
         copied: `${process.env.SKADI_URL}/watch/${matchId}?lobby=${lobby}`,
         success: true,
       });
+    const audio = () =>
+      page.evaluate(() => {
+        const music = (
+          window as unknown as {
+            __watchMusic: { source: AudioBufferSourceNode; ended: boolean }[];
+          }
+        ).__watchMusic;
+        return {
+          contexts: new Set(music.map((entry) => entry.source.context)).size,
+          playing: music.filter((entry) => !entry.ended && entry.source.context.state === 'running')
+            .length,
+        };
+      });
+    await expect.poll(audio).toEqual({ contexts: 1, playing: 1 });
+    const originalCanvas = await page.locator('.applicationCanvas').elementHandle();
+    expect(originalCanvas).not.toBeNull();
+    const timeOrigin = await page.evaluate(() => performance.timeOrigin);
     await canvasUi(page).getByRole('button', { name: 'Watch', exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/watch/${matchId}\\?lobby=${lobby}$`));
     await expect
@@ -916,6 +945,27 @@ test('SKADI-077: an unregistered signed-in viewer can browse a scoped lobby list
         { timeout: 30_000 }
       )
       .toBe(true);
+    await expect.poll(audio).toEqual({ contexts: 1, playing: 1 });
+    expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
+    expect(
+      await originalCanvas.evaluate(
+        (canvas) => canvas === document.querySelector('.applicationCanvas')
+      )
+    ).toBe(true);
+    await page.evaluate(() => history.back());
+    await expect(page).toHaveURL(new RegExp(`watchList=1$`));
+    await expect(canvasUi(page).getByText('Ongoing games', { exact: true })).toBeVisible();
+    await expect.poll(audio).toEqual({ contexts: 1, playing: 1 });
+    await page.evaluate(() => history.forward());
+    await expect(page).toHaveURL(new RegExp(`/watch/${matchId}\\?lobby=${lobby}$`));
+    await expect(
+      canvasUi(page).getByRole('button', { name: 'Exit watch', exact: true })
+    ).toBeVisible();
+    await expect.poll(audio).toEqual({ contexts: 1, playing: 1 });
+    await canvasUi(page).getByRole('button', { name: 'Exit watch', exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`watchList=1$`));
+    await expect(canvasUi(page).getByText('Ongoing games', { exact: true })).toBeVisible();
+    expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
     expect(errors).toEqual([]);
   } finally {
     await context.close();

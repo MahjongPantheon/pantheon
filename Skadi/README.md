@@ -201,6 +201,11 @@ to the same lobby without re-entering it or cancelling the queue. Leaving that
 lobby asks for confirmation, including through browser history. A match
 starting takes priority over every menu and dismisses any leave confirmation.
 
+Watching a game from the ongoing-games list keeps the existing native client and
+audio context, so background music continues without another activation click.
+The watch URL remains shareable; Back and the table exit return to the list,
+and Forward reconnects to the broadcast without reloading the document.
+
 Live player stickers bypass the physical table presentation queue and retain
 their latest IDs through queued snapshots, so table animations never delay
 reactions or replay expired ones. Reconnects still suppress old reactions.
