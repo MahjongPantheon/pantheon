@@ -356,7 +356,7 @@ export class RoundStateManager {
         Object.values(this.state.roundState.melds).every((sets) => sets.length === 0) &&
         this.state.roundState.discards[
           this.state.players[this.state.roundState.currentMovePlayerIndex]
-        ].length === 0;
+        ].length === 1;
     }
 
     this.onActionHandler?.({
