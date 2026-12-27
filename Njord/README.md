@@ -55,6 +55,29 @@ when calculating places. Guest seats never receive persistent ratings, coins or
 achievements. All-guest games skip account settlement. Replays and spectators
 receive guest profiles locally without requesting nonexistent Frey people.
 
+### Active-game reservations and cleanup
+
+Only human seats receive a global player-to-game reservation. Pool profiles use
+exclusive bot leases; practice and friendly robots remain local to their session.
+Older leaked pool-profile indices are removed when that profile is leased again.
+Orphaned profile leases become available once both their game metadata and bounded
+launch lease are absent; active and still-starting sessions retain their profiles.
+Finished games and explicit practice exits or challenge forfeits release player
+and bot reservations before publishing the ended event. Durable ranking, reward
+and replay delivery can continue without blocking a new game. Cleanup retries
+transient Redis failures and never deletes a successor's reservation. An internal
+owner-generation token also protects tournament retries that reuse a match ID.
+
+Authentication resumes a valid ongoing game. Missing or invalid game metadata
+clears only the matching stale player index. Pool, practice, friendly and regular
+launches carry a two-minute Redis launch lease, so a reservation is preserved
+while profiles or a challenge claim are still loading. Ordinary match metadata
+and its participant reservations are committed atomically. Failed starts release
+their records so matchmaking can retry.
+
+Explicit exit is separate from connection loss: the existing reconnection grace
+periods, challenge rewards and ranked-game cancellation rules still apply.
+
 ### Friendly matches
 
 Any authenticated player or temporary guest can create a room and share its

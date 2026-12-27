@@ -26,10 +26,11 @@ import {
   liveGameInfo,
   liveGameIngress,
   liveGameEgress,
-  playerInGame,
 } from '../../util/redisSchema';
 import { emitGameAction } from './emitGameAction';
 import { ConnectionMonitor } from '../Connection/ConnectionMonitor';
+
+import { gameLaunchLease, playerGame, releasePlayerGame } from '../../util/liveGames';
 
 /** The socket/Redis adapter; all game logic stays in the consumer process. */
 export class LiveGameConnection {
@@ -39,6 +40,9 @@ export class LiveGameConnection {
   private stop?: () => Promise<void>;
   private readonly monitor: ConnectionMonitor;
   private rttMs?: number;
+  private launchRetry?: ReturnType<typeof setTimeout>;
+  private resumeRetry?: ReturnType<typeof setTimeout>;
+  private readonly pendingReadiness = new Map<string, LiveMatchCommand>();
 
   constructor(
     private readonly socket: Connection,
@@ -185,15 +189,30 @@ export class LiveGameConnection {
   }
 
   async resume(expectedMatchId?: string) {
+    clearTimeout(this.resumeRetry);
+    this.resumeRetry = undefined;
     if (!this.personId) return;
-    const id = await this.redis.get<string>(playerInGame(this.personId), '');
+    const id = await playerGame(this.redis, this.personId);
     if (!id) {
       if (expectedMatchId) await this.socket.emit('matchEnded', { matchId: expectedMatchId });
       return;
     }
     const info = await this.redis.get<LiveMatchInfo | null>(liveGameInfo(id), null);
-    if (!info || !info.players.includes(this.personId) || info.botPlayers?.includes(this.personId))
+    if (
+      !info ||
+      !info.players.includes(this.personId) ||
+      info.botPlayers?.includes(this.personId)
+    ) {
+      // Reservations can precede metadata while a challenge claim or profile
+      // lookup is still loading. Retry on this socket instead of losing entry.
+      clearTimeout(this.resumeRetry);
+      this.resumeRetry = setTimeout(() => {
+        this.resumeRetry = undefined;
+        void this.resume(expectedMatchId ?? id).catch(console.error);
+      }, 50);
+      this.resumeRetry.unref?.();
       return;
+    }
     await this.join(id);
     await this.socket.emit('matchReady', {
       matchId: id,
@@ -243,13 +262,40 @@ export class LiveGameConnection {
     const owners = await this.redis.publish(liveGameIngress(gameId), command);
     // Match reservations survive a consumer restart, but its in-memory owner does not.
     if (owners !== 0 || command.type === 'disconnected' || this.gameId !== gameId) return;
-    if ((await this.redis.get<string>(playerInGame(personId), '')) === gameId)
-      await this.redis.remove(playerInGame(personId));
+    if (await this.redis.get(gameLaunchLease(gameId), null)) {
+      if (this.gameId !== gameId) return;
+      if (command.type === 'connected' || command.type === 'ready') {
+        this.pendingReadiness.set(command.type, command);
+        this.retryReadiness(gameId);
+      }
+      return;
+    }
+    await releasePlayerGame(this.redis, personId, gameId);
     await this.socket.emit('matchEnded', { matchId: gameId });
     if (this.gameId === gameId) await this.disconnect();
   }
 
+  private retryReadiness(gameId: string) {
+    if (this.launchRetry) return;
+    this.launchRetry = setTimeout(() => {
+      this.launchRetry = undefined;
+      void (async () => {
+        for (const [type, command] of [...this.pendingReadiness]) {
+          if (this.gameId !== gameId) return;
+          this.pendingReadiness.delete(type);
+          await this.send(command);
+        }
+      })().catch(console.error);
+    }, 50);
+    this.launchRetry.unref?.();
+  }
+
   async disconnect() {
+    clearTimeout(this.resumeRetry);
+    this.resumeRetry = undefined;
+    clearTimeout(this.launchRetry);
+    this.launchRetry = undefined;
+    this.pendingReadiness.clear();
     if (this.gameId) {
       await this.send({
         type: 'disconnected',

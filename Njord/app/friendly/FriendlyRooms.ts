@@ -28,6 +28,8 @@ import type { SpectatorPlayer } from '../../../Common/spectator';
 import type { IRedisClient, RedisChange } from '../util/RedisClient';
 import { matchmakingData, playerInGame, playerInLobby } from '../util/redisSchema';
 
+import { gameLaunchLease, gameLaunchSeconds } from '../util/liveGames';
+
 export const friendlyPlayer = (id: number) => `njord:friendly_player:${id}`;
 export const friendlyRoomKey = (id: string) => `njord:friendly_room:${id}`;
 export const friendlyUpdates = 'njord:friendly_updates';
@@ -209,6 +211,12 @@ export class FriendlyRooms {
         room.players.every((player) => player?.ready)
       ) {
         room.matchId = randomUUID();
+        changes.push({
+          key: gameLaunchLease(room.matchId),
+          before: null,
+          after: room.matchId,
+          ttl: gameLaunchSeconds,
+        });
         for (const player of room.players) {
           if (player!.bot) continue;
           const game = await this.redis.get<string | null>(playerInGame(player!.id), null);

@@ -84,6 +84,8 @@ import {
   friendlyLaunchRequests,
 } from '../friendly/FriendlyRooms';
 
+import { gameLaunchLease, gameLaunchSeconds, playerGame, releaseGame } from '../util/liveGames';
+
 const WAIT_TIMEOUT_MS = 1000;
 
 export class GameWorker implements IGameWorker {
@@ -531,6 +533,7 @@ export class GameWorker implements IGameWorker {
         .map((playerId) => this._redisClient.hDel(playerLobbyStatus(playerId), lobbyId.toString()))
     );
     const info: LiveMatchInfo = {
+      ownerToken: v4(),
       lobbyId,
       players,
       ...(friendly ? { friendly: true, botPlayers: players.filter(isPracticeBotId) } : {}),
@@ -588,21 +591,31 @@ export class GameWorker implements IGameWorker {
       );
     }
     const reservations = [];
+    const launchToken = await this._redisClient.get<string | null>(
+      gameLaunchLease(newGameId),
+      null
+    );
+    const launch = launchToken ?? v4();
+    reservations.push({
+      key: gameLaunchLease(newGameId),
+      before: launchToken,
+      after: launch,
+      ttl: gameLaunchSeconds,
+    });
     // A worker whose launch lease expired while preparing profiles cannot overwrite its successor.
-    if (friendly) reservations.push({ key: liveGameInfo(newGameId), before: null, after: info });
+    reservations.push({ key: liveGameInfo(newGameId), before: null, after: info });
     for (const playerId of players) {
-      if (friendly && isPracticeBotId(playerId)) continue;
+      if (info.botPlayers?.includes(playerId)) continue;
       const membership = await this._redisClient.get<string | null>(friendlyPlayer(playerId), null);
       if (!friendly && membership) throw new Error('Player is in a friendly room');
       reservations.push({ key: friendlyPlayer(playerId), before: membership, after: membership });
-      const current = await this._redisClient.get<string | null>(playerInGame(playerId), null);
+      const current = (await playerGame(this._redisClient, playerId)) ?? null;
       if (current && current !== newGameId) throw new Error('Player already has a game');
       reservations.push({ key: playerInGame(playerId), before: current, after: newGameId });
     }
     if (!(await this._redisClient.compareAndSet(reservations)))
       throw new Error('Player reservation changed');
     try {
-      await this._redisClient.set(liveGameInfo(newGameId), info);
       await this._storeGameData(newGameId, match.engine.state, 5);
       await match.connect();
       if (poolMatch)
@@ -616,8 +629,12 @@ export class GameWorker implements IGameWorker {
         });
     } catch (error) {
       await match.close().catch(console.error);
-      await this._redisClient.remove(liveGameInfo(newGameId));
+      await releaseGame(this._redisClient, newGameId, info);
       throw error;
+    } finally {
+      await this._redisClient.compareAndSet([
+        { key: gameLaunchLease(newGameId), before: launch, after: null },
+      ]);
     }
     return newGameId;
   }
@@ -672,7 +689,7 @@ export class GameWorker implements IGameWorker {
       for (const id of queue) {
         if (
           !(await this._redisClient.get(friendlyPlayer(id), null)) &&
-          !(await this._redisClient.get(playerInGame(id), null))
+          !(await playerGame(this._redisClient, id))
         )
           available.push(id);
         else if (lobbyId === 0) await this.botPool?.removed(id);
@@ -695,7 +712,7 @@ export class GameWorker implements IGameWorker {
         });
         return;
       }
-      if (await this._redisClient.get(playerInGame(playerId), '')) {
+      if (await playerGame(this._redisClient, playerId)) {
         if (lobbyId === 0) await this.botPool?.removed(playerId);
         return;
       }
@@ -708,7 +725,6 @@ export class GameWorker implements IGameWorker {
       const gameId = await this._startNewGame(lobbyId, players);
       await this._redisClient.set(matchmakingData(lobbyId), queue.slice(4));
       for (const participant of players) {
-        await this._redisClient.set(playerInGame(participant), gameId);
         if (lobbyId === 0) await this.botPool?.removed(participant);
       }
       ready = { type: 'egress_lobbyMatchReady', lobbyId, gameId, players };

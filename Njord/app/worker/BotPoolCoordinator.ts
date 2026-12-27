@@ -20,6 +20,7 @@ import type { IRedisClient } from '../util/RedisClient';
 import { friendlyPlayer } from '../friendly/FriendlyRooms';
 import {
   lobbyEventsEgress,
+  liveGameInfo,
   matchmakingData,
   matchmakingLock,
   playerInGame,
@@ -34,6 +35,13 @@ import {
   type BotPoolConfig,
   type PoolBot,
 } from '../players/botPool';
+
+import {
+  gameLaunchLease,
+  gameLaunchSeconds,
+  playerGame,
+  releasePlayerGame,
+} from '../util/liveGames';
 
 /** Bots never enter the human queue. Select vacancies while holding the same lobby lock. */
 export class BotPoolCoordinator {
@@ -69,7 +77,7 @@ export class BotPoolCoordinator {
         const lobby = await this.redis.hGet<number | undefined>(playerInLobby(), String(id));
         if (
           lobby === 0 &&
-          !(await this.redis.get(playerInGame(id), '')) &&
+          !(await playerGame(this.redis, id)) &&
           !(await this.redis.get(friendlyPlayer(id), null))
         )
           humans.push(id);
@@ -87,13 +95,34 @@ export class BotPoolCoordinator {
         if (
           (await this.redis.hGet<number | undefined>(playerInLobby(), String(id))) === 0 &&
           !(await this.redis.get(friendlyPlayer(id), null)) &&
-          !(await this.redis.get(playerInGame(id), ''))
+          !(await playerGame(this.redis, id))
         )
           return;
       }
       const available: PoolBot[] = [];
-      for (const bot of this.config.bots)
-        if (!(await this.redis.get(poolBotLease(bot.id), ''))) available.push(bot);
+      for (const bot of this.config.bots) {
+        const key = poolBotLease(bot.id);
+        const lease = await this.redis.get<string | null>(key, null);
+        if (!lease) {
+          available.push(bot);
+          continue;
+        }
+        // A failed launch can lose its cleanup write during a Redis outage.
+        // Recover only after both its metadata and bounded launch lease are gone.
+        if (
+          (await this.redis.get(liveGameInfo(lease), null)) ||
+          (await this.redis.get(gameLaunchLease(lease), null))
+        )
+          continue;
+        if (
+          await this.redis.compareAndSet([
+            { key, before: lease, after: null },
+            { key: liveGameInfo(lease), before: null, after: null },
+            { key: gameLaunchLease(lease), before: null, after: null },
+          ])
+        )
+          available.push(bot);
+      }
       if (available.length < 4 - humans.length) return;
       for (let i = available.length - 1; i > 0; i--) {
         const index = Math.floor(this.random() * (i + 1));
@@ -107,27 +136,41 @@ export class BotPoolCoordinator {
       try {
         for (const bot of bots) {
           if (!(await this.redis.setNX(poolBotLease(bot.id), id))) {
-            for (const owned of acquired) await this.redis.remove(poolBotLease(owned.id));
+            for (const owned of acquired)
+              await this.redis.compareAndSet([
+                { key: poolBotLease(owned.id), before: id, after: null },
+              ]);
             return;
           }
           acquired.push(bot);
           await this.redis.expire(poolBotLease(bot.id), poolLeaseSeconds);
+          // Older owners reserved pool profiles as if they were real players.
+          // The exclusive profile lease replaces that obsolete global index.
+          const legacy = await this.redis.get<string | null>(playerInGame(bot.id), null);
+          if (legacy) await releasePlayerGame(this.redis, bot.id, legacy);
         }
-        const reservations = humans.flatMap((human) => [
-          { key: playerInGame(human), before: null, after: id },
-          { key: friendlyPlayer(human), before: null, after: null },
-        ]);
+        const reservations = [
+          { key: gameLaunchLease(id), before: null, after: id, ttl: gameLaunchSeconds },
+          ...humans.flatMap((human) => [
+            { key: playerInGame(human), before: null, after: id },
+            { key: friendlyPlayer(human), before: null, after: null },
+          ]),
+        ];
         if (!(await this.redis.compareAndSet(reservations))) {
-          for (const owned of acquired) await this.redis.remove(poolBotLease(owned.id));
+          for (const owned of acquired)
+            await this.redis.compareAndSet([
+              { key: poolBotLease(owned.id), before: id, after: null },
+            ]);
           return;
         }
         claim = { id, humans, bots };
         await this.redis.set(matchmakingData(0), []);
       } catch (error) {
-        for (const owned of acquired) await this.redis.remove(poolBotLease(owned.id));
-        for (const human of humans)
-          if ((await this.redis.get(playerInGame(human), '')) === id)
-            await this.redis.remove(playerInGame(human));
+        for (const owned of acquired)
+          await this.redis.compareAndSet([
+            { key: poolBotLease(owned.id), before: id, after: null },
+          ]);
+        for (const human of humans) await releasePlayerGame(this.redis, human, id);
         throw error;
       }
     } finally {
@@ -143,11 +186,11 @@ export class BotPoolCoordinator {
       );
     } catch (error) {
       for (const bot of claim.bots)
-        if ((await this.redis.get(poolBotLease(bot.id), '')) === claim.id)
-          await this.redis.remove(poolBotLease(bot.id));
+        await this.redis.compareAndSet([
+          { key: poolBotLease(bot.id), before: claim.id, after: null },
+        ]);
       for (const human of claim.humans) {
-        if ((await this.redis.get(playerInGame(human), '')) === claim.id)
-          await this.redis.remove(playerInGame(human));
+        await releasePlayerGame(this.redis, human, claim.id);
         await this.redis.publish(lobbyEventsEgress(), {
           type: 'egress_matchmakingFailed',
           playerId: human,
@@ -155,6 +198,9 @@ export class BotPoolCoordinator {
       }
       throw error;
     } finally {
+      await this.redis.compareAndSet([
+        { key: gameLaunchLease(claim.id), before: claim.id, after: null },
+      ]);
       for (const human of claim.humans) await this.removed(human);
     }
   }

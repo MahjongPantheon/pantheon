@@ -18,7 +18,6 @@
 import { IRedisClient } from '../../util/RedisClient';
 import {
   matchmakingData,
-  playerInGame,
   playerInLobby,
   lobbyMutedPlayers,
   lobbyEventsEgress,
@@ -37,6 +36,8 @@ import { sortLobbyPlayers } from '../../../../Common/lobbyModeration';
 import { eventRuleset } from '../../services/mimir/eventRuleset';
 import type { Ruleset } from '../../rulesets/Ruleset';
 import { friendlyPlayer } from '../../friendly/FriendlyRooms';
+
+import { playerGame } from '../../util/liveGames';
 
 class ModerationForbidden extends Error {}
 
@@ -61,11 +62,11 @@ export class LobbyManager {
     this._personId = personId;
   }
 
-  public isPlayerInMatch(): PromiseLike<number | false> {
+  public isPlayerInMatch(): PromiseLike<string | false> {
     if (!this._personId) {
       return Promise.resolve(false);
     }
-    return this.client.get<number>(playerInGame(this._personId)).catch(() => false);
+    return playerGame(this.client, this._personId).then((id) => id ?? false);
   }
 
   protected async _updateCurrentLobby() {

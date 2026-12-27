@@ -28,6 +28,8 @@ import {
   playerInGame,
 } from '../../util/redisSchema';
 
+import { gameLaunchLease } from '../../util/liveGames';
+
 async function savedMatch() {
   const redis = new RedisClientMock();
   const socket = new ConnectionMock();
@@ -276,5 +278,86 @@ it('prevents a returning replaced player from joining or resuming the bot-contro
   } finally {
     socket.triggerDisconnected('client namespace disconnect');
     await connection.disconnect();
+  }
+});
+
+it('clears an orphan reservation on resume and explicitly ends the saved client table', async () => {
+  const redis = new RedisClientMock();
+  const socket = new ConnectionMock();
+  socket.onServerEvent(
+    'latencyProbe',
+    vi.fn(async () => {})
+  );
+  const ended = vi.fn();
+  const ready = vi.fn();
+  socket.onServerEvent('matchEnded', ended);
+  socket.onServerEvent('matchReady', ready);
+  await redis.set(playerInGame(1), 'orphan');
+  const connection = new LiveGameConnection(socket, redis, 'socket-orphan');
+  connection.setPersonId(1);
+  try {
+    await connection.resume('orphan');
+    expect(await redis.get(playerInGame(1), null)).toBeNull();
+    expect(ended).toHaveBeenCalledWith({ matchId: 'orphan' });
+    expect(ready).not.toHaveBeenCalled();
+  } finally {
+    await connection.disconnect();
+  }
+});
+
+it('retains and retries readiness when authentication races a game owner that is still starting', async () => {
+  vi.useFakeTimers();
+  const { redis, socket, connection, ended } = await savedMatch();
+  await redis.set(gameLaunchLease('saved-match'), 'launch-owner');
+  const commands = vi.fn();
+  let stop: (() => Promise<void>) | undefined;
+  try {
+    await socket.triggerClientEvent('gameReady', [{}]);
+    await vi.advanceTimersByTimeAsync(200);
+    expect(await redis.get(playerInGame(1))).toBe('saved-match');
+    expect(ended).not.toHaveBeenCalled();
+    stop = await redis.subscribe(liveGameIngress('saved-match'), commands);
+    await redis.remove(gameLaunchLease('saved-match'));
+    await vi.advanceTimersByTimeAsync(50);
+    expect(commands).toHaveBeenCalledWith(
+      expect.objectContaining({ type: 'connected', player: 1 })
+    );
+    expect(commands.mock.calls.filter(([command]) => command.type === 'connected')).toHaveLength(1);
+  } finally {
+    await connection.disconnect();
+    socket.triggerDisconnected('client namespace disconnect');
+    await stop?.();
+    vi.useRealTimers();
+  }
+});
+
+it('resumes when metadata arrives after authentication without requiring a second login', async () => {
+  vi.useFakeTimers();
+  const redis = new RedisClientMock();
+  const socket = new ConnectionMock();
+  socket.onServerEvent(
+    'latencyProbe',
+    vi.fn(async () => {})
+  );
+  const ready = vi.fn();
+  const ended = vi.fn();
+  socket.onServerEvent('matchReady', ready);
+  socket.onServerEvent('matchEnded', ended);
+  await redis.set(playerInGame(1), 'starting');
+  await redis.set(gameLaunchLease('starting'), 'launch');
+  const connection = new LiveGameConnection(socket, redis, 'starting-socket');
+  connection.setPersonId(1);
+  try {
+    await connection.resume();
+    expect(ready).not.toHaveBeenCalled();
+    expect(await redis.get(playerInGame(1))).toBe('starting');
+    await redis.set(liveGameInfo('starting'), { human: 1, players: [1, -1, -2, -3], lobbyId: 0 });
+    await vi.advanceTimersByTimeAsync(50);
+    expect(ready).toHaveBeenCalledWith(expect.objectContaining({ matchId: 'starting' }));
+    expect(ended).not.toHaveBeenCalled();
+  } finally {
+    await connection.disconnect();
+    socket.triggerDisconnected('client namespace disconnect');
+    vi.useRealTimers();
   }
 });
