@@ -48,6 +48,19 @@ fn center_inputs(s: &V) -> [&V; 11] {
     &s["differences"],
   ]
 }
+fn declared_sticks(s: &V) -> [bool; 4] {
+  let accepted = &s["currentGame"]["roundConfirmationScreen"]["status"]["riichi"];
+  std::array::from_fn(|seat| {
+    if accepted.is_array() {
+      accepted
+        .list()
+        .iter()
+        .any(|id| *id == s["currentRound"]["tableState"]["players"][seat])
+    } else {
+      s["currentRound"]["riichi"][seat].yes()
+    }
+  })
+}
 struct Mesh {
   vao: WebGlVertexArrayObject,
   _buffer: WebGlBuffer,
@@ -615,15 +628,12 @@ impl World {
       let same_match = previous["currentMatchId"] == state["currentMatchId"];
       let restore =
         previous.is_null() || !same_match || previous["replayEpoch"] != state["replay"]["epoch"];
+      // Round results cancel a declaration whose discard was won by Ron. Keep
+      // accepted sticks on the frozen table, but discard stale live flags.
+      if !terminal || restore || result["status"]["riichi"].is_array() {
+        self.placed_sticks = declared_sticks(state);
+      }
       if !terminal || restore {
-        self.placed_sticks = std::array::from_fn(|seat| {
-          state["currentRound"]["riichi"][seat].yes()
-            || (terminal
-              && result["status"]["riichi"]
-                .list()
-                .iter()
-                .any(|id| *id == t["players"][seat]))
-        });
         let new_round = restore
           || previous["currentRound"]["tableState"]["players"] != t["players"]
           || previous["currentRound"]["tableState"]["currentRound"] != t["currentRound"]
@@ -1640,6 +1650,21 @@ fn effect_width(matrix: Mat4) -> f64 {
 #[cfg(test)]
 mod console_tests {
   use super::*;
+  #[test]
+  fn terminal_sticks_follow_accepted_declarations_instead_of_stale_live_flags() {
+    let mut state = serde_json::json!({"currentRound": {
+      "tableState":{"players":[101,-1,-2,-3]},"riichi":[true,true,false,false]
+    }});
+    assert_eq!(declared_sticks(&state), [true, true, false, false]);
+    state["currentGame"] = serde_json::json!({"roundConfirmationScreen":{
+      "status":{"type":"ron","riichi":[101]}
+    }});
+    assert_eq!(declared_sticks(&state), [true, false, false, false]);
+    state["currentRound"]["riichi"] = serde_json::json!([false, false, false, false]);
+    assert_eq!(declared_sticks(&state), [true, false, false, false]);
+    state["currentGame"]["roundConfirmationScreen"]["status"]["riichi"] = serde_json::json!([]);
+    assert_eq!(declared_sticks(&state), [false; 4]);
+  }
   #[test]
   fn console_inputs_ignore_clock_ticks_but_include_nonphysical_updates() {
     let state = serde_json::json!({"currentMatchId":"one", "currentRound": {

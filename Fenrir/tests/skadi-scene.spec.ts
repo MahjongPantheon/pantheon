@@ -288,6 +288,7 @@ declare global {
       }>;
       riichiSticks: () => Promise<RiichiStickDescription[]>;
       declareRiichi: (seat: number) => void;
+      roundResult: (action: ActionEgressEndOfRoundConfirmation) => void;
       watchDraws: () => Promise<void>;
       drawEvents: () => DrawEvent[];
       restoreRiichi: () => Promise<void>;
@@ -2535,7 +2536,16 @@ test.describe('Skadi deterministic scene', () => {
       body: await page.screenshot(),
       contentType: 'image/png',
     });
-    await expect(page.locator('canvas').first()).toHaveScreenshot('riichi-sticks.png', {
+    // Cover the console and every stick without coupling this check to tile models or rivers.
+    const canvasBounds = await page.locator('.applicationCanvas').boundingBox();
+    if (!canvasBounds) throw new Error('The game canvas is not visible');
+    await expect(page).toHaveScreenshot('riichi-sticks.png', {
+      clip: {
+        x: Math.round(canvasBounds.x + canvasBounds.width * 0.39),
+        y: Math.round(canvasBounds.y + canvasBounds.height * 0.25),
+        width: Math.round(canvasBounds.width * 0.23),
+        height: Math.round(canvasBounds.height * 0.34),
+      },
       timeout: 20_000,
     });
     const declared = await sticks();
@@ -2544,6 +2554,34 @@ test.describe('Skadi deterministic scene', () => {
       return window.__skadiSceneTest.whenIdle();
     });
     expect(await sticks()).toEqual(declared);
+    await page.evaluate(() => window.__skadiSceneTest.load('round-reset'));
+    expect((await sticks()).every((stick) => stick.visibility.every((alpha) => alpha === 0))).toBe(
+      true
+    );
+  });
+
+  test('a declaration-discard Ron removes only the cancelled riichi stick', async ({ page }) => {
+    const sticks = () => page.evaluate(() => window.__skadiSceneTest.riichiSticks());
+    for (const seat of [0, 1]) {
+      await page.evaluate((value) => window.__skadiSceneTest.declareRiichi(value), seat);
+      await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+    }
+    expect((await sticks()).map((stick) => stick.visibility.every((alpha) => alpha === 1))).toEqual(
+      [true, true, false, false]
+    );
+    await page.evaluate(async () => {
+      const fixtureSource = '/app/testing/sceneFixtures.ts';
+      const { roundResultFixture } = await import(fixtureSource);
+      const action = roundResultFixture('ron');
+      action.status.riichi = [101]; // Earlier declaration stands; the losing declaration is cancelled.
+      window.__skadiSceneTest.roundResult(action);
+      await window.__skadiSceneTest.whenIdle();
+    });
+    await expect
+      .poll(async () =>
+        (await sticks()).map((stick) => stick.visibility.every((alpha) => alpha === 1))
+      )
+      .toEqual([true, false, false, false]);
     await page.evaluate(() => window.__skadiSceneTest.load('round-reset'));
     expect((await sticks()).every((stick) => stick.visibility.every((alpha) => alpha === 0))).toBe(
       true
