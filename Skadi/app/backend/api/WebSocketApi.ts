@@ -308,10 +308,12 @@ export class WebSocketApi {
   };
 
   private readonly onInactive = () => {
-    this.inactive = true;
+    // A visible window keeps receiving and presenting live decisions. Refocusing
+    // it must not disable the very click that brought the player back.
+    if (document.hidden) this.inactive = true;
   };
   private readonly onFocus = () => {
-    if (!this.inactive || document.hidden) return;
+    if (document.hidden || (!this.inactive && (!this.matchId || this._authenticated))) return;
     this.inactive = false;
     this.recoverGame();
   };

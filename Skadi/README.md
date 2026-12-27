@@ -153,6 +153,9 @@ The development watcher builds Wasm at startup, then serves Vite on container
 port 4014 through Nginx and the normal port 80 reverse proxy. After changing Rust,
 run `./run task Skadi wasm`; Vite reloads the generated package. TypeScript/assets
 use Vite's normal watcher. Source/image production modes use `Skadi-dist`.
+Switching between visible windows retains the current decision and accepts the
+first returning click. Returning from a hidden tab or a disconnected socket
+still resynchronizes with the server and blocks input until recovery completes.
 The production prebuild keeps originals and creates gzip sidecars at level 9 for
 JavaScript, CSS, WOFF2, GLB, Wasm and SVG files. Nginx serves these files directly
 when the client accepts gzip, including the service worker, and varies responses

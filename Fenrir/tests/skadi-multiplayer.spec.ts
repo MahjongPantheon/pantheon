@@ -1520,6 +1520,50 @@ test('SKADI-029: results count down after presentation and continue with the ser
   }
 });
 
+test('a visible window accepts the first right-click after regaining focus', async ({
+  browser,
+  request,
+}) => {
+  test.setTimeout(120_000);
+  const game = await table(browser, request, undefined, 'visible-window-first-click');
+  try {
+    const page = game.pages[0];
+    const before = await status(page);
+    const drawn = before.snapshot!.drawnTile!.tile;
+    await page.evaluate(async () => {
+      const path = '/app/gui/settings/gameInput.ts';
+      const { setGameInputSetting } = await import(path);
+      setGameInputSetting('rightClick', true);
+      window.dispatchEvent(new Event('blur'));
+      window.dispatchEvent(new Event('focus'));
+    });
+    const canvas = page.locator('.applicationCanvas');
+    const box = (await canvas.boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.7, { button: 'right' });
+    await expect
+      .poll(async () => (await status(page)).state.currentRound.discards[0])
+      .toEqual([drawn]);
+    expect((await status(page)).state.connection?.presentationEpoch ?? 0).toBe(
+      before.state.connection?.presentationEpoch ?? 0
+    );
+    // A disconnected visible window still reconnects when it regains focus.
+    await expect(
+      await request.post(`${process.env.NJORD_MULTIPLAYER_URL}/disconnect`, {
+        data: { player: game.players[0] },
+      })
+    ).toBeOK();
+    await expect.poll(async () => (await status(page)).state.connection?.connected).toBe(false);
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await expect.poll(async () => (await status(page)).state.connection?.connected).toBe(true);
+    await expect
+      .poll(async () => (await status(page)).state.connection?.resynchronizing)
+      .toBe(false);
+    expect(game.errors).toEqual([]);
+  } finally {
+    await game.close();
+  }
+});
+
 test('SKADI-045: regaining focus fetches current state and skips queued background animations', async ({
   browser,
   request,
@@ -1532,6 +1576,7 @@ test('SKADI-045: regaining focus fetches current state and skips queued backgrou
       () => window.__skadiMultiplayer.activity().generation
     );
     await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true });
       window.dispatchEvent(new Event('blur'));
       window.__skadiMultiplayer.pauseRendering(true);
     });
@@ -1564,7 +1609,10 @@ test('SKADI-045: regaining focus fetches current state and skips queued backgrou
     const before = await status(page);
     const clock = before.state.timing!.clocks[game.players[0]];
     await page.evaluate(() => window.__skadiMultiplayer.watchDraws());
-    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+      window.dispatchEvent(new Event('focus'));
+    });
     await expect
       .poll(async () => (await status(page)).state.connection?.presentationEpoch ?? 0)
       .toBeGreaterThan(before.state.connection?.presentationEpoch ?? 0);
@@ -1616,6 +1664,7 @@ test('SKADI-095: focus restores an advanced round in the existing scene without 
     const original = await status(page);
     const generation = await page.evaluate(() => window.__skadiMultiplayer.activity().generation);
     await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true });
       window.dispatchEvent(new Event('blur'));
       window.__skadiMultiplayer.pauseRendering(true);
       window.__skadiMultiplayer.watchDraws();
@@ -1635,7 +1684,10 @@ test('SKADI-095: focus restores an advanced round in the existing scene without 
         );
       })
       .toBe(true);
-    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+      window.dispatchEvent(new Event('focus'));
+    });
     await expect
       .poll(async () => (await status(page)).state.connection?.presentationEpoch ?? 0)
       .toBeGreaterThan(original.state.connection?.presentationEpoch ?? 0);
@@ -1681,6 +1733,7 @@ test('SKADI-096: focus interrupts an active tile flight without stale animation 
     const original = await status(page);
     const generation = await page.evaluate(() => window.__skadiMultiplayer.activity().generation);
     await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true });
       window.dispatchEvent(new Event('blur'));
       window.__skadiMultiplayer.pauseAnimations(true);
     });
@@ -1692,7 +1745,10 @@ test('SKADI-096: focus interrupts an active tile flight without stale animation 
     await expect
       .poll(() => page.evaluate(() => window.__skadiMultiplayer.activity().animations))
       .toBeGreaterThan(0);
-    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+      window.dispatchEvent(new Event('focus'));
+    });
     await expect
       .poll(async () => (await status(page)).state.connection?.presentationEpoch ?? 0)
       .toBeGreaterThan(original.state.connection?.presentationEpoch ?? 0);
@@ -1723,6 +1779,7 @@ test('SKADI-097: focus presents completed results without contacting a finished 
     const original = await status(page);
     const generation = await page.evaluate(() => window.__skadiMultiplayer.activity().generation);
     await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true });
       window.dispatchEvent(new Event('blur'));
       window.__skadiMultiplayer.pauseRendering(true);
     });
@@ -1731,7 +1788,10 @@ test('SKADI-097: focus presents completed results without contacting a finished 
     });
     await expect(finished).toBeOK();
     await expect.poll(async () => (await status(page)).ended).toBe(true);
-    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+      window.dispatchEvent(new Event('focus'));
+    });
     await expect
       .poll(async () => (await status(page)).state.connection?.presentationEpoch ?? 0)
       .toBeGreaterThan(original.state.connection?.presentationEpoch ?? 0);
