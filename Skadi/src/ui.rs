@@ -462,7 +462,7 @@ impl Ui {
       [left, y, available_width, height],
     );
     self.groups.push("language".into());
-    let width = (available_width - 7. * 16.) / 8. * scale;
+    let width = (104. * scale).min((available_width - 7. * 16.) / 8.);
     let height = (width * 9. / 16.0_f64).round();
     for (i, (id, name)) in [
       ("en", "English"),

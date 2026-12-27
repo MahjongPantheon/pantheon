@@ -83,7 +83,9 @@ for (const [season, date, viewport] of [
     const scale = viewport.width / 1280;
     for (const flag of flags) {
       expect(flag.visible && flag.inViewport).toBe(true);
+      expect(flag.bounds.width / scale).toBeGreaterThanOrEqual(50);
       expect(flag.bounds.width / scale).toBeLessThanOrEqual(52);
+      expect(flag.bounds.height / scale).toBeGreaterThanOrEqual(28);
       expect(flag.bounds.height / scale).toBeLessThanOrEqual(30);
     }
     const panel = (await ui.all()).find((control) => control.name === 'game-settings-panel')!;
