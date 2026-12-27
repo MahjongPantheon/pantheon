@@ -1,0 +1,219 @@
+/* This file is part of Pantheon. SPDX-License-Identifier: GPL-3.0-or-later */
+//! Delayed labels reuse icon titles. Holding a touch explains without activating.
+use crate::ui::{Hit, Rect, Ui, GOLD, PANEL, TEXT};
+
+const DELAY: f64 = 600.;
+
+#[derive(Default)]
+pub struct Hint {
+  target: Option<Hit>,
+  since: f64,
+  visible: bool,
+  touching: bool,
+  holding: bool,
+  consumed: bool,
+  origin: [f64; 2],
+  expires: f64,
+}
+impl Hint {
+  pub fn cancel(&mut self) -> bool {
+    let changed = self.visible;
+    *self = Self::default();
+    changed
+  }
+  pub fn hover(&mut self, target: Option<&Hit>, now: f64) -> bool {
+    if !self.touching && self.target.as_ref() == target {
+      return false;
+    }
+    let changed = self.cancel();
+    self.target = target.cloned();
+    self.since = now;
+    changed
+  }
+  pub fn suspend(&mut self) {
+    let consumed = self.consumed || (self.touching && self.holding);
+    self.cancel();
+    self.consumed = consumed;
+  }
+  pub fn begin(&mut self, target: Option<&Hit>, point: [f64; 2], now: f64) -> bool {
+    let changed = self.cancel();
+    self.target = target.cloned();
+    self.since = now;
+    self.touching = true;
+    self.holding = true;
+    self.origin = point;
+    changed
+  }
+  pub fn travel(&mut self, point: [f64; 2]) -> bool {
+    if self.holding && (point[0] - self.origin[0]).hypot(point[1] - self.origin[1]) > 12. {
+      self.target = None;
+      return std::mem::take(&mut self.visible);
+    }
+    false
+  }
+  pub fn release(&mut self, now: f64) -> bool {
+    let consumed = self.consumed;
+    if consumed && self.visible {
+      self.holding = false;
+      self.expires = now + 1800.;
+    } else {
+      self.cancel();
+    }
+    consumed
+  }
+  pub fn tick(&mut self, now: f64) -> bool {
+    if self.visible && self.expires > 0. && now >= self.expires {
+      return self.cancel();
+    }
+    if self.target.is_some() && !self.visible && now >= self.since + DELAY {
+      self.visible = true;
+      self.consumed = self.touching && self.holding;
+      return true;
+    }
+    false
+  }
+  fn retain(&mut self, targets: &[Hit]) {
+    if self
+      .target
+      .as_ref()
+      .is_some_and(|target| !targets.contains(target))
+    {
+      self.target = None;
+      self.visible = false;
+    }
+  }
+}
+
+fn placement([x, y, w, h]: Rect, width: f64) -> Rect {
+  let height = 48.;
+  let (left, top) = if y < 80. {
+    (x + (w - width) / 2., y + h + 8.)
+  } else if x < 96. {
+    (x + w + 12., y + (h - height) / 2.)
+  } else {
+    (x + (w - width) / 2., y - height - 8.)
+  };
+  [
+    left.clamp(8., 1272. - width),
+    top.clamp(8., 712.),
+    width,
+    height,
+  ]
+}
+
+impl Ui {
+  pub(crate) fn hint(&mut self, id: &str, label: &str, rect: Rect) {
+    if !label.is_empty() {
+      self.hints.push(Hit {
+        name: id.into(),
+        label: label.into(),
+        rect: self.measure_rect(rect),
+        clip: self.clip,
+        player: None,
+      });
+    }
+  }
+  pub(crate) fn paint_hint(&mut self) {
+    self.v.hint.retain(&self.hints);
+    let Some(target) = self.v.hint.target.clone().filter(|_| self.v.hint.visible) else {
+      return;
+    };
+    let width = (self.text_width(&target.label, 22.) + 24.).clamp(120., 560.);
+    let rect = placement(target.rect, width);
+    self.c.save();
+    self.panel(rect, PANEL, GOLD);
+    self.region("control-hint", &target.label, "tooltip", rect);
+    self.left(
+      &target.label,
+      [rect[0] + 12., rect[1], rect[2] - 24., rect[3]],
+      22.,
+      TEXT,
+    );
+    self.c.restore();
+  }
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+  fn target(name: &str) -> Hit {
+    Hit {
+      name: name.into(),
+      label: name.into(),
+      rect: [0., 0., 64., 64.],
+      clip: None,
+      player: None,
+    }
+  }
+  #[test]
+  fn hover_waits_restarts_on_another_control_and_only_dirties_visibility_changes() {
+    let mut hint = Hint::default();
+    let first = target("first");
+    let second = target("second");
+    assert!(!hint.hover(Some(&first), 0.));
+    assert!(!hint.tick(599.));
+    assert!(hint.tick(600.));
+    assert!(!hint.tick(601.));
+    assert!(hint.hover(Some(&second), 700.));
+    assert!(!hint.tick(1299.));
+    assert!(hint.tick(1300.));
+    assert!(hint.hover(None, 1400.));
+    assert!(!hint.tick(3000.));
+  }
+  #[test]
+  fn touch_holds_explain_without_activating_then_expire_and_short_taps_are_not_consumed() {
+    let mut hint = Hint::default();
+    let icon = target("icon");
+    hint.begin(Some(&icon), [20., 20.], 0.);
+    assert!(!hint.release(100.));
+    hint.begin(Some(&icon), [20., 20.], 1000.);
+    assert!(hint.tick(1600.));
+    assert!(hint.release(1700.));
+    assert!(!hint.tick(3499.));
+    assert!(hint.tick(3500.));
+    assert!(!hint.visible);
+  }
+  #[test]
+  fn movement_cancel_and_removed_controls_cannot_leave_stale_hints_or_activate_a_held_button() {
+    let mut hint = Hint::default();
+    let icon = target("icon");
+    hint.begin(Some(&icon), [20., 20.], 0.);
+    hint.travel([40., 20.]);
+    assert!(!hint.tick(1000.));
+    assert!(!hint.release(1001.));
+    hint.begin(Some(&icon), [20., 20.], 2000.);
+    hint.tick(2600.);
+    hint.travel([40., 20.]);
+    assert!(hint.release(2700.));
+    hint.hover(Some(&icon), 3000.);
+    hint.tick(3600.);
+    hint.retain(&[]);
+    assert!(!hint.visible);
+  }
+  #[test]
+  fn suspension_hides_labels_and_prevents_an_interrupted_touch_from_activating() {
+    let mut hint = Hint::default();
+    let icon = target("icon");
+    hint.begin(Some(&icon), [20., 20.], 0.);
+    hint.suspend();
+    assert!(!hint.tick(1000.));
+    assert!(hint.release(1001.));
+    hint.hover(Some(&icon), 2000.);
+    hint.tick(2600.);
+    hint.suspend();
+    assert!(!hint.visible);
+    assert!(!hint.release(2700.));
+  }
+  #[test]
+  fn labels_stay_inside_the_viewport_at_every_edge() {
+    for anchor in [
+      [0., 14., 72., 72.],
+      [1190., 14., 72., 72.],
+      [0., 348., 64., 54.],
+      [900., 650., 60., 60.],
+    ] {
+      let [x, y, w, h] = placement(anchor, 560.);
+      assert!(x >= 8. && y >= 8. && x + w <= 1272. && y + h <= 760.);
+    }
+  }
+}

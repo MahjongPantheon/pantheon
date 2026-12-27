@@ -27,6 +27,7 @@ mod popups;
 pub mod scroll;
 mod surface;
 pub mod theme;
+pub mod tooltip;
 mod typography;
 mod values;
 pub use values::ValueRange;

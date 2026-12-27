@@ -229,6 +229,12 @@ turn, with their normal action cue, choice picker and reconnect behavior.
 Ron, tsumo, riichi and abortive-draw offers remain manual unless their separate
 automatic-play option applies.
 
+Icon controls show their translated names after hovering for 600 ms. On touch
+screens, hold an icon for the same time to read its hint without activating it;
+the hint remains briefly after release. Short taps keep their usual action.
+This also explains the collapsed automation buttons and disabled replay controls.
+Hints stay inside the fitted viewport and repaint only when their visibility changes.
+
 Before each final scheduled hand, the table shows untranslated オーラス for one
 second, including 200 ms fades at either end. Its prepared GPU artwork uses
 outlined Source Han Sans JP Bold glyphs (SIL OFL, `assets/table-font/OFL.txt`),

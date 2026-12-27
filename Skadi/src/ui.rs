@@ -27,7 +27,7 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use wasm_bindgen::JsValue;
 use web_sys::CanvasRenderingContext2d as C;
-#[derive(Serialize, Clone)]
+#[derive(Serialize, Clone, PartialEq)]
 pub struct Hit {
   pub name: String,
   pub label: String,
@@ -50,6 +50,7 @@ impl Hit {
 }
 #[derive(Default)]
 pub struct View {
+  pub hint: crate::kit::tooltip::Hint,
   pub welcome: crate::welcome::Reveal,
   pub header: crate::header::Header,
   pub busy_action: String,
@@ -122,6 +123,7 @@ pub struct View {
 pub struct Ui {
   pub c: C,
   pub hits: Vec<Hit>,
+  pub hints: Vec<Hit>,
   pub scrollbars: HashMap<String, (crate::kit::scroll::Target, crate::kit::scroll::Scrollbar)>,
   pub scroll_areas: Vec<(Rect, crate::kit::scroll::Target, f64)>,
   pub available: Vec<V>,
@@ -150,6 +152,7 @@ impl Ui {
     Self {
       c: surface(1280, 768),
       hits: vec![],
+      hints: vec![],
       scrollbars: HashMap::new(),
       scroll_areas: vec![],
       available: vec![],
@@ -223,6 +226,7 @@ impl Ui {
   pub fn clear_input(&mut self) {
     self.snow_surfaces.borrow_mut().clear();
     self.hits.clear();
+    self.hints.clear();
     self.scrollbars.clear();
     self.scroll_areas.clear();
   }

@@ -204,6 +204,7 @@ impl Ui {
         ],
       );
     });
+    self.hint(id, &title, [x, y, size, size]);
   }
 
   pub fn hud_button(&mut self, id: &str, label: &str, rect: Rect, font: f64) {

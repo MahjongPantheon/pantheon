@@ -75,6 +75,9 @@ impl Ui {
         c["border"] = 0.into();
       }
       self.hit(id, long, rect);
+      if width < 240. {
+        self.hint(id, long, rect);
+      }
       let background = if *checked {
         "#51412F"
       } else if self.v.pressed == *id {
@@ -112,6 +115,7 @@ impl Ui {
       record["metadata"] = serde_json::json!({"hudId":"auto-expand"});
     }
     self.hit("expand", expand_label, tab);
+    self.hint("expand", expand_label, tab);
     self.named_image(
       if self.v.expanded {
         "replay/previous.svg"

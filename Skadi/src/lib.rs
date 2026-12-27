@@ -286,6 +286,7 @@ impl Client {
     self.sakura_settings.invalidate();
     self.audio.visibility(hidden);
     if hidden {
+      self.ui.v.hint.suspend();
       self.reset_animation();
     }
     self.audio.tick(&self.state, self.now);
@@ -1199,6 +1200,7 @@ impl Client {
       && !self.reduced
       && (time / 50.).floor() != (self.ui.v.now / 50.).floor();
     self.ui.v.now = time;
+    self.dirty |= self.ui.v.hint.tick(time);
     if let Some(fit) = self.ui.v.portrait_fit {
       if self.ui.v.modal == "portrait" {
         let (zoom, pan, finished) = fit.sample(time, self.reduced);
@@ -1659,6 +1661,27 @@ impl Client {
       }
       return;
     }
+    let hint = self.ui.hints.iter().rev().find(|hint| hint.contains(x, y));
+    match kind {
+      "down" if touch && button == 0 => {
+        self.dirty |= self.ui.v.hint.begin(hint, [x, y], _time);
+      }
+      "down" | "cancel" => self.dirty |= self.ui.v.hint.cancel(),
+      "move" if touch => self.dirty |= self.ui.v.hint.travel([x, y]),
+      "move" if self.down.is_none() => self.dirty |= self.ui.v.hint.hover(hint, _time),
+      "up" if touch => {
+        if self.ui.v.hint.release(_time) {
+          self.down = None;
+          self.ui.v.pressed.clear();
+          self.content_drag = None;
+          self.scroll_grab = None;
+          self.dirty = true;
+          return;
+        }
+      }
+      "up" => self.dirty |= self.ui.v.hint.cancel(),
+      _ => {}
+    }
     if self.ui.v.modal.is_empty()
       && self.state["replay"]["wallOpen"].yes()
       && !self.state["replay"]["roundsOpen"].yes()
@@ -2023,6 +2046,7 @@ impl Client {
       return false;
     }
     self.dirty = true;
+    self.ui.v.hint.cancel();
     if !self.portrait
       && self.state["screen"] == "welcome"
       && matches!(key, "Enter" | " " | "Escape")
@@ -3257,6 +3281,7 @@ impl Client {
       self.renderer.prepare_greeting_ui(&u.c.canvas().unwrap());
       u.c = backdrop;
     }
+    u.paint_hint();
   }
 }
 

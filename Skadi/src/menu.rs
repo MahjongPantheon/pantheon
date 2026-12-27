@@ -42,6 +42,7 @@ impl Ui {
         [x + 21., y + 21., 30., 30.],
       );
     });
+    self.hint(&item.command, &self.tr(data["label"].s()), [x, y, w, h]);
     if data["unread"].n() > 0 {
       self.notification_badge(
         "messages-unread-count",
@@ -341,6 +342,7 @@ impl Ui {
           } else {
             self.btn_content(&item.command, "", rect, false, contents);
           }
+          self.hint(&item.command, &label, rect);
         }
         "counter" => {
           let value = self.tr(&format!("score:{}", data["value"].n()));
