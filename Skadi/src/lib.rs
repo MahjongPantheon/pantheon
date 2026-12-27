@@ -1957,6 +1957,7 @@ impl Client {
         } else if self.ui.v.modal.is_empty()
           && !self.state["replay"].is_null()
           && (hit.is_empty() || hit.starts_with("tile:"))
+          && !replay::over_transport(self.state["replay"]["phase"].s(), x, y)
         {
           "advance".into()
         } else {

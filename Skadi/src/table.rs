@@ -978,15 +978,6 @@ impl Ui {
       });
     }
     if !watch {
-      let y = if table {
-        582.
-      } else if phase == "roundResults" {
-        694.
-      } else if phase == "sessionResults" {
-        704.
-      } else {
-        650.
-      };
       for (i, (id, title, source)) in [
         ("prevRound", "Previous round", "previous-round"),
         ("prev", "Previous turn", "previous"),
@@ -1004,18 +995,14 @@ impl Ui {
         let enabled = !r["roundsOpen"].yes()
           && match *id {
             "prevRound" => r["round"].n() > 0,
-            "prev" => !table || r["cursor"].n() > i32::from(r["firstDraw"].yes()),
+            "prev" => {
+              !table || r["round"].n() > 0 || r["cursor"].n() > i32::from(r["firstDraw"].yes())
+            }
             _ => phase != "sessionResults",
           };
         self.input_blocked = !enabled;
-        self.icon(
-          id,
-          title,
-          &format!("replay/{source}.svg"),
-          606. + i as f64 * 68.,
-          y,
-          60.,
-        );
+        let [x, y, size, _] = crate::replay::transport_rect(phase, i);
+        self.icon(id, title, &format!("replay/{source}.svg"), x, y, size);
         self.tag(&format!("replay-{id}-icon"));
       }
       self.input_blocked = r["roundsOpen"].yes();

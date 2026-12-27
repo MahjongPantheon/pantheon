@@ -629,3 +629,32 @@ for (const deviceScaleFactor of [1, 2]) {
     });
   });
 }
+
+test('disabled replay back buttons do not advance the table, and back crosses round boundaries', async ({
+  page,
+}) => {
+  await openReplay(page);
+  await replayIdle(page);
+  const ui = canvasUi(page);
+  const initial = await position(page);
+  for (const name of ['Previous turn', 'Previous round']) {
+    const button = ui.getByRole('button', { name, exact: true });
+    await expect(button).toBeDisabled();
+    const bounds = await button.boundingBox();
+    await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+    await replayIdle(page);
+    expect(await position(page)).toEqual(initial);
+  }
+  const last = await page.evaluate(() => {
+    const bridge = (window as any).__skadiReplay;
+    bridge.seek(1, 1);
+    return bridge.state().game.rounds[0].events.length;
+  });
+  await replayIdle(page);
+  const back = ui.getByRole('button', { name: 'Previous turn', exact: true });
+  await expect(back).toBeEnabled();
+  await back.click();
+  await expect
+    .poll(() => position(page))
+    .toMatchObject({ round: 0, cursor: last, phase: 'table', playing: false });
+});

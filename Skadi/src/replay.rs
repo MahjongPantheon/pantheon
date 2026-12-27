@@ -20,6 +20,22 @@
 use crate::model::Data;
 use serde_json::{json, Value as V};
 
+pub fn transport_rect(phase: &str, index: usize) -> [f64; 4] {
+  let y = match phase {
+    "table" => 582.,
+    "roundResults" => 694.,
+    "sessionResults" => 704.,
+    _ => 650.,
+  };
+  [606. + index as f64 * 68., y, 60., 60.]
+}
+pub fn over_transport(phase: &str, x: f64, y: f64) -> bool {
+  (0..5).any(|index| {
+    let [left, top, width, height] = transport_rect(phase, index);
+    x >= left && x <= left + width && y >= top && y <= top + height
+  })
+}
+
 fn remove(list: &mut V, tile: &V) {
   if let Some(items) = list.as_array_mut() {
     if let Some(i) = items.iter().position(|v| v == tile) {
@@ -266,6 +282,14 @@ impl Replay {
       self.seek(self.round + 1);
     }
   }
+  fn previous_round_end(&mut self) -> bool {
+    if self.round == 0 {
+      return false;
+    }
+    self.seek(self.round - 1);
+    self.rebuild(self.events().len());
+    true
+  }
   pub fn tick(&mut self, now: f64) -> bool {
     if self.watch.is_object() || self.rounds || (!self.playing && !self.drawing()) {
       return false;
@@ -322,9 +346,15 @@ impl Replay {
             at -= 1;
           }
           if at == 0 && self.cursor == 1 && self.events()[0]["type"] == "draw" {
-            return false;
+            if !self.previous_round_end() {
+              return false;
+            }
+          } else {
+            self.rebuild(at);
           }
-          self.rebuild(at);
+        }
+        Phase::Table if self.round > 0 => {
+          self.previous_round_end();
         }
         _ => return false,
       },
@@ -554,6 +584,23 @@ mod tests {
     assert_eq!(r.page, 1);
     r.command("advance", "");
     assert!(r.snapshot()["currentGame"]["sessionResult"].is_object());
+  }
+  #[test]
+  fn previous_turn_crosses_a_round_boundary_without_advancing_the_first_round() {
+    let mut p = packet();
+    let first = p["playback"]["rounds"][0].clone();
+    p["playback"]["rounds"].as_array_mut().unwrap().push(first);
+    let mut r = Replay::new(p);
+    assert!(r.tick(0.));
+    assert!(!r.command("prev", ""));
+    assert_eq!((r.round, r.cursor), (0, 1));
+    r.command("seek", "1");
+    assert!(r.tick(0.));
+    assert!(r.command("prev", ""));
+    assert_eq!(r.round, 0);
+    assert_eq!(r.cursor, r.events().len());
+    assert!(r.phase == Phase::Table);
+    assert!(!r.playing);
   }
   #[test]
   fn replacement_draws_leave_gaps() {
