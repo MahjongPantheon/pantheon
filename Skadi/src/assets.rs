@@ -489,7 +489,7 @@ impl Assets {
         self.image("practice.svg");
         self.image("close.svg");
       }
-      if s["screen"] == "friendly" && !s["zen"].yes() {
+      if s["screen"] == "friendly" && !s["zen"].yes() && crate::friendly::available(s) {
         for player in s["friendlyRoom"]["players"].list() {
           if player.is_object() {
             let id = player["characterId"]

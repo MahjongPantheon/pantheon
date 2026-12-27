@@ -249,7 +249,8 @@ impl MenuArt {
   }
   fn prepare_friendly(&mut self, a: &mut Assets, s: &V, width: u32) {
     self.friendly.clear();
-    self.friendly_visible = s["screen"] == "friendly" && !s["zen"].yes();
+    self.friendly_visible =
+      s["screen"] == "friendly" && !s["zen"].yes() && crate::friendly::available(s);
     if !self.friendly_visible {
       return;
     }

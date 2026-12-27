@@ -54,6 +54,10 @@ The My team button opens character selection without leaving the room. Returning
 with Back or browser history keeps the seat and ready flag; a new character or
 outfit is shared with the other players. A session starting takes priority over
 the selector. The button follows the existing guest and Zen restrictions.
+Failed joins show the reason without empty seats or room controls. Full rooms
+and temporary failures offer Retry; unavailable links and conflicting membership
+offer Back. Pending joins show Loading. Starting rooms retain player information
+and hide join links, character selection, Ready and composition controls.
 The `/screen-preview?screen=friendly` gallery shows the four-column layout.
 `bash Skadi/tests/friendly-matches.sh` checks the real room flow in an isolated
 Redis namespace; its fast engine fixture also verifies history and reward isolation.

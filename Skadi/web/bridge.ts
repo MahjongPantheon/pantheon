@@ -147,6 +147,7 @@ function menuData(m: MenuModel, pendingAction: string) {
           }
         : undefined,
     friendlyPending: s.friendlyPending,
+    friendlyFailure: s.friendlyFailure,
     friendlyConnected: s.connection?.connected,
     friendlyError: m.friendlyError,
     friendlyLinkCopied: m.friendlyLinkCopied,
