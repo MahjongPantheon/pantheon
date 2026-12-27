@@ -38,14 +38,15 @@ return to the main screen with the player’s currently selected teammate on the
 
 Friendly matches are available from the main page and common lobby. Share the
 room's join link to fill its four portrait columns. Each player toggles their
-Ready flag with the bottom-right button; the game starts with shuffled winds
-when all four are ready. Room portraits use the main page's face scale and crop
+Ready flag with the bottom-right button. Once all four are ready, the room owner
+uses Start match to begin with shuffled winds. Room portraits use the main page's face scale and crop
 to the bright card borders, including their cut corners. Frosted café backgrounds
 sit behind the portraits. Each player's name, rank stars and RP count overlap the
 portrait at the bottom, with a green ready checkmark above the right edge. Zen keeps the
 room controls and player information without loading portraits.
-Empty seats offer Add bot. Eidolon bots are ready immediately and can be removed
-until the game starts. Their player blocks show a robot icon and omit RP.
+Empty seats offer Add bot to the owner. Eidolon bots are ready immediately and
+the owner can remove them until the game starts. Ownership passes to a remaining
+human if the owner leaves. Their player blocks show a robot icon and omit RP.
 Friendly matches use common-lobby rules and cost nothing to enter. Their results
 and replays appear in history with a Friendly match label, without RP, coins,
 ranked statistics or achievement rewards. Guests can join with the link.

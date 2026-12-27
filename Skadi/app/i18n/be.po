@@ -3791,3 +3791,11 @@ msgstr "Выкл."
 #: app/i18n.ts:142
 msgid "Tile preview"
 msgstr "Перадпрагляд тайла"
+
+#: app/i18n.ts
+msgid "Start match"
+msgstr "Пачаць гульню"
+
+#: app/i18n.ts
+msgid "When everyone is ready, the room owner can start the match."
+msgstr "Калі ўсе будуць гатовыя, уладальнік пакоя зможа пачаць гульню."

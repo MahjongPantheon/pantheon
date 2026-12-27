@@ -2813,3 +2813,11 @@ msgstr ""
 #: app/i18n.ts:142
 msgid "Tile preview"
 msgstr ""
+
+#: app/i18n.ts
+msgid "Start match"
+msgstr ""
+
+#: app/i18n.ts
+msgid "When everyone is ready, the room owner can start the match."
+msgstr ""

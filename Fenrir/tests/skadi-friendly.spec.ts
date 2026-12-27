@@ -312,6 +312,10 @@ test('a friendly room starts with three ready Eidolons, drops after a minute wit
       .toBe(4);
     await page.screenshot({ path: info.outputPath('friendly-three-eidolons.png') });
     await canvasUi(page).getByRole('button', { name: 'Ready', exact: true }).click();
+    await expect.poll(async () => (await roomState(page)).room?.players[0]?.ready).toBe(true);
+    expect((await roomState(page)).room?.status).toBe('waiting');
+    expect((await roomState(page)).matchId).toBeUndefined();
+    await canvasUi(page).getByRole('button', { name: 'Start match', exact: true }).click();
     await expect.poll(async () => (await roomState(page)).players.length).toBe(4);
     matchId = (await roomState(page)).matchId;
     await canvasUi(page).getByRole('button', { name: 'Ready to play', exact: true }).click();
@@ -462,6 +466,12 @@ test('friendly join links enforce four seats, share ready flags, reconnect and s
       .poll(async () => (await roomState(guest)).room?.players.filter(Boolean).length)
       .toBe(2);
     expect((await roomState(guest)).playerId).toBeLessThan(-1_000_000);
+    const guestBotButtons = canvasUi(guest).getByRole('button', { name: 'Add bot', exact: true });
+    await expect(guestBotButtons).toHaveCount(2);
+    for (const index of [0, 1]) await expect(guestBotButtons.nth(index)).toBeDisabled();
+    await expect(
+      canvasUi(guest).getByRole('button', { name: 'Start match', exact: true })
+    ).toBeHidden();
     await canvasUi(guest).getByRole('button', { name: 'Ready', exact: true }).click();
     await expect.poll(async () => (await roomState(first)).room?.players[1]?.ready).toBe(true);
     await canvasUi(guest).getByRole('button', { name: 'Back', exact: true }).click();
@@ -508,6 +518,13 @@ test('friendly join links enforce four seats, share ready flags, reconnect and s
     await pages[3].bringToFront();
     await pages[3].screenshot({ path: info.outputPath('friendly-room-ready.png') });
     await canvasUi(pages[3]).getByRole('button', { name: 'Ready', exact: true }).click();
+    await expect
+      .poll(async () => (await roomState(first)).room?.players.every((player) => player?.ready))
+      .toBe(true);
+    expect((await roomState(first)).room?.status).toBe('waiting');
+    expect((await roomState(first)).matchId).toBeUndefined();
+    await first.bringToFront();
+    await canvasUi(first).getByRole('button', { name: 'Start match', exact: true }).click();
     for (const page of pages)
       await expect.poll(async () => (await roomState(page)).players.length).toBe(4);
     matchId = (await roomState(first)).matchId;

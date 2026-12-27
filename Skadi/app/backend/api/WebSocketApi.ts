@@ -48,6 +48,9 @@ export class WebSocketApi {
   setFriendlyReady(roomId: string, ready: boolean) {
     if (this._authenticated) this.socket?.emit('setFriendlyReady', { roomId, ready });
   }
+  startFriendlyRoom(roomId: string) {
+    if (this._authenticated) this.socket?.emit('startFriendlyRoom', { roomId });
+  }
   setFriendlyBot(data: ClientSideClientToServerPayloads['setFriendlyBot']) {
     if (this._authenticated) this.socket?.emit('setFriendlyBot', data);
   }

@@ -3739,3 +3739,11 @@ msgstr "オフ"
 #: app/i18n.ts:142
 msgid "Tile preview"
 msgstr "牌のプレビュー"
+
+#: app/i18n.ts
+msgid "Start match"
+msgstr "対局開始"
+
+#: app/i18n.ts
+msgid "When everyone is ready, the room owner can start the match."
+msgstr "全員の準備ができたら、ルームの作成者が対局を開始できます。"

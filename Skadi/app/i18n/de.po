@@ -3836,3 +3836,11 @@ msgstr "Aus"
 #: app/i18n.ts:142
 msgid "Tile preview"
 msgstr "Steinvorschau"
+
+#: app/i18n.ts
+msgid "Start match"
+msgstr "Spiel starten"
+
+#: app/i18n.ts
+msgid "When everyone is ready, the room owner can start the match."
+msgstr "Sobald alle bereit sind, kann der Rauminhaber das Spiel starten."

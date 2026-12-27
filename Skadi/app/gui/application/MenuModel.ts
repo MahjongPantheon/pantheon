@@ -159,11 +159,26 @@ export class MenuModel {
       payload: { roomId: room.id, ready: !own.ready },
     });
   }
+  startFriendly() {
+    const state = this.store.redux.getState(),
+      room = state.friendlyRoom;
+    if (
+      !room ||
+      room.ownerId !== this.credentials.getPersonId() ||
+      room.status !== 'waiting' ||
+      state.friendlyPending ||
+      !state.connection?.connected ||
+      !room.players.every((player) => player?.ready)
+    )
+      return;
+    this.store.dispatch({ type: 'EGRESS_FRIENDLY_START', payload: { roomId: room.id } });
+  }
   setFriendlyBot(slot: number, bot: boolean) {
     const state = this.store.redux.getState(),
       room = state.friendlyRoom;
     if (
       !room ||
+      room.ownerId !== this.credentials.getPersonId() ||
       room.status !== 'waiting' ||
       state.friendlyPending ||
       !state.connection?.connected ||

@@ -327,6 +327,7 @@ export function menuPreview(screen: PreviewScreen, portrait: string) {
   model.openWatch = () => model.open('watch');
   const friendly = (): FriendlyRoom => ({
     id: '00000000-0000-4000-8000-000000000001',
+    ownerId: personId,
     revision: 1,
     status: 'waiting' as const,
     players: ['female1', 'female2', 'male1', 'female5_bond'].map((characterId, slot) => ({

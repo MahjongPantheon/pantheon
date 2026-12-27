@@ -3743,3 +3743,11 @@ msgstr "끄기"
 #: app/i18n.ts:142
 msgid "Tile preview"
 msgstr "패 미리보기"
+
+#: app/i18n.ts
+msgid "Start match"
+msgstr "대국 시작"
+
+#: app/i18n.ts
+msgid "When everyone is ready, the room owner can start the match."
+msgstr "모두 준비되면 방장이 대국을 시작할 수 있습니다."

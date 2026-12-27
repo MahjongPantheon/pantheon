@@ -43,6 +43,7 @@ impl Ui {
   pub fn friendly(&mut self, s: &V) {
     self.label("Friendly match", [112., 20., 600., 56.], 36., GOLD);
     let room = &s["friendlyRoom"];
+    let owner = room["ownerId"] == s["playerId"];
     let editable = room["status"] == "waiting"
       && !s["friendlyPending"].yes()
       && s["friendlyConnected"].yes()
@@ -84,7 +85,7 @@ impl Ui {
           25.,
           SUB,
         );
-        let command = if editable {
+        let command = if editable && owner {
           format!("friendly-add-bot:{slot}")
         } else {
           String::new()
@@ -94,7 +95,7 @@ impl Ui {
         continue;
       }
       if player["bot"].yes() {
-        let command = if editable {
+        let command = if editable && owner {
           format!("friendly-remove-bot:{slot}")
         } else {
           String::new()
@@ -180,6 +181,19 @@ impl Ui {
       own.is_some_and(|player| player["ready"].yes()),
     );
     self.tag("friendly-ready-button");
+    if owner {
+      let can_start = enabled
+        && room["players"]
+          .list()
+          .iter()
+          .all(|player| player["ready"].yes());
+      self.button(
+        if can_start { "friendly-start" } else { "" },
+        "Start match",
+        [760., 680., 248., 72.],
+      );
+      self.tag("friendly-start-button");
+    }
     let error = s["friendlyError"].s();
     if !error.is_empty() {
       self.button("friendly-retry", "Retry", [16., 680., 232., 72.]);
@@ -189,9 +203,9 @@ impl Ui {
         if room["status"] == "starting" || room["status"] == "started" {
           "Starting match…"
         } else {
-          "Share the join link. The game starts when all four players are ready."
+          "When everyone is ready, the room owner can start the match."
         },
-        [24., 680., 984., 72.],
+        [24., 680., if owner { 712. } else { 984. }, 72.],
         22.,
         SUB,
       );

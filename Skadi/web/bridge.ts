@@ -138,6 +138,7 @@ function menuData(m: MenuModel, pendingAction: string) {
       m.screen === 'friendly' && s.friendlyRoom
         ? {
             id: s.friendlyRoom.id,
+            ownerId: s.friendlyRoom.ownerId,
             status: s.friendlyRoom.status,
             players: s.friendlyRoom.players,
             matchId: s.friendlyRoom.matchId,
@@ -832,6 +833,9 @@ export class Bridge {
         break;
       case 'friendly-ready':
         m.readyFriendly();
+        break;
+      case 'friendly-start':
+        m.startFriendly();
         break;
       case 'friendly-add-bot':
         m.setFriendlyBot(id, true);

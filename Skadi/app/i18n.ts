@@ -151,8 +151,9 @@ export function nativeText(text: string, args: string[] = []) {
   if (text === 'Copy join link') return i18n._t('Copy join link');
   if (text === 'Waiting for player') return i18n._t('Waiting for player');
   if (text === 'Starting match…') return i18n._t('Starting match…');
-  if (text === 'Share the join link. The game starts when all four players are ready.')
-    return i18n._t('Share the join link. The game starts when all four players are ready.');
+  if (text === 'Start match') return i18n._t('Start match');
+  if (text === 'When everyone is ready, the room owner can start the match.')
+    return i18n._t('When everyone is ready, the room owner can start the match.');
   if (text === '%1 left') return i18n._nt(['%1 left', '%1 left'], Number(args[0]), args);
   if (
     text ===

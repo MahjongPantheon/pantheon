@@ -83,9 +83,12 @@ periods, challenge rewards and ranked-game cancellation rules still apply.
 Any authenticated player or temporary guest can create a room and share its
 `/?friendly=<room UUID>` Skadi link. Rooms have four seats, no entry cost,
 and the common-lobby rules. Multiple tabs share one seat and Ready flag. Each
-player can toggle Ready; the fourth ready player reserves one session atomically,
-then the worker shuffles the starting winds and uses the normal live-game owner.
-Any room member can fill an empty seat with an Eidolon or remove it before start.
+player can toggle Ready. Once all four seats are ready, the room owner explicitly
+starts the session; the server reserves it atomically, then the worker shuffles
+the starting winds and uses the normal live-game owner.
+Only the room owner can fill an empty seat with an Eidolon or remove it before start.
+Ownership passes to the first remaining human when the owner's last tab leaves
+or expires. Existing rooms without an owner field adopt their first human member.
 Eidolon 1–3 use the shared robot character and are always ready. They are local
 to the session and never reserve a global player/game mapping. The last human
 leaving removes the room and its bots. Bot placement keys reject stale removals.
