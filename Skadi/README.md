@@ -247,6 +247,8 @@ prepared preview on the right. Language flags are half size; Zen and the
 available seasonal effect appear under Other. That section is omitted during games.
 Watching and replay Settings omit Skip & tsumogiri. The panel starts with its
 first option group and keeps the appearance preview visible in every mode.
+Gold-filled toggles with a thicker border are enabled; purple toggles are off.
+Menu and AI-game settings share this convention and the same saved preferences.
 
 On phones and tablets, tap a hand tile to select and lift it, then tap the same
 physical tile again to discard it. Tapping another tile moves the selection.
