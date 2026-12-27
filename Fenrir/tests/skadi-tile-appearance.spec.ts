@@ -35,6 +35,7 @@ for (const width of [1280, 640]) {
     const ui = canvasUi(page);
     await ui.getByRole('button', { name: 'Settings', exact: true }).click();
     const preview = ui.getByRole('img', { name: 'Tile preview', exact: true });
+    await expect(preview).toBeVisible();
     const artwork = ui.getByRole('group', { name: 'Tile artwork', exact: true });
     const previewBounds = await preview.boundingBox();
     const artworkBounds = await artwork.boundingBox();
@@ -127,8 +128,14 @@ test('model switches preserve all poses and tidy discards update every seat', as
   ).toBe(true);
   for (const tile of rivers) {
     pwExpect(Math.abs(tile.rotation[1])).toBeCloseTo(0, 5);
-    pwExpect(tile.position).toEqual(before.tiles.find((t: any) => t.key === tile.key).position);
+    pwExpect(tile.worldPosition[1]).toBeCloseTo(
+      before.tiles.find((t: any) => t.key === tile.key).worldPosition[1],
+      5
+    );
   }
+  pwExpect(
+    after.tiles.filter((t: any) => t.zone !== 'discard').map((t: any) => t.worldMatrix)
+  ).toEqual(before.tiles.filter((t: any) => t.zone !== 'discard').map((t: any) => t.worldMatrix));
   await ui.getByRole('radio', { name: 'Rounded', exact: true }).click();
   await pwExpect.poll(async () => (await inspect()).tileModel).toBe('rounded');
 });

@@ -25,9 +25,22 @@ pub const FACE_WIDTH: f32 = WIDTH - 2. * (RADIUS + INK_INSET);
 pub const PITCH: f32 = WIDTH + GAP;
 pub const ASPECT: f64 = LENGTH as f64 / WIDTH as f64;
 pub const MAX_DISCARD_ANGLE: f32 = 0.05;
-// Reserve the original ±0.05-radian variation inside the existing river cells.
-// The same scale applies with tilt disabled, so toggling never moves tile centers.
+// Keep the existing compact river tile size in both discard layouts.
 pub const RIVER_SCALE: f32 = WIDTH / (WIDTH + LENGTH * MAX_DISCARD_ANGLE);
+
+/// Axis-aligned table footprint after cosmetic tilt, including sideways riichi.
+pub fn river_footprint(sideways: bool, angle: f32) -> [f32; 2] {
+  let (s, c) = angle.abs().sin_cos();
+  let (width, length) = if sideways {
+    (LENGTH, WIDTH)
+  } else {
+    (WIDTH, LENGTH)
+  };
+  [
+    (width * c + length * s) * RIVER_SCALE,
+    (length * c + width * s) * RIVER_SCALE,
+  ]
+}
 
 pub const ATLAS_WIDTH: u32 = 1856;
 pub const ATLAS_HEIGHT: u32 = 1660;

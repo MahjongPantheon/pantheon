@@ -195,6 +195,20 @@ pub fn pieces(s: &V, revealing: bool, discard_factors: &[f64; 4]) -> Vec<Piece> 
   {
     return out;
   }
+  let river_gap = if crate::tile::sloppy(s) {
+    crate::tile::GAP
+  } else {
+    0.
+  };
+  let river_depth = crate::tile::river_footprint(
+    false,
+    if crate::tile::sloppy(s) {
+      crate::tile::MAX_DISCARD_ANGLE
+    } else {
+      0.
+    },
+  )[1];
+  let river_row_pitch = river_depth + river_gap;
   for side in 0..4 {
     let j = (local + side) % 4;
     let root = hand_world(side);
@@ -317,22 +331,12 @@ pub fn pieces(s: &V, revealing: bool, discard_factors: &[f64; 4]) -> Vec<Piece> 
       }
       let row = (i / 6).min(2);
       let sideways = r["riichiOnTile"][j] == i;
-      let span = if sideways {
-        crate::tile::LENGTH
-      } else {
-        crate::tile::WIDTH
-      };
+      let angle = discard_angle(s, i as f64 * discard_factors[side]) as f32;
+      let [span, depth] = crate::tile::river_footprint(sideways, angle);
       // All front edges align, including the shorter, sideways riichi tile.
-      let x = crate::tile::HALF_LENGTH
-        + (crate::tile::LENGTH + crate::tile::GAP) * row as f32
-        + crate::tile::GAP
-        + if sideways {
-          (crate::tile::LENGTH - crate::tile::WIDTH) / 2.
-        } else {
-          0.
-        };
-      let z = cursor + span / 2. + crate::tile::GAP;
-      cursor += span + crate::tile::GAP;
+      let x = river_depth - depth / 2. + river_row_pitch * row as f32 + river_gap;
+      let z = cursor + span / 2. + river_gap;
+      cursor += span + river_gap;
       let matrix = mul(
         dis,
         trs(
@@ -343,7 +347,7 @@ pub fn pieces(s: &V, revealing: bool, discard_factors: &[f64; 4]) -> Vec<Piece> 
               std::f64::consts::FRAC_PI_2
             } else {
               0.
-            } + discard_angle(s, i as f64 * discard_factors[side])) as f32,
+            } + angle as f64) as f32,
             0.,
           ],
           [crate::tile::RIVER_SCALE; 3],
@@ -1926,7 +1930,7 @@ mod tests {
   }
   #[test]
   fn discard_rotation_is_stable_and_the_first_tile_is_not_flat() {
-    // Stable CRC variation is scaled down to fit the physical seams.
+    // River tilt keeps the original range; meld tilt stays subtle.
     let expected = [0.04, 0.04, -0.02, 0.03, 0.02, -0.02, -0.04, -0.01];
     for (index, angle) in expected.into_iter().enumerate() {
       assert!((discard_angle(&json!({}), index as f64 * 0.5) - angle).abs() < 1e-12);
@@ -1960,15 +1964,19 @@ mod tests {
     assert!((local[8].atan2(local[0]) as f64 - discard_angle(&state, 0.)).abs() < 1e-6);
   }
   #[test]
-  fn tidy_discards_remove_only_cosmetic_tilt_and_keep_riichi_and_all_seat_positions() {
-    let mut state = json!({"currentRound":{"tableState":{"players":[101,102,103,104]},"handsLengths":[0,0,0,0],
+  fn tidy_discards_keep_riichi_and_leave_hands_and_melds_unchanged() {
+    let mut state = json!({"currentRound":{"tableState":{"players":[101,102,103,104]},"handsLengths":[3,3,3,3],
+      "hand":[72,76,80],"melds":[[{"type":"chi","tileIds":[100,104,108],"takenId":100,"takenFrom":102}],[],[],[]],
       "discards":[[0,4,8],[12,16,20],[24,28,32],[36,40,44]],"riichiOnTile":[1,1,1,1]}});
     let sloppy = pieces(&state, false, &[0.5; 4]);
     state["sloppyDiscard"] = false.into();
     let tidy = pieces(&state, false, &[0.5; 4]);
     assert_eq!(sloppy.len(), tidy.len());
     for (before, after) in sloppy.iter().zip(&tidy) {
-      assert_eq!(&before.matrix[12..15], &after.matrix[12..15]);
+      if after.zone != Zone::River {
+        assert_eq!(before.matrix, after.matrix);
+        continue;
+      }
       let local = relative_pose(after, false);
       let angle = local[8].atan2(local[0]);
       let expected = if after.index == 1 { Q } else { 0. };
@@ -1977,40 +1985,67 @@ mod tests {
     }
   }
   #[test]
-  fn riichi_rivers_and_melds_have_clearance_at_every_seat() {
-    let state = json!({"currentRound": {"tableState":{"players":[101,102,103,104]}, "handsLengths":[0,0,0,0],
-      "discards":[[0,4,8,12,16,20,24,28,32,36,40,44,48,52],[],[],[]], "riichiOnTile":[2,-1,-1,-1]}});
-    let river = pieces(&state, false, &[0.5; 4]);
-    for p in &river {
-      let low = crate::tile::corners()
-        .map(|point| transform(p.matrix, point)[1])
-        .fold(f32::INFINITY, f32::min);
-      assert!(low.abs() < 0.00001);
+  fn river_rows_pack_actual_bounds_without_overlap_for_every_seat_and_riichi_slot() {
+    for sloppy in [false, true] {
+      for riichi in 0..18 {
+        let state = json!({"sloppyDiscard":sloppy,"currentRound": {
+          "tableState":{"players":[101,102,103,104]},"handsLengths":[0,0,0,0],
+          "discards":(0..4).map(|seat|(0..18).map(|i|seat*30+i).collect::<Vec<_>>()).collect::<Vec<_>>(),
+          "riichiOnTile":[riichi,riichi,riichi,riichi]}});
+        let river = pieces(&state, false, &[0.5, 0.13, 0.72, 0.91]);
+        let gap = if sloppy { crate::tile::GAP } else { 0. };
+        for tiles in river.chunks_exact(18) {
+          let mut previous_front: Option<f32> = None;
+          for row in tiles.chunks_exact(6) {
+            let bounds: Vec<_> = row
+              .iter()
+              .map(|p| {
+                let local = relative_pose(p, false);
+                let points: Vec<_> = crate::tile::corners()
+                  .map(|point| transform(local, point))
+                  .collect();
+                let low = std::array::from_fn::<_, 3, _>(|axis| {
+                  points.iter().map(|p| p[axis]).fold(f32::INFINITY, f32::min)
+                });
+                let high = std::array::from_fn::<_, 3, _>(|axis| {
+                  points
+                    .iter()
+                    .map(|p| p[axis])
+                    .fold(f32::NEG_INFINITY, f32::max)
+                });
+                let table_low = crate::tile::corners()
+                  .map(|point| transform(p.matrix, point)[1])
+                  .fold(f32::INFINITY, f32::min);
+                assert!(table_low.abs() < 0.00001);
+                (low, high)
+              })
+              .collect();
+            for pair in bounds.windows(2) {
+              assert!((pair[1].0[2] - pair[0].1[2] - gap).abs() < 0.00002);
+              assert!(
+                (pair[1].1[0] - pair[0].1[0]).abs() < 0.00002,
+                "front edges must align"
+              );
+            }
+            let back = bounds
+              .iter()
+              .map(|(low, _)| low[0])
+              .fold(f32::INFINITY, f32::min);
+            if let Some(front) = previous_front {
+              assert!(back - front >= gap - 0.00002);
+              if !sloppy {
+                assert!((back - front).abs() < 0.00002, "straight rows must touch");
+              }
+            }
+            previous_front = Some(bounds[0].1[0]);
+          }
+        }
+      }
     }
-    // First row has one longer sideways tile, and a real seam after every tile.
-    for pair in river[..6].windows(2) {
-      let a = relative_pose(&pair[0], false);
-      let b = relative_pose(&pair[1], false);
-      let half_a = if pair[0].index == 2 {
-        crate::tile::HALF_LENGTH
-      } else {
-        crate::tile::HALF_WIDTH
-      };
-      let half_b = if pair[1].index == 2 {
-        crate::tile::HALF_LENGTH
-      } else {
-        crate::tile::HALF_WIDTH
-      };
-      assert!((b[14] - a[14] - half_a - half_b - crate::tile::GAP).abs() < 0.00001);
-    }
-    assert!(
-      (relative_pose(&river[6], false)[12]
-        - relative_pose(&river[0], false)[12]
-        - crate::tile::LENGTH
-        - crate::tile::GAP)
-        .abs()
-        < 0.00001
-    );
+  }
+  #[test]
+  fn melds_have_table_contact_at_every_seat() {
+    let state = json!({"currentRound": {"tableState":{"players":[101,102,103,104]}, "handsLengths":[0,0,0,0]}});
     for side in 0..4 {
       for kind in ["chi", "pon", "ankan", "daiminkan", "shominkan"] {
         let mut s = state.clone();

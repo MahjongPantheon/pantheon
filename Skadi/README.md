@@ -74,10 +74,10 @@ dora and result tiles.
 **Warl0ckNet** (the edited WarL0ckNet atlas) and **FluffyStuff** (the edited
 FluffyStuff atlas). Existing saved artwork choices retain their stable IDs.
 **Tile model** offers **Rounded** (the original shell, restored as the default)
-and **Sharp**. **Sloppy discard** defaults to **On**; Off removes cosmetic river
-tilt while preserving sideways riichi tiles and all tile positions.
+and **Sharp**. **Sloppy discard** defaults to **On**; Off packs straight discards
+edge to edge, preserving sideways riichi tiles.
 On uses the original visible rotation range of up to about three degrees.
-River tiles reserve that clearance inside the same cells in both modes.
+River tiles pack by their tilted footprints, retaining only a narrow seam.
 The prepared preview on the right shows a single 1-sou tile using the selected
 mesh, artwork and discard tilt. It reuses the table shader and is regenerated
 only when its selected options change.
