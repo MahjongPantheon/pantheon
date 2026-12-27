@@ -39,7 +39,6 @@
     "pino": "^10.4.0",
     "protoscript": "^0.0.23",
     "redis": "^6.3.0",
-    "sqlite3": "^6.0.1",
     "ts-node": "^10.9.2",
     "tsclients": "file:../Common/tsclients",
     "tsx": "^4.23.15",
