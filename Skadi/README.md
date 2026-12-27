@@ -162,6 +162,12 @@ JavaScript, CSS, WOFF2, GLB, Wasm and SVG files. Nginx serves these files direct
 when the client accepts gzip, including the service worker, and varies responses
 by `Accept-Encoding`.
 The client mounts the replay directory read-only.
+Visible games, replays and broadcasts request a screen wake lock so mobile screens
+stay on during play. Leaving the table releases it; returning to a visible tab
+requests a new lock. Availability follows the browser's
+[Screen Wake Lock API](https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API),
+including secure-context and power-saving restrictions. Unsupported or denied
+locks do not interrupt the game.
 Replay JSON is resolved from `<first-two-UUID-characters>/<uuid>.json`; Nginx
 keeps `/replays/<uuid>.json` URLs and supports flat files during migration.
 The unit task checks both development/static Nginx routing with real HTTP requests.

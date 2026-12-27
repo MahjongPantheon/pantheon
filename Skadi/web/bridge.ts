@@ -52,6 +52,7 @@ import { isMobileDevice } from '../app/platform';
 import { i18n, isLanguage } from '../app/i18n';
 import { watchReplayAvailability } from '../app/replay/availability';
 import { copyText } from '../app/gui/helpers/clipboard';
+import { ScreenAwake } from '../app/gui/helpers/screenAwake';
 import {
   applicationInstallation,
   installApplication,
@@ -280,6 +281,7 @@ function menuData(m: MenuModel, pendingAction: string) {
 
 export class Bridge {
   prepared = true;
+  private readonly screenAwake = new ScreenAwake();
   inspectMenu() {
     const m = this.menu;
     return {
@@ -379,6 +381,7 @@ export class Bridge {
     if (this.disposed || this.playback) return;
     const m = this.menu;
     const state = m?.store.redux.getState();
+    this.screenAwake.setActive(!!state?.currentMatchId || this.feedback.watchWaiting === true);
     if (import.meta.env.MODE === 'development' && location.pathname === '/__scene-tests__') {
       const practice = document.getElementById('scene-practice');
       if (practice) {
@@ -441,6 +444,7 @@ export class Bridge {
   private readonly show = (packet?: object, status = '', waiting = false) => {
     this.feedback.watchWaiting = waiting;
     if (this.disposed) return;
+    this.screenAwake.setActive(!!packet || waiting);
     this.playback = !!packet;
     this.lastPacket = '';
     this.status = status;
@@ -1009,6 +1013,7 @@ export class Bridge {
   }
   dispose() {
     this.disposed = true;
+    this.screenAwake.dispose();
     this.stop();
     this.unsubscribe();
     for (const unsubscribe of this.preferenceSubscriptions) unsubscribe();
