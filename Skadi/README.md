@@ -50,6 +50,10 @@ human if the owner leaves. Their player blocks show a robot icon and omit RP.
 Friendly matches use common-lobby rules and cost nothing to enter. Their results
 and replays appear in history with a Friendly match label, without RP, coins,
 ranked statistics or achievement rewards. Guests can join with the link.
+The My team button opens character selection without leaving the room. Returning
+with Back or browser history keeps the seat and ready flag; a new character or
+outfit is shared with the other players. A session starting takes priority over
+the selector. The button follows the existing guest and Zen restrictions.
 The `/screen-preview?screen=friendly` gallery shows the four-column layout.
 `bash Skadi/tests/friendly-matches.sh` checks the real room flow in an isolated
 Redis namespace; its fast engine fixture also verifies history and reward isolation.

@@ -95,6 +95,9 @@ leaving removes the room and its bots. Bot placement keys reject stale removals.
 Room mutations and player reservations use Redis compare-and-set transactions.
 Socket-owned heartbeats retain background tabs; disconnects free the last tab's
 seat, and stale connections from crashed workers expire after 30 seconds.
+Explicit joins refresh an existing member's public character and outfit while
+retaining their seat, ownership, ready flag and connections. Heartbeats reuse the
+stored profile without fetching it again.
 Empty rooms disappear; inactive room records expire after one day.
 Once a friendly game is created, it pauses while no human has a connected tab.
 Any human reconnecting within one minute resumes the game and its remaining

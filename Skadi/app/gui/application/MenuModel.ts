@@ -916,7 +916,12 @@ export class MenuModel {
         this.matchmakingExitApproved = false;
       }
       this.wasWaiting = !!state.isWaitingForMatch;
-      if (this.screen === 'friendly' && state.currentMatchId) this.friendlyGame = true;
+      if (
+        state.currentMatchId &&
+        (this.screen === 'friendly' ||
+          (this.screen === 'characters' && this.returnScreen === 'friendly'))
+      )
+        this.friendlyGame = true;
       if (this.friendlyGame && !state.currentMatchId) {
         this.friendlyGame = false;
         this.screen = 'home';
@@ -1520,9 +1525,16 @@ export class MenuModel {
         : 'home',
     };
     if (this.guest && !['home', 'lobby', 'watch', 'friendly'].includes(navigation.screen)) return;
-    if (this.screen === 'friendly' && navigation.screen !== 'friendly')
+    const keepsFriendly =
+      navigation.screen === 'friendly' ||
+      (navigation.screen === 'characters' && navigation.returnScreen === 'friendly');
+    if (this.store.redux.getState().friendlyRoom && !keepsFriendly)
       this.store.dispatch({ type: 'EGRESS_FRIENDLY_LEAVE' });
-    if (navigation.screen === 'friendly' && this.screen !== 'friendly') {
+    if (
+      navigation.screen === 'friendly' &&
+      this.screen !== 'friendly' &&
+      !this.store.redux.getState().friendlyRoom
+    ) {
       this.openFriendly(this.friendlyTarget);
       return;
     }
@@ -1872,6 +1884,12 @@ export class MenuModel {
     }
   }
 
+  private refreshFriendlyProfile() {
+    const room = this.store.redux.getState().friendlyRoom;
+    if (room?.status === 'waiting')
+      this.store.dispatch({ type: 'EGRESS_FRIENDLY_ROOM', payload: { roomId: room.id } });
+  }
+
   async select(characterId: string) {
     if (
       zenMode() ||
@@ -1889,6 +1907,7 @@ export class MenuModel {
       const result = await this.api.selectOnlineCharacter(characterId);
       ++this.collectionRevision;
       this.collection = result;
+      this.refreshFriendlyProfile();
     } catch {
       this.error = () => i18n._t('Unable to select this teammate. Please try again.');
     } finally {
@@ -1929,6 +1948,7 @@ export class MenuModel {
           );
       ++this.collectionRevision;
       this.collection = result;
+      this.refreshFriendlyProfile();
     } catch {
       this.error = () => i18n._t('Unable to update this outfit. Please try again.');
     } finally {

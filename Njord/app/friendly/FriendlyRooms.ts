@@ -82,12 +82,24 @@ export class FriendlyRooms {
     id: string,
     personId: number,
     connectionId: string,
-    profile: () => Promise<SpectatorPlayer>
+    profile: () => Promise<SpectatorPlayer>,
+    refreshProfile = false
   ) {
     if (!friendlyRoomPattern.test(id)) throw new FriendlyRoomError('missing');
     const room = await this.get(id);
     const known = room?.players.find((player) => player?.id === personId);
-    return this.change(id, personId, connectionId, 'join', undefined, known ?? (await profile()));
+    const player =
+      refreshProfile && room?.status === 'waiting' ? await profile() : (known ?? (await profile()));
+    return this.change(
+      id,
+      personId,
+      connectionId,
+      'join',
+      undefined,
+      player,
+      undefined,
+      refreshProfile
+    );
   }
   ready(id: string, personId: number, connectionId: string, ready: boolean) {
     return this.change(id, personId, connectionId, 'ready', ready);
@@ -115,7 +127,8 @@ export class FriendlyRooms {
     action: 'create' | 'join' | 'ready' | 'leave' | 'disconnect' | 'bot' | 'start',
     ready?: boolean,
     profile?: SpectatorPlayer,
-    botChange?: FriendlyBotChange
+    botChange?: FriendlyBotChange,
+    refreshProfile = false
   ) {
     if (!friendlyRoomPattern.test(id)) throw new FriendlyRoomError('missing');
     for (let attempt = 0; attempt < 20; attempt++) {
@@ -177,6 +190,11 @@ export class FriendlyRooms {
             if (slot < 0) throw new FriendlyRoomError('full');
             member = { ...profile!, id: personId, ready: false, connections: {} };
             room.players[slot] = member;
+          } else if (profile && refreshProfile) {
+            member.name = profile.name;
+            member.characterId = profile.characterId;
+            member.bondUnlocked = profile.bondUnlocked;
+            member.onlineRating = profile.onlineRating;
           }
           member.connections[connectionId] = this.now();
         }

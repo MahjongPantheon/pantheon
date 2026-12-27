@@ -51,6 +51,21 @@ impl Ui {
         .list()
         .iter()
         .any(|player| player["id"] == s["playerId"] && !player["bot"].yes());
+    if !s["guest"].yes() && !s["zen"].yes() {
+      self.icon(
+        if editable && s["collectionReady"].yes() {
+          "open:characters"
+        } else {
+          ""
+        },
+        "My team",
+        "characters.svg",
+        744.,
+        14.,
+        72.,
+      );
+      self.tag_button("friendly-characters");
+    }
     self.button(
       if room["id"].s().is_empty() {
         ""

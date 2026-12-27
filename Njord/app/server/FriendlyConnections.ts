@@ -66,7 +66,13 @@ export class FriendlyConnections {
     socket.on('joinFriendlyRoom', (data) =>
       this.run(async () => {
         if (!friendlyRoomPattern.test(data?.roomId ?? '')) throw new FriendlyRoomError('missing');
-        const room = await this.rooms.join(data.roomId, this.personId!, connectionId, profile);
+        const room = await this.rooms.join(
+          data.roomId,
+          this.personId!,
+          connectionId,
+          profile,
+          true
+        );
         this.roomId = room.id;
         this.watchRoom();
         await this.deliver(room);

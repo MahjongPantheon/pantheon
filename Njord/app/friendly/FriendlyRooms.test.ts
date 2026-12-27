@@ -49,6 +49,34 @@ async function table(redis = new RedisClientMock()) {
 }
 
 describe('friendly rooms', () => {
+  it('refreshes a selected character without losing the seat, owner, ready flag or other tabs', async () => {
+    const { rooms, id } = await table();
+    await rooms.ready(id, 1, 'socket-1', true);
+    const changed = async () => ({
+      ...(await profile(1)()),
+      characterId: 'female2',
+      bondUnlocked: true,
+    });
+    const room = await rooms.join(id, 1, 'second-tab', changed, true);
+    expect(room.ownerId).toBe(1);
+    expect(room.players[0]).toMatchObject({
+      id: 1,
+      characterId: 'female2',
+      bondUnlocked: true,
+      ready: true,
+    });
+    expect(Object.keys(room.players[0]!.connections)).toEqual(['socket-1', 'second-tab']);
+    // Heartbeats keep the refreshed profile without loading it again.
+    const heartbeat = await rooms.join(id, 1, 'socket-1', async () => {
+      throw new Error('Heartbeat must not fetch profiles');
+    });
+    expect(heartbeat.players[0]!.characterId).toBe('female2');
+    expect(heartbeat.players.slice(1).map((player) => player!.characterId)).toEqual([
+      'female1',
+      'female1',
+      'female1',
+    ]);
+  });
   it('lets the room owner add ready Eidolons, deduplicates adds, and rejects stale removals and human replacements', async () => {
     const redis = new RedisClientMock(),
       rooms = new FriendlyRooms(redis);

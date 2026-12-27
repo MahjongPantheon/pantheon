@@ -419,9 +419,16 @@ test('friendly join links enforce four seats, share ready flags, reconnect and s
       });
     }
     const baseline: Array<{ account: OnlineAccount; profile: GamingProfile }> = [];
+    let joins = 0;
     for (let index = 0; index < 4; index++) {
       const page = await contexts[index].newPage();
       pages.push(page);
+      if (index === 0)
+        page.on('websocket', (socket) =>
+          socket.on('framesent', ({ payload }) => {
+            if (String(payload).includes('joinFriendlyRoom')) joins++;
+          })
+        );
       await page.goto(process.env.SKADI_URL!);
       await authUi(page).getByLabel('Email', { exact: true }).fill(people[index].email);
       await authUi(page).getByLabel('Password', { exact: true }).fill(people[index].password);
@@ -490,12 +497,46 @@ test('friendly join links enforce four seats, share ready flags, reconnect and s
         index % 2 ? 'female2' : 'female1'
       );
     }
+    // Selecting a teammate must neither leave the room nor change its ownership/readiness.
+    await first.bringToFront();
+    await canvasUi(first).getByRole('button', { name: 'Ready', exact: true }).click();
+    await expect.poll(async () => (await roomState(first)).room?.players[0]?.ready).toBe(true);
+    await canvasUi(first).getByRole('button', { name: 'My team', exact: true }).click();
+    const team = canvasUi(first).getByRole('dialog', { name: 'Your team', exact: true });
+    await team.getByRole('button', { name: 'Play as Midori Hayase', exact: true }).click();
+    await expect
+      .poll(async () => (await roomState(pages[1])).room?.players[0]?.characterId)
+      .toBe('female2');
+    const refreshedJoins = joins;
+    expect(refreshedJoins).toBeGreaterThan(0);
+    await first.goBack();
+    await expect(team).toHaveCount(0);
+    await expect(
+      canvasUi(first).getByRole('button', { name: 'My team', exact: true })
+    ).toBeVisible();
+    expect((await roomState(first)).room).toMatchObject({
+      id: room.id,
+      ownerId: room.ownerId,
+    });
+    const returned = (await roomState(first)).room!;
+    expect(returned.players.map((player) => player!.id)).toEqual(
+      room.players.map((player) => player!.id)
+    );
+    expect(returned.players[0]?.ready).toBe(true);
+    await first.goForward();
+    await expect(team).toBeVisible();
+    await team.getByRole('button', { name: 'Back', exact: true }).click();
+    await expect(canvasUi(first).getByRole('button', { name: 'Ready', exact: true })).toBeVisible();
+    await canvasUi(first).getByRole('button', { name: 'Ready', exact: true }).click();
+    await expect.poll(async () => (await roomState(first)).room?.players[0]?.ready).toBe(false);
+
     await guest.goto(link);
     await expect.poll(async () => (await roomState(guest)).failure).toBe('full');
     await expect(canvasUi(guest).getByText('Room is full', { exact: true })).toBeVisible();
     expect((await roomState(guest)).room).toBeUndefined();
     expect((await roomState(guest)).matchId).toBeUndefined();
     expect((await roomState(first)).room?.players.filter(Boolean)).toHaveLength(4);
+    expect(joins).toBe(refreshedJoins);
     await first.bringToFront();
     await canvasUi(first).getByRole('button', { name: 'Ready', exact: true }).click();
     await expect.poll(async () => (await roomState(pages[1])).room?.players[0]?.ready).toBe(true);
@@ -503,8 +544,14 @@ test('friendly join links enforce four seats, share ready flags, reconnect and s
     await expect.poll(async () => (await roomState(pages[1])).room?.players[0]?.ready).toBe(false);
     await pages[1].reload();
     await expect
-      .poll(async () => (await roomState(pages[1])).room?.players.filter(Boolean).length)
-      .toBe(4);
+      .poll(
+        async () => {
+          const state = await roomState(pages[1]);
+          return { count: state.room?.players.filter(Boolean).length, failure: state.failure };
+        },
+        { timeout: 15000 }
+      )
+      .toEqual({ count: 4, failure: undefined });
     for (const page of pages.slice(0, 3)) {
       await page.bringToFront();
       await canvasUi(page).getByRole('button', { name: 'Ready', exact: true }).click();
@@ -523,10 +570,15 @@ test('friendly join links enforce four seats, share ready flags, reconnect and s
       .toBe(true);
     expect((await roomState(first)).room?.status).toBe('waiting');
     expect((await roomState(first)).matchId).toBeUndefined();
+    await canvasUi(pages[3]).getByRole('button', { name: 'My team', exact: true }).click();
+    const waitingTeam = canvasUi(pages[3]).getByRole('dialog', { name: 'Your team', exact: true });
+    await expect(waitingTeam).toBeVisible();
     await first.bringToFront();
     await canvasUi(first).getByRole('button', { name: 'Start match', exact: true }).click();
     for (const page of pages)
       await expect.poll(async () => (await roomState(page)).players.length).toBe(4);
+    await expect(waitingTeam).toHaveCount(0);
+    await expect(pages[3].locator('.gameTable canvas')).toBeVisible();
     matchId = (await roomState(first)).matchId;
     expect(matchId).toBeTruthy();
     for (const page of pages) expect((await roomState(page)).matchId).toBe(matchId);

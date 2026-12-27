@@ -34,10 +34,13 @@ export class WebSocketApi {
     if (this.requestedFriendly === 'create') this.socket?.emit('createFriendlyRoom');
     else this.socket?.emit('joinFriendlyRoom', { roomId: this.requestedFriendly });
   };
-  friendlyRoom(roomId?: string) {
-    this.requestedFriendly = roomId ?? 'create';
+  private retryFriendly() {
     clearInterval(this.friendlyTimer);
     this.friendlyTimer = setInterval(this.sendFriendly, 5000);
+  }
+  friendlyRoom(roomId?: string) {
+    this.requestedFriendly = roomId ?? 'create';
+    this.retryFriendly();
     this.sendFriendly();
   }
   leaveFriendlyRoom(roomId?: string) {
@@ -159,6 +162,7 @@ export class WebSocketApi {
       )
         return;
       this.requestedFriendly = data.id;
+      clearInterval(this.friendlyTimer);
       this._listeners.friendlyRoom.forEach((cb) => cb(data));
     },
     friendlyRoomLeft: () => {
@@ -169,7 +173,7 @@ export class WebSocketApi {
       if (data.reason !== 'unavailable') {
         this.requestedFriendly = undefined;
         clearInterval(this.friendlyTimer);
-      }
+      } else if (this.requestedFriendly) this.retryFriendly();
       this._listeners.friendlyRoomFailed.forEach((cb) => cb(data));
     },
     latencyProbe: (data) => this._listeners.latencyProbe.forEach((cb) => cb(data)),
