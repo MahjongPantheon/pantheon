@@ -34,6 +34,9 @@ export type SpectatorGame = {
   players: SpectatorPlayer[];
   delaySeconds: number;
   readyAt?: number;
+  /** Current public progress; absent until the first deal or for older owners. */
+  round?: number;
+  honba?: number;
 };
 export type SpectatorTable = import('./gameAssistance').GameAssistance & {
   botPlayers?: number[];

@@ -486,7 +486,7 @@ impl Ui {
         self.label("Ongoing games", [30., 116., 690., 56.], 32., GOLD);
         self.tag("watch-list-title");
         let games = s["games"].list();
-        self.v.limit = games.len().saturating_mul(112).saturating_sub(560);
+        self.v.limit = games.len().saturating_mul(136).saturating_sub(560);
         self.v.scroll = self.v.scroll.min(self.v.limit);
         if games.is_empty() {
           self.label("No ongoing games", [36., 350., 680., 56.], 26., SUB);
@@ -498,32 +498,43 @@ impl Ui {
         self.c.rect(list[0], list[1], list[2], list[3]);
         self.c.clip();
         self.clip = Some(list);
-        for (i, g) in games.iter().enumerate().skip(self.v.scroll / 112).take(6) {
-          let y = 176. + i as f64 * 112. - self.v.scroll as f64;
+        for (i, g) in games.iter().enumerate().skip(self.v.scroll / 136).take(6) {
+          let y = 176. + i as f64 * 136. - self.v.scroll as f64;
           let title = g["players"]
             .list()
             .iter()
             .map(|p| p["name"].s())
             .collect::<Vec<_>>()
             .join(" · ");
-          self.text(&title, [32., y, 680., 40.], 20., TEXT);
+          self.text(&title, [32., y, 680., 32.], 20., TEXT);
           self.tag(&format!("watch-players-{}", g["matchId"].s()));
+          if let Some(round) = g["round"].as_u64().filter(|n| *n < 16) {
+            let wind = self.tr(["East", "South", "West", "North"][round as usize / 4]);
+            let honba = self.format("%1 honba", &[&g["honba"].n().max(0).to_string()]);
+            self.left(
+              &format!("{wind} {} · {honba}", round % 4 + 1),
+              [32., y + 32., 680., 28.],
+              20.,
+              SUB,
+            );
+            self.tag(&format!("watch-round-{}", g["matchId"].s()));
+          }
           self.button(
             &format!("spectate:{}", g["matchId"].s()),
             "Watch",
-            [32., y + 42., 221., 48.],
+            [32., y + 64., 221., 48.],
           );
           self.tag_button(&format!("watch-{}", g["matchId"].s()));
           self.button(
             &format!("copy:/watch/{}?lobby={}", g["matchId"].s(), s["lobby"]),
             "Copy link",
-            [261., y + 42., 221., 48.],
+            [261., y + 64., 221., 48.],
           );
           self.tag_button(&format!("watch-copy-{}", g["matchId"].s()));
           self.button(
             &format!("link:/watch/{}?lobby={}", g["matchId"].s(), s["lobby"]),
             "Open in new tab",
-            [490., y + 42., 221., 48.],
+            [490., y + 64., 221., 48.],
           );
           self.tag_button(&format!("watch-open-{}", g["matchId"].s()));
         }

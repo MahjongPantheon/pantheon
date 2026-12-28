@@ -901,3 +901,8 @@ statistics, achievement progress or wallet rewards. Interrupted games, guests
 and character challenges do not enter this history. Replay storage is unchanged;
 previously completed practice games are not backfilled. Deploy Mimir migration
 `Migration20261228000000` and the new RPC before updated Njord consumers.
+
+The ongoing-games list publishes current round/honba as public metadata. It updates
+on progress changes and existing checkpoints, without reading concealed snapshots
+for a list request. Results and the delayed broadcast tail retain the played hand
+while engine counters advance; owners without progress metadata leave it unknown.

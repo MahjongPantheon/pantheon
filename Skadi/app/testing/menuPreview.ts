@@ -645,6 +645,8 @@ export function menuPreview(screen: PreviewScreen, portrait: string) {
       matchId: `00000000-0000-4000-8000-${String(index).padStart(12, '0')}`,
       lobbyId: 0,
       delaySeconds: 300,
+      round: index,
+      honba: index % 3,
       players: [101, 102, 103, 104].map((id, seat) => ({
         id,
         name: characterName(collection.characters[seat].id),
