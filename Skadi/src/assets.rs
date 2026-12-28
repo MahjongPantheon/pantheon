@@ -665,30 +665,20 @@ impl Assets {
       }
     }
     if self.labels_requested {
-      let Some(atlas) = c.canvas() else { return };
-      let cell = surface(200, 300);
-      let Some(cell_image) = cell.canvas() else {
-        return;
-      };
-      c.set_font("bold 44px sans-serif");
+      // Overlay annotations on the original cell; the main glyph never moves.
+      c.set_font("bold 60px sans-serif");
       c.set_text_align("left");
       c.set_text_baseline("top");
+      c.set_fill_style_str("#171021");
+      c.set_stroke_style_str("#ffffff");
+      // Filling covers the inner half, leaving an outline as wide as the stem.
+      c.set_line_width(16.);
+      c.set_line_join("round");
       for kind in 0..37 {
-        let [x, y, w, h] = crate::tile::frame(kind);
-        cell.clear_rect(0., 0., w, h);
-        let _ = cell.draw_image_with_html_canvas_element_and_sw_and_sh_and_dx_and_dy_and_dw_and_dh(
-          &atlas, x, y, w, h, 0., 0., w, h,
-        );
-        c.clear_rect(x, y, w, h);
-        let _ = c.draw_image_with_html_canvas_element_and_dw_and_dh(
-          &cell_image,
-          x + 16.,
-          y + 48.,
-          168.,
-          252.,
-        );
-        c.set_fill_style_str("#171021");
-        let _ = c.fill_text(crate::tile::label(kind), x + 8., y + 4.);
+        let [x, y, _, _] = crate::tile::frame(kind);
+        let label = crate::tile::label(kind);
+        let _ = c.stroke_text(label, x + 12., y + 4.);
+        let _ = c.fill_text(label, x + 12., y + 4.);
       }
     }
     // Keep a red dot in the open space between the five's glyphs. A pale

@@ -335,7 +335,7 @@ Gold-filled toggles with a thicker border are enabled; purple toggles are off.
 Menu and AI-game settings share this convention and the same saved preferences.
 **Numbers and letters** optionally annotates all tile styles with 1–9, E/S/W/N
 for winds and Wh/G/R for dragons. It starts off and persists locally. The
-shared atlas prepares the labels above scaled artwork once per style/option,
+shared atlas overlays larger, white-outlined labels on unchanged artwork once per style/option,
 including red fives; table tiles, miniatures and the mesh preview use that atlas.
 Red fives carry a red dot with a pale outline in every artwork style, with or
 without labels. The dot sits left of the characters/circles or above the bamboo.
