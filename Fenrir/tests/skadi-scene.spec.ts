@@ -1844,8 +1844,10 @@ test.describe('Skadi deterministic scene', () => {
     await page.clock.runFor(150);
     await page.screenshot({ path: test.info().outputPath('dora-hand.png') });
     await page.clock.runFor(300);
+    expect((await shimmer())?.active).toBe(true);
+    await page.clock.runFor(600);
     expect((await shimmer())?.active).toBe(false);
-    await page.clock.runFor(2400);
+    await page.clock.runFor(1800);
     expect((await shimmer())?.active).toBe(false);
     await page.clock.runFor(150);
     expect((await shimmer())?.active).toBe(true);
@@ -1891,10 +1893,17 @@ test.describe('Skadi deterministic scene', () => {
     await page.clock.runFor(64);
     const sample = () =>
       page.evaluate(async () => {
-        const path = '/app/testing/sceneInspection.ts';
-        const { client, canvas } = (await import(path)).currentScene();
-        client.frame(performance.now(), Date.now());
-        const scene = JSON.parse(client.scene_inspect());
+        void window.__skadiUi.frame();
+        const canvas = document.querySelector<
+          HTMLCanvasElement & {
+            skadiScene(): {
+              projection: number[];
+              tileModel: string;
+              tiles: Array<{ id: number; seat: number; zone: string; matrix: number[] }>;
+            };
+          }
+        >('.applicationCanvas')!;
+        const scene = canvas.skadiScene();
         const gl = canvas.getContext('webgl2')!;
         const transform = (m: number[], p: number[]) =>
           [0, 1, 2, 3].map((row) =>
@@ -1903,7 +1912,7 @@ test.describe('Skadi deterministic scene', () => {
         const length = (26 / 19) * 3.6,
           width = 3.6,
           top = ((15 / 19) * 3.6) / 2;
-        const radius = (1.25 / 19) * 3.6;
+        const radius = scene.tileModel === 'rounded' ? width * 0.1 : (1.25 / 19) * width;
         const rimY = top - radius * (1 - Math.sqrt(0.75));
         const points = [
           [-length / 2 + radius / 2, rimY, 0],
@@ -1918,7 +1927,7 @@ test.describe('Skadi deterministic scene', () => {
               candidate.id === id && candidate.seat === 0 && candidate.zone === 'hand'
           );
           return points.map((point) => {
-            const clip = transform(scene.projection, transform(tile.matrix, [...point, 1]));
+            const clip = transform(scene.projection, transform(tile!.matrix, [...point, 1]));
             const pixel = new Uint8Array(4);
             gl.readPixels(
               Math.floor(((clip[0] / clip[3] + 1) / 2) * canvas.width),
@@ -1936,12 +1945,16 @@ test.describe('Skadi deterministic scene', () => {
     const baseline = await sample();
     await page.evaluate(() => window.__skadiSceneTest.previewDora([0], false));
     const frames: number[][][] = [];
-    for (let step = 0; step < 11; step++) {
+    for (let step = 0; step < 26; step++) {
       await page.clock.runFor(40);
       frames.push(await sample());
-      if (step === 4)
+      if (step === 12)
         await page.screenshot({ path: info.outputPath('full-face-dora-shimmer.png') });
     }
+    await info.attach('dora-sweep-probes.json', {
+      body: JSON.stringify({ baseline, frames }),
+      contentType: 'application/json',
+    });
     // The four rim probes lie outside the inset value rectangle. The darkest
     // inner probe checks the printed ink, which is submitted as a separate decal.
     for (let edge = 0; edge < 4; edge++) {

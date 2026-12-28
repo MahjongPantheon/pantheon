@@ -319,6 +319,8 @@ Events without red dora render those physical tiles as ordinary unmarked fives.
 **Full dora highlight** adds a gold front to visible dora, including miniatures,
 without tinting their artwork or hidden backs. It starts off, persists locally,
 and respects events that disable dora highlighting.
+The dora shimmer crosses the full face over one second, once every three seconds.
+Its shared native phase drives the shader and inspection without repainting the HUD.
 Lobby rule summaries name Hanchan (East–South) or Tonpuusen (East only) and explain
 the effective extra-wind setting, target points, one-extra-wind limit and dealer
 repeats. The explanation follows Njord's end conditions and changes with event rules.

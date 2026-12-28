@@ -6,7 +6,7 @@ uniform vec2 tileSize;
 uniform vec2 faceSize;
 in vec2 backUV;
 uniform vec3 eye;
-uniform float time;
+uniform float doraPhase;
 uniform bool backRotation;
 #include "lighting"
 in vec3 local;
@@ -48,10 +48,9 @@ void main(){
  // Sweep the complete front, including its bevel and the separate ink decal.
  // The authored mesh clips the rounded outline; do not crop to the artwork.
  float sheen=0.;
- float phase=mod(time,3000.);
- if((fx & 4)!=0&&faceUp>0.&&phase<400.){
+ if((fx & 4)!=0&&faceUp>0.&&doraPhase>=0.&&doraPhase<1.){
   float extent=dot(tileSize*.5,vec2(.5,.866));
-  float center=mix(extent+.84,-extent-.84,phase/400.);
+  float center=mix(extent+.84,-extent-.84,doraPhase);
   float band=1.-smoothstep(.697,.84,abs(dot(local.zx,vec2(.5,.866))-center));
   sheen=band*smoothstep(0.,.5,faceUp)*.38;
  }
