@@ -313,6 +313,9 @@ Menu and AI-game settings share this convention and the same saved preferences.
 for winds and Wh/G/R for dragons. It starts off and persists locally. The
 shared atlas prepares the labels above scaled artwork once per style/option,
 including red fives; table tiles, miniatures and the mesh preview use that atlas.
+Red fives also carry a black, white-edged corner triangle in every artwork style,
+with or without labels. It provides a non-color cue on table and miniature faces.
+Events without red dora render those physical tiles as ordinary unmarked fives.
 Zen mode follows the saved music toggle and volume. Its music controls stay
 available; muted or zero-volume Zen startup skips music downloads until enabled.
 Lobby, game and riichi music retain their usual presentation and visibility rules.

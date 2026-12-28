@@ -691,6 +691,21 @@ impl Assets {
         let _ = c.fill_text(crate::tile::label(kind), x + 8., y + 4.);
       }
     }
+    // A black corner triangle identifies red fives independently of pigment.
+    // Keep it above the scaled art and apart from optional rank labels.
+    c.set_fill_style_str("#171021");
+    c.set_stroke_style_str("#ffffff");
+    c.set_line_width(4.);
+    for id in [19, 55, 91] {
+      let [x, y, _, _] = crate::tile::value_frame(id, true);
+      c.begin_path();
+      c.move_to(x + 174., y + 6.);
+      c.line_to(x + 194., y + 6.);
+      c.line_to(x + 194., y + 26.);
+      c.close_path();
+      c.stroke();
+      c.fill();
+    }
     self.value_style.clone_from(&self.value_requested);
     self.value_key = key;
     self.tile_labels = self.labels_requested;
