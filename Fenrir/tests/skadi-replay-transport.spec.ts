@@ -66,6 +66,20 @@ for (const touch of [false, true]) {
     test('joined half-height strip retains upper and lower input margins', async ({ page }) => {
       await open(page);
       const { strip, targets } = await geometry(page);
+      const handTop = await page.locator('.applicationCanvas').evaluate((element) => {
+        const canvas = element as HTMLCanvasElement & { skadiScene(): any };
+        const top = Math.min(
+          ...canvas
+            .skadiScene()
+            .tiles.filter((tile: any) => tile.side === 0 && tile.zone === 'hand' && tile.visible)
+            .map((tile: any) => tile.bounds[1])
+        );
+        const bounds = canvas.getBoundingClientRect();
+        return bounds.y + (top * bounds.height) / 768;
+      });
+      expect(Math.abs(strip.y + strip.height - handTop)).toBeLessThan(
+        (8 * targets[0].bounds.width) / 72
+      );
       const initial = await position(page);
       const press = async (command: string, bottom: boolean) => {
         const bounds = targets.find((target) => target.name === command)!.bounds;

@@ -22,7 +22,7 @@ use serde_json::{json, Value as V};
 
 pub fn transport_rect(phase: &str, index: usize) -> [f64; 4] {
   let y = match phase {
-    "table" => 570.,
+    "table" => 598.,
     "roundResults" => 680.,
     "sessionResults" => 704.,
     _ => 650.,
