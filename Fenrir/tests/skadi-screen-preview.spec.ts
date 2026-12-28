@@ -1266,14 +1266,18 @@ test('table actions close the side popups and the sticker icon stays centered', 
   await page.screenshot({ path: info.outputPath('game-popups.png') });
   await expand.click();
   await stickers.click();
-  await checkTab(1280 - 296);
+  await checkTab(
+    1280 - (await ui.all()).find((item) => item.name === 'sticker-picker-list')!.bounds.width
+  );
   await page.screenshot({ path: info.outputPath('game-popups-expanded.png') });
   await clickSceneTile(page, 4);
   await expect.poll(() => expand.isVisible()).toBe(true);
   await checkTab(1280);
   await expand.click();
   await stickers.click();
-  await checkTab(1280 - 296);
+  await checkTab(
+    1280 - (await ui.all()).find((item) => item.name === 'sticker-picker-list')!.bounds.width
+  );
   await page.evaluate(() => {
     window.__skadiSceneTest.offerMelds(true);
     return window.__skadiSceneTest.whenIdle();
@@ -1284,7 +1288,9 @@ test('table actions close the side popups and the sticker icon stays centered', 
   await expect.poll(() => expand.isVisible()).toBe(true);
   await checkTab(1280);
   await stickers.click();
-  await checkTab(1280 - 296);
+  await checkTab(
+    1280 - (await ui.all()).find((item) => item.name === 'sticker-picker-list')!.bounds.width
+  );
   await ui
     .getByRole('button', { name: /^Send sticker:/ })
     .first()

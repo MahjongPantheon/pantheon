@@ -291,24 +291,36 @@ test('sticker picker sends to all players and shows a timed reaction beside the 
       .boundingBox();
     await canvasUi(page).getByRole('button', { name: 'Stickers', exact: true }).click();
     const ui = canvasUi(page);
+    const count = await page.locator('.applicationCanvas').evaluate(async (element) => {
+      const path = '/@fs/var/www/html/Common/stickers.ts';
+      const { availableStickers } = await import(path);
+      return availableStickers(
+        (
+          element as HTMLCanvasElement & {
+            skadiState(): { stickerAccess: { characterId: string; bondUnlocked: boolean } };
+          }
+        ).skadiState().stickerAccess
+      ).length;
+    });
+    const panelWidth = (await ui.all()).find((c) => c.name === 'sticker-picker-list')!.bounds.width;
     await expect
       .poll(async () =>
         Math.abs(
           (await ui.getByRole('button', { name: 'Stickers', exact: true }).boundingBox()).x -
-            (closedToggle.x - 148)
+            (closedToggle.x - panelWidth)
         )
       )
       .toBeLessThan(1);
     const picker = () => page.evaluate(() => window.__skadiMultiplayer.stickerPicker());
     const viewer = (await ui.all()).find((control) => control.name === 'sticker-picker-list')!;
-    await expect.poll(async () => (await picker())?.images.length).toBe(9);
+    await expect.poll(async () => (await picker())?.images.length).toBe(count);
     expect(await picker()).toMatchObject({
-      height: 144,
       itemSize: 48,
       selected: false,
       bordered: false,
       fullRedraw: true,
     });
+    expect((await picker())!.height).toBeLessThanOrEqual(240);
     expect(
       (await ui.all()).some(
         (control) =>
@@ -319,19 +331,14 @@ test('sticker picker sends to all players and shows a timed reaction beside the 
       viewer.bounds.x + viewer.bounds.width / 2,
       viewer.bounds.y + viewer.bounds.height / 2
     );
-    await expect
-      .poll(
-        async () => {
-          await page.mouse.wheel(0, 100);
-          return (await picker())?.scroll;
-        },
-        { intervals: [50], timeout: 20000 }
-      )
-      .toBe(1);
-    await expect.poll(async () => (await picker())!.images.length).toBeGreaterThan(5);
+    await page.mouse.wheel(0, 100);
+    await page.evaluate(() => window.__skadiUi.frame());
+    expect((await picker())?.scroll).toBe(0);
+    expect((await picker())!.images).toHaveLength(count);
     const choices = (await ui.getByRole('button', { name: /^Send sticker:/ }).all()).filter(
       (control) => control.inViewport
     );
+    expect(choices).toHaveLength(count);
     for (const choice of choices) {
       await page.mouse.move(
         choice.bounds.x + choice.bounds.width / 2,
@@ -341,7 +348,7 @@ test('sticker picker sends to all players and shows a timed reaction beside the 
         .poll(async () => (await picker())!.images.every((image) => image.colors > 20))
         .toBe(true);
     }
-    await page.screenshot({ path: test.info().outputPath('sticker-picker-scrolled.png') });
+    await page.screenshot({ path: test.info().outputPath('sticker-picker-expanded.png') });
     const send = ui.getByRole('button', { name: choices[0].label, exact: true });
     await expect(send).toBeVisible();
     const before = (await status(page)).state.currentRound.discards;
@@ -366,8 +373,9 @@ test('sticker picker sends to all players and shows a timed reaction beside the 
     expect(shown.name).toBe('player-sticker-' + game.players[0]);
     expect(shown.left).toBeGreaterThan(150);
     expect(shown.left).toBeLessThan(350);
-    expect(shown.width).toBe(80);
-    expect(shown.shadow).toBe(8);
+    // Reactions replace a 112 px avatar at 130%; this table uses half scale.
+    expect(shown.width).toBeCloseTo(112 * 1.3 * 0.5);
+    expect(shown.shadow).toBeCloseTo(14.56 * 0.5);
     expect(await picker()).toMatchObject({ selected: false, bordered: false });
     await page.screenshot({ path: test.info().outputPath('sticker-picker.png') });
     expect((await status(page)).state.currentRound.discards).toEqual(before);

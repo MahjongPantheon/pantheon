@@ -820,7 +820,9 @@ impl Ui {
   }
   pub fn stickers(&mut self) {
     let slide = self.v.sticker_slide();
-    let left = 1280. - 296. * slide;
+    let layout = crate::sticker_picker::layout(self.available.len());
+    let cell = crate::sticker_picker::CELL as f64;
+    let left = 1280. - layout.width * slide;
     let toggle = [left - 48., 354., 48., 60.];
     self.btn("stickers", "", toggle, false);
     self.accessible_label(&self.tr("Stickers"));
@@ -838,17 +840,12 @@ impl Ui {
       "sticker-toggle-icon",
       [left - 36., 372., 24., 24.],
     );
-    let r = [left, 240., 296., 288.];
-    self.v.sticker_limit = self
-      .available
-      .len()
-      .div_ceil(3)
-      .saturating_mul(96)
-      .saturating_sub(288);
+    let r = [left, layout.top, layout.width, layout.height];
+    self.v.sticker_limit = layout.scroll_limit;
     self.v.sticker_scroll = self.v.sticker_scroll.min(self.v.sticker_limit);
     self.region("sticker-picker-list", "", "group", r);
     if let Some(record) = self.controls.borrow_mut().last_mut() {
-      record["metadata"] = serde_json::json!({"itemSize":96.,"scroll":self.v.sticker_scroll as f64/self.v.sticker_limit.max(1) as f64});
+      record["metadata"] = serde_json::json!({"itemSize":cell,"columns":layout.columns,"scroll":self.v.sticker_scroll as f64/self.v.sticker_limit.max(1) as f64});
       if slide <= 0. {
         record["alpha"] = 0.into();
       }
@@ -866,20 +863,14 @@ impl Ui {
     self.c.rect(r[0], r[1], r[2], r[3]);
     self.c.clip();
     let items = std::mem::take(&mut self.available);
-    self.v.sticker_limit = items
-      .len()
-      .div_ceil(3)
-      .saturating_mul(96)
-      .saturating_sub(288);
-    self.v.sticker_scroll = self.v.sticker_scroll.min(self.v.sticker_limit);
     for (i, item) in items.iter().enumerate() {
-      let x = left + (i % 3) as f64 * 96.;
-      let y = 240. + (i / 3) as f64 * 96. - self.v.sticker_scroll as f64;
+      let x = left + (i % layout.columns) as f64 * cell;
+      let y = layout.top + (i / layout.columns) as f64 * cell - self.v.sticker_scroll as f64;
       let cooling = self.v.now < self.v.sticker_ready_at;
       if cooling {
         self.c.set_global_alpha(0.35);
       }
-      self.sticker(item, x, y, 96.);
+      self.sticker(item, x, y, cell);
       self.c.set_global_alpha(1.);
       self.input_blocked = !self.v.stickers_open || cooling;
       let command = format!("sticker:{}", item["id"].s());
@@ -888,7 +879,7 @@ impl Ui {
         self.tr("Send sticker"),
         self.tr(item["label"].s())
       );
-      let rect = [x, y, 96., 96.];
+      let rect = [x, y, cell, cell];
       self.control(
         &command,
         "button",
@@ -907,7 +898,12 @@ impl Ui {
     self.vertical_scrollbar(
       "stickers-scrollbar",
       &self.tr("Stickers"),
-      [left + 288., 248., 8., 272.],
+      [
+        left + layout.width - 8.,
+        layout.top + 8.,
+        8.,
+        layout.height - 16.,
+      ],
       r,
       crate::kit::scroll::Target::Stickers,
     );

@@ -519,3 +519,8 @@ through **Play anonymously**, with automatic guest sign-in suspended after logou
 Tournament prize messages have no expiry before claiming. The claim response
 starts their seven-day deadline. Skadi immediately reschedules its inbox timer
 from that response, including when a message's deadline changes after opening.
+
+The sticker picker shows complete current sets in an adaptive grid of up to five
+columns and five rows, using the existing 96-pixel cells. Larger future catalogues
+keep bounded scrolling. The drawer remains above the hand; its animation damage
+region includes the expanded panel and tab and stays below one third of the canvas.

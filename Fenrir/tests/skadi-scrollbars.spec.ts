@@ -17,6 +17,7 @@
 
 import { test } from './utils/addon-test';
 import { canvasUi, expect } from './utils/skadi-canvas';
+import { stickerOverflow } from './utils/skadi-sticker-overflow';
 
 for (const [screen, name, setup] of [
   ['characters', 'character-list-scrollbar', ''],
@@ -39,6 +40,7 @@ for (const [screen, name, setup] of [
     page,
   }, info) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
+    if (screen === 'game-stickers') await stickerOverflow(page);
     await page.goto(
       new URL(`/screen-preview?embedded=1&screen=${screen}`, process.env.SKADI_URL).href
     );

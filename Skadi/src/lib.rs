@@ -59,6 +59,7 @@ mod shop_preview;
 mod snow;
 mod snow_render;
 mod sticker_art;
+mod sticker_picker;
 mod table;
 mod tile;
 mod tile_preview;
