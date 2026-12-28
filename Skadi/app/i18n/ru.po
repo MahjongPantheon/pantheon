@@ -3853,3 +3853,11 @@ msgstr "Темпай: %1"
 #: app/i18n.ts
 msgid "No tenpai players"
 msgstr "Никто не в темпае"
+
+#: app/i18n.ts
+msgid "Highlight waits"
+msgstr "Подсвечивать ожидания"
+
+#: app/i18n.ts
+msgid "Highlight tsumogiri"
+msgstr "Подсвечивать цумогири"

@@ -3712,3 +3712,11 @@ msgstr "听牌：%1"
 #: app/i18n.ts
 msgid "No tenpai players"
 msgstr "无人听牌"
+
+#: app/i18n.ts
+msgid "Highlight waits"
+msgstr "高亮听牌"
+
+#: app/i18n.ts
+msgid "Highlight tsumogiri"
+msgstr "高亮摸切"

@@ -156,14 +156,24 @@ pub struct Replay {
   wall: bool,
   rounds: bool,
   all: bool,
+  hide_waits: bool,
+  hide_tsumogiri: bool,
   phase: Phase,
   epoch: u32,
   due: Option<f64>,
   stickers: V,
 }
 impl Replay {
+  fn show_waits(&self) -> bool {
+    let rules = if self.watch.is_object() {
+      &self.watch
+    } else {
+      &self.game
+    };
+    !self.hide_waits && rules["waitPopups"] != false
+  }
   pub fn inspect(&self) -> V {
-    json!({"game":self.game,"frame":self.frame,"round":self.round,"cursor":self.cursor,"playing":self.playing,"roundsOpen":self.rounds,"phase":match self.phase {Phase::Table=>"table",Phase::Results=>"roundResults",Phase::Final=>"sessionResults"},"seat":self.seat,"showAll":self.all,"wallOpen":self.wall,"page":self.page})
+    json!({"game":self.game,"frame":self.frame,"round":self.round,"cursor":self.cursor,"playing":self.playing,"roundsOpen":self.rounds,"phase":match self.phase {Phase::Table=>"table",Phase::Results=>"roundResults",Phase::Final=>"sessionResults"},"seat":self.seat,"showAll":self.all,"wallOpen":self.wall,"page":self.page,"showWaits":self.show_waits(),"showTsumogiri":!self.hide_tsumogiri})
   }
   pub fn seek_to(&mut self, round: usize, cursor: usize) {
     self.seek(round.min(self.game["rounds"].list().len().saturating_sub(1)));
@@ -386,6 +396,14 @@ impl Replay {
       }
       "hands" => self.all = !self.all,
       _ if self.watch.is_object() => return false,
+      "waitHighlights" => {
+        self.hide_waits = !self.hide_waits;
+        seek = false;
+      }
+      "tsumogiriHighlights" => {
+        self.hide_tsumogiri = !self.hide_tsumogiri;
+        seek = false;
+      }
       "wall" => {
         self.wall = !self.wall;
         seek = false;
@@ -552,7 +570,10 @@ impl Replay {
     s["replay"]["waitingForNextRound"] = (watch && self.watch["waitingForNextRound"].yes()).into();
     s["replay"]["canPrevOwn"] = self.player_action(false).is_some().into();
     s["replay"]["canNextOwn"] = self.player_action(true).is_some().into();
-    if rules["waitPopups"] != false {
+    s["replay"]["showWaits"] = self.show_waits().into();
+    s["replay"]["waitHighlightsAllowed"] = (rules["waitPopups"] != false).into();
+    s["replay"]["showTsumogiri"] = (!self.hide_tsumogiri).into();
+    if self.show_waits() && self.all {
       s["replay"]["waits"] = json!(crate::waits::frame(f));
     }
     if self.wall {
@@ -813,6 +834,36 @@ mod tests {
     assert_eq!(state["replay"]["rounds"][0]["change"], 2000);
     r.command("seat", "3");
     assert!(r.snapshot()["replay"]["rounds"][0]["change"].is_null());
+  }
+  #[test]
+  fn analysis_options_preserve_position_and_cannot_override_event_or_watch_rules() {
+    let mut r = Replay::new(packet());
+    r.tick(0.);
+    r.command("hands", "");
+    assert!(r.snapshot()["replay"]["waits"].is_array());
+    let epoch = r.epoch;
+    let frame = r.frame.clone();
+    for command in ["waitHighlights", "tsumogiriHighlights"] {
+      assert!(r.command(command, ""));
+      assert_eq!(r.cursor, 1);
+      assert_eq!(r.epoch, epoch);
+      assert_eq!(r.frame, frame);
+    }
+    assert!(r.snapshot()["replay"]["waits"].is_null());
+    r.command("next", "");
+    r.command("seat", "1");
+    assert!(!r.inspect()["showWaits"].yes());
+    assert!(!r.inspect()["showTsumogiri"].yes());
+    assert_eq!(r.frame["tsumogiri"], json!([4]));
+    r.command("waitHighlights", "");
+    assert!(r.inspect()["showWaits"].yes());
+    r.game["waitPopups"] = false.into();
+    assert!(!r.inspect()["showWaits"].yes());
+    assert!(!r.snapshot()["replay"]["waitHighlightsAllowed"].yes());
+    assert!(r.snapshot()["replay"]["waits"].is_null());
+    r.watch(json!({"frame":r.frame,"round":0}));
+    assert!(!r.command("waitHighlights", ""));
+    assert!(!r.command("tsumogiriHighlights", ""));
   }
   #[test]
   fn replacement_draws_leave_gaps() {

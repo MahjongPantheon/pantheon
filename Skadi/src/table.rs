@@ -1009,6 +1009,22 @@ impl Ui {
           "controls/wall.svg".into(),
           r["wallOpen"].yes(),
         ));
+        rows.push((
+          if r["waitHighlightsAllowed"].yes() {
+            "waitHighlights".into()
+          } else {
+            String::new()
+          },
+          self.tr("Highlight waits"),
+          "controls/win.svg".into(),
+          r["showWaits"].yes(),
+        ));
+        rows.push((
+          "tsumogiriHighlights".into(),
+          self.tr("Highlight tsumogiri"),
+          "replay/next.svg".into(),
+          r["showTsumogiri"].yes(),
+        ));
       }
       let label = self.tr(match (watch, self.v.expanded) {
         (true, false) => "Expand watch controls",

@@ -360,7 +360,9 @@ pub fn pieces(s: &V, revealing: bool, discard_factors: &[f64; 4]) -> Vec<Piece> 
         zone: Zone::River,
         index: i,
         matrix,
-        flags: if replay["frame"]["tsumogiri"].list().contains(t) {
+        flags: if replay["showTsumogiri"] != false
+          && replay["frame"]["tsumogiri"].list().contains(t)
+        {
           32
         } else {
           0
@@ -466,6 +468,7 @@ pub fn pieces(s: &V, revealing: bool, discard_factors: &[f64; 4]) -> Vec<Piece> 
         p.flags |= 16;
       }
       if replay["showAll"].yes()
+        && replay["showWaits"] != false
         && replay["waits"]
           .list()
           .iter()
@@ -1384,6 +1387,11 @@ mod tests {
             .filter(|p| p.id == 0 || p.id == 4)
             .all(|p| p.flags & 8 != 0));
         }
+        state["replay"]["showWaits"] = false.into();
+        assert!(pieces(&state, false, &[0.5; 4])
+          .iter()
+          .all(|p| p.flags & 8 == 0));
+        state["replay"]["showWaits"] = true.into();
       }
     }
   }

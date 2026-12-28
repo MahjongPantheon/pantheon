@@ -3819,3 +3819,11 @@ msgstr "Tenpai: %1"
 #: app/i18n.ts
 msgid "No tenpai players"
 msgstr "No tenpai players"
+
+#: app/i18n.ts
+msgid "Highlight waits"
+msgstr "Highlight waits"
+
+#: app/i18n.ts
+msgid "Highlight tsumogiri"
+msgstr "Highlight tsumogiri"

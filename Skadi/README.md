@@ -271,6 +271,11 @@ for each round, including riichi contributions. That participant remains tracked
 when the perspective changes. For external replays or other players' sessions,
 the header names the viewed player whose changes are shown. Draw rows identify
 tenpai players; Ron rows label the loser. Missing settlement data shows a dash.
+The replay drawer groups hand visibility, wall visibility, wait highlights and
+tsumogiri highlights. Both highlight options start enabled and remain selected
+while seeking or changing perspective. Wait highlights appear with all hands
+shown and stay unavailable when event rules prohibit wait assistance. Turning
+off tsumogiri shading keeps the recorded discard data and playback position.
 
 Before each final scheduled hand, the table shows untranslated オーラス for one
 second, including 200 ms fades at either end. Its prepared GPU artwork uses

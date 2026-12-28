@@ -112,6 +112,32 @@ for (const assistance of [true, false]) {
     expect(tiles.find((tile: { tileId: number }) => tile.tileId === 124)).toMatchObject({
       dangerous: false,
     });
+    const waits = ui.getByRole('button', { name: 'Highlight waits', exact: true });
+    const tsumogiri = ui.getByRole('button', { name: 'Highlight tsumogiri', exact: true });
+    const replayState = () =>
+      page.evaluate(() =>
+        (
+          window as unknown as {
+            __skadiReplay: {
+              state(): {
+                cursor: number;
+                showWaits: boolean;
+                showTsumogiri: boolean;
+                frame: { tsumogiri: number[] };
+              };
+            };
+          }
+        ).__skadiReplay.state()
+      );
+    if (assistance) {
+      await waits.click();
+      expect((await inspect()).filter((tile: { dangerous: boolean }) => tile.dangerous)).toEqual(
+        []
+      );
+      expect(await replayState()).toMatchObject({ cursor: 1, showWaits: false });
+      await waits.click();
+      expect((await inspect()).some((tile: { dangerous: boolean }) => tile.dangerous)).toBe(true);
+    } else await expect(waits).toBeDisabled();
     await page.screenshot({ path: test.info().outputPath('all-hands-waits.png') });
     const next = ui.getByRole('button', { name: 'Next turn', exact: true });
     await next.click();
@@ -121,6 +147,19 @@ for (const assistance of [true, false]) {
       tsumogiri: true,
       materials: expect.arrayContaining(['tile_tsumogiri']),
     });
+    await tsumogiri.click();
+    expect(await replayState()).toMatchObject({
+      cursor: 3,
+      showTsumogiri: false,
+      frame: { tsumogiri: [128] },
+    });
+    expect((await inspect()).find((tile: { tileId: number }) => tile.tileId === 128)).toMatchObject(
+      {
+        zone: 'discard',
+        tsumogiri: false,
+        materials: expect.arrayContaining(['tile']),
+      }
+    );
     await next.click();
     tiles = await inspect();
     expect(tiles.find((tile: { tileId: number }) => tile.tileId === 1)).toMatchObject({
@@ -138,6 +177,18 @@ for (const assistance of [true, false]) {
       dangerous: assistance,
     });
     await ui.getByRole('button', { name: 'View as Bob', exact: true }).click();
+    expect(await replayState()).toMatchObject({
+      cursor: 3,
+      showTsumogiri: false,
+      showWaits: assistance,
+    });
+    await tsumogiri.click();
+    expect((await inspect()).find((tile: { tileId: number }) => tile.tileId === 128)).toMatchObject(
+      {
+        tsumogiri: true,
+        materials: expect.arrayContaining(['tile_tsumogiri']),
+      }
+    );
     tiles = await inspect();
     expect(tiles.find((tile: { tileId: number }) => tile.tileId === 0)).toMatchObject({
       dangerous: assistance,

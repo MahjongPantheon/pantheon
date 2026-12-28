@@ -3791,3 +3791,11 @@ msgstr "텐파이: %1"
 #: app/i18n.ts
 msgid "No tenpai players"
 msgstr "텐파이 플레이어 없음"
+
+#: app/i18n.ts
+msgid "Highlight waits"
+msgstr "대기패 강조"
+
+#: app/i18n.ts
+msgid "Highlight tsumogiri"
+msgstr "쯔모기리 강조"

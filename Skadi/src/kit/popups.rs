@@ -68,7 +68,13 @@ impl Ui {
         self.unit(width),
         self.unit(54.),
       ];
-      self.control(id, "button", long, rect, !self.input_blocked);
+      self.control(
+        id,
+        "button",
+        long,
+        rect,
+        !self.input_blocked && !id.is_empty(),
+      );
       if let Some(c) = self.controls.borrow_mut().last_mut() {
         c["metadata"] = serde_json::json!({"hudId":id});
         c["pressed"] = (*checked).into();
@@ -102,7 +108,13 @@ impl Ui {
         long,
         [64., rect[1], 236., rect[3]],
         20.,
-        if *checked { GOLD } else { TEXT },
+        if id.is_empty() {
+          SUB
+        } else if *checked {
+          GOLD
+        } else {
+          TEXT
+        },
       );
       self.tag(&format!("{}-long", id.replace("auto:", "hud-auto-")));
       self.c.restore();
