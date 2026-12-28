@@ -125,6 +125,7 @@ pub struct Ui {
   pub hits: Vec<Hit>,
   pub hints: Vec<Hit>,
   pub(crate) popup: Option<crate::kit::tooltip::Popup>,
+  pub(crate) placements: Vec<crate::placement_art::Badge>,
   pub scrollbars: HashMap<String, (crate::kit::scroll::Target, crate::kit::scroll::Scrollbar)>,
   pub scroll_areas: Vec<(Rect, crate::kit::scroll::Target, f64)>,
   pub available: Vec<V>,
@@ -155,6 +156,7 @@ impl Ui {
       hits: vec![],
       hints: vec![],
       popup: None,
+      placements: Vec::new(),
       scrollbars: HashMap::new(),
       scroll_areas: vec![],
       available: vec![],
@@ -193,6 +195,7 @@ impl Ui {
   }
   pub fn clear(&mut self) {
     self.popup = None;
+    self.placements.clear();
     self.v.busy_action.clear();
     self.content_ready = true;
     self.player_art.visible = false;

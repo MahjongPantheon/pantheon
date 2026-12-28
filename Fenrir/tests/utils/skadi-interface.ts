@@ -50,6 +50,7 @@ export type ApplicationControl = {
     value?: number;
     minimum?: number;
     maximum?: number;
+    textWidth?: number;
   };
   bounds: { x: number; y: number; width: number; height: number };
 };

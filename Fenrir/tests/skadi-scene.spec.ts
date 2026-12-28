@@ -3671,6 +3671,7 @@ test.describe('Skadi deterministic scene', () => {
       } else {
         await page.clock.runFor(1400);
       }
+      await page.clock.runFor(2000);
       shown = await page.evaluate(() => window.__skadiSceneTest.roundResults());
       expect(shown.texts['round-results-title']).toBe(
         type === 'ron'
@@ -3714,6 +3715,34 @@ test.describe('Skadi deterministic scene', () => {
       expect(new Set(placeLabels.map((control) => control.text))).toEqual(
         new Set(['#1', '#2', '#3', '#4'])
       );
+      const cardDetails = await interfaceControls(page);
+      for (const badge of cardDetails.filter((control) =>
+        control.name.startsWith('round-result-place-')
+      )) {
+        const id = badge.name.slice('round-result-place-'.length);
+        const score = cardDetails.find((control) => control.name === `round-result-score-${id}`)!;
+        const change = cardDetails.find((control) => control.name === `round-result-${id}-2`)!;
+        const wind = cardDetails.find((control) => control.name === `round-result-wind-${id}`)!;
+        const scale = badge.bounds.height / 48;
+        expect(badge.alpha).toBe(1);
+        expect(badge.fontSize).toBeGreaterThanOrEqual(43);
+        expect(badge.textAlign).toBe('right');
+        expect(badge.bounds.x).toBeGreaterThan(change.bounds.x + change.bounds.width + 4 * scale);
+        expect(badge.bounds.y).toBeGreaterThanOrEqual(
+          score.bounds.y + score.bounds.height - 3 * scale
+        );
+        expect(badge.bounds.y + badge.bounds.height).toBeCloseTo(
+          wind.bounds.y + wind.bounds.height,
+          0
+        );
+        expect(change.textAlign).toBe('right');
+        expect(change.bounds.y).toBeGreaterThanOrEqual(score.bounds.y + score.bounds.height);
+        expect(change.bounds.y - score.bounds.y - score.bounds.height).toBeLessThan(3 * scale);
+        expect(change.bounds.x + change.bounds.width).toBeCloseTo(
+          score.bounds.x + score.metadata!.textWidth! * scale,
+          0
+        );
+      }
       await expect(page.getByTestId('game-table')).toHaveScreenshot(
         winner ? `round-payments-${type}.png` : `round-results-${type}.png`
       );
@@ -3785,7 +3814,7 @@ test.describe('Skadi deterministic scene', () => {
     expect(shown.confirmations).toBe(0);
     expect(shown.arrows).toBe(3);
     expect(shown.arrowheads).toBe(3);
-    await page.clock.runFor(1400);
+    await page.clock.runFor(3400);
     await expect(page.getByTestId('game-table')).toHaveScreenshot(
       'round-payments-multiple-ron.png'
     );

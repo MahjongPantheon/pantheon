@@ -303,7 +303,12 @@ off tsumogiri shading keeps the recorded discard data and playback position.
 Winner scoring panels fit short yaku lists, center the hand and scoring breakdown,
 and retain the two-column layout for dense lists. Payment cards show current
 placements from final settlement scores, breaking ties by initial seat order.
-These placements stay fixed while the score-transfer animation runs.
+Each card has a large placement badge at the bottom-right. The ranks come from
+final settlement scores and stay hidden during the score-transfer animation.
+The score change sits below the score and aligns with its right edge. After score
+redistribution finishes, placements reveal from #1 to #4 with a 100 ms fade each
+and a 500 ms pause between fades. One cached four-label atlas supplies the GPU
+reveals; reduced motion and confirmed results show the complete standings immediately.
 Coin and wishing-crystal counters open the shop, including at a zero balance.
 The shop offers a separate free 1,000-coin refill action at zero coins. Its daily
 eligibility, cooldown notice and retry behavior remain server-authoritative.

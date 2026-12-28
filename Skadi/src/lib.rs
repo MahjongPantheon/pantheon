@@ -42,6 +42,7 @@ mod menu_art;
 mod mesh;
 mod model;
 mod payments;
+mod placement_art;
 mod player_art;
 mod portrait;
 mod preparation;
@@ -1025,6 +1026,7 @@ impl Client {
     scene["announcements"] = self.renderer.announcements(&self.cuts, self.now);
     scene["declarationTitles"] = self.renderer.title_draws();
     scene["paintCounts"] = self.renderer.paint_counts();
+    scene["roundResultsElapsedMs"] = self.ui.v.results.page_elapsed(self.now).into();
     scene["playerArtworkVersions"] = serde_json::json!(self
       .ui
       .player_art
@@ -1634,6 +1636,11 @@ impl Client {
             .overlay(None, String::new(), time, self.reduced);
         }
         if table && !self.portrait {
+          self.renderer.placements(
+            &mut self.ui,
+            time,
+            !self.state["replay"]["roundsOpen"].yes(),
+          );
           self.renderer.stickers(sticker_quads);
           self.sync_hand_hits();
           self.renderer.greeting_art(

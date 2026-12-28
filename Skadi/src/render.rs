@@ -113,6 +113,8 @@ pub struct Renderer {
   help_alpha: f32,
   help_fade: crate::kit::tooltip::Fade,
   help_uploads: usize,
+  placements: Option<crate::placement_art::Art>,
+  placement_uploads: usize,
   greeting_ui: WebGlTexture,
   pub greeting: crate::greeting::Greeting,
   pub loading: crate::loading_art::LoadingArt,
@@ -196,6 +198,8 @@ impl Renderer {
       help_alpha: 0.,
       help_fade: Default::default(),
       help_uploads: 0,
+      placements: None,
+      placement_uploads: 0,
       greeting_ui,
       menu,
       reward,
@@ -459,6 +463,49 @@ impl Renderer {
         [canvas.width(), canvas.height()]
       }),
     })
+  }
+  pub fn placements(&mut self, ui: &mut crate::ui::Ui, now: f64, allowed: bool) {
+    if ui.placements.is_empty() {
+      return;
+    }
+    let width = ui.c.canvas().unwrap().width();
+    if self
+      .placements
+      .as_ref()
+      .is_none_or(|art| art.width != width)
+    {
+      let Ok(art) = crate::placement_art::Art::prepare(&self.gl, ui) else {
+        return;
+      };
+      self.placements = Some(art);
+      self.placement_uploads += 1;
+    }
+    let art = self.placements.as_ref().unwrap();
+    let visible = allowed && ui.v.modal.is_empty() && !ui.v.reconnecting && !ui.v.greeting_visible;
+    let mut controls = ui.controls.borrow_mut();
+    for badge in &ui.placements {
+      let opacity = if visible {
+        ui.v.results.place_alpha(badge.place, now, ui.v.reduced)
+      } else {
+        0.
+      };
+      if opacity > 0. {
+        self.gl.active_texture(Gl::TEXTURE0);
+        self.sprite_crop(
+          &art.texture,
+          badge.rect.map(|value| value as f32),
+          0,
+          opacity * self.overlay_alpha,
+          [(badge.place - 1) as f32 / 4., 0., 0.25, 1.],
+        );
+      }
+      if let Some(record) = controls
+        .iter_mut()
+        .find(|record| record["name"] == badge.name)
+      {
+        record["alpha"] = opacity.into();
+      }
+    }
   }
   pub fn snow(
     &mut self,
@@ -799,6 +846,7 @@ impl Renderer {
     }
     counts.insert("skadi_declaration_titles".into(), self.title_uploads.into());
     counts.insert("skadi_help".into(), self.help_uploads.into());
+    counts.insert("skadi_placements".into(), self.placement_uploads.into());
     counts.into()
   }
   pub fn characters(&self) -> V {

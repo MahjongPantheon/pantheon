@@ -1763,18 +1763,20 @@ impl Ui {
       );
       self.tag(&format!("round-result-wind-{}", p["id"]));
       if let Some(place) = crate::results::placement(result, players, j) {
-        self.text(
-          &format!("#{place}"),
-          [x + self.unit(64.), y + self.unit(134.), 48., 48.],
-          24.,
-          GOLD,
-        );
-        self.tag(&format!("round-result-place-{}", p["id"]));
+        let name = format!("round-result-place-{}", p["id"]);
+        let rect = self.measure_rect([x + self.unit(264.), y + self.unit(134.), 64., 48.]);
         let label = self.format("Place: %1", &[&place.to_string()]);
+        self.control(&name, "text", &label, rect, true);
         if let Some(record) = self.controls.borrow_mut().last_mut() {
-          record["label"] = label.into();
+          record["text"] = format!("#{place}").into();
+          record["fontSize"] = 44.into();
+          record["textAlign"] = "right".into();
+          record["color"] = GOLD.into();
           record["metadata"] = serde_json::json!({"place":place,"score":after});
         }
+        self
+          .placements
+          .push(crate::placement_art::Badge { name, rect, place });
       }
       self.left(
         p["title"].s(),
@@ -1796,9 +1798,10 @@ impl Ui {
         SUB,
       );
       self.tag(&format!("round-result-rank-{}", p["id"]));
+      let score = self.result_score(self.payment_score(after - delta, after));
       self.left(
-        &self.result_score(self.payment_score(after - delta, after)),
-        [x + self.unit(126.), y + self.unit(81.), 208., 55.],
+        &score,
+        [x + self.unit(126.), y + self.unit(81.), 130., 44.],
         32.,
         GOLD,
       );
@@ -1808,9 +1811,14 @@ impl Ui {
       } else {
         self.result_score(delta)
       };
-      self.left(
+      self.right(
         &change,
-        [x + self.unit(128.), y + self.unit(142.), 198., 34.],
+        [
+          x + self.unit(80.),
+          y + self.unit(126.),
+          46. + self.text_width(&score, 32.).min(130.),
+          34.,
+        ],
         24.,
         accent,
       );

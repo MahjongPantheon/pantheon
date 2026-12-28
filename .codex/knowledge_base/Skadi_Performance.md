@@ -35,6 +35,11 @@ is 8.33 ms, at 60 Hz 16.67 ms; a task below the 50 ms long-task threshold can st
 
 ## Resource and rasterization rules
 
+- Round payment placements use a cached four-label atlas keyed by display density.
+  After score redistribution, reveal ranks #1 through #4 with 100 ms GPU opacity
+  fades and 500 ms pauses. Playback must not repaint the interface or upload the
+  labels again; reduced motion and confirmed results show all ranks immediately.
+
 - Control help uses a separate foreground texture above seasonal particles and
   click ripples. Cache one full-width, 48-logical-pixel-high band by label,
   placement and density; do not upload it during unchanged playback. Popups must
