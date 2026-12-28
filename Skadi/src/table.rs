@@ -1706,11 +1706,25 @@ impl Ui {
       }
       self.text(
         WINDS[(j + 4 - n % 4) % 4],
-        [x + self.unit(16.), y + self.unit(134.), 96., 48.],
+        [x + self.unit(16.), y + self.unit(134.), 48., 48.],
         36.,
         GOLD,
       );
       self.tag(&format!("round-result-wind-{}", p["id"]));
+      if let Some(place) = crate::results::placement(result, players, j) {
+        self.text(
+          &format!("#{place}"),
+          [x + self.unit(64.), y + self.unit(134.), 48., 48.],
+          24.,
+          GOLD,
+        );
+        self.tag(&format!("round-result-place-{}", p["id"]));
+        let label = self.format("Place: %1", &[&place.to_string()]);
+        if let Some(record) = self.controls.borrow_mut().last_mut() {
+          record["label"] = label.into();
+          record["metadata"] = serde_json::json!({"place":place,"score":after});
+        }
+      }
       self.left(
         p["title"].s(),
         [x + self.unit(128.), y + self.unit(14.), 198., 36.],
@@ -1845,7 +1859,7 @@ impl Ui {
       record["metadata"] = serde_json::json!({"tileId":id,"sideways":sideways,"left":x,"top":y});
     }
   }
-  fn result_hand(&mut self, s: &V, result: &V, win: &V) {
+  fn result_hand(&mut self, s: &V, result: &V, win: &V, offset: f64) {
     let reveal = &result["revealedHands"][win["winnerId"].to_string()];
     let winning = reveal["winningTile"]
       .as_i64()
@@ -1871,13 +1885,13 @@ impl Ui {
       + melds.iter().map(|(_, width)| *width + 0.4).sum::<f64>()
       + if winning.is_some() { 1.5 } else { 0. };
     let width = 46f64.min(748. / units.max(1.));
-    let mut x = 42.;
+    let mut x = 42. + (748. - units * width) / 2.;
     for (i, id) in hand.iter().enumerate() {
       self.result_tile(
         &format!("round-hand-{i}"),
         Some(*id),
         x,
-        174.,
+        174. + offset,
         width,
         false,
         s,
@@ -1890,7 +1904,7 @@ impl Ui {
         "round-winning-tile",
         Some(id as i32),
         x,
-        174.,
+        174. + offset,
         width,
         false,
         s,
@@ -1904,7 +1918,7 @@ impl Ui {
           &format!("round-meld-{index}-{i}"),
           tile.id,
           x + tile.x * width,
-          174. + tile.y * width,
+          174. + offset + tile.y * width,
           width,
           tile.sideways,
           s,
@@ -1913,9 +1927,11 @@ impl Ui {
       x += *mw * width;
     }
   }
-  fn result_yaku(&mut self, win: &V) {
-    self.panel([40., 292., 754., 270.], "rgba(0,0,0,0)", LINE);
-    self.region("round-results-yaku", "", "group", [40., 292., 754., 270.]);
+  fn result_yaku(&mut self, win: &V, layout: &crate::results::WinnerLayout) {
+    let top = 292. + layout.offset();
+    let bounds = [40., top, 754., layout.yaku_height];
+    self.panel(bounds, "rgba(0,0,0,0)", LINE);
+    self.region("round-results-yaku", "", "group", bounds);
     let Some(yaku) = win["yaku"].as_object() else {
       return;
     };
@@ -1937,13 +1953,17 @@ impl Ui {
         id,
       )
     });
-    let rows_per_column = 6usize.max(rows.len().div_ceil(2));
-    let height = 38f64.min((232. / (rows_per_column as f64 + 25. / 76.)).floor());
+    let rows_per_column = layout.rows;
+    let height = if layout.columns == 1 {
+      38.
+    } else {
+      38f64.min((232. / (rows_per_column as f64 + 25. / 76.)).floor())
+    };
     let scale = height / 38.;
     let column = 356.;
     let border = 1280. / self.c.canvas().unwrap().width() as f64;
-    let content_x = self.unit(40.) + border + self.unit(16.);
-    let content_y = self.unit(292.) + border + self.unit(16.);
+    let content_x = self.unit(40. + (754. - column * layout.columns as f64) / 2.) + border;
+    let content_y = self.unit(top) + border + self.unit(16.);
     self.v.limit = 0;
     self.groups.push("round-results-yaku".into());
     for (i, (id, han)) in rows.into_iter().enumerate() {
@@ -2029,6 +2049,9 @@ impl Ui {
     if let Some(win) = winner {
       let id = &win["winnerId"];
       let person = player(s, id);
+      let layout =
+        crate::results::WinnerLayout::new(win["yaku"].as_object().map_or(0, |o| o.len()));
+      let offset = layout.offset();
       if !s["zen"].yes() {
         let framing = self.a.data["frames"][person["character"].s()].clone();
         let scale = 182.4 / framing["headSize"].n().max(1) as f64;
@@ -2046,15 +2069,15 @@ impl Ui {
         );
       }
       self.c.set_global_alpha(0.82);
-      self.panel([20., 20., 794., 656.], PANEL, LINE);
+      self.panel([20., layout.top, 794., layout.height], PANEL, LINE);
       self.c.set_global_alpha(1.);
       self.region(
         "round-results-score-background",
         "",
         "presentation",
-        [20., 20., 794., 656.],
+        [20., layout.top, 794., layout.height],
       );
-      self.left(&outcome, [40., 28., 850., 70.], 36., GOLD);
+      self.left(&outcome, [40., 28. + offset, 410., 70.], 36., GOLD);
       self.tag("round-results-title");
       let subtitle = format!(
         "{} · {}{}局 · {}",
@@ -2063,7 +2086,7 @@ impl Ui {
         status["roundIndex"].n() % 4 + 1,
         self.format("%1 honba", &[&status["honbaCount"].to_string()])
       );
-      self.left(&subtitle, [42., 100., 750., 32.], 20., SUB);
+      self.left(&subtitle, [42., 100. + offset, 750., 32.], 20., SUB);
       self.tag("round-results-subtitle");
       self
         .c
@@ -2094,7 +2117,7 @@ impl Ui {
         GOLD,
       );
       self.tag("round-results-winner");
-      self.result_hand(s, result, win);
+      self.result_hand(s, result, win, offset);
       for (j, group) in ["dora", "ura"].iter().enumerate() {
         if j == 1 && !status["riichi"].list().contains(id) {
           continue;
@@ -2103,7 +2126,7 @@ impl Ui {
         if j == 0 && tiles.is_null() {
           tiles = &s["currentRound"]["doraIndicators"];
         }
-        let y = 28. + j as f64 * 60.;
+        let y = 28. + offset + j as f64 * 60.;
         self.left(
           &self.tr(if j == 0 { "Dora" } else { "Ura dora" }),
           [462., y + 8., 92., 28.],
@@ -2137,42 +2160,47 @@ impl Ui {
           &[&win["han"].to_string(), &win["fu"].to_string()],
         )
       };
-      self.left(&score, [42., 250., 750., 38.], 24., SUB);
+      self.text(&score, [42., 250. + offset, 750., 38.], 24., SUB);
       self.tag(&format!("round-yaku-{}-winner", id));
-      self.result_yaku(win);
+      self.result_yaku(win, &layout);
       let payment: i32 = win["points"]
         .list()
         .iter()
         .filter(|v| v["to"] == *id)
         .map(|v| v["amount"].n())
         .sum();
-      self.left(&self.tr("Hand payment"), [42., 578., 280., 30.], 20., SUB);
+      self.text(
+        &self.tr("Hand payment"),
+        [112., layout.footer(), 280., 30.],
+        20.,
+        SUB,
+      );
       self.tag("round-results-payment-caption");
-      self.left(
+      self.text(
         &self.result_score(payment),
-        [40., 605., 300., 62.],
+        [110., layout.footer() + 27., 300., 62.],
         32.,
         GOLD,
       );
       self.tag("round-results-payment");
       let pool = crate::results::riichi_points(result);
       for (name, file, x, value) in [
-        ("riichi", "indicator_riichi.avif", 362., pool),
+        ("riichi", "indicator_riichi.avif", 432., pool),
         (
           "honba",
           "indicator_honba.avif",
-          502.,
+          572.,
           status["honbaCount"].n(),
         ),
       ] {
         self.uniform_image(
           file,
           &format!("round-results-{name}-icon"),
-          [x, 606., 24., 40.],
+          [x, layout.footer() + 28., 24., 40.],
         );
         self.left(
           &self.result_score(value),
-          [x + 38., 608., 100., 40.],
+          [x + 38., layout.footer() + 30., 100., 40.],
           24.,
           TEXT,
         );

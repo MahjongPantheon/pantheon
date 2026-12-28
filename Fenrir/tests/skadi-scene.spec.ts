@@ -3615,7 +3615,8 @@ test.describe('Skadi deterministic scene', () => {
       const winner = type === 'ron' || type === 'tsumo';
       expect(shown.payments).toBe(!winner);
       expect(shown.panel).toBeDefined();
-      expect(shown.panel!.left).toBe(shown.panel!.top);
+      if (winner) expect(shown.panel!.top).toBeGreaterThan(shown.panel!.left);
+      else expect(shown.panel!.left).toBe(shown.panel!.top);
       if (winner) {
         expect(shown.yaku.rows.every((alpha) => alpha === 1)).toBe(true);
         expect(shown.texts['round-results-title']).toBe(type === 'ron' ? 'Ron' : 'Tsumo');
@@ -3640,6 +3641,7 @@ test.describe('Skadi deterministic scene', () => {
         expect(shown.confirmations).toBe(0);
         expect(shown.payments).toBe(true);
         expect(shown.texts['round-result-score-101']).toBe('25,000');
+        expect(shown.texts['round-result-place-101']).toBe('#1');
         await page.clock.runFor(450);
         expect(
           (await page.evaluate(() => window.__skadiSceneTest.roundResults())).texts[
@@ -3690,6 +3692,15 @@ test.describe('Skadi deterministic scene', () => {
       expect(shown.texts['round-result-wind--1']).toBe('南');
       expect(shown.texts['round-result-wind--2']).toBe('西');
       expect(shown.texts['round-result-wind--3']).toBe('北');
+      expect(shown.texts['round-result-place-101']).toBe('#1');
+      const placements = await canvasUi(page).all();
+      const placeLabels = placements.filter((control) =>
+        control.name.startsWith('round-result-place-')
+      );
+      expect(placeLabels).toHaveLength(4);
+      expect(new Set(placeLabels.map((control) => control.text))).toEqual(
+        new Set(['#1', '#2', '#3', '#4'])
+      );
       await expect(page.getByTestId('game-table')).toHaveScreenshot(
         winner ? `round-payments-${type}.png` : `round-results-${type}.png`
       );
@@ -3873,6 +3884,13 @@ test.describe('Skadi deterministic scene', () => {
         expect(new Set(names.map((control) => Math.round(control.bounds.x))).size).toBe(
           count > 6 ? 2 : 1
         );
+        if (count <= 6) {
+          const value = controls.find(
+            (control) => control.name === names[0].name.replace(/-name$/, '-value')
+          )!;
+          const groupCenter = (names[0].bounds.x + value.bounds.x + value.bounds.width) / 2;
+          expect(Math.abs(groupCenter - viewer.bounds.x - viewer.bounds.width / 2)).toBeLessThan(3);
+        }
         for (const [index, name] of names.entries()) {
           const first = names[index < rowsPerColumn ? 0 : rowsPerColumn].bounds;
           expect(name.bounds.x).toBeCloseTo(first.x, 0);

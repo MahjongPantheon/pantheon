@@ -281,6 +281,10 @@ tsumogiri highlights. Both highlight options start enabled and remain selected
 while seeking or changing perspective. Wait highlights appear with all hands
 shown and stay unavailable when event rules prohibit wait assistance. Turning
 off tsumogiri shading keeps the recorded discard data and playback position.
+Winner scoring panels fit short yaku lists, center the hand and scoring breakdown,
+and retain the two-column layout for dense lists. Payment cards show current
+placements from final settlement scores, breaking ties by initial seat order.
+These placements stay fixed while the score-transfer animation runs.
 
 Before each final scheduled hand, the table shows untranslated オーラス for one
 second, including 200 ms fades at either end. Its prepared GPU artwork uses

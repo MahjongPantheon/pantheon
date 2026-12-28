@@ -118,6 +118,58 @@ pub fn riichi_points(result: &V) -> i32 {
     + result["status"]["riichi"].list().len() as i32 * 1000
 }
 
+/// Keep dense hands readable; short yaku lists need only their actual rows.
+pub struct WinnerLayout {
+  pub top: f64,
+  pub height: f64,
+  pub yaku_height: f64,
+  pub rows: usize,
+  pub columns: usize,
+}
+impl WinnerLayout {
+  pub fn new(count: usize) -> Self {
+    let columns = if count <= 6 { 1 } else { 2 };
+    let rows = if columns == 1 {
+      count.max(1)
+    } else {
+      6.max(count.div_ceil(2))
+    };
+    let yaku_height = if columns == 1 {
+      rows as f64 * 38. + 32.
+    } else {
+      270.
+    };
+    let height = 386. + yaku_height;
+    Self {
+      top: (696. - height) / 2.,
+      height,
+      yaku_height,
+      rows,
+      columns,
+    }
+  }
+  pub fn offset(&self) -> f64 {
+    self.top - 20.
+  }
+  pub fn footer(&self) -> f64 {
+    self.top + 272. + self.yaku_height + 16.
+  }
+}
+
+/// Settlement scores are final, including deposits. Equal scores retain initial seat order.
+pub fn placement(result: &V, players: &[V], seat: usize) -> Option<usize> {
+  let scores = &result["settlement"]["scores"];
+  let after = scores[players.get(seat)?["id"].to_string()]["after"].as_i64()?;
+  let mut place = 1;
+  for (index, player) in players.iter().enumerate() {
+    let score = scores[player["id"].to_string()]["after"].as_i64()?;
+    if score > after || (score == after && index < seat) {
+      place += 1;
+    }
+  }
+  Some(place)
+}
+
 /// Result cards use the artwork's 71:50 aspect, independently of 3D tile spacing.
 pub struct CallTile {
   pub id: Option<i32>,
@@ -236,5 +288,30 @@ mod deposit_tests {
         assert_eq!(result["status"]["honbaCount"], 2);
       }
     }
+  }
+  #[test]
+  fn winner_layout_compacts_short_hands_and_bounds_dense_hands() {
+    for count in 0..=60 {
+      let layout = WinnerLayout::new(count);
+      assert!(layout.top >= 20.);
+      assert!((layout.top * 2. + layout.height - 696.).abs() < 0.01);
+      assert!(layout.footer() + 90. < layout.top + layout.height);
+      assert!(layout.rows * layout.columns >= count);
+    }
+    assert!(WinnerLayout::new(2).height < WinnerLayout::new(6).height);
+    assert_eq!(WinnerLayout::new(20).height, 656.);
+  }
+  #[test]
+  fn placements_use_settled_scores_with_initial_seat_ties_and_missing_data_is_unknown() {
+    let players = serde_json::json!([{"id":11},{"id":22},{"id":33},{"id":44}]);
+    let mut result = serde_json::json!({"settlement":{"scores":{
+      "11":{"before":25000,"after":18000},"22":{"after":31000},
+      "33":{"after":31000},"44":{"after":-1000}}}});
+    for (seat, place) in [3, 1, 2, 4].into_iter().enumerate() {
+      assert_eq!(placement(&result, players.list(), seat), Some(place));
+    }
+    result["settlement"]["scores"]["33"]["after"] = V::Null;
+    assert_eq!(placement(&result, players.list(), 0), None);
+    assert_eq!(placement(&result, players.list(), 4), None);
   }
 }
