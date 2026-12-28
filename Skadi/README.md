@@ -37,7 +37,10 @@ Go back shows its five-crystal reward reveal. Both reward screens
 return to the main screen with the player’s currently selected teammate on the right.
 
 Friendly matches are available from the main page and common lobby. Share the
-room's join link to fill its four portrait columns. Each player toggles their
+room's join link with the top-right link icon to fill its four portrait columns.
+Successful copying shows a checkmark for five seconds; copying again restarts
+that window. Both icon states retain translated accessible names and help hints.
+Each player toggles their
 Ready flag with the bottom-right button. Once all four are ready, the room owner
 uses Start match to begin with shuffled winds. Room portraits use the main page's face scale and crop
 to the bright card borders, including their cut corners. Frosted café backgrounds

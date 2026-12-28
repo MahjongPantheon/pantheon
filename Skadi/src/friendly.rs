@@ -91,22 +91,29 @@ impl Ui {
         },
         "My team",
         "characters.svg",
-        744.,
+        1030.,
         14.,
         72.,
       );
       self.tag_button("friendly-characters");
     }
     if waiting {
-      self.button(
+      let copied = s["friendlyLinkCopied"].yes();
+      // Prepare feedback artwork before a clipboard response changes the state.
+      let _ = self.a.image("ready.svg");
+      self.icon(
         "friendly-link",
-        if s["friendlyLinkCopied"].yes() {
+        if copied {
           "Join link copied"
         } else {
           "Copy join link"
         },
-        [838., 14., 334., 72.],
+        if copied { "ready.svg" } else { "link.svg" },
+        1110.,
+        14.,
+        72.,
       );
+      self.tag("friendly-link-icon");
     }
     self.region(
       "friendly-room",

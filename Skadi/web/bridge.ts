@@ -322,6 +322,7 @@ export class Bridge {
   private sessionLink = '';
   private stopReplayCheck?: () => void;
   private resetCopy?: ReturnType<typeof setTimeout>;
+  private resetFriendlyCopy?: ReturnType<typeof setTimeout>;
   private showFeedback(value: Record<string, unknown>) {
     if (this.disposed) return;
     Object.assign(this.feedback, value);
@@ -979,18 +980,41 @@ export class Bridge {
       case 'friendly-remove-bot':
         m.setFriendlyBot(id, false);
         break;
-      case 'friendly-link':
-        if (m.friendlyLink)
-          void copyText(m.friendlyLink)
+      case 'friendly-link': {
+        const link = m.friendlyLink;
+        if (link)
+          void copyText(link)
             .then(() => {
+              if (
+                this.disposed ||
+                this.menu !== m ||
+                m.screen !== 'friendly' ||
+                m.friendlyLink !== link
+              )
+                return;
+              clearTimeout(this.resetFriendlyCopy);
               m.friendlyLinkCopied = true;
               m.changed();
+              this.resetFriendlyCopy = setTimeout(() => {
+                this.resetFriendlyCopy = undefined;
+                if (this.disposed || this.menu !== m || m.friendlyLink !== link) return;
+                m.friendlyLinkCopied = false;
+                m.changed();
+              }, 5000);
             })
             .catch(() => {
+              if (
+                this.disposed ||
+                this.menu !== m ||
+                m.screen !== 'friendly' ||
+                m.friendlyLink !== link
+              )
+                return;
               m.error = () => i18n._t('Unable to copy the join link.');
               m.changed();
             });
         break;
+      }
       case 'join':
         m.matchmaking();
         break;
@@ -1154,6 +1178,7 @@ export class Bridge {
     this.history?.dispose();
     this.stopReplayCheck?.();
     clearTimeout(this.resetCopy);
+    clearTimeout(this.resetFriendlyCopy);
 
     this.login?.dispose();
     this.nickname?.dispose();
