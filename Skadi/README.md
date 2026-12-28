@@ -337,8 +337,9 @@ Menu and AI-game settings share this convention and the same saved preferences.
 for winds and Wh/G/R for dragons. It starts off and persists locally. The
 shared atlas prepares the labels above scaled artwork once per style/option,
 including red fives; table tiles, miniatures and the mesh preview use that atlas.
-Red fives also carry a black, white-edged corner triangle in every artwork style,
-with or without labels. It provides a non-color cue on table and miniature faces.
+Red fives carry a red dot with a pale outline in every artwork style, with or
+without labels. The dot sits left of the characters/circles or above the bamboo.
+Other dora tiles have no corner marks.
 Events without red dora render those physical tiles as ordinary unmarked fives.
 **Full dora highlight** adds a gold front to visible dora, including miniatures,
 without tinting their artwork or hidden backs. It starts off, persists locally,

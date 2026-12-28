@@ -691,18 +691,16 @@ impl Assets {
         let _ = c.fill_text(crate::tile::label(kind), x + 8., y + 4.);
       }
     }
-    // A black corner triangle identifies red fives independently of pigment.
-    // Keep it above the scaled art and apart from optional rank labels.
-    c.set_fill_style_str("#171021");
-    c.set_stroke_style_str("#ffffff");
+    // Keep a red dot in the open space between the five's glyphs. A pale
+    // outline separates it from every artwork style, with or without labels.
+    c.set_fill_style_str("#dc2626");
+    c.set_stroke_style_str("#fff8ec");
     c.set_line_width(4.);
     for id in [19, 55, 91] {
       let [x, y, _, _] = crate::tile::value_frame(id, true);
+      let [dx, dy] = if id == 91 { [100., 22.] } else { [18., 150.] };
       c.begin_path();
-      c.move_to(x + 174., y + 6.);
-      c.line_to(x + 194., y + 6.);
-      c.line_to(x + 194., y + 26.);
-      c.close_path();
+      let _ = c.arc(x + dx, y + dy, 10., 0., std::f64::consts::TAU);
       c.stroke();
       c.fill();
     }
