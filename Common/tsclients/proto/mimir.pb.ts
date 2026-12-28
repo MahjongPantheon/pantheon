@@ -38,6 +38,10 @@ export interface GamingAchievement {
   target: number;
   unlockedAt?: string | null | undefined;
   claimedAt?: string | null | undefined;
+  /**
+   * Stable progression family, independent of translated titles.
+   */
+  family?: string | null | undefined;
 }
 
 export interface ClaimGamingAchievementPayload {
@@ -4620,6 +4624,7 @@ export const GamingAchievement = {
       target: 0,
       unlockedAt: undefined,
       claimedAt: undefined,
+      family: undefined,
       ...msg,
     };
   },
@@ -4651,6 +4656,9 @@ export const GamingAchievement = {
     }
     if (msg.claimedAt != undefined) {
       writer.writeString(7, msg.claimedAt);
+    }
+    if (msg.family != undefined) {
+      writer.writeString(8, msg.family);
     }
     return writer;
   },
@@ -4691,6 +4699,10 @@ export const GamingAchievement = {
         }
         case 7: {
           msg.claimedAt = reader.readString();
+          break;
+        }
+        case 8: {
+          msg.family = reader.readString();
           break;
         }
         default: {
@@ -13682,6 +13694,7 @@ export const GamingAchievementJSON = {
       target: 0,
       unlockedAt: undefined,
       claimedAt: undefined,
+      family: undefined,
       ...msg,
     };
   },
@@ -13713,6 +13726,9 @@ export const GamingAchievementJSON = {
     }
     if (msg.claimedAt != undefined) {
       json["claimedAt"] = msg.claimedAt;
+    }
+    if (msg.family != undefined) {
+      json["family"] = msg.family;
     }
     return json;
   },
@@ -13751,6 +13767,10 @@ export const GamingAchievementJSON = {
     const _claimedAt_ = json["claimedAt"] ?? json["claimed_at"];
     if (_claimedAt_) {
       msg.claimedAt = _claimedAt_;
+    }
+    const _family_ = json["family"];
+    if (_family_) {
+      msg.family = _family_;
     }
     return msg;
   },

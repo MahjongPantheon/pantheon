@@ -524,3 +524,8 @@ The sticker picker shows complete current sets in an adaptive grid of up to five
 columns and five rows, using the existing 96-pixel cells. Larger future catalogues
 keep bounded scrolling. The drawer remains above the hand; its animation damage
 region includes the expanded panel and tab and stays below one third of the canvas.
+
+Achievement families retain every unlocked tier, including unclaimed rewards,
+and show only the next unfinished target. The server supplies stable family IDs;
+older profile responses without them keep all tiers visible. Reward claiming
+does not advance or hide a tier.

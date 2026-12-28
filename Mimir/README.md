@@ -408,7 +408,9 @@ It stores `claimed_at` only after Frey's internal `CreditGamingAchievement` succ
 That wallet transaction keeps a unique player/achievement receipt alongside the
 coin update, so concurrent claims and retries after a lost response pay once.
 Apply the Frey achievement-rewards migration and Mimir's `Migration20261221000000`
-before deploying the claim UI. Profile responses include the persisted claim time.
+before deploying the claim UI. Profile responses include the persisted claim time and stable progression-family
+IDs from the common achievement catalogue. Clients can reveal the next locked
+target while keeping every earned reward visible, independently of claiming.
 Apply `Migration20261129000000` and Frey's `20261129-ratings-to-mimir` migration
 before deploying updated Mimir, Njord and Skadi. No ports or event tables change.
 

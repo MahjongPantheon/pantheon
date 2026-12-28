@@ -38,13 +38,15 @@ for (const language of ['en', 'ru']) {
       for (const width of [1280, 640]) {
         await page.setViewportSize({ width, height: width === 1280 ? 800 : 420 });
         for (const amount of [0, 1, 12, 100]) {
-          await page.evaluate(async (value) => {
-            const path = '/app/testing/sceneInspection.ts';
-            const scene = (await import(path)).currentScene();
-            const state = scene.state();
+          await page.locator('.applicationCanvas').evaluate((element, value) => {
+            const native = element as HTMLCanvasElement & {
+              skadiState(): { achievementRewards: number; unread: number };
+              skadiApply(state: object): void;
+            };
+            const state = native.skadiState();
             state.achievementRewards = value;
             state.unread = value;
-            scene.client.update(JSON.stringify(state), performance.now());
+            native.skadiApply(state);
           }, amount);
           const names = [
             'achievements-ready',
@@ -131,8 +133,11 @@ test('completed achievements offer one 2,000-coin reward and keep the claimed st
   ).toBe(true);
   const balance = () =>
     page.evaluate(async () => {
-      const path = '/app/testing/sceneInspection.ts';
-      return (await import(path)).currentScene().state().account.coins;
+      return (
+        document.querySelector('.applicationCanvas') as HTMLCanvasElement & {
+          skadiState(): { account: { coins: number } };
+        }
+      ).skadiState().account.coins;
     });
   expect(await balance()).toBe(12345);
   let claim = (await interfaceControls(page)).find(

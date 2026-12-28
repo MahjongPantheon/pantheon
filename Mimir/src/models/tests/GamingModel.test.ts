@@ -131,6 +131,7 @@ it('saves friendly results exactly once in history without changing ratings, sta
   ).toEqual(before);
   const profile = await model.profile();
   expect(profile.matches).toBe(0);
+  expect(profile.achievements.find((item) => item.id === 'played-1')?.family).toBe('played');
   expect(profile.placements).toEqual([
     expect.objectContaining({ matchId: data.matchId, friendly: true, number: 0 }),
   ]);

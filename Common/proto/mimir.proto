@@ -147,6 +147,8 @@ message GamingAchievement {
   int32 target = 5;
   optional string unlocked_at = 6;
   optional string claimed_at = 7;
+  // Stable progression family, independent of translated titles.
+  optional string family = 8;
 }
 message ClaimGamingAchievementPayload { string achievement_id = 1; }
 message ClaimGamingAchievementResponse {
