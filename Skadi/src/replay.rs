@@ -378,7 +378,12 @@ impl Replay {
     let n = arg.parse().unwrap_or(usize::MAX);
     let mut seek = true;
     match cmd {
-      "seat" if n < 4 => self.seat = n,
+      "seat" if n < 4 => {
+        if self.seat == n {
+          return true;
+        }
+        self.seat = n;
+      }
       "hands" => self.all = !self.all,
       _ if self.watch.is_object() => return false,
       "wall" => {
@@ -757,6 +762,24 @@ mod tests {
     r.command("rounds", "");
     assert!(!r.command("wheelNext", ""));
     assert_eq!(r.cursor, 2);
+  }
+  #[test]
+  fn direct_perspectives_keep_position_and_selecting_the_current_seat_keeps_playback_timing() {
+    let mut r = Replay::new(packet());
+    r.tick(0.);
+    r.command("play", "");
+    r.tick(50.);
+    let due = r.due;
+    let epoch = r.epoch;
+    assert!(r.command("seat", "0"));
+    assert_eq!(r.due, due);
+    assert_eq!(r.epoch, epoch);
+    for seat in [3, 1, 2, 0] {
+      assert!(r.command("seat", &seat.to_string()));
+      assert_eq!(r.seat, seat);
+      assert_eq!((r.round, r.cursor), (0, 1));
+      assert!(r.playing);
+    }
   }
   #[test]
   fn replacement_draws_leave_gaps() {

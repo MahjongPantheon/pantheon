@@ -93,6 +93,9 @@ impl Ui {
     let y = self.unit(y);
     self.c.save();
     let seat = (local + side) % 4;
+    let replay = s["replay"].is_object();
+    let command = format!("seat:{seat}");
+    let highlighted = replay && (side == 0 || self.v.focus == command || self.v.pressed == command);
     let p = &s["players"][seat];
     let title = p["title"].s();
     let text_width = self.text_width(title, 14.);
@@ -167,7 +170,11 @@ impl Ui {
       self.c.restore();
       self.c.set_line_width(2.);
       let frame = outline.map(|[u, v]| [x + 1. + 110. * u, y + 1. + 110. * v]);
-      self.poly(&frame, "rgba(0,0,0,0)", TEXT);
+      self.poly(
+        &frame,
+        "rgba(0,0,0,0)",
+        if highlighted { GOLD } else { TEXT },
+      );
       self.c.set_line_width(1.);
       self.region(
         &format!("hud-avatar-frame-{side}"),
@@ -193,7 +200,7 @@ impl Ui {
         py + 0.5 + (ph - 1.) * v,
       ]
     });
-    self.poly(&plate, PANEL, TEXT);
+    self.poly(&plate, PANEL, if highlighted { GOLD } else { TEXT });
     self.region(
       &format!("hud-player-nameplate-{side}"),
       "",
@@ -267,23 +274,32 @@ impl Ui {
         }
       }
     }
-    if s["replay"].is_object() {
-      let before = self.controls.borrow().len();
-      self.input_blocked = side == 0 || s["replay"]["roundsOpen"].yes();
-      self.icon(
-        &format!("seat:{seat}"),
-        &self.format("View as %1", &[title]),
-        "replay/eye.svg",
-        x + left + width + 4.,
-        py + (ph - 24.) / 2.,
-        24.,
-      );
-      self.tag(&format!("replay-view-{side}-icon"));
-      self.tag_button(&format!("replay-view-{side}"));
+    if replay {
+      self.c.save();
       if side == 0 {
-        for record in self.controls.borrow_mut().iter_mut().skip(before) {
-          record["alpha"] = 0.into();
-        }
+        self.c.set_global_alpha(0.);
+      }
+      let eye = [x + left + width + 4., py + (ph - 24.) / 2., 24., 24.];
+      self.panel(eye, PANEL, if highlighted { GOLD } else { LINE });
+      self.named_image(
+        "replay/eye.svg",
+        &format!("replay-view-{side}-icon"),
+        [eye[0] + 7., eye[1] + 7., 10., 10.],
+      );
+      self.c.restore();
+      let rect = [
+        x + shadow_left,
+        y + if s["zen"].yes() { 56. } else { 0. },
+        shadow_width.max(left + width + 28. - shadow_left),
+        if s["zen"].yes() { 88. } else { 112. },
+      ];
+      let label = self.format("View as %1", &[title]);
+      self.input_blocked = s["replay"]["roundsOpen"].yes();
+      self.control(&command, "button", &label, rect, !self.input_blocked);
+      self.hit(&command, &label, rect);
+      self.tag(&format!("replay-view-{side}"));
+      if let Some(record) = self.controls.borrow_mut().last_mut() {
+        record["pressed"] = (side == 0).into();
       }
       self.input_blocked = false;
     }

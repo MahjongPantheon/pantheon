@@ -147,6 +147,15 @@ impl Ui {
         .borrow_mut()
         .extend(group.records.iter().cloned());
       self.hits.extend(group.hits.iter().cloned());
+      if self.avatar_pose(state, side) == [1., 1.] {
+        self.hints.extend(
+          group
+            .hits
+            .iter()
+            .filter(|hit| hit.name == seat_command)
+            .cloned(),
+        );
+      }
     }
   }
   pub(crate) fn player_motion(&mut self, state: &V) {
@@ -184,7 +193,7 @@ impl Ui {
       }
       record["alpha"] = (record["restAlpha"].as_f64().unwrap_or(1.) * motion[side][1]).into();
     }
-    for hit in &mut self.hits {
+    for hit in self.hits.iter_mut().chain(self.hints.iter_mut()) {
       if let Some((side, rest)) = &mut hit.player {
         let rect = *rest.get_or_insert(hit.rect);
         hit.rect = if motion[*side][1] <= 0. {

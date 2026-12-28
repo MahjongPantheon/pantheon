@@ -366,20 +366,18 @@ for (const deviceScaleFactor of [1, 2]) {
           )!;
           const button = controls.find((control) => control.name === `replay-view-${index}`)!;
           const icon = controls.find((control) => control.name === `replay-view-${index}-icon`)!;
-          if (index === 0) {
-            expect(button.visible).toBe(false);
-            expect(icon.visible).toBe(false);
-            continue;
-          }
-          expect(button.bounds.x).toBeGreaterThan(plate.bounds.x + plate.bounds.width);
-          expect(
-            Math.abs(
-              button.bounds.y + button.bounds.height / 2 - plate.bounds.y - plate.bounds.height / 2
-            )
-          ).toBeLessThan(1);
-          expect(button.bounds.width).toBeLessThan(plate.bounds.height * 1.3);
+          expect(button.visible).toBe(true);
+          expect(button.pressed).toBe(index === 0);
+          expect(button.bounds.x).toBeLessThanOrEqual(plate.bounds.x);
+          expect(button.bounds.y).toBeLessThan(plate.bounds.y);
+          expect(button.bounds.x + button.bounds.width).toBeGreaterThanOrEqual(
+            plate.bounds.x + plate.bounds.width
+          );
+          expect(button.bounds.y + button.bounds.height).toBeGreaterThanOrEqual(
+            plate.bounds.y + plate.bounds.height
+          );
           expect(button.bounds.x + button.bounds.width).toBeLessThan(page.viewportSize()!.width);
-          expect(icon.visible).toBe(true);
+          expect(icon.visible).toBe(index !== 0);
           expect(controls.some((control) => control.name === `replay-view-${index}-label`)).toBe(
             false
           );

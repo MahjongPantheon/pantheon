@@ -73,11 +73,15 @@ impl Hint {
     false
   }
   fn retain(&mut self, targets: &[Hit]) {
-    if self
-      .target
-      .as_ref()
-      .is_some_and(|target| !targets.contains(target))
-    {
+    // Player-layer rest positions are input bookkeeping, not hint identity.
+    if self.target.as_ref().is_some_and(|target| {
+      !targets.iter().any(|candidate| {
+        candidate.name == target.name
+          && candidate.label == target.label
+          && candidate.rect == target.rect
+          && candidate.clip == target.clip
+      })
+    }) {
       self.target = None;
       self.visible = false;
     }
@@ -203,6 +207,20 @@ mod tests {
     hint.suspend();
     assert!(!hint.visible);
     assert!(!hint.release(2700.));
+  }
+  #[test]
+  fn cached_player_input_bookkeeping_does_not_invalidate_a_visible_hint() {
+    let mut hint = Hint::default();
+    let mut icon = target("player");
+    icon.player = Some((0, Some(icon.rect)));
+    hint.hover(Some(&icon), 0.);
+    hint.tick(600.);
+    icon.player = Some((0, None));
+    hint.retain(&[icon.clone()]);
+    assert!(hint.visible);
+    icon.rect[0] += 10.;
+    hint.retain(&[icon]);
+    assert!(!hint.visible);
   }
   #[test]
   fn labels_stay_inside_the_viewport_at_every_edge() {

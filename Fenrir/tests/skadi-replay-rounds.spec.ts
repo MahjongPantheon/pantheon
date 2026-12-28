@@ -97,6 +97,52 @@ const position = (page: Page) =>
     return { round, cursor, playing, roundsOpen, phase, seat, showAll, wallOpen };
   });
 
+for (const zen of [false, true]) {
+  test(`player portraits select any perspective directly${zen ? ' in Zen' : ''}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 640, height: 384 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.addInitScript(
+      (enabled) => localStorage.setItem('skadi.zenMode', String(enabled)),
+      zen
+    );
+    await openReplay(page);
+    const ui = canvasUi(page);
+    const initial = await position(page);
+    for (const [seat, name] of [
+      [3, 'David'],
+      [1, 'Bob'],
+      [2, 'Carol'],
+      [0, 'Alice'],
+    ] as const) {
+      const target = ui.getByRole('button', { name: `View as ${name}`, exact: true });
+      await expect(target).toHaveCount(1);
+      const box = await target.boundingBox();
+      expect(box.width).toBeGreaterThanOrEqual(54);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+      await target.click();
+      await expect
+        .poll(() => position(page))
+        .toMatchObject({ seat, round: initial.round, cursor: initial.cursor });
+      await expect(target).toHaveAttribute('aria-pressed', 'true');
+      await target.click();
+      await expect
+        .poll(() => position(page))
+        .toMatchObject({ seat, round: initial.round, cursor: initial.cursor });
+    }
+    const target = ui.getByRole('button', { name: 'View as David', exact: true });
+    const box = await target.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(ui.getByRole('tooltip', { name: 'View as David', exact: true })).toBeVisible();
+    await ui.getByRole('button', { name: 'Show wall', exact: true }).click();
+    await target.click();
+    await expect
+      .poll(() => position(page))
+      .toMatchObject({ seat: 3, cursor: initial.cursor, wallOpen: true });
+  });
+}
+
 test('player-action buttons, keyboard shortcuts and wheel stepping respect replay boundaries', async ({
   page,
 }) => {
