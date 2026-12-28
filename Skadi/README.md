@@ -62,6 +62,10 @@ The `/screen-preview?screen=friendly` gallery shows the four-column layout.
 `bash Skadi/tests/friendly-matches.sh` checks the real room flow in an isolated
 Redis namespace; its fast engine fixture also verifies history and reward isolation.
 
+The [turbo timer evaluation](../docs/technical/little-sparrow-turbo-timing.md)
+describes a proposed opt-in 0+5 event preset, current deadline behavior and the
+validation needed before a pilot. The common lobby keeps its 20+5 default.
+
 ## Physical tiles
 
 Tiles use 26 × 19 × 15 mm proportions. **Rounded** restores the original authored
