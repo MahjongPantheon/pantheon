@@ -609,3 +609,49 @@ test('friendly join links enforce four seats, share ready flags, reconnect and s
     await Promise.all(contexts.map((context) => context.close()));
   }
 });
+
+test('completed AI practice appears in history and opens its replay without changing ranked progress or coins', async ({
+  page,
+  request,
+}) => {
+  test.setTimeout(180_000);
+  const server = process.env.NJORD_MULTIPLAYER_URL;
+  test.skip(!server, 'Requires the real Redis fixture');
+  const [person] = await createReturningSkadiAccounts(request, 1);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(process.env.SKADI_URL!);
+  await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
+  await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
+  await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
+  const ui = canvasUi(page);
+  await expect(ui.getByRole('button', { name: 'Friendly match', exact: true })).toBeVisible();
+  const baseline = await rpc<GamingProfile>(request, page, 'Mimir', 'GetGamingProfile');
+  const account = await rpc<OnlineAccount>(request, page, 'Frey', 'GetOnlineAccount');
+  const response = await request.post(server + '/completePractice', {
+    data: { player: person.id },
+    timeout: 120_000,
+  });
+  await expect(response).toBeOK();
+  const completed = await response.json();
+  expect(completed.ratingChanges).toEqual([]);
+  const profile = await rpc<GamingProfile>(request, page, 'Mimir', 'GetGamingProfile');
+  expect(profile.placements).toContainEqual(
+    expect.objectContaining({ matchId: completed.matchId, practice: true })
+  );
+  expect(profile.placements.find((p) => p.matchId === completed.matchId)?.friendly).not.toBe(true);
+  const ranked = ({ placements: _placements, ...rest }: GamingProfile) => rest;
+  expect(ranked(profile)).toEqual(ranked(baseline));
+  expect((await rpc<OnlineAccount>(request, page, 'Frey', 'GetOnlineAccount')).coins).toBe(
+    account.coins
+  );
+  await clickInterface(page, 'player-nickname');
+  await expect(ui.getByRole('img', { name: /Placements, oldest to newest/ })).toHaveCount(0);
+  await ui.getByRole('tab', { name: 'Game history', exact: true }).click();
+  await expect(ui.getByText('AI practice')).toBeVisible();
+  await ui.getByRole('button', { name: 'Open replay', exact: true }).click();
+  await expect(page).toHaveURL(new RegExp('/replay/' + completed.matchId + '$'));
+  await expect(ui.getByRole('button', { name: 'Next turn', exact: true })).toBeEnabled({
+    timeout: 30_000,
+  });
+});

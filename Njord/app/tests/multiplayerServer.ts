@@ -134,6 +134,22 @@ async function main() {
         res.end(
           JSON.stringify(await completeEventSession(redis, 0, data.players, false, undefined, true))
         );
+      } else if (req.url === '/completePractice') {
+        if (!Number.isInteger(data.player) || data.player <= 0)
+          throw new Error('Registered fixture player required');
+        res.end(
+          JSON.stringify(
+            await completeEventSession(
+              redis,
+              0,
+              [data.player, -1, -2, -3],
+              false,
+              undefined,
+              false,
+              true
+            )
+          )
+        );
       } else if (req.url === '/completePoolRanked') {
         if (!Number.isInteger(data.player) || data.player <= 0)
           throw new Error('Registered fixture player required');

@@ -183,7 +183,9 @@ impl Ui {
       self.region(&name, game["date"].s(), "row", [left, top, w, 144.]);
       self.groups.push(name);
       self.left(
-        &if game["friendly"].yes() {
+        &if game["practice"].yes() {
+          format!("{} · {}", game["date"].s(), self.tr("AI practice"))
+        } else if game["friendly"].yes() {
           format!("{} · {}", game["date"].s(), self.tr("Friendly match"))
         } else {
           game["date"].s().into()
@@ -309,7 +311,7 @@ impl Ui {
     let placements: Vec<_> = p["placements"]
       .list()
       .iter()
-      .filter(|game| !game["friendly"].yes())
+      .filter(|game| !game["friendly"].yes() && !game["practice"].yes())
       .collect();
     if placements.is_empty() {
       self.profile_text(

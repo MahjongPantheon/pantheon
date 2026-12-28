@@ -16,30 +16,43 @@
  */
 
 import { RecordOnlineSessionResponse } from 'tsclients/proto/frey.pb';
-import { GamingSessions, pendingGamingSessions, pendingFriendlySessions } from './GamingSessions';
+import {
+  GamingSessions,
+  pendingGamingSessions,
+  pendingFriendlySessions,
+  pendingPracticeSessions,
+} from './GamingSessions';
 import { RedisClientMock } from '../../util/RedisClient';
 
 afterEach(() => vi.restoreAllMocks());
-it('retries friendly history only through its dedicated RPC and never falls back to ranked settlement', async () => {
-  const payload = { matchId: 'friendly-outbox', lobbyId: 0, players: [], friendly: true };
-  const redis = new RedisClientMock();
-  const fetcher = vi
-    .spyOn(globalThis, 'fetch')
-    .mockRejectedValueOnce(new Error('Older Mimir unavailable'))
-    .mockResolvedValue(
-      new Response(new Uint8Array(RecordOnlineSessionResponse.encode({ changes: [] })), {
-        headers: { 'Content-Type': 'application/protobuf' },
-      })
-    );
-  await expect(new GamingSessions({}, redis).record(payload)).rejects.toThrow();
-  expect(await redis.hGetAll(pendingFriendlySessions)).toEqual({ [payload.matchId]: payload });
-  expect(await redis.hGetAll(pendingGamingSessions)).toEqual({});
-  await new GamingSessions({}, redis).flush();
-  expect(await redis.hGetAll(pendingFriendlySessions)).toEqual({});
-  expect(fetcher.mock.calls.every(([url]) => String(url).endsWith('/RecordFriendlySession'))).toBe(
-    true
-  );
-});
+it.each(['friendly', 'practice'] as const)(
+  'retries %s history only through its dedicated RPC and never falls back to ranked settlement',
+  async (mode) => {
+    const payload = { matchId: mode + '-outbox', lobbyId: 0, players: [], [mode]: true };
+    const pending = mode === 'practice' ? pendingPracticeSessions : pendingFriendlySessions;
+    const redis = new RedisClientMock();
+    const fetcher = vi
+      .spyOn(globalThis, 'fetch')
+      .mockRejectedValueOnce(new Error('Older Mimir unavailable'))
+      .mockResolvedValue(
+        new Response(new Uint8Array(RecordOnlineSessionResponse.encode({ changes: [] })), {
+          headers: { 'Content-Type': 'application/protobuf' },
+        })
+      );
+    await expect(new GamingSessions({}, redis).record(payload)).rejects.toThrow();
+    expect(await redis.hGetAll(pending)).toEqual({ [payload.matchId]: payload });
+    expect(await redis.hGetAll(pendingGamingSessions)).toEqual({});
+    await new GamingSessions({}, redis).flush();
+    expect(await redis.hGetAll(pending)).toEqual({});
+    expect(
+      fetcher.mock.calls.every(([url]) =>
+        String(url).endsWith(
+          mode === 'practice' ? '/RecordPracticeSession' : '/RecordFriendlySession'
+        )
+      )
+    ).toBe(true);
+  }
+);
 it('keeps failed completions in Redis and resumes delivery after consumer replacement', async () => {
   const payload = {
     matchId: 'persistent-gaming',

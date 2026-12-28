@@ -147,6 +147,8 @@ export const mimirServer: Mimir<Context> = {
     Model.getModel(context.repository, GamingModel).record(data),
   RecordFriendlySession: (data, context) =>
     Model.getModel(context.repository, GamingModel).record({ ...data, friendly: true }),
+  RecordPracticeSession: (data, context) =>
+    Model.getModel(context.repository, GamingModel).record({ ...data, practice: true }),
   GetPantheonEventConfig: (data, context) =>
     Model.getModel(context.repository, PantheonSessionModel).getConfig(data),
   RecordPantheonSession: (data, context) =>

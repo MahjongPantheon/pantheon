@@ -42,6 +42,10 @@ service Mimir {
   rpc RecordGamingSession(RecordOnlineSessionPayload) returns (RecordOnlineSessionResponse);
   // Separate endpoint prevents older rating services from treating friendly results as ranked.
   rpc RecordFriendlySession(RecordOnlineSessionPayload) returns (RecordOnlineSessionResponse);
+  // Older providers must fail closed instead of settling
+  // practice as a ranked game.
+  rpc RecordPracticeSession(RecordOnlineSessionPayload)
+      returns (RecordOnlineSessionResponse);
   rpc GetPantheonEventConfig(PantheonEventConfigPayload)
       returns (PantheonEventConfigResponse);
   rpc RecordPantheonSession(PantheonSessionPayload)
@@ -133,6 +137,7 @@ message GamingPlacement {
   int32 score = 4;
   string finished_at = 5;
   optional bool friendly = 6;
+  optional bool practice = 7;
 }
 message GamingAchievement {
   string id = 1;

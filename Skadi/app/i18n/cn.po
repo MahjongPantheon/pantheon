@@ -3740,3 +3740,7 @@ msgstr "数字与字母"
 #: app/i18n.ts
 msgid "Full dora highlight"
 msgstr "高亮整张宝牌"
+
+#: app/i18n.ts
+msgid "AI practice"
+msgstr "AI练习赛"

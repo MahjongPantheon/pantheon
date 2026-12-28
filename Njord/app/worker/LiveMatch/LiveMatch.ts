@@ -193,6 +193,18 @@ export class LiveMatch {
       this.onReplayCompleted = options.onReplayCompleted;
     }
     this.onCompleted = info.lobbyId > 0 ? options.onCompleted : undefined;
+    const practice =
+      info.human !== undefined &&
+      info.human > 0 &&
+      !info.friendly &&
+      info.players.filter((id) => id > 0).length === 1 &&
+      info.players.includes(info.human) &&
+      info.players.filter(isPracticeBotId).length === 3 &&
+      this.bots.length === 3 &&
+      new Set(this.bots.map((bot) => bot.playerId)).size === 3 &&
+      this.bots.every(
+        (bot) => isPracticeBotId(bot.playerId) && info.players.includes(bot.playerId)
+      );
     this.onRankedCompleted =
       info.lobbyId === 0 &&
       info.players.length === 4 &&
@@ -200,20 +212,21 @@ export class LiveMatch {
         (id) =>
           id > 0 ||
           isGuestId(id) ||
-          (info.friendly === true && isPracticeBotId(id)) ||
+          ((info.friendly === true || practice) && isPracticeBotId(id)) ||
           (isPoolBotId(id) && info.poolBots?.some((bot) => bot.id === id))
       ) &&
       info.players.some((id) => id > 0) &&
       (!this.bots.length ||
-        (info.friendly === true &&
+        ((info.friendly === true || practice) &&
           this.bots.every(
-            (bot) => isPracticeBotId(bot.playerId) && info.botPlayers?.includes(bot.playerId)
+            (bot) =>
+              isPracticeBotId(bot.playerId) && (practice || info.botPlayers?.includes(bot.playerId))
           )) ||
         (info.poolBots?.length === this.bots.length &&
           this.bots.every((bot) =>
             info.poolBots?.some((profile) => profile.id === bot.playerId)
           ))) &&
-      !info.human &&
+      (!info.human || practice) &&
       !info.characterChallenge
         ? options.onRankedCompleted
         : undefined;
@@ -1250,6 +1263,7 @@ export class LiveMatch {
     try {
       this.rankedPayload ??= {
         ...(this.info.friendly ? { friendly: true } : {}),
+        ...(this.info.human !== undefined ? { practice: true } : {}),
         matchId: this.gameId,
         lobbyId: this.info.lobbyId,
         game: JSON.stringify(

@@ -31,6 +31,7 @@ import type { OnlineRatingChange } from 'tsclients/proto/frey.pb';
 import { ReplayFiles, replayProfiles, replayLink } from '../services/replay/ReplayFiles';
 import type { PoolBot } from '../players/botPool';
 import { isPracticeBotId } from '../../../Common/botPool';
+import { RustBotWorker } from '../players/RustBotWorker';
 
 /** Development fixture: play the real engine quickly, then use the production durable importer. */
 export async function completeEventSession(
@@ -39,7 +40,8 @@ export async function completeEventSession(
   ids: number[],
   ranked = false,
   poolBots?: PoolBot[],
-  friendly = false
+  friendly = false,
+  practice = false
 ) {
   const client = new PantheonClient(process.env);
   let recording: ReturnType<PantheonClient['record']> | undefined;
@@ -62,10 +64,18 @@ export async function completeEventSession(
       lobbyId: eventId,
       players: ids,
       ...(friendly ? { friendly: true, botPlayers: ids.filter(isPracticeBotId) } : {}),
+      ...(practice
+        ? { human: ids.find((id) => id > 0)!, botPlayers: ids.filter(isPracticeBotId) }
+        : {}),
       ...(poolBots ? { poolBots, botPlayers: poolBots.map((bot) => bot.id) } : {}),
     },
     {
       ruleset: rules,
+      bots: practice
+        ? ids
+            .filter(isPracticeBotId)
+            .map((id) => new RustBotWorker(id, { lookahead: 1 }, { min: 0, max: 0 }))
+        : undefined,
       seed: 'multiplayer-2026',
       onReplayCompleted: (game) => replays.enqueue(game),
       onCompleted: async (data) => {
@@ -73,7 +83,7 @@ export async function completeEventSession(
         await sessions.enqueue(data);
       },
       onRankedCompleted:
-        ranked || friendly
+        ranked || friendly || practice
           ? async (data) => {
               ratingChanges = await ratings.record(data);
               return ratingChanges;
@@ -114,9 +124,9 @@ export async function completeEventSession(
   });
   await match.connect();
   try {
-    for (const player of ids)
+    for (const player of ids.filter((id) => !practice || id > 0))
       await match.receive({ type: 'ready', player, connectionId: String(player) });
-    for (let move = 0; move < 20000 && !session.ended; move++) {
+    for (let move = 0; move < (practice ? 200000 : 20000) && !session.ended; move++) {
       // Real Redis delivers the publication asynchronously to this independent subscriber.
       if (!requests.size) {
         await new Promise((resolve) => {

@@ -3847,3 +3847,7 @@ msgstr "Numbers and letters"
 #: app/i18n.ts
 msgid "Full dora highlight"
 msgstr "Full dora highlight"
+
+#: app/i18n.ts
+msgid "AI practice"
+msgstr "AI practice"

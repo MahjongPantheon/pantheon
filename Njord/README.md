@@ -893,3 +893,11 @@ permits signed-in visitors before registration only for events with free
 participation enabled. Game authorization and readiness still require registration.
 The internal `GetPantheonLobbyPlayers` RPC snapshots connected Socket.IO rooms
 across server workers, excludes anonymous identities and deduplicates tabs.
+
+Completed AI practice for registered players is delivered to Mimir through the
+separate `RecordPracticeSession` RPC and `njord:completed_practice_sessions` Redis
+outbox. It appears as AI practice in profile history, without ratings, ranked
+statistics, achievement progress or wallet rewards. Interrupted games, guests
+and character challenges do not enter this history. Replay storage is unchanged;
+previously completed practice games are not backfilled. Deploy Mimir migration
+`Migration20261228000000` and the new RPC before updated Njord consumers.

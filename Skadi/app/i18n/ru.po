@@ -3881,3 +3881,7 @@ msgstr "Цифры и буквы"
 #: app/i18n.ts
 msgid "Full dora highlight"
 msgstr "Подсвечивать дору целиком"
+
+#: app/i18n.ts
+msgid "AI practice"
+msgstr "Игра с ИИ"

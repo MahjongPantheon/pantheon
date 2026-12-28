@@ -3815,3 +3815,7 @@ msgstr "数字と文字"
 #: app/i18n.ts
 msgid "Full dora highlight"
 msgstr "ドラ全体を強調"
+
+#: app/i18n.ts
+msgid "AI practice"
+msgstr "AI練習対局"

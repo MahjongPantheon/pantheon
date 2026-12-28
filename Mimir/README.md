@@ -59,6 +59,15 @@ achievements, and does not call Frey's coin settlement. Registered players see
 friendly results in their history; the rating graph and counters retain ranked
 sessions only.
 
+### AI practice history
+
+Apply `Migration20261228000000` before deploying practice history. Internal
+`RecordPracticeSession` stores completed sessions with one registered player and
+three local Eidolons. Profile history marks them as AI practice; rating graphs,
+ranked counters, achievements and coin settlements exclude them. Retries reuse
+the match ID and reject conflicting results. Guest and recruitment challenge
+sessions are excluded. Existing replay files are not retroactively imported.
+
 ### Request metrics
 
 Completed RPCs enqueue duration gauges without waiting for Hugin. Each API worker

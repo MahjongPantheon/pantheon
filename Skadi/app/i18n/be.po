@@ -3867,3 +3867,7 @@ msgstr "Лічбы і літары"
 #: app/i18n.ts
 msgid "Full dora highlight"
 msgstr "Падсвятляць дору цалкам"
+
+#: app/i18n.ts
+msgid "AI practice"
+msgstr "Гульня з ШІ"

@@ -3912,3 +3912,7 @@ msgstr "Zahlen und Buchstaben"
 #: app/i18n.ts
 msgid "Full dora highlight"
 msgstr "Dora vollständig hervorheben"
+
+#: app/i18n.ts
+msgid "AI practice"
+msgstr "KI-Übungsspiel"

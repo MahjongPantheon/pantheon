@@ -764,6 +764,7 @@ export class GameWorker implements IGameWorker {
         : {}),
       loadStickerProfiles: this.spectatorProfiles,
       onReplayCompleted: this.replays ? (game) => this.replays!.enqueue(game) : undefined,
+      onRankedCompleted: this.ratings ? (data) => this.ratings!.record(data) : undefined,
     });
   }
 
