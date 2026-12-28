@@ -3696,3 +3696,19 @@ msgstr "所选玩家的上一步操作"
 #: app/i18n.ts
 msgid "Next action by viewed player"
 msgstr "所选玩家的下一步操作"
+
+#: app/i18n.ts
+msgid "Point change: %1"
+msgstr "点数变化：%1"
+
+#: app/i18n.ts
+msgid "Loser: %1"
+msgstr "输家：%1"
+
+#: app/i18n.ts
+msgid "Tenpai: %1"
+msgstr "听牌：%1"
+
+#: app/i18n.ts
+msgid "No tenpai players"
+msgstr "无人听牌"

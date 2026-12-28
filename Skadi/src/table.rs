@@ -1084,10 +1084,20 @@ impl Ui {
       self.left(&self.tr("Played rounds"), [128., 82., 760., 42.], 30., GOLD);
       self.left(
         &self.tr("Select a round to return to its opening deal."),
-        [128., 130., 942., 30.],
+        [128., 130., 596., 30.],
         20.,
         SUB,
       );
+      self.right(
+        &self.format(
+          "Point change: %1",
+          &[player(s, &r["trackedPlayer"])["title"].s()],
+        ),
+        [740., 130., 346., 30.],
+        20.,
+        GOLD,
+      );
+      self.tag("replay-rounds-tracked-player");
       self.icon("rounds", "Close round list", "close.svg", 1086., 82., 72.);
       self.tag("replay-rounds-close-icon");
       self.tag_button("replay-rounds-close");
@@ -1114,11 +1124,16 @@ impl Ui {
           "abortiveDraw" => "Abortive draw",
           _ => "Exhaustive draw",
         });
-        let mut names = vec![outcome.clone()];
+        let viewer = &r["viewerId"];
+        let is_user = |id: &V| !viewer.is_null() && id == viewer;
+        let mut has_user = false;
+        let mut names = vec![(outcome.clone(), false)];
         let mut yaku = vec![];
         for win in &wins {
           let name = player(s, &win["winnerId"])["title"].s();
-          names.push(self.format("Winner: %1", &[name]));
+          let own = is_user(&win["winnerId"]);
+          has_user |= own;
+          names.push((self.format("Winner: %1", &[name]), own));
           let mut types = vec![];
           if let Some(values) = win["yaku"].as_object() {
             for (id, value) in values {
@@ -1141,26 +1156,45 @@ impl Ui {
           ));
         }
         if status["type"] == "ron" {
-          names.push(self.format(
-            "Discarder: %1",
-            &[player(s, &status["loserId"])["title"].s()],
+          let own = is_user(&status["loserId"]);
+          has_user |= own;
+          names.push((
+            self.format("Loser: %1", &[player(s, &status["loserId"])["title"].s()]),
+            own,
           ));
         }
         if wins.is_empty() {
-          names.push(self.tr("No winner"));
+          names.push((self.tr("No winner"), false));
         }
-        let names = names.join("\n");
+        if status["type"] == "draw" {
+          let tenpai = status["tenpaiIds"].list();
+          if tenpai.is_empty() {
+            names.push((self.tr("No tenpai players"), false));
+          }
+          for id in tenpai {
+            let own = is_user(id);
+            has_user |= own;
+            names.push((
+              self.format("Tenpai: %1", &[player(s, id)["title"].s()]),
+              own,
+            ));
+          }
+        }
+        if !viewer.is_null() && !has_user {
+          names.push((player(s, viewer)["title"].s().into(), true));
+        }
         let yaku = if yaku.is_empty() {
           "—".into()
         } else {
           yaku.join("\n")
         };
-        let height = (self
-          .wrapped(&names, 292., 20.)
-          .len()
+        let height = (names
+          .iter()
+          .map(|(name, _)| self.wrapped(name, 292., 20.).len())
+          .sum::<usize>()
           .max(self.wrapped(&yaku, 504., 20.).len()) as f64
           * 34.)
-          .max(90.)
+          .max(98.)
           + 24.;
         prepared.push((total, height, names, yaku, outcome));
         total += height + 8.;
@@ -1200,8 +1234,45 @@ impl Ui {
         self.tag(&format!("replay-round-{i}-title"));
         self.left(&honba, [134., y + 48., 150., 30.], 20., SUB);
         self.tag(&format!("replay-round-{i}-honba"));
-        self.paragraph(&names, [298., y + 12., 292., height - 24.], 20., TEXT, 34.);
-        self.tag(&format!("replay-round-{i}-players"));
+        let change = &row["change"];
+        let label = if change.is_number() {
+          format!(
+            "{}{}",
+            if change.n() > 0 { "+" } else { "" },
+            self.tr(&format!("score:{}", change.n()))
+          )
+        } else {
+          "—".into()
+        };
+        self.left(
+          &label,
+          [134., y + 82., 150., 28.],
+          20.,
+          if change.n() > 0 {
+            GOOD
+          } else if change.n() < 0 {
+            BAD
+          } else {
+            SUB
+          },
+        );
+        self.tag(&format!("replay-round-{i}-change"));
+        let mut name_y = y + 12.;
+        for (index, (name, own)) in names.into_iter().enumerate() {
+          let name_height = self.wrapped(&name, 292., 20.).len() as f64 * 34.;
+          self.paragraph(
+            &name,
+            [298., name_y, 292., name_height],
+            20.,
+            if own { GOLD } else { TEXT },
+            34.,
+          );
+          self.tag(&format!("replay-round-{i}-player-{index}"));
+          if let Some(record) = self.controls.borrow_mut().last_mut() {
+            record["metadata"] = serde_json::json!({"currentUser":own});
+          }
+          name_y += name_height;
+        }
         self.paragraph(&yaku, [614., y + 12., 504., height - 24.], 20., TEXT, 34.);
         self.tag(&format!("replay-round-{i}-yaku"));
       }

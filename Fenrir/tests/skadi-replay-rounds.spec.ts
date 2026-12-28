@@ -306,7 +306,7 @@ test('SKADI-079: round list shows results, pauses playback and seeks to opening 
   const ron = dialog.getByRole('button', { name: 'East 1 · 0 honba · Ron', exact: true });
   await expect(ron).toContainText('Winner: Alice');
   await expect(ron).toContainText('Winner: Carol');
-  await expect(ron).toContainText('Discarder: Bob');
+  await expect(ron).toContainText('Loser: Bob');
   await expect(ron).toContainText('Alice: Riichi (1 han), Dora (2 han)');
   await expect(ron).toContainText('Carol: Daisangen (2 × yakuman)');
   const tsumo = dialog.getByRole('button', { name: 'East 1 · 1 honba · Tsumo', exact: true });
@@ -350,6 +350,92 @@ test('SKADI-079: round list shows results, pauses playback and seeks to opening 
   await last.press('Enter');
   await expect.poll(() => position(page)).toMatchObject({ round: 7, cursor: 1, roundsOpen: false });
   expect(errors).toEqual([]);
+});
+
+test('round list tracks the current user, point changes and draw tenpai independently of perspective', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openReplay(page);
+  await page.locator('.applicationCanvas').evaluate((element) => {
+    const bridge = (window as unknown as { __skadiReplay: { state(): { game: ReplayGame } } })
+      .__skadiReplay;
+    const game = bridge.state().game;
+    game.rounds = game.rounds.slice(0, 4);
+    const ids = game.players.map((player) => player.id);
+    const changes = [
+      [2000, -4000, 2000, 0],
+      [-3000, -3000, -6000, 12000],
+      [1500, 1500, -1500, -1500],
+      [0, 0, 0, 0],
+    ];
+    game.rounds.forEach((round, index) => {
+      round.result.settlement.scores = Object.fromEntries(
+        ids.map((id, seat) => [
+          id,
+          {
+            before: round.scores[seat],
+            change: changes[index][seat],
+            after: round.scores[seat] + changes[index][seat],
+          },
+        ])
+      );
+    });
+    game.rounds[2].result.status = {
+      type: 'draw',
+      roundIndex: 0,
+      honbaCount: 0,
+      riichi: [],
+      tenpaiIds: [ids[0], ids[1]],
+      points: [],
+    };
+    game.rounds[3].result.status = {
+      type: 'draw',
+      roundIndex: 0,
+      honbaCount: 0,
+      riichi: [],
+      tenpaiIds: [],
+      points: [],
+    };
+    const canvas = element as HTMLCanvasElement & { skadiApply(state: unknown): void };
+    canvas.skadiApply({ playback: { ...game, viewer: ids[0], pantheonPlayers: true } });
+  });
+  const ui = canvasUi(page);
+  await ui.getByRole('button', { name: 'View as Bob', exact: true }).click();
+  await ui.getByRole('button', { name: 'Played rounds', exact: true }).click();
+  await expect(ui.getByText('Point change: Alice', { exact: true })).toBeVisible();
+  const details = () =>
+    page.locator('.applicationCanvas').evaluate((element) => {
+      const canvas = element as HTMLCanvasElement & {
+        skadiControls(): Array<{
+          name: string;
+          text?: string;
+          metadata?: { currentUser?: boolean };
+        }>;
+      };
+      const controls = canvas.skadiControls();
+      return {
+        changes: [0, 1, 2, 3].map(
+          (index) =>
+            controls.find((control) => control.name === `replay-round-${index}-change`)?.text
+        ),
+        own: controls
+          .filter((control) => control.metadata?.currentUser)
+          .map((control) => control.text),
+        names: controls
+          .filter((control) => /replay-round-\d+-player-/.test(control.name))
+          .map((control) => control.text),
+      };
+    });
+  await expect
+    .poll(async () => (await details()).changes)
+    .toEqual(['+2,000', '-3,000', '+1,500', '0']);
+  const shown = await details();
+  expect(shown.own).toEqual(['Winner: Alice', 'Alice', 'Tenpai: Alice', 'Alice']);
+  expect(shown.names).toContain('Loser: Bob');
+  expect(shown.names).toContain('Tenpai: Bob');
+  expect(shown.names).toContain('No tenpai players');
+  await page.screenshot({ path: test.info().outputPath('round-list-player-changes.png') });
 });
 
 test('SKADI-079: round list remains available over round and session results', async ({ page }) => {

@@ -3771,3 +3771,19 @@ msgstr "表示中のプレイヤーの前の行動"
 #: app/i18n.ts
 msgid "Next action by viewed player"
 msgstr "表示中のプレイヤーの次の行動"
+
+#: app/i18n.ts
+msgid "Point change: %1"
+msgstr "点数変動: %1"
+
+#: app/i18n.ts
+msgid "Loser: %1"
+msgstr "敗者: %1"
+
+#: app/i18n.ts
+msgid "Tenpai: %1"
+msgstr "聴牌: %1"
+
+#: app/i18n.ts
+msgid "No tenpai players"
+msgstr "聴牌者なし"

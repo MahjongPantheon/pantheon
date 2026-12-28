@@ -266,6 +266,11 @@ replays and spectating. The current player has a gold frame and selected button
 state. The eye badge remains alongside other players' names; selecting the
 current perspective leaves playback position and timing untouched. Zen keeps
 large nameplate targets without loading portraits.
+Played rounds highlights the signed-in participant and shows their point change
+for each round, including riichi contributions. That participant remains tracked
+when the perspective changes. For external replays or other players' sessions,
+the header names the viewed player whose changes are shown. Draw rows identify
+tenpai players; Ron rows label the loser. Missing settlement data shows a dash.
 
 Before each final scheduled hand, the table shows untranslated オーラス for one
 second, including 200 ms fades at either end. Its prepared GPU artwork uses

@@ -3823,3 +3823,19 @@ msgstr "Папярэдняе дзеянне выбранага гульца"
 #: app/i18n.ts
 msgid "Next action by viewed player"
 msgstr "Наступнае дзеянне выбранага гульца"
+
+#: app/i18n.ts
+msgid "Point change: %1"
+msgstr "Змена ачкоў: %1"
+
+#: app/i18n.ts
+msgid "Loser: %1"
+msgstr "Той, хто прайграў: %1"
+
+#: app/i18n.ts
+msgid "Tenpai: %1"
+msgstr "Тэмпай: %1"
+
+#: app/i18n.ts
+msgid "No tenpai players"
+msgstr "Ніхто не ў тэмпаі"

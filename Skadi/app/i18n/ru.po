@@ -3837,3 +3837,19 @@ msgstr "Предыдущее действие выбранного игрока"
 #: app/i18n.ts
 msgid "Next action by viewed player"
 msgstr "Следующее действие выбранного игрока"
+
+#: app/i18n.ts
+msgid "Point change: %1"
+msgstr "Изменение очков: %1"
+
+#: app/i18n.ts
+msgid "Loser: %1"
+msgstr "Проигравший: %1"
+
+#: app/i18n.ts
+msgid "Tenpai: %1"
+msgstr "Темпай: %1"
+
+#: app/i18n.ts
+msgid "No tenpai players"
+msgstr "Никто не в темпае"

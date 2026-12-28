@@ -3868,3 +3868,19 @@ msgstr "Vorherige Aktion des angezeigten Spielers"
 #: app/i18n.ts
 msgid "Next action by viewed player"
 msgstr "Nächste Aktion des angezeigten Spielers"
+
+#: app/i18n.ts
+msgid "Point change: %1"
+msgstr "Punkteänderung: %1"
+
+#: app/i18n.ts
+msgid "Loser: %1"
+msgstr "Verlierer: %1"
+
+#: app/i18n.ts
+msgid "Tenpai: %1"
+msgstr "Tenpai: %1"
+
+#: app/i18n.ts
+msgid "No tenpai players"
+msgstr "Kein Spieler in Tenpai"

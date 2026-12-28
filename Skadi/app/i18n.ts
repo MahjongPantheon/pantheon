@@ -133,6 +133,10 @@ export const i18n = new I18nService(storage);
 
 /** Native labels must use the same plural-aware catalogue lookup as DOM views. */
 export function nativeText(text: string, args: string[] = []) {
+  if (text === 'Point change: %1') return i18n._t('Point change: %1', [args[0]]);
+  if (text === 'Loser: %1') return i18n._t('Loser: %1', [args[0]]);
+  if (text === 'Tenpai: %1') return i18n._t('Tenpai: %1', [args[0]]);
+  if (text === 'No tenpai players') return i18n._t('No tenpai players');
   if (text === 'Previous action by viewed player')
     return i18n._t('Previous action by viewed player');
   if (text === 'Next action by viewed player') return i18n._t('Next action by viewed player');

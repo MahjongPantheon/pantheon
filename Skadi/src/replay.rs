@@ -475,6 +475,17 @@ impl Replay {
     let r = self.round();
     let f = &self.frame;
     let watch = self.watch.is_object();
+    let viewer = game["viewer"].clone();
+    let viewer = if game["pantheonPlayers"].yes() && self.ids.contains(&viewer) {
+      viewer
+    } else {
+      V::Null
+    };
+    let tracked = if viewer.is_null() {
+      self.ids[self.seat].clone()
+    } else {
+      viewer.clone()
+    };
     let rules = if watch { &self.watch } else { game };
     let seat = self.seat;
     let scores = |values: &V| -> V {
@@ -536,7 +547,8 @@ impl Replay {
     }
     s["replay"] = json!({"watching":watch,"round":self.round,"cursor":self.cursor,"seat":seat,"showAll":self.all,
       "playing":self.playing,"wallOpen":self.wall,"roundsOpen":self.rounds,"page":self.page,"epoch":self.epoch,"frame":f,
-      "rounds":game["rounds"].list().iter().map(|round|json!({"index":round["index"],"honba":round["honba"],"result":{"status":round["result"]["status"]}})).collect::<Vec<_>>(),"firstDraw":self.events().first().is_some_and(|e|e["type"]=="draw"),"phase":match self.phase {Phase::Table=>"table",Phase::Results=>"roundResults",Phase::Final=>"sessionResults"}});
+      "viewerId":viewer,"trackedPlayer":tracked,
+      "rounds":game["rounds"].list().iter().map(|round|json!({"index":round["index"],"honba":round["honba"],"change":round["result"]["settlement"]["scores"][tracked.to_string()]["change"],"result":{"status":round["result"]["status"]}})).collect::<Vec<_>>(),"firstDraw":self.events().first().is_some_and(|e|e["type"]=="draw"),"phase":match self.phase {Phase::Table=>"table",Phase::Results=>"roundResults",Phase::Final=>"sessionResults"}});
     s["replay"]["waitingForNextRound"] = (watch && self.watch["waitingForNextRound"].yes()).into();
     s["replay"]["canPrevOwn"] = self.player_action(false).is_some().into();
     s["replay"]["canNextOwn"] = self.player_action(true).is_some().into();
@@ -780,6 +792,27 @@ mod tests {
       assert_eq!((r.round, r.cursor), (0, 1));
       assert!(r.playing);
     }
+  }
+  #[test]
+  fn round_changes_track_the_registered_viewer_across_perspectives_but_not_external_seat_ids() {
+    let mut p = packet();
+    p["playback"]["pantheonPlayers"] = true.into();
+    p["playback"]["viewer"] = 11.into();
+    p["playback"]["rounds"][0]["result"]["settlement"] =
+      json!({"scores":{"11":{"before":25000,"change":-1000,"after":24000},"33":{"change":2000}}});
+    let mut r = Replay::new(p);
+    r.command("seat", "2");
+    let state = r.snapshot();
+    assert_eq!(state["replay"]["viewerId"], 11);
+    assert_eq!(state["replay"]["trackedPlayer"], 11);
+    assert_eq!(state["replay"]["rounds"][0]["change"], -1000);
+    r.game["pantheonPlayers"] = false.into();
+    let state = r.snapshot();
+    assert!(state["replay"]["viewerId"].is_null());
+    assert_eq!(state["replay"]["trackedPlayer"], 33);
+    assert_eq!(state["replay"]["rounds"][0]["change"], 2000);
+    r.command("seat", "3");
+    assert!(r.snapshot()["replay"]["rounds"][0]["change"].is_null());
   }
   #[test]
   fn replacement_draws_leave_gaps() {

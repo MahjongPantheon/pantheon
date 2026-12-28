@@ -3775,3 +3775,19 @@ msgstr "현재 관전 중인 플레이어의 이전 행동"
 #: app/i18n.ts
 msgid "Next action by viewed player"
 msgstr "현재 관전 중인 플레이어의 다음 행동"
+
+#: app/i18n.ts
+msgid "Point change: %1"
+msgstr "점수 변화: %1"
+
+#: app/i18n.ts
+msgid "Loser: %1"
+msgstr "패자: %1"
+
+#: app/i18n.ts
+msgid "Tenpai: %1"
+msgstr "텐파이: %1"
+
+#: app/i18n.ts
+msgid "No tenpai players"
+msgstr "텐파이 플레이어 없음"
