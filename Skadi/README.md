@@ -94,6 +94,11 @@ The selection is saved on this browser and applies to play, spectating, replays,
 waits, dora, result hands and replay walls, including Zen mode. Switching keeps
 using the prepared artwork until the selected atlas finishes loading.
 
+Discard wait popups show tile faces and remaining-copy counts. Only waits with no
+yaku carry a warning; numeric han, yakuman and riichi labels are omitted. Selecting
+riichi removes the missing-yaku warning without changing the underlying damaten
+analysis.
+
 Each style uses one 1856 × 1660 AVIF atlas with 34 padded cells. All three use
 the character/background baseline: 10-bit YUV 4:2:2, quantizer 24 for color and
 alpha. The original atlas retains the original artwork layout. FluffyStuff is

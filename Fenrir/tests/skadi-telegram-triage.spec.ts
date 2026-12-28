@@ -53,7 +53,7 @@ test('SK-06: call prompts highlight the offered physical discard and clear on pa
   await expect.poll(offered).toEqual([]);
 });
 
-test('SK-09: selecting riichi explains a no-yaku wait without changing damaten legality', async ({
+test('SK-09: selecting riichi clears a no-yaku warning without changing damaten legality', async ({
   page,
 }) => {
   await page.goto(
@@ -80,7 +80,7 @@ test('SK-09: selecting riichi explains a no-yaku wait without changing damaten l
   await expect.poll(value).toBe('No yaku');
   await clickHud(page, 'Riichi');
   await hover();
-  await expect.poll(value).toBe('Riichi');
+  await expect.poll(value).toBeUndefined();
   await clickHud(page, 'Riichi');
   await hover();
   await expect.poll(value).toBe('No yaku');

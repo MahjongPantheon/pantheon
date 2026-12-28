@@ -915,7 +915,7 @@ test.describe('Skadi deterministic scene', () => {
     await page.screenshot({ path: info.outputPath('rating-result.png') });
   });
 
-  test('SKADI-046: each tenpai discard has one popup containing all waits and individual values', async ({
+  test('SKADI-046: each tenpai discard has one popup with counts and only missing-yaku labels', async ({
     page,
   }, info) => {
     await page.evaluate(() => window.__skadiSceneTest.previewWaits());
@@ -923,7 +923,7 @@ test.describe('Skadi deterministic scene', () => {
     const tooltip = canvasUi(page).getByRole('tooltip', { name: 'Ron waits' });
     const expected: Record<number, string[]> = {
       76: ['3 sou: No yaku', '6 sou: No yaku', '9 sou: No yaku'],
-      104: ['2 sou: 1 han', '5 sou: 1 han', '8 sou: 1 han'],
+      104: [],
       80: ['2 sou: No yaku'],
       100: ['9 sou: No yaku'],
       88: ['6 sou: No yaku', '9 sou: No yaku'],
@@ -939,6 +939,10 @@ test.describe('Skadi deterministic scene', () => {
         await expect(tooltip).toHaveCount(1);
         for (const value of expected[tile])
           await expect(tooltip).toContainText(value.split(': ')[1]);
+        await expect(tooltip.getByText('No yaku', { exact: true })).toHaveCount(
+          expected[tile].length
+        );
+        await expect(tooltip.getByText(/han|Yakuman|Riichi/)).toHaveCount(0);
       } else await expect(tooltip).toBeHidden();
     }
     await info.attach('three-wait-popup', {
@@ -960,9 +964,7 @@ test.describe('Skadi deterministic scene', () => {
     ] as const) {
       const card = tooltip.getByRole('group', { name: `${name} wait`, exact: true });
       await expect(card).toContainText(`${count} left`);
-      const value = await card.getByText('1 han', { exact: true }).boundingBox();
-      const copies = await card.getByText(`${count} left`, { exact: true }).boundingBox();
-      expect(value.y + value.height).toBeLessThan(copies.y);
+      await expect(card.getByText('No yaku', { exact: true })).toHaveCount(0);
     }
     await page.mouse.click(point.x, point.y);
     await expect(tooltip).toBeHidden();
@@ -1111,7 +1113,7 @@ test.describe('Skadi deterministic scene', () => {
     );
     await page.mouse.move(point.x, point.y);
     const hover = await checkGrid('Ron waits');
-    await expect(hover).toContainText('2× Yakuman');
+    await expect(hover.getByText(/han|Yakuman|No yaku/)).toHaveCount(0);
     await expect(hover).toContainText('3 left');
     await page.screenshot({ path: info.outputPath('kokushi-hover-waits.png') });
     await page.mouse.move(2, 2);
