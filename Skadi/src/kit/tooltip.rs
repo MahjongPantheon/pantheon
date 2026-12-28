@@ -6,6 +6,7 @@ const DELAY: f64 = 600.;
 
 #[derive(Default)]
 pub struct Hint {
+  disabled: bool,
   target: Option<Hit>,
   since: f64,
   visible: bool,
@@ -16,12 +17,44 @@ pub struct Hint {
   expires: f64,
 }
 impl Hint {
+  pub fn load() -> Self {
+    Self {
+      disabled: storage()
+        .and_then(|store| store.get_item("skadi.helpPopups").ok().flatten())
+        .as_deref()
+        == Some("false"),
+      ..Self::default()
+    }
+  }
+  pub fn enabled(&self) -> bool {
+    !self.disabled
+  }
+  fn set_enabled(&mut self, enabled: bool) {
+    self.cancel();
+    self.disabled = !enabled;
+  }
+  pub fn toggle(&mut self) {
+    self.set_enabled(!self.enabled());
+    if let Some(store) = storage() {
+      let _ = store.set_item(
+        "skadi.helpPopups",
+        if self.enabled() { "true" } else { "false" },
+      );
+    }
+  }
   pub fn cancel(&mut self) -> bool {
     let changed = self.visible;
-    *self = Self::default();
+    let disabled = self.disabled;
+    *self = Self {
+      disabled,
+      ..Self::default()
+    };
     changed
   }
   pub fn hover(&mut self, target: Option<&Hit>, now: f64) -> bool {
+    if self.disabled {
+      return self.cancel();
+    }
     if !self.touching && self.target.as_ref() == target {
       return false;
     }
@@ -36,6 +69,9 @@ impl Hint {
     self.consumed = consumed;
   }
   pub fn begin(&mut self, target: Option<&Hit>, point: [f64; 2], now: f64) -> bool {
+    if self.disabled {
+      return self.cancel();
+    }
     let changed = self.cancel();
     self.target = target.cloned();
     self.since = now;
@@ -88,6 +124,16 @@ impl Hint {
   }
 }
 
+fn storage() -> Option<web_sys::Storage> {
+  web_sys::window()?.local_storage().ok().flatten()
+}
+
+#[derive(Clone, PartialEq)]
+pub(crate) struct Popup {
+  pub label: String,
+  pub rect: Rect,
+}
+
 fn placement([x, y, w, h]: Rect, width: f64) -> Rect {
   let height = 48.;
   let (left, top) = if y < 80. {
@@ -107,6 +153,8 @@ fn placement([x, y, w, h]: Rect, width: f64) -> Rect {
 
 impl Ui {
   pub(crate) fn hint(&mut self, id: &str, label: &str, rect: Rect) {
+    // Retained UI groups need complete targets even while help is disabled.
+    // Hint gates hover/touch handling, so enabling help requires no cache rebuild.
     if !label.is_empty() {
       self.hints.push(Hit {
         name: id.into(),
@@ -118,22 +166,28 @@ impl Ui {
     }
   }
   pub(crate) fn paint_hint(&mut self) {
+    self.popup = None;
     self.v.hint.retain(&self.hints);
     let Some(target) = self.v.hint.target.clone().filter(|_| self.v.hint.visible) else {
       return;
     };
     let width = (self.text_width(&target.label, 22.) + 24.).clamp(120., 560.);
-    let rect = placement(target.rect, width);
-    self.c.save();
-    self.panel(rect, PANEL, GOLD);
+    let rect = self.measure_rect(placement(target.rect, width));
     self.region("control-hint", &target.label, "tooltip", rect);
+    self.popup = Some(Popup {
+      label: target.label,
+      rect,
+    });
+  }
+  pub(crate) fn paint_hint_surface(&mut self, popup: &Popup) {
+    let rect = popup.rect;
+    self.panel(rect, PANEL, GOLD);
     self.left(
-      &target.label,
+      &popup.label,
       [rect[0] + 12., rect[1], rect[2] - 24., rect[3]],
       22.,
       TEXT,
     );
-    self.c.restore();
   }
 }
 
@@ -163,6 +217,29 @@ mod tests {
     assert!(hint.tick(1300.));
     assert!(hint.hover(None, 1400.));
     assert!(!hint.tick(3000.));
+  }
+  #[test]
+  fn help_is_enabled_by_default_and_disabling_clears_visible_and_pending_hints() {
+    let mut hint = Hint::default();
+    let icon = target("icon");
+    assert!(hint.enabled());
+    hint.hover(Some(&icon), 0.);
+    assert!(hint.tick(600.));
+    hint.set_enabled(false);
+    assert!(!hint.visible);
+    hint.hover(Some(&icon), 1000.);
+    hint.begin(Some(&icon), [20., 20.], 1100.);
+    assert!(!hint.tick(2000.));
+    assert!(!hint.release(2100.));
+    hint.cancel();
+    assert!(!hint.enabled());
+    hint.set_enabled(true);
+    hint.hover(Some(&icon), 3000.);
+    assert!(!hint.tick(3599.));
+    assert!(hint.tick(3600.));
+    hint.hover(Some(&icon), 4000.);
+    hint.set_enabled(false);
+    assert!(!hint.tick(5000.));
   }
   #[test]
   fn touch_holds_explain_without_activating_then_expire_and_short_taps_are_not_consumed() {

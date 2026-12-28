@@ -3867,3 +3867,7 @@ msgstr "If nobody has %1 points when the scheduled winds end, play continues for
 #: app/i18n.ts
 msgid "No extra wind is played. Dealer repeats can extend the final round."
 msgstr "No extra wind is played. Dealer repeats can extend the final round."
+
+#: app/i18n.ts
+msgid "Help popups"
+msgstr "Help popups"

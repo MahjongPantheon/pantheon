@@ -3760,3 +3760,7 @@ msgstr "预定场次结束时，若无人达到%1点，则最多加赛一场（%
 #: app/i18n.ts
 msgid "No extra wind is played. Dealer repeats can extend the final round."
 msgstr "不加赛额外的场。连庄可能使最后一局重复进行。"
+
+#: app/i18n.ts
+msgid "Help popups"
+msgstr "帮助提示"

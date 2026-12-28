@@ -124,6 +124,7 @@ pub struct Ui {
   pub c: C,
   pub hits: Vec<Hit>,
   pub hints: Vec<Hit>,
+  pub(crate) popup: Option<crate::kit::tooltip::Popup>,
   pub scrollbars: HashMap<String, (crate::kit::scroll::Target, crate::kit::scroll::Scrollbar)>,
   pub scroll_areas: Vec<(Rect, crate::kit::scroll::Target, f64)>,
   pub available: Vec<V>,
@@ -153,6 +154,7 @@ impl Ui {
       c: surface(1280, 768),
       hits: vec![],
       hints: vec![],
+      popup: None,
       scrollbars: HashMap::new(),
       scroll_areas: vec![],
       available: vec![],
@@ -173,6 +175,7 @@ impl Ui {
       replay_wall: Default::default(),
       a: Assets::new(data),
       v: View {
+        hint: crate::kit::tooltip::Hint::load(),
         hover: -1,
         avatar_motion: [[1.; 2]; 4],
         sticker_avatar_motion: [[1.; 2]; 4],
@@ -189,6 +192,7 @@ impl Ui {
     let _ = self.c.scale(w as f64 / 1280., w as f64 / 1280.);
   }
   pub fn clear(&mut self) {
+    self.popup = None;
     self.v.busy_action.clear();
     self.content_ready = true;
     self.player_art.visible = false;
@@ -547,7 +551,12 @@ impl Ui {
     let allow_controls = s["replay"].is_null() && !s["watching"].yes();
     let controls_height = if allow_controls { 168. } else { 0. };
     let left_height: f64 = if allow_zen { 472. } else { 360. } + controls_height;
-    let height = left_height.max(584.) + 32.;
+    let right_height = if s["logoutAvailable"].yes() {
+      712.
+    } else {
+      648.
+    };
+    let height = left_height.max(right_height) + 32.;
     let top = (768. - height) / 2.;
     let panel = [60., top, 1100., height];
     let left = 92.;
@@ -783,12 +792,14 @@ impl Ui {
       [right, top + 536., right_width, 48.],
       s["fullDoraHighlight"].yes(),
     );
+    self.checkbox_button(
+      "helpPopups",
+      &self.tr("Help popups"),
+      [right, top + 600., right_width, 48.],
+      self.v.hint.enabled(),
+    );
     if s["logoutAvailable"].yes() {
-      self.button(
-        "logout",
-        "Log out",
-        [right, top + 424. + controls_height, right_width, 48.],
-      );
+      self.button("logout", "Log out", [right, top + 664., right_width, 48.]);
       self.tag_button("account-logout");
     }
     self.groups.pop();

@@ -3839,3 +3839,7 @@ msgstr "예정된 장이 끝날 때 아무도 %1점에 도달하지 못하면 �
 #: app/i18n.ts
 msgid "No extra wind is played. Dealer repeats can extend the final round."
 msgstr "추가 장은 진행하지 않습니다. 연장으로 마지막 국이 반복될 수 있습니다."
+
+#: app/i18n.ts
+msgid "Help popups"
+msgstr "도움말 팝업"

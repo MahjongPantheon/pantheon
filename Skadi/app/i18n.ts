@@ -133,6 +133,7 @@ export const i18n = new I18nService(storage);
 
 /** Native labels must use the same plural-aware catalogue lookup as DOM views. */
 export function nativeText(text: string, args: string[] = []) {
+  if (text === 'Help popups') return i18n._t('Help popups');
   if (text === 'Numbers and letters') return i18n._t('Numbers and letters');
   if (text === 'Full dora highlight') return i18n._t('Full dora highlight');
   if (text === 'AI practice') return i18n._t('AI practice');

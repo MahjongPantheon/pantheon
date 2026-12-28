@@ -104,9 +104,19 @@ async function expectCompactPanel(ui: ReturnType<typeof canvasUi>) {
   const sections = controls.filter(
     (control) => control.role === 'group' && control.name.startsWith('settings-')
   );
-  const contentBottom = Math.max(...sections.map(({ bounds }) => bounds.y + bounds.height));
+  const contents = controls.filter(
+    ({ visible, role, bounds }) =>
+      visible &&
+      ['group', 'button', 'checkbox', 'radio', 'slider'].includes(role) &&
+      bounds.x >= panel.x &&
+      bounds.x + bounds.width <= panel.x + panel.width &&
+      bounds.y > panel.y &&
+      bounds.y + bounds.height <= panel.y + panel.height
+  );
+  const contentBottom = Math.max(...contents.map(({ bounds }) => bounds.y + bounds.height));
   const scale = panel.width / 1100;
-  expect(panel.y + panel.height - contentBottom).toBeCloseTo(32 * scale, 0);
+  // Panel and final control round their edges independently at fitted densities.
+  expect(Math.abs(panel.y + panel.height - contentBottom - 32 * scale)).toBeLessThanOrEqual(1);
   for (const section of sections) {
     expect(section.inViewport).toBe(true);
     expect(section.bounds.y).toBeGreaterThan(panel.y);

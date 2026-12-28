@@ -108,6 +108,9 @@ pub struct Renderer {
   snow_failed: bool,
   pub interface: crate::crossfade::Crossfade,
   pub overlay_alpha: f32,
+  help: Option<HelpSurface>,
+  help_visible: bool,
+  help_uploads: usize,
   greeting_ui: WebGlTexture,
   pub greeting: crate::greeting::Greeting,
   pub loading: crate::loading_art::LoadingArt,
@@ -131,8 +134,16 @@ pub struct Renderer {
   pub reward: crate::reward_art::RewardArt,
   pub shop_preview: crate::shop_preview::Preview,
 }
+struct HelpSurface {
+  popup: crate::kit::tooltip::Popup,
+  canvas: web_sys::CanvasRenderingContext2d,
+  texture: WebGlTexture,
+}
 impl Drop for Renderer {
   fn drop(&mut self) {
+    if let Some(surface) = self.help.take() {
+      self.gl.delete_texture(Some(&surface.texture));
+    }
     if let Some(texture) = self.last_hand_art.take() {
       self.gl.delete_texture(Some(&texture));
     }
@@ -178,6 +189,9 @@ impl Renderer {
       snow_failed: false,
       interface,
       overlay_alpha: 1.,
+      help: None,
+      help_visible: false,
+      help_uploads: 0,
       greeting_ui,
       menu,
       reward,
@@ -337,6 +351,83 @@ impl Renderer {
   ) {
     self.interface.patch(canvas, regions);
     self.interface.render(now, self.overlay_alpha);
+  }
+  /// A retained, short transparent band is composited after every other layer.
+  pub fn help(&mut self, ui: &mut crate::ui::Ui, allowed: bool) {
+    self.help_visible = allowed && ui.popup.is_some();
+    let Some(popup) = ui.popup.as_ref().filter(|_| allowed) else {
+      return;
+    };
+    let width = ui.c.canvas().unwrap().width();
+    let ratio = width as f64 / 1280.;
+    if self.help.as_ref().is_none_or(|surface| {
+      &surface.popup != popup || surface.canvas.canvas().unwrap().width() != width
+    }) {
+      let popup = popup.clone();
+      let mut surface = match self.help.take() {
+        Some(surface) => surface,
+        None => {
+          let Ok(texture) = texture(&self.gl) else {
+            return;
+          };
+          HelpSurface {
+            popup: popup.clone(),
+            canvas: crate::assets::surface(1, 1),
+            texture,
+          }
+        }
+      };
+      let height = (popup.rect[3] * ratio).ceil() as u32;
+      if surface.canvas.canvas().unwrap().width() != width
+        || surface.canvas.canvas().unwrap().height() != height
+      {
+        surface.canvas = crate::assets::surface(width, height);
+      }
+      let _ = surface.canvas.set_transform(1., 0., 0., 1., 0., 0.);
+      surface
+        .canvas
+        .clear_rect(0., 0., width as f64, height as f64);
+      let _ = surface
+        .canvas
+        .set_transform(ratio, 0., 0., ratio, 0., -popup.rect[1] * ratio);
+      let backdrop = std::mem::replace(&mut ui.c, surface.canvas.clone());
+      let seasonal = ui.snow_enabled;
+      // Help does not provide collision surfaces for snow or petals.
+      ui.snow_enabled = false;
+      ui.paint_hint_surface(&popup);
+      ui.snow_enabled = seasonal;
+      ui.c = backdrop;
+      self.gl.active_texture(Gl::TEXTURE0);
+      self.upload(&surface.texture, &surface.canvas.canvas().unwrap());
+      surface.popup = popup;
+      self.help = Some(surface);
+      self.help_uploads += 1;
+    }
+    if let Some(surface) = &self.help {
+      self.gl.active_texture(Gl::TEXTURE0);
+      self.sprite(
+        &surface.texture,
+        [
+          0.,
+          surface.popup.rect[1] as f32,
+          1280.,
+          surface.popup.rect[3] as f32,
+        ],
+        0,
+        1.,
+      );
+    }
+  }
+  pub fn help_state(&self) -> V {
+    serde_json::json!({
+      "visible": self.help_visible,
+      "uploads": self.help_uploads,
+      "rect": self.help.as_ref().map(|surface| surface.popup.rect),
+      "size": self.help.as_ref().map(|surface| {
+        let canvas = surface.canvas.canvas().unwrap();
+        [canvas.width(), canvas.height()]
+      }),
+    })
   }
   pub fn snow(
     &mut self,
@@ -676,6 +767,7 @@ impl Renderer {
       );
     }
     counts.insert("skadi_declaration_titles".into(), self.title_uploads.into());
+    counts.insert("skadi_help".into(), self.help_uploads.into());
     counts.into()
   }
   pub fn characters(&self) -> V {

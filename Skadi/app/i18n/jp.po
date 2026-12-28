@@ -3835,3 +3835,7 @@ msgstr "予定の場が終わる時点で誰も%1点に達していなければ�
 #: app/i18n.ts
 msgid "No extra wind is played. Dealer repeats can extend the final round."
 msgstr "場の延長はありません。連荘で最終局が続く場合があります。"
+
+#: app/i18n.ts
+msgid "Help popups"
+msgstr "ヘルプのポップアップ"

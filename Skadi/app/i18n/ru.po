@@ -3901,3 +3901,7 @@ msgstr "Если к концу запланированных кругов ни�
 #: app/i18n.ts
 msgid "No extra wind is played. Dealer repeats can extend the final round."
 msgstr "Дополнительного круга нет. Повторы дилера могут продлить последний раунд."
+
+#: app/i18n.ts
+msgid "Help popups"
+msgstr "Подсказки"

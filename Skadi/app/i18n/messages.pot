@@ -2909,3 +2909,7 @@ msgstr ""
 #: app/i18n.ts
 msgid "No extra wind is played. Dealer repeats can extend the final round."
 msgstr ""
+
+#: app/i18n.ts
+msgid "Help popups"
+msgstr ""

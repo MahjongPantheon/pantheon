@@ -35,6 +35,12 @@ is 8.33 ms, at 60 Hz 16.67 ms; a task below the 50 ms long-task threshold can st
 
 ## Resource and rasterization rules
 
+- Control help uses a separate foreground texture above seasonal particles and
+  click ripples. Cache one full-width, 48-logical-pixel-high band by label,
+  placement and density; do not upload it during unchanged playback. Popups must
+  never add snow/petal collision surfaces. The Help popups preference defaults to
+  enabled and controls both hover and touch-hold explanations.
+
 - Screen and modal overlay crossfades blend cached interface textures on the GPU
   for 200 ms.
   Button states, tabs and item selection never start a crossfade; interaction

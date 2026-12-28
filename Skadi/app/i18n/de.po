@@ -3932,3 +3932,7 @@ msgstr "Hat am Ende der regulären Windrunden niemand %1 Punkte, folgt höchsten
 #: app/i18n.ts
 msgid "No extra wind is played. Dealer repeats can extend the final round."
 msgstr "Es gibt keine zusätzliche Windrunde. Geberwiederholungen können die letzte Hand verlängern."
+
+#: app/i18n.ts
+msgid "Help popups"
+msgstr "Hilfetexte"

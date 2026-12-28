@@ -969,6 +969,8 @@ impl Client {
   pub fn scene_inspect(&self) -> String {
     let mut scene = self.renderer.world.inspect(self.now, self.ui.v.hover);
     scene["generation"] = self.renderer_generation.into();
+    scene["helpPopups"] = self.renderer.help_state();
+    scene["helpPopups"]["enabled"] = self.ui.v.hint.enabled().into();
     let [left, top, zoom] = replay_wall::viewport(&self.state);
     scene["panels"] = serde_json::json!(self.ui.panel_draws.borrow().clone());
     scene["seasonalParticles"] = self.snow.inspect();
@@ -1209,6 +1211,7 @@ impl Client {
     self.dirty = true;
   }
   pub fn frame(&mut self, time: f64, now: f64) -> String {
+    let mut drew_frame = false;
     self.now = time;
     self.dirty |= self.snow_settings.refresh(now);
     self.dirty |= self.sakura_settings.refresh(now);
@@ -1394,6 +1397,7 @@ impl Client {
       }
       if self.dirty || self.loading_art == Some(true) {
         self.renderer.start();
+        drew_frame = true;
         if self.loading_art == Some(true) {
           self
             .renderer
@@ -1553,6 +1557,7 @@ impl Client {
       };
       if self.dirty || animate {
         self.renderer.start();
+        drew_frame = true;
         if !table && !self.portrait {
           self.renderer.menu_art(time);
         }
@@ -1653,6 +1658,12 @@ impl Client {
     }
     if !self.reduced {
       self.renderer.ripples(&self.ripples, time);
+    }
+    if drew_frame {
+      self.renderer.help(
+        &mut self.ui,
+        !self.preparing && !self.manual_loading && !self.portrait,
+      );
     }
     self.take_commands()
   }
@@ -3095,6 +3106,7 @@ impl Client {
       "zen" => v.confirm_zen = true,
       "snow" => self.snow_settings.toggle(),
       "sakura" => self.sakura_settings.toggle(),
+      "helpPopups" => v.hint.toggle(),
       "zen-cancel" => v.confirm_zen = false,
       "zen-reload" => self.commands.push("zen".into()),
       "sound" => {

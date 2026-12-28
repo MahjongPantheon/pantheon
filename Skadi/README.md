@@ -261,7 +261,11 @@ Icon controls show their translated names after hovering for 600 ms. On touch
 screens, hold an icon for the same time to read its hint without activating it;
 the hint remains briefly after release. Short taps keep their usual action.
 This also explains the collapsed automation buttons and disabled replay controls.
-Hints stay inside the fitted viewport and repaint only when their visibility changes.
+Hints stay inside the fitted viewport. Their cached foreground layer is drawn
+above seasonal effects and click ripples and provides no snow or petal collision
+surfaces. Only a changed label, placement or display density uploads its short
+texture band; seasonal playback reuses it. **Settings → Help popups** enables or
+disables hover and touch-hold hints, defaults to On and persists on this browser.
 
 Replay transport has previous/next round, previous/next viewed-player action,
 previous/next turn and play/pause controls. They share one half-height strip with
