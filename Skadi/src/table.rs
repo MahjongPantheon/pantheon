@@ -462,16 +462,18 @@ impl Ui {
     let replay = &s["replay"];
     self.players(s);
     self.dora_indicators(s);
-    let hand = model::hand(r, s["automation"]["sortHand"] != false);
-    for (i, &id) in hand.iter().enumerate() {
-      let drawn = model::separate_draw(r, id);
-      let mut rect = crate::math::bounds(crate::scene::hand_matrix(i, drawn, !replay.is_null()));
-      if id == self.v.hover {
-        rect[1] -= 18.;
+    if replay.is_null() || replay["watching"].yes() {
+      let hand = model::hand(r, s["automation"]["sortHand"] != false);
+      for (i, &id) in hand.iter().enumerate() {
+        let drawn = model::separate_draw(r, id);
+        let mut rect = crate::math::bounds(crate::scene::hand_matrix(i, drawn, !replay.is_null()));
+        if id == self.v.hover {
+          rect[1] -= 18.;
+        }
+        self.hit(&format!("tile:{id}"), &format!("Tile {id}"), rect);
       }
-      self.hit(&format!("tile:{id}"), &format!("Tile {id}"), rect);
+      self.hover_waits(s);
     }
-    self.hover_waits(s);
     if replay.is_null() {
       if !s["challenge"].is_null() {
         self.icon(

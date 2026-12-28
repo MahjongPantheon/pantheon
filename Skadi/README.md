@@ -273,6 +273,9 @@ with Left/Right selects those actions; Page Up/Down selects rounds. Left/Right
 still steps turns and Space toggles playback. The wheel steps turns and pauses
 playback; repeated events in one wheel burst are bounded. The round list and
 settings keep their normal scrolling, and the wheel over the wall scrolls it.
+Replay hands register no tile hover or selection targets. Moving over them does
+not lift tiles, highlight matching tiles or play selection sounds. Live play,
+spectator tile interactions and replay display preferences keep their behavior.
 Click a player's portrait or nameplate to select that perspective directly in
 replays and spectating. The current player has a gold frame and selected button
 state. The eye badge remains alongside other players' names; selecting the

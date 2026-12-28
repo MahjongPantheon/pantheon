@@ -462,6 +462,20 @@ impl Client {
       || s["replay"]["epoch"] != old["replay"]["epoch"]
       || s["connection"]["presentationEpoch"] != old["connection"]["presentationEpoch"]
       || blocked(&s);
+    if s["replay"].is_object() && !s["replay"]["watching"].yes() {
+      self.ui.v.hover = -1;
+      self.hand_selection.clear();
+      self.drag = None;
+      for focus in [&mut self.ui.v.focus, &mut self.ui.v.keyboard_focus] {
+        if focus.starts_with("tile:") {
+          focus.clear();
+        }
+      }
+      if self.ui.v.pressed.starts_with("tile:") {
+        self.ui.v.pressed.clear();
+        self.down = None;
+      }
+    }
     let mobile_tile_pressed = old["mobile"].yes() && self.ui.v.pressed.starts_with("tile:");
     if (self.hand_selection.tile.is_some() || mobile_tile_pressed)
       && (restore
@@ -2648,6 +2662,10 @@ impl Client {
     self.renderer.world.scene.place_hand(&displayed, now);
   }
   fn sync_hand_hits(&mut self) {
+    if self.state["replay"].is_object() && !self.state["replay"]["watching"].yes() {
+      self.hand_hit_poses.clear();
+      return;
+    }
     if !self.dirty
       && self.hand_hit_poses.iter().copied().eq(
         self
