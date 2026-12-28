@@ -30,6 +30,7 @@ for (const assistance of [true, false]) {
     page,
   }) => {
     test.setTimeout(90_000);
+    await page.addInitScript(() => localStorage.setItem('skadi.fullDoraHighlight', 'true'));
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     const file = JSON.parse(
@@ -83,6 +84,16 @@ for (const assistance of [true, false]) {
       )
       .toBe(1);
     await replayIdle(page);
+    const concealed = await page.locator('.applicationCanvas').evaluate((element) =>
+      (
+        element as HTMLCanvasElement & {
+          skadiScene(): { tiles: Array<{ side: number; zone: string; fullDora: boolean }> };
+        }
+      )
+        .skadiScene()
+        .tiles.filter((tile) => tile.side !== 0 && tile.zone === 'hand')
+    );
+    expect(concealed.every((tile) => !tile.fullDora)).toBe(true);
     await hands.click();
     const inspect = () =>
       page.evaluate(async (path) => {
@@ -96,6 +107,7 @@ for (const assistance of [true, false]) {
     let tiles = await inspect();
     expect(tiles.find((tile: { tileId: number }) => tile.tileId === 124)).toMatchObject({
       dora: assistance,
+      fullDora: assistance,
       visible: true,
     });
     for (const [seat, id] of [

@@ -42,6 +42,8 @@ import {
   setSloppyDiscard,
   tileLabels,
   setTileLabels,
+  fullDoraHighlight,
+  setFullDoraHighlight,
   onTileAppearance,
 } from '../app/gui/settings/tileAppearance';
 import { selectedBackgrounds, onShopSelection } from '../app/gui/settings/shopSelection';
@@ -377,6 +379,7 @@ export class Bridge {
         tileModel: tileModel(),
         sloppyDiscard: sloppyDiscard(),
         tileLabels: tileLabels(),
+        fullDoraHighlight: fullDoraHighlight(),
         back: cosmetics().tileBack,
         backgrounds: selectedBackgrounds(),
         input: inputSettings(),
@@ -448,6 +451,7 @@ export class Bridge {
       tileModel: tileModel(),
       sloppyDiscard: sloppyDiscard(),
       tileLabels: tileLabels(),
+      fullDoraHighlight: fullDoraHighlight(),
       back: cosmetics().tileBack,
       backgrounds: selectedBackgrounds(),
       externalLoading: this.loadingReplay,
@@ -486,6 +490,7 @@ export class Bridge {
           tileModel: tileModel(),
           sloppyDiscard: sloppyDiscard(),
           tileLabels: tileLabels(),
+          fullDoraHighlight: fullDoraHighlight(),
           back: cosmetics().tileBack,
           loadingStatus: /^\/replay(\/|$)/.test(location.pathname)
             ? i18n._t('Loading replay…')
@@ -779,6 +784,10 @@ export class Bridge {
     }
     if (cmd === 'sloppyDiscard' && ['on', 'off'].includes(arg)) {
       setSloppyDiscard(arg === 'on');
+      return;
+    }
+    if (cmd === 'fullDoraHighlight') {
+      setFullDoraHighlight(!fullDoraHighlight());
       return;
     }
     if (cmd === 'tileLabels') {

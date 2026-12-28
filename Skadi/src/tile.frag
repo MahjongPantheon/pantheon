@@ -37,6 +37,8 @@ void main(){
    base=texture(tileBack,backUV).rgb;
   }
  }
+ // Color the complete visible front without tinting its artwork or concealed back.
+ if(rear<.5&&faceUp>0.&&(fx & 256)!=0)base=mix(base,vec3(1.,.68,.16),.60);
  vec3 n=normalize(normalW),view=normalize(eye-positionW);
  // Ivory plastic: soft diffuse shading and a restrained rounded-edge highlight.
  float light=.72+.28*min(1.,skadiLight(positionW,n));

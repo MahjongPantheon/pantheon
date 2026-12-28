@@ -3877,3 +3877,7 @@ msgstr "Выйти из аккаунта"
 #: app/i18n.ts
 msgid "Numbers and letters"
 msgstr "Цифры и буквы"
+
+#: app/i18n.ts
+msgid "Full dora highlight"
+msgstr "Подсвечивать дору целиком"

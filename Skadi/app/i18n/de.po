@@ -3908,3 +3908,7 @@ msgstr "Abmelden"
 #: app/i18n.ts
 msgid "Numbers and letters"
 msgstr "Zahlen und Buchstaben"
+
+#: app/i18n.ts
+msgid "Full dora highlight"
+msgstr "Dora vollständig hervorheben"

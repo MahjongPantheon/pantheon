@@ -316,6 +316,9 @@ including red fives; table tiles, miniatures and the mesh preview use that atlas
 Red fives also carry a black, white-edged corner triangle in every artwork style,
 with or without labels. It provides a non-color cue on table and miniature faces.
 Events without red dora render those physical tiles as ordinary unmarked fives.
+**Full dora highlight** adds a gold front to visible dora, including miniatures,
+without tinting their artwork or hidden backs. It starts off, persists locally,
+and respects events that disable dora highlighting.
 Zen mode follows the saved music toggle and volume. Its music controls stay
 available; muted or zero-volume Zen startup skips music downloads until enabled.
 Lobby, game and riichi music retain their usual presentation and visibility rules.

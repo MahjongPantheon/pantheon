@@ -134,6 +134,7 @@ export const i18n = new I18nService(storage);
 /** Native labels must use the same plural-aware catalogue lookup as DOM views. */
 export function nativeText(text: string, args: string[] = []) {
   if (text === 'Numbers and letters') return i18n._t('Numbers and letters');
+  if (text === 'Full dora highlight') return i18n._t('Full dora highlight');
   if (text === 'Log out') return i18n._t('Log out');
   if (text === 'Mail') return i18n._t('Mail');
   if (text === 'Server announcements, maintenance notices and rewards.')

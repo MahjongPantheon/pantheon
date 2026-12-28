@@ -2885,3 +2885,7 @@ msgstr ""
 #: app/i18n.ts
 msgid "Numbers and letters"
 msgstr ""
+
+#: app/i18n.ts
+msgid "Full dora highlight"
+msgstr ""

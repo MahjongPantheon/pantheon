@@ -3863,3 +3863,7 @@ msgstr "Выйсці з акаўнта"
 #: app/i18n.ts
 msgid "Numbers and letters"
 msgstr "Лічбы і літары"
+
+#: app/i18n.ts
+msgid "Full dora highlight"
+msgstr "Падсвятляць дору цалкам"

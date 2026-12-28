@@ -3811,3 +3811,7 @@ msgstr "ログアウト"
 #: app/i18n.ts
 msgid "Numbers and letters"
 msgstr "数字と文字"
+
+#: app/i18n.ts
+msgid "Full dora highlight"
+msgstr "ドラ全体を強調"

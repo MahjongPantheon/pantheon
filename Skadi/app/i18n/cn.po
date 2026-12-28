@@ -3736,3 +3736,7 @@ msgstr "退出登录"
 #: app/i18n.ts
 msgid "Numbers and letters"
 msgstr "数字与字母"
+
+#: app/i18n.ts
+msgid "Full dora highlight"
+msgstr "高亮整张宝牌"

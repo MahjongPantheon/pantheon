@@ -3843,3 +3843,7 @@ msgstr "Log out"
 #: app/i18n.ts
 msgid "Numbers and letters"
 msgstr "Numbers and letters"
+
+#: app/i18n.ts
+msgid "Full dora highlight"
+msgstr "Full dora highlight"

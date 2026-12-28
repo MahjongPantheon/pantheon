@@ -1815,9 +1815,16 @@ impl Ui {
       bh,
       bw * (crate::tile::model_radius(&self.a.tile_model) / crate::tile::WIDTH) as f64,
     );
-    self
-      .c
-      .set_fill_style_str(if id.is_some() { "#eee9e0" } else { "#c39559" });
+    let full_dora = s["fullDoraHighlight"].yes()
+      && s["currentRound"]["doraHighlights"] != false
+      && id.is_some_and(|id| model::dora(id, &s["currentRound"]));
+    self.c.set_fill_style_str(if full_dora {
+      "#fbc874"
+    } else if id.is_some() {
+      "#eee9e0"
+    } else {
+      "#c39559"
+    });
     self.c.fill();
     self.c.clip();
     if let Some(id) = id {
@@ -1856,7 +1863,8 @@ impl Ui {
     self.c.restore();
     self.region(name, "", "presentation", bounds);
     if let Some(record) = self.controls.borrow_mut().last_mut() {
-      record["metadata"] = serde_json::json!({"tileId":id,"sideways":sideways,"left":x,"top":y});
+      record["metadata"] =
+        serde_json::json!({"tileId":id,"sideways":sideways,"left":x,"top":y,"fullDora":full_dora});
     }
   }
   fn result_hand(&mut self, s: &V, result: &V, win: &V, offset: f64) {

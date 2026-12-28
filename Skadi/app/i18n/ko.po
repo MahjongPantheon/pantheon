@@ -3815,3 +3815,7 @@ msgstr "로그아웃"
 #: app/i18n.ts
 msgid "Numbers and letters"
 msgstr "숫자와 문자"
+
+#: app/i18n.ts
+msgid "Full dora highlight"
+msgstr "도라 전체 강조"

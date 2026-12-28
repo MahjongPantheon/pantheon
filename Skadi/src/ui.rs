@@ -542,7 +542,7 @@ impl Ui {
     let allow_controls = s["replay"].is_null() && !s["watching"].yes();
     let controls_height = if allow_controls { 168. } else { 0. };
     let left_height: f64 = if allow_zen { 472. } else { 360. } + controls_height;
-    let height = left_height.max(520.) + 32.;
+    let height = left_height.max(584.) + 32.;
     let top = (768. - height) / 2.;
     let panel = [60., top, 1100., height];
     let left = 92.;
@@ -771,6 +771,12 @@ impl Ui {
       &self.tr("Numbers and letters"),
       [right, top + 472., right_width, 48.],
       s["tileLabels"].yes(),
+    );
+    self.checkbox_button(
+      "fullDoraHighlight",
+      &self.tr("Full dora highlight"),
+      [right, top + 536., right_width, 48.],
+      s["fullDoraHighlight"].yes(),
     );
     if s["logoutAvailable"].yes() {
       self.button(
