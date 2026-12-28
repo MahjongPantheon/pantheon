@@ -305,7 +305,7 @@ and retain the two-column layout for dense lists. Payment cards show current
 placements from final settlement scores, breaking ties by initial seat order.
 Each card has a large placement badge at the bottom-right. The ranks come from
 final settlement scores and stay hidden during the score-transfer animation.
-The score change sits below the score and aligns with its right edge. After score
+The score and its change below share a fixed right edge throughout the animation. After score
 redistribution finishes, placements reveal from #1 to #4 with a 100 ms fade each
 and a 500 ms pause between fades. One cached four-label atlas supplies the GPU
 reveals; reduced motion and confirmed results show the complete standings immediately.

@@ -7,7 +7,7 @@ import { withScreenshotsOnTestFail } from './utils/screenshots';
 withScreenshotsOnTestFail();
 test.use({ viewport: { width: 1280, height: 768 } });
 
-test('payment placements reveal by rank after scores, using cached 100 ms fades and 500 ms pauses', async ({
+test('payment scores keep a fixed right edge while cached placements reveal in rank order', async ({
   page,
 }) => {
   test.setTimeout(90_000);
@@ -59,8 +59,8 @@ test('payment placements reveal by rank after scores, using cached 100 ms fades 
       native.client.probe_frames(true);
       void (window as any).__skadiUi.frame();
       const scene = element.skadiScene();
-      const places = element
-        .skadiControls()
+      const controls = element.skadiControls();
+      const places = controls
         .filter((control: any) => control.name.startsWith('round-result-place-'))
         .sort((a: any, b: any) => a.metadata.place - b.metadata.place);
       let pixels: number[] = [];
@@ -88,6 +88,23 @@ test('payment placements reveal by rank after scores, using cached 100 ms fades 
         elapsed: scene.roundResultsElapsedMs as number | null,
         paints: scene.paintCounts.skadi_hud as number,
         uploads: scene.paintCounts.skadi_placements as number,
+        amounts: controls
+          .filter(
+            (control: { name: string }) =>
+              control.name.startsWith('round-result-score-') ||
+              /^round-result--?\d+-2$/.test(control.name)
+          )
+          .map((control: any) => ({
+            name: control.name,
+            text: control.text,
+            align: control.textAlign,
+            bounds: control.bounds,
+          })) as Array<{
+          name: string;
+          text: string;
+          align: string;
+          bounds: { x: number; y: number; width: number; height: number };
+        }>,
         places: places.map((control: any) => ({
           name: control.name,
           alpha: control.alpha,
@@ -113,7 +130,25 @@ test('payment placements reveal by rank after scores, using cached 100 ms fades 
     await page.clock.runFor(target - elapsed);
     return frame();
   };
-  const hidden = await advance(1299);
+  const beforeTransfer = await advance(400);
+  expect(beforeTransfer.amounts).toHaveLength(8);
+  for (const time of [700, 1000, 1299]) {
+    const moving = await advance(time);
+    for (const amount of beforeTransfer.amounts) {
+      const current = moving.amounts.find((control) => control.name === amount.name)!;
+      expect(current.align).toBe('right');
+      expect(current.bounds).toEqual(amount.bounds);
+      if (amount.name.startsWith('round-result-score-')) {
+        const id = amount.name.slice('round-result-score-'.length);
+        const delta = moving.amounts.find((control) => control.name === `round-result-${id}-2`)!;
+        expect(current.bounds.x + current.bounds.width).toBe(delta.bounds.x + delta.bounds.width);
+        expect(current.text).not.toBe(amount.text);
+      } else {
+        expect(current.text).toBe(amount.text);
+      }
+    }
+  }
+  const hidden = await frame();
   expect(hidden.places.map((place) => place.name)).toEqual([
     'round-result-place--2',
     'round-result-place--1',

@@ -1799,7 +1799,7 @@ impl Ui {
       );
       self.tag(&format!("round-result-rank-{}", p["id"]));
       let score = self.result_score(self.payment_score(after - delta, after));
-      self.left(
+      self.right(
         &score,
         [x + self.unit(126.), y + self.unit(81.), 130., 44.],
         32.,
@@ -1813,12 +1813,7 @@ impl Ui {
       };
       self.right(
         &change,
-        [
-          x + self.unit(80.),
-          y + self.unit(126.),
-          46. + self.text_width(&score, 32.).min(130.),
-          34.,
-        ],
+        [x + self.unit(126.), y + self.unit(126.), 130., 34.],
         24.,
         accent,
       );

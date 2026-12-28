@@ -3735,11 +3735,12 @@ test.describe('Skadi deterministic scene', () => {
           wind.bounds.y + wind.bounds.height,
           0
         );
+        expect(score.textAlign).toBe('right');
         expect(change.textAlign).toBe('right');
         expect(change.bounds.y).toBeGreaterThanOrEqual(score.bounds.y + score.bounds.height);
         expect(change.bounds.y - score.bounds.y - score.bounds.height).toBeLessThan(3 * scale);
         expect(change.bounds.x + change.bounds.width).toBeCloseTo(
-          score.bounds.x + score.metadata!.textWidth! * scale,
+          score.bounds.x + score.bounds.width,
           0
         );
       }
