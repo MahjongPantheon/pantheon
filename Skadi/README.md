@@ -264,7 +264,10 @@ This also explains the collapsed automation buttons and disabled replay controls
 Hints stay inside the fitted viewport and repaint only when their visibility changes.
 
 Replay transport has previous/next round, previous/next viewed-player action,
-previous/next turn and play/pause controls. Player-action jumps include discards,
+previous/next turn and play/pause controls. They share one half-height strip with
+separators; icon sizes, order and full-height touch/click targets are retained.
+The transparent margins still activate their buttons, while separators do not
+advance the table underneath. Player-action jumps include discards,
 chi, pon, every kan type and wins, crossing round boundaries when needed. Shift
 with Left/Right selects those actions; Page Up/Down selects rounds. Left/Right
 still steps turns and Space toggles playback. The wheel steps turns and pauses

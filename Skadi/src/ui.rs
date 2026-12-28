@@ -286,6 +286,11 @@ impl Ui {
       });
     }
   }
+  /// Register an input target whose visible surface is painted separately.
+  pub(crate) fn button_target(&mut self, id: &str, label: &str, rect: Rect) {
+    self.record_control(id, "button", label, rect, true);
+    self.hit(id, label, rect);
+  }
   pub(crate) fn control(&self, name: &str, role: &str, label: &str, rect: Rect, enabled: bool) {
     // Collect real button geometry in production too, independently of optional
     // inspection. Tile picking rectangles and text editors are not snow ledges.

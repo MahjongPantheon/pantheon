@@ -35,11 +35,16 @@ pub fn transport_rect(phase: &str, index: usize) -> [f64; 4] {
     size,
   ]
 }
+pub fn transport_strip_rect(phase: &str) -> [f64; 4] {
+  let [x, y, _, height] = transport_rect(phase, 0);
+  let [last, _, width, _] = transport_rect(phase, 6);
+  [x, y + height / 4., last + width - x, height / 2.]
+}
 pub fn over_transport(phase: &str, x: f64, y: f64) -> bool {
-  (0..7).any(|index| {
-    let [left, top, width, height] = transport_rect(phase, index);
-    x >= left && x <= left + width && y >= top && y <= top + height
-  })
+  let [left, top, _, height] = transport_rect(phase, 0);
+  let [last, _, width, _] = transport_rect(phase, 6);
+  // The joined strip's separators must not advance the replay underneath it.
+  x >= left && x <= last + width && y >= top && y <= top + height
 }
 
 fn remove(list: &mut V, tile: &V) {
@@ -779,6 +784,23 @@ mod tests {
         assert!(w >= 60. && h >= 60.);
         right = x + w;
       }
+    }
+  }
+  #[test]
+  fn joined_transport_keeps_large_targets_and_blocks_separator_clicks() {
+    for phase in ["table", "roundResults", "sessionResults", "greeting"] {
+      let [x, y, w, h] = transport_rect(phase, 0);
+      assert_eq!(h, if phase == "sessionResults" { 60. } else { 72. });
+      let [left, top, width, height] = transport_strip_rect(phase);
+      assert_eq!(left, x);
+      assert_eq!(height, h / 2.);
+      assert_eq!(top + height / 2., y + h / 2.);
+      let last = transport_rect(phase, 6);
+      assert_eq!(left + width, last[0] + last[2]);
+      assert!(over_transport(phase, x + w + 4., y + 1.));
+      assert!(over_transport(phase, x + w + 4., y + h - 1.));
+      assert!(!over_transport(phase, x - 1., y + h / 2.));
+      assert!(!over_transport(phase, x + w / 2., y - 1.));
     }
   }
   #[test]

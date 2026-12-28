@@ -1036,41 +1036,94 @@ impl Ui {
       });
     }
     if !watch {
-      for (i, (id, title, source)) in [
-        ("prevRound", "Previous round", "previous-round"),
-        (
-          "prevOwn",
-          "Previous action by viewed player",
-          "previous-player",
-        ),
-        ("prev", "Previous turn", "previous"),
-        (
-          "play",
-          if r["playing"].yes() { "Pause" } else { "Play" },
-          if r["playing"].yes() { "pause" } else { "play" },
-        ),
-        ("next", "Next turn", "next"),
-        ("nextOwn", "Next action by viewed player", "next-player"),
-        ("nextRound", "Next round", "next-round"),
-      ]
-      .iter()
-      .enumerate()
-      {
-        let enabled = !r["roundsOpen"].yes()
-          && match *id {
-            "prevRound" => r["round"].n() > 0,
-            "prevOwn" => r["canPrevOwn"].yes(),
-            "nextOwn" => r["canNextOwn"].yes(),
-            "prev" => {
-              !table || r["round"].n() > 0 || r["cursor"].n() > i32::from(r["firstDraw"].yes())
-            }
-            _ => phase != "sessionResults",
-          };
-        self.input_blocked = !enabled;
-        let [x, y, size, _] = crate::replay::transport_rect(phase, i);
-        self.icon(id, title, &format!("replay/{source}.svg"), x, y, size);
-        self.tag(&format!("replay-{id}-icon"));
-      }
+      let strip = crate::replay::transport_strip_rect(phase);
+      self.region("replay-transport", "", "group", strip);
+      self.groups.push("replay-transport".into());
+      self.panel(
+        [strip[0] + 2., strip[1] + 4., strip[2], strip[3]],
+        "#00000061",
+        "",
+      );
+      self.panel_content(strip, "#3c294a", "#89729f", |ui| {
+        for (i, (id, title, source)) in [
+          ("prevRound", "Previous round", "previous-round"),
+          (
+            "prevOwn",
+            "Previous action by viewed player",
+            "previous-player",
+          ),
+          ("prev", "Previous turn", "previous"),
+          (
+            "play",
+            if r["playing"].yes() { "Pause" } else { "Play" },
+            if r["playing"].yes() { "pause" } else { "play" },
+          ),
+          ("next", "Next turn", "next"),
+          ("nextOwn", "Next action by viewed player", "next-player"),
+          ("nextRound", "Next round", "next-round"),
+        ]
+        .iter()
+        .enumerate()
+        {
+          let enabled = !r["roundsOpen"].yes()
+            && match *id {
+              "prevRound" => r["round"].n() > 0,
+              "prevOwn" => r["canPrevOwn"].yes(),
+              "nextOwn" => r["canNextOwn"].yes(),
+              "prev" => {
+                !table || r["round"].n() > 0 || r["cursor"].n() > i32::from(r["firstDraw"].yes())
+              }
+              _ => phase != "sessionResults",
+            };
+          ui.input_blocked = !enabled;
+          let target @ [x, _, size, _] = crate::replay::transport_rect(phase, i);
+          let title = ui.tr(title);
+          ui.button_target(id, &title, target);
+          ui.hint(id, &title, target);
+          let left = if i == 0 { x } else { x - 4. };
+          let width = size + if i == 0 || i == 6 { 4. } else { 8. };
+          if enabled && (ui.v.focus == *id || ui.v.pressed == *id) {
+            ui.fill(
+              [left, strip[1], width, strip[3]],
+              if ui.v.pressed == *id {
+                "#261c32"
+              } else {
+                "#50375f"
+              },
+            );
+          }
+          let icon_size = size * 5. / 12.;
+          ui.c.save();
+          if !enabled {
+            ui.c.set_global_alpha(ui.c.global_alpha() * 0.45);
+          }
+          ui.image(
+            &format!("replay/{source}.svg"),
+            [
+              x + (size - icon_size) / 2.,
+              strip[1] + (strip[3] - icon_size) / 2.,
+              icon_size,
+              icon_size,
+            ],
+          );
+          ui.tag(&format!("replay-{id}-icon"));
+          ui.c.restore();
+        }
+        let pixel = 1280. / ui.c.canvas().unwrap().width() as f64;
+        for i in 0..6 {
+          let [x, _, width, _] = crate::replay::transport_rect(phase, i);
+          ui.fill(
+            [
+              ui.unit(x + width + 4.),
+              strip[1] + 6.,
+              pixel,
+              strip[3] - 12.,
+            ],
+            "#89729f",
+          );
+        }
+      });
+      self.groups.pop();
       self.input_blocked = r["roundsOpen"].yes();
       self.icon(
         "rounds",
