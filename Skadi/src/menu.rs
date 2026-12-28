@@ -168,18 +168,30 @@ impl Ui {
           json!({"kind":"inventory","value":account[key],"source":source,"label":if kind == "GOLD" {"Gold tickets: %1"} else {"Silver tickets: %1"},"icon":format!("ticket-icon-{kind}")}),
         );
       }
-      let refill = account["coins"] == 0;
       item(
         "coin-count",
-        if refill { "refill" } else { "" },
+        "open:shop:coins",
         false,
         4.,
         "account",
         220.,
         false,
-        !refill || !s["pending"].yes(),
+        !s["pending"].yes(),
         json!({"kind":"counter","value":account["coins"],"source":"coin.svg","label":"Coins: %1","icon":"coin-icon"}),
       );
+      if screen == "shop" && account["coins"] == 0 {
+        item(
+          "refill-coins",
+          "refill",
+          false,
+          3.5,
+          "account",
+          220.,
+          false,
+          !s["pending"].yes(),
+          json!({"kind":"button","label":"Refill 1,000 coins"}),
+        );
+      }
       if main && !s["onlinePlayersOpen"].yes() {
         item(
           "characters-open",
@@ -208,13 +220,13 @@ impl Ui {
     if !guest && !zen && (main || balances || screen == "characters") {
       item(
         "gem-count",
-        "",
+        "open:shop:gems",
         false,
         2.5,
         "account",
         72.,
         false,
-        true,
+        !s["pending"].yes(),
         json!({"kind":"inventory","value":s["gems"],"source":"gem.svg","label":"Wishing crystals: %1","icon":"gem-icon"}),
       );
     }
@@ -317,6 +329,10 @@ impl Ui {
           self.groups.pop();
         }
         "icon" => self.menu_action(&item, rect),
+        "button" => {
+          self.button(&item.command, data["label"].s(), rect);
+          self.tag_button(&item.id);
+        }
         "inventory" => {
           let count = self.tr(&format!("score:{}", data["value"].n()));
           let label = self.format(data["label"].s(), &[&count]);
@@ -342,21 +358,28 @@ impl Ui {
           } else {
             self.btn_content(&item.command, "", rect, false, contents);
           }
-          self.hint(&item.command, &label, rect);
+          let hint = if item.command.starts_with("open:shop") {
+            format!("{label} · {}", self.tr("Shop"))
+          } else {
+            label
+          };
+          self.hint(&item.command, &hint, rect);
         }
         "counter" => {
           let value = self.tr(&format!("score:{}", data["value"].n()));
-          let mut label = self.format(data["label"].s(), &[&value]);
+          let label = self.format(data["label"].s(), &[&value]);
           let command = (!item.command.is_empty()).then_some(item.command.as_str());
-          if command.is_some() {
-            label = format!("{label} · {}", self.tr("Refill 1,000 coins"));
-          }
           self.counter_badge(
             &item.id,
             command,
             &value,
             &label,
             (data["source"].s(), data["icon"].s()),
+            rect,
+          );
+          self.hint(
+            &item.command,
+            &format!("{label} · {}", self.tr("Shop")),
             rect,
           );
         }

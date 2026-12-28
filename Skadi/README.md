@@ -285,6 +285,9 @@ Winner scoring panels fit short yaku lists, center the hand and scoring breakdow
 and retain the two-column layout for dense lists. Payment cards show current
 placements from final settlement scores, breaking ties by initial seat order.
 These placements stay fixed while the score-transfer animation runs.
+Coin and wishing-crystal counters open the shop, including at a zero balance.
+The shop offers a separate free 1,000-coin refill action at zero coins. Its daily
+eligibility, cooldown notice and retry behavior remain server-authoritative.
 
 Before each final scheduled hand, the table shows untranslated オーラス for one
 second, including 200 ms fades at either end. Its prepared GPU artwork uses

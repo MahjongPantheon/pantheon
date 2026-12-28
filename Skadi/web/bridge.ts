@@ -887,7 +887,7 @@ export class Bridge {
         m.selectProfileTab(cmd);
         break;
       case 'open':
-        m.open(arg as MenuScreen);
+        m.open(args[0] as MenuScreen);
         break;
       case 'account-retry':
         void m.refreshAccount();

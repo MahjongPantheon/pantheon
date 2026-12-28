@@ -48,11 +48,11 @@ test('SKADI-051: common-lobby account, coin artwork and refill states', async ({
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
   const panel = canvasUi(page).getByRole('region', { name: 'Your café tab' });
-  await expect(panel.getByRole('text', { name: 'Coins: 3,000', exact: true })).toBeVisible();
+  await expect(panel.getByRole('button', { name: 'Coins: 3,000', exact: true })).toBeVisible();
   const regularBadge = await panel
-    .getByRole('text', { name: 'Coins: 3,000', exact: true })
+    .getByRole('button', { name: 'Coins: 3,000', exact: true })
     .boundingBox();
-  await expect(panel.getByRole('button', { name: /^Coins:/ })).toHaveCount(0);
+  await expect(panel.getByRole('button', { name: /^Coins:/ })).toHaveCount(1);
   await expect(panel.getByRole('button', { name: /Refill/ })).toHaveCount(0);
   if (development)
     await expect
@@ -64,7 +64,16 @@ test('SKADI-051: common-lobby account, coin artwork and refill states', async ({
       .toBeGreaterThan(0);
   await page.screenshot({ path: test.info().outputPath('common-lobby-coins.png') });
   await page.reload();
-  await expect(panel.getByRole('text', { name: 'Coins: 3,000', exact: true })).toBeVisible();
+  const coins = panel.getByRole('button', { name: 'Coins: 3,000', exact: true });
+  await expect(coins).toBeVisible();
+  await coins.click();
+  await interfaceScreen(page, 'shop');
+  await page.evaluate(() => history.back());
+  await interfaceScreen(page, 'home');
+  await panel.getByRole('button', { name: 'Wishing crystals: 0', exact: true }).click();
+  await interfaceScreen(page, 'shop');
+  await page.evaluate(() => history.back());
+  await interfaceScreen(page, 'home');
 
   // Persistence and the real refill RPC are covered by Frey's integration suite.
   // These controlled responses cover browser eligibility, expiry, and errors.
@@ -104,11 +113,12 @@ test('SKADI-051: common-lobby account, coin artwork and refill states', async ({
     await route.fulfill(accountResponse());
   });
   await page.reload();
-  const refill = panel.getByRole('button', { name: 'Coins: 0 · Refill 1,000 coins', exact: true });
-  await expect(refill).toBeEnabled();
-  await expect(refill).toHaveText('0');
+  const zeroCoins = panel.getByRole('button', { name: 'Coins: 0', exact: true });
+  const refill = panel.getByRole('button', { name: 'Refill 1,000 coins', exact: true });
+  await expect(zeroCoins).toBeEnabled();
+  await expect(zeroCoins).toHaveText('0');
   await expect(panel.getByText('Refill', { exact: true })).toHaveCount(0);
-  expect((await refill.boundingBox()).width).toBeCloseTo(regularBadge.width, 0);
+  expect((await zeroCoins.boundingBox()).width).toBeCloseTo(regularBadge.width, 0);
   if (development) {
     const controls = await interfaceControls(page);
     const row = [
@@ -124,18 +134,19 @@ test('SKADI-051: common-lobby account, coin artwork and refill states', async ({
       expect(current.x).toBeGreaterThan(previous.x + previous.width);
     }
     expect(controls.find((control) => control.name === 'refill-coins')).toBeUndefined();
-    const badge = controls.find((control) => control.name === 'coin-count')!.bounds;
-    const plus = controls.find((control) => control.name === 'coin-count-plus')!.bounds;
-    expect(plus.width).toBeLessThan(badge.height / 2);
-    expect(Math.abs(plus.x + plus.width - badge.x - badge.width)).toBeLessThanOrEqual(1);
-    expect(Math.abs(plus.y + plus.height - badge.y - badge.height)).toBeLessThanOrEqual(1);
+    expect(controls.find((control) => control.name === 'coin-count-plus')).toBeUndefined();
   }
   await page.screenshot({ path: test.info().outputPath('zero-balance-refill.png') });
+  await zeroCoins.click();
+  await interfaceScreen(page, 'shop');
+  expect(attempts).toBe(0);
+  await expect(refill).toBeEnabled();
+  await page.screenshot({ path: test.info().outputPath('shop-free-refill.png') });
   await refill.click();
   await expect(panel.getByRole('alert')).toContainText('Unable to refill coins');
   await expect(refill).toBeEnabled();
   await refill.click();
-  await expect(panel.getByRole('text', { name: 'Coins: 1,000', exact: true })).toBeVisible();
+  await expect(panel.getByRole('button', { name: 'Coins: 1,000', exact: true })).toBeVisible();
   await expect(refill).toHaveCount(0);
   if (development)
     expect(
@@ -159,13 +170,12 @@ test('SKADI-051: common-lobby account, coin artwork and refill states', async ({
     nextCoinRefillAt: Date.now() + 86_400_000,
   };
   await page.reload();
+  await zeroCoins.click();
+  await interfaceScreen(page, 'shop');
   await expect(refill).toBeEnabled();
-  expect(await refill.textContent()).toMatch(/\b0$/);
   await refill.click();
   await expect(notice).toHaveText(usedMessage);
-  await expect(
-    panel.getByRole('button', { name: 'Coins: 0 · Refill 1,000 coins', exact: true })
-  ).toBeEnabled();
+  await expect(panel.getByRole('button', { name: 'Coins: 0', exact: true })).toBeEnabled();
   expect(attempts).toBe(2);
   await page.screenshot({ path: test.info().outputPath('refill-cooldown.png') });
   await page.setViewportSize({ width: 844, height: 390 });
@@ -174,6 +184,8 @@ test('SKADI-051: common-lobby account, coin artwork and refill states', async ({
   // Near expiry, the refreshed server response enables the next actual refill.
   account = { ...account, nextCoinRefillAt: Date.now() + 1500 };
   await page.reload();
+  await zeroCoins.click();
+  await interfaceScreen(page, 'shop');
   await expect(refill).toBeEnabled();
   account = { ...account, canRefillCoins: true };
   await expect
@@ -185,13 +197,15 @@ test('SKADI-051: common-lobby account, coin artwork and refill states', async ({
       { timeout: 5000 }
     )
     .toBe(3);
-  await expect(panel.getByRole('text', { name: 'Coins: 1,000', exact: true })).toBeVisible();
+  await expect(panel.getByRole('button', { name: 'Coins: 1,000', exact: true })).toBeVisible();
   await expect(notice).toHaveText(refilledMessage);
 
   // Fail a refresh after completion has been confirmed. A failed initial read
   // belongs to the welcome gate and cannot expose the wallet yet.
   account = { ...account, coins: 0, canRefillCoins: false, nextCoinRefillAt: Date.now() + 1500 };
   await page.reload();
+  await zeroCoins.click();
+  await interfaceScreen(page, 'shop');
   await expect(refill).toBeEnabled();
   await page.route('**/common.Frey/GetOnlineAccount', (route) =>
     route.fulfill({ status: 503, json: { code: 'unavailable', msg: 'Try again' } })
@@ -201,7 +215,9 @@ test('SKADI-051: common-lobby account, coin artwork and refill states', async ({
   });
   await page.unroute('**/common.Frey/GetOnlineAccount');
   await panel.getByRole('button', { name: 'Retry', exact: true }).click();
-  await expect(panel.getByRole('text', { name: 'Coins: 3,000', exact: true })).toBeVisible();
+  await expect(panel.getByRole('button', { name: 'Coins: 3,000', exact: true })).toBeVisible();
+  await page.evaluate(() => history.back());
+  await interfaceScreen(page, 'home');
   await page.setViewportSize({ width: 844, height: 390 });
   await canvasUi(page)
     .getByRole('button', { name: 'My team', exact: true })

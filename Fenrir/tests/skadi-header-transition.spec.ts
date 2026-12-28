@@ -49,14 +49,16 @@ test('ticket and crystal controls show complete counts in bottom-right badges', 
   for (const width of [1280, 640]) {
     await page.setViewportSize({ width, height: width === 1280 ? 800 : 420 });
     for (const amount of [0, 12, 123456]) {
-      await page.evaluate(async (value) => {
-        const path = '/app/testing/sceneInspection.ts';
-        const scene = (await import(path)).currentScene();
-        const state = scene.state();
+      await page.locator('.applicationCanvas').evaluate((element, value) => {
+        const canvas = element as HTMLCanvasElement & {
+          skadiState(): { account: { silverTickets: number; goldTickets: number }; gems: number };
+          skadiApply(state: object): void;
+        };
+        const state = canvas.skadiState();
         state.account.silverTickets = value;
         state.account.goldTickets = value;
         state.gems = value;
-        scene.client.update(JSON.stringify(state), performance.now());
+        canvas.skadiApply(state);
       }, amount);
       const value = new Intl.NumberFormat('en').format(amount);
       await expect

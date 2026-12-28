@@ -133,6 +133,7 @@ export const i18n = new I18nService(storage);
 
 /** Native labels must use the same plural-aware catalogue lookup as DOM views. */
 export function nativeText(text: string, args: string[] = []) {
+  if (text === 'Refill 1,000 coins') return i18n._t('Refill 1,000 coins');
   if (text === 'Place: %1') return i18n._t('Place: %1', [args[0]]);
   if (text === 'Highlight waits') return i18n._t('Highlight waits');
   if (text === 'Highlight tsumogiri') return i18n._t('Highlight tsumogiri');
