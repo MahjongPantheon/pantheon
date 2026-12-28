@@ -555,9 +555,9 @@ impl Ui {
     let controls_height = if allow_controls { 168. } else { 0. };
     let left_height: f64 = if allow_zen { 472. } else { 360. } + controls_height;
     let right_height = if s["logoutAvailable"].yes() {
-      712.
-    } else {
       648.
+    } else {
+      584.
     };
     let height = left_height.max(right_height) + 32.;
     let top = (768. - height) / 2.;
@@ -790,19 +790,13 @@ impl Ui {
       s["tileLabels"].yes(),
     );
     self.checkbox_button(
-      "fullDoraHighlight",
-      &self.tr("Full dora highlight"),
-      [right, top + 536., right_width, 48.],
-      s["fullDoraHighlight"].yes(),
-    );
-    self.checkbox_button(
       "helpPopups",
       &self.tr("Help popups"),
-      [right, top + 600., right_width, 48.],
+      [right, top + 536., right_width, 48.],
       self.v.hint.enabled(),
     );
     if s["logoutAvailable"].yes() {
-      self.button("logout", "Log out", [right, top + 664., right_width, 48.]);
+      self.button("logout", "Log out", [right, top + 600., right_width, 48.]);
       self.tag_button("account-logout");
     }
     self.groups.pop();

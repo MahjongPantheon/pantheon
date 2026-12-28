@@ -462,9 +462,6 @@ pub fn pieces(s: &V, revealing: bool, discard_factors: &[f64; 4]) -> Vec<Piece> 
     }
     if r["doraHighlights"] != false && model::dora(p.id, r) {
       p.flags |= 4;
-      if s["fullDoraHighlight"].yes() {
-        p.flags |= 256;
-      }
     }
     if p.zone == Zone::Hand {
       if p.side == 0 && replay.is_null() && !model::legal(r, p.id) {
@@ -1374,27 +1371,30 @@ mod tests {
   }
   use serde_json::json;
   #[test]
-  fn full_dora_highlights_respect_preference_event_rules_and_concealed_hands() {
+  fn dora_shimmer_respects_event_rules_and_concealed_hands() {
     let mut state = json!({"currentMatchId":"replay","currentRound":{"playerIndex":0,
       "redDora":false,"doraIndicators":[0],
       "tableState":{"players":[101,102,103,104]},"discards":[[],[],[],[]]},
       "replay":{"frame":{"hands":[[4,19],[5],[6],[7]]},"showAll":false}});
-    let full = |s: &V| {
+    let marked = |s: &V| {
       pieces(s, false, &[0.5; 4])
         .into_iter()
-        .filter(|p| p.flags & 256 != 0)
+        .filter(|p| p.flags & 4 != 0)
         .collect::<Vec<_>>()
     };
-    assert!(full(&state).is_empty());
+    assert_eq!(marked(&state).len(), 1);
     state["fullDoraHighlight"] = true.into();
-    assert_eq!(full(&state).len(), 1);
-    assert_eq!(full(&state)[0].id, 4);
+    assert!(pieces(&state, false, &[0.5; 4])
+      .iter()
+      .all(|p| p.flags & 256 == 0));
+    assert_eq!(marked(&state).len(), 1);
+    assert_eq!(marked(&state)[0].id, 4);
     state["replay"]["showAll"] = true.into();
-    assert_eq!(full(&state).len(), 4);
+    assert_eq!(marked(&state).len(), 4);
     state["currentRound"]["redDora"] = true.into();
-    assert_eq!(full(&state).len(), 5);
+    assert_eq!(marked(&state).len(), 5);
     state["currentRound"]["doraHighlights"] = false.into();
-    assert!(full(&state).is_empty());
+    assert!(marked(&state).is_empty());
   }
   #[test]
   fn concealed_replay_and_watch_hands_never_reveal_wait_highlights() {

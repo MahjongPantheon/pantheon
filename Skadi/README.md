@@ -339,11 +339,8 @@ shared atlas prepares the labels above scaled artwork once per style/option,
 including red fives; table tiles, miniatures and the mesh preview use that atlas.
 Red fives carry a red dot with a pale outline in every artwork style, with or
 without labels. The dot sits left of the characters/circles or above the bamboo.
-Other dora tiles have no corner marks.
+Other dora tiles have no corner marks or full-face gold tint.
 Events without red dora render those physical tiles as ordinary unmarked fives.
-**Full dora highlight** adds a gold front to visible dora, including miniatures,
-without tinting their artwork or hidden backs. It starts off, persists locally,
-and respects events that disable dora highlighting.
 The dora shimmer crosses the full face over one second, once every three seconds.
 Its shared native phase drives the shader and inspection without repainting the HUD.
 Lobby rule summaries name Hanchan (East–South) or Tonpuusen (East only) and explain

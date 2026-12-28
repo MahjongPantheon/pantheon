@@ -24,7 +24,6 @@ test('tile appearance preferences default safely, persist and retain session val
     ['skadi.tileModel', 'invalid'],
     ['skadi.sloppyDiscard', 'invalid'],
     ['skadi.tileLabels', 'invalid'],
-    ['skadi.fullDoraHighlight', 'invalid'],
   ]);
   Object.defineProperty(globalThis, 'localStorage', {
     configurable: true,
@@ -35,26 +34,21 @@ test('tile appearance preferences default safely, persist and retain session val
     assert.equal(prefs.tileModel(), 'rounded');
     assert.equal(prefs.sloppyDiscard(), true);
     assert.equal(prefs.tileLabels(), false);
-    assert.equal(prefs.fullDoraHighlight(), false);
     let changes = 0;
     const stop = prefs.onTileAppearance(() => changes++);
     prefs.setTileModel('sharp');
     prefs.setSloppyDiscard(false);
     prefs.setTileLabels(true);
-    prefs.setFullDoraHighlight(true);
     assert.equal(values.get('skadi.tileModel'), 'sharp');
     assert.equal(values.get('skadi.sloppyDiscard'), 'false');
     assert.equal(values.get('skadi.tileLabels'), 'true');
-    assert.equal(values.get('skadi.fullDoraHighlight'), 'true');
     assert.equal(prefs.tileModel(), 'sharp');
     assert.equal(prefs.sloppyDiscard(), false);
     assert.equal(prefs.tileLabels(), true);
-    assert.equal(prefs.fullDoraHighlight(), true);
-    assert.equal(changes, 4);
+    assert.equal(changes, 3);
     prefs.setTileModel('invalid');
     prefs.setTileLabels('invalid');
-    prefs.setFullDoraHighlight('invalid');
-    assert.equal(changes, 4);
+    assert.equal(changes, 3);
     stop();
     Object.defineProperty(globalThis, 'localStorage', {
       configurable: true,
@@ -65,12 +59,10 @@ test('tile appearance preferences default safely, persist and retain session val
     prefs.setTileModel('rounded');
     prefs.setSloppyDiscard(true);
     prefs.setTileLabels(false);
-    prefs.setFullDoraHighlight(false);
     assert.equal(prefs.tileModel(), 'rounded');
     assert.equal(prefs.sloppyDiscard(), true);
     assert.equal(prefs.tileLabels(), false);
-    assert.equal(prefs.fullDoraHighlight(), false);
-    assert.equal(changes, 4);
+    assert.equal(changes, 3);
   } finally {
     if (descriptor) Object.defineProperty(globalThis, 'localStorage', descriptor);
     else delete globalThis.localStorage;

@@ -23,7 +23,6 @@ const listeners = new Set<() => void>();
 let modelFallback: TileModel = 'rounded';
 let sloppyFallback = true;
 let labelsFallback = false;
-let fullDoraFallback = false;
 function read(key: string) {
   try {
     return localStorage.getItem(`skadi.${key}`);
@@ -68,16 +67,6 @@ export function setTileLabels(value: boolean) {
   if (typeof value !== 'boolean') return;
   labelsFallback = value;
   save('tileLabels', String(value));
-}
-export function fullDoraHighlight(): boolean {
-  const stored = read('fullDoraHighlight');
-  if (stored === 'true' || stored === 'false') fullDoraFallback = stored === 'true';
-  return fullDoraFallback;
-}
-export function setFullDoraHighlight(value: boolean) {
-  if (typeof value !== 'boolean') return;
-  fullDoraFallback = value;
-  save('fullDoraHighlight', String(value));
 }
 export function onTileAppearance(listener: () => void) {
   listeners.add(listener);

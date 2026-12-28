@@ -23,14 +23,14 @@ type Tile = {
   key: string;
   id: number;
   matrix: number[];
-  fullDora: boolean;
+  fullDora?: boolean;
   dora: boolean;
   bounds: number[];
   side: number;
   zone: string;
 };
 type NativeCanvas = HTMLCanvasElement & {
-  skadiScene(): { fullDoraHighlight: boolean; tileAtlasKey: string; tiles: Tile[] };
+  skadiScene(): { fullDoraHighlight?: boolean; tileAtlasKey: string; tiles: Tile[] };
   skadiState(): {
     currentRound: { doraHighlights: boolean; doraIndicators: number[]; hand: number[] };
   };
@@ -66,48 +66,34 @@ const gold = async (page: Page) => {
   }, screenshot.toString('base64'));
 };
 test.use({ viewport: { width: 1280, height: 768 }, reducedMotion: 'reduce' });
-test('full dora highlight changes fronts without moving tiles or preparing another atlas, persists and respects event rules', async ({
+test('removed full dora highlighting stays unavailable despite an old saved preference', async ({
   page,
 }, info) => {
+  await page.addInitScript(() => localStorage.setItem('skadi.fullDoraHighlight', 'true'));
   await page.goto(new URL('/__scene-tests__?audio', process.env.SKADI_URL).href);
   await expect.poll(() => page.evaluate(() => !!window.__skadiSceneTest)).toBe(true);
   await page.evaluate(() => window.__skadiSceneTest.whenIdle());
   await page.evaluate(() => window.__skadiSceneTest.previewDora([0]));
   await page.evaluate(() => window.__skadiSceneTest.whenIdle());
-  const ui = canvasUi(page),
-    settings = ui.getByRole('button', { name: 'Settings', exact: true });
-  const poses = (await scene(page)).tiles.map((t) => [t.key, t.matrix]);
-  const atlas = (await scene(page)).tileAtlasKey;
-  expect((await scene(page)).tiles.some((t) => t.fullDora)).toBe(false);
+  expect((await scene(page)).fullDoraHighlight).toBeUndefined();
+  expect((await scene(page)).tiles.every((tile) => tile.fullDora === undefined)).toBe(true);
   const before = await gold(page);
-  await settings.click();
-  const option = ui.getByRole('checkbox', { name: 'Full dora highlight', exact: true });
-  await expect(option).toHaveAttribute('aria-checked', 'false');
-  const bounds = await option.boundingBox();
-  expect(bounds.y + bounds.height).toBeLessThanOrEqual(768);
-  await option.click();
-  await expect(option).toHaveAttribute('aria-checked', 'true');
-  await ui.getByRole('button', { name: 'Close settings', exact: true }).click();
-  await expect.poll(async () => (await scene(page)).tiles.some((t) => t.fullDora)).toBe(true);
-  expect((await scene(page)).tiles.map((t) => [t.key, t.matrix])).toEqual(poses);
-  expect((await scene(page)).tileAtlasKey).toBe(atlas);
-  await expect.poll(() => gold(page)).toBeGreaterThan(before + 100);
-  await page.screenshot({ path: info.outputPath('full-dora-table.png') });
+  const ui = canvasUi(page);
+  for (const width of [1280, 640]) {
+    await page.setViewportSize({ width, height: width === 1280 ? 768 : 480 });
+    await ui.getByRole('button', { name: 'Settings', exact: true }).click();
+    await expect(
+      ui.getByRole('checkbox', { name: 'Full dora highlight', exact: true })
+    ).toHaveCount(0);
+    await expect(ui.getByRole('checkbox', { name: 'Help popups', exact: true })).toBeVisible();
+    await ui.getByRole('button', { name: 'Close settings', exact: true }).click();
+  }
+  await page.setViewportSize({ width: 1280, height: 768 });
   await page.locator('.applicationCanvas').evaluate((element) => {
-    const native = element as NativeCanvas,
-      state = native.skadiState();
-    state.currentRound.doraHighlights = false;
-    native.skadiApply(state);
+    const native = element as NativeCanvas;
+    native.skadiApply({ ...native.skadiState(), fullDoraHighlight: true });
   });
-  await expect
-    .poll(async () => (await scene(page)).tiles.some((t) => t.fullDora || t.dora))
-    .toBe(false);
-  await page.reload();
-  await expect.poll(() => page.evaluate(() => !!window.__skadiSceneTest)).toBe(true);
-  await page.evaluate(() => window.__skadiSceneTest.whenIdle());
-  expect((await scene(page)).fullDoraHighlight).toBe(true);
-  await settings.click();
-  await expect(option).toHaveAttribute('aria-checked', 'true');
-  await option.click();
-  await expect.poll(async () => (await scene(page)).fullDoraHighlight).toBe(false);
+  expect(await gold(page)).toBe(before);
+  expect((await scene(page)).tiles.some((tile) => tile.dora)).toBe(true);
+  await page.screenshot({ path: info.outputPath('dora-without-full-highlight.png') });
 });

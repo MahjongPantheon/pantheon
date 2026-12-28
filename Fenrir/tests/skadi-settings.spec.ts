@@ -105,7 +105,9 @@ async function expectCompactPanel(ui: ReturnType<typeof canvasUi>) {
     (control) => control.role === 'group' && control.name.startsWith('settings-')
   );
   const contents = controls.filter(
-    ({ visible, role, bounds }) =>
+    ({ visible, role, bounds, groups }) =>
+      // The replay strip can still be visible underneath the modal.
+      groups?.includes('game-settings-screen') &&
       visible &&
       ['group', 'button', 'checkbox', 'radio', 'slider'].includes(role) &&
       bounds.x >= panel.x &&
