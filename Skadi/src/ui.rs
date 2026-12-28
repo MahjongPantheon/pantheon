@@ -430,7 +430,7 @@ impl Ui {
   pub fn mini(&mut self, id: i32, x: f64, y: f64, w: f64) {
     self.mini_colored(id, x, y, w, None);
   }
-  pub fn mini_colored(&mut self, id: i32, x: f64, y: f64, w: f64, background: Option<&str>) {
+  pub fn mini_colored(&mut self, id: i32, x: f64, y: f64, w: f64, highlight: Option<&str>) {
     let [x, y, w, h] = self.measure_rect([x, y, w, w * crate::tile::ASPECT]);
     self.c.save();
     self.c.begin_path();
@@ -443,7 +443,7 @@ impl Ui {
     );
     self
       .c
-      .set_fill_style_str(background.unwrap_or(if id < 0 { "#c39559" } else { "#eee9e0" }));
+      .set_fill_style_str(if id < 0 { "#c39559" } else { "#eee9e0" });
     self.c.fill();
     self.c.clip();
     if id >= 0 {
@@ -452,6 +452,11 @@ impl Ui {
         crate::tile::model_face_rect(&self.a.tile_model, [x, y, w, h]),
       );
       self.a.draw_value(&self.c, id, self.v.red, target);
+    }
+    if let Some(tint) = highlight {
+      self.c.set_fill_style_str(tint);
+      self.c.set_global_alpha(self.c.global_alpha() * 0.45);
+      self.c.fill_rect(x, y, w, h);
     }
     self.c.restore();
   }

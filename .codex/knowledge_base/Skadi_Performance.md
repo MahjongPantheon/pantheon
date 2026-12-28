@@ -40,6 +40,9 @@ is 8.33 ms, at 60 Hz 16.67 ms; a task below the 50 ms long-task threshold can st
   ordinary dora have no corner mark or optional full-face gold tint.
   Tile numbers/letters overlay the original, unscaled artwork in larger dark
   type with a white outline; changing labels must never move the main glyph.
+  Selection/wait/meld tints and dimming use the same color transform for the
+  plastic front, main artwork and annotations; never recolor or upload the atlas
+  in response to a highlight. Locked and tsumogiri faces keep a lighter dim.
 
 - Round payment placements use a cached four-label atlas keyed by display density.
   After score redistribution, reveal ranks #1 through #4 with 100 ms GPU opacity

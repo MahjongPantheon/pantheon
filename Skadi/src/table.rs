@@ -403,7 +403,7 @@ impl Ui {
             x,
             y,
             40.,
-            if matched { Some("#a5ceff") } else { None },
+            if matched { Some("#268cff") } else { None },
           );
           if matched {
             self.c.save();
@@ -431,7 +431,7 @@ impl Ui {
             [x, y, 40., 40. * crate::tile::ASPECT],
           );
           if let Some(record) = self.controls.borrow_mut().last_mut() {
-            record["metadata"] = serde_json::json!({"border":if matched{3}else{0},"background":if matched{"#a5ceff"}else{"#eee9e0"},"content":content});
+            record["metadata"] = serde_json::json!({"border":if matched{3}else{0},"background":if matched{"#94bfee"}else{"#eee9e0"},"content":content});
           }
         } else {
           self.c.save();

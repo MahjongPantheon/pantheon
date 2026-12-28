@@ -343,6 +343,8 @@ Other dora tiles have no corner marks or full-face gold tint.
 Events without red dora render those physical tiles as ordinary unmarked fives.
 The dora shimmer crosses the full face over one second, once every three seconds.
 Its shared native phase drives the shader and inspection without repainting the HUD.
+Dimmed tiles use lighter shading. All tile highlight colors and dimming also
+apply to the value artwork and optional number/letter annotations.
 Lobby rule summaries name Hanchan (East–South) or Tonpuusen (East only) and explain
 the effective extra-wind setting, target points, one-extra-wind limit and dealer
 repeats. The explanation follows Njord's end conditions and changes with event rules.

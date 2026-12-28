@@ -1752,7 +1752,7 @@ test.describe('Skadi deterministic scene', () => {
         .toEqual(red ? [17, 19] : [5, 6]);
       await page.evaluate(() => window.__skadiSceneTest.whenIdle());
       const highlights = await page.evaluate(() => window.__skadiSceneTest.doraHighlights());
-      expect(highlights[0]).toMatchObject({ border: 3, background: '#a5ceff' });
+      expect(highlights[0]).toMatchObject({ border: 3, background: '#94bfee' });
       expect(highlights.map((face) => face.content)).toEqual(before.map((face) => face.content));
       expect(highlights.slice(1).every((face) => face.border === 0)).toBe(true);
       await page.screenshot({
