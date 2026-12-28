@@ -3,6 +3,41 @@
 use crate::ui::{Hit, Rect, Ui, GOLD, PANEL, TEXT};
 
 const DELAY: f64 = 600.;
+const FADE_MS: f64 = 100.;
+
+#[derive(Default)]
+pub(crate) struct Fade {
+  from: f32,
+  to: f32,
+  since: f64,
+  finished: bool,
+}
+impl Fade {
+  pub fn target(&mut self, visible: bool, now: f64, reduced: bool) {
+    let to = if visible { 1. } else { 0. };
+    if self.to != to {
+      self.from = self.alpha(now, reduced);
+      self.to = to;
+      self.since = now;
+      self.finished = false;
+    }
+  }
+  fn alpha(&self, now: f64, reduced: bool) -> f32 {
+    let t = if reduced {
+      1.
+    } else {
+      ((now - self.since) / FADE_MS).clamp(0., 1.)
+    } as f32;
+    self.from + (self.to - self.from) * (t * t * (3. - 2. * t))
+  }
+  pub fn frame(&mut self, now: f64, reduced: bool) -> f32 {
+    self.finished = reduced || now >= self.since + FADE_MS;
+    self.alpha(now, reduced)
+  }
+  pub fn active(&self, now: f64, reduced: bool) -> bool {
+    !reduced && self.from != self.to && (!self.finished || now < self.since + FADE_MS)
+  }
+}
 
 #[derive(Default)]
 pub struct Hint {
@@ -182,12 +217,13 @@ impl Ui {
   pub(crate) fn paint_hint_surface(&mut self, popup: &Popup) {
     let rect = popup.rect;
     self.panel(rect, PANEL, GOLD);
-    self.left(
+    self.text(
       &popup.label,
       [rect[0] + 12., rect[1], rect[2] - 24., rect[3]],
       22.,
       TEXT,
     );
+    self.tag("control-hint-text");
   }
 }
 
@@ -202,6 +238,39 @@ mod tests {
       clip: None,
       player: None,
     }
+  }
+  #[test]
+  fn fades_take_one_hundred_ms_and_submit_the_final_frame() {
+    let mut fade = Fade::default();
+    assert!(!fade.active(0., false));
+    fade.target(true, 600., false);
+    assert_eq!(fade.frame(600., false), 0.);
+    assert_eq!(fade.frame(650., false), 0.5);
+    assert!(fade.active(700., false));
+    assert_eq!(fade.frame(700., false), 1.);
+    assert!(!fade.active(701., false));
+    fade.target(false, 1000., false);
+    assert_eq!(fade.frame(1000., false), 1.);
+    assert_eq!(fade.frame(1050., false), 0.5);
+    assert!(fade.active(1100., false));
+    assert_eq!(fade.frame(1100., false), 0.);
+    assert!(!fade.active(1101., false));
+  }
+  #[test]
+  fn interrupted_fades_keep_the_visible_alpha_and_reduced_motion_is_immediate() {
+    let mut fade = Fade::default();
+    fade.target(true, 0., false);
+    fade.target(false, 50., false);
+    assert_eq!(fade.frame(50., false), 0.5);
+    assert_eq!(fade.frame(100., false), 0.25);
+    fade.target(true, 100., false);
+    assert_eq!(fade.frame(100., false), 0.25);
+    assert_eq!(fade.frame(200., false), 1.);
+    fade.target(false, 300., true);
+    assert_eq!(fade.frame(300., true), 0.);
+    assert!(!fade.active(300., true));
+    fade.target(true, 400., true);
+    assert_eq!(fade.frame(400., true), 1.);
   }
   #[test]
   fn hover_waits_restarts_on_another_control_and_only_dirties_visibility_changes() {

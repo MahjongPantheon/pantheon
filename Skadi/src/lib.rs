@@ -1544,7 +1544,8 @@ impl Client {
         || had_ripples
         || (snow_enabled && !self.audio.hidden)
         || self.probe_frames
-        || self.renderer.interface.active(time);
+        || self.renderer.interface.active(time)
+        || self.renderer.help_active(time, self.reduced);
       self.menu_animating = menu_animation;
       self.renderer.overlay_alpha = if !table
         && !self.portrait
@@ -1663,6 +1664,8 @@ impl Client {
       self.renderer.help(
         &mut self.ui,
         !self.preparing && !self.manual_loading && !self.portrait,
+        time,
+        self.reduced,
       );
     }
     self.take_commands()

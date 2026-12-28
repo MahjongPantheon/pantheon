@@ -266,6 +266,8 @@ above seasonal effects and click ripples and provides no snow or petal collision
 surfaces. Only a changed label, placement or display density uploads its short
 texture band; seasonal playback reuses it. **Settings → Help popups** enables or
 disables hover and touch-hold hints, defaults to On and persists on this browser.
+Popup text is centered. Appearance and disappearance use 100 ms GPU opacity fades;
+reduced motion applies the final visibility immediately.
 
 Replay transport has previous/next round, previous/next viewed-player action,
 previous/next turn and play/pause controls. They share one half-height strip with

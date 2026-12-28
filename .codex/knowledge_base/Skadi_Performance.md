@@ -40,6 +40,10 @@ is 8.33 ms, at 60 Hz 16.67 ms; a task below the 50 ms long-task threshold can st
   placement and density; do not upload it during unchanged playback. Popups must
   never add snow/petal collision surfaces. The Help popups preference defaults to
   enabled and controls both hover and touch-hold explanations.
+  Center caption text and animate appearance/disappearance with 100 ms GPU opacity
+  fades, retaining the outgoing texture until the final clear frame. Reduced
+  motion applies the final visibility immediately; fade playback must not repaint
+  the popup or the interface.
 
 - Screen and modal overlay crossfades blend cached interface textures on the GPU
   for 200 ms.

@@ -110,6 +110,8 @@ pub struct Renderer {
   pub overlay_alpha: f32,
   help: Option<HelpSurface>,
   help_visible: bool,
+  help_alpha: f32,
+  help_fade: crate::kit::tooltip::Fade,
   help_uploads: usize,
   greeting_ui: WebGlTexture,
   pub greeting: crate::greeting::Greeting,
@@ -191,6 +193,8 @@ impl Renderer {
       overlay_alpha: 1.,
       help: None,
       help_visible: false,
+      help_alpha: 0.,
+      help_fade: Default::default(),
       help_uploads: 0,
       greeting_ui,
       menu,
@@ -353,57 +357,61 @@ impl Renderer {
     self.interface.render(now, self.overlay_alpha);
   }
   /// A retained, short transparent band is composited after every other layer.
-  pub fn help(&mut self, ui: &mut crate::ui::Ui, allowed: bool) {
-    self.help_visible = allowed && ui.popup.is_some();
-    let Some(popup) = ui.popup.as_ref().filter(|_| allowed) else {
-      return;
-    };
-    let width = ui.c.canvas().unwrap().width();
-    let ratio = width as f64 / 1280.;
-    if self.help.as_ref().is_none_or(|surface| {
-      &surface.popup != popup || surface.canvas.canvas().unwrap().width() != width
-    }) {
-      let popup = popup.clone();
-      let mut surface = match self.help.take() {
-        Some(surface) => surface,
-        None => {
-          let Ok(texture) = texture(&self.gl) else {
-            return;
-          };
-          HelpSurface {
-            popup: popup.clone(),
-            canvas: crate::assets::surface(1, 1),
-            texture,
+  pub fn help(&mut self, ui: &mut crate::ui::Ui, allowed: bool, now: f64, reduced: bool) {
+    self
+      .help_fade
+      .target(allowed && ui.popup.is_some(), now, reduced);
+    let opacity = self.help_fade.frame(now, reduced);
+    self.help_alpha = if allowed { opacity } else { 0. };
+    self.help_visible = self.help_alpha > 0.;
+    if let Some(popup) = ui.popup.as_ref().filter(|_| allowed) {
+      let width = ui.c.canvas().unwrap().width();
+      let ratio = width as f64 / 1280.;
+      if self.help.as_ref().is_none_or(|surface| {
+        &surface.popup != popup || surface.canvas.canvas().unwrap().width() != width
+      }) {
+        let popup = popup.clone();
+        let mut surface = match self.help.take() {
+          Some(surface) => surface,
+          None => {
+            let Ok(texture) = texture(&self.gl) else {
+              return;
+            };
+            HelpSurface {
+              popup: popup.clone(),
+              canvas: crate::assets::surface(1, 1),
+              texture,
+            }
           }
+        };
+        let height = (popup.rect[3] * ratio).ceil() as u32;
+        if surface.canvas.canvas().unwrap().width() != width
+          || surface.canvas.canvas().unwrap().height() != height
+        {
+          surface.canvas = crate::assets::surface(width, height);
         }
-      };
-      let height = (popup.rect[3] * ratio).ceil() as u32;
-      if surface.canvas.canvas().unwrap().width() != width
-        || surface.canvas.canvas().unwrap().height() != height
-      {
-        surface.canvas = crate::assets::surface(width, height);
+        let _ = surface.canvas.set_transform(1., 0., 0., 1., 0., 0.);
+        surface
+          .canvas
+          .clear_rect(0., 0., width as f64, height as f64);
+        let _ = surface
+          .canvas
+          .set_transform(ratio, 0., 0., ratio, 0., -popup.rect[1] * ratio);
+        let backdrop = std::mem::replace(&mut ui.c, surface.canvas.clone());
+        let seasonal = ui.snow_enabled;
+        // Help does not provide collision surfaces for snow or petals.
+        ui.snow_enabled = false;
+        ui.paint_hint_surface(&popup);
+        ui.snow_enabled = seasonal;
+        ui.c = backdrop;
+        self.gl.active_texture(Gl::TEXTURE0);
+        self.upload(&surface.texture, &surface.canvas.canvas().unwrap());
+        surface.popup = popup;
+        self.help = Some(surface);
+        self.help_uploads += 1;
       }
-      let _ = surface.canvas.set_transform(1., 0., 0., 1., 0., 0.);
-      surface
-        .canvas
-        .clear_rect(0., 0., width as f64, height as f64);
-      let _ = surface
-        .canvas
-        .set_transform(ratio, 0., 0., ratio, 0., -popup.rect[1] * ratio);
-      let backdrop = std::mem::replace(&mut ui.c, surface.canvas.clone());
-      let seasonal = ui.snow_enabled;
-      // Help does not provide collision surfaces for snow or petals.
-      ui.snow_enabled = false;
-      ui.paint_hint_surface(&popup);
-      ui.snow_enabled = seasonal;
-      ui.c = backdrop;
-      self.gl.active_texture(Gl::TEXTURE0);
-      self.upload(&surface.texture, &surface.canvas.canvas().unwrap());
-      surface.popup = popup;
-      self.help = Some(surface);
-      self.help_uploads += 1;
     }
-    if let Some(surface) = &self.help {
+    if let Some(surface) = self.help.as_ref().filter(|_| self.help_visible) {
       self.gl.active_texture(Gl::TEXTURE0);
       self.sprite(
         &surface.texture,
@@ -414,13 +422,36 @@ impl Renderer {
           surface.popup.rect[3] as f32,
         ],
         0,
-        1.,
+        self.help_alpha,
       );
+      if !ui
+        .controls
+        .borrow()
+        .iter()
+        .any(|control| control["name"] == "control-hint")
+      {
+        ui.region(
+          "control-hint",
+          &surface.popup.label,
+          "tooltip",
+          surface.popup.rect,
+        );
+      }
     }
+    let mut controls = ui.controls.borrow_mut();
+    for control in controls.iter_mut().filter(|control| {
+      control["name"] == "control-hint" || control["semanticName"] == "control-hint-text"
+    }) {
+      control["alpha"] = self.help_alpha.into();
+    }
+  }
+  pub fn help_active(&self, now: f64, reduced: bool) -> bool {
+    self.help_fade.active(now, reduced)
   }
   pub fn help_state(&self) -> V {
     serde_json::json!({
       "visible": self.help_visible,
+      "opacity": self.help_alpha,
       "uploads": self.help_uploads,
       "rect": self.help.as_ref().map(|surface| surface.popup.rect),
       "size": self.help.as_ref().map(|surface| {
