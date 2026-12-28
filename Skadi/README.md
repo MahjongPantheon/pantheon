@@ -488,6 +488,8 @@ selections and already-owned purchases are also repeatable. Authentication error
 invalid requests and cancellation finish immediately. Login/account creation and
 coin refills are not automatically repeated.
 
+Mail identifies its contents as server announcements, maintenance notices and
+rewards in a persistent header beside the title, including before selecting a letter.
 Tournament prize messages have no expiry before claiming. The claim response
 starts their seven-day deadline. Skadi immediately reschedules its inbox timer
 from that response, including when a message's deadline changes after opening.

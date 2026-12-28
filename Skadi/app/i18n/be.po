@@ -3847,3 +3847,11 @@ msgstr "Падсвятляць чаканні"
 #: app/i18n.ts
 msgid "Highlight tsumogiri"
 msgstr "Падсвятляць цумогіры"
+
+#: app/i18n.ts
+msgid "Mail"
+msgstr "Пошта"
+
+#: app/i18n.ts
+msgid "Server announcements, maintenance notices and rewards."
+msgstr "Аб’явы сервера, паведамленні пра тэхнічныя працы і ўзнагароды."

@@ -2869,3 +2869,11 @@ msgstr ""
 #: app/i18n.ts
 msgid "Highlight tsumogiri"
 msgstr ""
+
+#: app/i18n.ts
+msgid "Mail"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Server announcements, maintenance notices and rewards."
+msgstr ""

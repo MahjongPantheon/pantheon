@@ -3861,3 +3861,11 @@ msgstr "Подсвечивать ожидания"
 #: app/i18n.ts
 msgid "Highlight tsumogiri"
 msgstr "Подсвечивать цумогири"
+
+#: app/i18n.ts
+msgid "Mail"
+msgstr "Почта"
+
+#: app/i18n.ts
+msgid "Server announcements, maintenance notices and rewards."
+msgstr "Объявления сервера, уведомления о технических работах и награды."

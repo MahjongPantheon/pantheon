@@ -81,7 +81,7 @@ test('disabled replay transport still explains its icon without moving playback'
 test('menu icon hints use the same translated names as the controls', async ({ page }) => {
   await open(page, 'home');
   const ui = canvasUi(page);
-  for (const name of ['My team', 'Shop', 'Messages']) {
+  for (const name of ['My team', 'Shop', 'Mail']) {
     const point = await center(ui.getByRole('button', { name, exact: true }));
     await page.mouse.move(point.x, point.y);
     await expect(ui.getByRole('tooltip', { name, exact: true })).toBeVisible();

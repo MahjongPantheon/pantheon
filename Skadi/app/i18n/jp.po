@@ -3795,3 +3795,11 @@ msgstr "待ち牌を強調"
 #: app/i18n.ts
 msgid "Highlight tsumogiri"
 msgstr "ツモ切りを強調"
+
+#: app/i18n.ts
+msgid "Mail"
+msgstr "メール"
+
+#: app/i18n.ts
+msgid "Server announcements, maintenance notices and rewards."
+msgstr "サーバーのお知らせ、メンテナンス情報、報酬が届きます。"

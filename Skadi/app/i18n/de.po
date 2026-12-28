@@ -3892,3 +3892,11 @@ msgstr "Wartesteine hervorheben"
 #: app/i18n.ts
 msgid "Highlight tsumogiri"
 msgstr "Tsumogiri hervorheben"
+
+#: app/i18n.ts
+msgid "Mail"
+msgstr "Post"
+
+#: app/i18n.ts
+msgid "Server announcements, maintenance notices and rewards."
+msgstr "Ankündigungen des Servers, Wartungshinweise und Belohnungen."

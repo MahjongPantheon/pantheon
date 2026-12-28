@@ -3827,3 +3827,11 @@ msgstr "Highlight waits"
 #: app/i18n.ts
 msgid "Highlight tsumogiri"
 msgstr "Highlight tsumogiri"
+
+#: app/i18n.ts
+msgid "Mail"
+msgstr "Mail"
+
+#: app/i18n.ts
+msgid "Server announcements, maintenance notices and rewards."
+msgstr "Server announcements, maintenance notices and rewards."

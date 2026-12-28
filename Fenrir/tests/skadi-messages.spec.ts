@@ -122,7 +122,7 @@ test('SKADI-110: Skadi player reads a system message and claims its complete gif
   await authUi(page).getByLabel('Password', { exact: true }).fill(player.password);
   await clickInterface(page, 'login-submit');
   await interfaceScreen(page, 'home');
-  await expect(canvasUi(page).getByRole('button', { name: 'Messages', exact: true })).toBeVisible();
+  await expect(canvasUi(page).getByRole('button', { name: 'Mail', exact: true })).toBeVisible();
   await expect
     .poll(
       async () =>
@@ -134,6 +134,13 @@ test('SKADI-110: Skadi player reads a system message and claims its complete gif
   await page.screenshot({ path: info.outputPath('messages-badge.png') });
   await clickInterface(page, 'messages-open');
   await interfaceScreen(page, 'messages');
+  await expect(canvasUi(page).getByRole('heading', { name: 'Mail', exact: true })).toBeVisible();
+  const purpose = canvasUi(page).getByText(
+    'Server announcements, maintenance notices and rewards.',
+    { exact: true }
+  );
+  await expect(purpose).toBeVisible();
+  await expect(purpose).toBeInViewport();
   const inbox = await interfaceControls(page);
   const placeholder = inbox.find((control) => control.name === 'message-placeholder')!;
   expect(placeholder.asset).toBe('messages.svg');
@@ -178,6 +185,7 @@ test('SKADI-110: Skadi player reads a system message and claims its complete gif
   expect((await rpc(player, 'GetOnlineAccount')).coins).toBe(3000);
   await page.screenshot({ path: info.outputPath('messages-desktop.png') });
   await page.setViewportSize({ width: 896, height: 414 });
+  await expect(purpose).toBeInViewport();
   await expect(
     canvasUi(page).getByRole('button', { name: 'Claim all gifts', exact: true })
   ).toBeVisible();

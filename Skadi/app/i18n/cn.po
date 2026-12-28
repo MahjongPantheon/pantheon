@@ -3720,3 +3720,11 @@ msgstr "高亮听牌"
 #: app/i18n.ts
 msgid "Highlight tsumogiri"
 msgstr "高亮摸切"
+
+#: app/i18n.ts
+msgid "Mail"
+msgstr "邮件"
+
+#: app/i18n.ts
+msgid "Server announcements, maintenance notices and rewards."
+msgstr "服务器公告、维护通知及奖励。"
