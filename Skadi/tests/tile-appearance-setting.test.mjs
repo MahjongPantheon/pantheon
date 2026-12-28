@@ -18,11 +18,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-test('model and discard preferences default safely, persist and retain session values without storage', async () => {
+test('model, discard and tile-label preferences default safely, persist and retain session values without storage', async () => {
   const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
   const values = new Map([
     ['skadi.tileModel', 'invalid'],
     ['skadi.sloppyDiscard', 'invalid'],
+    ['skadi.tileLabels', 'invalid'],
   ]);
   Object.defineProperty(globalThis, 'localStorage', {
     configurable: true,
@@ -32,17 +33,22 @@ test('model and discard preferences default safely, persist and retain session v
     const prefs = await import('../app/gui/settings/tileAppearance.ts');
     assert.equal(prefs.tileModel(), 'rounded');
     assert.equal(prefs.sloppyDiscard(), true);
+    assert.equal(prefs.tileLabels(), false);
     let changes = 0;
     const stop = prefs.onTileAppearance(() => changes++);
     prefs.setTileModel('sharp');
     prefs.setSloppyDiscard(false);
+    prefs.setTileLabels(true);
     assert.equal(values.get('skadi.tileModel'), 'sharp');
     assert.equal(values.get('skadi.sloppyDiscard'), 'false');
+    assert.equal(values.get('skadi.tileLabels'), 'true');
     assert.equal(prefs.tileModel(), 'sharp');
     assert.equal(prefs.sloppyDiscard(), false);
-    assert.equal(changes, 2);
+    assert.equal(prefs.tileLabels(), true);
+    assert.equal(changes, 3);
     prefs.setTileModel('invalid');
-    assert.equal(changes, 2);
+    prefs.setTileLabels('invalid');
+    assert.equal(changes, 3);
     stop();
     Object.defineProperty(globalThis, 'localStorage', {
       configurable: true,
@@ -52,9 +58,11 @@ test('model and discard preferences default safely, persist and retain session v
     });
     prefs.setTileModel('rounded');
     prefs.setSloppyDiscard(true);
+    prefs.setTileLabels(false);
     assert.equal(prefs.tileModel(), 'rounded');
     assert.equal(prefs.sloppyDiscard(), true);
-    assert.equal(changes, 2);
+    assert.equal(prefs.tileLabels(), false);
+    assert.equal(changes, 3);
   } finally {
     if (descriptor) Object.defineProperty(globalThis, 'localStorage', descriptor);
     else delete globalThis.localStorage;

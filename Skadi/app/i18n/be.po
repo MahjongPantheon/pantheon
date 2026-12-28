@@ -3859,3 +3859,7 @@ msgstr "Аб’явы сервера, паведамленні пра тэхні
 #: app/i18n.ts
 msgid "Log out"
 msgstr "Выйсці з акаўнта"
+
+#: app/i18n.ts
+msgid "Numbers and letters"
+msgstr "Лічбы і літары"

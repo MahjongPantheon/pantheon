@@ -990,6 +990,8 @@ impl Client {
       .any(|c| c["name"] == "hud-connection")
       .into();
     scene["tileArtwork"] = self.ui.a.value_style.clone().into();
+    scene["tileLabels"] = self.ui.a.tile_labels.into();
+    scene["tileAtlasKey"] = self.ui.a.value_key.clone().into();
     scene["tileModel"] = self.renderer.world.tile_style.clone().into();
     scene["sloppyDiscard"] = crate::tile::sloppy(&self.state).into();
     scene["tileAtlas"] = self

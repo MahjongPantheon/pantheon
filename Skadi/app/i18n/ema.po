@@ -3839,3 +3839,7 @@ msgstr "Server announcements, maintenance notices and rewards."
 #: app/i18n.ts
 msgid "Log out"
 msgstr "Log out"
+
+#: app/i18n.ts
+msgid "Numbers and letters"
+msgstr "Numbers and letters"

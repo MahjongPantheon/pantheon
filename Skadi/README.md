@@ -309,6 +309,10 @@ Watching and replay Settings omit Skip & tsumogiri. The panel starts with its
 first option group and keeps the appearance preview visible in every mode.
 Gold-filled toggles with a thicker border are enabled; purple toggles are off.
 Menu and AI-game settings share this convention and the same saved preferences.
+**Numbers and letters** optionally annotates all tile styles with 1–9, E/S/W/N
+for winds and Wh/G/R for dragons. It starts off and persists locally. The
+shared atlas prepares the labels above scaled artwork once per style/option,
+including red fives; table tiles, miniatures and the mesh preview use that atlas.
 Zen mode follows the saved music toggle and volume. Its music controls stay
 available; muted or zero-volume Zen startup skips music downloads until enabled.
 Lobby, game and riichi music retain their usual presentation and visibility rules.

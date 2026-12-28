@@ -113,10 +113,11 @@ impl Drop for Target {
 }
 pub fn prepare(g: &Gl, world: &World, a: &mut Assets, state: &V) -> Result<(), JsValue> {
   let style = tile::model(state);
-  let key = format!("{}:{style}:{}", a.value_style, tile::sloppy(state));
+  let key = format!("{}:{style}:{}", a.value_key, tile::sloppy(state));
   if a.tile_preview_key == key
     || world.tile_style != style
     || a.value_style != tile::artwork(state)
+    || a.tile_labels != (state["tileLabels"] == true)
     || a.prepared_values().is_none()
   {
     return Ok(());

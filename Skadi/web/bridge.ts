@@ -40,6 +40,8 @@ import {
   setTileModel,
   sloppyDiscard,
   setSloppyDiscard,
+  tileLabels,
+  setTileLabels,
   onTileAppearance,
 } from '../app/gui/settings/tileAppearance';
 import { selectedBackgrounds, onShopSelection } from '../app/gui/settings/shopSelection';
@@ -374,6 +376,7 @@ export class Bridge {
         tileArtwork: tileArtwork(),
         tileModel: tileModel(),
         sloppyDiscard: sloppyDiscard(),
+        tileLabels: tileLabels(),
         back: cosmetics().tileBack,
         backgrounds: selectedBackgrounds(),
         input: inputSettings(),
@@ -444,6 +447,7 @@ export class Bridge {
       tileArtwork: tileArtwork(),
       tileModel: tileModel(),
       sloppyDiscard: sloppyDiscard(),
+      tileLabels: tileLabels(),
       back: cosmetics().tileBack,
       backgrounds: selectedBackgrounds(),
       externalLoading: this.loadingReplay,
@@ -481,6 +485,7 @@ export class Bridge {
           tileArtwork: tileArtwork(),
           tileModel: tileModel(),
           sloppyDiscard: sloppyDiscard(),
+          tileLabels: tileLabels(),
           back: cosmetics().tileBack,
           loadingStatus: /^\/replay(\/|$)/.test(location.pathname)
             ? i18n._t('Loading replay…')
@@ -774,6 +779,10 @@ export class Bridge {
     }
     if (cmd === 'sloppyDiscard' && ['on', 'off'].includes(arg)) {
       setSloppyDiscard(arg === 'on');
+      return;
+    }
+    if (cmd === 'tileLabels') {
+      setTileLabels(!tileLabels());
       return;
     }
     if (cmd === 'input' && (arg === 'rightClick' || arg === 'doubleClick')) {

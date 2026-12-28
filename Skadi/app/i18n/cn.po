@@ -3732,3 +3732,7 @@ msgstr "服务器公告、维护通知及奖励。"
 #: app/i18n.ts
 msgid "Log out"
 msgstr "退出登录"
+
+#: app/i18n.ts
+msgid "Numbers and letters"
+msgstr "数字与字母"

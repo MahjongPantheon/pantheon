@@ -3811,3 +3811,7 @@ msgstr "서버 공지, 점검 안내 및 보상입니다."
 #: app/i18n.ts
 msgid "Log out"
 msgstr "로그아웃"
+
+#: app/i18n.ts
+msgid "Numbers and letters"
+msgstr "숫자와 문자"

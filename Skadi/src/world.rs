@@ -340,7 +340,7 @@ impl World {
           })))
   }
   pub fn draw_tile_preview(&self, g: &Gl, a: &mut Assets, s: &V, back: &WebGlTexture) {
-    if a.atlas_key != a.value_style {
+    if a.atlas_key != a.value_key {
       if let Some(image) = a.prepared_values() {
         Self::canvas(g, &self.atlas, image);
         g.generate_mipmap(Gl::TEXTURE_2D);
@@ -349,7 +349,7 @@ impl World {
           Gl::TEXTURE_MIN_FILTER,
           Gl::LINEAR_MIPMAP_LINEAR as i32,
         );
-        a.atlas_key.clone_from(&a.value_style);
+        a.atlas_key.clone_from(&a.value_key);
       }
     }
     let mut instance =
@@ -575,7 +575,7 @@ impl World {
     drag: Option<(i32, f32, f32)>,
     revealing: bool,
   ) {
-    if a.atlas_key != a.value_style {
+    if a.atlas_key != a.value_key {
       if let Some(image) = a.prepared_values() {
         Self::canvas(g, &self.atlas, image);
         g.generate_mipmap(Gl::TEXTURE_2D);
@@ -587,7 +587,7 @@ impl World {
         for axis in [Gl::TEXTURE_WRAP_S, Gl::TEXTURE_WRAP_T] {
           g.tex_parameteri(Gl::TEXTURE_2D, axis, Gl::CLAMP_TO_EDGE as i32);
         }
-        a.atlas_key.clone_from(&a.value_style);
+        a.atlas_key.clone_from(&a.value_key);
       }
     }
     if self.back_key != s["back"].s() {

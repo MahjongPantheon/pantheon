@@ -3904,3 +3904,7 @@ msgstr "Ankündigungen des Servers, Wartungshinweise und Belohnungen."
 #: app/i18n.ts
 msgid "Log out"
 msgstr "Abmelden"
+
+#: app/i18n.ts
+msgid "Numbers and letters"
+msgstr "Zahlen und Buchstaben"

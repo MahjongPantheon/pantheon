@@ -107,6 +107,12 @@ is 8.33 ms, at 60 Hz 16.67 ms; a task below the 50 ms long-task threshold can st
   bottom/right inset across density and resize. Replay download/table preparation share
   one loading presentation and progress identity.
 
+- Optional tile numbers/letters compose into the native shared face atlas once per
+  artwork/labels key, after red-five preparation. Preserve transparent padding and
+  use the same prepared cells for GPU tiles, Canvas miniatures and the mesh preview.
+  Toggling or switching styles invalidates this key; playback reuses it without
+  repainting labels or uploading an unchanged atlas.
+
 ## Zen and PWA invariants
 
 Read the persisted Zen flag in the HTML head before requesting optional resources. Switching

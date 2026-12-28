@@ -3807,3 +3807,7 @@ msgstr "サーバーのお知らせ、メンテナンス情報、報酬が届き
 #: app/i18n.ts
 msgid "Log out"
 msgstr "ログアウト"
+
+#: app/i18n.ts
+msgid "Numbers and letters"
+msgstr "数字と文字"

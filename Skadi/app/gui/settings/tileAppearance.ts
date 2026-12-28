@@ -22,6 +22,7 @@ export const isTileModel = (value: unknown): value is TileModel =>
 const listeners = new Set<() => void>();
 let modelFallback: TileModel = 'rounded';
 let sloppyFallback = true;
+let labelsFallback = false;
 function read(key: string) {
   try {
     return localStorage.getItem(`skadi.${key}`);
@@ -56,6 +57,16 @@ export function setSloppyDiscard(value: boolean) {
   if (typeof value !== 'boolean') return;
   sloppyFallback = value;
   save('sloppyDiscard', String(value));
+}
+export function tileLabels(): boolean {
+  const stored = read('tileLabels');
+  if (stored === 'true' || stored === 'false') labelsFallback = stored === 'true';
+  return labelsFallback;
+}
+export function setTileLabels(value: boolean) {
+  if (typeof value !== 'boolean') return;
+  labelsFallback = value;
+  save('tileLabels', String(value));
 }
 export function onTileAppearance(listener: () => void) {
   listeners.add(listener);

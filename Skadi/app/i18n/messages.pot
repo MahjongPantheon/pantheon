@@ -2881,3 +2881,7 @@ msgstr ""
 #: app/i18n.ts
 msgid "Log out"
 msgstr ""
+
+#: app/i18n.ts
+msgid "Numbers and letters"
+msgstr ""

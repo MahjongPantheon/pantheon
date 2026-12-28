@@ -3873,3 +3873,7 @@ msgstr "Объявления сервера, уведомления о техн�
 #: app/i18n.ts
 msgid "Log out"
 msgstr "Выйти из аккаунта"
+
+#: app/i18n.ts
+msgid "Numbers and letters"
+msgstr "Цифры и буквы"
