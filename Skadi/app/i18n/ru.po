@@ -3829,3 +3829,11 @@ msgstr "Отложенное открытие кандоры"
 #: app/i18n.ts
 msgid "Keep automatic winning between rounds"
 msgstr "Сохранять автовыигрыш между раздачами"
+
+#: app/i18n.ts
+msgid "Previous action by viewed player"
+msgstr "Предыдущее действие выбранного игрока"
+
+#: app/i18n.ts
+msgid "Next action by viewed player"
+msgstr "Следующее действие выбранного игрока"

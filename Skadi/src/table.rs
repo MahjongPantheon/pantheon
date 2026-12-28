@@ -1010,6 +1010,11 @@ impl Ui {
     if !watch {
       for (i, (id, title, source)) in [
         ("prevRound", "Previous round", "previous-round"),
+        (
+          "prevOwn",
+          "Previous action by viewed player",
+          "previous-player",
+        ),
         ("prev", "Previous turn", "previous"),
         (
           "play",
@@ -1017,6 +1022,7 @@ impl Ui {
           if r["playing"].yes() { "pause" } else { "play" },
         ),
         ("next", "Next turn", "next"),
+        ("nextOwn", "Next action by viewed player", "next-player"),
         ("nextRound", "Next round", "next-round"),
       ]
       .iter()
@@ -1025,6 +1031,8 @@ impl Ui {
         let enabled = !r["roundsOpen"].yes()
           && match *id {
             "prevRound" => r["round"].n() > 0,
+            "prevOwn" => r["canPrevOwn"].yes(),
+            "nextOwn" => r["canNextOwn"].yes(),
             "prev" => {
               !table || r["round"].n() > 0 || r["cursor"].n() > i32::from(r["firstDraw"].yes())
             }

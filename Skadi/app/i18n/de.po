@@ -3860,3 +3860,11 @@ msgstr "Verzögerte Kan-Dora-Aufdeckung"
 #: app/i18n.ts
 msgid "Keep automatic winning between rounds"
 msgstr "Automatisches Gewinnen zwischen Runden beibehalten"
+
+#: app/i18n.ts
+msgid "Previous action by viewed player"
+msgstr "Vorherige Aktion des angezeigten Spielers"
+
+#: app/i18n.ts
+msgid "Next action by viewed player"
+msgstr "Nächste Aktion des angezeigten Spielers"

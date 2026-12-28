@@ -3795,3 +3795,11 @@ msgstr "Delayed kan-dora reveal"
 #: app/i18n.ts
 msgid "Keep automatic winning between rounds"
 msgstr "Keep automatic winning between rounds"
+
+#: app/i18n.ts
+msgid "Previous action by viewed player"
+msgstr "Previous action by viewed player"
+
+#: app/i18n.ts
+msgid "Next action by viewed player"
+msgstr "Next action by viewed player"

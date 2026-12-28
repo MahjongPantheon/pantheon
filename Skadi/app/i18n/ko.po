@@ -3767,3 +3767,11 @@ msgstr "깡도라 지연 공개"
 #: app/i18n.ts
 msgid "Keep automatic winning between rounds"
 msgstr "국 사이 자동 화료 유지"
+
+#: app/i18n.ts
+msgid "Previous action by viewed player"
+msgstr "현재 관전 중인 플레이어의 이전 행동"
+
+#: app/i18n.ts
+msgid "Next action by viewed player"
+msgstr "현재 관전 중인 플레이어의 다음 행동"

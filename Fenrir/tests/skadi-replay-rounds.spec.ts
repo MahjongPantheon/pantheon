@@ -97,6 +97,67 @@ const position = (page: Page) =>
     return { round, cursor, playing, roundsOpen, phase, seat, showAll, wallOpen };
   });
 
+test('player-action buttons, keyboard shortcuts and wheel stepping respect replay boundaries', async ({
+  page,
+}) => {
+  test.setTimeout(90000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openReplay(page);
+  const ui = canvasUi(page);
+  const previous = ui.getByRole('button', {
+    name: 'Previous action by viewed player',
+    exact: true,
+  });
+  const next = ui.getByRole('button', { name: 'Next action by viewed player', exact: true });
+  await expect(previous).toBeDisabled();
+  const targets = await page.evaluate(() => {
+    const bridge = (
+      window as unknown as { __skadiReplay: { state(): { game: ReplayGame; seat: number } } }
+    ).__skadiReplay;
+    const { game, seat } = bridge.state();
+    return game.rounds
+      .flatMap((round, index) =>
+        round.events.flatMap((event, at) => {
+          const own =
+            event.type === 'end'
+              ? event.declaration !== 'draw' && event.seats.includes(seat)
+              : event.type !== 'draw' && event.seat === seat;
+          if (!own) return [];
+          let cursor = at + 1;
+          while (round.events[cursor]?.type === 'draw') cursor++;
+          return [{ round: index, cursor }];
+        })
+      )
+      .slice(0, 2);
+  });
+  expect(targets).toHaveLength(2);
+  await next.click();
+  await expect.poll(() => position(page)).toMatchObject({ ...targets[0], playing: false });
+  await page.keyboard.press('Shift+ArrowRight');
+  await expect.poll(() => position(page)).toMatchObject(targets[1]);
+  await page.keyboard.press('Shift+ArrowLeft');
+  await expect.poll(() => position(page)).toMatchObject(targets[0]);
+  await page.keyboard.press('PageDown');
+  await expect.poll(() => position(page)).toMatchObject({ round: 1, cursor: 1 });
+  await page.keyboard.press('PageUp');
+  await expect.poll(() => position(page)).toMatchObject({ round: 0, cursor: 1 });
+  const canvas = (await page.locator('.applicationCanvas').boundingBox())!;
+  await page.mouse.move(canvas.x + canvas.width / 2, canvas.y + canvas.height / 3);
+  await page.mouse.wheel(0, 120);
+  await expect.poll(() => position(page)).toMatchObject({ round: 0, cursor: 3, playing: false });
+  await page.mouse.wheel(0, -120);
+  await expect.poll(() => position(page)).toMatchObject({ round: 0, cursor: 1 });
+  await ui.getByRole('button', { name: 'Played rounds', exact: true }).click();
+  await page.mouse.move(canvas.x + canvas.width / 2, canvas.y + canvas.height / 2);
+  await page.mouse.wheel(0, 120);
+  await expect.poll(() => position(page)).toMatchObject({ round: 0, cursor: 1, roundsOpen: true });
+  await ui.getByRole('button', { name: 'Close round list', exact: true }).click();
+  await ui.getByRole('button', { name: 'Show wall', exact: true }).click();
+  await page.mouse.move(canvas.x + canvas.width / 3, canvas.y + canvas.height * 0.05);
+  await page.mouse.wheel(0, 120);
+  await expect.poll(() => position(page)).toMatchObject({ round: 0, cursor: 1, wallOpen: true });
+});
+
 test('replay draws automatically and explicit steps restore silently using the same tiles', async ({
   page,
 }) => {
@@ -281,7 +342,15 @@ test('SKADI-079: round list remains available over round and session results', a
   const returnButton = await ui
     .getByRole('button', { name: 'Return to lobby', exact: true })
     .boundingBox();
-  for (const name of ['Previous round', 'Previous turn', 'Play', 'Next turn', 'Next round']) {
+  for (const name of [
+    'Previous round',
+    'Previous action by viewed player',
+    'Previous turn',
+    'Play',
+    'Next turn',
+    'Next action by viewed player',
+    'Next round',
+  ]) {
     const transport = await ui.getByRole('button', { name, exact: true }).boundingBox();
     expect(transport.y).toBeGreaterThanOrEqual(returnButton.y + returnButton.height);
     expect(transport.y + transport.height).toBeLessThanOrEqual(page.viewportSize()!.height);

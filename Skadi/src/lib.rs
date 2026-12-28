@@ -119,6 +119,7 @@ pub struct Client {
   scroll_grab: Option<f64>,
   content_drag: Option<kit::scroll::Drag>,
   auto: Option<(String, f64)>,
+  replay_wheel: Option<(bool, f64)>,
   sent: bool,
   deadline: f64,
   motion: Option<Motion>,
@@ -208,6 +209,7 @@ impl Client {
       scroll_grab: None,
       content_drag: None,
       auto: None,
+      replay_wheel: None,
       sent: false,
       deadline: 0.,
       motion: None,
@@ -2312,10 +2314,17 @@ impl Client {
       }
       return true;
     }
-    if self.ui.v.modal.is_empty() && !self.state["replay"].is_null() {
+    if self.ui.v.modal.is_empty()
+      && !self.state["replay"].is_null()
+      && !self.state["replay"]["roundsOpen"].yes()
+    {
       let action = match key {
+        "ArrowLeft" if shift => "prevOwn",
+        "ArrowRight" if shift => "nextOwn",
         "ArrowLeft" => "prev",
         "ArrowRight" => "next",
+        "PageUp" => "prevRound",
+        "PageDown" => "nextRound",
         " " => "play",
         _ => "",
       };
@@ -2470,6 +2479,26 @@ impl Client {
     {
       self.ui.replay_wall.scroll(delta);
       self.dirty = true;
+      return;
+    }
+    if self.ui.v.modal.is_empty()
+      && self.state["replay"].is_object()
+      && !self.preparing
+      && !self.manual_loading
+      && !self.state["replay"]["watching"].yes()
+      && !self.state["replay"]["roundsOpen"].yes()
+      && delta.is_finite()
+      && delta != 0.
+    {
+      let forward = delta > 0.;
+      if self
+        .replay_wheel
+        .is_some_and(|(direction, at)| direction == forward && self.ui.v.now - at < 120.)
+      {
+        return;
+      }
+      self.replay_wheel = Some((forward, self.ui.v.now));
+      self.activate(if forward { "wheelNext" } else { "wheelPrev" });
       return;
     }
     if self.state["screen"] == "characters"

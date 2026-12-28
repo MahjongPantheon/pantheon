@@ -254,6 +254,14 @@ the hint remains briefly after release. Short taps keep their usual action.
 This also explains the collapsed automation buttons and disabled replay controls.
 Hints stay inside the fitted viewport and repaint only when their visibility changes.
 
+Replay transport has previous/next round, previous/next viewed-player action,
+previous/next turn and play/pause controls. Player-action jumps include discards,
+chi, pon, every kan type and wins, crossing round boundaries when needed. Shift
+with Left/Right selects those actions; Page Up/Down selects rounds. Left/Right
+still steps turns and Space toggles playback. The wheel steps turns and pauses
+playback; repeated events in one wheel burst are bounded. The round list and
+settings keep their normal scrolling, and the wheel over the wall scrolls it.
+
 Before each final scheduled hand, the table shows untranslated オーラス for one
 second, including 200 ms fades at either end. Its prepared GPU artwork uses
 outlined Source Han Sans JP Bold glyphs (SIL OFL, `assets/table-font/OFL.txt`),

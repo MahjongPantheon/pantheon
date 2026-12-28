@@ -3763,3 +3763,11 @@ msgstr "槓ドラの後めくり"
 #: app/i18n.ts
 msgid "Keep automatic winning between rounds"
 msgstr "局が変わっても自動和了を維持する"
+
+#: app/i18n.ts
+msgid "Previous action by viewed player"
+msgstr "表示中のプレイヤーの前の行動"
+
+#: app/i18n.ts
+msgid "Next action by viewed player"
+msgstr "表示中のプレイヤーの次の行動"

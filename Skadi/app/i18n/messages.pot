@@ -2837,3 +2837,11 @@ msgstr ""
 #: app/i18n.ts
 msgid "Keep automatic winning between rounds"
 msgstr ""
+
+#: app/i18n.ts
+msgid "Previous action by viewed player"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Next action by viewed player"
+msgstr ""

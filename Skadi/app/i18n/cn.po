@@ -3688,3 +3688,11 @@ msgstr "延迟翻开杠宝牌"
 #: app/i18n.ts
 msgid "Keep automatic winning between rounds"
 msgstr "跨局保留自动和牌"
+
+#: app/i18n.ts
+msgid "Previous action by viewed player"
+msgstr "所选玩家的上一步操作"
+
+#: app/i18n.ts
+msgid "Next action by viewed player"
+msgstr "所选玩家的下一步操作"

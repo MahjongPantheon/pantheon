@@ -22,15 +22,21 @@ use serde_json::{json, Value as V};
 
 pub fn transport_rect(phase: &str, index: usize) -> [f64; 4] {
   let y = match phase {
-    "table" => 582.,
-    "roundResults" => 694.,
+    "table" => 570.,
+    "roundResults" => 680.,
     "sessionResults" => 704.,
     _ => 650.,
   };
-  [606. + index as f64 * 68., y, 60., 60.]
+  let size = if phase == "sessionResults" { 60. } else { 72. };
+  [
+    772. - (7. * size + 48.) / 2. + index as f64 * (size + 8.),
+    y,
+    size,
+    size,
+  ]
 }
 pub fn over_transport(phase: &str, x: f64, y: f64) -> bool {
-  (0..5).any(|index| {
+  (0..7).any(|index| {
     let [left, top, width, height] = transport_rect(phase, index);
     x >= left && x <= left + width && y >= top && y <= top + height
   })
@@ -290,6 +296,61 @@ impl Replay {
     self.rebuild(self.events().len());
     true
   }
+  fn player_action(&self, forward: bool) -> Option<(usize, usize)> {
+    if self.watch.is_object() {
+      return None;
+    }
+    let rounds = self.game["rounds"].list();
+    let count = if forward {
+      rounds.len() - self.round
+    } else {
+      self.round + 1
+    };
+    for offset in 0..count {
+      let round = if forward {
+        self.round + offset
+      } else {
+        self.round - offset
+      };
+      let events = rounds[round]["events"].list();
+      for step in 0..events.len() {
+        let index = if forward {
+          step
+        } else {
+          events.len() - 1 - step
+        };
+        let event = &events[index];
+        let own = match event["type"].s() {
+          "discard" | "meld" => event["seat"] == self.seat,
+          "end" if matches!(event["declaration"].s(), "ron" | "tsumo") => {
+            event["seats"].list().iter().any(|seat| *seat == self.seat)
+          }
+          _ => false,
+        };
+        if !own {
+          continue;
+        }
+        let mut cursor = index + 1;
+        // Draws are presented automatically after a decision. Include them so
+        // Previous does not repeatedly return to the same decision's draw.
+        while cursor < events.len() && events[cursor]["type"] == "draw" {
+          cursor += 1;
+        }
+        if round == self.round {
+          if forward && (self.phase != Phase::Table || cursor <= self.cursor) {
+            continue;
+          }
+          if !forward
+            && (cursor > self.cursor || (cursor == self.cursor && self.phase == Phase::Table))
+          {
+            continue;
+          }
+        }
+        return Some((round, cursor));
+      }
+    }
+    None
+  }
   pub fn tick(&mut self, now: f64) -> bool {
     if self.watch.is_object() || self.rounds || (!self.playing && !self.drawing()) {
       return false;
@@ -307,6 +368,13 @@ impl Replay {
     self.command("advance", "")
   }
   pub fn command(&mut self, cmd: &str, arg: &str) -> bool {
+    if matches!(cmd, "wheelPrev" | "wheelNext") {
+      if self.watch.is_object() || self.rounds {
+        return false;
+      }
+      let was_playing = std::mem::take(&mut self.playing);
+      return self.command(if cmd == "wheelNext" { "next" } else { "prev" }, "") || was_playing;
+    }
     let n = arg.parse().unwrap_or(usize::MAX);
     let mut seek = true;
     match cmd {
@@ -325,6 +393,14 @@ impl Replay {
       "play" if self.phase != Phase::Final && !self.rounds => {
         self.playing = !self.playing;
         seek = false;
+      }
+      "prevOwn" | "nextOwn" if !self.rounds => {
+        let Some((round, cursor)) = self.player_action(cmd == "nextOwn") else {
+          return false;
+        };
+        self.seek(round);
+        self.rebuild(cursor);
+        self.playing = false;
       }
       "seek" if n < self.game["rounds"].list().len() => {
         self.playing = false;
@@ -457,6 +533,8 @@ impl Replay {
       "playing":self.playing,"wallOpen":self.wall,"roundsOpen":self.rounds,"page":self.page,"epoch":self.epoch,"frame":f,
       "rounds":game["rounds"].list().iter().map(|round|json!({"index":round["index"],"honba":round["honba"],"result":{"status":round["result"]["status"]}})).collect::<Vec<_>>(),"firstDraw":self.events().first().is_some_and(|e|e["type"]=="draw"),"phase":match self.phase {Phase::Table=>"table",Phase::Results=>"roundResults",Phase::Final=>"sessionResults"}});
     s["replay"]["waitingForNextRound"] = (watch && self.watch["waitingForNextRound"].yes()).into();
+    s["replay"]["canPrevOwn"] = self.player_action(false).is_some().into();
+    s["replay"]["canNextOwn"] = self.player_action(true).is_some().into();
     if rules["waitPopups"] != false {
       s["replay"]["waits"] = json!(crate::waits::frame(f));
     }
@@ -602,6 +680,83 @@ mod tests {
     assert_eq!(r.cursor, r.events().len());
     assert!(r.phase == Phase::Table);
     assert!(!r.playing);
+  }
+  #[test]
+  fn player_steps_cross_rounds_and_replacement_draws_without_repeating_the_same_action() {
+    let mut p = packet();
+    let round = p["playback"]["rounds"][0].clone();
+    p["playback"]["rounds"].as_array_mut().unwrap().push(round);
+    let mut r = Replay::new(p);
+    r.tick(0.);
+    assert!(!r.snapshot()["replay"]["canPrevOwn"].yes());
+    assert!(r.command("nextOwn", ""));
+    assert_eq!((r.round, r.cursor), (0, 2));
+    assert!(r.command("nextOwn", ""));
+    assert_eq!((r.round, r.cursor), (1, 2));
+    assert!(r.command("prevOwn", ""));
+    assert_eq!((r.round, r.cursor), (0, 2));
+    assert!(!r.command("prevOwn", ""));
+    r.command("seat", "1");
+    for cursor in [3, 5, 6] {
+      assert!(r.command("nextOwn", ""));
+      assert_eq!((r.round, r.cursor), (0, cursor));
+    }
+    assert!(r.command("prevOwn", ""));
+    assert_eq!(r.cursor, 5);
+    assert!(r.command("prevOwn", ""));
+    assert_eq!(r.cursor, 3);
+    assert!(!r.playing);
+    r.command("rounds", "");
+    assert!(!r.command("nextOwn", ""));
+    r.watch(json!({"frame":r.frame,"round":0}));
+    assert!(!r.command("prevOwn", ""));
+    assert!(r.player_action(true).is_none());
+  }
+  #[test]
+  fn player_steps_find_every_ron_winner_and_reopen_the_last_action_from_results() {
+    let mut p = packet();
+    p["playback"]["rounds"][0]["events"][5] =
+      json!({"type":"end","seats":[0,2],"declaration":"ron"});
+    let mut r = Replay::new(p);
+    r.command("seat", "2");
+    assert!(r.command("nextOwn", ""));
+    assert_eq!(r.cursor, 6);
+    assert_eq!(r.frame["acting"]["action"], "ron");
+    assert!(!r.command("nextOwn", ""));
+    assert!(!r.command("prevOwn", ""));
+    r.command("next", "");
+    assert!(r.phase == Phase::Results);
+    assert!(r.command("prevOwn", ""));
+    assert!(r.phase == Phase::Table);
+    assert_eq!(r.cursor, 6);
+  }
+  #[test]
+  fn transport_targets_fit_and_do_not_overlap_at_any_phase() {
+    for phase in ["table", "roundResults", "sessionResults"] {
+      let mut right = 0.;
+      for index in 0..7 {
+        let [x, y, w, h] = transport_rect(phase, index);
+        assert!(x > right && x + w <= 1280. && y + h <= 768.);
+        assert!(over_transport(phase, x + w / 2., y + h / 2.));
+        assert!(w >= 60. && h >= 60.);
+        right = x + w;
+      }
+    }
+  }
+  #[test]
+  fn wheel_steps_pause_even_when_the_first_turn_cannot_move_backward() {
+    let mut r = Replay::new(packet());
+    r.tick(0.);
+    r.command("play", "");
+    assert!(r.playing);
+    assert!(r.command("wheelPrev", ""));
+    assert!(!r.playing);
+    assert_eq!(r.cursor, 1);
+    assert!(r.command("wheelNext", ""));
+    assert_eq!(r.cursor, 2);
+    r.command("rounds", "");
+    assert!(!r.command("wheelNext", ""));
+    assert_eq!(r.cursor, 2);
   }
   #[test]
   fn replacement_draws_leave_gaps() {
