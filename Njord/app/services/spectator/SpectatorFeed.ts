@@ -59,11 +59,19 @@ export class SpectatorFeed {
     lobbyId: number,
     players: SpectatorPlayer[],
     delaySeconds = defaultSpectatorDelaySeconds,
-    private readonly loadDelay?: () => Promise<number>
+    private readonly loadDelay?: () => Promise<number>,
+    friendly = false
   ) {
     if (!Number.isInteger(delaySeconds) || delaySeconds < 0 || delaySeconds > 900)
       throw new Error('Invalid spectator delay');
-    this.game = { matchId, lobbyId, players, delaySeconds, updatedAt: Date.now() };
+    this.game = {
+      matchId,
+      lobbyId,
+      players,
+      delaySeconds,
+      updatedAt: Date.now(),
+      ...(friendly ? { friendly: true } : {}),
+    };
   }
   async open() {
     await this.saveMetadata();
@@ -156,6 +164,7 @@ export class SpectatorReader {
       lobbyId: game.lobbyId,
       players: game.players,
       delaySeconds: game.delaySeconds,
+      ...(game.friendly === true ? { friendly: true } : {}),
       ...(game.readyAt === undefined ? {} : { readyAt: game.readyAt }),
       ...(Number.isSafeInteger(game.round) && game.round! >= 0
         ? { round: game.round, honba: game.honba }

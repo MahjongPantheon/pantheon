@@ -267,3 +267,25 @@ it('captures event settings at the first deal and keeps them for every subsequen
   vi.setSystemTime(108_000);
   expect(await reader.entries(id, joined.entry.at, joined.entry.sequence, 7)).toHaveLength(1);
 });
+
+it('keeps friendly and regular games visible together with an explicit public friendly marker', async () => {
+  const redis = new RedisClientMock();
+  const friendlyId = '00000000-0000-4000-8000-000000000002';
+  const feeds = [
+    new SpectatorFeed(redis, id, 0, players, 5),
+    new SpectatorFeed(redis, friendlyId, 0, players, 5, undefined, true),
+  ];
+  for (const feed of feeds) {
+    await feed.open();
+    await feed.append(table());
+  }
+  const lobby = await new SpectatorReader(redis).lobby(0);
+  expect(lobby.playingTables).toBe(2);
+  expect(lobby.games).toHaveLength(2);
+  expect(lobby.games.find((game) => game.matchId === friendlyId)).toMatchObject({
+    friendly: true,
+    round: 0,
+    honba: 0,
+  });
+  expect(lobby.games.find((game) => game.matchId === id)).not.toHaveProperty('friendly');
+});

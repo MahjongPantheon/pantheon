@@ -32,6 +32,7 @@ import {
 } from '../util/redisSchema';
 import { GameWorker } from '../worker/GameWorker';
 import { factory } from '../worker/GameManager/factory';
+import { SpectatorReader } from '../services/spectator/SpectatorFeed';
 import type { LiveMatch } from '../worker/LiveMatch/LiveMatch';
 import { createBotMatch } from '../mocked_worker/basic_bot';
 
@@ -279,7 +280,18 @@ describe('friendly rooms', () => {
         return match;
       }
     }
-    const workers = [new FriendlyWorker(redis, factory), new FriendlyWorker(redis, factory)];
+    const workers = [0, 1].map(
+      () =>
+        new FriendlyWorker(
+          redis,
+          factory,
+          undefined,
+          undefined,
+          undefined,
+          undefined,
+          async (ids) => ids.map((person) => ({ id: person, name: 'Player ' + person }))
+        )
+    );
     try {
       await Promise.all(workers.map((worker) => worker.startFriendlyRoom(id)));
       const state = (await rooms.get(id))!;
@@ -290,6 +302,11 @@ describe('friendly rooms', () => {
         lobbyId: 0,
       });
       expect(workers.flatMap((worker) => worker.matches)).toHaveLength(1);
+      const ongoing = await new SpectatorReader(redis).lobby(0);
+      expect(ongoing.playingTables).toBe(1);
+      expect(ongoing.games).toContainEqual(
+        expect.objectContaining({ matchId: state.matchId, friendly: true })
+      );
       for (const person of [1, 2, 3, 4])
         expect(await redis.get(friendlyPlayer(person), null)).toBeNull();
       await rooms.join(id, 1, 'reconnected-after-start', profile(1));

@@ -647,6 +647,7 @@ export function menuPreview(screen: PreviewScreen, portrait: string) {
       delaySeconds: 300,
       round: index,
       honba: index % 3,
+      ...(index === 2 ? { friendly: true } : {}),
       players: [101, 102, 103, 104].map((id, seat) => ({
         id,
         name: characterName(collection.characters[seat].id),

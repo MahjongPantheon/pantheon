@@ -906,3 +906,8 @@ The ongoing-games list publishes current round/honba as public metadata. It upda
 on progress changes and existing checkpoints, without reading concealed snapshots
 for a list request. Results and the delayed broadcast tail retain the played hand
 while engine counters advance; owners without progress metadata leave it unknown.
+
+Friendly games stay in the ongoing-games list and playing-table count. Their
+owner publishes an explicit `friendly` metadata flag; Skadi shows a translated
+Friendly match label alongside round progress. Regular games keep their existing
+labels, and older metadata without the flag remains compatible.

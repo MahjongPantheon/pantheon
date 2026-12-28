@@ -586,7 +586,8 @@ export class GameWorker implements IGameWorker {
           300,
           lobbyId !== 0 && this.events?.spectatorDelay
             ? () => this.events!.spectatorDelay!(lobbyId, players)
-            : undefined
+            : undefined,
+          info.friendly === true
         )
       );
     }

@@ -508,15 +508,17 @@ impl Ui {
             .join(" · ");
           self.text(&title, [32., y, 680., 32.], 20., TEXT);
           self.tag(&format!("watch-players-{}", g["matchId"].s()));
+          let mut details = vec![];
+          if g["friendly"].yes() {
+            details.push(self.tr("Friendly match"));
+          }
           if let Some(round) = g["round"].as_u64().filter(|n| *n < 16) {
             let wind = self.tr(["East", "South", "West", "North"][round as usize / 4]);
             let honba = self.format("%1 honba", &[&g["honba"].n().max(0).to_string()]);
-            self.left(
-              &format!("{wind} {} · {honba}", round % 4 + 1),
-              [32., y + 32., 680., 28.],
-              20.,
-              SUB,
-            );
+            details.push(format!("{wind} {} · {honba}", round % 4 + 1));
+          }
+          if !details.is_empty() {
+            self.left(&details.join(" · "), [32., y + 32., 680., 28.], 20., SUB);
             self.tag(&format!("watch-round-{}", g["matchId"].s()));
           }
           self.button(
