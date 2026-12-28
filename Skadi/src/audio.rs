@@ -136,6 +136,7 @@ impl Audio {
       return;
     }
     let zen = s["zen"].yes();
+    let prepare_music = !zen || self.level("music") > 0.;
     let mut load = |name: String| {
       let Some(ctx) = self.ctx.clone() else { return };
       let Some(url) = urls[format!("{name}.mp3")].as_str() else {
@@ -156,7 +157,7 @@ impl Audio {
       });
     };
     load("audio/click".into());
-    if !zen {
+    if prepare_music {
       load(if game { "audio/game" } else { "audio/lobby" }.into());
       if game {
         load("audio/riichi".into());
@@ -363,7 +364,6 @@ impl Audio {
     self.effects.retain(|(_, _, _, end)| *end > now);
     let game = &s["currentGame"];
     let allowed = !self.hidden
-      && !s["zen"].yes()
       && self.level("music") > 0.
       && ms >= self.quiet_until
       && game["greeting"].is_null()

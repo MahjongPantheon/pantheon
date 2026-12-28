@@ -111,8 +111,9 @@ is 8.33 ms, at 60 Hz 16.67 ms; a task below the 50 ms long-task threshold can st
 
 Read the persisted Zen flag in the HTML head before requesting optional resources. Switching
 requires confirmation and a page reload and is unavailable during games. Zen skips avatars,
-portraits, café/loading backgrounds, image pan/crossfade, music, custom stick models and
-character declaration effects. It retains the required logo/font, table resources and shared
+portraits, café/loading backgrounds, image pan/crossfade, custom stick models and
+character declaration effects. Music follows the saved toggle and volume in every mode;
+Zen defers music downloads while muted or at zero volume and prepares them when enabled. It retains the required logo/font, table resources and shared
 Male1 voice. Economy/collection UI and requests, coin refills, purchases and draws stay disabled.
 Saved table surfaces and tile backs still apply. The service worker must also skip optional
 artwork installation in Zen.

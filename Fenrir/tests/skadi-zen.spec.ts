@@ -162,7 +162,7 @@ test('ZEN-001: settings preserve saved artwork, cosmetics and audio while zen hi
   await expect(ui.getByRole('button', { name: 'My team', exact: true })).toBeVisible();
   expect(
     (await ui.all()).filter((control) => economyControls.includes(control.name) && control.visible)
-  ).toHaveLength(4);
+  ).toHaveLength(5);
   await ui.getByRole('button', { name: 'Settings', exact: true }).click();
   await ui.getByRole('button', { name: 'Zen mode', exact: true }).click();
   await expect(
@@ -180,8 +180,8 @@ test('ZEN-001: settings preserve saved artwork, cosmetics and audio while zen hi
   ]);
   await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
   await ui.getByRole('button', { name: 'Settings', exact: true }).click();
-  await expect(ui.getByRole('button', { name: 'Music: off', exact: true })).toBeDisabled();
-  await expect(ui.getByRole('slider', { name: 'Music volume', exact: true })).toBeDisabled();
+  await expect(ui.getByRole('button', { name: 'Music: on', exact: true })).toBeEnabled();
+  await expect(ui.getByRole('slider', { name: 'Music volume', exact: true })).toBeEnabled();
   const voices = ui.getByRole('button', { name: 'Character voices: on', exact: true });
   const volume = ui.getByRole('slider', { name: 'Character voices volume', exact: true });
   await expect(voices).toBeEnabled();
@@ -218,7 +218,7 @@ test('ZEN-001: settings preserve saved artwork, cosmetics and audio while zen hi
   await expect(ui.getByRole('button', { name: 'My team', exact: true })).toBeVisible();
   expect(
     (await ui.all()).filter((control) => economyControls.includes(control.name) && control.visible)
-  ).toHaveLength(4);
+  ).toHaveLength(5);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('skadi.cosmetics')!))).toEqual(
     preferences
   );

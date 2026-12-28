@@ -1783,7 +1783,12 @@ impl Client {
         && matches!(kind, "down" | "move" | "up")
       {
         if let Some(h) = self.ui.hits.iter().find(|h| h.name == slider) {
+          let prepare_music =
+            key == "music" && self.audio.prefs["musicVolume"].as_f64() == Some(0.);
           self.audio.set_volume(key, (x - h.rect[0]) / h.rect[2]);
+          if prepare_music {
+            self.audio.prepare(&self.state, &self.ui.a.data["urls"]);
+          }
           self.dirty = true;
           if kind == "up" {
             self.down = None;
@@ -1984,6 +1989,9 @@ impl Client {
           let diff = (((x - 632.) / 258. - old) * 10.).round() as i32;
           if diff != 0 {
             self.audio.adjust(key, diff);
+            if key == "music" {
+              self.audio.prepare(&self.state, &self.ui.a.data["urls"]);
+            }
           }
           String::new()
         } else if self.ui.v.modal.is_empty()
@@ -3058,6 +3066,9 @@ impl Client {
       "sound" => {
         if let Some((key, inc)) = arg.split_once(':') {
           self.audio.adjust(key, inc.parse().unwrap_or(0));
+          if key == "music" {
+            self.audio.prepare(&self.state, &self.ui.a.data["urls"]);
+          }
         }
       }
       "send" => {

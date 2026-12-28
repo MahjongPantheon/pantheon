@@ -581,17 +581,12 @@ impl Ui {
     {
       let y = top + 64. + i as f64 * 56.;
       let level = prefs[format!("{key}Volume")].as_f64().unwrap_or(1.);
-      let available = i != 0 || !s["zen"].yes();
-      let enabled = prefs[*key].yes() && available;
+      let enabled = prefs[*key].yes();
       let title = self.format(
         if enabled { "%1: on" } else { "%1: off" },
         &[&self.tr(label)],
       );
       self.c.save();
-      if !available {
-        self.c.set_global_alpha(0.45);
-      }
-      self.input_blocked = !available;
       self.btn(
         &format!("sound:{key}:0"),
         &title,

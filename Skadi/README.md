@@ -309,6 +309,9 @@ Watching and replay Settings omit Skip & tsumogiri. The panel starts with its
 first option group and keeps the appearance preview visible in every mode.
 Gold-filled toggles with a thicker border are enabled; purple toggles are off.
 Menu and AI-game settings share this convention and the same saved preferences.
+Zen mode follows the saved music toggle and volume. Its music controls stay
+available; muted or zero-volume Zen startup skips music downloads until enabled.
+Lobby, game and riichi music retain their usual presentation and visibility rules.
 
 On phones and tablets, tap a hand tile to select and lift it, then tap the same
 physical tile again to discard it. Tapping another tile moves the selection.
