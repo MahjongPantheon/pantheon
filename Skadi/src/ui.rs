@@ -771,6 +771,14 @@ impl Ui {
       }
       self.groups.pop();
     }
+    if s["logoutAvailable"].yes() {
+      self.button(
+        "logout",
+        "Log out",
+        [right, top + 424. + controls_height, right_width, 48.],
+      );
+      self.tag_button("account-logout");
+    }
     self.groups.pop();
     if self.v.confirm_zen {
       self.shade();

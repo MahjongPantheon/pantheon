@@ -3010,6 +3010,11 @@ impl Client {
         v.modal.clear();
         v.focus.clear();
       }
+      "logout" => {
+        v.modal.clear();
+        v.focus.clear();
+        self.commands.push(action.into());
+      }
       "language-menu" => {
         v.modal = "language".into();
         v.keyboard_focus = format!("language:{}", self.state["language"].s());

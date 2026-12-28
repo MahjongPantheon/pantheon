@@ -3807,3 +3807,7 @@ msgstr "우편"
 #: app/i18n.ts
 msgid "Server announcements, maintenance notices and rewards."
 msgstr "서버 공지, 점검 안내 및 보상입니다."
+
+#: app/i18n.ts
+msgid "Log out"
+msgstr "로그아웃"

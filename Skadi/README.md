@@ -490,6 +490,10 @@ coin refills are not automatically repeated.
 
 Mail identifies its contents as server announcements, maintenance notices and
 rewards in a persistent header beside the title, including before selecting a letter.
+Settings offers **Log out** outside active games. Leaving a matchmaking queue
+uses the existing leave confirmation. Signing out clears Pantheon credentials
+and returns to login with a fresh client. Saved guest identities remain available
+through **Play anonymously**, with automatic guest sign-in suspended after logout.
 Tournament prize messages have no expiry before claiming. The claim response
 starts their seven-day deadline. Skadi immediately reschedules its inbox timer
 from that response, including when a message's deadline changes after opening.

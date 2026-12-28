@@ -3855,3 +3855,7 @@ msgstr "Пошта"
 #: app/i18n.ts
 msgid "Server announcements, maintenance notices and rewards."
 msgstr "Аб’явы сервера, паведамленні пра тэхнічныя працы і ўзнагароды."
+
+#: app/i18n.ts
+msgid "Log out"
+msgstr "Выйсці з акаўнта"

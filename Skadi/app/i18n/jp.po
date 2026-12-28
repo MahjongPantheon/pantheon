@@ -3803,3 +3803,7 @@ msgstr "メール"
 #: app/i18n.ts
 msgid "Server announcements, maintenance notices and rewards."
 msgstr "サーバーのお知らせ、メンテナンス情報、報酬が届きます。"
+
+#: app/i18n.ts
+msgid "Log out"
+msgstr "ログアウト"

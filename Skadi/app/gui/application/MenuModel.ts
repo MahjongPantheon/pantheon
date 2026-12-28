@@ -955,7 +955,7 @@ export class MenuModel {
 
   async start() {
     const guest = readGuestSession();
-    if (guest && (!this.credentials.getPersonId() || this.guest)) {
+    if (guest && guest.autoLogin !== false && (!this.credentials.getPersonId() || this.guest)) {
       this.credentials.setPersonId(guest.personId);
       this.credentials.setAuthToken(guest.authToken);
     }
@@ -1046,6 +1046,26 @@ export class MenuModel {
     this.screen = screen;
     this.error = '';
     this.changed();
+  }
+
+  get canLogout() {
+    return (
+      this.authenticated &&
+      !this.disposed &&
+      !this.pending &&
+      !this.authenticating &&
+      !this.issuedPhrase &&
+      !this.embeddedLoginLocked &&
+      !this.store.redux.getState().currentMatchId
+    );
+  }
+
+  logout(exit: () => void) {
+    if (!this.canLogout || this.requestMatchmakingExit(() => this.logout(exit))) return;
+    if (this.store.redux.getState().friendlyRoom)
+      this.store.dispatch({ type: 'EGRESS_FRIENDLY_LEAVE' });
+    this.openLogin();
+    exit();
   }
 
   async register() {

@@ -3869,3 +3869,7 @@ msgstr "Почта"
 #: app/i18n.ts
 msgid "Server announcements, maintenance notices and rewards."
 msgstr "Объявления сервера, уведомления о технических работах и награды."
+
+#: app/i18n.ts
+msgid "Log out"
+msgstr "Выйти из аккаунта"

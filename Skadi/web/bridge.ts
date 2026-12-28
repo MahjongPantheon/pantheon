@@ -69,6 +69,7 @@ import { replay, watch } from './routes';
 import { replayIdPattern, type ReplayGame } from '../../Common/replay/model';
 import { encodeTenhou6, tenhou6Only } from '../../Common/replay/encode';
 import { spectatorMatchPattern } from '../../Common/spectator';
+import { readGuestSession, saveGuestSession } from '../app/backend/util/guest';
 
 const inputSettings = () => ({
   ...gameInputSettings(),
@@ -327,7 +328,7 @@ export class Bridge {
     this.nativeNavigation = navigation;
   }
   syncNavigation() {
-    this.history?.sync();
+    if (!this.disposed) this.history?.sync();
   }
   private spectator?: Exclude<ReturnType<typeof watch>, void>;
   private playback = false;
@@ -436,6 +437,7 @@ export class Bridge {
       input: inputSettings(),
       audioEnabled: location.pathname !== '/__scene-tests__' || params.has('audio'),
       settingsAvailable: location.pathname !== '/__scene-tests__' || params.has('audio'),
+      logoutAvailable: !preview && !!m?.canLogout,
       language: i18n.language,
       installation: applicationInstallation(),
       surface: tableSurface(),
@@ -878,6 +880,16 @@ export class Bridge {
     const dispatch = (type: string, payload?: unknown) =>
       m.store.dispatch({ type, payload } as AppActionTypes);
     switch (cmd) {
+      case 'logout':
+        m.logout(() => {
+          const guest = readGuestSession();
+          if (guest) saveGuestSession({ ...guest, autoLogin: false });
+          storage.deleteAuthToken().deletePersonId().deleteEventId();
+          api.setCredentials(0, '');
+          this.dispose();
+          location.replace('/');
+        });
+        break;
       case 'welcome-next':
         void m.advanceWelcome(Number(arg));
         break;

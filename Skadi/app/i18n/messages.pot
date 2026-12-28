@@ -2877,3 +2877,7 @@ msgstr ""
 #: app/i18n.ts
 msgid "Server announcements, maintenance notices and rewards."
 msgstr ""
+
+#: app/i18n.ts
+msgid "Log out"
+msgstr ""
