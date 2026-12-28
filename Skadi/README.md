@@ -312,6 +312,10 @@ Menu and AI-game settings share this convention and the same saved preferences.
 Zen mode follows the saved music toggle and volume. Its music controls stay
 available; muted or zero-volume Zen startup skips music downloads until enabled.
 Lobby, game and riichi music retain their usual presentation and visibility rules.
+Own decisions tick once per second at five through one seconds remaining,
+including reserve time. The existing short click follows the Effects toggle and
+volume. Hidden/disconnected samples and long presentation gaps do not replay
+missed ticks; results, broadcasts and replays stay silent.
 
 On phones and tablets, tap a hand tile to select and lift it, then tap the same
 physical tile again to discard it. Tapping another tile moves the selection.

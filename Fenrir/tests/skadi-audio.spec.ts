@@ -132,6 +132,47 @@ const matchingEffects = (page: Page, clip: Pick<AudioEvent, 'duration' | 'rms'>)
     clip
   );
 
+for (const enabled of [true, false]) {
+  test(`own decision ticks in its final five seconds including reserve with Effects ${enabled ? 'on' : 'off'}`, async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await probeAudio(page);
+    await page.addInitScript(
+      (effectsEnabled) =>
+        localStorage.setItem(
+          'skadi.audio',
+          JSON.stringify({ music: false, effects: effectsEnabled, voices: false })
+        ),
+      enabled
+    );
+    await page.clock.install();
+    await page.goto(new URL('/__scene-tests__?audio', process.env.SKADI_URL).href);
+    await expect.poll(() => page.evaluate(() => !!window.__skadiSceneTest)).toBe(true);
+    await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+    const click = await decodedClip(page, 'click.mp3');
+    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    const count = async () => (await matchingEffects(page, click)).length;
+    const before = await count();
+    await page.evaluate(() =>
+      window.__skadiSceneTest.previewTiming('decision', { reserveMs: 2000 })
+    );
+    await page.clock.runFor(100);
+    expect((await page.evaluate(() => window.__skadiSceneTest.gameStatus())).timer).toBe('2+5');
+    await page.clock.fastForward(1000);
+    expect(await count()).toBe(before);
+    for (let second = 0; second < 5; second++) {
+      await page.clock.fastForward(1000);
+      expect(await count()).toBe(before + (enabled ? second + 1 : 0));
+      await page.clock.runFor(32);
+      expect(await count()).toBe(before + (enabled ? second + 1 : 0));
+    }
+    await page.clock.fastForward(1000);
+    expect(await count()).toBe(before + (enabled ? 5 : 0));
+    await page.clock.resume();
+  });
+}
+
 async function decodedClip(page: Page, file: string, directory = 'audio') {
   return page.evaluate(
     async ({ asset, folder }) => {

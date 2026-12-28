@@ -20,6 +20,7 @@ mod assets;
 mod audio;
 mod backs;
 mod bloom;
+mod countdown_cue;
 mod crossfade;
 mod cut_in_blur;
 mod damage;
@@ -112,6 +113,7 @@ pub struct Client {
   loading_progress: Option<f64>,
   clock: model::Clock,
   action_cue: action_cue::ActionCue,
+  countdown_cue: countdown_cue::CountdownCue,
   reconnect: reconnect::Indicator,
   commands: Vec<String>,
   down: Option<(f64, f64)>,
@@ -202,6 +204,7 @@ impl Client {
       loading_progress: None,
       clock: model::Clock::default(),
       action_cue: Default::default(),
+      countdown_cue: Default::default(),
       reconnect: Default::default(),
       commands: vec![],
       down: None,
@@ -2886,6 +2889,12 @@ impl Client {
     } else if settled {
       let (left, command) = self.clock.tick(s, now);
       seconds = left;
+      if self
+        .countdown_cue
+        .present(s, left, now, ready && active(s) && !self.audio.hidden)
+      {
+        self.audio.cue("click");
+      }
       if let Some(cmd) = command {
         self.commands.push(cmd);
       }
