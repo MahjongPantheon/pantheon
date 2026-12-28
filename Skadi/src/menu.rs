@@ -148,7 +148,7 @@ impl Ui {
         72.,
         false,
         true,
-        json!({"kind":"icon","source":"messages.svg","label":"Mail","unread":s["unread"]}),
+        json!({"kind":"icon","source":"mail.svg","label":"Mail","unread":s["unread"]}),
       );
     }
     if !guest && !zen && (main || balances) {

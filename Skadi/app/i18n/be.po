@@ -3891,3 +3891,7 @@ msgstr "Дадатковага круга няма. Паўторы дылера 
 #: app/i18n.ts
 msgid "Help popups"
 msgstr "Падказкі"
+
+#: app/i18n.ts
+msgid "Server notifications and messages"
+msgstr "Апавяшчэнні і паведамленні сервера"

@@ -3905,3 +3905,7 @@ msgstr "Дополнительного круга нет. Повторы дил�
 #: app/i18n.ts
 msgid "Help popups"
 msgstr "Подсказки"
+
+#: app/i18n.ts
+msgid "Server notifications and messages"
+msgstr "Уведомления и сообщения сервера"

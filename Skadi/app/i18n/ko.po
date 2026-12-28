@@ -3843,3 +3843,7 @@ msgstr "추가 장은 진행하지 않습니다. 연장으로 마지막 국이 �
 #: app/i18n.ts
 msgid "Help popups"
 msgstr "도움말 팝업"
+
+#: app/i18n.ts
+msgid "Server notifications and messages"
+msgstr "서버 알림 및 메시지"

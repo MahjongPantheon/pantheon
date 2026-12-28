@@ -139,6 +139,8 @@ export function nativeText(text: string, args: string[] = []) {
   if (text === 'AI practice') return i18n._t('AI practice');
   if (text === 'Log out') return i18n._t('Log out');
   if (text === 'Mail') return i18n._t('Mail');
+  if (text === 'Server notifications and messages')
+    return i18n._t('Server notifications and messages');
   if (text === 'Server announcements, maintenance notices and rewards.')
     return i18n._t('Server announcements, maintenance notices and rewards.');
   if (text === 'Refill 1,000 coins') return i18n._t('Refill 1,000 coins');

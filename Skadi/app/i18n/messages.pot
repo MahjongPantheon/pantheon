@@ -2913,3 +2913,7 @@ msgstr ""
 #: app/i18n.ts
 msgid "Help popups"
 msgstr ""
+
+#: app/i18n.ts
+msgid "Server notifications and messages"
+msgstr ""

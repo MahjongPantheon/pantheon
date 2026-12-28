@@ -135,15 +135,12 @@ test('SKADI-110: Skadi player reads a system message and claims its complete gif
   await clickInterface(page, 'messages-open');
   await interfaceScreen(page, 'messages');
   await expect(canvasUi(page).getByRole('heading', { name: 'Mail', exact: true })).toBeVisible();
-  const purpose = canvasUi(page).getByText(
-    'Server announcements, maintenance notices and rewards.',
-    { exact: true }
-  );
+  const purpose = canvasUi(page).getByText('Server notifications and messages', { exact: true });
   await expect(purpose).toBeVisible();
   await expect(purpose).toBeInViewport();
   const inbox = await interfaceControls(page);
   const placeholder = inbox.find((control) => control.name === 'message-placeholder')!;
-  expect(placeholder.asset).toBe('messages.svg');
+  expect(placeholder.asset).toBe('mail.svg');
   expect(placeholder.alpha).toBeGreaterThan(0);
   expect(placeholder.alpha).toBeLessThan(0.3);
   expect(placeholder.bounds.width).toBeGreaterThan(200);

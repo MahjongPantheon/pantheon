@@ -3936,3 +3936,7 @@ msgstr "Es gibt keine zusätzliche Windrunde. Geberwiederholungen können die le
 #: app/i18n.ts
 msgid "Help popups"
 msgstr "Hilfetexte"
+
+#: app/i18n.ts
+msgid "Server notifications and messages"
+msgstr "Serverbenachrichtigungen und Nachrichten"

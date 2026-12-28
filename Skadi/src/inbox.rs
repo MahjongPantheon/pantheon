@@ -28,12 +28,11 @@ impl Ui {
     if let Some(record) = self.controls.borrow_mut().last_mut() {
       record["role"] = "heading".into();
     }
-    self.paragraph(
-      &self.tr("Server announcements, maintenance notices and rewards."),
-      [220., 107., 1014., 44.],
+    self.right(
+      &self.tr("Server notifications and messages"),
+      [220., 105., 1014., 48.],
       16.,
       SUB,
-      22.,
     );
     self.tag("messages-purpose");
     let list = [33., 169., 388., 564.];
@@ -88,11 +87,7 @@ impl Ui {
     if !message.is_object() {
       self.c.save();
       self.c.set_global_alpha(0.14);
-      self.uniform_image(
-        "messages.svg",
-        "message-placeholder",
-        [718., 323., 256., 256.],
-      );
+      self.uniform_image("mail.svg", "message-placeholder", [718., 323., 256., 256.]);
       self.c.restore();
       return;
     }

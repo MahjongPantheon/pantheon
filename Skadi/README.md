@@ -534,8 +534,9 @@ selections and already-owned purchases are also repeatable. Authentication error
 invalid requests and cancellation finish immediately. Login/account creation and
 coin refills are not automatically repeated.
 
-Mail identifies its contents as server announcements, maintenance notices and
-rewards in a persistent header beside the title, including before selecting a letter.
+Mail uses envelope icons for its menu button and empty pane. Its header shows
+“Server notifications and messages” at the right, vertically centered with the
+title, including before selecting a letter.
 Settings offers **Log out** outside active games. Leaving a matchmaking queue
 uses the existing leave confirmation. Signing out clears Pantheon credentials
 and returns to login with a fresh client. Saved guest identities remain available

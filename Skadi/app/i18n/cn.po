@@ -3764,3 +3764,7 @@ msgstr "不加赛额外的场。连庄可能使最后一局重复进行。"
 #: app/i18n.ts
 msgid "Help popups"
 msgstr "帮助提示"
+
+#: app/i18n.ts
+msgid "Server notifications and messages"
+msgstr "服务器通知和消息"

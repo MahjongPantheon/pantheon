@@ -3839,3 +3839,7 @@ msgstr "場の延長はありません。連荘で最終局が続く場合があ
 #: app/i18n.ts
 msgid "Help popups"
 msgstr "ヘルプのポップアップ"
+
+#: app/i18n.ts
+msgid "Server notifications and messages"
+msgstr "サーバーからの通知とメッセージ"
