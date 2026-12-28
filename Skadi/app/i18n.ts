@@ -133,6 +133,8 @@ export const i18n = new I18nService(storage);
 
 /** Native labels must use the same plural-aware catalogue lookup as DOM views. */
 export function nativeText(text: string, args: string[] = []) {
+  if (text === 'Keep automatic winning between rounds')
+    return i18n._t('Keep automatic winning between rounds');
   if (text === 'Tile model') return i18n._t('Tile model');
   if (text === 'Rounded') return i18n._t('Rounded');
   if (text === 'Sharp') return i18n._t('Sharp');

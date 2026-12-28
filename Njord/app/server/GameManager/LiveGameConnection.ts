@@ -57,7 +57,7 @@ export class LiveGameConnection {
       if (
         !this.personId ||
         !data ||
-        !['sortHand', 'win', 'passMelds', 'drawDiscard'].includes(data.key) ||
+        !['sortHand', 'win', 'passMelds', 'drawDiscard', 'keepWin'].includes(data.key) ||
         typeof data.enabled !== 'boolean'
       )
         return;
@@ -85,11 +85,13 @@ export class LiveGameConnection {
       );
     });
     socket.on('gameReady', (data) => {
-      void this.ready('connected', undefined, data?.drawDiscard).catch(console.error);
+      void this.ready('connected', undefined, data?.drawDiscard, data?.keepWin).catch(
+        console.error
+      );
     });
-    socket.on('syncGame', ({ syncId, drawDiscard }) => {
+    socket.on('syncGame', ({ syncId, drawDiscard, keepWin }) => {
       if (typeof syncId !== 'string' || !syncId.length || syncId.length > 128) return;
-      void this.ready('connected', syncId, drawDiscard).catch(console.error);
+      void this.ready('connected', syncId, drawDiscard, keepWin).catch(console.error);
     });
     socket.on('readyToPlay', () => {
       void this.ready('ready').catch(console.error);
@@ -224,7 +226,12 @@ export class LiveGameConnection {
     });
   }
 
-  private async ready(type: 'connected' | 'ready', syncId?: string, initialDrawDiscard?: boolean) {
+  private async ready(
+    type: 'connected' | 'ready',
+    syncId?: string,
+    initialDrawDiscard?: boolean,
+    initialKeepWin?: boolean
+  ) {
     if (this.rttMs !== undefined)
       await this.send({ type: 'latency', player: this.personId!, rttMs: this.rttMs });
     return this.send({
@@ -233,6 +240,7 @@ export class LiveGameConnection {
       connectionId: this.connectionId,
       cosmetics: this.cosmetics,
       ...(typeof initialDrawDiscard === 'boolean' ? { initialDrawDiscard } : {}),
+      ...(typeof initialKeepWin === 'boolean' ? { initialKeepWin } : {}),
       ...(syncId === undefined ? {} : { syncId }),
     });
   }

@@ -540,7 +540,7 @@ impl Ui {
     self.shade();
     let allow_zen = s["currentMatchId"].is_null();
     let allow_controls = s["replay"].is_null() && !s["watching"].yes();
-    let controls_height = if allow_controls { 112. } else { 0. };
+    let controls_height = if allow_controls { 168. } else { 0. };
     let left_height: f64 = if allow_zen { 472. } else { 360. } + controls_height;
     let height = left_height.max(424.) + 32.;
     let top = (768. - height) / 2.;
@@ -625,7 +625,7 @@ impl Ui {
       self.settings_section(
         "settings-controls",
         "Skip & tsumogiri",
-        [left, top + 248., width, 88.],
+        [left, top + 248., width, 144.],
       );
       for (i, (key, label)) in [
         ("rightClick", "Right-click"),
@@ -645,6 +645,12 @@ impl Ui {
           checked,
         );
       }
+      self.checkbox_button(
+        "auto:keepWin",
+        &self.tr("Keep automatic winning between rounds"),
+        [left, top + 344., width, 48.],
+        s["automation"]["keepWin"].yes(),
+      );
       self.groups.pop();
     }
     self.settings_section(

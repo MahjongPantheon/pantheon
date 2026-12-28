@@ -3763,3 +3763,7 @@ msgstr "다음 국을 기다리는 중…"
 #: app/i18n/lobbyRules.ts
 msgid "Delayed kan-dora reveal"
 msgstr "깡도라 지연 공개"
+
+#: app/i18n.ts
+msgid "Keep automatic winning between rounds"
+msgstr "국 사이 자동 화료 유지"

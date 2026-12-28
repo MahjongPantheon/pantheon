@@ -262,6 +262,13 @@ Declaration effects are selected locally from human/bot identity; effect choices
 from older clients are ignored. Snapshots and delayed spectator tables carry the
 authoritative bot-player list so viewers use the same automatic effects.
 
+Winning automation resets at each deal unless that player's `keepWin` preference
+is enabled. The first ready/sync handshake initializes this browser preference;
+later tabs and reconnects restore the session's current value. Live preference
+changes use the existing authenticated automation command. Keeping the preference
+never enables winning by itself, and every new session starts with winning off.
+Sorting and meld passing still reset; draw-and-discard retains its existing value.
+
 Bots send Eidolon stickers through the same broadcast, spectator and replay paths
 as human stickers. Each qualifying event rolls once, then chooses uniformly from
 its sticker pool:

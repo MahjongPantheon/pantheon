@@ -305,6 +305,7 @@ export class LiveMatch {
         win: false,
         passMelds: false,
         drawDiscard: false,
+        keepWin: false,
       }
     );
   }
@@ -385,7 +386,7 @@ export class LiveMatch {
         if (
           ![...this.connections.values()].includes(command.player) ||
           this.finished ||
-          !['sortHand', 'win', 'passMelds', 'drawDiscard'].includes(command.key) ||
+          !['sortHand', 'win', 'passMelds', 'drawDiscard', 'keepWin'].includes(command.key) ||
           typeof command.enabled !== 'boolean'
         )
           return;
@@ -480,6 +481,7 @@ export class LiveMatch {
           this.automation.set(command.player, {
             ...this.matchAutomation(command.player),
             drawDiscard: command.initialDrawDiscard === true,
+            keepWin: command.initialKeepWin === true,
           });
         clearTimeout(this.disconnectedTimers.get(command.player));
         this.disconnectedTimers.delete(command.player);
@@ -763,11 +765,13 @@ export class LiveMatch {
         await this.archiveCompleted();
       if (batch.some(({ action }) => action.type === 'egress_handReady')) {
         for (const player of this.humans) {
+          const previous = this.matchAutomation(player);
           const automation = {
             sortHand: true,
-            win: false,
+            win: previous.keepWin === true && previous.win,
             passMelds: false,
-            drawDiscard: this.matchAutomation(player).drawDiscard,
+            drawDiscard: previous.drawDiscard,
+            keepWin: previous.keepWin === true,
           };
           this.automation.set(player, automation);
           await this.publish({ type: 'automation', player, automation });

@@ -545,7 +545,7 @@ export function basicReducer(state: IClientState, action: AppActionTypes): IClie
         automation:
           state.currentMatchId === action.payload.matchId
             ? state.automation
-            : nextRoundAutomation(state.automation),
+            : nextRoundAutomation(state.automation, true),
         isAiMatch: action.payload.withAi === true,
         canCancelMatch: false,
         isWaitingForMatch: false,

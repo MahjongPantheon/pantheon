@@ -148,7 +148,7 @@ for (const [season, date, viewport] of [
     const audio = ui.getByRole('group', { name: 'Sounds & music', exact: true });
     await expect(audio.getByRole('slider')).toHaveCount(3);
     const controls = ui.getByRole('group', { name: 'Skip & tsumogiri', exact: true });
-    await expect(controls.getByRole('checkbox')).toHaveCount(2);
+    await expect(controls.getByRole('checkbox')).toHaveCount(3);
     const shortcut = controls.getByRole('checkbox', { name: 'Right-click', exact: true });
     await shortcut.click();
     await expect(shortcut).toHaveAttribute('aria-checked', 'false');
@@ -206,7 +206,7 @@ test('in-game settings keep language and controls available without an empty Oth
   await ui.getByRole('button', { name: 'Settings', exact: true }).click();
   await expect(
     ui.getByRole('group', { name: 'Skip & tsumogiri', exact: true }).getByRole('checkbox')
-  ).toHaveCount(2);
+  ).toHaveCount(3);
   await expect(
     ui.getByRole('group', { name: 'Language', exact: true }).getByRole('radio')
   ).toHaveCount(8);

@@ -3759,3 +3759,7 @@ msgstr "次の局を待っています…"
 #: app/i18n/lobbyRules.ts
 msgid "Delayed kan-dora reveal"
 msgstr "槓ドラの後めくり"
+
+#: app/i18n.ts
+msgid "Keep automatic winning between rounds"
+msgstr "局が変わっても自動和了を維持する"

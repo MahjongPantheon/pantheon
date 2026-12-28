@@ -3856,3 +3856,7 @@ msgstr "Warte auf die nächste Runde…"
 #: app/i18n/lobbyRules.ts
 msgid "Delayed kan-dora reveal"
 msgstr "Verzögerte Kan-Dora-Aufdeckung"
+
+#: app/i18n.ts
+msgid "Keep automatic winning between rounds"
+msgstr "Automatisches Gewinnen zwischen Runden beibehalten"

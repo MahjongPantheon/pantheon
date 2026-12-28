@@ -136,6 +136,7 @@ function menuData(m: MenuModel, pendingAction: string) {
   const matchmaking = matchmakingLabels();
   return {
     screen: m.screen,
+    automation: s.automation,
     friendlyRoom:
       m.screen === 'friendly' && s.friendlyRoom
         ? {

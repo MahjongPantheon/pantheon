@@ -2833,3 +2833,7 @@ msgstr ""
 #: app/i18n/lobbyRules.ts
 msgid "Delayed kan-dora reveal"
 msgstr ""
+
+#: app/i18n.ts
+msgid "Keep automatic winning between rounds"
+msgstr ""

@@ -3825,3 +3825,7 @@ msgstr "Ожидание следующей раздачи…"
 #: app/i18n/lobbyRules.ts
 msgid "Delayed kan-dora reveal"
 msgstr "Отложенное открытие кандоры"
+
+#: app/i18n.ts
+msgid "Keep automatic winning between rounds"
+msgstr "Сохранять автовыигрыш между раздачами"

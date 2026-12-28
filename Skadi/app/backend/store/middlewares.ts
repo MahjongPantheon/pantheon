@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { saveDrawDiscard } from '../util/automation';
+import { saveDrawDiscard, saveKeepWin } from '../util/automation';
 import { isAction, type Dispatch, type Middleware, type MiddlewareAPI } from 'redux';
 import { AppActionTypes } from './actions';
 import { TwirpApi, WebSocketApi } from '../api';
@@ -74,6 +74,7 @@ export const userActions =
       case 'INGRESS_AUTOMATION':
         next(action);
         saveDrawDiscard(mw.getState().automation?.drawDiscard ?? false);
+        saveKeepWin(mw.getState().automation?.keepWin ?? false);
         break;
       case 'INGRESS_PLAYER_COSMETICS':
       case 'REPLAY_STATE':
@@ -103,6 +104,7 @@ export const userActions =
           next(action);
           if (action.payload === 'drawDiscard')
             saveDrawDiscard(mw.getState().automation?.drawDiscard ?? false);
+          if (action.payload === 'keepWin') saveKeepWin(mw.getState().automation?.keepWin ?? false);
         }
         break;
       case 'SET_CREDENTIALS':

@@ -17,17 +17,20 @@ it('serializes player patches, restores them on every connection and isolates ot
       player: 1,
       connectionId: 'one',
       initialDrawDiscard: true,
+      initialKeepWin: true,
     });
     await match.receive({
       type: 'connected',
       player: 1,
       connectionId: 'two',
       initialDrawDiscard: false,
+      initialKeepWin: false,
     });
     const initialized = updates.filter((u) => u.type === 'snapshot' && u.player === 1).at(-1);
     expect(initialized?.type === 'snapshot' && initialized.snapshot.automation?.drawDiscard).toBe(
       true
     );
+    expect(initialized?.type === 'snapshot' && initialized.snapshot.automation?.keepWin).toBe(true);
     await Promise.all([
       match.receive({ type: 'automation', player: 1, key: 'passMelds', enabled: true }),
       match.receive({ type: 'automation', player: 1, key: 'drawDiscard', enabled: true }),
@@ -35,7 +38,7 @@ it('serializes player patches, restores them on every connection and isolates ot
     expect(updates.at(-1)).toEqual({
       type: 'automation',
       player: 1,
-      automation: { sortHand: true, win: false, passMelds: true, drawDiscard: true },
+      automation: { sortHand: true, win: false, passMelds: true, drawDiscard: true, keepWin: true },
     });
     await match.receive({ type: 'disconnected', player: 1, connectionId: 'one' });
     await match.receive({ type: 'connected', player: 1, connectionId: 'returned' });
