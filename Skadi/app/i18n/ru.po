@@ -526,7 +526,7 @@ msgstr "Скопировать ссылку на просмотр"
 #: app/gui/application/GamingProfileView.ts:355:41
 #: app/i18n/achievements.ts:17:48
 msgid "Counted yakuman"
-msgstr "Кадзоэ якуман"
+msgstr "Казое якуман"
 
 #: app/gui/overlay/components/roundYaku.ts:31:12
 msgid "Daisangen"
