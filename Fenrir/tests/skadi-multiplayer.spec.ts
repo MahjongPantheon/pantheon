@@ -2725,7 +2725,7 @@ test('SKADI-031: registered Pantheon events are playable lobbies and completed s
     const lobbyRules = await canvasUi(page).all();
     expect(lobbyRules.find((c) => c.name === 'lobby-rules-title')?.text).toBe('Lobby rules');
     for (const [index, value] of [
-      [0, 'East only'],
+      [0, 'Tonpuusen (East only)'],
       [1, '35,000'],
       [14, '—'],
       [19, '30 + 10'],

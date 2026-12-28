@@ -3916,3 +3916,19 @@ msgstr "Dora vollständig hervorheben"
 #: app/i18n.ts
 msgid "AI practice"
 msgstr "KI-Übungsspiel"
+
+#: app/i18n.ts
+msgid "Hanchan (East–South)"
+msgstr "Hanchan (Ost–Süd)"
+
+#: app/i18n.ts
+msgid "Tonpuusen (East only)"
+msgstr "Tonpuusen (nur Ost)"
+
+#: app/i18n.ts
+msgid "If nobody has %1 points when the scheduled winds end, play continues for at most one extra wind (%2). In that wind, reaching the target ends the game after the hand. Dealer repeats can extend the final round."
+msgstr "Hat am Ende der regulären Windrunden niemand %1 Punkte, folgt höchstens eine zusätzliche Windrunde (%2). Dort endet das Spiel nach der Hand, sobald jemand das Ziel erreicht. Geberwiederholungen können die letzte Hand verlängern."
+
+#: app/i18n.ts
+msgid "No extra wind is played. Dealer repeats can extend the final round."
+msgstr "Es gibt keine zusätzliche Windrunde. Geberwiederholungen können die letzte Hand verlängern."

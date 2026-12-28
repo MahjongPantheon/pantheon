@@ -3744,3 +3744,19 @@ msgstr "高亮整张宝牌"
 #: app/i18n.ts
 msgid "AI practice"
 msgstr "AI练习赛"
+
+#: app/i18n.ts
+msgid "Hanchan (East–South)"
+msgstr "半庄（东·南）"
+
+#: app/i18n.ts
+msgid "Tonpuusen (East only)"
+msgstr "东风战（仅东场）"
+
+#: app/i18n.ts
+msgid "If nobody has %1 points when the scheduled winds end, play continues for at most one extra wind (%2). In that wind, reaching the target ends the game after the hand. Dealer repeats can extend the final round."
+msgstr "预定场次结束时，若无人达到%1点，则最多加赛一场（%2）。加赛中有人达到目标点数时，该局结束后对局即结束。连庄可能使最后一局重复进行。"
+
+#: app/i18n.ts
+msgid "No extra wind is played. Dealer repeats can extend the final round."
+msgstr "不加赛额外的场。连庄可能使最后一局重复进行。"

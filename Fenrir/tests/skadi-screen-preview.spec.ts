@@ -374,7 +374,7 @@ test('common lobby actions are centered without a panel and event actions stay b
           'Lobby rules'
         );
         for (const [index, value] of [
-          [0, 'East only'],
+          [0, 'Tonpuusen (East only)'],
           [1, '30,000'],
           [2, '35,000'],
           [14, '—'],

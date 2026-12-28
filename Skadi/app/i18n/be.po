@@ -3871,3 +3871,19 @@ msgstr "Падсвятляць дору цалкам"
 #: app/i18n.ts
 msgid "AI practice"
 msgstr "Гульня з ШІ"
+
+#: app/i18n.ts
+msgid "Hanchan (East–South)"
+msgstr "Ханчан (Усход–Поўдзень)"
+
+#: app/i18n.ts
+msgid "Tonpuusen (East only)"
+msgstr "Тонпусен (толькі Усход)"
+
+#: app/i18n.ts
+msgid "If nobody has %1 points when the scheduled winds end, play continues for at most one extra wind (%2). In that wind, reaching the target ends the game after the hand. Dealer repeats can extend the final round."
+msgstr "Калі да канца запланаваных кругоў ніхто не набраў %1 ачкоў, гульня працягваецца яшчэ не больш за адзін круг (%2). У ім дасягненне мэты завяршае гульню пасля раздачы. Паўторы дылера могуць падоўжыць апошні раўнд."
+
+#: app/i18n.ts
+msgid "No extra wind is played. Dealer repeats can extend the final round."
+msgstr "Дадатковага круга няма. Паўторы дылера могуць падоўжыць апошні раўнд."

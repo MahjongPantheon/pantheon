@@ -3819,3 +3819,19 @@ msgstr "ドラ全体を強調"
 #: app/i18n.ts
 msgid "AI practice"
 msgstr "AI練習対局"
+
+#: app/i18n.ts
+msgid "Hanchan (East–South)"
+msgstr "半荘（東・南）"
+
+#: app/i18n.ts
+msgid "Tonpuusen (East only)"
+msgstr "東風戦（東のみ）"
+
+#: app/i18n.ts
+msgid "If nobody has %1 points when the scheduled winds end, play continues for at most one extra wind (%2). In that wind, reaching the target ends the game after the hand. Dealer repeats can extend the final round."
+msgstr "予定の場が終わる時点で誰も%1点に達していなければ、最大1場（%2）延長します。延長中は目標点に達した局の終了時に対局が終わります。連荘で最終局が続く場合があります。"
+
+#: app/i18n.ts
+msgid "No extra wind is played. Dealer repeats can extend the final round."
+msgstr "場の延長はありません。連荘で最終局が続く場合があります。"

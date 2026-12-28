@@ -489,7 +489,7 @@ for (const [language, width, dealerRule] of [
         title: i18n._t('Common lobby rules'),
         back: i18n._t('Go back'),
         join: i18n._t('Join match'),
-        east: i18n._t('East only'),
+        east: i18n._t('Tonpuusen (East only)'),
         equalUma: i18n._t('Equal uma on ties'),
       };
     });
@@ -540,7 +540,7 @@ for (const [language, width, dealerRule] of [
     const dialog = controls.find((c) => c.name === 'lobby-rules-dialog')!.bounds;
     const box = (await page.locator('.applicationCanvas').boundingBox())!;
     const scale = box.width / 1280;
-    expect(dialog.height).toBeLessThan(600 * scale);
+    expect(dialog.height).toBeLessThan(720 * scale);
     expect(Math.abs(dialog.y + dialog.height / 2 - box.y - box.height / 2)).toBeLessThan(2);
     for (let i = 0; i < 23; i++) {
       const label = controls.find((c) => c.name === `lobby-rule-label-${i}`)!;
@@ -550,7 +550,7 @@ for (const [language, width, dealerRule] of [
       expect(value.bounds.x + value.bounds.width).toBeLessThan(dialog.x + dialog.width);
       expect(value.bounds.y + value.bounds.height).toBeLessThan(dialog.y + dialog.height);
     }
-    const last = controls.find((c) => c.name === 'lobby-rule-value-22')!.bounds;
+    const last = controls.find((c) => c.name === 'lobby-rules-length-description')!.bounds;
     expect(Math.abs(dialog.y + dialog.height - last.y - last.height - 24 * scale)).toBeLessThan(2);
     const colors = await page.locator('.applicationCanvas').evaluate((canvas: any) =>
       canvas

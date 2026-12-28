@@ -319,6 +319,9 @@ Events without red dora render those physical tiles as ordinary unmarked fives.
 **Full dora highlight** adds a gold front to visible dora, including miniatures,
 without tinting their artwork or hidden backs. It starts off, persists locally,
 and respects events that disable dora highlighting.
+Lobby rule summaries name Hanchan (East–South) or Tonpuusen (East only) and explain
+the effective extra-wind setting, target points, one-extra-wind limit and dealer
+repeats. The explanation follows Njord's end conditions and changes with event rules.
 Zen mode follows the saved music toggle and volume. Its music controls stay
 available; muted or zero-volume Zen startup skips music downloads until enabled.
 Lobby, game and riichi music retain their usual presentation and visibility rules.

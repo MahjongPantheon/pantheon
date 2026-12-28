@@ -3823,3 +3823,19 @@ msgstr "도라 전체 강조"
 #: app/i18n.ts
 msgid "AI practice"
 msgstr "AI 연습"
+
+#: app/i18n.ts
+msgid "Hanchan (East–South)"
+msgstr "한찬 (동·남)"
+
+#: app/i18n.ts
+msgid "Tonpuusen (East only)"
+msgstr "동풍전 (동장만)"
+
+#: app/i18n.ts
+msgid "If nobody has %1 points when the scheduled winds end, play continues for at most one extra wind (%2). In that wind, reaching the target ends the game after the hand. Dealer repeats can extend the final round."
+msgstr "예정된 장이 끝날 때 아무도 %1점에 도달하지 못하면 최대 한 장(%2)을 추가로 진행합니다. 추가 장에서는 목표 점수에 도달한 국이 끝나면 대국이 종료됩니다. 연장으로 마지막 국이 반복될 수 있습니다."
+
+#: app/i18n.ts
+msgid "No extra wind is played. Dealer repeats can extend the final round."
+msgstr "추가 장은 진행하지 않습니다. 연장으로 마지막 국이 반복될 수 있습니다."

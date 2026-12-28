@@ -3851,3 +3851,19 @@ msgstr "Full dora highlight"
 #: app/i18n.ts
 msgid "AI practice"
 msgstr "AI practice"
+
+#: app/i18n.ts
+msgid "Hanchan (East–South)"
+msgstr "Hanchan (East–South)"
+
+#: app/i18n.ts
+msgid "Tonpuusen (East only)"
+msgstr "Tonpuusen (East only)"
+
+#: app/i18n.ts
+msgid "If nobody has %1 points when the scheduled winds end, play continues for at most one extra wind (%2). In that wind, reaching the target ends the game after the hand. Dealer repeats can extend the final round."
+msgstr "If nobody has %1 points when the scheduled winds end, play continues for at most one extra wind (%2). In that wind, reaching the target ends the game after the hand. Dealer repeats can extend the final round."
+
+#: app/i18n.ts
+msgid "No extra wind is played. Dealer repeats can extend the final round."
+msgstr "No extra wind is played. Dealer repeats can extend the final round."
