@@ -37,22 +37,21 @@ function players(data: ReplayGame['players'], bots: number[] = []) {
     rating: p.onlineRating,
   }));
 }
-export async function replay() {
-  const id = location.pathname.slice('/replay/'.length);
-  const remote =
-    location.pathname === '/replay' ? new URLSearchParams(location.search).get('url') : undefined;
+export async function replay(route = new URL(location.href), signal?: AbortSignal) {
+  const id = route.pathname.slice('/replay/'.length);
+  const remote = route.pathname === '/replay' ? route.searchParams.get('url') : undefined;
   if (!remote && !replayIdPattern.test(id)) throw Error(i18n._t('Invalid replay link'));
-  const url = new URL(remote ?? '/replays/' + id + '.json', location.origin);
+  const url = new URL(remote ?? '/replays/' + id + '.json', route.origin);
   if (!['http:', 'https:'].includes(url.protocol))
     throw Error(i18n._t('Replay URL must use HTTP or HTTPS'));
-  const response = await fetch(url, { credentials: 'omit' });
+  const response = await fetch(url, { credentials: 'omit', signal });
   if (!response.ok) throw Error(i18n._t('Unable to load replay (HTTP %1).', [response.status]));
   const game = parseTenhou6(await response.json());
   return {
     playback: {
       ...game,
       viewer: storage.getPersonId(),
-      url: location.href,
+      url: route.href,
       players: players(game.players),
       rounds: game.rounds.map((round) => ({
         ...round,

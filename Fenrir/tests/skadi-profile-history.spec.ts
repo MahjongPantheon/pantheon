@@ -155,18 +155,46 @@ test('profile history shows only the latest twenty games, preserves tab scroll a
   expect(downloads.map((url) => new URL(url).pathname).sort()).toEqual(
     Array.from({ length: 20 }, (_, index) => `/replays/${id(16 + index)}.json`).sort()
   );
-  const [popup] = await Promise.all([
-    context.waitForEvent('page'),
-    newest.getByRole('button', { name: 'Open replay', exact: true }).click(),
-  ]);
-  await expect(popup).toHaveURL(new URL(`/replay/${id(35)}`, process.env.SKADI_URL).href);
-  await expect(canvasUi(popup).getByRole('button', { name: 'Next turn', exact: true })).toBeEnabled(
-    { timeout: 30_000 }
-  );
+  const originalCanvas = await page.locator('.applicationCanvas').elementHandle();
+  const timeOrigin = await page.evaluate(() => performance.timeOrigin);
+  const pages = context.pages().length;
+  await newest.getByRole('button', { name: 'Open replay', exact: true }).click();
+  await expect(page).toHaveURL(new URL(`/replay/${id(35)}`, process.env.SKADI_URL).href);
+  const next = ui.getByRole('button', { name: 'Next turn', exact: true });
+  await expect(next).toBeEnabled({ timeout: 30_000 });
+  await next.click();
+  const replayPosition = () =>
+    page.evaluate(
+      () =>
+        (
+          window as unknown as { __skadiReplay: { state(): { cursor: number } } }
+        ).__skadiReplay.state().cursor
+    );
+  const cursor = await replayPosition();
+  await ui.getByRole('button', { name: 'Settings', exact: true }).click();
+  await expect(ui.getByRole('dialog', { name: 'Game settings', exact: true })).toBeVisible();
+  await page.evaluate(() => window.history.back());
+  await expect(ui.getByRole('dialog', { name: 'Game settings', exact: true })).toBeHidden();
+  expect(await replayPosition()).toBe(cursor);
+  expect(context.pages()).toHaveLength(pages);
+  expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
+  expect(
+    await originalCanvas.evaluate(
+      (canvas) => canvas === document.querySelector('.applicationCanvas')
+    )
+  ).toBe(true);
   expect(downloads).toHaveLength(21);
   expect(downloads.at(-1)).toBe(new URL(`/replays/${id(35)}.json`, process.env.SKADI_URL).href);
-  await popup.close();
+  await page.evaluate(() => window.history.back());
+  await expect(page).toHaveURL(process.env.SKADI_URL!);
   await expect(history).toHaveAttribute('aria-selected', 'true');
+  await page.evaluate(() => window.history.forward());
+  await expect(page).toHaveURL(new URL(`/replay/${id(35)}`, process.env.SKADI_URL).href);
+  await expect(next).toBeEnabled({ timeout: 30_000 });
+  await ui.getByRole('button', { name: 'Exit replay', exact: true }).click();
+  await expect(page).toHaveURL(process.env.SKADI_URL!);
+  await expect(history).toHaveAttribute('aria-selected', 'true');
+  expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
 
   const [jsonWindow] = await Promise.all([
     context.waitForEvent('page'),
@@ -210,4 +238,178 @@ test('profile history shows only the latest twenty games, preserves tab scroll a
   ).toBeVisible();
   await expect(ui.getByRole('button', { name: 'Open replay', exact: true })).toHaveCount(0);
   await expect(ui.getByRole('button', { name: 'Tenhou6 JSON', exact: true })).toHaveCount(0);
+});
+
+test('same-tab replay loading handles failure, cancelled preparation and own-game priority', async ({
+  page,
+  request,
+}) => {
+  test.setTimeout(120_000);
+  const [person] = await createTestAccounts(request, 1);
+  const id = '00000000-0000-4000-8000-000000000001';
+  const replayUrl = new URL(`/replay/${id}`, process.env.SKADI_URL).href;
+  const game = readFileSync(
+    new URL('../../Common/replay/testdata/usual.json', import.meta.url),
+    'utf8'
+  );
+  await page.route('**/common.Mimir/GetGamingProfile', (route) =>
+    route.fulfill({
+      contentType: 'application/protobuf',
+      body: Buffer.from(
+        GamingProfile.encode(
+          GamingProfile.initialize({
+            matches: 1,
+            placements: [
+              {
+                matchId: id,
+                number: 1,
+                place: 1,
+                score: 25000,
+                finishedAt: new Date().toISOString(),
+              },
+            ],
+          })
+        )
+      ),
+    })
+  );
+  let unavailable = false;
+  let servicesUrl = '';
+  page.on('request', (resourceRequest) => {
+    if (/\/app\/gui\/services(?:\.ts)?$/.test(new URL(resourceRequest.url()).pathname))
+      servicesUrl = resourceRequest.url();
+  });
+  await page.route('**/replays/*.json', (route) =>
+    unavailable
+      ? route.fulfill({ status: 404 })
+      : route.fulfill({ contentType: 'application/json', body: game })
+  );
+  await page.goto(process.env.SKADI_URL!);
+  await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
+  await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
+  await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
+  await interfaceScreen(page, 'home');
+  await clickInterface(page, 'player-nickname');
+  const ui = canvasUi(page);
+  const historyTab = ui.getByRole('tab', { name: 'Game history', exact: true });
+  await historyTab.click();
+  const open = ui.getByRole('button', { name: 'Open replay', exact: true });
+  await expect(open).toBeEnabled({ timeout: 30_000 });
+  const timeOrigin = await page.evaluate(() => performance.timeOrigin);
+  unavailable = true;
+  await open.click();
+  await expect(
+    ui.getByText('Unable to load replay. Check the URL and cross-origin access.', { exact: true })
+  ).toBeVisible();
+  unavailable = false;
+  await ui.getByRole('button', { name: 'Retry', exact: true }).click();
+  const next = ui.getByRole('button', { name: 'Next turn', exact: true });
+  await expect(next).toBeEnabled({ timeout: 30_000 });
+  await ui.getByRole('button', { name: 'Exit replay', exact: true }).click();
+  await expect(historyTab).toHaveAttribute('aria-selected', 'true');
+
+  const holdPreparation = () =>
+    page.evaluate(() => {
+      const load = document.fonts.load.bind(document.fonts);
+      const pending = new Promise<void>((resolve) => {
+        Object.assign(window, { releaseReplayPreparation: resolve });
+      });
+      Object.assign(window, { replayPreparationHeld: false });
+      document.fonts.load = async (font, text) => {
+        const fonts = await load(font, text);
+        if (font === '55px "Alice Regular"') {
+          document.fonts.load = load;
+          Object.assign(window, { replayPreparationHeld: true });
+          await pending;
+        }
+        return fonts;
+      };
+    });
+  const prepared = () =>
+    page.evaluate(
+      () => (window as unknown as { replayPreparationHeld: boolean }).replayPreparationHeld
+    );
+  const release = () =>
+    page.evaluate(async () => {
+      (window as unknown as { releaseReplayPreparation(): void }).releaseReplayPreparation();
+      await Promise.resolve();
+    });
+  const noReplay = () =>
+    page.evaluate(() =>
+      (window as unknown as { __skadiReplay: { state(): unknown } }).__skadiReplay.state()
+    );
+  await holdPreparation();
+  await open.click();
+  await expect.poll(prepared).toBe(true);
+  await page.evaluate(() => window.history.back());
+  await expect(historyTab).toHaveAttribute('aria-selected', 'true');
+  await release();
+  await expect.poll(noReplay).toBeNull();
+  await expect(historyTab).toHaveAttribute('aria-selected', 'true');
+
+  await holdPreparation();
+  await open.click();
+  await expect.poll(prepared).toBe(true);
+  await page.evaluate(
+    async ({ path, personId }) => {
+      const { store } = await import(path);
+      const state = store.redux.getState();
+      store.dispatch({
+        type: 'REPLAY_STATE',
+        payload: {
+          ...state,
+          currentMatchId: 'own-live-game',
+          currentRound: {
+            ...state.currentRound,
+            playerIndex: 0,
+            tableState: { ...state.currentRound.tableState, players: [personId, -2, -3, -4] },
+          },
+        },
+      });
+    },
+    { path: servicesUrl, personId: person.id }
+  );
+  await expect(page).toHaveURL(process.env.SKADI_URL!);
+  await release();
+  await expect.poll(noReplay).toBeNull();
+  const ownState = () =>
+    page
+      .locator('.applicationCanvas')
+      .evaluate(
+        (canvas) =>
+          (canvas as HTMLCanvasElement & { skadiState(): { currentMatchId: string } }).skadiState()
+            .currentMatchId
+      );
+  await expect.poll(ownState).toBe('own-live-game');
+  // Completed results remain available when opening and leaving their own replay.
+  await page.evaluate(
+    async ({ path, personId, replayUrl: link }) => {
+      const { store } = await import(path);
+      const state = store.redux.getState();
+      const players = [personId, -2, -3, -4];
+      store.dispatch({
+        type: 'REPLAY_STATE',
+        payload: {
+          ...state,
+          currentGame: {
+            ...state.currentGame,
+            greeting: undefined,
+            sessionResult: {
+              players,
+              scores: Object.fromEntries(players.map((player) => [player, 25000])),
+              replayLink: link,
+            },
+          },
+        },
+      });
+    },
+    { path: servicesUrl, personId: person.id, replayUrl }
+  );
+  await expect(open).toBeEnabled({ timeout: 30_000 });
+  await open.click();
+  await expect(page).toHaveURL(replayUrl);
+  await expect(next).toBeEnabled({ timeout: 30_000 });
+  await ui.getByRole('button', { name: 'Exit replay', exact: true }).click();
+  await expect(ui.getByRole('dialog', { name: 'Game results', exact: true })).toBeVisible();
+  expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
 });

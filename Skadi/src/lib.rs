@@ -483,9 +483,16 @@ impl Client {
     }
     if navigation {
       self.renderer.shop_preview.clear(&mut self.ui.a);
+      if old["screen"] == "profile" {
+        self.ui.v.profile_scroll[profile::tab_index(&self.ui.v.selected)] = self.ui.v.scroll;
+      }
       self.ui.v.scroll = 0;
       self.ui.v.page = 0;
       self.ui.v.selected.clear();
+      if s["screen"] == "profile" {
+        self.ui.v.selected = s["profileTab"].s().into();
+        self.ui.v.scroll = self.ui.v.profile_scroll[profile::tab_index(&self.ui.v.selected)];
+      }
       self.ui.v.preview.clear();
       self.ui.v.editing = false;
       self.ui.v.text = s["draft"].s().to_string();

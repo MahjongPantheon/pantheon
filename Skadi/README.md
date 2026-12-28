@@ -184,7 +184,12 @@ locks do not interrupt the game.
 Replay JSON is resolved from `<first-two-UUID-characters>/<uuid>.json`; Nginx
 keeps `/replays/<uuid>.json` URLs and supports flat files during migration.
 The unit task checks both development/static Nginx routing with real HTTP requests.
-Each profile history entry has separate replay and Tenhou6 JSON buttons. The
+Each profile history entry has separate replay and Tenhou6 JSON buttons. Replays
+open in the current tab, retaining the native client, canvas and audio context.
+Exit and browser Back return to the previous menu; Forward reopens the replay.
+Leaving a loading replay aborts its fetch, and an own live match takes priority
+over replay loading or playback. Failed downloads can be retried in place.
+Direct replay links remain shareable and work without signing in. The
 JSON button opens Njord's standard-format export in a new tab; Skadi playback
 continues to use the complete replay with its Pantheon extension.
 The replay screen also exports the complete loaded game as standard Tenhou6 JSON

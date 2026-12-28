@@ -251,6 +251,7 @@ function menuData(m: MenuModel, pendingAction: string) {
           }
         : undefined,
     profileLoading: m.profileLoading,
+    profileTab: m.profileTab,
     profileHistory:
       m.screen === 'profile' ? m.profileHistory.filter((game) => !game.unavailable) : undefined,
     gems: c?.gems,
@@ -303,9 +304,15 @@ export class Bridge {
     return this.nickname?.visible === true;
   }
   private history?: BrowserHistory<
-    MenuModel['navigation'] & { modal: string; watch?: { matchId: string; lobby: number } }
+    MenuModel['navigation'] & {
+      modal: string;
+      watch?: { matchId: string; lobby: number };
+      replay?: string;
+    }
   >;
   private watchRoute?: { matchId: string; lobby: number };
+  private replayRoute?: string;
+  private replayRequest?: AbortController;
   private readonly feedback: Record<string, unknown> = {};
   private sessionLink = '';
   private stopReplayCheck?: () => void;
@@ -335,6 +342,10 @@ export class Bridge {
   private queued = false;
   private disposed = false;
   private obscured = false;
+  private get ownLiveMatch() {
+    const state = this.menu?.store.redux.getState();
+    return !!state?.currentMatchId && !state.currentGame.sessionResult;
+  }
   private preferenceKey = '';
   private readonly preferenceSubscriptions: (() => void)[];
   constructor(private readonly deliver: (state: string) => void) {
@@ -352,8 +363,8 @@ export class Bridge {
 
   private readonly schedule = () => {
     if (this.disposed) return;
-    if (this.watchRoute && this.menu?.store.redux.getState().currentMatchId) {
-      this.stopWatching();
+    if ((this.watchRoute || this.replayRoute) && this.ownLiveMatch) {
+      this.stopViewing();
       this.history?.sync();
     }
     if (this.playback) {
@@ -442,7 +453,7 @@ export class Bridge {
       watching: location.pathname.startsWith('/watch/') || this.previewWatching,
       ...(state?.currentMatchId
         ? tableData(state)
-        : m && !this.watchRoute
+        : m && !this.watchRoute && !this.replayRoute
           ? menuData(m, this.menuAction)
           : { screen: 'status' }),
     });
@@ -477,8 +488,13 @@ export class Bridge {
       );
     else this.schedule();
   };
-  private stopWatching() {
+  private stopViewing() {
     this.stop();
+    this.replayRequest?.abort();
+    this.replayRequest = undefined;
+    this.replayRoute = undefined;
+    this.replayExport = undefined;
+    this.loadingReplay = false;
     this.stop = () => {};
     this.spectator = undefined;
     this.watchRoute = undefined;
@@ -489,7 +505,7 @@ export class Bridge {
   }
   private startWatching(route: { matchId: string; lobby: number }) {
     if (!spectatorMatchPattern.test(route.matchId)) return;
-    this.stopWatching();
+    this.stopViewing();
     this.menu?.stopWatch();
     this.watchRoute = route;
     this.show(undefined, i18n._t('Connecting to broadcast…'), true);
@@ -500,6 +516,37 @@ export class Bridge {
     if (spectator) {
       this.spectator = spectator;
       this.stop = spectator.stop;
+    }
+  }
+  private async startReplay(route: string) {
+    this.stopViewing();
+    this.menu?.stopWatch();
+    this.replayRoute = route;
+    const request = new AbortController();
+    this.replayRequest = request;
+    this.loadingReplay = true;
+    this.show(undefined, i18n._t('Loading replay…'));
+    try {
+      const packet = await replay(new URL(route, location.origin), request.signal);
+      await document.fonts.load('55px "Alice Regular"');
+      if (
+        this.disposed ||
+        this.replayRequest !== request ||
+        request.signal.aborted ||
+        this.ownLiveMatch
+      )
+        return;
+      this.loadingReplay = false;
+      this.replayExport = packet.playback;
+      this.show({ ...packet, canExportReplay: true });
+    } catch (error) {
+      if (this.disposed || this.replayRequest !== request || request.signal.aborted) return;
+      console.error(error);
+      this.loadingReplay = false;
+      this.show(
+        undefined,
+        i18n._t('Unable to load replay. Check the URL and cross-origin access.')
+      );
     }
   }
   async start() {
@@ -524,13 +571,7 @@ export class Bridge {
         return;
       }
       if (/^\/replay(\/|$)/.test(location.pathname)) {
-        this.loadingReplay = true;
-        this.show(undefined, i18n._t('Loading replay…'));
-        const packet = await replay();
-        this.replayExport = packet.playback;
-        await document.fonts.load('55px "Alice Regular"');
-        this.loadingReplay = false;
-        this.show({ ...packet, canExportReplay: true });
+        await this.startReplay(location.pathname + location.search + location.hash);
         return;
       }
       if (preview) {
@@ -607,6 +648,7 @@ export class Bridge {
             ...m.navigation,
             modal: this.nativeNavigation?.read() ?? '',
             watch: this.watchRoute,
+            replay: this.replayRoute,
           }),
           key: (n) =>
             JSON.stringify([
@@ -618,20 +660,25 @@ export class Bridge {
               n.lobby,
               n.modal,
               n.watch?.matchId,
+              n.replay,
             ]),
-          url: (n) => (n.watch ? '/watch/' + n.watch.matchId + '?lobby=' + n.watch.lobby : menuUrl),
+          url: (n) =>
+            n.replay ??
+            (n.watch ? '/watch/' + n.watch.matchId + '?lobby=' + n.watch.lobby : menuUrl),
           apply: (n) => {
             m.restoreNavigation(n);
             this.nativeNavigation?.apply(n.modal);
             if (n.watch) this.startWatching(n.watch);
-            else {
-              this.stopWatching();
+            else if (n.replay) {
+              if (n.replay !== this.replayRoute) void this.startReplay(n.replay);
+            } else {
+              this.stopViewing();
               this.schedule();
             }
           },
           canApply: (n) => m.canRestoreNavigation(n),
           locked: () =>
-            !!store.redux.getState().currentMatchId ||
+            this.ownLiveMatch ||
             m.pending ||
             !!m.issuedPhrase ||
             m.embeddedLoginLocked ||
@@ -639,7 +686,7 @@ export class Bridge {
             m.screen === 'welcome' ||
             this.nativeModalOpen ||
             !!m.drawResult?.challenge,
-          guard: () => !!store.redux.getState().currentMatchId,
+          guard: () => this.ownLiveMatch,
         });
         m.navigateBack = (destination) => {
           destination ??=
@@ -760,11 +807,13 @@ export class Bridge {
         return;
       }
       if (this.spectator) this.spectator.exit();
+      else if (this.replayRoute && this.history?.back()) return;
       else location.assign('/');
       return;
     }
     if (cmd === 'retryLoad') {
-      location.reload();
+      if (this.replayRoute) void this.startReplay(this.replayRoute);
+      else location.reload();
       return;
     }
     if (cmd === 'exportReplay') {
@@ -814,6 +863,12 @@ export class Bridge {
         );
         clearTimeout(this.resetCopy);
         this.resetCopy = setTimeout(() => this.showFeedback({ [field]: '' }), 1800);
+      } else if (url.origin === location.origin && /^\/replay(\/|$)/.test(url.pathname)) {
+        if (m && this.history) {
+          if (this.ownLiveMatch || m.pending) return;
+          void this.startReplay(url.pathname + url.search + url.hash);
+          this.history.sync();
+        } else location.assign(url.href);
       } else window.open(url.href, '_blank', 'noopener');
       return;
     }
@@ -1063,6 +1118,7 @@ export class Bridge {
     this.disposed = true;
     this.screenAwake.dispose();
     this.stop();
+    this.replayRequest?.abort();
     this.unsubscribe();
     for (const unsubscribe of this.preferenceSubscriptions) unsubscribe();
     this.history?.dispose();
