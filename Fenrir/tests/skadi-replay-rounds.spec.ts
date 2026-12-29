@@ -579,7 +579,18 @@ test('SKADI-080: window shades block settings and replay controls behind them', 
     controls.some((control) => control.name === 'game-settings-close-icon' && control.visible)
   ).toBe(true);
   await page.screenshot({ path: test.info().outputPath('settings-close-icon.png') });
-  await clickPosition(roundsPosition);
+  // The round-list button overlaps the settings close button at its center.
+  // Use its exposed bottom edge to exercise the shade without closing settings.
+  const closeBounds = await ui
+    .getByRole('button', { name: 'Close settings', exact: true })
+    .boundingBox();
+  const roundsPoint = {
+    x: roundsPosition.x + roundsPosition.width / 2,
+    y: roundsPosition.y + roundsPosition.height - 1,
+  };
+  expect(roundsPoint.y).toBeGreaterThan(closeBounds.y + closeBounds.height);
+  await page.mouse.click(roundsPoint.x, roundsPoint.y);
+  await expect(ui.getByText('Game settings', { exact: true })).toBeVisible();
   await clickPosition(nextPosition);
   expect(await position(page)).toEqual({ ...before, roundsOpen: false });
   await ui.getByRole('button', { name: 'Close settings', exact: true }).click();
