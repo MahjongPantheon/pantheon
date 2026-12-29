@@ -4,10 +4,12 @@ import { type Page } from '@playwright/test';
 import { test } from './utils/addon-test';
 import { canvasUi, expect, type CanvasLocator } from './utils/skadi-canvas';
 import { withScreenshotsOnTestFail } from './utils/screenshots';
+import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
 
 withScreenshotsOnTestFail();
 
 async function open(page: Page, screen = 'game-actions') {
+  await page.clock.install();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => {
     localStorage.setItem('skadi.snowEnabled', 'false');
@@ -17,6 +19,7 @@ async function open(page: Page, screen = 'game-actions') {
     new URL(`/screen-preview?embedded=1&screen=${screen}`, process.env.SKADI_URL).href
   );
   await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
+  await pauseSkadiTime(page);
 }
 
 async function center(control: CanvasLocator) {
@@ -43,6 +46,7 @@ for (const width of [640, 1280]) {
       const pressed = await control.getAttribute('aria-pressed');
       const point = await center(control);
       await page.mouse.move(point.x, point.y);
+      await advanceSkadiTime(page, 650);
       const hint = ui.getByRole('tooltip', { name, exact: true });
       await expect(hint).toBeVisible();
       const box = await hint.boundingBox();
@@ -52,6 +56,7 @@ for (const width of [640, 1280]) {
       expect(box.y + box.height).toBeLessThanOrEqual(width * 0.6);
       await expect(control).toHaveAttribute('aria-pressed', pressed!);
       await page.mouse.move(width / 2, 5);
+      await advanceSkadiTime(page, 16);
       await expect(ui.getByRole('tooltip')).toHaveCount(0);
     }
   });
@@ -72,8 +77,10 @@ test('disabled replay transport still explains its icon without moving playback'
   await expect(previous).toBeDisabled();
   const point = await center(previous);
   await page.mouse.move(point.x, point.y);
+  await advanceSkadiTime(page, 650);
   await expect(ui.getByRole('tooltip', { name: 'Previous round', exact: true })).toBeVisible();
   await page.mouse.click(point.x, point.y);
+  await advanceSkadiTime(page, 16);
   await expect(previous).toBeDisabled();
   await expect(ui.getByRole('tooltip')).toHaveCount(0);
 });
@@ -88,6 +95,7 @@ test('menu icon hints explain the current controls and currency shop entry', asy
   ]) {
     const point = await center(ui.getByRole('button', { name, exact: true }));
     await page.mouse.move(point.x, point.y);
+    await advanceSkadiTime(page, 650);
     await expect(ui.getByRole('tooltip', { name: hint, exact: true })).toBeVisible();
   }
 });
@@ -108,11 +116,13 @@ test.describe('touch explanations', () => {
         type: 'touchStart',
         touchPoints: [{ ...point, id: 1 }],
       });
+      await advanceSkadiTime(page, 650);
       await expect(ui.getByRole('tooltip', { name, exact: true })).toBeVisible();
       await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       await expect(control).toHaveAttribute('aria-pressed', pressed!);
       await expect(ui.getByRole('button', { name: 'Close settings', exact: true })).toHaveCount(0);
       await page.touchscreen.tap(point.x, point.y);
+      await advanceSkadiTime(page, 16);
       await expect(ui.getByRole('tooltip')).toHaveCount(0);
       if (name === 'Settings') {
         await expect(ui.getByRole('button', { name: 'Close settings', exact: true })).toBeVisible();
