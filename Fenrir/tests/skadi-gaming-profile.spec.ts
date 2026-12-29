@@ -227,13 +227,11 @@ test('menu header and gaming profile show the same stars for every rank', async 
     ['MASTER', 'Master', 5],
     ['GRANDMASTER', 'Grandmaster', 6],
   ] as const) {
-    await page.evaluate(async (value) => {
-      const path = '/app/testing/sceneInspection.ts';
-      const scene = (await import(path)).currentScene();
-      const state = scene.state();
+    await page.locator('.applicationCanvas').evaluate((canvas: any, value) => {
+      const state = canvas.skadiState();
       state.account.rating.rank = value;
       state.profile.rating.rank = value;
-      scene.client.update(JSON.stringify(state), performance.now());
+      canvas.skadiApply(state);
     }, rank);
     const badges = async () =>
       (await interfaceControls(page)).filter((control) =>
@@ -284,17 +282,15 @@ test('tab headers have square bottom-left corners in active and inactive states'
       await tab.click();
       await expect(tab).toHaveAttribute('aria-selected', 'true');
       await page.evaluate(() => window.__skadiUi.frame());
-      const shapes = await page.evaluate(async () => {
-        const path = '/app/testing/sceneInspection.ts';
-        const scene = (await import(path)).currentScene();
-        const controls = JSON.parse(scene.client.controls());
-        const panels = JSON.parse(scene.client.scene_inspect()).panels;
+      const shapes = await page.locator('.applicationCanvas').evaluate((canvas: any) => {
+        const controls = canvas.skadiControls();
+        const panels = canvas.skadiScene().panels;
         const find = (rect: number[]) =>
           panels.find((panel: any) =>
             panel.rect.every((value: number, index: number) => Math.abs(value - rect[index]) < 0.01)
           );
         const tabs = controls.filter((item: any) => item.role === 'tab');
-        const [x, y, w, h] = controls.find((item: any) => item.name === 'profile').rect;
+        const [x, y, w, h] = controls.find((item: any) => item.command === 'profile').rect;
         return {
           tabs: tabs.map((item: any) => find(item.rect)?.outline),
           body: find([x, y + 48, w, h - 48])?.outline,
@@ -473,7 +469,7 @@ test('gaming profile opens from the player name on home and lobby screens, with 
     pageBounds.y,
     0
   );
-  await expect(canvasUi(page).getByText('Advanced · 600 RP', { exact: true })).toBeVisible();
+  await expect(canvasUi(page).getByText('Rank: Advanced · 600 RP', { exact: true })).toBeVisible();
   await expect(canvasUi(page).getByRole('img', { name: 'Advanced', exact: true })).toBeVisible();
   const rankStars = profileControls.find((control) => control.name === 'profile-rank-stars')!;
   const rankText = profileControls.find((control) => control.name === 'profile-rank')!;
