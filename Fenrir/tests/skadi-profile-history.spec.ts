@@ -201,7 +201,7 @@ test('profile history shows only the latest twenty games, preserves tab scroll a
     newest.getByRole('button', { name: 'Tenhou6 JSON', exact: true }).click(),
   ]);
   await expect(jsonWindow).toHaveURL(new RegExp(`/replays/${id(35)}[.]tenhou6[.]json$`));
-  expect(new URL(jsonWindow.url()).hostname).toBe('njord.pantheon.local');
+  expect(new URL(jsonWindow.url()).hostname).toBe(new URL(process.env.NJORD_URL!).hostname);
   const exported = JSON.parse(await jsonWindow.locator('pre').innerText());
   expect(Object.keys(exported).sort()).toEqual(['log', 'name', 'ref', 'rule', 'sc', 'ver']);
   expect(exported.log).toEqual(JSON.parse(replay).log);
