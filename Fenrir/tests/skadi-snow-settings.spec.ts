@@ -178,7 +178,9 @@ test('snow and its checkbox stay disabled during gameplay without changing the p
 });
 
 test('the snow setting label follows the selected language', async ({ page, context }) => {
-  await context.addCookies([{ name: 'lng', value: 'ru', domain: '.pantheon.local', path: '/' }]);
+  await context.addCookies([
+    { name: 'lng', value: 'ru', domain: process.env.COOKIE_DOMAIN!, path: '/' },
+  ]);
   await page.clock.setFixedTime(new Date('2026-12-25T12:00:00Z'));
   await page.goto(new URL('/screen-preview?embedded=1&screen=home', process.env.SKADI_URL).href);
   await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');

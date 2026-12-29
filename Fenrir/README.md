@@ -12,6 +12,9 @@ therefore report flaky tests as failures.
 
 Fenrir uses Playwright as testing framework.
 
+Browser-cookie fixtures use `COOKIE_DOMAIN` from the selected environment for
+the `.pantheon.local` development hosts and `.pantheon.internal` CI hosts.
+
 By default, private game specs use `utils/addon-test.ts` to explicitly enable the optional
 frontend controls in every player context and authentication frame. Public specs
 retain the default-off environment. Account, nickname, message, practice-game and PWA journeys

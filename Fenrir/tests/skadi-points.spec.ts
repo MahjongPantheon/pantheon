@@ -44,7 +44,7 @@ for (const language of ['en', 'ru'] as const) {
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await context.addCookies([
-      { name: 'lng', value: language, domain: '.pantheon.local', path: '/' },
+      { name: 'lng', value: language, domain: process.env.COOKIE_DOMAIN!, path: '/' },
     ]);
     await page.goto(
       new URL('/screen-preview?embedded=1&screen=profile', process.env.SKADI_URL).href

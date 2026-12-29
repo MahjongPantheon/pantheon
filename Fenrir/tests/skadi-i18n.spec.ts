@@ -28,7 +28,9 @@ test('the login language popup updates Forseti, blocks the form and keeps the se
   page,
   context,
 }, info) => {
-  await context.addCookies([{ name: 'lng', value: 'en', domain: '.pantheon.local', path: '/' }]);
+  await context.addCookies([
+    { name: 'lng', value: 'en', domain: process.env.COOKIE_DOMAIN!, path: '/' },
+  ]);
   await page.goto(process.env.SKADI_URL!);
   const ui = canvasUi(page);
   const email = authUi(page).getByLabel('Email', { exact: true });
@@ -83,7 +85,9 @@ test('Skadi lobby language cards update the canvas and share preferences with Si
   test.setTimeout(90000);
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await context.addCookies([{ name: 'lng', value: 'en', domain: '.pantheon.local', path: '/' }]);
+  await context.addCookies([
+    { name: 'lng', value: 'en', domain: process.env.COOKIE_DOMAIN!, path: '/' },
+  ]);
   await page.goto(process.env.SKADI_URL!);
   const ui = canvasUi(page);
   const guest = authUi(page).getByRole('button', { name: 'Play anonymously', exact: true });
@@ -254,7 +258,7 @@ test('Little Sparrow shows localized lucky tickets and character stories', async
     ],
   ]) {
     await context.addCookies([
-      { name: 'lng', value: language, domain: '.pantheon.local', path: '/' },
+      { name: 'lng', value: language, domain: process.env.COOKIE_DOMAIN!, path: '/' },
     ]);
     const preview = new URL(
       '/screen-preview?embedded=1&screen=silver&portrait=female1',
@@ -340,7 +344,9 @@ test('replay language changes retain position, viewpoint and playback controls',
   context,
 }, info) => {
   test.setTimeout(90000);
-  await context.addCookies([{ name: 'lng', value: 'en', domain: '.pantheon.local', path: '/' }]);
+  await context.addCookies([
+    { name: 'lng', value: 'en', domain: process.env.COOKIE_DOMAIN!, path: '/' },
+  ]);
   const file = JSON.parse(
     readFileSync(new URL('../../Common/replay/testdata/usual.json', import.meta.url), 'utf8')
   );
@@ -386,7 +392,9 @@ test('changing language during a practice game retains the authenticated match',
   const { createReturningSkadiAccounts: createTestAccounts } = await import('./utils/skadi-auth');
   const { skadiStoreModule } = await import('./utils/skadi-hud');
   const [person] = await createTestAccounts(request, 1);
-  await context.addCookies([{ name: 'lng', value: 'en', domain: '.pantheon.local', path: '/' }]);
+  await context.addCookies([
+    { name: 'lng', value: 'en', domain: process.env.COOKIE_DOMAIN!, path: '/' },
+  ]);
   let connections = 0;
   page.on('websocket', (socket) => {
     if (socket.url().includes('/socket.io/')) connections++;

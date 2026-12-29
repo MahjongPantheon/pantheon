@@ -28,7 +28,9 @@ test('item update errors hide after five seconds and repeated failures restart t
 }) => {
   test.setTimeout(60_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await context.addCookies([{ name: 'lng', value: 'en', domain: '.pantheon.local', path: '/' }]);
+  await context.addCookies([
+    { name: 'lng', value: 'en', domain: process.env.COOKIE_DOMAIN!, path: '/' },
+  ]);
   const [person] = await createTestAccounts(request, 1);
   const shop = OnlineShopCollection.initialize({
     items: [

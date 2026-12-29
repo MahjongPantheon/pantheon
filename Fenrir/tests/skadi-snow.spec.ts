@@ -79,7 +79,7 @@ for (const deviceScaleFactor of [1, 2]) {
       const errors: string[] = [];
       page.on('pageerror', (error) => errors.push(error.message));
       await browserContext.addCookies([
-        { name: 'lng', value: 'en', domain: '.pantheon.local', path: '/' },
+        { name: 'lng', value: 'en', domain: process.env.COOKIE_DOMAIN!, path: '/' },
       ]);
       await open(page);
       await page.clock.runFor(12_000);

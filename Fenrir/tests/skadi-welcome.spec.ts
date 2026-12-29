@@ -60,9 +60,14 @@ async function signIn(
   await expect(response).toBeOK();
   const identity = await response.json();
   await page.context().addCookies([
-    { name: 'pid', value: String(identity.personId), domain: '.pantheon.local', path: '/' },
-    { name: 'auth', value: identity.authToken, domain: '.pantheon.local', path: '/' },
-    { name: 'lng', value: 'en', domain: '.pantheon.local', path: '/' },
+    {
+      name: 'pid',
+      value: String(identity.personId),
+      domain: process.env.COOKIE_DOMAIN!,
+      path: '/',
+    },
+    { name: 'auth', value: identity.authToken, domain: process.env.COOKIE_DOMAIN!, path: '/' },
+    { name: 'lng', value: 'en', domain: process.env.COOKIE_DOMAIN!, path: '/' },
   ]);
   await page.goto(process.env.SKADI_URL!);
   return {
@@ -124,7 +129,7 @@ test('all supported welcome translations reach the real text boxes and fit with 
       if (item.entry.includes('Eastern Harbour')) expect(item.translation).toContain(townStem);
     }
     await context.addCookies([
-      { name: 'lng', value: language, domain: '.pantheon.local', path: '/' },
+      { name: 'lng', value: language, domain: process.env.COOKIE_DOMAIN!, path: '/' },
     ]);
     await page.goto(process.env.SKADI_URL!);
     await interfaceScreen(page, 'welcome');
