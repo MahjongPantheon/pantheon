@@ -304,6 +304,10 @@ Browser-test details learned during this work:
   real frame rather than replaying thousands of frames. Keep `runFor` for
   intermediate animation and particle-physics evolution, real time for frame
   performance, and server-side fake clocks for service-owned deadlines.
+- Bound functional animation settling by the virtual time advanced, while keeping
+  the outer test timeout. A real-time polling limit around mocked frames can fail
+  on a slower software GPU even when the animation meets its virtual deadline.
+  Preserve every frame when checking flight textures or trajectories.
 - Pause the fake clock only after startup/decode is ready, using a comfortably future deadline
   (for example one second). Image decoding may need frames. Restart the loader after pausing
   for deterministic gate boundaries. Trigger product actions through actual pointer input.
