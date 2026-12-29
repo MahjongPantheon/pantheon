@@ -491,6 +491,7 @@ test('SKADI-068: lobby and practice music fade between screens and saved canvas 
   await page.goto(process.env.SKADI_URL!);
   const lobbyDuration = Math.round((await decodedClip(page, 'lobby.mp3')).duration);
   const gameDuration = Math.round((await decodedClip(page, 'game.mp3')).duration);
+  const riichiDuration = Math.round((await decodedClip(page, 'riichi.mp3')).duration);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await expect
     .poll(async () => (await music(page)).map((event) => Math.round(event.duration)))
@@ -538,11 +539,15 @@ test('SKADI-068: lobby and practice music fade between screens and saved canvas 
     canvasUi(page).getByRole('slider', { name: 'Character voices volume', exact: true })
   ).toBeEnabled();
   await canvasUi(page).getByRole('button', { name: 'Music: off', exact: true }).click();
-  await expect
-    .poll(async () => (await music(page)).map((event) => Math.round(event.duration)), {
-      timeout: 20_000,
-    })
-    .toEqual([gameDuration]);
+  await expect(async () => {
+    // A bot can declare Riichi while the saved mute preference is being checked.
+    const hasRiichi = await page
+      .locator('.applicationCanvas')
+      .evaluate((canvas: any) => canvas.skadiState().currentRound.riichi.some(Boolean));
+    expect((await music(page)).map((event) => Math.round(event.duration))).toEqual([
+      hasRiichi ? riichiDuration : gameDuration,
+    ]);
+  }).toPass({ timeout: 20_000 });
   await page.screenshot({ path: 'test-results/skadi-audio-controls.png' });
 });
 
