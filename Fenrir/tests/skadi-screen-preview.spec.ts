@@ -243,8 +243,10 @@ test('tournament lobbies without an unfinished own table give chat the full heig
     expect(current.some((control) => control.name === 'tournament-table-panel')).toBe(false);
     expect(current.some((control) => control.name.startsWith('tournament-player-'))).toBe(false);
     const chat = current.find((control) => control.name === 'lobby-chat')!;
+    const rules = current.find((control) => control.name === 'lobby-rules')!;
     const watch = current.find((control) => control.name === 'watch-games')!;
-    expect(chat.bounds.y).toBeCloseTo(watch.bounds.y, 0);
+    expect(chat.bounds.y).toBeCloseTo(rules.bounds.y, 0);
+    expect(watch.bounds.y).toBeGreaterThanOrEqual(rules.bounds.y + rules.bounds.height);
     expect(chat.bounds.height).toBeGreaterThan(400);
   }
 });
@@ -957,6 +959,14 @@ test('challenge screens show the introduction title only for a new offer', async
   const passed =
     'I was still plotting my comeback when they put up the scores! Got room for a captain?';
   const farewell = 'Wave if you pass the Moon Gate. I’ll see you.';
+  const winConditions: Record<string, string> = {
+    offer:
+      "Finish a tonpuusen game with more points than your new acquaintance, and they will join your team. The AI players' scores don't matter. Declining or forfeiting ends the challenge.",
+    resume:
+      'Finish the full East-only game with more points than the visitor to recruit them. Winning one hand is not enough.',
+  };
+  const leavingRules =
+    'Declining or forfeiting ends this invitation. Closing all game windows pauses the game; you can resume while the invitation remains active.';
   for (const [screen, portrait, speech, actions] of [
     ['offer', 'male3', request, ['Play challenge', 'Decline']],
     ['resume', 'male3', request, ['Resume challenge']],
@@ -972,6 +982,15 @@ test('challenge screens show the introduction title only for a new offer', async
     const current = (await controls(page.mainFrame())).filter((control) => control.visible);
     const dialogue = current.find((control) => control.name === 'challenge-speech')!;
     expect(dialogue).toMatchObject({ text: speech, inViewport: true });
+    const winCondition = winConditions[screen];
+    expect(current.find((control) => control.name === 'challenge-win-condition')).toEqual(
+      winCondition ? expect.objectContaining({ text: winCondition, inViewport: true }) : undefined
+    );
+    expect(current.find((control) => control.name === 'challenge-leaving-rules')).toEqual(
+      screen === 'resume'
+        ? expect.objectContaining({ text: leavingRules, inViewport: true })
+        : undefined
+    );
     const headings = current.filter((control) => control.role === 'heading');
     expect(headings.map((control) => control.text)).toEqual(
       screen === 'offer' ? ['New acquaintance!'] : []
@@ -1002,6 +1021,8 @@ test('challenge screens show the introduction title only for a new offer', async
     expect(current.filter((control) => control.text).map((control) => control.text)).toEqual([
       ...(screen === 'offer' ? ['New acquaintance!'] : []),
       speech,
+      ...(winCondition ? [winCondition] : []),
+      ...(screen === 'resume' ? [leavingRules] : []),
       ...actions,
     ]);
     await page.screenshot({ path: info.outputPath('challenge-' + screen + '.png') });
