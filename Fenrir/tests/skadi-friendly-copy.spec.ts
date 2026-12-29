@@ -2,6 +2,7 @@
 
 import { test } from './utils/addon-test';
 import { canvasUi, expect } from './utils/skadi-canvas';
+import { advanceSkadiTime } from './utils/skadi-clock';
 import { withScreenshotsOnTestFail } from './utils/screenshots';
 
 withScreenshotsOnTestFail();
@@ -77,8 +78,7 @@ for (const width of [1280, 640]) {
       const advanceTo = async (time: number) => {
         const now = await page.evaluate(() => Date.now());
         expect(time).toBeGreaterThanOrEqual(now);
-        await page.clock.runFor(time - now);
-        await paint();
+        await advanceSkadiTime(page, time - now);
       };
       await advanceTo(first.at + 3000);
       if (width === 640)

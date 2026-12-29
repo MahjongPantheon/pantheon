@@ -22,6 +22,7 @@ import type { ReplayGame } from '../../Common/replay/model';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { withScreenshotsOnTestFail } from './utils/screenshots';
 import { replayIdle } from './utils/skadi-replay';
+import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
 
 withScreenshotsOnTestFail();
 test.use({ viewport: { width: 960, height: 720 } });
@@ -283,6 +284,7 @@ test('SKADI-079: round list shows results, pauses playback and seeks to opening 
   page,
 }) => {
   test.setTimeout(120_000);
+  await page.clock.install();
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await openReplay(page);
@@ -314,11 +316,13 @@ test('SKADI-079: round list shows results, pauses playback and seeks to opening 
   await expect(tsumo).toContainText('Menzentsumo (1 han)');
   const rows = dialog.getByRole('button').filter({ hasText: /honba/ });
   expect(await rows.all()).toHaveLength(8);
+  await pauseSkadiTime(page);
   const bounds = await page.locator('.applicationCanvas').boundingBox();
   await page.mouse.click(bounds!.x + 5, bounds!.y + 5);
-  await page.waitForTimeout(1000);
+  await advanceSkadiTime(page, 1000);
   expect(await position(page)).toEqual(paused);
   await page.screenshot({ path: test.info().outputPath('played-rounds.png') });
+  await page.clock.resume();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await replayIdle(page);

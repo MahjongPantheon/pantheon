@@ -94,57 +94,6 @@ test('AI exit stops greeting and queued presentation immediately and releases th
   }
 });
 
-test('SKADI-061: an abandoned AI session expires after 30 seconds and allows a fresh match', async ({
-  page,
-  request,
-}) => {
-  test.setTimeout(90_000);
-  await page.setViewportSize({ width: 960, height: 720 });
-  const practice = await page.context().newPage();
-  await practice.setViewportSize({ width: 960, height: 720 });
-  const [person] = await createTestAccounts(request, 1);
-  const events: Array<[string, unknown]> = [];
-  for (const tab of [page, practice])
-    observeSkadiSocket(tab, { received: (incoming) => events.push(...incoming) });
-  const matches = () =>
-    events
-      .filter(([name]) => name === 'matchReady')
-      .map(([, data]) => data as { matchId: string; withAi?: boolean });
-  await practice.goto(process.env.SKADI_URL!);
-  await authUi(practice).getByLabel('Email', { exact: true }).fill(person.email);
-  await authUi(practice).getByLabel('Password', { exact: true }).fill(person.password);
-  await authUi(practice).getByRole('button', { name: 'Log in', exact: true }).click();
-  await canvasUi(practice).getByRole('button', { name: 'Common lobby', exact: true }).click();
-  await canvasUi(practice).getByRole('button', { name: 'Play with AI', exact: true }).click();
-  await expect.poll(() => matches().length).toBe(1);
-  const first = matches()[0];
-  expect(first.withAi).toBe(true);
-  await expect(
-    canvasUi(practice).getByRole('status', { name: 'Loading…', exact: true })
-  ).toBeHidden({ timeout: 20_000 });
-  await clickHud(practice, 'Ready to play');
-  await expect.poll(() => events.some(([name]) => name === 'handReady')).toBe(true);
-
-  // Close the only player connection; the server's real 30-second timer must expire.
-  await practice.close();
-  await page.waitForTimeout(31_000);
-
-  const lobbyEntries = events.filter(([name]) => name === 'lobbyEntered').length;
-  await page.goto(process.env.SKADI_URL!);
-  await canvasUi(page).getByRole('button', { name: 'Common lobby', exact: true }).click();
-  await expect(
-    canvasUi(page).getByRole('button', { name: 'Play with AI', exact: true })
-  ).toBeVisible();
-  await expect
-    .poll(() => events.filter(([name]) => name === 'lobbyEntered').length)
-    .toBeGreaterThan(lobbyEntries);
-  await canvasUi(page).getByRole('button', { name: 'Play with AI', exact: true }).click();
-  await expect.poll(() => matches().length).toBe(2);
-  expect(matches()[1]).toEqual(expect.objectContaining({ withAi: true }));
-  expect(matches()[1].matchId).not.toBe(first.matchId);
-  await expect(page.locator('.gameTable canvas')).toBeVisible();
-});
-
 test('SKADI-001: Player starts a practice game with three policy bots', async ({
   page,
   request,

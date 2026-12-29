@@ -17,6 +17,7 @@
 
 import { test } from './utils/addon-test';
 import { expect } from '@playwright/test';
+import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
 
 for (const [lastRound, round, label] of [
   [3, 3, 'East 4'],
@@ -28,11 +29,11 @@ for (const [lastRound, round, label] of [
   [7, 11, 'West 4'],
 ] as const) {
   test(`オーラス precedes the deal in ${label} and its dealer repeat`, async ({ page }) => {
+    await page.clock.install();
     await page.goto(new URL('/__scene-tests__', process.env.SKADI_URL).href);
     await page.waitForFunction(() => (window as any).__skadiSceneTest);
     await page.evaluate(() => (window as any).__skadiSceneTest.whenIdle());
-    await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.locator('.applicationCanvas').evaluate(
       (canvas: any, { last, current }) => {
         const state = canvas.skadiState();
@@ -60,34 +61,41 @@ for (const [lastRound, round, label] of [
           .tiles.filter((tile: any) => tile.zone === 'hand')
           .map((tile: any) => tile.matrix)
       );
-    await page.clock.runFor(96);
+    await advanceSkadiTime(page, 96);
     expect((await announcement()).label).toBe('オーラス');
     expect((await announcement()).alpha).toBeGreaterThan(0.3);
     expect((await announcement()).alpha).toBeLessThan(0.7);
     const beforeDeal = await hand();
     expect(beforeDeal.length).toBeGreaterThan(0);
-    await page.clock.runFor(608);
+    await advanceSkadiTime(page, 608);
     expect((await announcement()).alpha).toBe(1);
     expect(await hand()).toEqual(beforeDeal);
     await page.screenshot({ path: test.info().outputPath('last-hand.png') });
-    await page.clock.runFor(192);
+    await advanceSkadiTime(page, 192);
     expect((await announcement()).alpha).toBeGreaterThan(0.3);
     expect((await announcement()).alpha).toBeLessThan(0.7);
-    await page.clock.runFor(160);
+    await advanceSkadiTime(page, 160);
     expect(await announcement()).toBeUndefined();
     expect(await hand()).not.toEqual(beforeDeal);
-    await page.clock.runFor(2400);
+    await advanceSkadiTime(page, 2400);
+    await expect
+      .poll(() =>
+        page
+          .locator('.applicationCanvas')
+          .evaluate((canvas: any) => canvas.skadiScene().activity.presentation.busy)
+      )
+      .toBe(false);
     await page.locator('.applicationCanvas').evaluate((canvas: any) => {
       canvas.skadiApply(canvas.skadiState());
     });
-    await page.clock.runFor(96);
+    await advanceSkadiTime(page, 96);
     expect(await announcement()).toBeUndefined();
     await page.locator('.applicationCanvas').evaluate((canvas: any) => {
       const state = canvas.skadiState();
       state.currentRound.tableState.honbaCount++;
       canvas.skadiApply(state);
     });
-    await page.clock.runFor(96);
+    await advanceSkadiTime(page, 96);
     expect((await announcement()).label).toBe('オーラス');
   });
 }

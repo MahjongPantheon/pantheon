@@ -3,6 +3,7 @@
 import { type Page } from '@playwright/test';
 import { test } from './utils/addon-test';
 import { canvasUi, expect, type CanvasLocator } from './utils/skadi-canvas';
+import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
 import { withScreenshotsOnTestFail } from './utils/screenshots';
 
 withScreenshotsOnTestFail();
@@ -27,6 +28,7 @@ test('help defaults on, persists an opt-out and can be re-enabled with the keybo
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.clock.install();
   await open(page);
   const ui = canvasUi(page);
   const settings = ui.getByRole('button', { name: 'Settings', exact: true });
@@ -45,10 +47,12 @@ test('help defaults on, persists an opt-out and can be re-enabled with the keybo
   expect(await page.evaluate(() => localStorage.getItem('skadi.helpPopups'))).toBe('false');
   await close.click();
   await expect(ui.getByRole('dialog', { name: 'Game settings', exact: true })).toBeHidden();
+  await pauseSkadiTime(page);
   const team = await center(ui.getByRole('button', { name: 'My team', exact: true }));
   await page.mouse.move(team.x, team.y);
-  await page.waitForTimeout(800);
+  await advanceSkadiTime(page, 800);
   await expect(ui.getByRole('tooltip')).toHaveCount(0);
+  await page.clock.resume();
   await page.reload();
   await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
   await settings.click();

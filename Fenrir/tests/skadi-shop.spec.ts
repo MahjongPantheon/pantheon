@@ -21,6 +21,7 @@ import { withScreenshotsOnTestFail } from './utils/screenshots';
 import { authUi } from './utils/skadi-auth';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { interfaceControls, interfaceScreen } from './utils/skadi-interface';
+import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
 
 withScreenshotsOnTestFail();
 test.use({ actionTimeout: 15000 });
@@ -42,6 +43,7 @@ test('Skadi shop: buy, equip, preview, persist and rotate purchased backgrounds'
   };
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  await page.clock.install();
   await page.setViewportSize({ width: 1280, height: 768 });
   await page.goto(process.env.SKADI_URL!);
   await interfaceScreen(page, 'login');
@@ -218,10 +220,13 @@ test('Skadi shop: buy, equip, preview, persist and rotate purchased backgrounds'
         )
       )
       .toBe(2);
-    await page.waitForTimeout(1000);
+    await pauseSkadiTime(page);
+    await advanceSkadiTime(page, 1000);
     expect(await loadingSource()).toBe(first);
-    await expect.poll(loadingSource, { timeout: 13000 }).not.toBe(first);
+    await advanceSkadiTime(page, 10_000);
+    await expect.poll(loadingSource).not.toBe(first);
   } finally {
+    await page.clock.resume();
     release();
   }
   await page.unrouteAll({ behavior: 'wait' });
