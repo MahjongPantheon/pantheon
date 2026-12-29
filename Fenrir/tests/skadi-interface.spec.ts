@@ -41,6 +41,15 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
   const context = await canvas.evaluateHandle(
     (element: HTMLCanvasElement) => element.getContext('webgl2') ?? element.getContext('webgl')
   );
+  const settledPortrait = () =>
+    expect
+      .poll(async () => {
+        const portrait = (await interfaceControls(page)).find(
+          (control) => control.name === 'menu-portrait'
+        );
+        return !!portrait?.visible && portrait.alpha === 1;
+      })
+      .toBe(true);
   const sameCanvas = async () => {
     await expect(page.locator('canvas')).toHaveCount(1);
     const box = (await canvas.boundingBox())!;
@@ -68,7 +77,7 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
   await clickInterface(page, 'login-submit');
   await interfaceScreen(page, 'home');
   await expect(canvasUi(page).getByRole('button', { name: 'My team', exact: true })).toBeEnabled();
-  await page.waitForTimeout(500);
+  await settledPortrait();
   await page.screenshot({ path: info.outputPath('home-desktop.png') });
   const homeControls = await canvasUi(page).all();
   const iconScale = (await canvas.boundingBox())!.width / 1280;
@@ -313,7 +322,17 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
   await page.keyboard.press('Escape');
   await interfaceScreen(page, 'home');
   await page.setViewportSize({ width: 390, height: 640 });
-  await page.waitForTimeout(200);
+  await expect
+    .poll(() =>
+      canvas.evaluate((element: HTMLCanvasElement) => {
+        const bounds = element.getBoundingClientRect();
+        return (
+          element.width === Math.round(bounds.width * devicePixelRatio) &&
+          element.height === Math.round(bounds.height * devicePixelRatio)
+        );
+      })
+    )
+    .toBe(true);
   await interfaceScreen(page, 'home');
   await expect(
     canvasUi(page).getByRole('dialog', { name: 'Landscape orientation required' })
@@ -325,7 +344,7 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
   await page.screenshot({ path: info.outputPath('home-small-landscape.png') });
   await clickInterface(page, 'characters-open');
   await interfaceScreen(page, 'characters');
-  await page.waitForTimeout(500);
+  await settledPortrait();
   await page.screenshot({ path: info.outputPath('characters-small-landscape.png') });
   await clickInterface(page, 'menu-back');
   await clickInterface(page, 'common-lobby');
