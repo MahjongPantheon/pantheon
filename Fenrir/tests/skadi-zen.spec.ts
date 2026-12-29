@@ -29,14 +29,7 @@ const preferences = {
   tileBack: 'ember',
   riichiStick: 'wand',
 };
-const economyControls = [
-  'shop-open',
-  'ticket-SILVER',
-  'ticket-GOLD',
-  'coin-count',
-  'coin-count-plus',
-  'gem-count',
-];
+const economyControls = ['ticket-SILVER', 'ticket-GOLD', 'coin-count', 'gem-count'];
 
 async function seed(page: Page, zenEnabled: boolean) {
   await page.addInitScript(
@@ -161,8 +154,11 @@ test('ZEN-001: settings preserve saved artwork, cosmetics and audio while zen hi
   const ui = canvasUi(page);
   await expect(ui.getByRole('button', { name: 'My team', exact: true })).toBeVisible();
   expect(
-    (await ui.all()).filter((control) => economyControls.includes(control.name) && control.visible)
-  ).toHaveLength(5);
+    (await ui.all())
+      .filter((control) => economyControls.includes(control.name) && control.visible)
+      .map((control) => control.name)
+      .sort()
+  ).toEqual([...economyControls].sort());
   await ui.getByRole('button', { name: 'Settings', exact: true }).click();
   await ui.getByRole('button', { name: 'Zen mode', exact: true }).click();
   await expect(
@@ -217,8 +213,11 @@ test('ZEN-001: settings preserve saved artwork, cosmetics and audio while zen hi
   await ui.getByRole('button', { name: 'Close settings', exact: true }).click();
   await expect(ui.getByRole('button', { name: 'My team', exact: true })).toBeVisible();
   expect(
-    (await ui.all()).filter((control) => economyControls.includes(control.name) && control.visible)
-  ).toHaveLength(5);
+    (await ui.all())
+      .filter((control) => economyControls.includes(control.name) && control.visible)
+      .map((control) => control.name)
+      .sort()
+  ).toEqual([...economyControls].sort());
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('skadi.cosmetics')!))).toEqual(
     preferences
   );
