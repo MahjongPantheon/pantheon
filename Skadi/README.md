@@ -478,7 +478,7 @@ uploads and native decoding still cost time; a rewrite alone proves no FPS gain.
 Run the original browser assertions against the Rust development service:
 
 ```sh
-./run task Fenrir run skadi --project=chromium --workers=1 --retries=0
+./run task Fenrir run skadi --no-deps --workers=1 --retries=0
 bash Skadi/tests/multiplayer.sh
 bash Skadi/tests/character-challenges.sh
 bash Skadi/tests/messages.sh

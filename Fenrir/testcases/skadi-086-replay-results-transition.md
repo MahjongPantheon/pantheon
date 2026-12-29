@@ -6,4 +6,4 @@
 4. Confirm that results close, table controls return and navigation moves back to its table position.
 5. Confirm that the Babylon scene identity stays unchanged throughout the transition.
 
-Run `./run task Fenrir run skadi-replay-rounds.spec.ts --grep SKADI-086 --workers=1 --retries=0` against the development stack.
+Run `./run task Fenrir run skadi-replay-rounds.spec.ts --no-deps --grep SKADI-086 --workers=1 --retries=0` against the development stack.

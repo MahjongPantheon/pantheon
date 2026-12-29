@@ -252,8 +252,10 @@ before/after hardware FPS benchmark.
   per-action `hud-action-*` GUI controls no longer exist. Pause offscreen player
   fixture canvases while a spectator warms its cache, keeping the real server
   delay and all waiting/countdown assertions intact.
-- Keep GPU/browser validation sequential and separate from CPU-heavy builds/unit
-  runs. HMR source edits during a browser run can invalidate captured module URLs.
+- Keep table rendering, particle simulations and frame-performance captures at
+  one worker and separate from CPU-heavy builds/unit runs. Lightweight menu and
+  DOM/API cases on Fenrir's explicit parallel allowlist may use four workers.
+  HMR source edits during any browser run can invalidate captured module URLs.
 
 ## Validation and profiling workflow
 
@@ -262,8 +264,8 @@ Use development containers through the root runner, and inspect `tmp/<service>_*
 ```sh
 ./run test Skadi
 ./run lint Skadi Fenrir
-./run task Fenrir run skadi-bootstrap-loading.spec.ts skadi-loading-background-gate.spec.ts skadi-character-performance.spec.ts --project=chromium --workers=1 --retries=0
-./run task Fenrir run skadi-assets.spec.ts skadi-zen.spec.ts skadi-cached-artwork.spec.ts skadi-artwork-preparation.spec.ts skadi-portrait-loading.spec.ts --project=chromium --workers=1 --retries=0
+./run task Fenrir run skadi-bootstrap-loading.spec.ts skadi-loading-background-gate.spec.ts skadi-character-performance.spec.ts --no-deps --workers=1 --retries=0
+./run task Fenrir run skadi-assets.spec.ts skadi-zen.spec.ts skadi-cached-artwork.spec.ts skadi-artwork-preparation.spec.ts skadi-portrait-loading.spec.ts --no-deps --workers=1 --retries=0
 bash Skadi/tests/pwa.sh
 ./run task Fenrir profile-skadi review-menu menu
 ./run task Fenrir profile-skadi review-opening initial-deal
@@ -283,8 +285,25 @@ Browser-test details learned during this work:
 - Do not edit app source while a suite runs: Vite HMR can reload the page or create duplicate
   optimized-module identities. Resolve the real EngineStore import from the served inspection
   module before navigation instead of guessing its optimized URL.
-- Run Playwright commands sequentially; they share/wipe `test-results`. Do not run CPU-heavy
-  unit/lint workloads alongside GPU/frame measurements. Keep workers at one for these cases.
+- Run separate Playwright commands sequentially; they share/wipe `test-results`.
+  The default Fenrir run schedules its lightweight allowlist with four workers,
+  then runs all other specs in the one-worker `chromium-isolated` phase. New
+  specs start isolated. Do not run CPU-heavy unit/lint workloads alongside
+  GPU/frame measurements. Focused runs need `--no-deps`; otherwise Playwright
+  includes the entire isolated teardown phase even with file or grep filters.
+- The 29 December local comparison passed nine menu/label cases in 16.2 seconds
+  with one worker and 11.1 seconds with four. A 17-case tile/particle batch passed
+  completely with one worker in 2.2 minutes. Four workers took 1.7 minutes but
+  two snow checks timed out with execution-context destruction during cleanup;
+  individual rendering cases were three to four times slower. Do not treat that
+  failed run as a speedup or raise rendering timeouts to accommodate contention.
+- Install `page.clock` before navigation. Rust/Wasm receives JavaScript
+  `performance.now()` and `Date.now()` values, so browser fake time controls its
+  animation and deadline clocks without a separate Wasm clock API. For deadline
+  endpoints, `Fenrir/tests/utils/skadi-clock.ts` fast-forwards and renders one
+  real frame rather than replaying thousands of frames. Keep `runFor` for
+  intermediate animation and particle-physics evolution, real time for frame
+  performance, and server-side fake clocks for service-owned deadlines.
 - Pause the fake clock only after startup/decode is ready, using a comfortably future deadline
   (for example one second). Image decoding may need frames. Restart the loader after pausing
   for deterministic gate boundaries. Trigger product actions through actual pointer input.

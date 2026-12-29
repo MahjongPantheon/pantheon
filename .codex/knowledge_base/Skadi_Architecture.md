@@ -76,7 +76,7 @@ and `compose.yaml`/`compose.dev.yaml` for networking changes.
 ./run lint Skadi Fenrir
 ./run test Skadi
 ./run task Skadi build development
-./run task Fenrir run skadi-scene.spec.ts skadi-meld-layout.spec.ts --project=chromium --workers=1 --retries=0
+./run task Fenrir run skadi-scene.spec.ts skadi-meld-layout.spec.ts --no-deps --workers=1 --retries=0
 bash Skadi/tests/multiplayer.sh
 bash Skadi/tests/character-challenges.sh
 bash Skadi/tests/messages.sh

@@ -71,8 +71,8 @@ Validation through the development containers:
 ./run test Skadi
 ./run lint Skadi Fenrir
 ./run task Skadi wasm
-./run task Fenrir run skadi-snow.spec.ts --project=chromium --workers=1 --retries=0
-./run task Fenrir run skadi-snow-settings.spec.ts skadi-sakura.spec.ts --project=chromium --workers=1 --retries=0
+./run task Fenrir run skadi-snow.spec.ts --no-deps --workers=1 --retries=0
+./run task Fenrir run skadi-snow-settings.spec.ts skadi-sakura.spec.ts --no-deps --workers=1 --retries=0
 ```
 
 Native tests cover piles, wind/terminal speed, mass conservation, support removal,

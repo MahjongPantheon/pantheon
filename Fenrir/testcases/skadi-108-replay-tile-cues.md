@@ -3,7 +3,7 @@
 Run against the development stack:
 
 ```sh
-./run task Fenrir run skadi-replay-tiles.spec.ts --project=chromium --workers=1 --retries=0
+./run task Fenrir run skadi-replay-tiles.spec.ts --no-deps --workers=1 --retries=0
 ```
 
 The ordinary replay loader receives a deterministic round with four tenpai hands.

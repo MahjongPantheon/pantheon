@@ -12,7 +12,7 @@ exercise Skadi, Forseti's embedded login, Frey accounts and Njord practice games
 ## Preconditions and test data
 
 Run against the development stack using
-`./run task Fenrir run skadi-assets.spec.ts --project=chromium --workers=1 --retries=0`.
+`./run task Fenrir run skadi-assets.spec.ts --no-deps --workers=1 --retries=0`.
 Each account-backed test creates its own ordinary account with a unique email.
 Browser contexts start with independent caches and preferences. Network routes
 hold selected image responses so cached/fast downloads cannot hide regressions.

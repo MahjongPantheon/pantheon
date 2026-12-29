@@ -9,4 +9,4 @@ leaves, with no remaining lift or matching highlights afterward.
 Sorting must refresh the tile beneath a stationary pointer and leave pointer-out
 events working for the refreshed tile.
 
-Run `./run task Fenrir run skadi-scene.spec.ts --grep 'SKADI-107|SKADI-037|SKADI-005' --project=chromium --workers=1 --retries=0`.
+Run `./run task Fenrir run skadi-scene.spec.ts --grep 'SKADI-107|SKADI-037|SKADI-005' --no-deps --workers=1 --retries=0`.

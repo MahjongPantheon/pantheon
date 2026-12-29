@@ -461,7 +461,7 @@ For the source-mounted CI flow, stop development and run:
 
 ```
 ./run e2e prepare
-./run exec Fenrir env SKADI_EXPECT_MODE=production bash tasks.sh run skadi-startup.spec.ts --project=chromium --workers=1 --retries=0
+./run exec Fenrir env SKADI_EXPECT_MODE=production bash tasks.sh run skadi-startup.spec.ts --no-deps --workers=1 --retries=0
 ./run e2e skadi
 PANTHEON_STACK_MODE=source ./run e2e run
 ```

@@ -60,7 +60,7 @@ jobs:
       - name: Check compiled Skadi startup
         id: skadi_production
         run: |
-          bin/pantheon exec Fenrir env SKADI_EXPECT_MODE=production bash tasks.sh run skadi-startup.spec.ts --project=chromium --workers=1 --retries=0
+          bin/pantheon exec Fenrir env SKADI_EXPECT_MODE=production bash tasks.sh run skadi-startup.spec.ts --project=chromium --no-deps --workers=1 --retries=0
         env:
           ENV_FILENAME: .env.e2e
 
@@ -68,7 +68,7 @@ jobs:
         id: skadi_setup
         run: |
           bin/pantheon e2e skadi
-          bin/pantheon exec Fenrir env SKADI_EXPECT_MODE=development bash tasks.sh run skadi-startup.spec.ts --project=chromium --workers=1 --retries=0
+          bin/pantheon exec Fenrir env SKADI_EXPECT_MODE=development bash tasks.sh run skadi-startup.spec.ts --project=chromium --no-deps --workers=1 --retries=0
         env:
           ENV_FILENAME: .env.e2e
 

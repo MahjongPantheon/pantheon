@@ -39,7 +39,7 @@ including Kyushukyuhai. Both use outlined glyphs with the original violet palett
 
 - `./run test Skadi` checks camera inversion, mesh dimensions, tile layout,
   procedural geometry, and the [captured effect poses and shadow masks](tests/fixtures/README.md).
-- `./run task Fenrir run skadi-scene.spec.ts skadi-meld-layout.spec.ts --project=chromium --workers=1 --retries=0`
+- `./run task Fenrir run skadi-scene.spec.ts skadi-meld-layout.spec.ts --no-deps --workers=1 --retries=0`
   exercises real 3D presentation and picking, screenshots, and all five meld types
   from every supplier direction and all four viewpoints.
 - `./run task Skadi parity` compares the Rust projection with every Common replay
@@ -91,7 +91,7 @@ client; no comparison service is required. Application bundles reject Babylon pa
 Run the complete Skadi selection against the canonical development client:
 
 ```sh
-./run task Fenrir run skadi --project=chromium --workers=1 --retries=0
+./run task Fenrir run skadi --no-deps --workers=1 --retries=0
 ```
 
 The follow-up restores the native menus, profile, lobby/chat, replay wall, result

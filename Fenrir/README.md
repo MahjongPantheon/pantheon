@@ -6,11 +6,46 @@ Goals:
 - performance testing
 - try to set things on fire as much as possible
 
-CI retries failed tests twice to collect diagnostics, but a test that passes only
-on retry still fails the run (`failOnFlakyTests`). The workflow and results table
-therefore report flaky tests as failures.
+CI retries a failed test once to collect its diagnostic trace. A test that passes
+only on retry still fails the run (`failOnFlakyTests`), so further retries cannot
+make CI green. The workflow and results table report flaky tests as failures.
 
 Fenrir uses Playwright as testing framework.
+
+The default run uses four workers for independent browser contexts, generated
+accounts and uniquely named events. A separate `chromium-isolated` project runs
+with one worker after that phase. The explicit parallel allowlist in
+`playwright.config.ts` covers independent DOM/API journeys and lightweight menu
+fixtures. Table rendering, particle simulations, real frame measurements,
+multiplayer pages and disposable fixture suites stay isolated. New specs start
+in the isolated phase until their resource use is checked. Concurrent table and
+particle tests contended for the software GPU in local measurements and caused
+browser execution-context failures; increasing their worker count is unsafe.
+
+Run the complete suite with `./run task Fenrir run`. A focused ordinary spec can
+use `--project=chromium --no-deps`; a focused isolated spec uses
+`--project=chromium-isolated --no-deps`. Playwright schedules the isolated phase
+as a teardown so failures in ordinary tests cannot suppress it. Without
+`--no-deps`, teardown projects run in full even when a file or grep filter is
+supplied.
+The disposable fixture scripts select the latter automatically. An explicit
+`--workers=1` remains available for diagnosis and Playwright UI stays serial.
+
+Related assertions share one rendered fixture when their setup is identical:
+watch-list progress and friendly-game labels run together for each language and
+viewport; achievement number/case and English seat wording share their page.
+The login journey checks each form at two widths while exercising its keyboard,
+draft and validation behavior once.
+Distinct live, replay, mobile, reduced-motion and failure-path journeys remain
+separate even when they exercise the same control.
+
+Timer-driven browser checks install `page.clock` before navigation. Wasm receives
+`performance.now()` and `Date.now()` from JavaScript, so its deadlines and frames
+follow that clock as well. After assets are ready, `utils/skadi-clock.ts` pauses
+time and can fast-forward a deadline plus one rendered Wasm frame without
+replaying thousands of unnecessary frames. Keep `runFor` for intermediate
+animation or particle evolution, real time for performance sampling, and
+server-side fake clocks for service-owned deadlines.
 
 Browser-cookie fixtures use `COOKIE_DOMAIN` from the selected environment for
 the `.pantheon.local` development hosts and `.pantheon.internal` CI hosts.
@@ -26,7 +61,7 @@ settings; public navigation and tournament-change notifications still require
 Skadi's deterministic canvas cases run against its Vite development server:
 
 ```sh
-./run task Fenrir run skadi-scene.spec.ts --project=chromium --workers=1 --retries=0
+./run task Fenrir run skadi-scene.spec.ts --no-deps --workers=1 --retries=0
 ```
 
 They use actual canvas rendering, tile picking, scene assertions, and screenshot
@@ -84,12 +119,12 @@ server. Run these steps after `./run e2e prepare` when reproducing CI locally;
 Follow the root README's development `./run e2e dev` flow. To run only this case inside the running Fenrir container, enter it with `./run shell Fenrir`, then run from `/var/www/html/Fenrir`:
 
 ```sh
-CI=true ./node_modules/.bin/playwright test tests/events.spec.ts --grep SMOKE-004
+CI=true ./node_modules/.bin/playwright test tests/events.spec.ts --no-deps --grep SMOKE-004
 ```
 
-SMOKE-005 follows the same account setup, records a complete local session in Tyr, and compares the finished results with Sigrun. Run it with `CI=true ./node_modules/.bin/playwright test tests/local-session.spec.ts --grep SMOKE-005`; see [its case description](testcases/smoke-005-local-session-round-outcomes.md) for the round sequence and score checkpoints.
+SMOKE-005 follows the same account setup, records a complete local session in Tyr, and compares the finished results with Sigrun. Run it with `CI=true ./node_modules/.bin/playwright test tests/local-session.spec.ts --no-deps --grep SMOKE-005`; see [its case description](testcases/smoke-005-local-session-round-outcomes.md) for the round sequence and score checkpoints.
 
-SMOKE-006 records six tournament games across random, Swiss, and interval seatings, including all 46 yaku, timer start, round cancellation, and administrator approval. Each game receives a randomly assigned small hand subset without replacement; the six subsets together cover all yaku. The report records the hand plan. Tyr's complete log is checked once immediately before each game's final hand, and Sigrun logs use a single collection comparison. Its per-attempt timeout is 60 minutes, with 30-second action and tournament-transition waits. Run it with `CI=true ./node_modules/.bin/playwright test tests/tournament.spec.ts --grep SMOKE-006`; see [its case description](testcases/smoke-006-basic-tournament-seatings.md).
+SMOKE-006 records six tournament games across random, Swiss, and interval seatings, including all 46 yaku, timer start, round cancellation, and administrator approval. Each game receives a randomly assigned small hand subset without replacement; the six subsets together cover all yaku. The report records the hand plan. Tyr's complete log is checked once immediately before each game's final hand, and Sigrun logs use a single collection comparison. Its per-attempt timeout is 60 minutes, with 30-second action and tournament-transition waits. Run it with `CI=true ./node_modules/.bin/playwright test tests/tournament.spec.ts --no-deps --grep SMOKE-006`; see [its case description](testcases/smoke-006-basic-tournament-seatings.md).
 
 The tests use a fresh ordinary account as the event administrator. Accounts and the uniquely named TEST event are retained in the test environment. See [the case description](testcases/smoke-004-create-event-with-users.md) for assertions and coverage limits.
 
@@ -101,7 +136,11 @@ Fenrir plays a key role during the events of Ragnarök, where he is foretold to 
 
 The `skadi-*.spec.ts` cases target the canonical Rust client through `SKADI_URL`.
 The development environment uses `skadi.pantheon.local`. Run the full selection
-with `./run task Fenrir run skadi --project=chromium --workers=1 --retries=0`.
+with `./run task Fenrir run skadi --no-deps --workers=1 --retries=0` when
+diagnosing only the game client. Both Chromium projects are included, and the
+one-worker override keeps rendering captures isolated. For the parallel CI
+selection use the unfiltered default run. Selecting
+`--project=chromium --no-deps` omits the isolated suites.
 The multiplayer, character challenge, gift, shop and PWA cases require their
 disposable fixture runners in addition to that selection:
 
