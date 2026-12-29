@@ -21,7 +21,14 @@ import { interfaceScreen } from './utils/skadi-interface';
 import { withScreenshotsOnTestFail } from './utils/screenshots';
 
 withScreenshotsOnTestFail();
-test.use({ addonEnabled: false, viewport: { width: 390, height: 844 } });
+test.use({
+  addonEnabled: false,
+  viewport: { width: 390, height: 844 },
+  isMobile: true,
+  hasTouch: true,
+  userAgent:
+    'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
+});
 test.beforeEach(async ({ page }) => {
   await page.goto(new URL('/screen-preview?embedded=1&screen=home', process.env.SKADI_URL).href);
   await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
