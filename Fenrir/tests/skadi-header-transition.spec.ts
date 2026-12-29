@@ -19,6 +19,7 @@ import { test } from './utils/addon-test';
 import { type Page } from '@playwright/test';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { clickInterface, interfaceControls, interfaceScreen } from './utils/skadi-interface';
+import { pauseSkadiTime } from './utils/skadi-clock';
 
 type HeaderSample = {
   time: number;
@@ -101,8 +102,10 @@ test('ticket and crystal controls show complete counts in bottom-right badges', 
 test('menu headers fade out, move shared controls, then fade in new controls in sequence', async ({
   page,
 }, info) => {
+  await page.clock.install();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await home(page);
+  await pauseSkadiTime(page);
   const initial = await interfaceControls(page);
   expect(initial.find((control) => control.name === 'player-nickname')!.bounds.x).toBe(18);
   await page.evaluate(() => {
@@ -138,6 +141,20 @@ test('menu headers fade out, move shared controls, then fade in new controls in 
     requestAnimationFrame(capture);
   });
   await clickInterface(page, 'player-nickname');
+  await expect
+    .poll(
+      async () => {
+        await page.clock.runFor(16);
+        return page.evaluate(
+          () =>
+            (window as unknown as { __menuHeaderTrace: Recording }).__menuHeaderTrace.samples
+              .length > 0
+        );
+      },
+      { intervals: [0] }
+    )
+    .toBe(true);
+  await page.clock.runFor(450);
   await expect
     .poll(() =>
       page.evaluate(
