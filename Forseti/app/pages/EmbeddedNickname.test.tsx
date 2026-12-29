@@ -214,3 +214,23 @@ it('keeps the development preview local without reading or editing a real accoun
   await submit();
   expect(api.updateOnlineNickname).not.toHaveBeenCalled();
 });
+
+it('ignores the preview query in compiled forms and requires a confirmed account', async () => {
+  act(() => root.unmount());
+  vi.clearAllMocks();
+  vi.stubEnv('DEV', false);
+  api.getLoginIdentity.mockResolvedValueOnce({ personId: 7, email: '', codeAccount: true });
+  window.history.replaceState(null, '', '?preview=1');
+  root = createRoot(container);
+  try {
+    await act(async () => root.render(<EmbeddedNickname />));
+    expect(api.getLoginIdentity).toHaveBeenCalled();
+    expect(api.getPersonalInfo).not.toHaveBeenCalled();
+    expect(container.querySelector('input')!.value).toBe('');
+    expect(container.querySelector('fieldset')!.disabled).toBe(true);
+    expect(container.textContent).toContain('A confirmed email account is required.');
+    expect(api.updateOnlineNickname).not.toHaveBeenCalled();
+  } finally {
+    vi.unstubAllEnvs();
+  }
+});

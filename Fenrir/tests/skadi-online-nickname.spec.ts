@@ -179,9 +179,12 @@ test('code-phrase accounts cannot open the nickname editor before email confirma
   ).not.toBeOK();
 });
 
-test('the nickname preview is local and closes without changing the underlying profile', async ({
+test('nickname previews stay local in development and compiled forms enforce authentication', async ({
   page,
 }) => {
+  const frontend = await page.request.get(process.env.FORSETI_URL!);
+  await expect(frontend).toBeOK();
+  const development = (await frontend.text()).includes('/@vite/client');
   const calls: string[] = [];
   page.on('request', (request) => {
     if (request.url().includes('/common.Frey/')) calls.push(request.url());
@@ -193,10 +196,17 @@ test('the nickname preview is local and closes without changing the underlying p
   const frame = page.frameLocator('dialog.skadiNicknameOverlay iframe');
   await expect(
     frame.getByRole('textbox', { name: 'How do we call you?', exact: true })
-  ).toHaveValue('Preview player');
+  ).toHaveValue(development ? 'Preview player' : '');
+  if (!development) {
+    await expect(frame.getByRole('alert')).toHaveText('A confirmed email account is required.');
+  }
   await expect(frame.getByRole('button', { name: 'Save', exact: true })).toBeDisabled();
   await dialog.getByRole('button', { name: 'Close', exact: true }).press('Enter');
   await expect(dialog).toBeHidden();
   await interfaceScreen(page, 'profile');
-  expect(calls).toEqual([]);
+  if (development) expect(calls).toEqual([]);
+  else {
+    expect(calls.length).toBeGreaterThan(0);
+    expect(calls.every((url) => new URL(url).pathname.endsWith('/GetLoginIdentity'))).toBe(true);
+  }
 });
