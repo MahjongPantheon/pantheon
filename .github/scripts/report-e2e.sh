@@ -39,6 +39,8 @@ status() {
   printf '| Overall | %s |\n' "$(status "${CHECK_RESULT:-skipped}")"
   printf '| Dependencies, migrations, and build | %s |\n' "$(status "${SETUP_RESULT:-skipped}")"
   printf '| Fenrir lint, format, and types | %s |\n' "$(status "${CODE_CHECK_RESULT:-skipped}")"
+  printf '| Skadi production startup | %s |\n' "$(status "${PRODUCTION_STARTUP_RESULT:-skipped}")"
+  printf '| Skadi development startup | %s |\n' "$(status "${DEVELOPMENT_STARTUP_RESULT:-skipped}")"
   printf '| Playwright tests | %s |\n' "$(status "${E2E_RESULT:-skipped}")"
   echo
   echo 'See the workflow logs and the e2e-check-results and playwright-report artifacts for details.'

@@ -118,7 +118,11 @@ The CI production-build flow uses `.pantheon.internal` hosts from `Env/.env.e2e`
 
 CI first runs `skadi-startup.spec.ts` against the compiled production client with
 `SKADI_EXPECT_MODE=production`. This checks the actual login form and verifies
-that inspection hooks are absent. `./run e2e skadi` then recreates Skadi with
+that inspection hooks are absent. Startup commands select the file with
+`--no-deps --workers=1`, without a project filter, so moving the spec between
+scheduling groups cannot exclude it. Build, production startup and development
+startup have separate rows in the CI results table.
+`./run e2e skadi` then recreates Skadi with
 Vite and compiled Mimir with tournament notifications enabled through
 `compose.e2e.yaml`. Other services keep their compiled builds and frontend
 rollout defaults remain off.
