@@ -202,7 +202,7 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
           control.bounds.y -
             actions[index - 1].bounds.y -
             actions[index - 1].bounds.height -
-            48 * iconScale
+            32 * iconScale
         )
       ).toBeLessThanOrEqual(1);
   }
@@ -249,13 +249,17 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
       badge.bounds.x + badge.bounds.width / 2,
       badge.bounds.y + badge.bounds.height / 2
     );
-    await expect
-      .poll(
-        async () =>
-          (await interfaceControls(page)).find((control) => control.name === 'portrait-viewer')!
-            .visible
+    await interfaceScreen(page, 'shop');
+    await expect(
+      canvasUi(page).getByRole('tab', { name: 'Riichi sticks', exact: true })
+    ).toHaveAttribute('aria-selected', 'true');
+    expect(
+      (await interfaceControls(page)).some(
+        (control) => control.name === 'portrait-viewer' && control.visible
       )
-      .toBe(false);
+    ).toBe(false);
+    await clickInterface(page, 'menu-back');
+    await interfaceScreen(page, 'characters');
   }
   expect(await back.boundingBox()).toEqual(backPosition);
   await expect(canvasUi(page).getByRole('dialog', { name: 'Your team' })).toBeVisible();
@@ -372,11 +376,15 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
   page.on('request', (query) => {
     if (/\/common\.(Frey|Mimir)\//.test(query.url())) refreshQueries.push(query.url());
   });
-  await page.evaluate(() => {
+  // Changing focus while the page stays visible preserves the current presentation.
+  await page.evaluate(async () => {
     window.dispatchEvent(new Event('blur'));
     window.dispatchEvent(new Event('focus'));
+    await new Promise<void>((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+    });
   });
-  await expect.poll(presentationEpoch).toBeGreaterThan(previousEpoch);
+  expect(await presentationEpoch()).toBe(previousEpoch);
   await expect(canvasUi(page).getByRole('status', { name: 'Loading…', exact: true })).toBeHidden({
     timeout: 20000,
   });
