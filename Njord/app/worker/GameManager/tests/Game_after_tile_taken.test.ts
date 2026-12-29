@@ -241,7 +241,10 @@ describe('Game manager: after tile is taken', () => {
       4: [],
     };
     rsmanager.state.roundState.currentMovePlayerIndex = 0;
-    const nextRinshanpai = rsmanager.state.roundState.deadWall.at(0);
+    // Keep the replacement draw distinct from both scripted discards.
+    const nextRinshanpai = notationToId('8s')[0] + 3;
+    rsmanager.state.roundState.deadWall[0] = nextRinshanpai;
+    const [firstDiscard, secondDiscard] = rsmanager.state.roundState.hands[1];
     actionManager.mock.expectPlayersReactionTileDiscarded = [
       { type: 'pass' },
       { type: 'pass' },
@@ -250,7 +253,7 @@ describe('Game manager: after tile is taken', () => {
       { type: 'pass' },
     ];
     actionManager.mock.expectPlayerReactionTileTaken = [
-      { type: 'discardTile', player: 1, tile: rsmanager.state.roundState.hands[1][0] },
+      { type: 'discardTile', player: 1, tile: firstDiscard },
       { type: 'discardTile', player: 2, tile: tile1 },
       { type: 'discardTile', player: 3, tile: tile2 },
       { type: 'discardTile', player: 4, tile: tile3 },
@@ -265,7 +268,7 @@ describe('Game manager: after tile is taken', () => {
           upgradeTileId: notationToId('3p')[0] + 3,
         },
       },
-      { type: 'discardTile', player: 1, tile: rsmanager.state.roundState.hands[1][0] },
+      { type: 'discardTile', player: 1, tile: secondDiscard },
     ];
     actionManager.mock.expectPlayersReactionShominkanDeclared = {
       type: 'pass',
@@ -283,6 +286,7 @@ describe('Game manager: after tile is taken', () => {
       },
     ]);
     expect(manager.state.roundState.hands[1]).toContain(nextRinshanpai);
+    expect(manager.state.roundState.discards[1]).toEqual([firstDiscard, secondDiscard]);
     // profileEnd('shominkan');
   });
 
@@ -532,6 +536,7 @@ describe('Game manager: after tile is taken', () => {
       4: [],
     };
     rsmanager.state.roundState.currentMovePlayerIndex = 0;
+    const [firstDiscard, secondDiscard] = rsmanager.state.roundState.hands[1];
     actionManager.mock.expectPlayersReactionTileDiscarded = [
       { type: 'pass' },
       { type: 'pass' },
@@ -541,7 +546,7 @@ describe('Game manager: after tile is taken', () => {
       { type: 'pass' },
     ];
     actionManager.mock.expectPlayerReactionTileTaken = [
-      { type: 'discardTile', player: 1, tile: rsmanager.state.roundState.hands[1][0] },
+      { type: 'discardTile', player: 1, tile: firstDiscard },
       { type: 'discardTile', player: 2, tile: tile1 },
       { type: 'discardTile', player: 3, tile: tile2 },
       { type: 'discardTile', player: 4, tile: tile3 },
@@ -564,7 +569,7 @@ describe('Game manager: after tile is taken', () => {
           tileIds: notationToId('2222z'),
         },
       },
-      { type: 'discardTile', player: 1, tile: rsmanager.state.roundState.hands[1][0] },
+      { type: 'discardTile', player: 1, tile: secondDiscard },
       { type: 'discardTile', player: 2, tile: rsmanager.state.roundState.hands[2][0] },
     ];
     actionManager.mock.expectPlayersReactionShominkanDeclared = {
@@ -590,7 +595,8 @@ describe('Game manager: after tile is taken', () => {
       },
     ]);
     expect(manager.state.roundState.hands[1]).toContain(nextRinshanpai);
-    expect(manager.state.roundState.hands[1]).toHaveLength(8);
+    expect(manager.state.roundState.hands[1]).toHaveLength(7);
+    expect(manager.state.roundState.discards[1]).toEqual([firstDiscard, secondDiscard]);
     // profileEnd('seqkans');
   });
 
