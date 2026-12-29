@@ -107,6 +107,9 @@ const parallelSpecs = [
   '**/skadi-yaku-i18n.spec.ts',
 ];
 
+// Scheduling does not change the browser or its existing screenshot baselines.
+const chromiumSnapshots = '{testDir}/{testFilePath}-snapshots/{arg}-chromium-{platform}{ext}';
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -149,6 +152,7 @@ export default defineConfig({
     {
       name: 'chromium',
       testMatch: parallelSpecs,
+      snapshotPathTemplate: chromiumSnapshots,
       // A teardown project also runs after failures; dependencies would skip it.
       teardown: 'chromium-isolated',
       use: { ...devices['Desktop Chrome'] },
@@ -156,6 +160,7 @@ export default defineConfig({
     {
       name: 'chromium-isolated',
       testIgnore: parallelSpecs,
+      snapshotPathTemplate: chromiumSnapshots,
       fullyParallel: false,
       workers: 1,
       use: { ...devices['Desktop Chrome'] },

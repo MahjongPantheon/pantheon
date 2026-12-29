@@ -30,6 +30,9 @@ as a teardown so failures in ordinary tests cannot suppress it. Without
 supplied.
 The disposable fixture scripts select the latter automatically. An explicit
 `--workers=1` remains available for diagnosis and Playwright UI stays serial.
+Both projects use the existing `chromium` screenshot baseline names because
+their browser configuration is identical; moving a suite between scheduling
+groups must not create another set of baselines.
 
 Related assertions share one rendered fixture when their setup is identical:
 watch-list progress and friendly-game labels run together for each language and
