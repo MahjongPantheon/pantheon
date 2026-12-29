@@ -256,14 +256,13 @@ export class WebSocketApi {
       this.matchId = data.matchId;
       this._aiMatch = data.withAi === true;
       this._listeners.matchReady.forEach((cb) => cb(data));
-      const { drawDiscard, keepWin } = initialAutomation();
+      const { drawDiscard } = initialAutomation();
       if (this.recovering)
         this.socket?.emit('syncGame', {
           syncId: this.recoveryRequest!,
           drawDiscard,
-          keepWin,
         });
-      else this.socket?.emit('gameReady', { drawDiscard, keepWin });
+      else this.socket?.emit('gameReady', { drawDiscard });
     },
     matchmakingFailed: (data) => this._listeners.matchmakingFailed.forEach((cb) => cb(data)),
     matchmakingCancelled: (data) => this._listeners.matchmakingCancelled.forEach((cb) => cb(data)),

@@ -17,20 +17,19 @@ it('serializes player patches, restores them on every connection and isolates ot
       player: 1,
       connectionId: 'one',
       initialDrawDiscard: true,
-      initialKeepWin: true,
     });
     await match.receive({
       type: 'connected',
       player: 1,
       connectionId: 'two',
       initialDrawDiscard: false,
-      initialKeepWin: false,
     });
     const initialized = updates.filter((u) => u.type === 'snapshot' && u.player === 1).at(-1);
     expect(initialized?.type === 'snapshot' && initialized.snapshot.automation?.drawDiscard).toBe(
       true
     );
-    expect(initialized?.type === 'snapshot' && initialized.snapshot.automation?.keepWin).toBe(true);
+    expect(initialized?.type === 'snapshot' && initialized.snapshot.automation?.win).toBe(false);
+    await match.receive({ type: 'automation', player: 1, key: 'win', enabled: true });
     await Promise.all([
       match.receive({ type: 'automation', player: 1, key: 'passMelds', enabled: true }),
       match.receive({ type: 'automation', player: 1, key: 'drawDiscard', enabled: true }),
@@ -38,15 +37,21 @@ it('serializes player patches, restores them on every connection and isolates ot
     expect(updates.at(-1)).toEqual({
       type: 'automation',
       player: 1,
-      automation: { sortHand: true, win: false, passMelds: true, drawDiscard: true, keepWin: true },
+      automation: { sortHand: true, win: true, passMelds: true, drawDiscard: true },
     });
     await match.receive({ type: 'disconnected', player: 1, connectionId: 'one' });
     await match.receive({ type: 'connected', player: 1, connectionId: 'returned' });
     const own = updates.filter((u) => u.type === 'snapshot' && u.player === 1).at(-1);
-    expect(own?.type === 'snapshot' && own.snapshot.automation?.passMelds).toBe(true);
+    expect(own?.type === 'snapshot' && own.snapshot.automation).toMatchObject({
+      win: true,
+      passMelds: true,
+    });
     await match.receive({ type: 'connected', player: 2, connectionId: 'other' });
     const other = updates.filter((u) => u.type === 'snapshot' && u.player === 2).at(-1);
-    expect(other?.type === 'snapshot' && other.snapshot.automation?.passMelds).toBe(false);
+    expect(other?.type === 'snapshot' && other.snapshot.automation).toMatchObject({
+      win: false,
+      passMelds: false,
+    });
     await match.receive({ type: 'automation', player: 1, key: 'passMelds', enabled: false });
     expect(updates.at(-1)?.type).toBe('automation');
   } finally {

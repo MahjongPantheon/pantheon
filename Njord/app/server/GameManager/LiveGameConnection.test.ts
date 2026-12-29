@@ -50,41 +50,41 @@ async function savedMatch() {
   return { redis, socket, connection, ended, ready };
 }
 
-it('forwards the winning preference on initial readiness, recovery and live updates', async () => {
+it('forwards draw-and-discard initialization and current-game winning changes', async () => {
   const { redis, socket, connection } = await savedMatch();
   const commands = vi.fn();
   const stop = await redis.subscribe(liveGameIngress('saved-match'), commands);
   try {
-    await socket.triggerClientEvent('gameReady', [{ keepWin: true }]);
+    await socket.triggerClientEvent('gameReady', [{ drawDiscard: true }]);
     await vi.waitFor(() =>
       expect(commands).toHaveBeenCalledWith(
         expect.objectContaining({
           type: 'connected',
           player: 1,
-          initialKeepWin: true,
+          initialDrawDiscard: true,
         })
       )
     );
     await socket.triggerClientEvent('syncGame', [
-      { syncId: 'preference-recovery', keepWin: false },
+      { syncId: 'preference-recovery', drawDiscard: false },
     ]);
     await vi.waitFor(() =>
       expect(commands).toHaveBeenCalledWith(
         expect.objectContaining({
           type: 'connected',
           player: 1,
-          initialKeepWin: false,
+          initialDrawDiscard: false,
           syncId: 'preference-recovery',
         })
       )
     );
-    await socket.triggerClientEvent('setAutomation', [{ key: 'keepWin', enabled: false }]);
+    await socket.triggerClientEvent('setAutomation', [{ key: 'win', enabled: true }]);
     await vi.waitFor(() =>
       expect(commands).toHaveBeenCalledWith({
         type: 'automation',
         player: 1,
-        key: 'keepWin',
-        enabled: false,
+        key: 'win',
+        enabled: true,
       })
     );
   } finally {

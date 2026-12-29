@@ -69,7 +69,6 @@ type MatchAutomation = {
   win: boolean;
   passMelds: boolean;
   drawDiscard: boolean;
-  keepWin?: boolean;
 };
 
 type ClientSideClientToServerPayloads = {
@@ -95,8 +94,8 @@ type ClientSideClientToServerPayloads = {
   cancelMatchmaking: { lobby: number };
   tournamentReady: { lobby: number; seatingId: string };
   tournamentUnready: { lobby: number; seatingId: string };
-  gameReady: { drawDiscard?: boolean; keepWin?: boolean } | undefined;
-  syncGame: { syncId: string; drawDiscard?: boolean; keepWin?: boolean };
+  gameReady: { drawDiscard?: boolean } | undefined;
+  syncGame: { syncId: string; drawDiscard?: boolean };
   readyToPlay: undefined;
   decisionPresented: { requestId: number };
 

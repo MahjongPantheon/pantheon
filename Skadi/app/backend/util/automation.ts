@@ -20,36 +20,22 @@ export type AutomationOptions = {
   win: boolean;
   passMelds: boolean;
   drawDiscard: boolean;
-  keepWin?: boolean;
 };
 export const defaultAutomation: AutomationOptions = {
   sortHand: true,
   win: false,
   passMelds: false,
   drawDiscard: false,
-  keepWin: false,
 };
 const storageKey = 'skadi.automaticDrawDiscard';
-const keepWinKey = 'skadi.keepAutomaticWin';
-let rememberedKeepWin = false;
 export function initialAutomation(): AutomationOptions {
   try {
-    rememberedKeepWin = localStorage.getItem(keepWinKey) === 'true';
     return {
       ...defaultAutomation,
       drawDiscard: localStorage.getItem(storageKey) === 'true',
-      keepWin: rememberedKeepWin,
     };
   } catch {
-    return { ...defaultAutomation, keepWin: rememberedKeepWin };
-  }
-}
-export function saveKeepWin(enabled: boolean) {
-  rememberedKeepWin = enabled;
-  try {
-    localStorage.setItem(keepWinKey, String(enabled));
-  } catch {
-    /* Keep this session's preference if storage is disabled. */
+    return { ...defaultAutomation };
   }
 }
 export function saveDrawDiscard(enabled: boolean) {
@@ -66,7 +52,6 @@ export function nextRoundAutomation(
   return {
     ...defaultAutomation,
     drawDiscard: options.drawDiscard,
-    keepWin: options.keepWin === true,
-    win: !newMatch && options.keepWin === true && options.win,
+    win: !newMatch && options.win,
   };
 }

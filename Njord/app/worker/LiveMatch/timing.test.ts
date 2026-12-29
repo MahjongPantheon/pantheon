@@ -272,12 +272,11 @@ it('discards the rightmost sorted concealed tile after an accepted pon times out
 });
 
 it.each([false, true])(
-  'retains winning across a real round boundary only when keepWin is %s',
-  async (keepWin) => {
+  'retains the current winning choice %s across a real round boundary',
+  async (win) => {
     await start('tsumo');
     for (const [key, enabled] of [
-      ['keepWin', keepWin],
-      ['win', true],
+      ['win', win],
       ['sortHand', false],
       ['passMelds', true],
       ['drawDiscard', true],
@@ -290,10 +289,9 @@ it.each([false, true])(
       sortHand: true,
       passMelds: false,
       drawDiscard: true,
-      win: keepWin,
-      keepWin,
+      win,
     });
-    expect(snapshots.get(2)!.automation).toMatchObject({ win: false, keepWin: false });
+    expect(snapshots.get(2)!.automation).toMatchObject({ win: false });
   }
 );
 

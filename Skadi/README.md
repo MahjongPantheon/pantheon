@@ -253,12 +253,11 @@ player's discard. Closed and added kan remain available on the player's own
 turn, with their normal action cue, choice picker and reconnect behavior.
 Ron, tsumo, riichi and abortive-draw offers remain manual unless their separate
 automatic-play option applies.
-Settings → Skip & tsumogiri offers Keep automatic winning between rounds, off by
-default. Enabling it retains the current winning toggle through the next deals;
-turning winning off keeps it off. The preference is saved in this browser and
-shared with the session owner, including reconnects and multiple tabs. A new
-session always starts with automatic winning off. Sorting and meld passing still
-reset at each deal; automatic draw and discard retains its existing behavior.
+Automatic winning retains its current choice between rounds for the current
+session, including reconnects and multiple tabs. Every new session starts with
+winning off. This behavior is automatic and has no separate Settings option or
+browser-wide preference. Sorting and meld passing still reset at each deal;
+automatic draw and discard retains its existing behavior.
 
 Icon controls show their translated names after hovering for 600 ms. On touch
 screens, hold an icon for the same time to read its hint without activating it;

@@ -4,52 +4,42 @@ import assert from 'node:assert/strict';
 import {
   initialAutomation,
   nextRoundAutomation,
-  saveKeepWin,
+  saveDrawDiscard,
 } from '../app/backend/util/automation.ts';
 
-test('winning retention is opt-in, survives rounds and storage failures, and never enables a new match', () => {
+test('automatic winning keeps the current game choice and starts every new game off', () => {
   const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
-  const values = new Map();
+  const values = new Map([['skadi.keepAutomaticWin', 'true']]);
   Object.defineProperty(globalThis, 'localStorage', {
     configurable: true,
     value: { getItem: (key) => values.get(key), setItem: (key, value) => values.set(key, value) },
   });
   try {
-    assert.equal(initialAutomation().keepWin, false);
-    saveKeepWin(true);
-    assert.equal(values.get('skadi.keepAutomaticWin'), 'true');
-    assert.equal(initialAutomation().keepWin, true);
     assert.equal(initialAutomation().win, false);
-    const active = {
-      sortHand: false,
-      passMelds: true,
-      win: true,
-      drawDiscard: true,
-      keepWin: true,
-    };
+    saveDrawDiscard(true);
+    assert.equal(initialAutomation().drawDiscard, true);
+    assert.equal(initialAutomation().win, false);
+    const active = { sortHand: false, passMelds: true, win: true, drawDiscard: true };
     assert.deepEqual(nextRoundAutomation(active), {
       sortHand: true,
       passMelds: false,
       win: true,
       drawDiscard: true,
-      keepWin: true,
     });
-    assert.equal(nextRoundAutomation({ ...active, keepWin: false }).win, false);
     assert.equal(nextRoundAutomation({ ...active, win: false }).win, false);
+    assert.equal(nextRoundAutomation({ ...active, keepWin: false }).win, true);
     assert.equal(nextRoundAutomation(active, true).win, false);
+    assert.equal(initialAutomation().win, false);
     Object.defineProperty(globalThis, 'localStorage', {
       configurable: true,
       get() {
         throw new Error('Unavailable');
       },
     });
-    saveKeepWin(false);
-    assert.equal(initialAutomation().keepWin, false);
-    saveKeepWin(true);
-    assert.equal(initialAutomation().keepWin, true);
+    assert.equal(nextRoundAutomation(active).win, true);
     assert.equal(initialAutomation().win, false);
+    assert.equal(initialAutomation().drawDiscard, false);
   } finally {
-    saveKeepWin(false);
     if (descriptor) Object.defineProperty(globalThis, 'localStorage', descriptor);
     else delete globalThis.localStorage;
   }

@@ -44,7 +44,6 @@ export type LiveMatchCommand =
       connectionId: string;
       syncId?: string;
       initialDrawDiscard?: boolean;
-      initialKeepWin?: boolean;
       cosmetics?: PlayerCosmetics;
     }
   | { type: 'cosmetics'; player: number; cosmetics: PlayerCosmetics }
