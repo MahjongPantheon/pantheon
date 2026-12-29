@@ -454,7 +454,9 @@ msgstr "Collapse watch controls"
 
 #: app/i18n/achievements.ts:14:25
 msgid "Collect %1 dora"
-msgstr "Collect %1 dora"
+msgid_plural "Collect %1 dora"
+msgstr[0] "Collect %1 dora"
+msgstr[1] "Collect %1 dora"
 
 #: src/menu.rs
 msgid "Common lobby"
@@ -2478,7 +2480,9 @@ msgstr[1] "Win %1 hands as %2"
 
 #: app/i18n/achievements.ts:16:57
 msgid "Win with %1 dora"
-msgstr "Win with %1 dora"
+msgid_plural "Win with %1 dora"
+msgstr[0] "Win with %1 dora"
+msgstr[1] "Win with %1 dora"
 
 #: app/gui/settings/backgroundCatalog.ts:127:14
 msgid "Wind on the orchard bank"

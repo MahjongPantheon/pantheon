@@ -457,7 +457,9 @@ msgstr "Zuschauersteuerung einklappen"
 
 #: app/i18n/achievements.ts:14:25
 msgid "Collect %1 dora"
-msgstr "%1 Dora sammeln"
+msgid_plural "Collect %1 dora"
+msgstr[0] "%1 Dora sammeln"
+msgstr[1] "%1 Dora sammeln"
 
 #: src/menu.rs
 msgid "Common lobby"
@@ -2509,7 +2511,9 @@ msgstr[1] "%1 Hände als %2 gewinnen"
 
 #: app/i18n/achievements.ts:16:57
 msgid "Win with %1 dora"
-msgstr "Mit %1 Dora gewinnen"
+msgid_plural "Win with %1 dora"
+msgstr[0] "Mit %1 Dora gewinnen"
+msgstr[1] "Mit %1 Dora gewinnen"
 
 #: app/gui/settings/backgroundCatalog.ts:127:14
 msgid "Wind on the orchard bank"

@@ -458,7 +458,10 @@ msgstr "Згарнуць кіраванне праглядам"
 
 #: app/i18n/achievements.ts:14:25
 msgid "Collect %1 dora"
-msgstr "Сабраць %1 дора"
+msgid_plural "Collect %1 dora"
+msgstr[0] "Сабраць %1 дору"
+msgstr[1] "Сабраць %1 доры"
+msgstr[2] "Сабраць %1 дор"
 
 #: src/menu.rs
 msgid "Common lobby"
@@ -2486,7 +2489,10 @@ msgstr[2] "Выйграць %1 раздач на месцы %2"
 
 #: app/i18n/achievements.ts:16:57
 msgid "Win with %1 dora"
-msgstr "Выйграць з %1 дора"
+msgid_plural "Win with %1 dora"
+msgstr[0] "Выйграць з %1 дорай"
+msgstr[1] "Выйграць з %1 дорамі"
+msgstr[2] "Выйграць з %1 дорамі"
 
 #: app/gui/settings/backgroundCatalog.ts:127:14
 msgid "Wind on the orchard bank"

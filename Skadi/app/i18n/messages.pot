@@ -1770,7 +1770,9 @@ msgstr[1] ""
 
 #: app/i18n/achievements.ts:14:25
 msgid "Collect %1 dora"
-msgstr ""
+msgid_plural "Collect %1 dora"
+msgstr[0] ""
+msgstr[1] ""
 
 #: app/i18n/achievements.ts:15:26
 msgid "Finish above %1 points %2 time"
@@ -1780,7 +1782,9 @@ msgstr[1] ""
 
 #: app/i18n/achievements.ts:16:57
 msgid "Win with %1 dora"
-msgstr ""
+msgid_plural "Win with %1 dora"
+msgstr[0] ""
+msgstr[1] ""
 
 #: app/i18n/characters.ts:28:17
 msgid "Haruka Saeki"

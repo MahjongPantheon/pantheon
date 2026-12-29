@@ -451,7 +451,8 @@ msgstr "観戦操作を折りたたむ"
 
 #: app/i18n/achievements.ts:14:25
 msgid "Collect %1 dora"
-msgstr "ドラを%1枚集める"
+msgid_plural "Collect %1 dora"
+msgstr[0] "ドラを%1枚集める"
 
 #: src/menu.rs
 msgid "Common lobby"
@@ -2465,7 +2466,8 @@ msgstr[0] "自風が%2のときに%1回和了する"
 
 #: app/i18n/achievements.ts:16:57
 msgid "Win with %1 dora"
-msgstr "ドラ%1枚で和了する"
+msgid_plural "Win with %1 dora"
+msgstr[0] "ドラ%1枚で和了する"
 
 #: app/gui/settings/backgroundCatalog.ts:127:14
 msgid "Wind on the orchard bank"

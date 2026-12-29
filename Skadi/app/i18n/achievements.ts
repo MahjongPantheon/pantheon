@@ -28,9 +28,9 @@ export function achievementTitle(item: GamingProfile['achievements'][number]) {
       const wind = [i18n._t('East'), i18n._t('South'), i18n._t('West'), i18n._t('North')][Number(value)];
       return i18n._nt(['Win %1 game at %2 seat', 'Win %1 games at %2 seat'], item.target, [item.target, wind]);
     }
-    case 'dora': return i18n._t('Collect %1 dora', [item.target]);
+    case 'dora': return i18n._nt(['Collect %1 dora', 'Collect %1 dora'], item.target, [item.target]);
     case 'score': return i18n._nt(['Finish above %1 points %2 time', 'Finish above %1 points %2 times'], item.target, [Number(value).toLocaleString(i18n.locale), item.target]);
-    case 'hand': if (value === 'dora' && target) return i18n._t('Win with %1 dora', [item.target]); break;
+    case 'hand': if (value === 'dora' && target) return i18n._nt(['Win with %1 dora', 'Win with %1 dora'], item.target, [item.target]); break;
     case 'yakuman': return value === 'kazoe' ? i18n._t('Counted yakuman') : yakuName(value);
   }
   return item.title;

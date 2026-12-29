@@ -448,7 +448,8 @@ msgstr "收起观战控制"
 
 #: app/i18n/achievements.ts:14:25
 msgid "Collect %1 dora"
-msgstr "累计%1张宝牌"
+msgid_plural "Collect %1 dora"
+msgstr[0] "累计%1张宝牌"
 
 #: src/menu.rs
 msgid "Common lobby"
@@ -2429,7 +2430,8 @@ msgstr[0] "以%2为自风和牌%1次"
 
 #: app/i18n/achievements.ts:16:57
 msgid "Win with %1 dora"
-msgstr "以%1张宝牌和牌"
+msgid_plural "Win with %1 dora"
+msgstr[0] "以%1张宝牌和牌"
 
 #: app/gui/settings/backgroundCatalog.ts:127:14
 msgid "Wind on the orchard bank"

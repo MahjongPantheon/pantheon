@@ -451,7 +451,8 @@ msgstr "관전 조작 접기"
 
 #: app/i18n/achievements.ts:14:25
 msgid "Collect %1 dora"
-msgstr "도라 %1개 모으기"
+msgid_plural "Collect %1 dora"
+msgstr[0] "도라 %1개 모으기"
 
 #: src/menu.rs
 msgid "Common lobby"
@@ -2462,7 +2463,8 @@ msgstr[0] "자풍 %2에서 %1회 화료하기"
 
 #: app/i18n/achievements.ts:16:57
 msgid "Win with %1 dora"
-msgstr "도라 %1개로 화료하기"
+msgid_plural "Win with %1 dora"
+msgstr[0] "도라 %1개로 화료하기"
 
 #: app/gui/settings/backgroundCatalog.ts:127:14
 msgid "Wind on the orchard bank"
