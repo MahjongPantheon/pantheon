@@ -55,7 +55,7 @@ test('item update errors hide after five seconds and repeated failures restart t
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
   await interfaceScreen(page, 'home');
   const ui = canvasUi(page);
-  await ui.getByRole('button', { name: 'Shop', exact: true }).click();
+  await ui.getByRole('button', { name: /^Wishing crystals:/ }).click();
   await interfaceScreen(page, 'shop');
   const item = ui.getByRole('button', { name: 'Use Jade fish', exact: true });
   await expect(item).toBeEnabled();

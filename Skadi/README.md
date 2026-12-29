@@ -308,7 +308,8 @@ The score and its change below share a fixed right edge throughout the animation
 redistribution finishes, placements reveal from #1 to #4 with a 100 ms fade each
 and a 500 ms pause between fades. One cached four-label atlas supplies the GPU
 reveals; reduced motion and confirmed results show the complete standings immediately.
-Coin and wishing-crystal counters open the shop, including at a zero balance.
+Coin counters open Magic tools in the shop; wishing-crystal counters open its
+first tab, Riichi sticks, including at a zero balance. There is no separate Shop button.
 The shop offers a separate free 1,000-coin refill action at zero coins. Its daily
 eligibility, cooldown notice and retry behavior remain server-authoritative.
 
@@ -399,7 +400,7 @@ guests cannot use the editor. The screen preview never reads or edits a real acc
 
 Event lobby administrators can open an alphabetical online-player roster with
 Mute/Unmute controls. Its scrollbar and content dragging are independent of chat.
-Opening it hides the portrait and Shop/My team corner buttons; closing it restores
+Opening it hides the portrait and My team corner button; closing it restores
 their normal behavior. Muted players keep a disabled chat input, and Njord rejects
 their messages in that lobby, including after reconnects.
 

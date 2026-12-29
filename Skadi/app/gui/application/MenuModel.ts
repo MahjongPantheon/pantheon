@@ -1475,12 +1475,19 @@ export class MenuModel {
     return !zenMode() || !['shop', 'characters', 'SILVER', 'GOLD', 'draw-result'].includes(screen);
   }
 
-  open(screen: MenuScreen) {
+  open(screen: MenuScreen, shopKind?: ShopTab) {
     if (this.screen === 'welcome' || screen === 'welcome' || this.pending || !this.canOpen(screen))
       return;
     if (screen === 'events' && !this.hasEventLobbies) return;
     if (this.guest && !['home', 'lobby', 'watch'].includes(screen)) return;
     if (!this.canRestoreNavigation({ ...this.navigation, screen })) return;
+    if (screen === 'shop' && shopKind !== undefined) {
+      this.shopKind = shopKind;
+      if (this.screen === 'shop') {
+        this.changed();
+        return;
+      }
+    }
     if (screen !== 'watch') this.stopWatch();
     if (screen !== 'profile') this.historyRequest?.controller.abort();
     if (screen === 'profile' && this.screen !== 'profile') {

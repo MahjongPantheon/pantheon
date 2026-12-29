@@ -697,7 +697,7 @@ test.describe('Skadi deterministic scene', () => {
     await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
     await interfaceScreen(page, 'home');
     const openSurfaces = async () => {
-      await ui.getByRole('button', { name: 'Shop', exact: true }).click();
+      await ui.getByRole('button', { name: /^Wishing crystals:/ }).click();
       await interfaceScreen(page, 'shop');
       await ui.getByRole('tab', { name: 'Table surfaces', exact: true }).click();
     };

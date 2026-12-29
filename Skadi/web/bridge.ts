@@ -908,9 +908,19 @@ export class Bridge {
       case 'game-history':
         m.selectProfileTab(cmd);
         break;
-      case 'open':
-        m.open(args[0] as MenuScreen);
+      case 'open': {
+        const screen = args[0] as MenuScreen;
+        const shopKind =
+          screen === 'shop'
+            ? args[1] === 'coins'
+              ? 'magicTools'
+              : args[1] === 'gems'
+                ? 'riichiStick'
+                : undefined
+            : undefined;
+        m.open(screen, shopKind);
         break;
+      }
       case 'account-retry':
         void m.refreshAccount();
         break;

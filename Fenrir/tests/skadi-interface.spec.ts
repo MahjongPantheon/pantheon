@@ -92,17 +92,13 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
     );
   }
   const named = (name: string) => homeControls.find((control) => control.name === name)!;
-  for (const name of ['shop-open', 'characters-open', 'game-settings']) {
+  for (const name of ['characters-open', 'game-settings']) {
     expect(named(name).bounds.width).toBeCloseTo(72 * iconScale, 0);
     expect(named(name).bounds.height).toBeCloseTo(72 * iconScale, 0);
   }
-  expect(
-    named('characters-open').bounds.x -
-      named('shop-open').bounds.x -
-      named('shop-open').bounds.width
-  ).toBeCloseTo(8 * iconScale, 0);
+  expect(homeControls.some((control) => control.name === 'shop-open')).toBe(false);
   const homeCanvas = (await canvas.boundingBox())!;
-  for (const name of ['shop-open', 'characters-open']) {
+  for (const name of ['characters-open']) {
     const bounds = named(name).bounds;
     expect(homeCanvas.y + homeCanvas.height - bounds.y - bounds.height).toBeCloseTo(
       18 * iconScale,

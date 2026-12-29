@@ -45,8 +45,8 @@ test('help defaults on, persists an opt-out and can be re-enabled with the keybo
   expect(await page.evaluate(() => localStorage.getItem('skadi.helpPopups'))).toBe('false');
   await close.click();
   await expect(ui.getByRole('dialog', { name: 'Game settings', exact: true })).toBeHidden();
-  const shop = await center(ui.getByRole('button', { name: 'Shop', exact: true }));
-  await page.mouse.move(shop.x, shop.y);
+  const team = await center(ui.getByRole('button', { name: 'My team', exact: true }));
+  await page.mouse.move(team.x, team.y);
   await page.waitForTimeout(800);
   await expect(ui.getByRole('tooltip')).toHaveCount(0);
   await page.reload();
@@ -57,9 +57,9 @@ test('help defaults on, persists an opt-out and can be re-enabled with the keybo
   await expect(help).toHaveAttribute('aria-checked', 'true');
   await close.click();
   await expect(ui.getByRole('dialog', { name: 'Game settings', exact: true })).toBeHidden();
-  const restoredShop = await center(ui.getByRole('button', { name: 'Shop', exact: true }));
-  await page.mouse.move(restoredShop.x, restoredShop.y);
-  await expect(ui.getByRole('tooltip', { name: 'Shop', exact: true })).toBeVisible();
+  const restoredTeam = await center(ui.getByRole('button', { name: 'My team', exact: true }));
+  await page.mouse.move(restoredTeam.x, restoredTeam.y);
+  await expect(ui.getByRole('tooltip', { name: 'My team', exact: true })).toBeVisible();
   await settings.click();
   await ui.getByRole('radio', { name: 'Русский', exact: true }).click();
   await expect(ui.getByRole('checkbox', { name: 'Подсказки', exact: true })).toHaveAttribute(

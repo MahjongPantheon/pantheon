@@ -28,6 +28,7 @@ test('SKADI-051: common-lobby account, coin artwork and refill states', async ({
   page,
   request,
 }) => {
+  test.setTimeout(60_000);
   await page.setViewportSize({ width: 960, height: 720 });
   const [person] = await createTestAccounts(request, 1);
   await page.goto(process.env.SKADI_URL!);
@@ -68,10 +69,16 @@ test('SKADI-051: common-lobby account, coin artwork and refill states', async ({
   await expect(coins).toBeVisible();
   await coins.click();
   await interfaceScreen(page, 'shop');
+  await expect(
+    canvasUi(page).getByRole('tab', { name: 'Magic tools', exact: true })
+  ).toHaveAttribute('aria-selected', 'true');
   await page.evaluate(() => history.back());
   await interfaceScreen(page, 'home');
   await panel.getByRole('button', { name: 'Wishing crystals: 0', exact: true }).click();
   await interfaceScreen(page, 'shop');
+  await expect(
+    canvasUi(page).getByRole('tab', { name: 'Riichi sticks', exact: true })
+  ).toHaveAttribute('aria-selected', 'true');
   await page.evaluate(() => history.back());
   await interfaceScreen(page, 'home');
 
@@ -143,7 +150,7 @@ test('SKADI-051: common-lobby account, coin artwork and refill states', async ({
   await expect(refill).toBeEnabled();
   await page.screenshot({ path: test.info().outputPath('shop-free-refill.png') });
   await refill.click();
-  await expect(panel.getByRole('alert')).toContainText('Unable to refill coins');
+  await expect(canvasUi(page).getByRole('alert')).toContainText('Unable to refill coins');
   await expect(refill).toBeEnabled();
   await refill.click();
   await expect(panel.getByRole('button', { name: 'Coins: 1,000', exact: true })).toBeVisible();
@@ -152,7 +159,7 @@ test('SKADI-051: common-lobby account, coin artwork and refill states', async ({
     expect(
       (await interfaceControls(page)).some((control) => control.name === 'coin-count-plus')
     ).toBe(false);
-  await expect(panel.getByRole('alert')).toHaveCount(0);
+  await expect(canvasUi(page).getByRole('alert')).toHaveCount(0);
   expect(attempts).toBe(2);
   const refilledMessage =
     'Your balance was refilled. You can refill your coins only once a day and only if your balance reaches zero';
@@ -210,11 +217,11 @@ test('SKADI-051: common-lobby account, coin artwork and refill states', async ({
   await page.route('**/common.Frey/GetOnlineAccount', (route) =>
     route.fulfill({ status: 503, json: { code: 'unavailable', msg: 'Try again' } })
   );
-  await expect(panel.getByRole('alert')).toContainText('Unable to load your balance', {
+  await expect(canvasUi(page).getByRole('alert')).toContainText('Unable to load your balance', {
     timeout: 20_000,
   });
   await page.unroute('**/common.Frey/GetOnlineAccount');
-  await panel.getByRole('button', { name: 'Retry', exact: true }).click();
+  await canvasUi(page).getByRole('button', { name: 'Retry', exact: true }).click();
   await expect(panel.getByRole('button', { name: 'Coins: 3,000', exact: true })).toBeVisible();
   await page.evaluate(() => history.back());
   await interfaceScreen(page, 'home');

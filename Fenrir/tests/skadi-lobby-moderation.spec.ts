@@ -61,7 +61,7 @@ test('a long alphabetical player list scrolls independently and hides portrait a
   const visible = async (name: string) =>
     (await interfaceControls(page)).some((item) => item.name === name && item.visible);
   await expect.poll(() => visible('menu-portrait')).toBe(true);
-  await expect.poll(() => visible('shop-open')).toBe(true);
+  await expect.poll(() => visible('shop-open')).toBe(false);
   await expect.poll(() => visible('characters-open')).toBe(true);
   await clickInterface(page, 'lobby-online-players-open');
   await expect(
@@ -111,7 +111,7 @@ test('a long alphabetical player list scrolls independently and hides portrait a
   await page.screenshot({ path: test.info().outputPath('scrollable-online-players.png') });
   await clickInterface(page, 'lobby-online-players-close');
   await expect.poll(() => visible('menu-portrait')).toBe(true);
-  await expect.poll(() => visible('shop-open')).toBe(true);
+  await expect.poll(() => visible('shop-open')).toBe(false);
   await expect.poll(() => visible('characters-open')).toBe(true);
 });
 

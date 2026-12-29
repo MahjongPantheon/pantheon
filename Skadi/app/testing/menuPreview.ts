@@ -315,7 +315,12 @@ export function menuPreview(screen: PreviewScreen, portrait: string) {
   if (screen === 'event-lobby' || screen.startsWith('tournament-')) model.currentLobby = 22;
   model.playingTables = 123;
   model.viewed = collection.selectedCharacterId;
-  model.open = (next: MenuScreen) => {
+  const open = model.open.bind(model);
+  model.open = (next: MenuScreen, shopKind) => {
+    if (next === 'shop') {
+      open(next, shopKind);
+      return;
+    }
     if (next === 'events' && !model.hasEventLobbies) return;
     model.screen = next;
     model.changed();

@@ -74,8 +74,8 @@ test('help centers its caption and fades both ways in 100 ms without repainting'
       { paths: modules, ink: measure }
     );
   const ui = canvasUi(page);
-  const shop = await ui.getByRole('button', { name: 'Shop', exact: true }).boundingBox();
-  await page.mouse.move(shop.x + shop.width / 2, shop.y + shop.height / 2);
+  const team = await ui.getByRole('button', { name: 'My team', exact: true }).boundingBox();
+  await page.mouse.move(team.x + team.width / 2, team.y + team.height / 2);
   await page.clock.runFor(599);
   expect((await frame()).help.opacity).toBe(0);
   await page.clock.runFor(1);
@@ -111,7 +111,7 @@ test('help centers its caption and fades both ways in 100 ms without repainting'
   await expect(ui.getByRole('tooltip')).toHaveCount(0);
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.mouse.move(shop.x + shop.width / 2, shop.y + shop.height / 2);
+  await page.mouse.move(team.x + team.width / 2, team.y + team.height / 2);
   await page.clock.runFor(600);
   expect((await frame()).help.opacity).toBe(1);
   await page.mouse.move(640, 740);

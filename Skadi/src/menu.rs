@@ -204,17 +204,6 @@ impl Ui {
           s["collectionReady"].yes(),
           json!({"kind":"icon","source":"characters.svg","label":"My team"}),
         );
-        item(
-          "shop-open",
-          "open:shop",
-          false,
-          1.5,
-          "corner",
-          72.,
-          false,
-          true,
-          json!({"kind":"icon","source":"shop.svg","label":"Shop"}),
-        );
       }
     }
     if !guest && !zen && (main || balances || screen == "characters") {
@@ -564,9 +553,7 @@ impl Ui {
       .items(self.v.now)
       .into_iter()
       .filter(|(item, _)| {
-        item.group == "corner"
-          && !(s["onlinePlayersOpen"].yes()
-            && matches!(item.id.as_str(), "shop-open" | "characters-open"))
+        item.group == "corner" && !(s["onlinePlayersOpen"].yes() && item.id == "characters-open")
       })
     {
       self.c.save();

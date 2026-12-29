@@ -218,7 +218,7 @@ test('SKADI-065: interface navigation stays interactive while page artwork loads
     ).toEqual([]);
   };
   try {
-    await clickInterface(page, 'shop-open');
+    await clickInterface(page, 'gem-count');
     await interfaceScreen(page, 'shop');
     await expect.poll(() => stickRequests).toBeGreaterThan(0);
     await expectNoLoadingScreen();

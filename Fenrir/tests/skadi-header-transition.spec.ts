@@ -181,9 +181,7 @@ test('menu headers fade out, move shared controls, then fade in new controls in 
   await page.screenshot({ path: info.outputPath('profile-header.png') });
 });
 
-test('shop and character buttons keep their visibility rules at the bottom right', async ({
-  page,
-}, info) => {
+test('only the character button remains in the bottom-right corner', async ({ page }, info) => {
   test.setTimeout(90_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const [screen, visible] of [
@@ -202,7 +200,8 @@ test('shop and character buttons keep their visibility rules at the bottom right
     );
     await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
     const ui = canvasUi(page);
-    for (const title of ['Shop', 'My team']) {
+    await expect(ui.getByRole('button', { name: 'Shop', exact: true })).toHaveCount(0);
+    for (const title of ['My team']) {
       const button = ui.getByRole('button', { name: title, exact: true });
       if (visible) await expect(button).toBeVisible();
       else await expect(button).toBeHidden();
@@ -213,17 +212,14 @@ test('shop and character buttons keep their visibility rules at the bottom right
       await page.evaluate(() => window.__skadiUi.frame());
       const canvas = (await page.locator('.applicationCanvas').boundingBox())!;
       const scale = canvas.width / 1280;
-      const shop = await ui.getByRole('button', { name: 'Shop', exact: true }).boundingBox();
       const characters = await ui
         .getByRole('button', { name: 'My team', exact: true })
         .boundingBox();
-      for (const bounds of [shop, characters]) {
+      for (const bounds of [characters]) {
         expect(bounds.width).toBeCloseTo(72 * scale, 0);
         expect(bounds.height).toBeCloseTo(72 * scale, 0);
         expect(canvas.y + canvas.height - bounds.y - bounds.height).toBeCloseTo(18 * scale, 0);
       }
-      expect(characters.y).toBe(shop.y);
-      expect(characters.x - shop.x - shop.width).toBeCloseTo(8 * scale, 0);
       expect(canvas.x + canvas.width - characters.x - characters.width).toBeCloseTo(18 * scale, 0);
       if (screen === 'home')
         await page.screenshot({ path: info.outputPath(`bottom-corner-actions-${width}.png`) });
@@ -254,9 +250,8 @@ test('hidden header buttons leave no gaps and reduced motion applies the final l
   expect(
     packed.filter(
       (control) =>
-        ['coin-count', 'ticket-SILVER', 'ticket-GOLD', 'shop-open', 'characters-open'].includes(
-          control.name
-        ) && control.visible
+        ['coin-count', 'ticket-SILVER', 'ticket-GOLD', 'characters-open'].includes(control.name) &&
+        control.visible
     )
   ).toEqual([]);
   expect(await page.evaluate(() => window.__skadiUi.state().headerPhase)).toBe('idle');
@@ -272,12 +267,12 @@ async function checkBalanceTransition(page: Page, screen: 'shop' | 'messages') {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await home(page);
   const homeControls = await interfaceControls(page);
-  expect(homeControls.find((control) => control.name === screen + '-open-icon')?.visible).toBe(
-    true
-  );
+  const entry = screen === 'shop' ? 'gem-count' : 'messages-open';
+  const icon = screen === 'shop' ? 'gem-icon' : 'messages-open-icon';
+  expect(homeControls.find((control) => control.name === icon)?.visible).toBe(true);
   await page.screenshot({
     path: test.info().outputPath(screen + '-button.png'),
-    clip: homeControls.find((control) => control.name === screen + '-open')!.bounds,
+    clip: homeControls.find((control) => control.name === entry)!.bounds,
   });
   const before = (await interfaceControls(page)).find((control) => control.name === 'coin-count')!
     .bounds.x;
@@ -303,7 +298,7 @@ async function checkBalanceTransition(page: Page, screen: 'shop' | 'messages') {
     };
     requestAnimationFrame(capture);
   });
-  await clickInterface(page, screen + '-open');
+  await clickInterface(page, entry);
   await interfaceScreen(page, screen);
   await expect
     .poll(() =>
