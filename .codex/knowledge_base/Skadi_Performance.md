@@ -286,7 +286,7 @@ Browser-test details learned during this work:
   optimized-module identities. Resolve the real EngineStore import from the served inspection
   module before navigation instead of guessing its optimized URL.
 - Run separate Playwright commands sequentially; they share/wipe `test-results`.
-  The default Fenrir run schedules its lightweight allowlist with four workers,
+  The default Fenrir run schedules its DOM/API allowlist with four workers,
   then runs all other specs in the one-worker `chromium-isolated` phase. New
   specs start isolated. Do not run CPU-heavy unit/lint workloads alongside
   GPU/frame measurements. Focused runs need `--no-deps`; otherwise Playwright
@@ -297,6 +297,12 @@ Browser-test details learned during this work:
   two snow checks timed out with execution-context destruction during cleanup;
   individual rendering cases were three to four times slower. Do not treat that
   failed run as a speedup or raise rendering timeouts to accommodate contention.
+- CI run 52621976481 on 29 December also failed during concurrent menu startup:
+  multiple five-second preview-readiness checks timed out and artwork/interaction
+  cases exceeded their budgets before the isolated phase began. The earlier
+  nine-case warm-menu result did not generalize to CI. Keep all Skadi canvas
+  menus and mixed-service canvas journeys isolated; the four-worker phase is
+  limited to DOM/API tests and socket decoding without rendering.
 - Install `page.clock` before navigation. Rust/Wasm receives JavaScript
   `performance.now()` and `Date.now()` values, so browser fake time controls its
   animation and deadline clocks without a separate Wasm clock API. For deadline

@@ -15,12 +15,13 @@ Fenrir uses Playwright as testing framework.
 The default run uses four workers for independent browser contexts, generated
 accounts and uniquely named events. A separate `chromium-isolated` project runs
 with one worker after that phase. The explicit parallel allowlist in
-`playwright.config.ts` covers independent DOM/API journeys and lightweight menu
-fixtures. Table rendering, particle simulations, real frame measurements,
-multiplayer pages and disposable fixture suites stay isolated. New specs start
-in the isolated phase until their resource use is checked. Concurrent table and
-particle tests contended for the software GPU in local measurements and caused
-browser execution-context failures; increasing their worker count is unsafe.
+`playwright.config.ts` covers independent DOM/API journeys and socket decoding.
+All Skadi canvas journeys, including menus and mixed-service nickname checks,
+stay isolated along with real frame measurements, multiplayer pages and
+disposable fixture suites. New specs start in the isolated phase until their
+resource use is checked. Concurrent menus also contended for Wasm startup,
+artwork preparation and the software GPU on CI; the earlier small warm-menu
+benchmark did not establish that the wider menu suite could run concurrently.
 
 Run the complete suite with `./run task Fenrir run`. A focused ordinary spec can
 use `--project=chromium --no-deps`; a focused isolated spec uses
@@ -52,6 +53,10 @@ server-side fake clocks for service-owned deadlines.
 
 Browser-cookie fixtures use `COOKIE_DOMAIN` from the selected environment for
 the `.pantheon.local` development hosts and `.pantheon.internal` CI hosts.
+
+Failure screenshots use Playwright's per-test output directory and are attached
+to the report. Test titles stay in report metadata rather than filenames, so
+punctuation such as colons cannot prevent GitHub from uploading the artifact.
 
 By default, private game specs use `utils/addon-test.ts` to explicitly enable the optional
 frontend controls in every player context and authentication frame. Public specs
