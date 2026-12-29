@@ -561,7 +561,7 @@ impl Ui {
       let left = x + i as f64 * w / 4.;
       self.profile_text(
         &format!("ranking-{i}"),
-        &format!("{} {}: {:.1}%", self.tr("Place"), i + 1, fraction * 100.),
+        &format!("# {}: {:.1}%", i + 1, fraction * 100.),
         [left, y + 1034., w / 4. - 12., 32.],
         22.,
         TEXT,
