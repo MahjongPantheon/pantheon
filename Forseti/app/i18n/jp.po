@@ -2302,7 +2302,7 @@ msgstr "三槓子"
 
 #: app/helpers/yaku.ts:133:34
 msgid "Sanshoku"
-msgstr "三色同顺"
+msgstr "三色同順"
 
 #: app/helpers/yaku.ts:137:34
 msgid "Sanshoku doukou"

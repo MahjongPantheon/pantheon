@@ -1774,7 +1774,7 @@ msgstr "三槓子"
 
 #: app/gui/overlay/components/roundYaku.ts:100:12
 msgid "Sanshoku"
-msgstr "三色同顺"
+msgstr "三色同順"
 
 #: app/gui/overlay/components/roundYaku.ts:85:12
 msgid "Sanshoku doukou"
