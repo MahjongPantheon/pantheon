@@ -22,6 +22,7 @@ import { clickHud, hudControls, skadiStoreModule } from './utils/skadi-hud';
 import { assertDrawSequence } from './utils/skadi-animation';
 import { observeSkadiSocket } from './utils/skadi-socket';
 import { replayIdle } from './utils/skadi-replay';
+import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
 import type { PoolBotProfile } from '../../Common/botPool';
 import type { ReplayGame } from '../../Common/replay/model';
 import type {
@@ -1029,6 +1030,7 @@ test('SKADI-066: completed common games publish public replays with read-only na
   expect(missing.status()).toBe(404);
   const context = await addonContext(browser, { viewport: { width: 1280, height: 768 } });
   const page = await context.newPage();
+  await page.clock.install();
   const errors: string[] = [];
   const sockets: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -1167,9 +1169,11 @@ test('SKADI-066: completed common games publish public replays with read-only na
       );
     const pageBefore = await state();
     const resultPageBefore = await renderedPage();
-    await page.waitForTimeout(6000);
+    await pauseSkadiTime(page);
+    await advanceSkadiTime(page, 6000);
     expect(await state()).toMatchObject({ phase: pageBefore.phase, cursor: pageBefore.cursor });
     expect(await renderedPage()).toBe(resultPageBefore);
+    await page.clock.resume();
     await page.evaluate(
       (round) =>
         (
@@ -1223,9 +1227,47 @@ test('SKADI-066: completed common games publish public replays with read-only na
     await expect.poll(async () => (await state()).cursor).toBeGreaterThan(3);
     await ui.getByRole('button', { name: 'Pause', exact: true }).click();
     await replayIdle(page);
+    await pauseSkadiTime(page);
+    // Pausing still completes the automatic draw belonging to the last discard.
+    await expect
+      .poll(
+        async () => {
+          await page.clock.runFor(32);
+          return page.evaluate(() => {
+            const replayState = (
+              window as unknown as {
+                __skadiReplay: {
+                  state(): {
+                    playing: boolean;
+                    phase: string;
+                    round: number;
+                    cursor: number;
+                    game: { rounds: Array<{ events: Array<{ type: string }> }> };
+                  };
+                };
+              }
+            ).__skadiReplay.state();
+            const canvas = document.querySelector('.applicationCanvas') as HTMLCanvasElement & {
+              skadiScene(): { activity: { presentation: { busy: boolean } } };
+            };
+            const pendingDraw =
+              replayState.phase === 'table' &&
+              replayState.game.rounds[replayState.round].events[replayState.cursor]?.type ===
+                'draw';
+            return (
+              !replayState.playing &&
+              !pendingDraw &&
+              !canvas.skadiScene().activity.presentation.busy
+            );
+          });
+        },
+        { intervals: [0] }
+      )
+      .toBe(true);
     const pausedCursor = (await state()).cursor;
-    await page.waitForTimeout(1000);
+    await advanceSkadiTime(page, 1000);
     expect((await state()).cursor).toBe(pausedCursor);
+    await page.clock.resume();
     for (let step = 0; step < 3; step++) await next.click();
     await expect.poll(async () => (await state()).cursor).toBeGreaterThanOrEqual(pausedCursor + 3);
     await expect(ui.getByRole('status').filter({ hasText: 'Loading' })).toBeHidden();
@@ -2259,9 +2301,17 @@ for (const scenario of ['ankan', 'shominkan'] as const) {
     request,
   }) => {
     test.setTimeout(150000);
-    const game = await table(browser, request, scenario, `own-kan-pass-${scenario}`, false, {
-      turnMs: 120000,
-    });
+    const game = await table(
+      browser,
+      request,
+      scenario,
+      `own-kan-pass-${scenario}`,
+      false,
+      { turnMs: 120000 },
+      undefined,
+      false,
+      (clientPage) => clientPage.clock.install()
+    );
     try {
       const page = game.pages[0];
       const kan = canvasUi(page).getByRole('button', { name: 'Kan', exact: true });
@@ -2271,9 +2321,11 @@ for (const scenario of ['ankan', 'shominkan'] as const) {
       await expect.poll(async () => (await status(page)).state.automation?.passMelds).toBe(true);
       // The former client hid the button immediately, then cleared the offer
       // after its one-second automatic reaction delay.
-      await page.waitForTimeout(1400);
+      await pauseSkadiTime(page);
+      await advanceSkadiTime(page, 1400);
       await expect(kan).toBeVisible();
       expect((await status(page)).request?.requestId).toBe(original.request?.requestId);
+      await page.clock.resume();
       await page.reload();
       await page.waitForFunction(() => !!window.__skadiMultiplayer);
       await idle(page);
