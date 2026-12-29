@@ -168,7 +168,8 @@ for (const viewport of [
       await expect(emailTab).toBeFocused();
       await expect(email).toHaveValue('draft@example.test');
       await page.setViewportSize({ width: 640, height: 960 });
-      await expect(page.locator('.skadiLoginOverlay')).toBeHidden();
+      await expect(page.locator('.skadiLoginOverlay')).toBeVisible();
+      await expect(email).toHaveValue('draft@example.test');
       await page.setViewportSize(viewport);
       await expect(email).toHaveValue('draft@example.test');
       await registerTab.click();
