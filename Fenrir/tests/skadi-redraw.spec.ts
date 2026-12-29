@@ -18,10 +18,12 @@
 import { test } from './utils/addon-test';
 import { type Page } from '@playwright/test';
 import { canvasUi, expect } from './utils/skadi-canvas';
+import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
 
 const sceneModules = new WeakMap<Page, string[]>();
 
 async function ready(page: Page, route = '/__scene-tests__', reduced = false) {
+  await page.clock.install();
   const modules: string[] = [];
   sceneModules.set(page, modules);
   page.on('request', (request) => {
@@ -41,8 +43,28 @@ async function ready(page: Page, route = '/__scene-tests__', reduced = false) {
     await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
     await expect.poll(() => page.evaluate(() => window.__skadiUi.state().headerPhase)).toBe('idle');
   }
-  await page.clock.install();
-  await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 1000));
+  await waitForArtwork(page);
+  await pauseSkadiTime(page);
+}
+
+async function waitForArtwork(page: Page) {
+  await expect
+    .poll(() =>
+      page.evaluate(
+        async (paths) => {
+          await window.__skadiUi.frame();
+          for (const path of paths) {
+            const scene = (await import(path)).currentScene();
+            if (scene?.canvas === document.querySelector('.applicationCanvas'))
+              return scene.client.assets_ready();
+          }
+          return false;
+        },
+        sceneModules.get(page) ?? []
+      )
+    )
+    .toBe(true);
+  await page.evaluate(() => window.__skadiUi.frame());
 }
 
 const uploads = (page: Page) =>
@@ -149,7 +171,6 @@ for (const width of [640, 1280]) {
   }) => {
     await page.setViewportSize({ width, height: (width * 3) / 5 });
     await ready(page, '/screen-preview?embedded=1&screen=game-stickers');
-    await page.clock.resume();
     for (const label of [
       'Expand automatic play controls',
       'Collapse automatic play controls',
@@ -157,9 +178,9 @@ for (const width of [640, 1280]) {
       'Stickers',
     ]) {
       await canvasUi(page).getByRole('button', { name: label, exact: true }).click();
-      await page.waitForTimeout(300); // Prepare lazily requested picker images before measuring animation.
+      await advanceSkadiTime(page, 224);
+      await waitForArtwork(page);
     }
-    await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 1000));
     for (const label of [
       'Expand automatic play controls',
       'Collapse automatic play controls',

@@ -22,6 +22,8 @@ import { readFileSync } from 'node:fs';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { interfaceScreen } from './utils/skadi-interface';
 import { withScreenshotsOnTestFail } from './utils/screenshots';
+import { pauseSkadiTime } from './utils/skadi-clock';
+import { skadiSceneInspectionModule } from './utils/skadi-hud';
 
 withScreenshotsOnTestFail();
 
@@ -62,6 +64,11 @@ for (const deviceScaleFactor of [1, 2]) {
         page,
       }) => {
         test.setTimeout(90_000);
+        await page.clock.install();
+        await page.addInitScript(() => {
+          localStorage.setItem('skadi.snowEnabled', 'false');
+          localStorage.setItem('skadi.sakuraEnabled', 'false');
+        });
         const errors: string[] = [];
         page.on('pageerror', (error) => errors.push(error.message));
         const ui = canvasUi(page);
@@ -79,8 +86,29 @@ for (const deviceScaleFactor of [1, 2]) {
           });
         }
         await expect.poll(async () => (await state(page)).ready).toBe(true);
-        await page.clock.install();
-        await page.clock.pauseAt(new Date(Date.now() + 1000));
+        const scenePath = await skadiSceneInspectionModule(page);
+        await expect
+          .poll(() =>
+            page.evaluate(async (path) => {
+              const { client } = (await import(path)).currentScene();
+              const controls = window.__skadiUi.controls();
+              const transition = controls.find(
+                (control) => control.name === 'interface-transition'
+              );
+              const portrait = controls.find((control) => control.name === 'menu-portrait');
+              const transitionComplete =
+                !!transition?.metadata &&
+                'progress' in transition.metadata &&
+                transition.metadata.progress === 1;
+              return (
+                client.assets_ready() &&
+                transitionComplete &&
+                (!portrait?.visible || portrait.alpha === 1)
+              );
+            }, scenePath)
+          )
+          .toBe(true);
+        await pauseSkadiTime(page);
         if (mode === 'replay') {
           await ui.getByRole('button', { name: 'Show wall', exact: true }).click();
           await page.clock.runFor(450);

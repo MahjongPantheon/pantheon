@@ -17,17 +17,42 @@
 
 import { test } from './utils/addon-test';
 import { expect, canvasUi } from './utils/skadi-canvas';
+import { type Page } from '@playwright/test';
+import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
+import { skadiSceneInspectionModule } from './utils/skadi-hud';
+
+async function prepareSticker(page: Page, sceneModule: string, imagePath: string) {
+  await expect
+    .poll(
+      async () => {
+        await page.evaluate(() => window.__skadiUi.frame());
+        return page.evaluate(
+          async ({ path, image }) => {
+            const scene = (await import(path)).currentScene();
+            const source = scene.client.loaded_image(image) as HTMLImageElement | null;
+            if (!source?.complete || !source.naturalWidth) return false;
+            await source.decode();
+            return scene.client.assets_ready();
+          },
+          { path: sceneModule, image: imagePath }
+        );
+      },
+      { intervals: [0] }
+    )
+    .toBe(true);
+  await page.evaluate(() => window.__skadiUi.frame());
+}
 
 test('live stickers bypass paused table playback and do not replay from queued packets', async ({
   page,
 }) => {
+  await page.clock.install();
   await page.goto(new URL('/__scene-tests__', process.env.SKADI_URL).href);
   await page.waitForFunction(() => (window as any).__skadiSceneTest);
   await page.evaluate(() => (window as any).__skadiSceneTest.whenIdle());
-  await page.clock.install();
-  await page.clock.pauseAt(new Date(Date.now() + 1000));
-  await page.evaluate(async () => {
-    const path = '/app/testing/sceneInspection.ts';
+  await pauseSkadiTime(page);
+  const sceneModule = await skadiSceneInspectionModule(page);
+  const imagePath = await page.evaluate(async (path) => {
     const catalogPath = '/@fs/var/www/html/Common/stickers.ts';
     const { currentScene } = await import(path);
     const { stickerCatalog } = await import(catalogPath);
@@ -42,7 +67,9 @@ test('live stickers bypass paused table playback and do not replay from queued p
     scene.client.update(JSON.stringify(state), performance.now());
     state.stickers = [{ id: 'live-while-paused', player: player.id, stickerId: image.id, image }];
     scene.client.update(JSON.stringify(state), performance.now());
-  });
+    return `stickers/${image.characterId}/atlas.avif`;
+  }, sceneModule);
+  await prepareSticker(page, sceneModule, imagePath);
   const stickers = () =>
     page
       .locator('.applicationCanvas')
@@ -51,13 +78,12 @@ test('live stickers bypass paused table playback and do not replay from queued p
       );
   await page.clock.runFor(160);
   expect(await stickers()).toHaveLength(1);
-  await page.clock.runFor(2300);
+  await advanceSkadiTime(page, 2300);
   expect(await stickers()).toHaveLength(0);
-  await page.evaluate(async () => {
-    const path = '/app/testing/sceneInspection.ts';
+  await page.evaluate(async (path) => {
     const { currentScene } = await import(path);
     currentScene().client.pause_presentation(false);
-  });
+  }, sceneModule);
   await page.clock.runFor(500);
   expect(await stickers()).toHaveLength(0);
 });
@@ -66,6 +92,7 @@ for (const reduced of [false, true])
   test(`stickers hand off immediately between avatar and reaction using cached GPU artwork (${reduced ? 'reduced' : 'full'} motion)`, async ({
     page,
   }) => {
+    await page.clock.install();
     await page.emulateMedia({ reducedMotion: reduced ? 'reduce' : 'no-preference' });
     await page.addInitScript(() => {
       (window as any).__hudUploads = 0;
@@ -84,12 +111,11 @@ for (const reduced of [false, true])
     await page.goto(new URL('/__scene-tests__', process.env.SKADI_URL).href);
     await page.waitForFunction(() => (window as any).__skadiSceneTest);
     await page.evaluate(() => (window as any).__skadiSceneTest.whenIdle());
-    await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
-    const send = (side: number, sequence = '') =>
-      page.evaluate(
-        async ({ index, tag }) => {
-          const path = '/app/testing/sceneInspection.ts';
+    await pauseSkadiTime(page);
+    const sceneModule = await skadiSceneInspectionModule(page);
+    const send = async (side: number, sequence = '') => {
+      const imagePath = await page.evaluate(
+        async ({ index, tag, path }) => {
           const catalogPath = '/@fs/var/www/html/Common/stickers.ts';
           const { currentScene } = await import(path);
           const { stickerCatalog } = await import(catalogPath);
@@ -104,9 +130,12 @@ for (const reduced of [false, true])
             { id: 'motion-' + index + tag, player: player.id, stickerId: image.id, image },
           ];
           scene.client.update(JSON.stringify(state), performance.now());
+          return `stickers/${image.characterId}/atlas.avif`;
         },
-        { index: side, tag: sequence }
+        { index: side, tag: sequence, path: sceneModule }
       );
+      await prepareSticker(page, sceneModule, imagePath);
+    };
     const stickers = () =>
       page
         .locator('.applicationCanvas')
@@ -160,7 +189,7 @@ for (const reduced of [false, true])
     await page.clock.runFor(800);
     expect(await page.evaluate(() => (window as any).__hudUploads)).toBe(uploads);
     await send(1);
-    await page.clock.runFor(960);
+    await advanceSkadiTime(page, 960);
     const fading = await stickers();
     expect(fading).toHaveLength(2);
     expect(fading[0].alpha).toBeGreaterThan(0);
@@ -174,7 +203,7 @@ for (const reduced of [false, true])
     expect((await avatarState(0)).alpha).toBeGreaterThan(0);
     expect((await avatarState(0)).alpha).toBeLessThan(1);
     expect(await avatarVisible(1)).toBe(false);
-    await page.clock.runFor(1200);
+    await advanceSkadiTime(page, 1200);
     expect(await stickers()).toHaveLength(0);
     expect(await avatarVisible(1)).toBe(true);
     await send(2);
@@ -182,21 +211,20 @@ for (const reduced of [false, true])
     expect(await stickers()).toHaveLength(1);
     expect(await avatarVisible(2)).toBe(false);
     // Clearing reactions at a round boundary releases their layers immediately.
-    await page.evaluate(async () => {
-      const path = '/app/testing/sceneInspection.ts';
+    await page.evaluate(async (path) => {
       const { currentScene } = await import(path);
       const scene = currentScene();
       const state = scene.state();
       state.stickers = [];
       scene.client.update(JSON.stringify(state), performance.now());
-    });
+    }, sceneModule);
     await page.clock.runFor(32);
     expect(await stickers()).toHaveLength(0);
     expect(await avatarVisible(2)).toBe(true);
     await send(3);
     await page.clock.runFor(224);
     expect(await avatarVisible(3)).toBe(false);
-    await page.clock.runFor(2300);
+    await advanceSkadiTime(page, 2300);
     expect(await avatarVisible(3)).toBe(true);
     await send(0, '-first');
     await page.clock.runFor(224);
@@ -212,25 +240,34 @@ for (const reduced of [false, true])
 test('SK-17: the reaction picker shows cooldown feedback and re-enables after playback', async ({
   page,
 }) => {
+  await page.clock.install();
   await page.goto(
     new URL('/screen-preview?embedded=1&screen=game-stickers', process.env.SKADI_URL).href
   );
   await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
+  const stickerDurationMs = await page.evaluate(async () => {
+    const path = '/@fs/var/www/html/Common/stickers.ts';
+    return (await import(path)).stickerDurationMs as number;
+  });
   const available = async () =>
     (await canvasUi(page).all()).filter(
       (c) => c.role === 'button' && c.label.startsWith('Send sticker:') && c.visible
     );
   await expect.poll(async () => (await available()).some((c) => c.enabled)).toBe(true);
+  await pauseSkadiTime(page);
   const sticker = (await available()).find((c) => c.enabled)!;
   await canvasUi(page).getByRole('button', { name: sticker.label, exact: true }).click();
+  await page.evaluate(() => window.__skadiUi.frame());
   const toggle = canvasUi(page).getByRole('button', { name: 'Stickers', exact: true });
   await expect.poll(() => toggle.getAttribute('aria-expanded')).toBe('false');
   await toggle.click();
+  await page.clock.runFor(224);
   await expect
     .poll(
       async () => (await available()).length > 0 && (await available()).every((c) => !c.enabled)
     )
     .toBe(true);
+  await advanceSkadiTime(page, stickerDurationMs);
   await expect
     .poll(async () => (await available()).some((c) => c.enabled), { timeout: 5000 })
     .toBe(true);
