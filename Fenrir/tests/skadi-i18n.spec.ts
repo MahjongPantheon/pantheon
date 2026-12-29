@@ -94,9 +94,10 @@ test('Skadi lobby language cards update the canvas and share preferences with Si
   await expect(message).toHaveCount(0);
   const canvas = await page.locator('.applicationCanvas').elementHandle();
   await ui.getByRole('button', { name: 'Settings', exact: true }).click();
-  const radios = ui.getByRole('radio');
-  await expect(radios).toHaveCount(8);
-  const choices = await radios.all();
+  const radios = async () =>
+    (await ui.getByRole('radio').all()).filter((choice) => choice.groups?.includes('language'));
+  await expect.poll(async () => (await radios()).length).toBe(8);
+  const choices = await radios();
   expect(new Set(choices.map((choice) => choice.bounds.y)).size).toBe(1);
   const controls = await ui.all();
   const codes = ['EN', 'RU', 'DE', 'KO', 'JP', 'CN', 'EMA', 'BE'];
@@ -161,7 +162,7 @@ test('Skadi lobby language cards update the canvas and share preferences with Si
     await expect(ui.getByText(title, { exact: true })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', code);
     expect(
-      (await radios.all()).filter((choice) => choice.pressed).map((choice) => choice.label)
+      (await radios()).filter((choice) => choice.pressed).map((choice) => choice.label)
     ).toEqual([language]);
   }
   await page.screenshot({ path: info.outputPath('skadi-language-settings.png') });
