@@ -57,9 +57,10 @@ By default, private game specs use `utils/addon-test.ts` to explicitly enable th
 frontend controls in every player context and authentication frame. Public specs
 retain the default-off environment. Account, nickname, message, practice-game and PWA journeys
 explicitly keep the flag off, including authentication frames and account-upgrade
-popups, to cover testing before announcement. The fixture does not change server
-settings; public navigation and tournament-change notifications still require
-`VITE_ENABLE_PANTHEON_ADDON=true` in their owning services.
+popups, to cover testing before announcement. The browser fixture does not change
+server settings. The source CI overlay enables `VITE_ENABLE_PANTHEON_ADDON` only
+in Mimir so committed tournament seatings reach Njord; frontend rollout flags
+remain off. Public navigation still follows each frontend's own setting.
 
 Skadi's deterministic canvas cases run against its Vite development server:
 
@@ -112,8 +113,10 @@ The CI production-build flow uses `.pantheon.internal` hosts from `Env/.env.e2e`
 
 CI first runs `skadi-startup.spec.ts` against the compiled production client with
 `SKADI_EXPECT_MODE=production`. This checks the actual login form and verifies
-that inspection hooks are absent. `./run e2e skadi` then recreates only Skadi with
-Vite using `compose.e2e.yaml`; all other services keep their compiled builds.
+that inspection hooks are absent. `./run e2e skadi` then recreates Skadi with
+Vite and compiled Mimir with tournament notifications enabled through
+`compose.e2e.yaml`. Other services keep their compiled builds and frontend
+rollout defaults remain off.
 The same startup case runs with `SKADI_EXPECT_MODE=development` before the full
 suite. Canvas controls, preview routes and source-module fixtures require this
 server. Run these steps after `./run e2e prepare` when reproducing CI locally;

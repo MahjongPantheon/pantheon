@@ -278,8 +278,8 @@ case "$command" in
         [[ -n $id ]] || fail 'Run e2e prepare before starting the Skadi browser-test server.'
         mode=$("${runtime[@]}" inspect --format '{{index .Config.Labels "io.pantheon.mode"}}' "$id")
         [[ $mode == source ]] || fail 'Skadi E2E inspection requires source mode. Run e2e prepare first.'
-        set_applications Skadi
-        compose up -d --no-build --no-deps --force-recreate skadi.pantheon.internal
+        set_applications Mimir Skadi
+        compose up -d --no-build --no-deps --force-recreate mimir.pantheon.internal skadi.pantheon.internal
         wait_ready
         ;;
       dev|run|ui)

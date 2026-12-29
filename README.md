@@ -468,8 +468,10 @@ PANTHEON_STACK_MODE=source ./run e2e run
 
 This flow uses `Env/.env.e2e` and `.pantheon.internal` hosts. It first checks
 Skadi's compiled production startup, including the embedded login form and the
-absence of inspection hooks. `e2e skadi` then recreates only Skadi with its Vite
-server for canvas inspection and source-module fixtures; other services retain
+absence of inspection hooks. `e2e skadi` then recreates Skadi with its Vite
+server for canvas inspection and source-module fixtures, and recreates compiled
+Mimir with tournament notifications enabled. The override applies only to Mimir;
+frontend rollout flags stay off for public coverage. Other services retain
 their compiled production builds. It requires the source stack from `e2e prepare`
 and keeps existing ports. The `.pantheon.local` hosts proxy development servers
 and require `./run dev`.

@@ -129,13 +129,17 @@ export async function createPantheonEvent(
     await preview.close();
   }
   await page.getByTestId('forseti-menu-sidebar-event-players').click();
+  const playersPage = page.getByTestId('forseti-players-page');
+  await expect(playersPage).toBeVisible();
+  // The online configuration changes the selector's search function. Filling
+  // before it arrives cancels the debounced query while retaining its text.
+  await expect(playersPage.locator('.mantine-LoadingOverlay-root')).toBeHidden();
   for (const person of freeParticipation ? [] : people) {
-    await page.getByTestId('forseti-players-add-selector').fill(person.title);
-    await page
-      .getByRole('option')
-      .filter({ hasText: `${person.title} [#${person.id},` })
-      .click();
-    await expect(page.getByTestId(`forseti-players-row-${person.id}`)).toBeVisible();
+    await page.getByTestId('forseti-players-add-selector').fill(`#${person.id}`);
+    const option = page.getByRole('option').filter({ hasText: `[#${person.id},` });
+    await expect(option).toContainText(person.title);
+    await option.click();
+    await expect(page.getByTestId(`forseti-players-row-${person.id}`)).toContainText(person.title);
   }
   return { id, title };
 }
