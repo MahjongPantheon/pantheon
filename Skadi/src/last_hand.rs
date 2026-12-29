@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-//! Final scheduled hand announcement, prepared before table playback.
+//! Final scheduled and extension hand announcement, prepared before table playback.
 use crate::model::{self, Data};
 use serde_json::Value as V;
 
@@ -26,7 +26,8 @@ pub fn starts(next: &V, previous: &V, restore: bool) -> bool {
     && next["currentMatchId"].is_string()
     && next["replay"].is_null()
     && r["lastRound"].is_number()
-    && r["tableState"]["currentRound"] == r["lastRound"]
+    && r["tableState"]["currentRound"].is_number()
+    && r["tableState"]["currentRound"].n() >= r["lastRound"].n()
     && r["hand"].list().len() >= 13
     && r["discards"]
       .list()
@@ -55,23 +56,22 @@ mod tests {
   use super::*;
   use serde_json::json;
   #[test]
-  fn only_the_final_scheduled_hand_start_announces() {
+  fn final_scheduled_and_every_extension_hand_start_announces() {
     for last in [3, 7] {
-      let mut next = json!({"currentMatchId":"test","currentRound":{"lastRound":last,"tableState":{"currentRound":last,"honbaCount":0},"hand":[0,1,2,3,4,5,6,7,8,9,10,11,12],"discards":[[],[],[],[]]}});
-      let mut previous = next.clone();
-      previous["currentRound"]["tableState"]["currentRound"] = json!(last - 1);
-      assert!(starts(&next, &previous, false));
-      assert!(!starts(&next, &previous, true));
-      assert!(!starts(&next, &next, false));
-      next["currentRound"]["tableState"]["currentRound"] = json!(last - 1);
-      assert!(!starts(&next, &previous, false));
-      next["currentRound"]["tableState"]["currentRound"] = json!(last);
-      next["currentRound"]["discards"][0] = json!([20]);
-      assert!(!starts(&next, &previous, false));
-      next["currentRound"]["discards"][0] = json!([]);
-      previous = next.clone();
-      next["currentRound"]["tableState"]["honbaCount"] = json!(1);
-      assert!(starts(&next, &previous, false));
+      for round in 0..=last + 4 {
+        let mut next = json!({"currentMatchId":"test","currentRound":{"lastRound":last,"tableState":{"currentRound":round,"honbaCount":0},"hand":[0,1,2,3,4,5,6,7,8,9,10,11,12],"discards":[[],[],[],[]]}});
+        let mut previous = next.clone();
+        previous["currentRound"]["tableState"]["currentRound"] = json!(round - 1);
+        assert_eq!(starts(&next, &previous, false), round >= last);
+        assert!(!starts(&next, &previous, true));
+        assert!(!starts(&next, &next, false));
+        next["currentRound"]["discards"][0] = json!([20]);
+        assert!(!starts(&next, &previous, false));
+        next["currentRound"]["discards"][0] = json!([]);
+        previous = next.clone();
+        next["currentRound"]["tableState"]["honbaCount"] = json!(1);
+        assert_eq!(starts(&next, &previous, false), round >= last);
+      }
     }
   }
   #[test]

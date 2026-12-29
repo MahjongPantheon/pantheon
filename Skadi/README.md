@@ -313,8 +313,9 @@ first tab, Riichi sticks, including at a zero balance. There is no separate Shop
 The shop offers a separate free 1,000-coin refill action at zero coins. Its daily
 eligibility, cooldown notice and retry behavior remain server-authoritative.
 
-Before each final scheduled hand, the table shows untranslated オーラス for one
-second, including 200 ms fades at either end. Its prepared GPU artwork uses
+Before the final scheduled hand and every extension hand, the table shows untranslated
+オーラス for one second, including 200 ms fades at either end. In a hanchan this
+includes South 4 and West 1–4, including dealer repeats. Its prepared GPU artwork uses
 outlined Source Han Sans JP Bold glyphs (SIL OFL, `assets/table-font/OFL.txt`),
 matching the draw announcement. Njord supplies the zero-based `lastRound` in
 snapshots; reconnects and repeated snapshots never replay the announcement.
