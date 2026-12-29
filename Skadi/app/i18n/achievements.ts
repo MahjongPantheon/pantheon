@@ -26,7 +26,7 @@ export function achievementTitle(item: GamingProfile['achievements'][number]) {
     case 'won': return i18n._nt(['Win %1 game', 'Win %1 games'], item.target, [item.target]);
     case 'wind': {
       const wind = [i18n._t('East'), i18n._t('South'), i18n._t('West'), i18n._t('North')][Number(value)];
-      return i18n._nt(['Win %1 hand as %2', 'Win %1 hands as %2'], item.target, [item.target, wind]);
+      return i18n._nt(['Win %1 game at %2 seat', 'Win %1 games at %2 seat'], item.target, [item.target, wind]);
     }
     case 'dora': return i18n._t('Collect %1 dora', [item.target]);
     case 'score': return i18n._nt(['Finish above %1 points %2 time', 'Finish above %1 points %2 times'], item.target, [Number(value).toLocaleString(i18n.locale), item.target]);

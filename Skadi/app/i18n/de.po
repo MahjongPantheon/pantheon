@@ -3940,3 +3940,9 @@ msgstr "Hilfetexte"
 #: app/i18n.ts
 msgid "Server notifications and messages"
 msgstr "Serverbenachrichtigungen und Nachrichten"
+
+#: app/i18n/achievements.ts:31
+msgid "Win %1 game at %2 seat"
+msgid_plural "Win %1 games at %2 seat"
+msgstr[0] "%1 Spiel auf dem Platz %2 gewinnen"
+msgstr[1] "%1 Spiele auf dem Platz %2 gewinnen"
