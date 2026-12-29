@@ -26,6 +26,7 @@ import { test } from './utils/addon-test';
 import { type Page } from '@playwright/test';
 import { clickHud, clickSceneTile, hudControls, type HudControl } from './utils/skadi-hud';
 import { assertDrawSequence, type DrawEvent } from './utils/skadi-animation';
+import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
 
 const clockedTest = test.extend({
   page: async ({ page }, use) => {
@@ -446,19 +447,22 @@ async function pauseWithTurnLight(page: Page) {
   const elapsed = await page.evaluate(() => performance.now());
   const nextPulse = Math.ceil(elapsed / pulseMs) * pulseMs;
   await page.clock.install();
-  await page.clock.pauseAt(new Date(Date.now() + nextPulse + 1000));
+  await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + nextPulse + 1000));
 }
 
 async function finishWinnerAnimations(page: Page) {
-  for (let frame = 0; frame < 30; frame++) {
+  // Phase changes can start a new reveal clock on the frame after a large jump.
+  // Step those phases until the actual winner content finishes preparing.
+  for (let frame = 0; frame < 100; frame++) {
     const shown = await page.evaluate(() => window.__skadiSceneTest.roundResults());
     if (
+      shown.visible &&
       shown.winnerNameplate?.textWidth &&
       shown.yaku.rows.length &&
       shown.yaku.rows.every((alpha) => alpha === 1)
     )
       return;
-    await page.clock.runFor(100);
+    await advanceSkadiTime(page, 200);
   }
   throw new Error('Winner page did not finish rendering its name and yaku');
 }
@@ -772,7 +776,7 @@ test.describe('Skadi deterministic scene', () => {
       Array(4).fill('#F6EED8')
     );
     await ui.getByRole('button', { name: 'Show score differences', exact: true }).click();
-    await page.clock.runFor(5100);
+    await advanceSkadiTime(page, 5100);
     expect((await page.evaluate(() => window.__skadiSceneTest.inspect())).scores).toEqual(scores);
     await page.clock.resume();
   });
@@ -781,7 +785,7 @@ test.describe('Skadi deterministic scene', () => {
     page,
   }) => {
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => window.__skadiSceneTest.previewHud(['self', 'toimen'], 'ron'));
     await page.clock.runFor(350);
     const announcements = await page.evaluate(() => window.__skadiSceneTest.announcements());
@@ -978,7 +982,7 @@ test.describe('Skadi deterministic scene', () => {
     page,
   }, info) => {
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => window.__skadiSceneTest.previewDrawWaits());
     const panels = await waitForDrawPanels(page);
     const frame = (await page.getByTestId('game-table').boundingBox())!;
@@ -1032,7 +1036,7 @@ test.describe('Skadi deterministic scene', () => {
       page,
     }) => {
       await page.clock.install();
-      await page.clock.pauseAt(new Date(Date.now() + 1000));
+      await pauseSkadiTime(page);
       if (declaration) {
         await page.evaluate(() => window.__skadiSceneTest.previewHud('self', 'draw'));
         await page.clock.runFor(64);
@@ -1118,7 +1122,7 @@ test.describe('Skadi deterministic scene', () => {
     await page.screenshot({ path: info.outputPath('kokushi-hover-waits.png') });
     await page.mouse.move(2, 2);
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => window.__skadiSceneTest.previewDrawWaits(true));
     const panels = await waitForDrawPanels(page);
     const frame = (await page.getByTestId('game-table').boundingBox())!;
@@ -1244,7 +1248,7 @@ test.describe('Skadi deterministic scene', () => {
 
   test('SKADI-030: final standings stay open until returning to the lobby', async ({ page }) => {
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => window.__skadiSceneTest.finishSession());
     await page.clock.runFor(80);
     const fading = (await page.evaluate(() => window.__skadiSceneTest.roundResults())).sessionAlpha;
@@ -1352,7 +1356,7 @@ test.describe('Skadi deterministic scene', () => {
     page,
   }) => {
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => window.__skadiSceneTest.finishSession(true));
     await page.clock.runFor(2200);
     const dialog = canvasUi(page).getByRole('dialog', { name: 'Game results' });
@@ -1397,7 +1401,7 @@ test.describe('Skadi deterministic scene', () => {
     page,
   }) => {
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => {
       window.__skadiSceneTest.setConnection(true, 80);
       window.__skadiSceneTest.previewGreeting();
@@ -1538,7 +1542,7 @@ test.describe('Skadi deterministic scene', () => {
     expect(new Set(compact.map((button) => button.width)).size).toBe(1);
     expect(compact[0].width).toBeLessThan(50);
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await clickHud(page, 'Expand automatic play controls');
     await page.clock.runFor(96);
     const growing = await toggles();
@@ -1584,7 +1588,7 @@ test.describe('Skadi deterministic scene', () => {
       await page.clock.resume();
       await page.setViewportSize({ width, height });
       await page.evaluate(() => window.__skadiSceneTest.whenIdle());
-      await page.clock.pauseAt(new Date(Date.now() + 1000));
+      await pauseSkadiTime(page);
       const before = await labels();
       if (width === 1920) expect(before[3].ratio).toBeGreaterThan(1);
       for (let repeat = 0; repeat < 2; repeat++) {
@@ -1628,7 +1632,7 @@ test.describe('Skadi deterministic scene', () => {
     const bots = (await page.evaluate(() => window.__skadiSceneTest.avatars())).slice(1);
     expect(bots.every((avatar) => avatar.source.includes('charbotAvatar'))).toBe(true);
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => window.__skadiSceneTest.previewHud('self', 'ron'));
     await page.clock.runFor(400);
     expect((await page.evaluate(() => window.__skadiSceneTest.announcements()))[0]).toMatchObject({
@@ -1638,7 +1642,7 @@ test.describe('Skadi deterministic scene', () => {
     });
     await page.clock.runFor(900);
     await page.evaluate(() => window.__skadiSceneTest.previewRoundResult('ron', false, true));
-    await page.clock.runFor(5000);
+    await advanceSkadiTime(page, 5000);
     await finishWinnerAnimations(page);
     expect((await page.evaluate(() => window.__skadiSceneTest.roundResults())).portrait).toContain(
       'female2_bond.avif'
@@ -1660,7 +1664,7 @@ test.describe('Skadi deterministic scene', () => {
     const latest = await page.evaluate(() =>
       window.__skadiSceneTest.pointForTile({ tileId: 8, seat: 0, zone: 'hand' })
     );
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     const inspect = () => page.evaluate(() => window.__skadiSceneTest.inspect());
     const ownTile = (scene: SceneDescription, id: number) =>
       visibleHand(scene).find((tile) => tile.tileId === id)!;
@@ -1830,7 +1834,7 @@ test.describe('Skadi deterministic scene', () => {
     page,
   }) => {
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => window.__skadiSceneTest.previewDora([0]));
     await page.clock.runFor(64);
     let current = await page.evaluate(() => window.__skadiSceneTest.inspect());
@@ -1888,7 +1892,7 @@ test.describe('Skadi deterministic scene', () => {
   test('dora shimmer crosses the full face rim and printed value', async ({ page }, info) => {
     await page.setViewportSize({ width: 1280, height: 768 });
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => window.__skadiSceneTest.previewDora([], false));
     await page.clock.runFor(64);
     const sample = () =>
@@ -2005,7 +2009,7 @@ test.describe('Skadi deterministic scene', () => {
   }) => {
     await page.evaluate(() => window.__skadiSceneTest.load('after-discard'));
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() =>
       window.__skadiSceneTest.declareMeld(1, {
         type: 'pon',
@@ -2030,7 +2034,7 @@ test.describe('Skadi deterministic scene', () => {
   test('a hand click discards while the local chi is still being placed', async ({ page }) => {
     await page.evaluate(() => window.__skadiSceneTest.load('after-discard'));
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() =>
       window.__skadiSceneTest.declareMeld(0, {
         type: 'chi',
@@ -2110,7 +2114,7 @@ test.describe('Skadi deterministic scene', () => {
     page,
   }) => {
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await clickHud(page, 'Automatic draw and discard');
     await page.clock.runFor(500);
     expect((await page.evaluate(() => window.__skadiSceneTest.inspect())).actions).toEqual([]);
@@ -2135,7 +2139,7 @@ test.describe('Skadi deterministic scene', () => {
     await clickHud(page, 'Automatic pass of melds');
     await page.evaluate(() => window.__skadiSceneTest.whenIdle());
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     // A reaction window follows another player's discard.
     await page.evaluate(() => window.__skadiSceneTest.offerMelds());
     await page.clock.runFor(500);
@@ -2160,7 +2164,7 @@ test.describe('Skadi deterministic scene', () => {
     'SKADI-042: decision timer appears after the incoming tile finishes moving',
     async ({ page }) => {
       await page.evaluate(() => window.__skadiSceneTest.load('after-discard'));
-      await page.clock.pauseAt(new Date(Date.now() + 1000));
+      await pauseSkadiTime(page);
       await page.evaluate(() => {
         window.__skadiSceneTest.previewTiming('decision');
         window.__skadiSceneTest.takeTile(24, 65);
@@ -2190,7 +2194,7 @@ test.describe('Skadi deterministic scene', () => {
     page,
   }) => {
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => window.__skadiSceneTest.previewTiming('decision'));
     await page.clock.runFor(100);
     const statusWidget = () => page.evaluate(() => window.__skadiSceneTest.gameStatus());
@@ -2265,7 +2269,7 @@ test.describe('Skadi deterministic scene', () => {
     page,
   }) => {
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => window.__skadiSceneTest.watchWinningHands());
     await page.evaluate(() => {
       window.__skadiSceneTest.previewTiming('roundResults');
@@ -2398,7 +2402,7 @@ test.describe('Skadi deterministic scene', () => {
       const visibleMelds = (state: SceneDescription) =>
         state.tiles.filter((tile) => tile.visible && tile.zone === 'meld' && tile.seat === seat);
       await page.clock.install();
-      await page.clock.pauseAt(new Date(Date.now() + 1000));
+      await pauseSkadiTime(page);
       await page.evaluate((call) => window.__skadiSceneTest.declareMeld(call.seat, call.meld), {
         seat,
         meld,
@@ -2480,7 +2484,7 @@ test.describe('Skadi deterministic scene', () => {
     page,
   }) => {
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     for (const seat of [1, 2, 3]) {
       const before = await page.evaluate(() => window.__skadiSceneTest.inspect());
       const source = visibleHand(before, seat)
@@ -2607,7 +2611,7 @@ test.describe('Skadi deterministic scene', () => {
     'SKADI-024: riichi auto-discard waits for the draw animation and another 500 ms',
     async ({ page }) => {
       await page.evaluate(() => window.__skadiSceneTest.restoreRiichi());
-      await page.clock.pauseAt(new Date(Date.now() + 1000));
+      await pauseSkadiTime(page);
       await page.evaluate(() => window.__skadiSceneTest.takeTile(24, 65));
       await page.clock.runFor(80);
       const drawing = await page.evaluate(() => window.__skadiSceneTest.inspect());
@@ -2662,7 +2666,7 @@ test.describe('Skadi deterministic scene', () => {
   clockedTest(
     'SKADI-078: starting hands arrive in dealer-first 100 ms batches',
     async ({ page }) => {
-      await page.clock.pauseAt(new Date(Date.now() + 1000));
+      await pauseSkadiTime(page);
       for (const dealer of [0, 1, 2, 3]) {
         await page.evaluate((seat) => window.__skadiSceneTest.previewDeal(seat), dealer);
         // Record every animation frame while reducing browser round trips per poll.
@@ -2772,7 +2776,7 @@ test.describe('Skadi deterministic scene', () => {
       disposed: false,
     });
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     const breathing: number[] = [];
     for (let frame = 0; frame < 4; frame++) {
       await page.clock.runFor(600);
@@ -2796,7 +2800,7 @@ test.describe('Skadi deterministic scene', () => {
       window.__skadiSceneTest.pointForTile({ tileId: 0, seat: 0, zone: 'hand' })
     );
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.mouse.move(point.x, point.y);
     await page.clock.runFor(160);
     await page.evaluate(() => window.__skadiSceneTest.watchTile(0));
@@ -2900,7 +2904,7 @@ test.describe('Skadi deterministic scene', () => {
       window.__skadiSceneTest.pointForTile({ tileId: 4, seat: 0, zone: 'hand' })
     );
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.mouse.move(point.x, point.y);
     await page.mouse.click(point.x, point.y);
     await expect
@@ -3035,7 +3039,7 @@ test.describe('Skadi deterministic scene', () => {
       )
     );
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.mouse.move(from.x, from.y);
     await page.clock.runFor(25);
     await page.mouse.down();
@@ -3184,7 +3188,7 @@ test.describe('Skadi deterministic scene', () => {
       page,
     }) => {
       await page.clock.install();
-      await page.clock.pauseAt(new Date(Date.now() + 1000));
+      await pauseSkadiTime(page);
       await page.evaluate(() => window.__skadiSceneTest.watchWinningHands());
       await page.evaluate(
         (type) =>
@@ -3269,7 +3273,7 @@ test.describe('Skadi deterministic scene', () => {
         await page.evaluate(() => window.__skadiSceneTest.whenIdle());
       }
       await page.clock.install();
-      await page.clock.pauseAt(new Date(Date.now() + 1000));
+      await pauseSkadiTime(page);
       await page.evaluate(() => window.__skadiSceneTest.watchWinningHands());
       await page.evaluate(
         (type) =>
@@ -3362,7 +3366,7 @@ test.describe('Skadi deterministic scene', () => {
     await page.clock.install();
     for (const seat of [0, 1]) {
       await page.evaluate(() => window.__skadiSceneTest.load('after-discard'));
-      await page.clock.pauseAt(new Date(Date.now() + 1000));
+      await pauseSkadiTime(page);
       // An arbitrary server count proves this is not a client-side decrement.
       await page.evaluate(() => window.__skadiSceneTest.watchDraws());
       await page.evaluate((actor) => window.__skadiSceneTest.takeTile(24, 31, actor), seat);
@@ -3387,7 +3391,7 @@ test.describe('Skadi deterministic scene', () => {
       page,
     }) => {
       await page.clock.install();
-      await page.clock.pauseAt(new Date(Date.now() + 1000));
+      await pauseSkadiTime(page);
       await page.evaluate((action) => window.__skadiSceneTest.previewHud('self', action), outcome);
       await page.clock.runFor(64);
       expect(await page.evaluate(() => window.__skadiSceneTest.announcements())).toHaveLength(1);
@@ -3414,7 +3418,7 @@ test.describe('Skadi deterministic scene', () => {
     page,
   }) => {
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => window.__skadiSceneTest.previewRoundResult('tsumo', false, true));
     await page.clock.runFor(800);
     const tiles = (await page.evaluate(() => window.__skadiSceneTest.inspect())).tiles
@@ -3437,7 +3441,7 @@ test.describe('Skadi deterministic scene', () => {
   }) => {
     const before = (await page.evaluate(() => window.__skadiSceneTest.inspect())).scores;
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => window.__skadiSceneTest.previewRoundResult('ron', true, true));
     await page.clock.runFor(800);
     let revealed = await page.evaluate(() => window.__skadiSceneTest.inspect());
@@ -3615,7 +3619,7 @@ test.describe('Skadi deterministic scene', () => {
     for (const type of ['ron', 'tsumo', 'draw', 'abortiveDraw'] as const) {
       await page.clock.resume();
       await page.evaluate(() => window.__skadiSceneTest.load('initial-deal'));
-      await page.clock.pauseAt(new Date(Date.now() + 1000));
+      await pauseSkadiTime(page);
       await page.evaluate(
         (outcome) => window.__skadiSceneTest.previewRoundResult(outcome, false, true),
         type
@@ -3783,7 +3787,7 @@ test.describe('Skadi deterministic scene', () => {
     page,
   }) => {
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => window.__skadiSceneTest.previewRoundResult('ron', 3, true));
     await page.clock.runFor(4000);
     expect(
@@ -3841,7 +3845,7 @@ test.describe('Skadi deterministic scene', () => {
     page,
   }, info) => {
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     const showWinner = async (rows: number) => {
       await expect
         .poll(async () => {
@@ -3895,7 +3899,7 @@ test.describe('Skadi deterministic scene', () => {
   for (const count of [1, 3, 6, 7, 12, 13, 18]) {
     test(`SKADI-085: ${count} yaku fill columns from top to bottom`, async ({ page }) => {
       await page.clock.install();
-      await page.clock.pauseAt(new Date(Date.now() + 1000));
+      await pauseSkadiTime(page);
       await page.evaluate((total) => {
         // Synthetic lists exercise both column boundaries and unusually long names/values.
         const yaku = Object.fromEntries(Array.from({ length: total }, (_, id) => [id, 26]));
@@ -3990,7 +3994,7 @@ test.describe('Skadi deterministic scene', () => {
 
   test('SKADI-085: yaku reveal in priority order with dora bonuses last', async ({ page }) => {
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => {
       window.__skadiSceneTest.previewRoundResult(
         'ron',
@@ -4036,7 +4040,8 @@ test.describe('Skadi deterministic scene', () => {
     );
     const order = [36, 37, 35, 32, 33, 34, 42, 46, 50, 31, 53, 54, 55];
     expect(names.map((control) => Number(control.name.split('-')[3]))).toEqual(order);
-    await page.clock.runFor(6400);
+    await advanceSkadiTime(page, 6400);
+    await finishWinnerAnimations(page);
     const positions = (await canvasUi(page).all())
       .filter((control) => /^round-yaku-101-\d+-name$/.test(control.name))
       .sort((a, b) => a.bounds.x - b.bounds.x || a.bounds.y - b.bounds.y);
@@ -4057,7 +4062,7 @@ test.describe('Skadi deterministic scene', () => {
       return metadata.progress;
     };
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => window.__skadiSceneTest.previewRoundResult('ron', 3, true, [], true));
     let shown = await page.evaluate(() => window.__skadiSceneTest.roundResults());
     for (let frame = 0; !shown.visible && frame < 300; frame++) {
@@ -4123,7 +4128,7 @@ test.describe('Skadi deterministic scene', () => {
     for (const opened of [1, 5]) {
       await page.clock.resume();
       await page.evaluate(() => window.__skadiSceneTest.load('initial-deal'));
-      await page.clock.pauseAt(new Date(Date.now() + 1000));
+      await pauseSkadiTime(page);
       const dora = [100, 104, 108, 112, 116].slice(0, opened);
       const ura = [101, 105, 109, 113, 117].slice(0, opened);
       await page.evaluate(
@@ -4131,12 +4136,9 @@ test.describe('Skadi deterministic scene', () => {
           window.__skadiSceneTest.previewRoundResult('ron', false, true, [], false, deadWall),
         { dora, ura }
       );
-      await page.clock.runFor(4800);
-      let shown = await page.evaluate(() => window.__skadiSceneTest.roundResults());
-      for (let frame = 0; shown.yaku.rows.some((alpha) => alpha < 1) && frame < 10; frame++) {
-        await page.clock.runFor(100);
-        shown = await page.evaluate(() => window.__skadiSceneTest.roundResults());
-      }
+      await advanceSkadiTime(page, 4800);
+      await finishWinnerAnimations(page);
+      const shown = await page.evaluate(() => window.__skadiSceneTest.roundResults());
       expect(shown.yaku.rows.every((alpha) => alpha === 1)).toBe(true);
       await expect(
         canvasUi(page).getByRole('timer', { name: 'Results confirmation time' })
@@ -4159,9 +4161,10 @@ test.describe('Skadi deterministic scene', () => {
     }
     await page.clock.resume();
     await page.evaluate(() => window.__skadiSceneTest.load('initial-deal'));
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => window.__skadiSceneTest.previewRoundResult('tsumo', false, true));
-    await page.clock.runFor(4800);
+    await advanceSkadiTime(page, 4800);
+    await finishWinnerAnimations(page);
     const shown = await page.evaluate(() => window.__skadiSceneTest.roundResults());
     expect(shown.indicators.filter((tile) => tile.row === 'dora')).toHaveLength(5);
     expect(shown.indicators.filter((tile) => tile.row === 'ura')).toHaveLength(0);
@@ -4171,7 +4174,7 @@ test.describe('Skadi deterministic scene', () => {
     page,
   }) => {
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() =>
       window.__skadiSceneTest.previewRoundResult('ron', false, true, [
         { type: 'chi', tileIds: [20, 24, 28], takenId: 24, takenFrom: -3 },
@@ -4185,7 +4188,8 @@ test.describe('Skadi deterministic scene', () => {
         { type: 'ankan', tileIds: [116, 117, 118, 119] },
       ])
     );
-    await page.clock.runFor(5000);
+    await advanceSkadiTime(page, 5000);
+    await finishWinnerAnimations(page);
     const shown = await page.evaluate(() => window.__skadiSceneTest.roundResults());
     expect(shown.yaku.rows.every((alpha) => alpha === 1)).toBe(true);
     expect(shown.tiles.filter((tile) => tile.name.startsWith('round-hand-'))).toHaveLength(4);
@@ -4214,7 +4218,7 @@ test.describe('Skadi deterministic scene', () => {
     for (const outcome of ['ron', 'tsumo'] as const) {
       await page.clock.resume();
       await page.evaluate(() => window.__skadiSceneTest.load('initial-deal'));
-      await page.clock.pauseAt(new Date(Date.now() + 1000));
+      await pauseSkadiTime(page);
       await page.evaluate(
         (type) =>
           window.__skadiSceneTest.previewRoundResult(
@@ -4354,12 +4358,12 @@ test.describe('Skadi deterministic scene', () => {
     page,
   }) => {
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => {
       window.__skadiSceneTest.previewNames(['Li', 'Ed', 'Jo', 'Yu']);
       window.__skadiSceneTest.previewRoundResult('ron', false, true);
     });
-    await page.clock.runFor(5000);
+    await advanceSkadiTime(page, 5000);
     await finishWinnerAnimations(page);
     const checkFit = async (name: string) => {
       await page.clock.runFor(100);
@@ -4399,7 +4403,7 @@ test.describe('Skadi deterministic scene', () => {
     for (const outcome of ['ron', 'tsumo'] as const) {
       await page.clock.resume();
       await page.evaluate(() => window.__skadiSceneTest.load('initial-deal'));
-      await page.clock.pauseAt(new Date(Date.now() + 1000));
+      await pauseSkadiTime(page);
       await page.evaluate((type) => {
         const hand = [8, 12, 19, 17, 20, 24, 44, 48, 112, 113];
         window.__skadiSceneTest.previewRoundResult(
@@ -4428,7 +4432,8 @@ test.describe('Skadi deterministic scene', () => {
         table.tiles.find((tile) => tile.visible && tile.zone === 'reveal' && tile.tileId === 19)!
           .faceColor
       ).toBe('#A83232');
-      await page.clock.runFor(4400);
+      await advanceSkadiTime(page, 4400);
+      await finishWinnerAnimations(page);
       const shown = await page.evaluate(() => window.__skadiSceneTest.roundResults());
       expect(shown.visible).toBe(true);
       expect(shown.payments).toBe(false);
@@ -4662,7 +4667,7 @@ test.describe('Skadi deterministic scene', () => {
     });
     await page.evaluate(() => window.__skadiSceneTest.hudPaints());
     await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     const previews = [
       { actor: 'self', action: 'riichi', axis: 'y', direction: 1 },
       { actor: 'shimocha', action: 'ron', axis: 'x', direction: 1 },
@@ -4765,7 +4770,7 @@ test.describe('Skadi deterministic scene', () => {
       }) => {
         test.setTimeout(180_000);
         await page.clock.install();
-        await page.clock.pauseAt(new Date(Date.now() + 1000));
+        await pauseSkadiTime(page);
         const state = () =>
           page.evaluate(async () => {
             const path = '/app/testing/cutInBlurInspection.ts';
@@ -4827,7 +4832,7 @@ test.describe('Skadi deterministic scene', () => {
       test('declaration textures stay sharp when resizing the canvas', async ({ page }) => {
         test.setTimeout(120_000);
         await page.clock.install();
-        await page.clock.pauseAt(new Date(Date.now() + 1000));
+        await pauseSkadiTime(page);
         await page.evaluate(() => window.__skadiSceneTest.previewHud('self', 'riichi'));
         await page.clock.runFor(350);
         const [before] = await page.evaluate(() => window.__skadiSceneTest.announcements());

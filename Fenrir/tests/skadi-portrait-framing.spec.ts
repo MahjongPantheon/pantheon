@@ -21,6 +21,7 @@ import { type Page } from '@playwright/test';
 import { OnlineCharacterCollection } from '../../Common/tsclients/proto/frey.pb';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { clickInterface, interfaceControls, interfaceScreen } from './utils/skadi-interface';
+import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
 
 type Bounds = { x: number; y: number; width: number; height: number };
 
@@ -89,6 +90,7 @@ for (const character of ['female1', 'female2_bond', 'male2']) {
     request,
   }, info) => {
     test.setTimeout(120_000);
+    await page.clock.install();
     const app = await request.get(process.env.SKADI_URL!);
     await expect(app).toBeOK();
     test.skip(!(await app.text()).includes('/@vite/client'), 'Requires development GUI inspection');
@@ -155,13 +157,27 @@ for (const character of ['female1', 'female2_bond', 'male2']) {
     await expect.poll(() => page.evaluate(() => !!window.__skadiSceneTest)).toBe(true);
     await page.evaluate(() => window.__skadiSceneTest.whenIdle());
     await page.evaluate((id) => window.__skadiSceneTest.previewCharacter(id), character);
-    await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => window.__skadiSceneTest.previewRoundResult('ron', false, true));
-    await page.clock.runFor(5000);
+    await advanceSkadiTime(page, 5000);
     await expect
-      .poll(() => page.evaluate(() => window.__skadiSceneTest.roundResults()))
-      .toMatchObject({ visible: true, portrait: expect.stringContaining(character + '.') });
+      .poll(
+        async () => {
+          await advanceSkadiTime(page, 100);
+          const shown = await page.evaluate(() => window.__skadiSceneTest.roundResults());
+          return {
+            visible: shown.visible,
+            portrait: shown.portrait,
+            revealed: shown.yaku.rows.length > 0 && shown.yaku.rows.every((alpha) => alpha === 1),
+          };
+        },
+        { intervals: [0] }
+      )
+      .toMatchObject({
+        visible: true,
+        portrait: expect.stringContaining(character + '.'),
+        revealed: true,
+      });
     for (const viewport of [
       { width: 960, height: 720 },
       { width: 640, height: 480 },
