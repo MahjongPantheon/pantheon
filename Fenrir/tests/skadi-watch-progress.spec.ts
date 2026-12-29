@@ -20,7 +20,7 @@ import { canvasUi, expect } from './utils/skadi-canvas';
 import { interfaceControls } from './utils/skadi-interface';
 
 for (const language of ['en', 'ru'])
-  test(`ongoing games show localized current round and honba, preserve unknown progress and scroll at ${language}`, async ({
+  test(`ongoing games show localized progress and friendly labels, preserve unknown rounds and scroll in ${language}`, async ({
     page,
     context,
   }, info) => {
@@ -60,6 +60,24 @@ for (const language of ['en', 'ru'])
       const watch = controls.find((c) => c.name === 'watch-' + prefix + '000000000000')!;
       expect(progress.bounds.y).toBeGreaterThanOrEqual(names.bounds.y + names.bounds.height);
       expect(progress.bounds.y + progress.bounds.height).toBeLessThanOrEqual(watch.bounds.y);
+      const friendly = prefix + '000000000002';
+      for (const id of [prefix + '000000000000', friendly]) {
+        expect(controls.find((control) => control.name === 'watch-' + id)).toMatchObject({
+          visible: true,
+          enabled: true,
+        });
+      }
+      const friendlyProgress = (await round(2))!;
+      expect(friendlyProgress.text).toBe(
+        language === 'ru'
+          ? 'Дружеская игра · Восток 3 · 2 хонба'
+          : 'Friendly match · East 3 · 2 honba'
+      );
+      expect(progress.text).not.toContain(language === 'ru' ? 'Дружеская' : 'Friendly');
+      const friendlyAction = controls.find((control) => control.name === 'watch-' + friendly)!;
+      expect(friendlyProgress.bounds.y + friendlyProgress.bounds.height).toBeLessThanOrEqual(
+        friendlyAction.bounds.y
+      );
       await ui
         .getByRole('scrollbar', {
           name: language === 'ru' ? 'Текущие игры' : 'Ongoing games',
@@ -80,4 +98,15 @@ for (const language of ['en', 'ru'])
         })
         .press('Home');
     }
+    await page.locator('.applicationCanvas').evaluate((element) => {
+      const native = element as HTMLCanvasElement & {
+        skadiState(): { games: Array<{ round?: number; honba?: number }> };
+        skadiApply(state: object): void;
+      };
+      const state = native.skadiState();
+      delete state.games[2].round;
+      delete state.games[2].honba;
+      native.skadiApply(state);
+    });
+    expect((await round(2))?.text).toBe(language === 'ru' ? 'Дружеская игра' : 'Friendly match');
   });

@@ -40,7 +40,10 @@ const cases = {
 };
 
 for (const [language, expected] of Object.entries(cases)) {
-  test(`dora nominations use correct number and case in ${language}`, async ({ page, context }) => {
+  test(`achievement nominations use correct numbers, cases and seat wording in ${language}`, async ({
+    page,
+    context,
+  }) => {
     await context.addCookies([{ name: 'lng', value: language, url: process.env.SKADI_URL! }]);
     await page.goto(
       new URL('/screen-preview?embedded=1&screen=achievements', process.env.SKADI_URL).href
@@ -57,5 +60,23 @@ for (const [language, expected] of Object.entries(cases)) {
       { path: '/app/i18n/achievements.ts', targets }
     );
     expect(actual).toEqual(expected);
+    if (language === 'en') {
+      const seats = await page.evaluate(async (path) => {
+        const { achievementTitle } = await import(path);
+        return [1, 10].flatMap((target) =>
+          [0, 1, 2, 3].map((wind) => achievementTitle({ id: `wind-${wind}-${target}`, target }))
+        );
+      }, '/app/i18n/achievements.ts');
+      expect(seats).toEqual([
+        'Win 1 game at East seat',
+        'Win 1 game at South seat',
+        'Win 1 game at West seat',
+        'Win 1 game at North seat',
+        'Win 10 games at East seat',
+        'Win 10 games at South seat',
+        'Win 10 games at West seat',
+        'Win 10 games at North seat',
+      ]);
+    }
   });
 }
