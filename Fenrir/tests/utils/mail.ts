@@ -16,10 +16,12 @@
  */
 
 export const getLastMail = async () => {
+  const actionKey = process.env.MAIL_ACTION_KEY;
+  if (!actionKey) throw new Error('MAIL_ACTION_KEY is required to read the test mail dump');
   return (
     await fetch(process.env.HERMOD_URL!, {
       method: 'POST',
-      body: 'actionkey=j894fjofkqd9-83oph98y32y98fhoe&dump=true',
+      body: new URLSearchParams({ actionkey: actionKey, dump: 'true' }).toString(),
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
       },
