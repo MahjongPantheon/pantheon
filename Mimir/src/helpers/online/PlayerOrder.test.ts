@@ -109,8 +109,10 @@ describe('XML replay player order', () => {
       unrelated: makePlayer(999),
     });
 
-    await expect(new OnlineParser(repo).parseToSession(event, replay('usual'))).rejects.toThrow(
-      'Not all tenhou nicknames were registered in the system: 20'
-    );
+    await expect(
+      new OnlineParser(repo).parseToSession(event, replay('usual'))
+    ).rejects.toMatchObject({
+      msg: 'Not all tenhou nicknames were registered in the system: 20',
+    });
   });
 });

@@ -3312,3 +3312,13 @@ msgstr "大明槓・加槓の槓ドラは、打牌時または次の嶺上牌を
 #: app/pages/OwnedEventsEdit/PantheonSettings.tsx
 msgid "For open and added kans, reveal kan-dora on the next discard or kan declaration. Closed kans reveal immediately."
 msgstr "大明槓・加槓の槓ドラは、次の打牌または槓宣言と同時にめくります。暗槓は即めくりです。"
+
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:119:22
+msgid "Allow late registration"
+msgstr "途中参加登録を許可"
+
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:120:28
+msgid ""
+"If checked, event administrators will be able to register new players after "
+"the first game has been added."
+msgstr "有効の場合、最初の対局が追加された後でも、イベント管理者が新しいプレイヤーを登録できます。"

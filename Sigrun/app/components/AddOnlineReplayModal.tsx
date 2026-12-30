@@ -30,6 +30,17 @@ import {
   useMantineTheme,
 } from '@mantine/core';
 import { modalsCtx } from '../hooks/modals';
+import { PlatformType } from 'tsclients/proto/atoms.pb';
+
+const tenhouReplay = {
+  pattern: /^https?:\/\/[^\/]+\/\d\/\?log=\d+gm-[0-9a-f]+-\d+-[0-9a-f]+/i,
+  placeholder: 'http://tenhou.net/0/?log=XXXXXXXXXXgm-XXXX-XXXXX-XXXXXXXX',
+};
+const roninReplay = {
+  pattern:
+    /^https?:\/\/[^\/]+\/play\/history\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\/?([?#].*)?$/i,
+  placeholder: 'https://ronin.mahjong.click/play/history/XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX',
+};
 
 export const AddOnlineReplayModal = () => {
   const [onlineLink, setOnlineLink] = useState('');
@@ -43,8 +54,11 @@ export const AddOnlineReplayModal = () => {
   const theme = useMantineTheme();
   const isDark = useMantineColorScheme().colorScheme === 'dark';
 
+  const replay =
+    globals.data.platformType === PlatformType.PLATFORM_TYPE_RONIN ? roninReplay : tenhouReplay;
+
   const tryAddOnline = () => {
-    if (!onlineLink.match(/^https?:\/\/[^\/]+\/\d\/\?log=\d+gm-[0-9a-f]+-\d+-[0-9a-f]+/i)) {
+    if (!replay.pattern.test(onlineLink)) {
       setOnlineError(i18n._t('Replay link is invalid. Please check if you copied it correctly'));
     } else {
       setOnlineError(null);
@@ -58,7 +72,7 @@ export const AddOnlineReplayModal = () => {
           })
           .catch((e) => {
             setOnlineLoading(false);
-            setOnlineError(e.message);
+            setOnlineError(e.msg ?? e.message);
           });
       }
     }
@@ -80,7 +94,7 @@ export const AddOnlineReplayModal = () => {
       <LoadingOverlay visible={onlineLoading} />
       <TextInput
         data-testid='sigrun-add-online-game-replay-url'
-        placeholder='http://tenhou.net/0/?log=XXXXXXXXXXgm-XXXX-XXXXX-XXXXXXXX'
+        placeholder={replay.placeholder}
         label={'Enter replay URL'}
         error={onlineError}
         value={onlineLink}

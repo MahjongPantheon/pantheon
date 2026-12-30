@@ -62,11 +62,21 @@ describe('Service configuration', () => {
     expect(config.pantheonAddonEnabled).toBe(false);
     expect(config.skirnirUrl).toBe('skirnir.pantheon.internal');
     expect(config.sigrunUrl).toBe('http://sigrun.pantheon.internal');
+    expect(config.roninUrl).toBe('https://ronin.mahjong.click');
+    expect(config.roninUrlInternal).toBe('https://ronin.mahjong.click');
     expect(config.userinfoHook).toBeNull();
     expect(config.userinfoHookApiKey).toBe('');
     expect(config.internalQuerySecret).toBe('');
     expect(config.logFacility).toBe('stdout');
     expect(config.cronConcurrency).toBe(2);
+  });
+
+  it('drops trailing slashes from the Ronin addresses', () => {
+    process.env.RONIN_URL = 'https://ronin.example/';
+    expect(new ConfigService().roninUrl).toBe('https://ronin.example');
+    expect(new ConfigService().roninUrlInternal).toBe('https://ronin.example');
+    process.env.RONIN_URL_INTERNAL = 'http://ronin.internal:8800/';
+    expect(new ConfigService().roninUrlInternal).toBe('http://ronin.internal:8800');
   });
 
   it('configures cron concurrency from the environment', () => {

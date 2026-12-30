@@ -3353,3 +3353,13 @@ msgstr "대명깡과 가깡은 버림패를 내거나 다음 영상패를 뽑기
 #: app/pages/OwnedEventsEdit/PantheonSettings.tsx
 msgid "For open and added kans, reveal kan-dora on the next discard or kan declaration. Closed kans reveal immediately."
 msgstr "대명깡과 가깡은 다음 버림패 또는 다음 깡 선언과 동시에 깡도라를 공개합니다. 안깡은 즉시 공개합니다."
+
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:119:22
+msgid "Allow late registration"
+msgstr "추가 등록 허용"
+
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:120:28
+msgid ""
+"If checked, event administrators will be able to register new players after "
+"the first game has been added."
+msgstr "활성화 시 첫 대국이 추가된 후에도 이벤트 관리자가 새 작사를 등록할 수 있음"

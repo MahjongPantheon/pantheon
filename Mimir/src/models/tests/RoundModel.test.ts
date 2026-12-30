@@ -73,7 +73,7 @@ describe('Round persistence', () => {
     const persist = vi.spyOn(repo.em, 'persist');
     await expect(
       model.saveRound(19, 21, players, [1, 2, 3], ruleset, roundFixtures[0][1], moment(), state)
-    ).rejects.toThrow('not registered');
+    ).rejects.toMatchObject({ msg: expect.stringContaining('not registered') });
     expect(persist).not.toHaveBeenCalled();
   });
 

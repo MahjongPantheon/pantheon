@@ -118,7 +118,9 @@ it.each(rounds)('validates and converts online outcome %s', (round, outcome, cou
 });
 
 it('rejects unregistered players, invalid outcomes and unknown array members', () => {
-  expect(() => checkRound(players, [1, 2, 3], ruleset, rounds[0][0])).toThrow('not registered');
+  expect(() => checkRound(players, [1, 2, 3], ruleset, rounds[0][0])).toThrow(
+    expect.objectContaining({ msg: expect.stringContaining('not registered') })
+  );
   expect(() => checkRound(players, players, ruleset, {})).toThrow('Unrecognized outcome');
   expect(() => _checkNumericArray({ tempai: [1, 99] }, 'tempai', players)).toThrow(
     'also contains [99]'

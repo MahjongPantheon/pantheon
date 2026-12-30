@@ -34,9 +34,9 @@ import { RulesetSettings } from './RulesetSettings';
 import { YakuSettings } from './YakuSettings';
 import { IconCircleCheck, IconDeviceFloppy } from '@tabler/icons-react';
 import { EventCustom, FormFields } from './types';
+import { makeEventData, setConsistentWindShuffleMode } from './eventData';
 import {
   EndingPolicy,
-  EventData,
   EventType,
   PlatformType,
   RulesetConfig,
@@ -116,6 +116,7 @@ export const OwnedEventsEdit: React.FC<{ params: { id?: string; copyId?: string 
             ? PlatformType.PLATFORM_TYPE_UNSPECIFIED
             : PlatformType.PLATFORM_TYPE_TENHOUNET, // regular users can create only tenhou-based games
         allowManualAddReplay: true,
+        allowPlayerAppend: false,
         windShuffleMode: WindShuffleMode.WIND_SHUFFLE_MODE_RANDOM, // so it's chosen by default when shown
       },
       ruleset: {
@@ -447,34 +448,3 @@ export const OwnedEventsEdit: React.FC<{ params: { id?: string; copyId?: string 
     </>
   );
 };
-
-function setConsistentWindShuffleMode(eventData: EventCustom | EventData) {
-  if (
-    eventData.type !== EventType.EVENT_TYPE_TOURNAMENT ||
-    eventData.windShuffleMode === undefined ||
-    (!eventData.isPrescripted &&
-      eventData.windShuffleMode == WindShuffleMode.WIND_SHUFFLE_MODE_PRESCRIPTED)
-  ) {
-    eventData.windShuffleMode = WindShuffleMode.WIND_SHUFFLE_MODE_UNSPECIFIED;
-  }
-}
-
-function makeEventData(vals: FormFields): EventData {
-  const eventData: EventData = {
-    ...vals.event,
-    rulesetConfig: {
-      ...vals.ruleset,
-      allowedYaku: Object.keys(vals.ruleset.allowedYaku)
-        .filter((k) => vals.ruleset.allowedYaku[k])
-        .map((v) => parseInt(v, 10)),
-      yakuWithPao: Object.keys(vals.ruleset.yakuWithPao)
-        .filter((k) => vals.ruleset.yakuWithPao[k])
-        .map((v) => parseInt(v, 10)),
-      doubleYakuman: Object.keys(vals.ruleset.doubleYakuman)
-        .filter((k) => vals.ruleset.doubleYakuman[k])
-        .map((v) => parseInt(v, 10)),
-    },
-  };
-  setConsistentWindShuffleMode(eventData);
-  return eventData;
-}

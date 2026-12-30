@@ -36,6 +36,7 @@ const pantheonPreset = RulesetConfig.initialize({
   withKuitan: true,
   withAkadora: true,
 });
+const sanmaPreset = RulesetConfig.initialize({ withSanma: true, startPoints: 35000 });
 
 function Fixture({
   newEvent = true,
@@ -72,7 +73,11 @@ function Fixture({
         form={form}
         i18n={i18n}
         newEvent={newEvent}
-        rulesets={[{ value: 'pantheon', label: 'Pantheon online game', rules: pantheonPreset }]}
+        rulesets={[
+          { value: 'ema', label: 'EMA', rules: RulesetConfig.initialize() },
+          { value: 'sanma', label: 'Sanma', rules: sanmaPreset },
+          { value: 'pantheon', label: 'Pantheon online game', rules: pantheonPreset },
+        ]}
         timezones={[]}
         setFormValues={(event, ruleset) =>
           form.setValues({
@@ -309,4 +314,49 @@ it('shows existing add-on events with the legacy online presentation when off', 
     container.querySelector('[data-testid="forseti-event-settings-tab-ruleset"]')
   ).not.toBeNull();
   expect(container.querySelector('[data-testid="forseti-event-settings-tab-yaku"]')).not.toBeNull();
+});
+
+it('drops sanma and its preset when the event becomes an external online one', () => {
+  act(() => root.render(<Fixture />));
+  const presets = () => {
+    const select = container.querySelector<HTMLInputElement>(
+      '[data-testid="forseti-event-settings-basic-settings-event-ruleset"]'
+    )!;
+    act(() => select.click());
+    const options = [...document.querySelectorAll<HTMLElement>('[role="option"]')];
+    return options.filter((option) => ['EMA', 'Sanma'].includes(option.textContent ?? ''));
+  };
+  act(() => presets()[1].click());
+  expect(currentForm.getValues().ruleset.withSanma).toBe(true);
+  selectType(EventType.EVENT_TYPE_TOURNAMENT);
+  expect(currentForm.getValues().ruleset.withSanma).toBe(true);
+  selectType(EventType.EVENT_TYPE_ONLINE);
+  expect(currentForm.getValues().ruleset.withSanma).toBe(false);
+  expect(presets().map((option) => option.textContent)).toEqual(['EMA']);
+});
+
+it('offers viewing of other tables for in-person events only', () => {
+  act(() => root.render(<Fixture />));
+  const checkbox = () =>
+    container.querySelector(
+      '[data-testid="forseti-event-settings-basic-settings-event-allow-view-other-tables"]'
+    );
+  expect(checkbox()).not.toBeNull();
+  for (const type of [
+    EventType.EVENT_TYPE_ONLINE,
+    EventType.EVENT_TYPE_PANTHEON,
+    EventType.EVENT_TYPE_ONLINE_TOURNAMENT,
+  ]) {
+    selectType(type);
+    expect(checkbox()).toBeNull();
+  }
+  selectType(EventType.EVENT_TYPE_TOURNAMENT);
+  expect(checkbox()).not.toBeNull();
+});
+
+it('turns late registration off when a club rating becomes an external online event', () => {
+  act(() => root.render(<Fixture />));
+  act(() => currentForm.setFieldValue('event.allowPlayerAppend', true));
+  selectType(EventType.EVENT_TYPE_ONLINE);
+  expect(currentForm.getValues().event.allowPlayerAppend).toBe(false);
 });

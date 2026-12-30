@@ -33,6 +33,8 @@ type EnvVars = {
   PANTHEON_DEV_WATCH: string;
   VITE_ENABLE_PANTHEON_ADDON: string;
   SIGRUN_URL: string;
+  RONIN_URL: string;
+  RONIN_URL_INTERNAL: string;
   USERINFO_HOOK: string;
   USERINFO_HOOK_API_KEY: string;
   DB_MIMIR_HOST: string;
@@ -166,6 +168,17 @@ export class ConfigService {
 
   get sigrunUrl() {
     return process.env.SIGRUN_URL ?? this._envData.SIGRUN_URL ?? 'http://sigrun.pantheon.internal';
+  }
+
+  get roninUrl() {
+    const url = process.env.RONIN_URL ?? this._envData.RONIN_URL ?? 'https://ronin.mahjong.click';
+    return url.replace(/\/+$/, '');
+  }
+
+  /** Where Mimir downloads replays from, when it can't reach Ronin by its public address. */
+  get roninUrlInternal() {
+    const url = process.env.RONIN_URL_INTERNAL ?? this._envData.RONIN_URL_INTERNAL ?? this.roninUrl;
+    return url.replace(/\/+$/, '');
   }
 
   get forsetiUrl() {

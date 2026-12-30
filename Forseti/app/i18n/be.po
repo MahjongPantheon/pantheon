@@ -3359,3 +3359,13 @@ msgstr "Пры адкрытым і дададзеным кане кандора 
 #: app/pages/OwnedEventsEdit/PantheonSettings.tsx
 msgid "For open and added kans, reveal kan-dora on the next discard or kan declaration. Closed kans reveal immediately."
 msgstr "Пры адкрытым і дададзеным кане кандора адкрываецца адначасова з наступным скідам або абвяшчэннем кана. Пры закрытым кане — адразу."
+
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:119:22
+msgid "Allow late registration"
+msgstr "Дазволіць познюю рэгістрацыю"
+
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:120:28
+msgid ""
+"If checked, event administrators will be able to register new players after "
+"the first game has been added."
+msgstr "Калі адзначана, адміністратары падзеі змогуць рэгістраваць новых гульцоў пасля дадання першай гульні."

@@ -104,6 +104,9 @@ it('rejects duplicate registrations, missing events and late tournament sign-ups
   f.event.allowPlayerAppend = 0;
   f.em.count.mockResolvedValueOnce(1);
   await expect(f.regs.registerPlayer(42, 1)).rejects.toThrow('already started');
+  f.event.allowPlayerAppend = 1;
+  f.em.count.mockResolvedValueOnce(1);
+  expect(await f.regs.registerPlayer(42, 1)).toEqual({ success: true });
   f.event.isPrescripted = 1;
   vi.spyOn(f.regs, 'findNextFreeLocalId').mockResolvedValue(5);
   expect(await f.regs.registerPlayer(42, 1)).toEqual({ success: true });

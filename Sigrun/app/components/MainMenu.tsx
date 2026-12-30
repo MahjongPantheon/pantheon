@@ -184,7 +184,8 @@ export const MainMenu = ({
                   />
                 )}
               {visibleEventType === EventType.EVENT_TYPE_ONLINE &&
-                globals.data.platformType === PlatformType.PLATFORM_TYPE_TENHOUNET &&
+                (globals.data.platformType === PlatformType.PLATFORM_TYPE_TENHOUNET ||
+                  globals.data.platformType === PlatformType.PLATFORM_TYPE_RONIN) &&
                 globals.data.eventId?.length === 1 &&
                 globals.data.allowManualAddReplay && (
                   <AddOnlineReplayLink

@@ -23,6 +23,7 @@ import {
 } from 'tsclients/proto/mimir.pb.js';
 import { Model } from './Model.js';
 import { Downloader } from '../helpers/online/Downloader.js';
+import { isRoninGameId, RoninDownloader } from '../helpers/online/RoninDownloader.js';
 import { EventEntity } from '../entities/Event.entity.js';
 import { SessionEntity } from '../entities/Session.entity.js';
 import { PlatformType, RulesetConfig, SessionStatus } from 'tsclients/proto/atoms.pb.js';
@@ -36,7 +37,7 @@ import { SessionState } from '../helpers/SessionState.js';
 import { PlayerHistoryModel } from './PlayerHistoryModel.js';
 import { PlayerHistoryEntity } from '../entities/PlayerHistory.entity.js';
 import { PlayerModel } from './PlayerModel.js';
-import { DataMalformedError, ExistsError } from '../helpers/errors.js';
+import { DataMalformedError, ExistsError, InvalidInputError } from '../helpers/errors.js';
 import { sha1 } from '../helpers/crypto.js';
 import { SessionPlayerEntity } from '../entities/SessionPlayer.entity.js';
 import moment from 'moment-timezone';
@@ -44,12 +45,6 @@ import moment from 'moment-timezone';
 enum ContentType {
   Xml = 1,
   Json = 2,
-}
-
-const RONIN_GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-function roninReplayLink(gameId: string): string {
-  return RONIN_GAME_ID.test(gameId) ? `https://ronin.mahjong.click/play/history/${gameId}` : '';
 }
 
 export class OnlineSessionModel extends Model {
@@ -71,7 +66,11 @@ export class OnlineSessionModel extends Model {
             throw new Error(`Event ${data.eventId} is already finished`);
           }
 
-          const downloader = this._makeDownloader(event.onlinePlatform);
+          if (event.onlinePlatform === PlatformType.PLATFORM_TYPE_RONIN) {
+            return this._addRoninGame(event, data.link);
+          }
+
+          const downloader = new Downloader();
           downloader.validateUrl(data.link);
           const replayHash = downloader.getReplayHash(data.link);
 
@@ -109,14 +108,15 @@ export class OnlineSessionModel extends Model {
           }
 
           this._checkGameTimestampExpired(data.logTimestamp, event.ruleset.rules);
-          const replayHash = isRonin ? sha1(data.content) : data.replayHash;
+          const replayHash = isRonin ? data.replayHash.toLowerCase() : data.replayHash;
+          const replayLink = isRonin ? this._roninReplayLink(replayHash) : '';
           await this._checkReplayHash(event.id, replayHash);
 
           return this.addGameContent(
             event,
             replayHash,
             data.content,
-            isRonin ? roninReplayLink(data.replayHash) : '',
+            replayLink,
             data.contentType,
             data.platformId
           );
@@ -306,11 +306,33 @@ export class OnlineSessionModel extends Model {
     };
   }
 
-  private _makeDownloader(platform?: PlatformType): Downloader {
-    if (platform === PlatformType.PLATFORM_TYPE_RONIN) {
-      throw new Error('Ronin replay links are not supported yet');
-    }
-    return new Downloader();
+  /**
+   * Neither the link nor the log tells when the game was played, so the event's
+   * game expiration time can't be checked here.
+   */
+  private async _addRoninGame(
+    event: EventEntity,
+    link: string
+  ): Promise<GamesAddOnlineReplayResponse> {
+    const { roninUrl, roninUrlInternal } = this.repo.config;
+    const downloader = new RoninDownloader(roninUrl, roninUrlInternal);
+    const gameId = downloader.getGameId(link);
+    const replayLink = this._roninReplayLink(gameId);
+    await this._checkReplayHash(event.id, gameId);
+    const content = await downloader.getReplay(gameId);
+
+    return this.addGameContent(
+      event,
+      gameId,
+      content,
+      replayLink,
+      ContentType.Xml,
+      PlatformType.PLATFORM_TYPE_RONIN
+    );
+  }
+
+  private _roninReplayLink(gameId: string): string {
+    return `${this.repo.config.roninUrl}/play/history/${gameId}`;
   }
 
   private _checkRoninTypedUpload(event: EventEntity, data: TypedGamesAddOnlineReplayPayload) {
@@ -319,6 +341,9 @@ export class OnlineSessionModel extends Model {
     }
     if (data.contentType !== ContentType.Xml) {
       throw new Error('Ronin replays must be uploaded as XML');
+    }
+    if (!isRoninGameId(data.replayHash)) {
+      throw new InvalidInputError('Replay hash of a Ronin game must be its game id');
     }
     if (!event.isOnline || event.onlinePlatform !== PlatformType.PLATFORM_TYPE_RONIN) {
       throw new Error(`Event ${event.id} is not an online Ronin event`);

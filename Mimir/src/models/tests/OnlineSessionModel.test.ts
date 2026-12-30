@@ -34,12 +34,12 @@ import { SessionState } from '../../helpers/SessionState.js';
 import { OnlineParser } from '../../helpers/online/Parser.js';
 import { Tenhou6OnlineParser } from '../../helpers/online/Tenhou6Parser.js';
 import { Downloader } from '../../helpers/online/Downloader.js';
+import { RoninDownloader } from '../../helpers/online/RoninDownloader.js';
 import { PlatformType, SessionStatus } from 'tsclients/proto/atoms.pb.js';
 import { roundFixtures } from '../../tests/roundFixtures.js';
 import { init } from '../../tests/initOrm.js';
 import { prepareTestEntities } from '../../tests/eventFixtures.js';
 import { makePlayer } from '../../tests/playerFixtures.js';
-import { sha1 } from '../../helpers/crypto.js';
 
 const orm = await init();
 const repo = Repository.instance({}, orm);
@@ -390,6 +390,7 @@ describe('Online replay import', () => {
   });
 
   describe('Ronin replay import', () => {
+    const gameId = '6277d442-071d-45a6-9060-f56731e35d78';
     const replay = readFileSync(
       join(import.meta.dirname, '../../helpers/online/testdata/usual.xml'),
       'utf-8'
@@ -404,7 +405,7 @@ describe('Online replay import', () => {
       });
     const typedRonin = (contentType = 1) => ({
       eventId: 19,
-      replayHash: 'ronin-hash',
+      replayHash: gameId,
       content: replay,
       contentType,
       platformId: PlatformType.PLATFORM_TYPE_RONIN,
@@ -418,18 +419,16 @@ describe('Online replay import', () => {
       vi.spyOn(roninRepo.em, 'execute').mockResolvedValue([{ id: 1000 }]);
       vi.spyOn(PlayerHistoryModel.prototype, 'findAllLastByEventAndPlayer').mockResolvedValue([]);
 
-      const gameId = '6277d442-071d-45a6-9060-f56731e35d78';
       const result = await Model.getModel(roninRepo, OnlineSessionModel).addTypedGame({
         ...typedRonin(),
         eventId: event.id,
-        replayHash: gameId,
       });
       roninRepo.em.clear();
 
       expect(result.game.rounds).toHaveLength(16);
       expect(result.game.replayLink).toBe(`https://ronin.mahjong.click/play/history/${gameId}`);
       const saved = await roninRepo.em.findOneOrFail(SessionEntity, {
-        replayHash: sha1(replay),
+        replayHash: gameId,
       });
       expect(saved.status).toBe(SessionStatus.SESSION_STATUS_FINISHED);
 
@@ -437,7 +436,8 @@ describe('Online replay import', () => {
         Model.getModel(roninRepo, OnlineSessionModel).addTypedGame({
           ...typedRonin(),
           eventId: event.id,
-          replayHash: 'another-client-hash',
+          content: `${replay}\n`,
+          replayHash: gameId.toUpperCase(),
         })
       ).rejects.toMatchObject({ code: 'already_exists' });
       await roninRepo.destroy();
@@ -470,35 +470,49 @@ describe('Online replay import', () => {
       expect(importer).not.toHaveBeenCalled();
     });
 
-    it('stores no Ronin replay link when the replay hash is not a game id', async () => {
+    it('rejects a typed Ronin upload whose replay hash is not a game id', async () => {
       vi.spyOn(repo.em, 'findOne').mockResolvedValue(roninEvent());
-      vi.spyOn(model, '_checkReplayHash').mockResolvedValue();
-      const importer = vi.spyOn(model, 'addGameContent').mockResolvedValue({
-        game: { sessionHash: 'hash', replayLink: '', players: [], finalResults: [], rounds: [] },
-        players: [],
-      });
-
-      await model.addTypedGame({ ...typedRonin(), replayHash: 'https://evil.example/x' });
-
-      expect(importer).toHaveBeenCalledWith(
-        expect.anything(),
-        sha1(replay),
-        replay,
-        '',
-        1,
-        PlatformType.PLATFORM_TYPE_RONIN
-      );
+      const importer = vi.spyOn(model, 'addGameContent');
+      await expect(
+        model.addTypedGame({ ...typedRonin(), replayHash: 'https://evil.example/x' })
+      ).rejects.toMatchObject({ msg: 'Replay hash of a Ronin game must be its game id' });
+      expect(importer).not.toHaveBeenCalled();
     });
 
-    it('rejects Ronin replay links before downloading', async () => {
-      vi.spyOn(repo.em, 'findOne').mockResolvedValue(roninEvent());
-      const validate = vi.spyOn(Downloader.prototype, 'validateUrl');
-      const download = vi.spyOn(Downloader.prototype, 'getReplay');
-      await expect(
-        model.addGame({ eventId: 19, link: 'https://ronin.example/replay/1' })
-      ).rejects.toThrow('Ronin replay links are not supported yet');
-      expect(validate).not.toHaveBeenCalled();
+    it('imports a Ronin replay link and refuses it again without downloading', async () => {
+      const [roninRepo, event] = await prepareTestEntities();
+      event.onlinePlatform = PlatformType.PLATFORM_TYPE_RONIN;
+      await roninRepo.em.flush();
+      vi.spyOn(roninRepo.em, 'execute').mockResolvedValue([{ id: 1000 }]);
+      vi.spyOn(PlayerHistoryModel.prototype, 'findAllLastByEventAndPlayer').mockResolvedValue([]);
+      const download = vi.spyOn(RoninDownloader.prototype, 'getReplay').mockResolvedValue(replay);
+      const roninLink = `https://ronin.mahjong.click/play/history/${gameId}`;
+      const online = Model.getModel(roninRepo, OnlineSessionModel);
+
+      const result = await online.addGame({ eventId: event.id, link: `${roninLink}?seat=2` });
+      roninRepo.em.clear();
+
+      expect(download).toHaveBeenCalledWith(gameId);
+      expect(result.game.rounds).toHaveLength(16);
+      expect(result.game.replayLink).toBe(roninLink);
+
+      download.mockClear();
+      await expect(online.addGame({ eventId: event.id, link: roninLink })).rejects.toMatchObject({
+        code: 'already_exists',
+      });
       expect(download).not.toHaveBeenCalled();
+      await roninRepo.destroy();
+    });
+
+    it('rejects a link of another platform in a Ronin event before downloading', async () => {
+      vi.spyOn(repo.em, 'findOne').mockResolvedValue(roninEvent());
+      const tenhou = vi.spyOn(Downloader.prototype, 'getReplay');
+      const ronin = vi.spyOn(RoninDownloader.prototype, 'getReplay');
+      await expect(model.addGame({ eventId: 19, link })).rejects.toMatchObject({
+        msg: expect.stringContaining('Invalid Ronin replay link'),
+      });
+      expect(tenhou).not.toHaveBeenCalled();
+      expect(ronin).not.toHaveBeenCalled();
     });
   });
 });

@@ -3423,3 +3423,13 @@ msgstr "Bei offenen und hinzugefügten Kans wird Kan-Dora beim Abwurf oder vor d
 #: app/pages/OwnedEventsEdit/PantheonSettings.tsx
 msgid "For open and added kans, reveal kan-dora on the next discard or kan declaration. Closed kans reveal immediately."
 msgstr "Bei offenen und hinzugefügten Kans wird Kan-Dora gleichzeitig mit dem nächsten Abwurf oder der nächsten Kan-Ansage aufgedeckt. Bei verdeckten Kans sofort."
+
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:119:22
+msgid "Allow late registration"
+msgstr "Späte Anmeldung erlauben"
+
+#: app/pages/OwnedEventsEdit/OnlineSettings.tsx:120:28
+msgid ""
+"If checked, event administrators will be able to register new players after "
+"the first game has been added."
+msgstr "Wenn aktiviert, können Event-Administratoren auch nach dem Hinzufügen des ersten Spiels noch neue Spieler anmelden."

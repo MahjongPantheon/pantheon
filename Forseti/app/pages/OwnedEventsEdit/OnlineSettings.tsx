@@ -18,7 +18,7 @@ import { usePantheonAddon } from '../../hooks/pantheonAddon';
 
 import { I18nService } from '../../services/i18n';
 import { PantheonSettings } from './PantheonSettings';
-import { isPantheonEvent } from '../../../../Common/onlineRules';
+import { isPantheonEvent, isRoninEvent } from '../../../../Common/onlineRules';
 import * as React from 'react';
 import { NumberInput } from '../../components/NumberInput';
 import { Checkbox, Select, Text, TextInput } from '@mantine/core';
@@ -47,8 +47,10 @@ export const OnlineSettings: React.FC<OnlineSettingsProps> = ({ form, i18n, even
   const { privilegesLevel } = useContext(authCtx);
   const platform = form.useWatchValue('event.platformId');
   const type = form.useWatchValue('event.type');
-  if (addonEnabled && isPantheonEvent({ type, platformId: platform }))
+  const isPantheon = isPantheonEvent({ type, platformId: platform });
+  if (addonEnabled && isPantheon)
     return <PantheonSettings form={form} i18n={i18n} eventId={eventId} />;
+  const isRonin = isRoninEvent({ type, platformId: platform });
   const LobbyInput = addonEnabled ? NumberInput : TextInput;
   return (
     <>
@@ -89,14 +91,16 @@ export const OnlineSettings: React.FC<OnlineSettingsProps> = ({ form, i18n, even
           {...form.getInputProps('event.platformId')}
         />
       )}
-      <LobbyInput
-        withAsterisk
-        leftSection={<IconUsers size='1rem' />}
-        label={i18n._t('Lobby ID')}
-        data-testid='forseti-event-settings-online-settings-event-lobby-id'
-        key={form.key('event.lobbyId')}
-        {...form.getInputProps('event.lobbyId')}
-      />
+      {!isRonin && (
+        <LobbyInput
+          withAsterisk
+          leftSection={<IconUsers size='1rem' />}
+          label={i18n._t('Lobby ID')}
+          data-testid='forseti-event-settings-online-settings-event-lobby-id'
+          key={form.key('event.lobbyId')}
+          {...form.getInputProps('event.lobbyId')}
+        />
+      )}
       <Checkbox
         label={i18n._t('Team tournament')}
         data-testid='forseti-event-settings-online-settings-event-is-team'
@@ -112,29 +116,44 @@ export const OnlineSettings: React.FC<OnlineSettingsProps> = ({ form, i18n, even
         key={form.key('event.allowManualAddReplay')}
         {...form.getInputProps('event.allowManualAddReplay', { type: 'checkbox' })}
       />
-      <NumberInput
-        data-testid='forseti-event-settings-online-settings-ruleset-game-expiration-time'
-        key={form.key('ruleset.gameExpirationTime')}
-        {...form.getInputProps('ruleset.gameExpirationTime')}
-        leftSection={<IconHourglass size='1rem' />}
-        label={i18n._t('Game expiration time (in hours)')}
-        description={i18n._t(
-          'Interval of time when played online game is still considered valid and can be added to the rating. Set to 0 to disable expiration.'
-        )}
-        min={0}
-      />
-      <NumberInput
-        data-testid='forseti-event-settings-online-settings-ruleset-chips-value'
-        key={form.key('ruleset.chipsValue')}
-        {...form.getInputProps('ruleset.chipsValue')}
-        leftSection={<IconCoins size='1rem' />}
-        label={i18n._t('Chips value')}
-        description={i18n._t(
-          'Amount of points given for each chip. Chips should be set up in tournament settings in Tenhou.net. Set to 0 to disable chips.'
-        )}
-        step={100}
-        min={0}
-      />
+      {!isPantheon && (
+        <Checkbox
+          label={i18n._t('Allow late registration')}
+          description={i18n._t(
+            'If checked, event administrators will be able to register new players after the first game has been added.'
+          )}
+          data-testid='forseti-event-settings-online-settings-event-allow-player-append'
+          key={form.key('event.allowPlayerAppend')}
+          {...form.getInputProps('event.allowPlayerAppend', { type: 'checkbox' })}
+        />
+      )}
+      {!isRonin && (
+        <>
+          <NumberInput
+            data-testid='forseti-event-settings-online-settings-ruleset-game-expiration-time'
+            key={form.key('ruleset.gameExpirationTime')}
+            {...form.getInputProps('ruleset.gameExpirationTime')}
+            leftSection={<IconHourglass size='1rem' />}
+            label={i18n._t('Game expiration time (in hours)')}
+            description={i18n._t(
+              'Interval of time when played online game is still considered valid and can be added to the rating. Set to 0 to disable expiration.'
+            )}
+            min={0}
+          />
+          <NumberInput
+            data-testid='forseti-event-settings-online-settings-ruleset-chips-value'
+            key={form.key('ruleset.chipsValue')}
+            {...form.getInputProps('ruleset.chipsValue')}
+            leftSection={<IconCoins size='1rem' />}
+            label={i18n._t('Chips value')}
+            description={i18n._t(
+              'Amount of points given for each chip. Chips should be set up in tournament settings in Tenhou.net. Set to 0 to disable chips.'
+            )}
+            step={100}
+            min={0}
+          />
+        </>
+      )}
       <NumberInput
         data-testid='forseti-event-settings-online-settings-event-series-length'
         key={form.key('event.seriesLength')}

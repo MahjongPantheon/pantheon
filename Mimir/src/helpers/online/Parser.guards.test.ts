@@ -120,12 +120,17 @@ it('rejects anonymous and unregistered replay players before creating registrati
   vi.spyOn(Model, 'getModel').mockReturnValue({ findByTenhouId } as unknown as PlayerModel);
   await expect(
     parser.users({ n0: 'Alice%20A', n1: 'Bob', n2: 'Carol', n3: 'Dave' }, session, state)
-  ).rejects.toThrow('Alice A, Bob, Carol, Dave');
+  ).rejects.toMatchObject({ msg: expect.stringContaining('Alice A, Bob, Carol, Dave') });
   expect(findByTenhouId).toHaveBeenCalledWith(['Alice A', 'Bob', 'Carol', 'Dave']);
   expect(persist).not.toHaveBeenCalled();
 });
 
-it.each([false, true])('only appends missing registrations when allowed (%s)', async (append) => {
+it.each([
+  { allowed: 0, isOnline: 0, append: false },
+  { allowed: 1, isOnline: 0, append: true },
+  { allowed: 1, isOnline: 1, append: false },
+])('only appends missing registrations to in-person events that allow it (%o)', async (rules) => {
+  const { allowed, isOnline, append } = rules;
   const players = { Alice: { id: 10 }, Bob: { id: 20 }, Carol: { id: 30 }, Dave: { id: 40 } };
   const playerModel = { findByTenhouId: vi.fn().mockResolvedValue(players) };
   const registrations = {
@@ -136,7 +141,8 @@ it.each([false, true])('only appends missing registrations when allowed (%s)', a
   vi.spyOn(Model, 'getModel').mockImplementation(
     (_repo, model) => (model === PlayerModel ? playerModel : registrations) as unknown as Model
   );
-  session.event.allowPlayerAppend = append ? 1 : 0;
+  session.event.allowPlayerAppend = allowed;
+  session.event.isOnline = isOnline;
   await parser.users({ n0: 'Alice', n1: 'Bob', n2: 'Carol', n3: 'Dave' }, session, state);
   expect(state.state.playerIds).toEqual([10, 20, 30, 40]);
   expect(persist).toHaveBeenCalledTimes(append ? 1 : 0);
