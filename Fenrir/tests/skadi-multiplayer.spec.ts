@@ -1522,8 +1522,19 @@ test('SKADI-046: scored waits are private, restored on reconnect and rendered in
     );
     await page.mouse.move(point.x, point.y);
     const tooltip = canvasUi(page).getByRole('tooltip', { name: 'Ron waits' });
-    await expect(tooltip).toContainText('1 han');
+    await expect(tooltip).toHaveCount(1);
+    await expect(tooltip.getByText('3 left', { exact: true })).toHaveCount(3);
+    await expect(tooltip.getByText('No yaku', { exact: true })).toHaveCount(0);
+    await expect(tooltip).not.toContainText('han');
     expect(waits[104].map((wait) => wait.tileType)).toEqual([19, 22, 25]);
+    const noYakuPoint = await page.evaluate(() =>
+      window.__skadiMultiplayer.point({ tileId: 76, seat: 0, zone: 'hand' })
+    );
+    await page.mouse.move(noYakuPoint.x, noYakuPoint.y);
+    await expect(tooltip.getByText('No yaku', { exact: true })).toHaveCount(3);
+    await expect(tooltip).not.toContainText('han');
+    await page.mouse.move(point.x, point.y);
+    await expect(tooltip.getByText('No yaku', { exact: true })).toHaveCount(0);
     await page.mouse.click(point.x, point.y);
     await expect(tooltip).toBeHidden();
     await expect
