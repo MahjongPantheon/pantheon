@@ -3646,23 +3646,23 @@ test.describe('Skadi deterministic scene', () => {
         expect(shown.payments).toBe(true);
         expect(shown.texts['round-result-score-101']).toBe('25,000');
         expect(shown.texts['round-result-place-101']).toBe('#1');
-        await page.clock.runFor(450);
+        await advanceSkadiTime(page, 450);
         expect(
           (await page.evaluate(() => window.__skadiSceneTest.roundResults())).texts[
             'round-result-score-101'
           ]
         ).toBe('25,000');
-        await page.clock.runFor(400);
+        await advanceSkadiTime(page, 400);
         const middle = (await page.evaluate(() => window.__skadiSceneTest.roundResults())).texts[
           'round-result-score-101'
         ];
         expect(Number(middle.replaceAll(',', ''))).toBeGreaterThan(25000);
         expect(Number(middle.replaceAll(',', ''))).toBeLessThan(type === 'ron' ? 35600 : 33600);
-        await page.clock.runFor(500);
+        await advanceSkadiTime(page, 500);
       } else {
-        await page.clock.runFor(1400);
+        await advanceSkadiTime(page, 1400);
       }
-      await page.clock.runFor(2000);
+      await advanceSkadiTime(page, 2000);
       shown = await page.evaluate(() => window.__skadiSceneTest.roundResults());
       expect(shown.texts['round-results-title']).toBe(
         type === 'ron'
