@@ -86,6 +86,8 @@ test('guest logout respects queue cancellation and active games, then resumes on
       payload: { ...state, currentMatchId: 'logout-live-guard' },
     });
   }, modulePath);
+  // The new match prepares table resources before it accepts pointer input.
+  await interfaceScreen(page, 'lobby');
   await ui.getByRole('button', { name: 'Settings', exact: true }).click();
   await expect(ui.getByRole('dialog', { name: 'Game settings', exact: true })).toBeVisible();
   await expect(ui.getByRole('button', { name: 'Log out', exact: true })).toHaveCount(0);
