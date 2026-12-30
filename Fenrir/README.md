@@ -50,6 +50,10 @@ time and can fast-forward a deadline plus one rendered Wasm frame without
 replaying thousands of unnecessary frames. Keep `runFor` for intermediate
 animation or particle evolution, real time for performance sampling, and
 server-side fake clocks for service-owned deadlines.
+Skadi's development server sends its own WebSocket heartbeat. Browser fake time
+also pauses Vite's client ping; without server traffic, Nginx's real 60-second
+idle timeout can disconnect HMR and reload a running test. Keep this heartbeat
+on the server's real clock, independently of browser animation time.
 
 Browser-cookie fixtures use `COOKIE_DOMAIN` from the selected environment for
 the `.pantheon.local` development hosts and `.pantheon.internal` CI hosts.
