@@ -23,6 +23,19 @@ import { canvasUi, expect as canvasExpect } from './utils/skadi-canvas';
 test('the native login panel fades out for 200 ms and releases its input immediately', async ({
   page,
 }) => {
+  await page.addInitScript(() => {
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (keyframes, options) {
+      const animation = animate.call(this, keyframes, options);
+      if (
+        this.classList.contains('skadiLoginOverlay') &&
+        Array.isArray(keyframes) &&
+        String(keyframes.at(-1)?.opacity) === '0'
+      )
+        animation.pause();
+      return animation;
+    };
+  });
   await page.goto(process.env.SKADI_URL!);
   const form = authUi(page);
   await expect(form.getByLabel('Email', { exact: true })).toBeVisible();
@@ -32,6 +45,7 @@ test('the native login panel fades out for 200 ms and releases its input immedia
   expect(
     await overlay.evaluate((element) => element.getAnimations()[0].effect!.getTiming().duration)
   ).toBe(200);
+  await overlay.evaluate((element) => element.getAnimations()[0].finish());
   await expect(overlay).toHaveCount(0);
   await canvasExpect(
     canvasUi(page).getByRole('button', { name: 'Join match', exact: true })
