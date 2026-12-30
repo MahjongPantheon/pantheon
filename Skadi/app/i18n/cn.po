@@ -448,7 +448,8 @@ msgstr "收起观战控制"
 
 #: app/i18n/achievements.ts:14:25
 msgid "Collect %1 dora"
-msgstr "累计%1张宝牌"
+msgid_plural "Collect %1 dora"
+msgstr[0] "累计%1张宝牌"
 
 #: src/menu.rs
 msgid "Common lobby"
@@ -2429,7 +2430,8 @@ msgstr[0] "以%2为自风和牌%1次"
 
 #: app/i18n/achievements.ts:16:57
 msgid "Win with %1 dora"
-msgstr "以%1张宝牌和牌"
+msgid_plural "Win with %1 dora"
+msgstr[0] "以%1张宝牌和牌"
 
 #: app/gui/settings/backgroundCatalog.ts:127:14
 msgid "Wind on the orchard bank"
@@ -3624,3 +3626,152 @@ msgstr "添加机器人"
 
 msgid "Remove bot"
 msgstr "移除机器人"
+
+#: app/i18n.ts
+msgid "Tile artwork"
+msgstr "牌面图案"
+
+#: app/i18n.ts
+msgid "Original"
+msgstr "原版"
+
+#: app/i18n.ts
+msgid "Photo layout"
+msgstr "照片布局"
+
+#: app/i18n.ts:136
+msgid "Tile model"
+msgstr "牌模型"
+
+#: app/i18n.ts:137
+msgid "Rounded"
+msgstr "圆角"
+
+#: app/i18n.ts:138
+msgid "Sharp"
+msgstr "直角"
+
+#: app/i18n.ts:139
+msgid "Sloppy discard"
+msgstr "凌乱弃牌"
+
+#: app/i18n.ts:140
+msgid "On"
+msgstr "开"
+
+#: app/i18n.ts:141
+msgid "Off"
+msgstr "关"
+
+#: app/i18n.ts:142
+msgid "Tile preview"
+msgstr "牌预览"
+
+#: app/i18n.ts
+msgid "Start match"
+msgstr "开始对局"
+
+#: app/i18n.ts
+msgid "When everyone is ready, the room owner can start the match."
+msgstr "所有人准备就绪后，房主即可开始对局。"
+
+#: app/i18n.ts
+msgid "Waiting for players… (%1/%2 ready)"
+msgstr "等待玩家…（%1/%2 已准备）"
+
+#: app/i18n.ts
+msgid "Waiting for next round…"
+msgstr "等待下一局…"
+
+#: app/i18n/lobbyRules.ts
+msgid "Delayed kan-dora reveal"
+msgstr "延迟翻开杠宝牌"
+
+#: app/i18n.ts
+msgid "Keep automatic winning between rounds"
+msgstr "跨局保留自动和牌"
+
+#: app/i18n.ts
+msgid "Previous action by viewed player"
+msgstr "所选玩家的上一步操作"
+
+#: app/i18n.ts
+msgid "Next action by viewed player"
+msgstr "所选玩家的下一步操作"
+
+#: app/i18n.ts
+msgid "Point change: %1"
+msgstr "点数变化：%1"
+
+#: app/i18n.ts
+msgid "Loser: %1"
+msgstr "输家：%1"
+
+#: app/i18n.ts
+msgid "Tenpai: %1"
+msgstr "听牌：%1"
+
+#: app/i18n.ts
+msgid "No tenpai players"
+msgstr "无人听牌"
+
+#: app/i18n.ts
+msgid "Highlight waits"
+msgstr "高亮听牌"
+
+#: app/i18n.ts
+msgid "Highlight tsumogiri"
+msgstr "高亮摸切"
+
+#: app/i18n.ts
+msgid "Mail"
+msgstr "邮件"
+
+#: app/i18n.ts
+msgid "Server announcements, maintenance notices and rewards."
+msgstr "服务器公告、维护通知及奖励。"
+
+#: app/i18n.ts
+msgid "Log out"
+msgstr "退出登录"
+
+#: app/i18n.ts
+msgid "Numbers and letters"
+msgstr "数字与字母"
+
+#: app/i18n.ts
+msgid "Full dora highlight"
+msgstr "高亮整张宝牌"
+
+#: app/i18n.ts
+msgid "AI practice"
+msgstr "AI练习赛"
+
+#: app/i18n.ts
+msgid "Hanchan (East–South)"
+msgstr "半庄（东·南）"
+
+#: app/i18n.ts
+msgid "Tonpuusen (East only)"
+msgstr "东风战（仅东场）"
+
+#: app/i18n.ts
+msgid "If nobody has %1 points when the scheduled winds end, play continues for at most one extra wind (%2). In that wind, reaching the target ends the game after the hand. Dealer repeats can extend the final round."
+msgstr "预定场次结束时，若无人达到%1点，则最多加赛一场（%2）。加赛中有人达到目标点数时，该局结束后对局即结束。连庄可能使最后一局重复进行。"
+
+#: app/i18n.ts
+msgid "No extra wind is played. Dealer repeats can extend the final round."
+msgstr "不加赛额外的场。连庄可能使最后一局重复进行。"
+
+#: app/i18n.ts
+msgid "Help popups"
+msgstr "帮助提示"
+
+#: app/i18n.ts
+msgid "Server notifications and messages"
+msgstr "服务器通知和消息"
+
+#: app/i18n/achievements.ts:31
+msgid "Win %1 game at %2 seat"
+msgid_plural "Win %1 games at %2 seat"
+msgstr[0] "坐%2家时赢得%1局"

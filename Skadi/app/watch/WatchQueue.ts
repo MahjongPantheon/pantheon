@@ -24,6 +24,8 @@ import {
 const resultKey = (table: SpectatorTable) =>
   table.roundResult && JSON.stringify([table.roundResult.status, table.roundResult.settlement]);
 
+type WatchPresentation = SpectatorTable & { waitingForNextRound: boolean };
+
 /** Receiving continues while the watcher reads results. Only presentation pauses. */
 export class WatchQueue {
   private table?: SpectatorTable;
@@ -33,7 +35,7 @@ export class WatchQueue {
   private terminal?: () => void;
   sequence = 0;
 
-  constructor(private readonly present: (table: SpectatorTable, restored: boolean) => void) {}
+  constructor(private readonly present: (table: WatchPresentation, restored: boolean) => void) {}
 
   get paused() {
     return this.held !== undefined;
@@ -99,11 +101,12 @@ export class WatchQueue {
     this.sequence = 0;
   }
 
-  private visibleTable(): SpectatorTable {
+  private visibleTable(): WatchPresentation {
     const table = this.table!;
     const closed = resultKey(table) === this.acknowledged && this.acknowledged !== undefined;
     return {
       ...table,
+      waitingForNextRound: closed && !table.result,
       roundResult: closed ? undefined : table.roundResult,
       // The renderer has already cleared the ending table behind results. Do not
       // rebuild that hand while handing off to the next released round.

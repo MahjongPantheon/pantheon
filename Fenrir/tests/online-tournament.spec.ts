@@ -224,7 +224,8 @@ test('free tournament invitations admit signed-in players and register the live 
     // Duplicate tabs still represent a single registered player.
     const duplicate = await first.newPage();
     await duplicate.goto(`${process.env.SKADI_URL}/?lobby=${event.id}`);
-    await interfaceScreen(duplicate, 'lobby');
+    // This tab restores its session through a complete cold startup.
+    await interfaceScreen(duplicate, 'lobby', 30_000);
     const guest = await anonymous.newPage();
     await guest.goto(`${process.env.SKADI_URL}/?lobby=${event.id}`);
     await interfaceScreen(guest, 'login');

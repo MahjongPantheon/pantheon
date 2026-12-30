@@ -59,11 +59,19 @@ export class SpectatorFeed {
     lobbyId: number,
     players: SpectatorPlayer[],
     delaySeconds = defaultSpectatorDelaySeconds,
-    private readonly loadDelay?: () => Promise<number>
+    private readonly loadDelay?: () => Promise<number>,
+    friendly = false
   ) {
     if (!Number.isInteger(delaySeconds) || delaySeconds < 0 || delaySeconds > 900)
       throw new Error('Invalid spectator delay');
-    this.game = { matchId, lobbyId, players, delaySeconds, updatedAt: Date.now() };
+    this.game = {
+      matchId,
+      lobbyId,
+      players,
+      delaySeconds,
+      updatedAt: Date.now(),
+      ...(friendly ? { friendly: true } : {}),
+    };
   }
   async open() {
     await this.saveMetadata();
@@ -94,6 +102,14 @@ export class SpectatorFeed {
       this.game.delaySeconds = delay;
     }
     const now = Date.now();
+    // Settled engine counters already point at the next deal. Results and the
+    // delayed broadcast tail still describe the hand that was actually played.
+    const progress = state.ended ? (this.previous ?? state) : state;
+    const round = progress.roundResult?.status.roundIndex ?? progress.round;
+    const honba = progress.roundResult?.status.honbaCount ?? progress.honba;
+    const progressChanged = this.game.round !== round || this.game.honba !== honba;
+    this.game.round = round;
+    this.game.honba = honba;
     if (first) this.game.readyAt = now + this.game.delaySeconds * 1000;
     if (state.ended) this.game.endedAt = now;
     const checkpoint = first || state.ended === true || now - this.checkpointAt >= 15_000;
@@ -121,8 +137,8 @@ export class SpectatorFeed {
         this.redis.timelineTrim(eventsKey(this.game.matchId), before),
         this.redis.timelineTrim(snapshotsKey(this.game.matchId), before),
       ]);
-      await this.saveMetadata();
     }
+    if (checkpoint || progressChanged) await this.saveMetadata();
     const ttl = this.game.delaySeconds + 3600;
     await Promise.all([
       this.redis.expire(eventsKey(this.game.matchId), ttl),
@@ -148,7 +164,11 @@ export class SpectatorReader {
       lobbyId: game.lobbyId,
       players: game.players,
       delaySeconds: game.delaySeconds,
+      ...(game.friendly === true ? { friendly: true } : {}),
       ...(game.readyAt === undefined ? {} : { readyAt: game.readyAt }),
+      ...(Number.isSafeInteger(game.round) && game.round! >= 0
+        ? { round: game.round, honba: game.honba }
+        : {}),
     };
   }
   private isEnded(game: StoredGame, now = Date.now()) {

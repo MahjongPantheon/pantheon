@@ -1,0 +1,9 @@
+{
+  "lengthMm": 26,
+  "widthMm": 19,
+  "thicknessMm": 15,
+  "roundingMm": 1.25,
+  "inkInsetMm": 0.2,
+  "gapMm": 0.15,
+  "worldWidth": 3.6
+}

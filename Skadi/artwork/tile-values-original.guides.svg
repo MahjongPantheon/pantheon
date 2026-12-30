@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="1856" height="1660" viewBox="0 0 1856 1660">
+  <title>Original tile atlas — authoring guides</title>
+  <desc>Blue borders: 200 × 300 artwork cells. Dashed gray borders: 232 × 332 cells including 16px padding. Labels: zero-based tile kind and value. This linked preview is outside the runtime assets.</desc>
+  <g id="background" inkscape:groupmode="layer" inkscape:label="Preview background" sodipodi:insensitive="true">
+    <rect width="1856" height="1660" fill="#e2e8f0"/>
+    <rect x="16" y="16" width="200" height="300" fill="#fffdf5"/>
+    <rect x="248" y="16" width="200" height="300" fill="#fffdf5"/>
+    <rect x="480" y="16" width="200" height="300" fill="#fffdf5"/>
+    <rect x="712" y="16" width="200" height="300" fill="#fffdf5"/>
+    <rect x="944" y="16" width="200" height="300" fill="#fffdf5"/>
+    <rect x="1176" y="16" width="200" height="300" fill="#fffdf5"/>
+    <rect x="1408" y="16" width="200" height="300" fill="#fffdf5"/>
+    <rect x="1640" y="16" width="200" height="300" fill="#fffdf5"/>
+    <rect x="16" y="348" width="200" height="300" fill="#fffdf5"/>
+    <rect x="248" y="348" width="200" height="300" fill="#fffdf5"/>
+    <rect x="480" y="348" width="200" height="300" fill="#fffdf5"/>
+    <rect x="712" y="348" width="200" height="300" fill="#fffdf5"/>
+    <rect x="944" y="348" width="200" height="300" fill="#fffdf5"/>
+    <rect x="1176" y="348" width="200" height="300" fill="#fffdf5"/>
+    <rect x="1408" y="348" width="200" height="300" fill="#fffdf5"/>
+    <rect x="1640" y="348" width="200" height="300" fill="#fffdf5"/>
+    <rect x="16" y="680" width="200" height="300" fill="#fffdf5"/>
+    <rect x="248" y="680" width="200" height="300" fill="#fffdf5"/>
+    <rect x="480" y="680" width="200" height="300" fill="#fffdf5"/>
+    <rect x="712" y="680" width="200" height="300" fill="#fffdf5"/>
+    <rect x="944" y="680" width="200" height="300" fill="#fffdf5"/>
+    <rect x="1176" y="680" width="200" height="300" fill="#fffdf5"/>
+    <rect x="1408" y="680" width="200" height="300" fill="#fffdf5"/>
+    <rect x="1640" y="680" width="200" height="300" fill="#fffdf5"/>
+    <rect x="16" y="1012" width="200" height="300" fill="#fffdf5"/>
+    <rect x="248" y="1012" width="200" height="300" fill="#fffdf5"/>
+    <rect x="480" y="1012" width="200" height="300" fill="#fffdf5"/>
+    <rect x="712" y="1012" width="200" height="300" fill="#fffdf5"/>
+    <rect x="944" y="1012" width="200" height="300" fill="#fffdf5"/>
+    <rect x="1176" y="1012" width="200" height="300" fill="#fffdf5"/>
+    <rect x="1408" y="1012" width="200" height="300" fill="#fffdf5"/>
+    <rect x="1640" y="1012" width="200" height="300" fill="#fffdf5"/>
+    <rect x="16" y="1344" width="200" height="300" fill="#fffdf5"/>
+    <rect x="248" y="1344" width="200" height="300" fill="#fffdf5"/>
+    <rect x="480" y="1344" width="200" height="300" fill="#f1f5f9"/>
+    <rect x="712" y="1344" width="200" height="300" fill="#f1f5f9"/>
+    <rect x="944" y="1344" width="200" height="300" fill="#f1f5f9"/>
+    <rect x="1176" y="1344" width="200" height="300" fill="#f1f5f9"/>
+    <rect x="1408" y="1344" width="200" height="300" fill="#f1f5f9"/>
+    <rect x="1640" y="1344" width="200" height="300" fill="#f1f5f9"/>
+  </g>
+  <g id="artwork" inkscape:groupmode="layer" inkscape:label="Artwork (linked game AVIF)">
+    <image href="../assets/tiles/tile-values-original.avif" width="1856" height="1660"/>
+  </g>
+  <g id="guides" inkscape:groupmode="layer" inkscape:label="Guides" sodipodi:insensitive="true">
+    <g id="cell-0">
+      <rect x="0.5" y="0.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="16" y="16" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="16" y="12" font-family="monospace" font-size="11" fill="#334155">00 MAN_1</text>
+    </g>
+    <g id="cell-1">
+      <rect x="232.5" y="0.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="248" y="16" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="248" y="12" font-family="monospace" font-size="11" fill="#334155">01 MAN_2</text>
+    </g>
+    <g id="cell-2">
+      <rect x="464.5" y="0.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="480" y="16" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="480" y="12" font-family="monospace" font-size="11" fill="#334155">02 MAN_3</text>
+    </g>
+    <g id="cell-3">
+      <rect x="696.5" y="0.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="712" y="16" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="712" y="12" font-family="monospace" font-size="11" fill="#334155">03 MAN_4</text>
+    </g>
+    <g id="cell-4">
+      <rect x="928.5" y="0.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="944" y="16" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="944" y="12" font-family="monospace" font-size="11" fill="#334155">04 MAN_5</text>
+    </g>
+    <g id="cell-5">
+      <rect x="1160.5" y="0.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="1176" y="16" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="1176" y="12" font-family="monospace" font-size="11" fill="#334155">05 MAN_6</text>
+    </g>
+    <g id="cell-6">
+      <rect x="1392.5" y="0.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="1408" y="16" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="1408" y="12" font-family="monospace" font-size="11" fill="#334155">06 MAN_7</text>
+    </g>
+    <g id="cell-7">
+      <rect x="1624.5" y="0.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="1640" y="16" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="1640" y="12" font-family="monospace" font-size="11" fill="#334155">07 MAN_8</text>
+    </g>
+    <g id="cell-8">
+      <rect x="0.5" y="332.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="16" y="348" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="16" y="344" font-family="monospace" font-size="11" fill="#334155">08 MAN_9</text>
+    </g>
+    <g id="cell-9">
+      <rect x="232.5" y="332.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="248" y="348" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="248" y="344" font-family="monospace" font-size="11" fill="#334155">09 PIN_1</text>
+    </g>
+    <g id="cell-10">
+      <rect x="464.5" y="332.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="480" y="348" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="480" y="344" font-family="monospace" font-size="11" fill="#334155">10 PIN_2</text>
+    </g>
+    <g id="cell-11">
+      <rect x="696.5" y="332.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="712" y="348" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="712" y="344" font-family="monospace" font-size="11" fill="#334155">11 PIN_3</text>
+    </g>
+    <g id="cell-12">
+      <rect x="928.5" y="332.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="944" y="348" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="944" y="344" font-family="monospace" font-size="11" fill="#334155">12 PIN_4</text>
+    </g>
+    <g id="cell-13">
+      <rect x="1160.5" y="332.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="1176" y="348" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="1176" y="344" font-family="monospace" font-size="11" fill="#334155">13 PIN_5</text>
+    </g>
+    <g id="cell-14">
+      <rect x="1392.5" y="332.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="1408" y="348" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="1408" y="344" font-family="monospace" font-size="11" fill="#334155">14 PIN_6</text>
+    </g>
+    <g id="cell-15">
+      <rect x="1624.5" y="332.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="1640" y="348" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="1640" y="344" font-family="monospace" font-size="11" fill="#334155">15 PIN_7</text>
+    </g>
+    <g id="cell-16">
+      <rect x="0.5" y="664.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="16" y="680" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="16" y="676" font-family="monospace" font-size="11" fill="#334155">16 PIN_8</text>
+    </g>
+    <g id="cell-17">
+      <rect x="232.5" y="664.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="248" y="680" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="248" y="676" font-family="monospace" font-size="11" fill="#334155">17 PIN_9</text>
+    </g>
+    <g id="cell-18">
+      <rect x="464.5" y="664.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="480" y="680" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="480" y="676" font-family="monospace" font-size="11" fill="#334155">18 SOU_1</text>
+    </g>
+    <g id="cell-19">
+      <rect x="696.5" y="664.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="712" y="680" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="712" y="676" font-family="monospace" font-size="11" fill="#334155">19 SOU_2</text>
+    </g>
+    <g id="cell-20">
+      <rect x="928.5" y="664.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="944" y="680" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="944" y="676" font-family="monospace" font-size="11" fill="#334155">20 SOU_3</text>
+    </g>
+    <g id="cell-21">
+      <rect x="1160.5" y="664.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="1176" y="680" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="1176" y="676" font-family="monospace" font-size="11" fill="#334155">21 SOU_4</text>
+    </g>
+    <g id="cell-22">
+      <rect x="1392.5" y="664.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="1408" y="680" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="1408" y="676" font-family="monospace" font-size="11" fill="#334155">22 SOU_5</text>
+    </g>
+    <g id="cell-23">
+      <rect x="1624.5" y="664.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="1640" y="680" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="1640" y="676" font-family="monospace" font-size="11" fill="#334155">23 SOU_6</text>
+    </g>
+    <g id="cell-24">
+      <rect x="0.5" y="996.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="16" y="1012" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="16" y="1008" font-family="monospace" font-size="11" fill="#334155">24 SOU_7</text>
+    </g>
+    <g id="cell-25">
+      <rect x="232.5" y="996.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="248" y="1012" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="248" y="1008" font-family="monospace" font-size="11" fill="#334155">25 SOU_8</text>
+    </g>
+    <g id="cell-26">
+      <rect x="464.5" y="996.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="480" y="1012" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="480" y="1008" font-family="monospace" font-size="11" fill="#334155">26 SOU_9</text>
+    </g>
+    <g id="cell-27">
+      <rect x="696.5" y="996.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="712" y="1012" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="712" y="1008" font-family="monospace" font-size="11" fill="#334155">27 TON</text>
+    </g>
+    <g id="cell-28">
+      <rect x="928.5" y="996.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="944" y="1012" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="944" y="1008" font-family="monospace" font-size="11" fill="#334155">28 NAN</text>
+    </g>
+    <g id="cell-29">
+      <rect x="1160.5" y="996.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="1176" y="1012" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="1176" y="1008" font-family="monospace" font-size="11" fill="#334155">29 SHA</text>
+    </g>
+    <g id="cell-30">
+      <rect x="1392.5" y="996.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="1408" y="1012" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="1408" y="1008" font-family="monospace" font-size="11" fill="#334155">30 PEI</text>
+    </g>
+    <g id="cell-31">
+      <rect x="1624.5" y="996.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="1640" y="1012" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="1640" y="1008" font-family="monospace" font-size="11" fill="#334155">31 HAKU</text>
+    </g>
+    <g id="cell-32">
+      <rect x="0.5" y="1328.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="16" y="1344" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="16" y="1340" font-family="monospace" font-size="11" fill="#334155">32 HATSU</text>
+    </g>
+    <g id="cell-33">
+      <rect x="232.5" y="1328.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="248" y="1344" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="248" y="1340" font-family="monospace" font-size="11" fill="#334155">33 CHUN</text>
+    </g>
+    <g id="cell-34">
+      <rect x="464.5" y="1328.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="480" y="1344" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="480" y="1340" font-family="monospace" font-size="11" fill="#334155">34 unused</text>
+    </g>
+    <g id="cell-35">
+      <rect x="696.5" y="1328.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="712" y="1344" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="712" y="1340" font-family="monospace" font-size="11" fill="#334155">35 unused</text>
+    </g>
+    <g id="cell-36">
+      <rect x="928.5" y="1328.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="944" y="1344" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="944" y="1340" font-family="monospace" font-size="11" fill="#334155">36 unused</text>
+    </g>
+    <g id="cell-37">
+      <rect x="1160.5" y="1328.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="1176" y="1344" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="1176" y="1340" font-family="monospace" font-size="11" fill="#334155">37 unused</text>
+    </g>
+    <g id="cell-38">
+      <rect x="1392.5" y="1328.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="1408" y="1344" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="1408" y="1340" font-family="monospace" font-size="11" fill="#334155">38 unused</text>
+    </g>
+    <g id="cell-39">
+      <rect x="1624.5" y="1328.5" width="231" height="331" fill="none" stroke="#94a3b8" stroke-dasharray="5 5"/>
+      <rect x="1640" y="1344" width="200" height="300" fill="none" stroke="#0284c7" stroke-width="2"/>
+      <text x="1640" y="1340" font-family="monospace" font-size="11" fill="#334155">39 unused</text>
+    </g>
+  </g>
+</svg>

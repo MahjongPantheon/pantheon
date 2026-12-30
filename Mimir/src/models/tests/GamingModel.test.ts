@@ -56,31 +56,56 @@ const payload = (id = 'gaming-test'): RecordOnlineSessionPayload => {
   };
 };
 
-it('records friendly games with local Eidolon seats, includes bots in places, and never awards or persists bot accounts', async () => {
-  const data = { ...payload('friendly-eidolons'), friendly: true };
-  const ids = [2, -1, -2, -3];
-  const game = JSON.parse(data.game!);
-  game.players = game.players.map((player: { id: number }, seat: number) => ({
-    ...player,
-    id: ids[seat],
-  }));
-  data.game = JSON.stringify(game);
-  data.players = data.players.map((player, seat) => ({ ...player, personId: ids[seat] }));
-  expect(await model.record(data)).toEqual({ changes: [] });
-  expect(await model.record(data)).toEqual({ changes: [] });
-  expect(await repo.em.count(GamingSessionPlayerEntity, {})).toBe(1);
-  expect(await repo.em.count(GamingPlayerEntity, { playerId: { $lt: 0 } })).toBe(0);
+it.each(['friendly', 'practice'] as const)(
+  'records %s games with local Eidolon seats, includes bots in places, and never awards or persists bot accounts',
+  async (mode) => {
+    const data = { ...payload(mode + '-eidolons'), [mode]: true };
+    const ids = [2, -1, -2, -3];
+    const game = JSON.parse(data.game!);
+    game.players = game.players.map((player: { id: number }, seat: number) => ({
+      ...player,
+      id: ids[seat],
+    }));
+    data.game = JSON.stringify(game);
+    data.players = data.players.map((player, seat) => ({ ...player, personId: ids[seat] }));
+    expect(await model.record(data)).toEqual({ changes: [] });
+    expect(await model.record(data)).toEqual({ changes: [] });
+    expect(await repo.em.count(GamingSessionPlayerEntity, {})).toBe(1);
+    expect(await repo.em.count(GamingPlayerEntity, { playerId: { $lt: 0 } })).toBe(0);
+    expect(coins).not.toHaveBeenCalled();
+    const own = await model.profile();
+    expect(own.placements).toContainEqual(
+      expect.objectContaining({ matchId: data.matchId, place: 3, [mode]: true })
+    );
+    expect(own.matches).toBe(0);
+    expect(own.places).toEqual([0, 0, 0, 0]);
+    expect(await repo.em.count(GamingAchievementEntity, {})).toBe(0);
+    expect(own.rating.rating).toBe(432.125);
+    expect(claim.mock.calls.every(([call]) => call.personIds.every((id) => id > 0))).toBe(true);
+    await expect(model.record({ ...data, [mode]: false })).rejects.toMatchObject({
+      code: 'invalid_argument',
+    });
+  }
+);
+it('rejects practice without exactly one registered human and three local bots, or with conflicting modes', async () => {
+  for (const ids of [
+    [1, 2, -1, -2],
+    [1, -1, -2, -1001],
+    [1, -1, -2, guestIdBoundary - 1],
+    [guestIdBoundary - 1, -1, -2, -3],
+  ]) {
+    const data = { ...payload('invalid-practice'), practice: true };
+    const game = JSON.parse(data.game!);
+    game.players = game.players.map((p: { id: number }, seat: number) => ({ ...p, id: ids[seat] }));
+    data.game = JSON.stringify(game);
+    data.players = data.players.map((p, seat) => ({ ...p, personId: ids[seat] }));
+    await expect(model.record(data)).rejects.toMatchObject({ code: 'invalid_argument' });
+  }
+  await expect(
+    model.record({ ...payload('mixed-mode'), practice: true, friendly: true })
+  ).rejects.toMatchObject({ code: 'invalid_argument' });
   expect(coins).not.toHaveBeenCalled();
-  const own = await model.profile();
-  expect(own.placements).toContainEqual(
-    expect.objectContaining({ matchId: data.matchId, place: 3, friendly: true })
-  );
-  expect(own.matches).toBe(0);
-  expect(own.rating.rating).toBe(432.125);
-  expect(claim.mock.calls.every(([call]) => call.personIds.every((id) => id > 0))).toBe(true);
-  await expect(model.record({ ...data, friendly: false })).rejects.toMatchObject({
-    code: 'invalid_argument',
-  });
+  expect(claim).not.toHaveBeenCalled();
 });
 it('saves friendly results exactly once in history without changing ratings, statistics, achievements or coins', async () => {
   const data = { ...payload('friendly-history'), friendly: true };
@@ -106,6 +131,7 @@ it('saves friendly results exactly once in history without changing ratings, sta
   ).toEqual(before);
   const profile = await model.profile();
   expect(profile.matches).toBe(0);
+  expect(profile.achievements.find((item) => item.id === 'played-1')?.family).toBe('played');
   expect(profile.placements).toEqual([
     expect.objectContaining({ matchId: data.matchId, friendly: true, number: 0 }),
   ]);

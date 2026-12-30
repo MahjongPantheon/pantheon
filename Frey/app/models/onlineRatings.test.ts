@@ -70,19 +70,26 @@ describe('Persistent common-lobby ratings', () => {
       .execute();
   });
 
-  it('rejects friendly matches through both legacy rating and coin settlement endpoints', async () => {
-    for (const coinsOnly of [false, true])
-      await expect(
-        recordOnlineSession(context(), { ...result(), friendly: true }, coinsOnly)
-      ).rejects.toBeInstanceOf(DataMalformedError);
-    const ratings = await getOnlineRatings(context(), { personIds: ids });
-    expect(ratings.ratings.every((rating) => rating.rating === 0)).toBe(true);
-    expect(
-      (
-        await db.selectFrom('online_rating').select('coins').where('person_id', 'in', ids).execute()
-      ).every((row) => row.coins === 3000)
-    ).toBe(true);
-  });
+  it.each(['friendly', 'practice'] as const)(
+    'rejects %s matches through both legacy rating and coin settlement endpoints',
+    async (mode) => {
+      for (const coinsOnly of [false, true])
+        await expect(
+          recordOnlineSession(context(), { ...result(), [mode]: true }, coinsOnly)
+        ).rejects.toBeInstanceOf(DataMalformedError);
+      const ratings = await getOnlineRatings(context(), { personIds: ids });
+      expect(ratings.ratings.every((rating) => rating.rating === 0)).toBe(true);
+      expect(
+        (
+          await db
+            .selectFrom('online_rating')
+            .select('coins')
+            .where('person_id', 'in', ids)
+            .execute()
+        ).every((row) => row.coins === 3000)
+      ).toBe(true);
+    }
+  );
 
   it('settles registered players at their actual place in mixed guest games without creating guest wallets', async () => {
     const data = result();

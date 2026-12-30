@@ -47,4 +47,4 @@ for (( attempt=0; attempt<120; attempt++ )); do
 done
 [[ -n $ready ]] || { cat "$preview_log"; echo 'Skadi preview did not become ready.' >&2; exit 1; }
 read -r _ preview_url preview_pid <<< "$ready"
-./run exec Fenrir env SKADI_URL=http://skadi.pantheon.local SKADI_PWA_URL="$preview_url" bash tasks.sh run skadi-pwa.spec.ts --project=chromium --workers=1 --retries=0 "$@"
+./run exec Fenrir env SKADI_URL=http://skadi.pantheon.local SKADI_PWA_URL="$preview_url" bash tasks.sh run skadi-pwa.spec.ts --project=chromium-isolated --no-deps --workers=1 --retries=0 "$@"

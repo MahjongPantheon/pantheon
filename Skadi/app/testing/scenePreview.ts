@@ -542,7 +542,10 @@ export function scenePreview() {
       });
     },
     offerMelds(canRon = false) {
+      // Keep the synthetic setup pass out of the automation observations.
+      const responsesBeforeSetup = automaticResponses.length;
       store.dispatch({ type: 'EGRESS_PASS' });
+      automaticResponses.splice(responsesBeforeSetup);
       store.dispatch({
         type: 'INGRESS_TILE_DISCARDED',
         payload: {
@@ -678,6 +681,9 @@ export function scenePreview() {
         },
       });
     },
+    roundResult(action: ActionEgressEndOfRoundConfirmation) {
+      store.dispatch({ type: 'INGRESS_END_OF_ROUND_CONFIRMATION', payload: { action } });
+    },
     async restoreRiichi() {
       await whenIdle();
       apply('after-discard');
@@ -733,6 +739,9 @@ export function scenePreview() {
       winnerSeat = 0
     ) {
       const action = roundResultFixture(type, multipleRon, winnerSeat);
+      action.status.riichi = fixturePlayers.filter(
+        (_, seat) => store.redux.getState().currentRound.riichi[seat]
+      );
       action.sessionEnded = sessionEnded;
       if (score) {
         if (action.status.type === 'ron') Object.assign(action.status.wins[0], score);
@@ -747,7 +756,8 @@ export function scenePreview() {
               : action.status.type === 'tsumo'
                 ? action.status.winnerId
                 : undefined;
-          if (winner !== undefined) action.status.riichi.push(winner);
+          if (winner !== undefined && !action.status.riichi.includes(winner))
+            action.status.riichi.push(winner);
         }
       }
       if (reveal) {

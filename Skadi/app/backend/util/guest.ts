@@ -18,7 +18,12 @@
 import { isGuestId } from '../../../../Common/guests';
 import { spectatorMatchPattern } from '../../../../Common/spectator';
 
-export type GuestSession = { personId: number; authToken: string; matchId?: string };
+export type GuestSession = {
+  personId: number;
+  authToken: string;
+  matchId?: string;
+  autoLogin?: boolean;
+};
 const storageKey = 'skadi.guest';
 
 export function readGuestSession(): GuestSession | undefined {
@@ -28,6 +33,7 @@ export function readGuestSession(): GuestSession | undefined {
       return {
         personId: saved.personId,
         authToken: saved.authToken,
+        autoLogin: saved.autoLogin !== false,
         ...(saved.matchId && spectatorMatchPattern.test(saved.matchId)
           ? { matchId: saved.matchId }
           : {}),

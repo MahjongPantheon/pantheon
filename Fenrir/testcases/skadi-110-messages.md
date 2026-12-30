@@ -27,7 +27,7 @@ Skadi canvas inbox, Frey PostgreSQL/API, Forseti superadmin message history.
 
 | Step | Action                           | Expected result                                                                                                                                           |
 | ---- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Log into Skadi                   | The inbox loads at sign-in and the Messages button shows an unread count of 1                                                                             |
+| 1    | Log into Skadi                   | The inbox loads at sign-in and the Mail button shows an unread count of 1                                                                                 |
 | 2    | Open the inbox, then a message   | Title and date on the left. A centered translucent icon gives way to the formatted body and deadline. Opening clears the badge without granting resources |
 | 3    | Resize to landscape phone        | Both sizes show all four images and counts in one centered row above the claim button                                                                     |
 | 4    | Claim gifts                      | The four header balances update, previews dim to half opacity and the button becomes disabled                                                             |

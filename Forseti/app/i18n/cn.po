@@ -3220,12 +3220,24 @@ msgid ""
 "and disappear seven days after claiming."
 msgstr "赛事结束后发放奖励。每份奖励只能领取一次，领取七天后，奖励消息将被删除。"
 
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "Delayed kan-dora reveal"
+msgstr "延迟翻开杠宝牌"
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately."
+msgstr "大明杠和加杠的杠宝牌在打牌时或下次摸岭上牌前翻开。暗杠立即翻开。"
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the next discard or kan declaration. Closed kans reveal immediately."
+msgstr "大明杠和加杠的杠宝牌在下次打牌或宣告杠时同时翻开。暗杠立即翻开。"
+
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:119:22
 msgid "Allow late registration"
-msgstr ""
+msgstr "允许延迟报名"
 
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:120:28
 msgid ""
 "If checked, event administrators will be able to register new players after "
 "the first game has been added."
-msgstr ""
+msgstr "若勾选，活动管理员可在添加首场对局后继续为新玩家报名。"

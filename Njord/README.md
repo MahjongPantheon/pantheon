@@ -55,20 +55,49 @@ when calculating places. Guest seats never receive persistent ratings, coins or
 achievements. All-guest games skip account settlement. Replays and spectators
 receive guest profiles locally without requesting nonexistent Frey people.
 
+### Active-game reservations and cleanup
+
+Only human seats receive a global player-to-game reservation. Pool profiles use
+exclusive bot leases; practice and friendly robots remain local to their session.
+Older leaked pool-profile indices are removed when that profile is leased again.
+Orphaned profile leases become available once both their game metadata and bounded
+launch lease are absent; active and still-starting sessions retain their profiles.
+Finished games and explicit practice exits or challenge forfeits release player
+and bot reservations before publishing the ended event. Durable ranking, reward
+and replay delivery can continue without blocking a new game. Cleanup retries
+transient Redis failures and never deletes a successor's reservation. An internal
+owner-generation token also protects tournament retries that reuse a match ID.
+
+Authentication resumes a valid ongoing game. Missing or invalid game metadata
+clears only the matching stale player index. Pool, practice, friendly and regular
+launches carry a two-minute Redis launch lease, so a reservation is preserved
+while profiles or a challenge claim are still loading. Ordinary match metadata
+and its participant reservations are committed atomically. Failed starts release
+their records so matchmaking can retry.
+
+Explicit exit is separate from connection loss: the existing reconnection grace
+periods, challenge rewards and ranked-game cancellation rules still apply.
+
 ### Friendly matches
 
 Any authenticated player or temporary guest can create a room and share its
 `/?friendly=<room UUID>` Skadi link. Rooms have four seats, no entry cost,
 and the common-lobby rules. Multiple tabs share one seat and Ready flag. Each
-player can toggle Ready; the fourth ready player reserves one session atomically,
-then the worker shuffles the starting winds and uses the normal live-game owner.
-Any room member can fill an empty seat with an Eidolon or remove it before start.
+player can toggle Ready. Once all four seats are ready, the room owner explicitly
+starts the session; the server reserves it atomically, then the worker shuffles
+the starting winds and uses the normal live-game owner.
+Only the room owner can fill an empty seat with an Eidolon or remove it before start.
+Ownership passes to the first remaining human when the owner's last tab leaves
+or expires. Existing rooms without an owner field adopt their first human member.
 Eidolon 1–3 use the shared robot character and are always ready. They are local
 to the session and never reserve a global player/game mapping. The last human
 leaving removes the room and its bots. Bot placement keys reject stale removals.
 Room mutations and player reservations use Redis compare-and-set transactions.
 Socket-owned heartbeats retain background tabs; disconnects free the last tab's
 seat, and stale connections from crashed workers expire after 30 seconds.
+Explicit joins refresh an existing member's public character and outfit while
+retaining their seat, ownership, ready flag and connections. Heartbeats reuse the
+stored profile without fetching it again.
 Empty rooms disappear; inactive room records expire after one day.
 Once a friendly game is created, it pauses while no human has a connected tab.
 Any human reconnecting within one minute resumes the game and its remaining
@@ -233,6 +262,11 @@ Declaration effects are selected locally from human/bot identity; effect choices
 from older clients are ignored. Snapshots and delayed spectator tables carry the
 authoritative bot-player list so viewers use the same automatic effects.
 
+Winning automation keeps each player's current choice across deals, reconnects
+and additional tabs within the current session. Each new session starts with
+winning off; readiness never imports a browser-wide winning preference.
+Sorting and meld passing still reset; draw-and-discard retains its existing value.
+
 Bots send Eidolon stickers through the same broadcast, spectator and replay paths
 as human stickers. Each qualifying event rolls once, then chooses uniformly from
 its sticker pool:
@@ -283,6 +317,21 @@ response window and remaining live-wall count.
 Closed-kan robbery offers Ron only for Kokushi Musou, subject to furiten.
 If nobody is eligible, the replacement draw proceeds immediately. Added kans
 use the usual Chankan eligibility check.
+
+Closed-kan indicators open before the replacement draw. Open/added-kan indicators
+open either immediately after their robbery window or on the next discard or kan
+declaration, according to the reveal setting. The newly declared kan never adds
+dora or ura to Chankan. In delayed mode, each subsequent kan declaration opens
+the preceding indicator before its own robbery window; only the last open/added
+kan's new indicator remains hidden. Rinshan Tsumo counts all indicators already
+opened, including the current closed kan or an immediate-reveal open/added kan.
+Serialized state, participant/spectator snapshots and replay events retain the
+same timing. Other presets keep immediate kan-dora timing.
+Event administrators can choose **Delayed kan-dora reveal** in the Pantheon
+settings; the public rules preview and Skadi lobby rules show the saved choice.
+Existing event configurations without this field retain immediate reveal.
+The common lobby, friendly sessions and Tenhou presets use delayed reveal.
+Changes to an event apply to new sessions; a running session retains its rules.
 
 Accepted calls stop waiting on lower-priority choices: Ron cancels Chi, Pon and
 open Kan; Pon/open Kan cancel Chi. Outstanding Ron offers remain valid for
@@ -842,3 +891,21 @@ permits signed-in visitors before registration only for events with free
 participation enabled. Game authorization and readiness still require registration.
 The internal `GetPantheonLobbyPlayers` RPC snapshots connected Socket.IO rooms
 across server workers, excludes anonymous identities and deduplicates tabs.
+
+Completed AI practice for registered players is delivered to Mimir through the
+separate `RecordPracticeSession` RPC and `njord:completed_practice_sessions` Redis
+outbox. It appears as AI practice in profile history, without ratings, ranked
+statistics, achievement progress or wallet rewards. Interrupted games, guests
+and character challenges do not enter this history. Replay storage is unchanged;
+previously completed practice games are not backfilled. Deploy Mimir migration
+`Migration20261228000000` and the new RPC before updated Njord consumers.
+
+The ongoing-games list publishes current round/honba as public metadata. It updates
+on progress changes and existing checkpoints, without reading concealed snapshots
+for a list request. Results and the delayed broadcast tail retain the played hand
+while engine counters advance; owners without progress metadata leave it unknown.
+
+Friendly games stay in the ongoing-games list and playing-table count. Their
+owner publishes an explicit `friendly` metadata flag; Skadi shows a translated
+Friendly match label alongside round progress. Regular games keep their existing
+labels, and older metadata without the flag remains compatible.

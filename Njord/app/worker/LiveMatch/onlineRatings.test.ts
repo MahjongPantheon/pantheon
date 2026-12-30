@@ -17,6 +17,7 @@
 
 import { vi } from 'vitest';
 import { LiveMatch } from './LiveMatch';
+import { BotMatch } from '../../mocked_worker/BotMatch';
 import { RedisClientMock } from '../../util/RedisClient';
 import { liveGameEgress, type LiveMatchUpdate } from '../../util/redisSchema';
 import { ReplayRecorder } from '../../services/replay/ReplayRecorder';
@@ -49,6 +50,44 @@ const changes = [1, 2, 3, 4].map((personId, index) => ({
   coinsBefore: 3000,
   coinsAfter: [5500, 3100, 2250, 1650][index],
 }));
+
+it.each([
+  { completed: true, guest: false },
+  { completed: false, guest: false },
+  { completed: true, guest: true },
+])(
+  'records only completed registered AI practice in history ($completed, $guest)',
+  async ({ completed, guest }) => {
+    const human = guest ? guestIdBoundary - 1 : 1;
+    const record = vi.fn().mockResolvedValue([]),
+      archive = vi.fn().mockResolvedValue(undefined);
+    const match = new BotMatch(
+      new RedisClientMock(),
+      'practice-history',
+      { human, players: [human, -1, -2, -3], lobbyId: 0 },
+      { onRankedCompleted: record, onReplayCompleted: archive }
+    );
+    try {
+      await match.connect();
+      if (completed) match.engine.state.currentRound = 12;
+      await match.receive({
+        type: completed ? 'ready' : 'connected',
+        player: human,
+        connectionId: 'human',
+      });
+      expect(record).toHaveBeenCalledTimes(completed && !guest ? 1 : 0);
+      if (completed && !guest)
+        expect(record.mock.calls[0][0]).toMatchObject({
+          matchId: match.gameId,
+          practice: true,
+          players: expect.any(Array),
+        });
+      if (completed) expect(archive).toHaveBeenCalledOnce();
+    } finally {
+      await match.close();
+    }
+  }
+);
 
 it.each([{ players: [1, 2, 3, 4] }, { players: [1, -1, -2, -3] }])(
   'submits friendly game history with an explicit unranked flag and no award changes ($players)',

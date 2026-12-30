@@ -23,6 +23,7 @@ export type FriendlyPlayer = SpectatorPlayer & { ready: boolean; bot?: boolean; 
 export type FriendlyBotChange = { roomId: string; slot: number; bot: boolean; botKey?: string };
 export type FriendlyRoom = {
   id: string;
+  ownerId: number;
   revision: number;
   status: 'waiting' | 'starting' | 'started';
   players: Array<FriendlyPlayer | null>;

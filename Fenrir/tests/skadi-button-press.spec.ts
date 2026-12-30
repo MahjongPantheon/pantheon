@@ -181,14 +181,19 @@ test('SKADI-110: home button borders stay visible while pressed inside the padde
     const group = controls.find((control) => control.name === 'home-choices')!.bounds;
     const scale = width / 1280;
     const common = controls.find((control) => control.name === 'common-lobby')!.bounds;
+    const friendly = controls.find((control) => control.name === 'friendly')!.bounds;
     const events = controls.find((control) => control.name === 'event-lobbies')!.bounds;
     expect(common.width).toBeCloseTo(400 * scale, 0);
     expect(common.height).toBeCloseTo(72 * scale, 0);
-    expect(events.y - common.y - common.height).toBeCloseTo(48 * scale, 0);
+    expect(friendly.y - common.y - common.height).toBeCloseTo(32 * scale, 0);
+    expect(events.y - friendly.y - friendly.height).toBeCloseTo(32 * scale, 0);
     const canvas = (await page.locator('.applicationCanvas').boundingBox())!;
     expect(common.x + common.width / 2).toBeCloseTo(canvas.x + canvas.width / 4, 0);
-    expect((common.y + events.y + events.height) / 2).toBeCloseTo(canvas.y + canvas.height / 2, 0);
-    for (const name of ['common-lobby', 'event-lobbies']) {
+    expect((common.y + events.y + events.height) / 2).toBeCloseTo(
+      friendly.y + friendly.height / 2,
+      0
+    );
+    for (const name of ['common-lobby', 'friendly', 'event-lobbies']) {
       const bounds = controls.find((control) => control.name === name)!.bounds;
       expect(bounds.x - group.x).toBeCloseTo(8 * scale, 0);
       expect(group.x + group.width - bounds.x - bounds.width).toBeCloseTo(8 * scale, 0);

@@ -1770,7 +1770,9 @@ msgstr[1] ""
 
 #: app/i18n/achievements.ts:14:25
 msgid "Collect %1 dora"
-msgstr ""
+msgid_plural "Collect %1 dora"
+msgstr[0] ""
+msgstr[1] ""
 
 #: app/i18n/achievements.ts:15:26
 msgid "Finish above %1 points %2 time"
@@ -1780,7 +1782,9 @@ msgstr[1] ""
 
 #: app/i18n/achievements.ts:16:57
 msgid "Win with %1 dora"
-msgstr ""
+msgid_plural "Win with %1 dora"
+msgstr[0] ""
+msgstr[1] ""
 
 #: app/i18n/characters.ts:28:17
 msgid "Haruka Saeki"
@@ -2773,3 +2777,153 @@ msgstr ""
 #: app/i18n.ts:137:37
 msgid "Remove bot"
 msgstr ""
+
+#: app/i18n.ts
+msgid "Tile artwork"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Original"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Photo layout"
+msgstr ""
+
+#: app/i18n.ts:136
+msgid "Tile model"
+msgstr ""
+
+#: app/i18n.ts:137
+msgid "Rounded"
+msgstr ""
+
+#: app/i18n.ts:138
+msgid "Sharp"
+msgstr ""
+
+#: app/i18n.ts:139
+msgid "Sloppy discard"
+msgstr ""
+
+#: app/i18n.ts:140
+msgid "On"
+msgstr ""
+
+#: app/i18n.ts:141
+msgid "Off"
+msgstr ""
+
+#: app/i18n.ts:142
+msgid "Tile preview"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Start match"
+msgstr ""
+
+#: app/i18n.ts
+msgid "When everyone is ready, the room owner can start the match."
+msgstr ""
+
+#: app/i18n.ts
+msgid "Waiting for players… (%1/%2 ready)"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Waiting for next round…"
+msgstr ""
+
+#: app/i18n/lobbyRules.ts
+msgid "Delayed kan-dora reveal"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Keep automatic winning between rounds"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Previous action by viewed player"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Next action by viewed player"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Point change: %1"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Loser: %1"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Tenpai: %1"
+msgstr ""
+
+#: app/i18n.ts
+msgid "No tenpai players"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Highlight waits"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Highlight tsumogiri"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Mail"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Server announcements, maintenance notices and rewards."
+msgstr ""
+
+#: app/i18n.ts
+msgid "Log out"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Numbers and letters"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Full dora highlight"
+msgstr ""
+
+#: app/i18n.ts
+msgid "AI practice"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Hanchan (East–South)"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Tonpuusen (East only)"
+msgstr ""
+
+#: app/i18n.ts
+msgid "If nobody has %1 points when the scheduled winds end, play continues for at most one extra wind (%2). In that wind, reaching the target ends the game after the hand. Dealer repeats can extend the final round."
+msgstr ""
+
+#: app/i18n.ts
+msgid "No extra wind is played. Dealer repeats can extend the final round."
+msgstr ""
+
+#: app/i18n.ts
+msgid "Help popups"
+msgstr ""
+
+#: app/i18n.ts
+msgid "Server notifications and messages"
+msgstr ""
+
+#: app/i18n/achievements.ts:31
+msgid "Win %1 game at %2 seat"
+msgid_plural "Win %1 games at %2 seat"
+msgstr[0] ""
+msgstr[1] ""

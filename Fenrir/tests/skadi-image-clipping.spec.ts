@@ -32,7 +32,7 @@ for (const deviceScaleFactor of [1, 2]) {
         context,
       }, info) => {
         await context.addCookies([
-          { name: 'lng', value: 'en', domain: '.pantheon.local', path: '/' },
+          { name: 'lng', value: 'en', domain: process.env.COOKIE_DOMAIN!, path: '/' },
         ]);
         await page.emulateMedia({ reducedMotion: 'reduce' });
         // A solid test image makes image bleed distinguishable from artwork and UI colors.

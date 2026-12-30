@@ -132,7 +132,7 @@ it('shows only supported gameplay settings for Pantheon events', () => {
   );
   expect(field('lobby-id')).toBeNull();
   expect(field('platform-id')).toBeNull();
-  expect(container.querySelectorAll('input[type="checkbox"]')).toHaveLength(10);
+  expect(container.querySelectorAll('input[type="checkbox"]')).toHaveLength(11);
   const delay = container.querySelector<HTMLInputElement>(
     '[data-testid="forseti-pantheon-spectator-delay"]'
   )!;

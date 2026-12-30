@@ -17,7 +17,7 @@
 
 use crate::{
   model::Data,
-  ui::{Rect, Ui, BAD, GOLD, INSET, LINE, PANEL, TEXT},
+  ui::{Rect, Ui, BAD, GOLD, INSET, LINE, PANEL, SUB, TEXT},
 };
 use serde_json::Value as V;
 
@@ -545,7 +545,19 @@ impl Ui {
       "Lobby rules"
     });
     let rows = s["lobbyRules"]["rows"].list();
-    let height = 104. + rows.len().div_ceil(2) as f64 * 40.;
+    let description = s["lobbyRules"]["description"].s();
+    let description_height = if description.is_empty() {
+      0.
+    } else {
+      self.wrapped(description, 1176., 18.).len() as f64 * 24.
+    };
+    let grid_height = 104. + rows.len().div_ceil(2) as f64 * 40.;
+    let height = grid_height
+      + if description_height > 0. {
+        description_height + 16.
+      } else {
+        0.
+      };
     let top = (768. - height) / 2.;
     let rect = [32., top, 1216., height];
     self.shade();
@@ -572,6 +584,16 @@ impl Ui {
         GOLD,
       );
       self.tag(&format!("lobby-rule-value-{i}"));
+    }
+    if description_height > 0. {
+      self.paragraph(
+        description,
+        [52., top + grid_height - 8., 1176., description_height],
+        18.,
+        SUB,
+        24.,
+      );
+      self.tag("lobby-rules-length-description");
     }
   }
   fn chat_width(&self, text: &str, bold: bool) -> f64 {

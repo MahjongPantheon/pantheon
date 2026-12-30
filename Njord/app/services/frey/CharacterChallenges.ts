@@ -22,13 +22,9 @@ import {
 } from 'tsclients/proto/frey.pb';
 import type { ClientConfiguration } from 'twirpscript';
 import type { IRedisClient } from '../../util/RedisClient';
-import {
-  playerInGame,
-  liveGameInfo,
-  liveGameEgress,
-  gameData,
-  type LiveMatchUpdate,
-} from '../../util/redisSchema';
+import { liveGameInfo, liveGameEgress, type LiveMatchUpdate } from '../../util/redisSchema';
+
+import { releaseGame } from '../../util/liveGames';
 
 const pendingResults = 'njord:completed_character_challenges';
 const activeChallenges = 'njord:active_character_challenges';
@@ -103,10 +99,11 @@ export class CharacterChallenges {
     return this.redis.hSet(activeChallenges, lease.matchId, lease);
   }
   private async release(payload: FinishOnlineCharacterChallengePayload) {
-    if ((await this.redis.get(playerInGame(payload.personId), '')) === payload.matchId)
-      await this.redis.remove(playerInGame(payload.personId));
-    await this.redis.remove(liveGameInfo(payload.matchId));
-    await this.redis.remove(gameData(payload.matchId));
+    const info = await this.redis.get(liveGameInfo(payload.matchId), {
+      players: [payload.personId],
+      lobbyId: 0,
+    });
+    await releaseGame(this.redis, payload.matchId, info);
     // A vanished owner cannot publish its final standings. Return connected clients
     // to the persistent reward screen after the background delivery succeeds.
     await this.redis.publish<LiveMatchUpdate>(liveGameEgress(payload.matchId), { type: 'ended' });

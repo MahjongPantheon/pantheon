@@ -60,7 +60,8 @@ Preserve the preparation, cache, loading and Zen invariants in the performance
 knowledge base. Code and public icons are precached. Content-hashed media uses
 the stable `skadi-resources` CacheFirst cache without age/count expiration.
 Runtime configuration is network-first; authentication and game APIs stay online.
-Zen omits optional artwork, music, character effects and economy operations.
+Zen omits optional artwork, character effects and economy operations. Music follows
+the saved audio preference and volume, with muted Zen tracks loaded only when enabled.
 Seasonal menu particles have independent saved snow/sakura settings and do not
 run during games, replays or spectating.
 
@@ -75,7 +76,7 @@ and `compose.yaml`/`compose.dev.yaml` for networking changes.
 ./run lint Skadi Fenrir
 ./run test Skadi
 ./run task Skadi build development
-./run task Fenrir run skadi-scene.spec.ts skadi-meld-layout.spec.ts --project=chromium --workers=1 --retries=0
+./run task Fenrir run skadi-scene.spec.ts skadi-meld-layout.spec.ts --no-deps --workers=1 --retries=0
 bash Skadi/tests/multiplayer.sh
 bash Skadi/tests/character-challenges.sh
 bash Skadi/tests/messages.sh

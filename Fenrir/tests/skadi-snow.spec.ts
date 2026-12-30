@@ -79,7 +79,7 @@ for (const deviceScaleFactor of [1, 2]) {
       const errors: string[] = [];
       page.on('pageerror', (error) => errors.push(error.message));
       await browserContext.addCookies([
-        { name: 'lng', value: 'en', domain: '.pantheon.local', path: '/' },
+        { name: 'lng', value: 'en', domain: process.env.COOKIE_DOMAIN!, path: '/' },
       ]);
       await open(page);
       await page.clock.runFor(12_000);
@@ -106,14 +106,16 @@ for (const deviceScaleFactor of [1, 2]) {
 
       const canvas = (await page.locator('.applicationCanvas').boundingBox())!;
       const shop = await canvasUi(page)
-        .getByRole('button', { name: 'Shop', exact: true })
+        .getByRole('button', { name: /^Wishing crystals:/ })
         .boundingBox();
       const scale = canvas.width / 1280;
       const point = [
         (shop.x + shop.width / 2 - canvas.x) / scale,
         (shop.y + shop.height / 2 - canvas.y) / scale,
       ];
-      await canvasUi(page).getByRole('button', { name: 'Shop', exact: true }).click();
+      await canvasUi(page)
+        .getByRole('button', { name: /^Wishing crystals:/ })
+        .click();
       await page.clock.runFor(500);
       await expect(
         canvasUi(page).getByRole('tab', { name: 'Riichi sticks', exact: true })

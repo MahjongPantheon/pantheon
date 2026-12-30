@@ -457,7 +457,9 @@ msgstr "Zuschauersteuerung einklappen"
 
 #: app/i18n/achievements.ts:14:25
 msgid "Collect %1 dora"
-msgstr "%1 Dora sammeln"
+msgid_plural "Collect %1 dora"
+msgstr[0] "%1 Dora sammeln"
+msgstr[1] "%1 Dora sammeln"
 
 #: src/menu.rs
 msgid "Common lobby"
@@ -2509,7 +2511,9 @@ msgstr[1] "%1 Hände als %2 gewinnen"
 
 #: app/i18n/achievements.ts:16:57
 msgid "Win with %1 dora"
-msgstr "Mit %1 Dora gewinnen"
+msgid_plural "Win with %1 dora"
+msgstr[0] "Mit %1 Dora gewinnen"
+msgstr[1] "Mit %1 Dora gewinnen"
 
 #: app/gui/settings/backgroundCatalog.ts:127:14
 msgid "Wind on the orchard bank"
@@ -3796,3 +3800,153 @@ msgstr "Bot hinzufügen"
 
 msgid "Remove bot"
 msgstr "Bot entfernen"
+
+#: app/i18n.ts
+msgid "Tile artwork"
+msgstr "Steinmotive"
+
+#: app/i18n.ts
+msgid "Original"
+msgstr "Original"
+
+#: app/i18n.ts
+msgid "Photo layout"
+msgstr "Nach Fotovorlage"
+
+#: app/i18n.ts:136
+msgid "Tile model"
+msgstr "Steinmodell"
+
+#: app/i18n.ts:137
+msgid "Rounded"
+msgstr "Abgerundet"
+
+#: app/i18n.ts:138
+msgid "Sharp"
+msgstr "Kantig"
+
+#: app/i18n.ts:139
+msgid "Sloppy discard"
+msgstr "Unordentliche Ablage"
+
+#: app/i18n.ts:140
+msgid "On"
+msgstr "An"
+
+#: app/i18n.ts:141
+msgid "Off"
+msgstr "Aus"
+
+#: app/i18n.ts:142
+msgid "Tile preview"
+msgstr "Steinvorschau"
+
+#: app/i18n.ts
+msgid "Start match"
+msgstr "Spiel starten"
+
+#: app/i18n.ts
+msgid "When everyone is ready, the room owner can start the match."
+msgstr "Sobald alle bereit sind, kann der Rauminhaber das Spiel starten."
+
+#: app/i18n.ts
+msgid "Waiting for players… (%1/%2 ready)"
+msgstr "Warte auf Spieler… (%1/%2 bereit)"
+
+#: app/i18n.ts
+msgid "Waiting for next round…"
+msgstr "Warte auf die nächste Runde…"
+
+#: app/i18n/lobbyRules.ts
+msgid "Delayed kan-dora reveal"
+msgstr "Verzögerte Kan-Dora-Aufdeckung"
+
+#: app/i18n.ts
+msgid "Keep automatic winning between rounds"
+msgstr "Automatisches Gewinnen zwischen Runden beibehalten"
+
+#: app/i18n.ts
+msgid "Previous action by viewed player"
+msgstr "Vorherige Aktion des angezeigten Spielers"
+
+#: app/i18n.ts
+msgid "Next action by viewed player"
+msgstr "Nächste Aktion des angezeigten Spielers"
+
+#: app/i18n.ts
+msgid "Point change: %1"
+msgstr "Punkteänderung: %1"
+
+#: app/i18n.ts
+msgid "Loser: %1"
+msgstr "Verlierer: %1"
+
+#: app/i18n.ts
+msgid "Tenpai: %1"
+msgstr "Tenpai: %1"
+
+#: app/i18n.ts
+msgid "No tenpai players"
+msgstr "Kein Spieler in Tenpai"
+
+#: app/i18n.ts
+msgid "Highlight waits"
+msgstr "Wartesteine hervorheben"
+
+#: app/i18n.ts
+msgid "Highlight tsumogiri"
+msgstr "Tsumogiri hervorheben"
+
+#: app/i18n.ts
+msgid "Mail"
+msgstr "Post"
+
+#: app/i18n.ts
+msgid "Server announcements, maintenance notices and rewards."
+msgstr "Ankündigungen des Servers, Wartungshinweise und Belohnungen."
+
+#: app/i18n.ts
+msgid "Log out"
+msgstr "Abmelden"
+
+#: app/i18n.ts
+msgid "Numbers and letters"
+msgstr "Zahlen und Buchstaben"
+
+#: app/i18n.ts
+msgid "Full dora highlight"
+msgstr "Dora vollständig hervorheben"
+
+#: app/i18n.ts
+msgid "AI practice"
+msgstr "KI-Übungsspiel"
+
+#: app/i18n.ts
+msgid "Hanchan (East–South)"
+msgstr "Hanchan (Ost–Süd)"
+
+#: app/i18n.ts
+msgid "Tonpuusen (East only)"
+msgstr "Tonpuusen (nur Ost)"
+
+#: app/i18n.ts
+msgid "If nobody has %1 points when the scheduled winds end, play continues for at most one extra wind (%2). In that wind, reaching the target ends the game after the hand. Dealer repeats can extend the final round."
+msgstr "Hat am Ende der regulären Windrunden niemand %1 Punkte, folgt höchstens eine zusätzliche Windrunde (%2). Dort endet das Spiel nach der Hand, sobald jemand das Ziel erreicht. Geberwiederholungen können die letzte Hand verlängern."
+
+#: app/i18n.ts
+msgid "No extra wind is played. Dealer repeats can extend the final round."
+msgstr "Es gibt keine zusätzliche Windrunde. Geberwiederholungen können die letzte Hand verlängern."
+
+#: app/i18n.ts
+msgid "Help popups"
+msgstr "Hilfetexte"
+
+#: app/i18n.ts
+msgid "Server notifications and messages"
+msgstr "Serverbenachrichtigungen und Nachrichten"
+
+#: app/i18n/achievements.ts:31
+msgid "Win %1 game at %2 seat"
+msgid_plural "Win %1 games at %2 seat"
+msgstr[0] "%1 Spiel auf dem Platz %2 gewinnen"
+msgstr[1] "%1 Spiele auf dem Platz %2 gewinnen"

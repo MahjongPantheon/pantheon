@@ -29,7 +29,7 @@ const confirmation =
 const destinations = [
   ['player-nickname', 'profile'],
   ['messages-open', 'messages'],
-  ['shop-open', 'shop'],
+  ['gem-count', 'shop'],
   ['characters-open', 'characters'],
 ] as const;
 

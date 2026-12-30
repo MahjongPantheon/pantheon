@@ -67,7 +67,9 @@ test('SMOKE-005: Registered player can finish a local session and view matching 
       await expect(admin.getByTestId(/^forseti-owned-event-row-\d+$/)).toHaveCount(0);
       await admin.getByTestId('forseti-menu-sidebar-create-event').click();
       await admin.getByTestId('forseti-event-settings-basic-settings-event-title').fill(eventTitle);
-      await admin.getByTestId('forseti-event-settings-event-type-EVENT_TYPE_LOCAL').check();
+      await admin
+        .getByRole('radio', { name: 'Ongoing club rating (in person)', exact: true })
+        .check();
       await admin.getByTestId('forseti-event-settings-basic-settings-event-ruleset').click();
       await admin
         .getByRole('option', { name: 'European Mahjong Association rules', exact: true })
@@ -97,7 +99,9 @@ test('SMOKE-005: Registered player can finish a local session and view matching 
       await expect(
         admin.getByTestId('forseti-event-settings-basic-settings-event-title')
       ).toHaveValue(eventTitle);
-      await expect(admin.getByText('Type: Local rating', { exact: true })).toBeVisible();
+      await expect(
+        admin.getByText('Type: Ongoing club rating (in person)', { exact: true })
+      ).toBeVisible();
       await expect(
         admin.getByTestId('forseti-event-settings-basic-settings-event-timezone')
       ).toHaveValue('Europe/Moscow');

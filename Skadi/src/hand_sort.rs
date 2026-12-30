@@ -116,7 +116,11 @@ pub fn plan(
     });
   let clearance = from
     .iter()
-    .map(|(_, m)| 4.8 * m[1].abs() + 2.4 * m[5].abs() + 3.6 * m[9].abs())
+    .map(|(_, m)| {
+      crate::tile::LENGTH * m[1].abs()
+        + crate::tile::THICKNESS * m[5].abs()
+        + crate::tile::WIDTH * m[9].abs()
+    })
     .fold(0., f32::max)
     + 0.3;
   let mut paths = Vec::with_capacity(to.len());
@@ -126,8 +130,8 @@ pub fn plan(
       .iter()
       .zip(target)
       .any(|(a, b)| (a - b).abs() > 0.001);
-    let width =
-      3.6 * (source[8] * source[8] + source[9] * source[9] + source[10] * source[10]).sqrt();
+    let width = crate::tile::WIDTH
+      * (source[8] * source[8] + source[9] * source[9] + source[10] * source[10]).sqrt();
     let motion = if let Some(inserted) = inserted {
       Motion::Insert(if *key == inserted { clearance } else { 0. })
     } else {
@@ -246,7 +250,11 @@ mod tests {
           let delta = transform(inverse_affine(*matrix), [other[12], other[13], other[14]]);
           assert!(delta
             .iter()
-            .zip([4.8, 2.4, 3.6])
+            .zip([
+              crate::tile::LENGTH,
+              crate::tile::THICKNESS,
+              crate::tile::WIDTH
+            ])
             .any(|(v, extent)| v.abs() >= extent - 0.001));
         }
       }
@@ -285,7 +293,7 @@ mod tests {
         [0., side as f32 * std::f32::consts::FRAC_PI_2, 0.],
         [0.85; 3],
       );
-      let matrix = |i| mul(root, translation([0., 0., i as f32 * 3.6]));
+      let matrix = |i| mul(root, translation([0., 0., i as f32 * crate::tile::PITCH]));
       let from: Vec<_> = (0..4).map(|i| (3 - i, matrix(i))).collect();
       let to: Vec<_> = (0..4).map(|i| (i, matrix(i))).collect();
       let backward = transform(seat(side), [-1., 0., 0.]);

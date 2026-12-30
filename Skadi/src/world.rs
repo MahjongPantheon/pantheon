@@ -31,6 +31,19 @@ use web_sys::{
   CanvasRenderingContext2d as C, HtmlCanvasElement, WebGl2RenderingContext as Gl, WebGlBuffer,
   WebGlTexture, WebGlVertexArrayObject,
 };
+
+const DORA_CYCLE_MS: f64 = 3000.;
+const DORA_SWEEP_MS: f64 = 1000.;
+
+/// A slower complete sweep followed by rest, shared by drawing and inspection.
+fn dora_phase(elapsed: f64) -> f32 {
+  let phase = elapsed.max(0.) % DORA_CYCLE_MS;
+  if phase < DORA_SWEEP_MS {
+    (phase / DORA_SWEEP_MS) as f32
+  } else {
+    -1.
+  }
+}
 /// Every input that can change the displayed console, including a score-only
 /// update with no physical tile movement and terminal/recovery snapshots.
 fn center_inputs(s: &V) -> [&V; 11] {
@@ -47,6 +60,19 @@ fn center_inputs(s: &V) -> [&V; 11] {
     &s["currentGame"]["sessionResult"],
     &s["differences"],
   ]
+}
+fn declared_sticks(s: &V) -> [bool; 4] {
+  let accepted = &s["currentGame"]["roundConfirmationScreen"]["status"]["riichi"];
+  std::array::from_fn(|seat| {
+    if accepted.is_array() {
+      accepted
+        .list()
+        .iter()
+        .any(|id| *id == s["currentRound"]["tableState"]["players"][seat])
+    } else {
+      s["currentRound"]["riichi"][seat].yes()
+    }
+  })
 }
 struct Mesh {
   vao: WebGlVertexArrayObject,
@@ -120,9 +146,11 @@ pub struct World {
   _tile_buffer: WebGlBuffer,
   tile_count: i32,
   tile_base_count: i32,
+  pub tile_style: String,
   instances: WebGlBuffer,
   atlas: WebGlTexture,
   back: WebGlTexture,
+  back_key: String,
   fabric: WebGlTexture,
   floor: WebGlTexture,
   console: WebGlTexture,
@@ -216,9 +244,11 @@ impl World {
       _tile_buffer: tile_buffer,
       tile_count: (tile.vertices.len() / 13) as i32,
       tile_base_count: 0,
+      tile_style: String::new(),
       instances,
       atlas: texture(g)?,
       back: texture(g)?,
+      back_key: String::new(),
       fabric: texture(g)?,
       floor: texture(g)?,
       console: texture(g)?,
@@ -247,14 +277,18 @@ impl World {
     for (name, target) in [
       ("tableBorder", 0),
       ("center", 1),
-      ("tile", 2),
+      (crate::tile::model_name(&a.tile_model), 2),
       ("riichiStick", 3),
       ("cosmetic-wand", 4),
       ("cosmetic-fish", 5),
       ("cosmetic-feather", 6),
       ("cosmetic-drumstick", 7),
     ] {
-      if self.installed.contains(name) {
+      if if target == 2 {
+        self.tile_style == a.tile_model
+      } else {
+        self.installed.contains(name)
+      } {
         continue;
       }
       let Some(prepared) = a.model(name) else {
@@ -278,7 +312,10 @@ impl World {
           self.center.update(g, data);
         }
         2 => {
-          data.vertices.extend(MeshData::tile_face().vertices);
+          self.tile_style.clone_from(&a.tile_model);
+          data
+            .vertices
+            .extend(MeshData::tile_face(&self.tile_style).vertices);
           g.bind_buffer(Gl::ARRAY_BUFFER, Some(&self._tile_buffer));
           unsafe {
             g.buffer_data_with_array_buffer_view(
@@ -305,14 +342,97 @@ impl World {
   }
   pub fn models_ready(&self, s: &V) -> bool {
     s["currentMatchId"].is_null()
-      || (["tableBorder", "center", "tile", "riichiStick"]
-        .into_iter()
-        .all(|id| self.installed.contains(id))
+      || (self.tile_count > 0
+        && ["tableBorder", "center", "riichiStick"]
+          .into_iter()
+          .all(|id| self.installed.contains(id))
         && (s["zen"].yes()
           || s["players"].list().iter().all(|p| {
             let id = s["cosmetics"][p["id"].to_string()]["riichiStick"].s();
             matches!(id, "" | "classic") || self.installed.contains(&format!("cosmetic-{id}"))
           })))
+  }
+  pub fn draw_tile_preview(&self, g: &Gl, a: &mut Assets, s: &V, back: &WebGlTexture) {
+    if a.atlas_key != a.value_key {
+      if let Some(image) = a.prepared_values() {
+        Self::canvas(g, &self.atlas, image);
+        g.generate_mipmap(Gl::TEXTURE_2D);
+        g.tex_parameteri(
+          Gl::TEXTURE_2D,
+          Gl::TEXTURE_MIN_FILTER,
+          Gl::LINEAR_MIPMAP_LINEAR as i32,
+        );
+        a.atlas_key.clone_from(&a.value_key);
+      }
+    }
+    let mut instance =
+      rotation([0., -0.18 + crate::scene::discard_angle(s, 0.) as f32, 0.]).to_vec();
+    instance.extend([18., 0., 1., 0., 0., 0., 1., 1.]);
+    g.bind_vertex_array(Some(&self.tile_vao));
+    g.bind_buffer(Gl::ARRAY_BUFFER, Some(&self.instances));
+    unsafe {
+      g.buffer_sub_data_with_i32_and_array_buffer_view(
+        Gl::ARRAY_BUFFER,
+        0,
+        &js_sys::Float32Array::view(&instance),
+      );
+    }
+    g.use_program(Some(&self.tiles));
+    g.active_texture(Gl::TEXTURE0);
+    g.bind_texture(Gl::TEXTURE_2D, Some(&self.atlas));
+    g.uniform1i(self.tiles.location(g, "atlas").as_ref(), 0);
+    g.active_texture(Gl::TEXTURE1);
+    g.bind_texture(Gl::TEXTURE_2D, Some(back));
+    g.uniform1i(self.tiles.location(g, "tileBack").as_ref(), 1);
+    g.uniform1i(self.tiles.location(g, "backRotation").as_ref(), 0);
+    let view = norm([0.5225, 0.779, -0.099]);
+    let sx = 0.32 / crate::tile_preview::ASPECT_RATIO;
+    let sy = 0.32;
+    let projection = [
+      0.18 * sx,
+      -0.82 * sy,
+      -view[0] * 0.1,
+      0.,
+      0.,
+      0.55 * sy,
+      -view[1] * 0.1,
+      0.,
+      0.95 * sx,
+      0.,
+      -view[2] * 0.1,
+      0.,
+      0.,
+      0.,
+      0.,
+      1.,
+    ];
+    g.uniform_matrix4fv_with_f32_array(self.tiles.location(g, "vp").as_ref(), false, &projection);
+    g.uniform3fv_with_f32_array(self.tiles.location(g, "eye").as_ref(), &scale(view, 12.));
+    g.uniform3fv_with_f32_array(
+      self.tiles.location(g, "cameraLight").as_ref(),
+      &[10., 20., -10.],
+    );
+    g.uniform2f(
+      self.tiles.location(g, "tileSize").as_ref(),
+      crate::tile::WIDTH,
+      crate::tile::LENGTH,
+    );
+    let [width, length] = crate::tile::face_size(&self.tile_style);
+    g.uniform2f(self.tiles.location(g, "faceSize").as_ref(), width, length);
+    g.uniform1f(self.tiles.location(g, "time").as_ref(), 400.);
+    g.enable(Gl::CULL_FACE);
+    g.front_face(Gl::CW);
+    g.disable(Gl::BLEND);
+    g.draw_arrays_instanced(Gl::TRIANGLES, 0, self.tile_base_count, 1);
+    g.draw_arrays_instanced(
+      Gl::TRIANGLES,
+      self.tile_base_count,
+      self.tile_count - self.tile_base_count - 6,
+      1,
+    );
+    g.enable(Gl::BLEND);
+    g.depth_mask(false);
+    g.draw_arrays_instanced(Gl::TRIANGLES, self.tile_count - 6, 6, 1);
   }
   fn mask(g: &Gl, size: i32, pixels: &[u8]) -> Result<WebGlTexture, JsValue> {
     let tex = texture(g)?;
@@ -468,21 +588,25 @@ impl World {
     drag: Option<(i32, f32, f32)>,
     revealing: bool,
   ) {
-    if a.atlas_key != s["back"].s()
-      && a
-        .image(&format!("cosmetics/back-{}.avif", s["back"].s()))
-        .is_some()
-    {
-      let c = a.atlas(s["back"].s());
-      Self::canvas(g, &self.atlas, &c);
-      g.tex_parameteri(
-        Gl::TEXTURE_2D,
-        Gl::TEXTURE_MIN_FILTER,
-        Gl::LINEAR_MIPMAP_LINEAR as i32,
-      );
-      g.generate_mipmap(Gl::TEXTURE_2D);
+    if a.atlas_key != a.value_key {
+      if let Some(image) = a.prepared_values() {
+        Self::canvas(g, &self.atlas, image);
+        g.generate_mipmap(Gl::TEXTURE_2D);
+        g.tex_parameteri(
+          Gl::TEXTURE_2D,
+          Gl::TEXTURE_MIN_FILTER,
+          Gl::LINEAR_MIPMAP_LINEAR as i32,
+        );
+        for axis in [Gl::TEXTURE_WRAP_S, Gl::TEXTURE_WRAP_T] {
+          g.tex_parameteri(Gl::TEXTURE_2D, axis, Gl::CLAMP_TO_EDGE as i32);
+        }
+        a.atlas_key.clone_from(&a.value_key);
+      }
+    }
+    if self.back_key != s["back"].s() {
       if let Some(image) = a.image(&format!("cosmetics/back-{}.avif", s["back"].s())) {
         Self::image(g, &self.back, image);
+        self.back_key = s["back"].s().into();
       }
     }
     if self.style != s["surface"].s() {
@@ -517,15 +641,12 @@ impl World {
       let same_match = previous["currentMatchId"] == state["currentMatchId"];
       let restore =
         previous.is_null() || !same_match || previous["replayEpoch"] != state["replay"]["epoch"];
+      // Round results cancel a declaration whose discard was won by Ron. Keep
+      // accepted sticks on the frozen table, but discard stale live flags.
+      if !terminal || restore || result["status"]["riichi"].is_array() {
+        self.placed_sticks = declared_sticks(state);
+      }
       if !terminal || restore {
-        self.placed_sticks = std::array::from_fn(|seat| {
-          state["currentRound"]["riichi"][seat].yes()
-            || (terminal
-              && result["status"]["riichi"]
-                .list()
-                .iter()
-                .any(|id| *id == t["players"][seat]))
-        });
         let new_round = restore
           || previous["currentRound"]["tableState"]["players"] != t["players"]
           || previous["currentRound"]["tableState"]["currentRound"] != t["currentRound"]
@@ -799,7 +920,7 @@ impl World {
     g.use_program(Some(&self.tiles));
     g.uniform1i(
       self.tiles.location(g, "backRotation").as_ref(),
-      i32::from(a.atlas_key == "cedar"),
+      i32::from(self.back_key == "cedar"),
     );
     g.bind_vertex_array(Some(&self.tile_vao));
     g.bind_buffer(Gl::ARRAY_BUFFER, Some(&self.instances));
@@ -817,6 +938,16 @@ impl World {
     g.bind_texture(Gl::TEXTURE_2D, Some(&self.atlas));
     g.uniform_matrix4fv_with_f32_array(self.tiles.location(g, "vp").as_ref(), false, &vp());
     g.uniform3fv_with_f32_array(self.tiles.location(g, "eye").as_ref(), &eye());
+    g.uniform2f(
+      self.tiles.location(g, "tileSize").as_ref(),
+      crate::tile::WIDTH,
+      crate::tile::LENGTH,
+    );
+    g.uniform2f(
+      self.tiles.location(g, "faceSize").as_ref(),
+      crate::tile::face_size(&self.tile_style)[0],
+      crate::tile::face_size(&self.tile_style)[1],
+    );
     g.uniform3fv_with_f32_array(
       self.tiles.location(g, "cameraLight").as_ref(),
       &transform(camera(), [0., 12., 0.]),
@@ -825,10 +956,10 @@ impl World {
       self.shimmer_started = Some(now);
     }
     g.uniform1f(
-      self.tiles.location(g, "time").as_ref(),
+      self.tiles.location(g, "doraPhase").as_ref(),
       self
         .shimmer_started
-        .map_or(400., |start| ((now - start).max(0.) % 3000.) as f32),
+        .map_or(-1., |start| dora_phase(now - start)),
     );
     // Submit all bodies before all backs, preserving the reference's shared
     // part batches where adjacent bevels meet at equal depth.
@@ -941,7 +1072,7 @@ impl World {
       let flying=self.scene.tracks.iter().any(|t|t.piece.key==p.key&&t.duration>1.&&matches!(t.movement,crate::scene::Move::Discard)&&now>=t.at&&now<t.at+t.duration);
       serde_json::json!({
         "id":p.id,"tileId":p.id,"key":p.key,"side":p.side,"seat":(model::local(&state["currentRound"])+p.side)%4,"zone":zone,"matrix":p.matrix,"alpha":p.alpha,"bounds":bounds(p.matrix),"flying":flying,
-        "visible":p.alpha>0.,"shadow":shadow,"dora":p.flags&4!=0,"shimmer":if p.flags&4!=0 {serde_json::json!({"count":1,"active":self.shimmer_started.is_some_and(|start|(now-start).max(0.)%3000.<400.),"pickable":false})}else{V::Null},
+        "visible":p.alpha>0.,"shadow":shadow,"dora":p.flags&4!=0,"shimmer":if p.flags&4!=0 {serde_json::json!({"count":1,"active":self.shimmer_started.is_some_and(|start|dora_phase(now-start)>=0.),"pickable":false})}else{V::Null},
         "locked":p.flags&16!=0,"matched":p.flags&2!=0,"dangerous":p.flags&8!=0,"tsumogiri":p.flags&32!=0,"offered":p.flags&128!=0,
         "hoverOffset":hover_offset,"position":[snap(relative[12]),snap(relative[13]),snap(relative[14])],"renderPosition":[root.matrix[12],root.matrix[13],root.matrix[14]],"worldMatrix":canonical,"worldPosition":[canonical[12],canonical[13],canonical[14]],"rotation":rotation,
         "materials":[if p.flags&32!=0 {"tile_tsumogiri"}else{"tile"},format!("tile_back_{}",state["back"].s()),format!("tile_value_{}",p.id/4)],
@@ -1516,15 +1647,8 @@ fn win_pose(
 }
 
 fn ron_anchor(matrix: Mat4) -> Vec3 {
-  let bottom = [-2.4, 2.4]
-    .into_iter()
-    .flat_map(|x| {
-      [-1.2, 1.2].into_iter().flat_map(move |y| {
-        [-1.8, 1.8]
-          .into_iter()
-          .map(move |z| transform(matrix, [x, y, z])[1])
-      })
-    })
+  let bottom = crate::tile::corners()
+    .map(|point| transform(matrix, point)[1])
     .fold(f32::INFINITY, f32::min);
   [matrix[12], bottom + 0.025, matrix[14]]
 }
@@ -1533,12 +1657,38 @@ fn effect_width(matrix: Mat4) -> f64 {
   // Decomposition in the reference operates on Number components of a Float32 matrix.
   let length =
     ((matrix[8] as f64).powi(2) + (matrix[9] as f64).powi(2) + (matrix[10] as f64).powi(2)).sqrt();
-  3.6 * length
+  crate::tile::WIDTH as f64 * length
 }
 
 #[cfg(test)]
 mod console_tests {
   use super::*;
+  #[test]
+  fn dora_sweeps_for_one_second_then_rests_until_the_next_cycle() {
+    assert_eq!(dora_phase(-10.), 0.);
+    assert_eq!(dora_phase(0.), 0.);
+    assert_eq!(dora_phase(500.), 0.5);
+    assert!(dora_phase(999.) > 0.99);
+    assert_eq!(dora_phase(1000.), -1.);
+    assert_eq!(dora_phase(2999.), -1.);
+    assert_eq!(dora_phase(3000.), 0.);
+    assert_eq!(dora_phase(6500.), 0.5);
+  }
+  #[test]
+  fn terminal_sticks_follow_accepted_declarations_instead_of_stale_live_flags() {
+    let mut state = serde_json::json!({"currentRound": {
+      "tableState":{"players":[101,-1,-2,-3]},"riichi":[true,true,false,false]
+    }});
+    assert_eq!(declared_sticks(&state), [true, true, false, false]);
+    state["currentGame"] = serde_json::json!({"roundConfirmationScreen":{
+      "status":{"type":"ron","riichi":[101]}
+    }});
+    assert_eq!(declared_sticks(&state), [true, false, false, false]);
+    state["currentRound"]["riichi"] = serde_json::json!([false, false, false, false]);
+    assert_eq!(declared_sticks(&state), [true, false, false, false]);
+    state["currentGame"]["roundConfirmationScreen"]["status"]["riichi"] = serde_json::json!([]);
+    assert_eq!(declared_sticks(&state), [false; 4]);
+  }
   #[test]
   fn console_inputs_ignore_clock_ticks_but_include_nonphysical_updates() {
     let state = serde_json::json!({"currentMatchId":"one", "currentRound": {

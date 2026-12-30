@@ -3342,12 +3342,24 @@ msgid ""
 "and disappear seven days after claiming."
 msgstr "대회가 끝나면 보상이 발송됩니다. 보상은 한 번만 받을 수 있으며, 받은 뒤 7일이 지나면 보상 메시지가 삭제됩니다."
 
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "Delayed kan-dora reveal"
+msgstr "깡도라 지연 공개"
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately."
+msgstr "대명깡과 가깡은 버림패를 내거나 다음 영상패를 뽑기 직전에 깡도라를 공개합니다. 안깡은 즉시 공개합니다."
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the next discard or kan declaration. Closed kans reveal immediately."
+msgstr "대명깡과 가깡은 다음 버림패 또는 다음 깡 선언과 동시에 깡도라를 공개합니다. 안깡은 즉시 공개합니다."
+
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:119:22
 msgid "Allow late registration"
-msgstr ""
+msgstr "추가 등록 허용"
 
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:120:28
 msgid ""
 "If checked, event administrators will be able to register new players after "
 "the first game has been added."
-msgstr ""
+msgstr "활성화 시 첫 대국이 추가된 후에도 이벤트 관리자가 새 작사를 등록할 수 있음"

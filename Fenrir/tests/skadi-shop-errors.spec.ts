@@ -20,6 +20,7 @@ import { authUi, createReturningSkadiAccounts as createTestAccounts } from './ut
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { interfaceScreen } from './utils/skadi-interface';
 import { OnlineShopCollection } from '../../Common/tsclients/proto/frey.pb';
+import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
 
 test('item update errors hide after five seconds and repeated failures restart the timeout', async ({
   page,
@@ -28,7 +29,10 @@ test('item update errors hide after five seconds and repeated failures restart t
 }) => {
   test.setTimeout(60_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await context.addCookies([{ name: 'lng', value: 'en', domain: '.pantheon.local', path: '/' }]);
+  await page.clock.install();
+  await context.addCookies([
+    { name: 'lng', value: 'en', domain: process.env.COOKIE_DOMAIN!, path: '/' },
+  ]);
   const [person] = await createTestAccounts(request, 1);
   const shop = OnlineShopCollection.initialize({
     items: [
@@ -55,12 +59,11 @@ test('item update errors hide after five seconds and repeated failures restart t
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
   await interfaceScreen(page, 'home');
   const ui = canvasUi(page);
-  await ui.getByRole('button', { name: 'Shop', exact: true }).click();
+  await ui.getByRole('button', { name: /^Wishing crystals:/ }).click();
   await interfaceScreen(page, 'shop');
   const item = ui.getByRole('button', { name: 'Use Jade fish', exact: true });
   await expect(item).toBeEnabled();
-  await page.clock.install();
-  await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 1000));
+  await pauseSkadiTime(page);
   const notice = ui.getByRole('alert', {
     name: 'Unable to update this item. Please try again.',
     exact: true,
@@ -81,21 +84,19 @@ test('item update errors hide after five seconds and repeated failures restart t
     await expect(item).toBeEnabled();
   };
   await fail();
-  await page.clock.runFor(4900);
+  await advanceSkadiTime(page, 4900);
   await expect(notice).toBeVisible();
-  await page.clock.runFor(200);
-  await frame();
+  await advanceSkadiTime(page, 200);
   await expect(notice).toBeHidden();
 
   await fail();
-  await page.clock.runFor(3000);
+  await advanceSkadiTime(page, 3000);
   await fail();
-  await page.clock.runFor(2000);
+  await advanceSkadiTime(page, 2000);
   await expect(notice).toBeVisible();
-  await page.clock.runFor(2900);
+  await advanceSkadiTime(page, 2900);
   await expect(notice).toBeVisible();
-  await page.clock.runFor(200);
-  await frame();
+  await advanceSkadiTime(page, 200);
   await expect(notice).toBeHidden();
   expect(failures).toBe(27);
 });

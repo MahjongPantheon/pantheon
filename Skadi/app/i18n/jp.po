@@ -451,7 +451,8 @@ msgstr "観戦操作を折りたたむ"
 
 #: app/i18n/achievements.ts:14:25
 msgid "Collect %1 dora"
-msgstr "ドラを%1枚集める"
+msgid_plural "Collect %1 dora"
+msgstr[0] "ドラを%1枚集める"
 
 #: src/menu.rs
 msgid "Common lobby"
@@ -1773,7 +1774,7 @@ msgstr "三槓子"
 
 #: app/gui/overlay/components/roundYaku.ts:100:12
 msgid "Sanshoku"
-msgstr "三色同顺"
+msgstr "三色同順"
 
 #: app/gui/overlay/components/roundYaku.ts:85:12
 msgid "Sanshoku doukou"
@@ -2465,7 +2466,8 @@ msgstr[0] "自風が%2のときに%1回和了する"
 
 #: app/i18n/achievements.ts:16:57
 msgid "Win with %1 dora"
-msgstr "ドラ%1枚で和了する"
+msgid_plural "Win with %1 dora"
+msgstr[0] "ドラ%1枚で和了する"
 
 #: app/gui/settings/backgroundCatalog.ts:127:14
 msgid "Wind on the orchard bank"
@@ -3699,3 +3701,152 @@ msgstr "ボットを追加"
 
 msgid "Remove bot"
 msgstr "ボットを削除"
+
+#: app/i18n.ts
+msgid "Tile artwork"
+msgstr "牌の絵柄"
+
+#: app/i18n.ts
+msgid "Original"
+msgstr "オリジナル"
+
+#: app/i18n.ts
+msgid "Photo layout"
+msgstr "写真の配置"
+
+#: app/i18n.ts:136
+msgid "Tile model"
+msgstr "牌の形状"
+
+#: app/i18n.ts:137
+msgid "Rounded"
+msgstr "丸い"
+
+#: app/i18n.ts:138
+msgid "Sharp"
+msgstr "角ばった"
+
+#: app/i18n.ts:139
+msgid "Sloppy discard"
+msgstr "捨て牌のばらつき"
+
+#: app/i18n.ts:140
+msgid "On"
+msgstr "オン"
+
+#: app/i18n.ts:141
+msgid "Off"
+msgstr "オフ"
+
+#: app/i18n.ts:142
+msgid "Tile preview"
+msgstr "牌のプレビュー"
+
+#: app/i18n.ts
+msgid "Start match"
+msgstr "対局開始"
+
+#: app/i18n.ts
+msgid "When everyone is ready, the room owner can start the match."
+msgstr "全員の準備ができたら、ルームの作成者が対局を開始できます。"
+
+#: app/i18n.ts
+msgid "Waiting for players… (%1/%2 ready)"
+msgstr "プレイヤーを待っています… (%1/%2 準備完了)"
+
+#: app/i18n.ts
+msgid "Waiting for next round…"
+msgstr "次の局を待っています…"
+
+#: app/i18n/lobbyRules.ts
+msgid "Delayed kan-dora reveal"
+msgstr "槓ドラの後めくり"
+
+#: app/i18n.ts
+msgid "Keep automatic winning between rounds"
+msgstr "局が変わっても自動和了を維持する"
+
+#: app/i18n.ts
+msgid "Previous action by viewed player"
+msgstr "表示中のプレイヤーの前の行動"
+
+#: app/i18n.ts
+msgid "Next action by viewed player"
+msgstr "表示中のプレイヤーの次の行動"
+
+#: app/i18n.ts
+msgid "Point change: %1"
+msgstr "点数変動: %1"
+
+#: app/i18n.ts
+msgid "Loser: %1"
+msgstr "敗者: %1"
+
+#: app/i18n.ts
+msgid "Tenpai: %1"
+msgstr "聴牌: %1"
+
+#: app/i18n.ts
+msgid "No tenpai players"
+msgstr "聴牌者なし"
+
+#: app/i18n.ts
+msgid "Highlight waits"
+msgstr "待ち牌を強調"
+
+#: app/i18n.ts
+msgid "Highlight tsumogiri"
+msgstr "ツモ切りを強調"
+
+#: app/i18n.ts
+msgid "Mail"
+msgstr "メール"
+
+#: app/i18n.ts
+msgid "Server announcements, maintenance notices and rewards."
+msgstr "サーバーのお知らせ、メンテナンス情報、報酬が届きます。"
+
+#: app/i18n.ts
+msgid "Log out"
+msgstr "ログアウト"
+
+#: app/i18n.ts
+msgid "Numbers and letters"
+msgstr "数字と文字"
+
+#: app/i18n.ts
+msgid "Full dora highlight"
+msgstr "ドラ全体を強調"
+
+#: app/i18n.ts
+msgid "AI practice"
+msgstr "AI練習対局"
+
+#: app/i18n.ts
+msgid "Hanchan (East–South)"
+msgstr "半荘（東・南）"
+
+#: app/i18n.ts
+msgid "Tonpuusen (East only)"
+msgstr "東風戦（東のみ）"
+
+#: app/i18n.ts
+msgid "If nobody has %1 points when the scheduled winds end, play continues for at most one extra wind (%2). In that wind, reaching the target ends the game after the hand. Dealer repeats can extend the final round."
+msgstr "予定の場が終わる時点で誰も%1点に達していなければ、最大1場（%2）延長します。延長中は目標点に達した局の終了時に対局が終わります。連荘で最終局が続く場合があります。"
+
+#: app/i18n.ts
+msgid "No extra wind is played. Dealer repeats can extend the final round."
+msgstr "場の延長はありません。連荘で最終局が続く場合があります。"
+
+#: app/i18n.ts
+msgid "Help popups"
+msgstr "ヘルプのポップアップ"
+
+#: app/i18n.ts
+msgid "Server notifications and messages"
+msgstr "サーバーからの通知とメッセージ"
+
+#: app/i18n/achievements.ts:31
+msgid "Win %1 game at %2 seat"
+msgid_plural "Win %1 games at %2 seat"
+msgstr[0] "%2家の席で%1ゲーム勝つ"

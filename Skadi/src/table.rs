@@ -93,6 +93,9 @@ impl Ui {
     let y = self.unit(y);
     self.c.save();
     let seat = (local + side) % 4;
+    let replay = s["replay"].is_object();
+    let command = format!("seat:{seat}");
+    let highlighted = replay && (side == 0 || self.v.focus == command || self.v.pressed == command);
     let p = &s["players"][seat];
     let title = p["title"].s();
     let text_width = self.text_width(title, 14.);
@@ -167,7 +170,11 @@ impl Ui {
       self.c.restore();
       self.c.set_line_width(2.);
       let frame = outline.map(|[u, v]| [x + 1. + 110. * u, y + 1. + 110. * v]);
-      self.poly(&frame, "rgba(0,0,0,0)", TEXT);
+      self.poly(
+        &frame,
+        "rgba(0,0,0,0)",
+        if highlighted { GOLD } else { TEXT },
+      );
       self.c.set_line_width(1.);
       self.region(
         &format!("hud-avatar-frame-{side}"),
@@ -193,7 +200,7 @@ impl Ui {
         py + 0.5 + (ph - 1.) * v,
       ]
     });
-    self.poly(&plate, PANEL, TEXT);
+    self.poly(&plate, PANEL, if highlighted { GOLD } else { TEXT });
     self.region(
       &format!("hud-player-nameplate-{side}"),
       "",
@@ -267,23 +274,32 @@ impl Ui {
         }
       }
     }
-    if s["replay"].is_object() {
-      let before = self.controls.borrow().len();
-      self.input_blocked = side == 0 || s["replay"]["roundsOpen"].yes();
-      self.icon(
-        &format!("seat:{seat}"),
-        &self.format("View as %1", &[title]),
-        "replay/eye.svg",
-        x + left + width + 4.,
-        py + (ph - 24.) / 2.,
-        24.,
-      );
-      self.tag(&format!("replay-view-{side}-icon"));
-      self.tag_button(&format!("replay-view-{side}"));
+    if replay {
+      self.c.save();
       if side == 0 {
-        for record in self.controls.borrow_mut().iter_mut().skip(before) {
-          record["alpha"] = 0.into();
-        }
+        self.c.set_global_alpha(0.);
+      }
+      let eye = [x + left + width + 4., py + (ph - 24.) / 2., 24., 24.];
+      self.panel(eye, PANEL, if highlighted { GOLD } else { LINE });
+      self.named_image(
+        "replay/eye.svg",
+        &format!("replay-view-{side}-icon"),
+        [eye[0] + 7., eye[1] + 7., 10., 10.],
+      );
+      self.c.restore();
+      let rect = [
+        x + shadow_left,
+        y + if s["zen"].yes() { 56. } else { 0. },
+        shadow_width.max(left + width + 28. - shadow_left),
+        if s["zen"].yes() { 88. } else { 112. },
+      ];
+      let label = self.format("View as %1", &[title]);
+      self.input_blocked = s["replay"]["roundsOpen"].yes();
+      self.control(&command, "button", &label, rect, !self.input_blocked);
+      self.hit(&command, &label, rect);
+      self.tag(&format!("replay-view-{side}"));
+      if let Some(record) = self.controls.borrow_mut().last_mut() {
+        record["pressed"] = (side == 0).into();
       }
       self.input_blocked = false;
     }
@@ -333,6 +349,36 @@ impl Ui {
     } else {
       self.active_table(s);
     }
+    let greeting = &g["greeting"];
+    if self.v.ready && !self.v.greeting_visible && greeting.is_object() {
+      let players = s["currentRound"]["tableState"]["players"].list();
+      let count = players
+        .iter()
+        .filter(|id| greeting["readyPlayers"].list().contains(id))
+        .count();
+      let message = self.format(
+        "Waiting for players… (%1/%2 ready)",
+        &[&count.to_string(), &players.len().to_string()],
+      );
+      self.role_text(
+        "table-waiting",
+        &message,
+        "status",
+        [280., 320., 720., 80.],
+        28.,
+        TEXT,
+      );
+    } else if s["replay"]["waitingForNextRound"].yes() {
+      let message = self.tr("Waiting for next round…");
+      self.role_text(
+        "table-waiting",
+        &message,
+        "status",
+        [280., 320., 720., 80.],
+        28.,
+        TEXT,
+      );
+    }
     if self.v.reconnecting {
       self.shade();
       self.label("Reconnecting…", [300., 306., 680., 100.], 38., TEXT);
@@ -357,38 +403,53 @@ impl Ui {
             x,
             y,
             40.,
-            if matched { Some("#a5ceff") } else { None },
+            if matched { Some("#268cff") } else { None },
           );
           if matched {
             self.c.save();
             self.c.set_line_width(3.);
             self.c.set_stroke_style_str("#a5ceff");
             self.c.begin_path();
-            let [bx, by, bw, bh] = self.measure_rect([x, y, 40., 56.8]);
+            let [bx, by, bw, bh] = self.measure_rect([x, y, 40., 40. * crate::tile::ASPECT]);
             let _ = self
               .c
               .round_rect_with_f64(bx + 1.5, by + 1.5, bw - 3., bh - 3., 4.);
             self.c.stroke();
             self.c.restore();
           }
-          let width = self.unit(36.).min(self.unit(52.8) * 2. / 3.);
-          let height = width * 1.5;
-          self.region(&format!("hud-dora-{i}"), "", "img", [x, y, 40., 56.8]);
+          let content = crate::tile::fit(
+            id as i32 / 4,
+            crate::tile::model_face_rect(
+              &self.a.tile_model,
+              self.measure_rect([x, y, 40., 40. * crate::tile::ASPECT]),
+            ),
+          );
+          self.region(
+            &format!("hud-dora-{i}"),
+            "",
+            "img",
+            [x, y, 40., 40. * crate::tile::ASPECT],
+          );
           if let Some(record) = self.controls.borrow_mut().last_mut() {
-            record["metadata"] = serde_json::json!({"border":if matched{3}else{0},"background":if matched{"#a5ceff"}else{"#eee9e0"},"content":[x+self.unit(2.)+(self.unit(36.)-width)/2.,y+self.unit(2.)+(self.unit(52.8)-height)/2.,width,height]});
+            record["metadata"] = serde_json::json!({"border":if matched{3}else{0},"background":if matched{"#94bfee"}else{"#eee9e0"},"content":content});
           }
         } else {
           self.c.save();
           self.c.begin_path();
-          let [bx, by, bw, bh] = self.measure_rect([x, y, 40., 56.8]);
+          let [bx, by, bw, bh] = self.measure_rect([x, y, 40., 40. * crate::tile::ASPECT]);
           let _ = self.c.round_rect_with_f64(bx, by, bw, bh, 4.);
           self.c.clip();
           self.image(
             &format!("cosmetics/back-{}.avif", s["back"].s()),
-            [x, y, 40., 56.8],
+            [x, y, 40., 40. * crate::tile::ASPECT],
           );
           self.c.restore();
-          self.region(&format!("hud-dora-{i}"), "", "img", [x, y, 40., 56.8]);
+          self.region(
+            &format!("hud-dora-{i}"),
+            "",
+            "img",
+            [x, y, 40., 40. * crate::tile::ASPECT],
+          );
           if let Some(record) = self.controls.borrow_mut().last_mut() {
             record["metadata"] = serde_json::json!({"border":0,"background":"#c39559"});
           }
@@ -401,16 +462,18 @@ impl Ui {
     let replay = &s["replay"];
     self.players(s);
     self.dora_indicators(s);
-    let hand = model::hand(r, s["automation"]["sortHand"] != false);
-    for (i, &id) in hand.iter().enumerate() {
-      let drawn = model::separate_draw(r, id);
-      let mut rect = crate::math::bounds(crate::scene::hand_matrix(i, drawn, !replay.is_null()));
-      if id == self.v.hover {
-        rect[1] -= 18.;
+    if replay.is_null() || replay["watching"].yes() {
+      let hand = model::hand(r, s["automation"]["sortHand"] != false);
+      for (i, &id) in hand.iter().enumerate() {
+        let drawn = model::separate_draw(r, id);
+        let mut rect = crate::math::bounds(crate::scene::hand_matrix(i, drawn, !replay.is_null()));
+        if id == self.v.hover {
+          rect[1] -= 18.;
+        }
+        self.hit(&format!("tile:{id}"), &format!("Tile {id}"), rect);
       }
-      self.hit(&format!("tile:{id}"), &format!("Tile {id}"), rect);
+      self.hover_waits(s);
     }
-    self.hover_waits(s);
     if replay.is_null() {
       if !s["challenge"].is_null() {
         self.icon(
@@ -591,11 +654,9 @@ impl Ui {
     let offers = model::offers(r);
     let mut keys: Vec<&str> = vec![];
     for key in ["pon", "chi", "riichi", "ron", "tsumo", "kan", "abort"] {
-      if pass_melds && matches!(key, "pon" | "chi" | "kan") {
-        continue;
-      }
       if offers.iter().any(|(cmd, _)| {
-        *cmd == key || key == "kan" && matches!(*cmd, "ankan" | "shominkan" | "daiminkan")
+        !(pass_melds && model::passable_meld(cmd))
+          && (*cmd == key || key == "kan" && matches!(*cmd, "ankan" | "shominkan" | "daiminkan"))
       }) {
         keys.push(key);
       }
@@ -645,8 +706,9 @@ impl Ui {
       .iter()
       .enumerate()
       .filter(|(_, (key, _))| {
-        *key == self.v.choosing
-          || self.v.choosing == "kan" && matches!(*key, "ankan" | "shominkan" | "daiminkan")
+        !(pass_melds && model::passable_meld(key))
+          && (*key == self.v.choosing
+            || self.v.choosing == "kan" && matches!(*key, "ankan" | "shominkan" | "daiminkan"))
       })
       .collect();
     if choices.len() < 2 {
@@ -760,7 +822,9 @@ impl Ui {
   }
   pub fn stickers(&mut self) {
     let slide = self.v.sticker_slide();
-    let left = 1280. - 296. * slide;
+    let layout = crate::sticker_picker::layout(self.available.len());
+    let cell = crate::sticker_picker::CELL as f64;
+    let left = 1280. - layout.width * slide;
     let toggle = [left - 48., 354., 48., 60.];
     self.btn("stickers", "", toggle, false);
     self.accessible_label(&self.tr("Stickers"));
@@ -778,17 +842,12 @@ impl Ui {
       "sticker-toggle-icon",
       [left - 36., 372., 24., 24.],
     );
-    let r = [left, 240., 296., 288.];
-    self.v.sticker_limit = self
-      .available
-      .len()
-      .div_ceil(3)
-      .saturating_mul(96)
-      .saturating_sub(288);
+    let r = [left, layout.top, layout.width, layout.height];
+    self.v.sticker_limit = layout.scroll_limit;
     self.v.sticker_scroll = self.v.sticker_scroll.min(self.v.sticker_limit);
     self.region("sticker-picker-list", "", "group", r);
     if let Some(record) = self.controls.borrow_mut().last_mut() {
-      record["metadata"] = serde_json::json!({"itemSize":96.,"scroll":self.v.sticker_scroll as f64/self.v.sticker_limit.max(1) as f64});
+      record["metadata"] = serde_json::json!({"itemSize":cell,"columns":layout.columns,"scroll":self.v.sticker_scroll as f64/self.v.sticker_limit.max(1) as f64});
       if slide <= 0. {
         record["alpha"] = 0.into();
       }
@@ -806,20 +865,14 @@ impl Ui {
     self.c.rect(r[0], r[1], r[2], r[3]);
     self.c.clip();
     let items = std::mem::take(&mut self.available);
-    self.v.sticker_limit = items
-      .len()
-      .div_ceil(3)
-      .saturating_mul(96)
-      .saturating_sub(288);
-    self.v.sticker_scroll = self.v.sticker_scroll.min(self.v.sticker_limit);
     for (i, item) in items.iter().enumerate() {
-      let x = left + (i % 3) as f64 * 96.;
-      let y = 240. + (i / 3) as f64 * 96. - self.v.sticker_scroll as f64;
+      let x = left + (i % layout.columns) as f64 * cell;
+      let y = layout.top + (i / layout.columns) as f64 * cell - self.v.sticker_scroll as f64;
       let cooling = self.v.now < self.v.sticker_ready_at;
       if cooling {
         self.c.set_global_alpha(0.35);
       }
-      self.sticker(item, x, y, 96.);
+      self.sticker(item, x, y, cell);
       self.c.set_global_alpha(1.);
       self.input_blocked = !self.v.stickers_open || cooling;
       let command = format!("sticker:{}", item["id"].s());
@@ -828,7 +881,7 @@ impl Ui {
         self.tr("Send sticker"),
         self.tr(item["label"].s())
       );
-      let rect = [x, y, 96., 96.];
+      let rect = [x, y, cell, cell];
       self.control(
         &command,
         "button",
@@ -847,7 +900,12 @@ impl Ui {
     self.vertical_scrollbar(
       "stickers-scrollbar",
       &self.tr("Stickers"),
-      [left + 288., 248., 8., 272.],
+      [
+        left + layout.width - 8.,
+        layout.top + 8.,
+        8.,
+        layout.height - 16.,
+      ],
       r,
       crate::kit::scroll::Target::Stickers,
     );
@@ -949,6 +1007,22 @@ impl Ui {
           "controls/wall.svg".into(),
           r["wallOpen"].yes(),
         ));
+        rows.push((
+          if r["waitHighlightsAllowed"].yes() {
+            "waitHighlights".into()
+          } else {
+            String::new()
+          },
+          self.tr("Highlight waits"),
+          "controls/win.svg".into(),
+          r["showWaits"].yes(),
+        ));
+        rows.push((
+          "tsumogiriHighlights".into(),
+          self.tr("Highlight tsumogiri"),
+          "replay/next.svg".into(),
+          r["showTsumogiri"].yes(),
+        ));
       }
       let label = self.tr(match (watch, self.v.expanded) {
         (true, false) => "Expand watch controls",
@@ -964,46 +1038,94 @@ impl Ui {
       });
     }
     if !watch {
-      let y = if table {
-        582.
-      } else if phase == "roundResults" {
-        694.
-      } else if phase == "sessionResults" {
-        704.
-      } else {
-        650.
-      };
-      for (i, (id, title, source)) in [
-        ("prevRound", "Previous round", "previous-round"),
-        ("prev", "Previous turn", "previous"),
-        (
-          "play",
-          if r["playing"].yes() { "Pause" } else { "Play" },
-          if r["playing"].yes() { "pause" } else { "play" },
-        ),
-        ("next", "Next turn", "next"),
-        ("nextRound", "Next round", "next-round"),
-      ]
-      .iter()
-      .enumerate()
-      {
-        let enabled = !r["roundsOpen"].yes()
-          && match *id {
-            "prevRound" => r["round"].n() > 0,
-            "prev" => !table || r["cursor"].n() > i32::from(r["firstDraw"].yes()),
-            _ => phase != "sessionResults",
-          };
-        self.input_blocked = !enabled;
-        self.icon(
-          id,
-          title,
-          &format!("replay/{source}.svg"),
-          606. + i as f64 * 68.,
-          y,
-          60.,
-        );
-        self.tag(&format!("replay-{id}-icon"));
-      }
+      let strip = crate::replay::transport_strip_rect(phase);
+      self.region("replay-transport", "", "group", strip);
+      self.groups.push("replay-transport".into());
+      self.panel(
+        [strip[0] + 2., strip[1] + 4., strip[2], strip[3]],
+        "#00000061",
+        "",
+      );
+      self.panel_content(strip, "#3c294a", "#89729f", |ui| {
+        for (i, (id, title, source)) in [
+          ("prevRound", "Previous round", "previous-round"),
+          (
+            "prevOwn",
+            "Previous action by viewed player",
+            "previous-player",
+          ),
+          ("prev", "Previous turn", "previous"),
+          (
+            "play",
+            if r["playing"].yes() { "Pause" } else { "Play" },
+            if r["playing"].yes() { "pause" } else { "play" },
+          ),
+          ("next", "Next turn", "next"),
+          ("nextOwn", "Next action by viewed player", "next-player"),
+          ("nextRound", "Next round", "next-round"),
+        ]
+        .iter()
+        .enumerate()
+        {
+          let enabled = !r["roundsOpen"].yes()
+            && match *id {
+              "prevRound" => r["round"].n() > 0,
+              "prevOwn" => r["canPrevOwn"].yes(),
+              "nextOwn" => r["canNextOwn"].yes(),
+              "prev" => {
+                !table || r["round"].n() > 0 || r["cursor"].n() > i32::from(r["firstDraw"].yes())
+              }
+              _ => phase != "sessionResults",
+            };
+          ui.input_blocked = !enabled;
+          let target @ [x, _, size, _] = crate::replay::transport_rect(phase, i);
+          let title = ui.tr(title);
+          ui.button_target(id, &title, target);
+          ui.hint(id, &title, target);
+          let left = if i == 0 { x } else { x - 4. };
+          let width = size + if i == 0 || i == 6 { 4. } else { 8. };
+          if enabled && (ui.v.focus == *id || ui.v.pressed == *id) {
+            ui.fill(
+              [left, strip[1], width, strip[3]],
+              if ui.v.pressed == *id {
+                "#261c32"
+              } else {
+                "#50375f"
+              },
+            );
+          }
+          let icon_size = size * 5. / 12.;
+          ui.c.save();
+          if !enabled {
+            ui.c.set_global_alpha(ui.c.global_alpha() * 0.45);
+          }
+          ui.image(
+            &format!("replay/{source}.svg"),
+            [
+              x + (size - icon_size) / 2.,
+              strip[1] + (strip[3] - icon_size) / 2.,
+              icon_size,
+              icon_size,
+            ],
+          );
+          ui.tag(&format!("replay-{id}-icon"));
+          ui.c.restore();
+        }
+        let pixel = 1280. / ui.c.canvas().unwrap().width() as f64;
+        for i in 0..6 {
+          let [x, _, width, _] = crate::replay::transport_rect(phase, i);
+          ui.fill(
+            [
+              ui.unit(x + width + 4.),
+              strip[1] + 6.,
+              pixel,
+              strip[3] - 12.,
+            ],
+            "#89729f",
+          );
+        }
+      });
+      self.groups.pop();
       self.input_blocked = r["roundsOpen"].yes();
       self.icon(
         "rounds",
@@ -1029,10 +1151,20 @@ impl Ui {
       self.left(&self.tr("Played rounds"), [128., 82., 760., 42.], 30., GOLD);
       self.left(
         &self.tr("Select a round to return to its opening deal."),
-        [128., 130., 942., 30.],
+        [128., 130., 596., 30.],
         20.,
         SUB,
       );
+      self.right(
+        &self.format(
+          "Point change: %1",
+          &[player(s, &r["trackedPlayer"])["title"].s()],
+        ),
+        [740., 130., 346., 30.],
+        20.,
+        GOLD,
+      );
+      self.tag("replay-rounds-tracked-player");
       self.icon("rounds", "Close round list", "close.svg", 1086., 82., 72.);
       self.tag("replay-rounds-close-icon");
       self.tag_button("replay-rounds-close");
@@ -1059,11 +1191,16 @@ impl Ui {
           "abortiveDraw" => "Abortive draw",
           _ => "Exhaustive draw",
         });
-        let mut names = vec![outcome.clone()];
+        let viewer = &r["viewerId"];
+        let is_user = |id: &V| !viewer.is_null() && id == viewer;
+        let mut has_user = false;
+        let mut names = vec![(outcome.clone(), false)];
         let mut yaku = vec![];
         for win in &wins {
           let name = player(s, &win["winnerId"])["title"].s();
-          names.push(self.format("Winner: %1", &[name]));
+          let own = is_user(&win["winnerId"]);
+          has_user |= own;
+          names.push((self.format("Winner: %1", &[name]), own));
           let mut types = vec![];
           if let Some(values) = win["yaku"].as_object() {
             for (id, value) in values {
@@ -1086,26 +1223,45 @@ impl Ui {
           ));
         }
         if status["type"] == "ron" {
-          names.push(self.format(
-            "Discarder: %1",
-            &[player(s, &status["loserId"])["title"].s()],
+          let own = is_user(&status["loserId"]);
+          has_user |= own;
+          names.push((
+            self.format("Loser: %1", &[player(s, &status["loserId"])["title"].s()]),
+            own,
           ));
         }
         if wins.is_empty() {
-          names.push(self.tr("No winner"));
+          names.push((self.tr("No winner"), false));
         }
-        let names = names.join("\n");
+        if status["type"] == "draw" {
+          let tenpai = status["tenpaiIds"].list();
+          if tenpai.is_empty() {
+            names.push((self.tr("No tenpai players"), false));
+          }
+          for id in tenpai {
+            let own = is_user(id);
+            has_user |= own;
+            names.push((
+              self.format("Tenpai: %1", &[player(s, id)["title"].s()]),
+              own,
+            ));
+          }
+        }
+        if !viewer.is_null() && !has_user {
+          names.push((player(s, viewer)["title"].s().into(), true));
+        }
         let yaku = if yaku.is_empty() {
           "—".into()
         } else {
           yaku.join("\n")
         };
-        let height = (self
-          .wrapped(&names, 292., 20.)
-          .len()
+        let height = (names
+          .iter()
+          .map(|(name, _)| self.wrapped(name, 292., 20.).len())
+          .sum::<usize>()
           .max(self.wrapped(&yaku, 504., 20.).len()) as f64
           * 34.)
-          .max(90.)
+          .max(98.)
           + 24.;
         prepared.push((total, height, names, yaku, outcome));
         total += height + 8.;
@@ -1145,8 +1301,45 @@ impl Ui {
         self.tag(&format!("replay-round-{i}-title"));
         self.left(&honba, [134., y + 48., 150., 30.], 20., SUB);
         self.tag(&format!("replay-round-{i}-honba"));
-        self.paragraph(&names, [298., y + 12., 292., height - 24.], 20., TEXT, 34.);
-        self.tag(&format!("replay-round-{i}-players"));
+        let change = &row["change"];
+        let label = if change.is_number() {
+          format!(
+            "{}{}",
+            if change.n() > 0 { "+" } else { "" },
+            self.tr(&format!("score:{}", change.n()))
+          )
+        } else {
+          "—".into()
+        };
+        self.left(
+          &label,
+          [134., y + 82., 150., 28.],
+          20.,
+          if change.n() > 0 {
+            GOOD
+          } else if change.n() < 0 {
+            BAD
+          } else {
+            SUB
+          },
+        );
+        self.tag(&format!("replay-round-{i}-change"));
+        let mut name_y = y + 12.;
+        for (index, (name, own)) in names.into_iter().enumerate() {
+          let name_height = self.wrapped(&name, 292., 20.).len() as f64 * 34.;
+          self.paragraph(
+            &name,
+            [298., name_y, 292., name_height],
+            20.,
+            if own { GOLD } else { TEXT },
+            34.,
+          );
+          self.tag(&format!("replay-round-{i}-player-{index}"));
+          if let Some(record) = self.controls.borrow_mut().last_mut() {
+            record["metadata"] = serde_json::json!({"currentUser":own});
+          }
+          name_y += name_height;
+        }
         self.paragraph(&yaku, [614., y + 12., 504., height - 24.], 20., TEXT, 34.);
         self.tag(&format!("replay-round-{i}-yaku"));
       }
@@ -1564,11 +1757,27 @@ impl Ui {
       }
       self.text(
         WINDS[(j + 4 - n % 4) % 4],
-        [x + self.unit(16.), y + self.unit(134.), 96., 48.],
+        [x + self.unit(16.), y + self.unit(134.), 48., 48.],
         36.,
         GOLD,
       );
       self.tag(&format!("round-result-wind-{}", p["id"]));
+      if let Some(place) = crate::results::placement(result, players, j) {
+        let name = format!("round-result-place-{}", p["id"]);
+        let rect = self.measure_rect([x + self.unit(264.), y + self.unit(134.), 64., 48.]);
+        let label = self.format("Place: %1", &[&place.to_string()]);
+        self.control(&name, "text", &label, rect, true);
+        if let Some(record) = self.controls.borrow_mut().last_mut() {
+          record["text"] = format!("#{place}").into();
+          record["fontSize"] = 44.into();
+          record["textAlign"] = "right".into();
+          record["color"] = GOLD.into();
+          record["metadata"] = serde_json::json!({"place":place,"score":after});
+        }
+        self
+          .placements
+          .push(crate::placement_art::Badge { name, rect, place });
+      }
       self.left(
         p["title"].s(),
         [x + self.unit(128.), y + self.unit(14.), 198., 36.],
@@ -1589,9 +1798,10 @@ impl Ui {
         SUB,
       );
       self.tag(&format!("round-result-rank-{}", p["id"]));
-      self.left(
-        &self.result_score(self.payment_score(after - delta, after)),
-        [x + self.unit(126.), y + self.unit(81.), 208., 55.],
+      let score = self.result_score(self.payment_score(after - delta, after));
+      self.right(
+        &score,
+        [x + self.unit(126.), y + self.unit(81.), 130., 44.],
         32.,
         GOLD,
       );
@@ -1601,9 +1811,9 @@ impl Ui {
       } else {
         self.result_score(delta)
       };
-      self.left(
+      self.right(
         &change,
-        [x + self.unit(128.), y + self.unit(142.), 198., 34.],
+        [x + self.unit(126.), y + self.unit(126.), 130., 34.],
         24.,
         accent,
       );
@@ -1621,7 +1831,7 @@ impl Ui {
     sideways: bool,
     s: &V,
   ) {
-    let height = width * 71. / 50.;
+    let height = width * crate::tile::ASPECT;
     let bounds = if sideways {
       [x, y, height - 1., width - 1.]
     } else {
@@ -1652,44 +1862,29 @@ impl Ui {
     self.c.rect(-bw / 2., -bh / 2., bw, bh);
     self.c.clip();
     self.c.begin_path();
-    let _ = self.c.round_rect_with_f64(-bw / 2., -bh / 2., bw, bh, 3.);
+    let _ = self.c.round_rect_with_f64(
+      -bw / 2.,
+      -bh / 2.,
+      bw,
+      bh,
+      bw * (crate::tile::model_radius(&self.a.tile_model) / crate::tile::WIDTH) as f64,
+    );
     self
       .c
       .set_fill_style_str(if id.is_some() { "#eee9e0" } else { "#c39559" });
     self.c.fill();
     self.c.clip();
     if let Some(id) = id {
-      let iw = self.unit(width - 5.);
-      let ih = self.unit(height - 5.);
-      let fw = iw.min(ih * 2. / 3.);
-      let fh = fw * 1.5;
-      let fx = -bw / 2. + self.unit(2.) + (iw - fw) / 2.;
-      let fy = -bh / 2. + self.unit(2.) + (ih - fh) / 2.;
-      if self.v.red && matches!(id, 19 | 55 | 91) {
-        if let Some(face) = self.a.red_image(id) {
-          let _ = self
-            .c
-            .draw_image_with_html_image_element_and_dw_and_dh(face, fx, fy, fw, fh);
-          let width = face.natural_width();
-          let height = face.natural_height();
-          self.region(
-            &format!("{name}-face"),
-            "",
-            "img",
-            [bx + bw / 2. + fx, by + bh / 2. + fy, fw, fh],
-          );
-          if let Some(record) = self.controls.borrow_mut().last_mut() {
-            record["naturalWidth"] = width.into();
-            record["naturalHeight"] = height.into();
-          }
-        }
-      } else if let Some(face) = self.a.image(&model::face(id / 4)) {
-        let _ = self
-          .c
-          .draw_image_with_html_image_element_and_dw_and_dh(face, fx, fy, fw, fh);
-        let source = face.src();
-        let width = face.natural_width();
-        let height = face.natural_height();
+      let [fx, fy, fw, fh] = crate::tile::fit(
+        id / 4,
+        crate::tile::model_face_rect(&self.a.tile_model, [-bw / 2., -bh / 2., bw, bh]),
+      );
+      if self.a.draw_value(&self.c, id, self.v.red, [fx, fy, fw, fh]) {
+        let source = self
+          .a
+          .value_image()
+          .map(|image| image.src())
+          .unwrap_or_default();
         self.region(
           &format!("{name}-face"),
           "",
@@ -1698,8 +1893,9 @@ impl Ui {
         );
         if let Some(record) = self.controls.borrow_mut().last_mut() {
           record["source"] = source.into();
-          record["naturalWidth"] = width.into();
-          record["naturalHeight"] = height.into();
+          record["naturalWidth"] = crate::tile::ATLAS_WIDTH.into();
+          record["naturalHeight"] = crate::tile::ATLAS_HEIGHT.into();
+          record["sourceRect"] = serde_json::json!(crate::tile::frame(id / 4));
         }
       }
     } else if let Some(back) = self
@@ -1717,7 +1913,7 @@ impl Ui {
       record["metadata"] = serde_json::json!({"tileId":id,"sideways":sideways,"left":x,"top":y});
     }
   }
-  fn result_hand(&mut self, s: &V, result: &V, win: &V) {
+  fn result_hand(&mut self, s: &V, result: &V, win: &V, offset: f64) {
     let reveal = &result["revealedHands"][win["winnerId"].to_string()];
     let winning = reveal["winningTile"]
       .as_i64()
@@ -1743,13 +1939,13 @@ impl Ui {
       + melds.iter().map(|(_, width)| *width + 0.4).sum::<f64>()
       + if winning.is_some() { 1.5 } else { 0. };
     let width = 46f64.min(748. / units.max(1.));
-    let mut x = 42.;
+    let mut x = 42. + (748. - units * width) / 2.;
     for (i, id) in hand.iter().enumerate() {
       self.result_tile(
         &format!("round-hand-{i}"),
         Some(*id),
         x,
-        174.,
+        174. + offset,
         width,
         false,
         s,
@@ -1762,7 +1958,7 @@ impl Ui {
         "round-winning-tile",
         Some(id as i32),
         x,
-        174.,
+        174. + offset,
         width,
         false,
         s,
@@ -1776,7 +1972,7 @@ impl Ui {
           &format!("round-meld-{index}-{i}"),
           tile.id,
           x + tile.x * width,
-          174. + tile.y * width,
+          174. + offset + tile.y * width,
           width,
           tile.sideways,
           s,
@@ -1785,9 +1981,11 @@ impl Ui {
       x += *mw * width;
     }
   }
-  fn result_yaku(&mut self, win: &V) {
-    self.panel([40., 292., 754., 270.], "rgba(0,0,0,0)", LINE);
-    self.region("round-results-yaku", "", "group", [40., 292., 754., 270.]);
+  fn result_yaku(&mut self, win: &V, layout: &crate::results::WinnerLayout) {
+    let top = 292. + layout.offset();
+    let bounds = [40., top, 754., layout.yaku_height];
+    self.panel(bounds, "rgba(0,0,0,0)", LINE);
+    self.region("round-results-yaku", "", "group", bounds);
     let Some(yaku) = win["yaku"].as_object() else {
       return;
     };
@@ -1809,13 +2007,17 @@ impl Ui {
         id,
       )
     });
-    let rows_per_column = 6usize.max(rows.len().div_ceil(2));
-    let height = 38f64.min((232. / (rows_per_column as f64 + 25. / 76.)).floor());
+    let rows_per_column = layout.rows;
+    let height = if layout.columns == 1 {
+      38.
+    } else {
+      38f64.min((232. / (rows_per_column as f64 + 25. / 76.)).floor())
+    };
     let scale = height / 38.;
     let column = 356.;
     let border = 1280. / self.c.canvas().unwrap().width() as f64;
-    let content_x = self.unit(40.) + border + self.unit(16.);
-    let content_y = self.unit(292.) + border + self.unit(16.);
+    let content_x = self.unit(40. + (754. - column * layout.columns as f64) / 2.) + border;
+    let content_y = self.unit(top) + border + self.unit(16.);
     self.v.limit = 0;
     self.groups.push("round-results-yaku".into());
     for (i, (id, han)) in rows.into_iter().enumerate() {
@@ -1901,6 +2103,9 @@ impl Ui {
     if let Some(win) = winner {
       let id = &win["winnerId"];
       let person = player(s, id);
+      let layout =
+        crate::results::WinnerLayout::new(win["yaku"].as_object().map_or(0, |o| o.len()));
+      let offset = layout.offset();
       if !s["zen"].yes() {
         let framing = self.a.data["frames"][person["character"].s()].clone();
         let scale = 182.4 / framing["headSize"].n().max(1) as f64;
@@ -1918,15 +2123,15 @@ impl Ui {
         );
       }
       self.c.set_global_alpha(0.82);
-      self.panel([20., 20., 794., 656.], PANEL, LINE);
+      self.panel([20., layout.top, 794., layout.height], PANEL, LINE);
       self.c.set_global_alpha(1.);
       self.region(
         "round-results-score-background",
         "",
         "presentation",
-        [20., 20., 794., 656.],
+        [20., layout.top, 794., layout.height],
       );
-      self.left(&outcome, [40., 28., 850., 70.], 36., GOLD);
+      self.left(&outcome, [40., 28. + offset, 410., 70.], 36., GOLD);
       self.tag("round-results-title");
       let subtitle = format!(
         "{} · {}{}局 · {}",
@@ -1935,7 +2140,7 @@ impl Ui {
         status["roundIndex"].n() % 4 + 1,
         self.format("%1 honba", &[&status["honbaCount"].to_string()])
       );
-      self.left(&subtitle, [42., 100., 750., 32.], 20., SUB);
+      self.left(&subtitle, [42., 100. + offset, 750., 32.], 20., SUB);
       self.tag("round-results-subtitle");
       self
         .c
@@ -1966,7 +2171,7 @@ impl Ui {
         GOLD,
       );
       self.tag("round-results-winner");
-      self.result_hand(s, result, win);
+      self.result_hand(s, result, win, offset);
       for (j, group) in ["dora", "ura"].iter().enumerate() {
         if j == 1 && !status["riichi"].list().contains(id) {
           continue;
@@ -1975,7 +2180,7 @@ impl Ui {
         if j == 0 && tiles.is_null() {
           tiles = &s["currentRound"]["doraIndicators"];
         }
-        let y = 28. + j as f64 * 60.;
+        let y = 28. + offset + j as f64 * 60.;
         self.left(
           &self.tr(if j == 0 { "Dora" } else { "Ura dora" }),
           [462., y + 8., 92., 28.],
@@ -2009,42 +2214,47 @@ impl Ui {
           &[&win["han"].to_string(), &win["fu"].to_string()],
         )
       };
-      self.left(&score, [42., 250., 750., 38.], 24., SUB);
+      self.text(&score, [42., 250. + offset, 750., 38.], 24., SUB);
       self.tag(&format!("round-yaku-{}-winner", id));
-      self.result_yaku(win);
+      self.result_yaku(win, &layout);
       let payment: i32 = win["points"]
         .list()
         .iter()
         .filter(|v| v["to"] == *id)
         .map(|v| v["amount"].n())
         .sum();
-      self.left(&self.tr("Hand payment"), [42., 578., 280., 30.], 20., SUB);
+      self.text(
+        &self.tr("Hand payment"),
+        [112., layout.footer(), 280., 30.],
+        20.,
+        SUB,
+      );
       self.tag("round-results-payment-caption");
-      self.left(
+      self.text(
         &self.result_score(payment),
-        [40., 605., 300., 62.],
+        [110., layout.footer() + 27., 300., 62.],
         32.,
         GOLD,
       );
       self.tag("round-results-payment");
       let pool = crate::results::riichi_points(result);
       for (name, file, x, value) in [
-        ("riichi", "indicator_riichi.avif", 362., pool),
+        ("riichi", "indicator_riichi.avif", 432., pool),
         (
           "honba",
           "indicator_honba.avif",
-          502.,
+          572.,
           status["honbaCount"].n(),
         ),
       ] {
         self.uniform_image(
           file,
           &format!("round-results-{name}-icon"),
-          [x, 606., 24., 40.],
+          [x, layout.footer() + 28., 24., 40.],
         );
         self.left(
           &self.result_score(value),
-          [x + 38., 608., 100., 40.],
+          [x + 38., layout.footer() + 30., 100., 40.],
           24.,
           TEXT,
         );

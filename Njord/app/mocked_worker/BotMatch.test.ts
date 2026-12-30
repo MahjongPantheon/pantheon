@@ -21,10 +21,14 @@ import {
   aiGameEgress,
   aiGameInfo,
   gameData,
+  lobbyEventsEgress,
   playerInGame,
   type AiMatchUpdate,
+  type LobbyEventsEgressType,
+  type LobbyEventEgressMatchReady,
 } from '../util/redisSchema';
 import { BotMatch } from './BotMatch';
+import { createBotMatch } from './basic_bot';
 import { BasicBotWorker } from './BasicBotWorker';
 import { RustBotWorker } from '../players/RustBotWorker';
 import { LiveMatch } from '../worker/LiveMatch/LiveMatch';
@@ -241,7 +245,7 @@ describe('AI match with the real game engine', () => {
     expect(parseTenhou6(encodeTenhou6(replay))).toEqual(replay);
   });
 
-  it('preserves clocks across reconnects and closes after 30 seconds without the human', async () => {
+  it('preserves reconnect clocks, expires after 30 seconds and allows a fresh AI match', async () => {
     await match.receive(ready());
     await match.receive(ready('second-tab'));
     const clock = [...updates].reverse().find((update) => update.type === 'snapshot');
@@ -270,6 +274,31 @@ describe('AI match with the real game engine', () => {
     const count = updates.length;
     await vi.advanceTimersByTimeAsync(60_000);
     expect(updates).toHaveLength(count);
+
+    const announcements: LobbyEventEgressMatchReady[] = [];
+    await redis.subscribe<LobbyEventsEgressType>(lobbyEventsEgress(), (event) => {
+      if (event.type === 'egress_lobbyMatchReady') announcements.push(event);
+    });
+    let replacement: BotMatch | undefined;
+    const connect = BotMatch.prototype.connect;
+    vi.spyOn(BotMatch.prototype, 'connect').mockImplementation(async function (this: BotMatch) {
+      replacement = this;
+      await connect.call(this);
+    });
+    try {
+      await createBotMatch(redis, 1, 0);
+      expect(announcements).toHaveLength(1);
+      expect(announcements[0]).toMatchObject({ withAi: true, lobbyId: 0 });
+      expect(announcements[0].gameId).not.toBe(match.gameId);
+      expect(await redis.get(playerInGame(1))).toBe(announcements[0].gameId);
+      expect(replacement!.gameId).toBe(announcements[0].gameId);
+      await replacement!.receive(ready('new-match'));
+      expect(JSON.parse(await redis.get<string>(gameData(replacement!.gameId))).players).toContain(
+        1
+      );
+    } finally {
+      await replacement?.close();
+    }
   });
 
   it('starts the absence deadline only after the last tab leaves and ignores duplicate disconnects', async () => {

@@ -19,6 +19,7 @@ import type { Page } from '@playwright/test';
 import { test } from './utils/addon-test';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { clickInterface, interfaceControls } from './utils/skadi-interface';
+import { skadiSceneInspectionModule } from './utils/skadi-hud';
 
 const first = 'a-moon-small-enough-to-hold';
 const second = 'above-the-cloudline';
@@ -181,6 +182,15 @@ test('shop preview ignores superseded downloads, stops on failure and respects r
   try {
     await open(page);
     await expect.poll(async () => (await spinner(page))?.visible).toBe(true);
+    const inspectionModule = await skadiSceneInspectionModule(page);
+    const staleImage = await page.evaluateHandle(
+      async ({ path, id }) =>
+        (await import(path))
+          .currentScene()
+          .client.loaded_image(`backgrounds/${id}.avif`) as HTMLImageElement | null,
+      { path: inspectionModule, id: first }
+    );
+    expect(await staleImage.evaluate((image) => image instanceof HTMLImageElement)).toBe(true);
     await clickInterface(page, `shop-view-background:${second}`);
     await refresh(page);
     releaseSecond();
@@ -191,7 +201,16 @@ test('shop preview ignores superseded downloads, stops on failure and respects r
     );
     releaseFirst();
     await staleResponse;
-    await page.waitForTimeout(300);
+    await expect
+      .poll(() =>
+        staleImage.evaluate(
+          (image) =>
+            !!image?.complete && image.naturalWidth > 0 && !image.hasAttribute('data-skadi-pending')
+        )
+      )
+      .toBe(true);
+    await staleImage.dispose();
+    await refresh(page);
     expect((await preview(page))!.source).toContain(second);
     await page.route(`**/assets/backgrounds/${third}.avif`, (route) => route.abort());
     const failed = page.waitForEvent('requestfailed', {

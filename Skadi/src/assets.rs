@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-use crate::model::{face, Data};
+use crate::model::Data;
 use serde_json::Value as V;
 use std::{
   cell::{Cell, RefCell},
@@ -52,8 +52,15 @@ pub struct Assets {
   models: Rc<RefCell<HashMap<String, Option<crate::mesh::PreparedMesh>>>>,
   errors: Rc<RefCell<Vec<String>>>,
   pub atlas_key: String,
-  red: HashMap<i32, HtmlCanvasElement>,
-  red_images: HashMap<i32, Image>,
+  pub value_style: String,
+  pub value_key: String,
+  pub tile_labels: bool,
+  pub tile_model: String,
+  pub tile_preview: Option<HtmlCanvasElement>,
+  pub tile_preview_key: String,
+  value_requested: String,
+  labels_requested: bool,
+  red_atlas: Option<HtmlCanvasElement>,
 }
 impl Assets {
   pub fn new(data: V) -> Self {
@@ -71,8 +78,15 @@ impl Assets {
       models: Rc::default(),
       errors: Rc::default(),
       atlas_key: String::new(),
-      red: HashMap::new(),
-      red_images: HashMap::new(),
+      value_style: "original".into(),
+      value_key: String::new(),
+      tile_labels: false,
+      tile_model: "rounded".into(),
+      tile_preview: None,
+      tile_preview_key: String::new(),
+      value_requested: "original".into(),
+      labels_requested: false,
+      red_atlas: None,
     }
   }
   pub fn model(&self, name: &str) -> Option<crate::mesh::PreparedMesh> {
@@ -367,13 +381,15 @@ impl Assets {
     self.avatars.borrow().get(name).cloned()
   }
   pub fn prepared_face(&self, id: i32, red: bool) -> JsValue {
-    if red && matches!(id, 19 | 55 | 91) {
+    if self.tile_labels || red && matches!(id, 19 | 55 | 91) {
       self
-        .red_images
-        .get(&id)
-        .map_or(JsValue::NULL, |image| image.clone().into())
+        .red_atlas
+        .as_ref()
+        .map_or(JsValue::NULL, |canvas| canvas.clone().into())
     } else {
-      self.loaded_image(&face(id / 4))
+      self
+        .value_image()
+        .map_or(JsValue::NULL, |image| image.clone().into())
     }
   }
   pub fn loaded_image(&self, name: &str) -> JsValue {
@@ -455,6 +471,7 @@ impl Assets {
     }
   }
   pub fn prepare(&mut self, s: &V) {
+    self.tile_model = crate::tile::model(s).into();
     self.image("tile-perch.png");
     if !s["zen"].yes() {
       if s["currentMatchId"].is_null() {
@@ -478,7 +495,7 @@ impl Assets {
         self.image("practice.svg");
         self.image("close.svg");
       }
-      if s["screen"] == "friendly" && !s["zen"].yes() {
+      if s["screen"] == "friendly" && !s["zen"].yes() && crate::friendly::available(s) {
         for player in s["friendlyRoom"]["players"].list() {
           if player.is_object() {
             let id = player["characterId"]
@@ -497,12 +514,7 @@ impl Assets {
         self.image("characters/female1.avif");
       }
       if s["screen"] == "profile" {
-        for i in 0..34 {
-          self.image(&face(i));
-        }
-        for id in [19, 55, 91] {
-          self.red_face(id);
-        }
+        self.prepare_values(crate::tile::artwork(s), s["tileLabels"].yes());
       }
       if !s["zen"].yes()
         && s["collectionReady"].yes()
@@ -525,7 +537,12 @@ impl Assets {
       }
       return;
     }
-    for name in ["tableBorder", "center", "tile", "riichiStick"] {
+    for name in [
+      "tableBorder",
+      "center",
+      crate::tile::model_name(&self.tile_model),
+      "riichiStick",
+    ] {
       self.prepare_model(name);
     }
     for icon in [
@@ -538,12 +555,8 @@ impl Assets {
     ] {
       self.image(icon);
     }
-    if self.atlas_key != s["back"].s() {
-      for i in 0..34 {
-        self.image(&face(i));
-      }
-      self.image(&format!("cosmetics/back-{}.avif", s["back"].s()));
-    }
+    self.prepare_values(crate::tile::artwork(s), s["tileLabels"].yes());
+    self.image(&format!("cosmetics/back-{}.avif", s["back"].s()));
     for title in crate::declarations::TITLES {
       let ext = if title == "draw" { "svg" } else { "avif" };
       self.image(&format!("action_{title}.{ext}"));
@@ -579,66 +592,134 @@ impl Assets {
       }
     }
   }
-  pub fn prepare_red_faces(&mut self) {
-    for id in [19, 55, 91] {
-      self.red_image(id);
+  fn prepare_values(&mut self, style: &str, labels: bool) {
+    self.value_requested = style.into();
+    self.labels_requested = labels;
+    let name = crate::tile::atlas_name(style);
+    if self.value_image().is_some() {
+      self.optional_image(name);
+    } else {
+      self.image(name);
     }
+    self.prepare_red_faces();
   }
-  pub fn red_image(&mut self, id: i32) -> Option<&Image> {
-    if !self.red_images.contains_key(&id) {
-      let canvas = self.red_face(id)?.clone();
-      let image = Image::new().ok()?;
-      image.set_src(&canvas.to_data_url().ok()?);
-      let decoded = image.decode();
-      let changed = self.changed.clone();
-      let pending = self.pending.clone();
-      pending.set(pending.get() + 1);
-      spawn_local(async move {
-        let _ = JsFuture::from(decoded).await;
-        pending.set(pending.get() - 1);
-        changed.set(true);
-      });
-      self.red_images.insert(id, image);
-    }
+  pub fn prepare_tile_settings(&mut self, s: &V) {
+    self.tile_model = crate::tile::model(s).into();
+    self.prepare_model(crate::tile::model_name(&self.tile_model));
+    self.prepare_values(crate::tile::artwork(s), s["tileLabels"].yes());
+  }
+  pub fn value_image(&self) -> Option<&Image> {
     self
-      .red_images
-      .get(&id)
+      .images
+      .get(crate::tile::atlas_name(&self.value_style))
       .filter(|image| image.complete() && image.natural_width() > 0)
   }
-  pub fn red_face(&mut self, id: i32) -> Option<&HtmlCanvasElement> {
-    if !self.red.contains_key(&id) {
-      let img = self.image(&face(id / 4))?;
-      let (width, height) = (img.natural_width(), img.natural_height());
-      let c = surface(width, height);
-      c.draw_image_with_html_image_element_and_dw_and_dh(img, 0., 0., width as f64, height as f64)
-        .ok()?;
-      c.set_global_composite_operation("source-in").ok()?;
-      c.set_fill_style_str("#a83232");
-      c.fill_rect(0., 0., width as f64, height as f64);
-      self.red.insert(id, c.canvas()?);
-    }
-    self.red.get(&id)
+  pub fn prepared_values(&self) -> Option<&HtmlCanvasElement> {
+    self.red_atlas.as_ref()
   }
-  pub fn atlas(&mut self, back: &str) -> HtmlCanvasElement {
-    let ctx = surface(2048, 2048);
-    for i in 0..35 {
-      let name = if i == 34 {
-        format!("cosmetics/back-{back}.avif")
-      } else {
-        face(i)
+  pub fn prepare_red_faces(&mut self) {
+    let key = if self.labels_requested {
+      format!("{}:labels", self.value_requested)
+    } else {
+      self.value_requested.clone()
+    };
+    if self.value_key == key && self.red_atlas.is_some() {
+      return;
+    }
+    let Some(image) = self
+      .images
+      .get(crate::tile::atlas_name(&self.value_requested))
+      .filter(|image| image.complete() && image.natural_width() > 0)
+      .cloned()
+    else {
+      return;
+    };
+    let c = surface(crate::tile::ATLAS_WIDTH, crate::tile::ATLAS_HEIGHT);
+    if c
+      .draw_image_with_html_image_element(&image, 0., 0.)
+      .is_err()
+    {
+      return;
+    }
+    // Prepare only the three red-five cells once per selected atlas. White
+    // details in vector artwork must survive the tint, just as on the GPU.
+    for kind in [4, 13, 22] {
+      let [x, y, w, h] = crate::tile::frame(kind);
+      let Ok(data) = c.get_image_data(x, y, w, h) else {
+        return;
       };
-      if let Some(img) = self.image(&name) {
-        let _ = ctx.draw_image_with_html_image_element_and_dw_and_dh(
-          img,
-          (i % 8 * 232 + 16) as f64,
-          (i / 8 * 332 + 16) as f64,
-          200.,
-          300.,
-        );
+      let mut pixels = data.data().0;
+      for pixel in pixels.as_chunks_mut::<4>().0 {
+        *pixel = crate::tile::red_ink(*pixel);
+      }
+      let Ok(data) = web_sys::ImageData::new_with_u8_clamped_array_and_sh(
+        wasm_bindgen::Clamped(pixels.as_slice()),
+        w as u32,
+        h as u32,
+      ) else {
+        return;
+      };
+      let [rx, ry, _, _] = crate::tile::value_frame(kind * 4 + 3, true);
+      if c.put_image_data(&data, rx, ry).is_err() {
+        return;
       }
     }
-    self.atlas_key = back.to_owned();
-    ctx.canvas().unwrap()
+    if self.labels_requested {
+      // Overlay annotations on the original cell; the main glyph never moves.
+      c.set_font("bold 60px sans-serif");
+      c.set_text_align("left");
+      c.set_text_baseline("top");
+      c.set_fill_style_str("#171021");
+      c.set_stroke_style_str("#ffffff");
+      // Filling covers the inner half, leaving an outline as wide as the stem.
+      c.set_line_width(16.);
+      c.set_line_join("round");
+      for kind in 0..37 {
+        let [x, y, _, _] = crate::tile::frame(kind);
+        let label = crate::tile::label(kind);
+        let _ = c.stroke_text(label, x + 12., y + 4.);
+        let _ = c.fill_text(label, x + 12., y + 4.);
+      }
+    }
+    // Keep a red dot in the open space between the five's glyphs. A pale
+    // outline separates it from every artwork style, with or without labels.
+    c.set_fill_style_str("#dc2626");
+    c.set_stroke_style_str("#fff8ec");
+    c.set_line_width(4.);
+    for id in [19, 55, 91] {
+      let [x, y, _, _] = crate::tile::value_frame(id, true);
+      let [dx, dy] = if id == 91 { [100., 22.] } else { [18., 150.] };
+      c.begin_path();
+      let _ = c.arc(x + dx, y + dy, 10., 0., std::f64::consts::TAU);
+      c.stroke();
+      c.fill();
+    }
+    self.value_style.clone_from(&self.value_requested);
+    self.value_key = key;
+    self.tile_labels = self.labels_requested;
+    self.red_atlas = c.canvas();
+    self.changed.set(true);
+  }
+  pub fn draw_value(&self, c: &C, id: i32, red: bool, [x, y, w, h]: [f64; 4]) -> bool {
+    if !(0..136).contains(&id) {
+      return false;
+    }
+    let [sx, sy, sw, sh] = crate::tile::value_frame(id, red);
+    if self.tile_labels || red && matches!(id, 19 | 55 | 91) {
+      self.red_atlas.as_ref().is_some_and(|image| {
+        c.draw_image_with_html_canvas_element_and_sw_and_sh_and_dx_and_dy_and_dw_and_dh(
+          image, sx, sy, sw, sh, x, y, w, h,
+        )
+        .is_ok()
+      })
+    } else {
+      self.value_image().is_some_and(|image| {
+        c.draw_image_with_html_image_element_and_sw_and_sh_and_dx_and_dy_and_dw_and_dh(
+          image, sx, sy, sw, sh, x, y, w, h,
+        )
+        .is_ok()
+      })
+    }
   }
 }
 

@@ -232,15 +232,11 @@ pub fn screen(m: Mat4, p: Vec3) -> [f32; 2] {
 pub fn bounds(m: Mat4) -> [f64; 4] {
   let mut lo = [f32::INFINITY; 2];
   let mut hi = [f32::NEG_INFINITY; 2];
-  for x in [-2.4, 2.4] {
-    for y in [-1.2, 1.2] {
-      for z in [-1.8, 1.8] {
-        let p = screen(m, [x, y, z]);
-        for i in 0..2 {
-          lo[i] = lo[i].min(p[i]);
-          hi[i] = hi[i].max(p[i]);
-        }
-      }
+  for [x, y, z] in crate::tile::corners() {
+    let p = screen(m, [x, y, z]);
+    for i in 0..2 {
+      lo[i] = lo[i].min(p[i]);
+      hi[i] = hi[i].max(p[i]);
     }
   }
   [

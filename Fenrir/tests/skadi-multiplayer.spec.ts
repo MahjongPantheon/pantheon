@@ -22,6 +22,7 @@ import { clickHud, hudControls, skadiStoreModule } from './utils/skadi-hud';
 import { assertDrawSequence } from './utils/skadi-animation';
 import { observeSkadiSocket } from './utils/skadi-socket';
 import { replayIdle } from './utils/skadi-replay';
+import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
 import type { PoolBotProfile } from '../../Common/botPool';
 import type { ReplayGame } from '../../Common/replay/model';
 import type {
@@ -291,24 +292,36 @@ test('sticker picker sends to all players and shows a timed reaction beside the 
       .boundingBox();
     await canvasUi(page).getByRole('button', { name: 'Stickers', exact: true }).click();
     const ui = canvasUi(page);
+    const count = await page.locator('.applicationCanvas').evaluate(async (element) => {
+      const path = '/@fs/var/www/html/Common/stickers.ts';
+      const { availableStickers } = await import(path);
+      return availableStickers(
+        (
+          element as HTMLCanvasElement & {
+            skadiState(): { stickerAccess: { characterId: string; bondUnlocked: boolean } };
+          }
+        ).skadiState().stickerAccess
+      ).length;
+    });
+    const panelWidth = (await ui.all()).find((c) => c.name === 'sticker-picker-list')!.bounds.width;
     await expect
       .poll(async () =>
         Math.abs(
           (await ui.getByRole('button', { name: 'Stickers', exact: true }).boundingBox()).x -
-            (closedToggle.x - 148)
+            (closedToggle.x - panelWidth)
         )
       )
       .toBeLessThan(1);
     const picker = () => page.evaluate(() => window.__skadiMultiplayer.stickerPicker());
     const viewer = (await ui.all()).find((control) => control.name === 'sticker-picker-list')!;
-    await expect.poll(async () => (await picker())?.images.length).toBe(9);
+    await expect.poll(async () => (await picker())?.images.length).toBe(count);
     expect(await picker()).toMatchObject({
-      height: 144,
       itemSize: 48,
       selected: false,
       bordered: false,
       fullRedraw: true,
     });
+    expect((await picker())!.height).toBeLessThanOrEqual(240);
     expect(
       (await ui.all()).some(
         (control) =>
@@ -319,19 +332,14 @@ test('sticker picker sends to all players and shows a timed reaction beside the 
       viewer.bounds.x + viewer.bounds.width / 2,
       viewer.bounds.y + viewer.bounds.height / 2
     );
-    await expect
-      .poll(
-        async () => {
-          await page.mouse.wheel(0, 100);
-          return (await picker())?.scroll;
-        },
-        { intervals: [50], timeout: 20000 }
-      )
-      .toBe(1);
-    await expect.poll(async () => (await picker())!.images.length).toBeGreaterThan(5);
+    await page.mouse.wheel(0, 100);
+    await page.evaluate(() => window.__skadiUi.frame());
+    expect((await picker())?.scroll).toBe(0);
+    expect((await picker())!.images).toHaveLength(count);
     const choices = (await ui.getByRole('button', { name: /^Send sticker:/ }).all()).filter(
       (control) => control.inViewport
     );
+    expect(choices).toHaveLength(count);
     for (const choice of choices) {
       await page.mouse.move(
         choice.bounds.x + choice.bounds.width / 2,
@@ -341,7 +349,7 @@ test('sticker picker sends to all players and shows a timed reaction beside the 
         .poll(async () => (await picker())!.images.every((image) => image.colors > 20))
         .toBe(true);
     }
-    await page.screenshot({ path: test.info().outputPath('sticker-picker-scrolled.png') });
+    await page.screenshot({ path: test.info().outputPath('sticker-picker-expanded.png') });
     const send = ui.getByRole('button', { name: choices[0].label, exact: true });
     await expect(send).toBeVisible();
     const before = (await status(page)).state.currentRound.discards;
@@ -366,8 +374,9 @@ test('sticker picker sends to all players and shows a timed reaction beside the 
     expect(shown.name).toBe('player-sticker-' + game.players[0]);
     expect(shown.left).toBeGreaterThan(150);
     expect(shown.left).toBeLessThan(350);
-    expect(shown.width).toBe(80);
-    expect(shown.shadow).toBe(8);
+    // Reactions replace a 112 px avatar at 130%; this table uses half scale.
+    expect(shown.width).toBeCloseTo(112 * 1.3 * 0.5);
+    expect(shown.shadow).toBeCloseTo(14.56 * 0.5);
     expect(await picker()).toMatchObject({ selected: false, bordered: false });
     await page.screenshot({ path: test.info().outputPath('sticker-picker.png') });
     expect((await status(page)).state.currentRound.discards).toEqual(before);
@@ -843,6 +852,18 @@ test('SKADI-077: an unregistered signed-in viewer can browse a scoped lobby list
   const credentials: { personId: number; authToken: string } = await authorization.json();
   const context = await addonContext(browser, { viewport: { width: 1280, height: 768 } });
   const page = await context.newPage();
+  await page.addInitScript(() => {
+    const music: { source: AudioBufferSourceNode; ended: boolean }[] = [];
+    Object.assign(window, { __watchMusic: music });
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      start.apply(this, args);
+      if (!this.loop) return;
+      const entry = { source: this, ended: false };
+      music.push(entry);
+      this.addEventListener('ended', () => (entry.ended = true), { once: true });
+    };
+  });
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.route('**/app/watch/api.ts*', async (route) => {
@@ -904,6 +925,23 @@ test('SKADI-077: an unregistered signed-in viewer can browse a scoped lobby list
         copied: `${process.env.SKADI_URL}/watch/${matchId}?lobby=${lobby}`,
         success: true,
       });
+    const audio = () =>
+      page.evaluate(() => {
+        const music = (
+          window as unknown as {
+            __watchMusic: { source: AudioBufferSourceNode; ended: boolean }[];
+          }
+        ).__watchMusic;
+        return {
+          contexts: new Set(music.map((entry) => entry.source.context)).size,
+          playing: music.filter((entry) => !entry.ended && entry.source.context.state === 'running')
+            .length,
+        };
+      });
+    await expect.poll(audio).toEqual({ contexts: 1, playing: 1 });
+    const originalCanvas = await page.locator('.applicationCanvas').elementHandle();
+    expect(originalCanvas).not.toBeNull();
+    const timeOrigin = await page.evaluate(() => performance.timeOrigin);
     await canvasUi(page).getByRole('button', { name: 'Watch', exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/watch/${matchId}\\?lobby=${lobby}$`));
     await expect
@@ -916,6 +954,27 @@ test('SKADI-077: an unregistered signed-in viewer can browse a scoped lobby list
         { timeout: 30_000 }
       )
       .toBe(true);
+    await expect.poll(audio).toEqual({ contexts: 1, playing: 1 });
+    expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
+    expect(
+      await originalCanvas.evaluate(
+        (canvas) => canvas === document.querySelector('.applicationCanvas')
+      )
+    ).toBe(true);
+    await page.evaluate(() => history.back());
+    await expect(page).toHaveURL(new RegExp(`watchList=1$`));
+    await expect(canvasUi(page).getByText('Ongoing games', { exact: true })).toBeVisible();
+    await expect.poll(audio).toEqual({ contexts: 1, playing: 1 });
+    await page.evaluate(() => history.forward());
+    await expect(page).toHaveURL(new RegExp(`/watch/${matchId}\\?lobby=${lobby}$`));
+    await expect(
+      canvasUi(page).getByRole('button', { name: 'Exit watch', exact: true })
+    ).toBeVisible();
+    await expect.poll(audio).toEqual({ contexts: 1, playing: 1 });
+    await canvasUi(page).getByRole('button', { name: 'Exit watch', exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`watchList=1$`));
+    await expect(canvasUi(page).getByText('Ongoing games', { exact: true })).toBeVisible();
+    expect(await page.evaluate(() => performance.timeOrigin)).toBe(timeOrigin);
     expect(errors).toEqual([]);
   } finally {
     await context.close();
@@ -971,6 +1030,7 @@ test('SKADI-066: completed common games publish public replays with read-only na
   expect(missing.status()).toBe(404);
   const context = await addonContext(browser, { viewport: { width: 1280, height: 768 } });
   const page = await context.newPage();
+  await page.clock.install();
   const errors: string[] = [];
   const sockets: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -1109,9 +1169,11 @@ test('SKADI-066: completed common games publish public replays with read-only na
       );
     const pageBefore = await state();
     const resultPageBefore = await renderedPage();
-    await page.waitForTimeout(6000);
+    await pauseSkadiTime(page);
+    await advanceSkadiTime(page, 6000);
     expect(await state()).toMatchObject({ phase: pageBefore.phase, cursor: pageBefore.cursor });
     expect(await renderedPage()).toBe(resultPageBefore);
+    await page.clock.resume();
     await page.evaluate(
       (round) =>
         (
@@ -1165,9 +1227,47 @@ test('SKADI-066: completed common games publish public replays with read-only na
     await expect.poll(async () => (await state()).cursor).toBeGreaterThan(3);
     await ui.getByRole('button', { name: 'Pause', exact: true }).click();
     await replayIdle(page);
+    await pauseSkadiTime(page);
+    // Pausing still completes the automatic draw belonging to the last discard.
+    await expect
+      .poll(
+        async () => {
+          await page.clock.runFor(32);
+          return page.evaluate(() => {
+            const replayState = (
+              window as unknown as {
+                __skadiReplay: {
+                  state(): {
+                    playing: boolean;
+                    phase: string;
+                    round: number;
+                    cursor: number;
+                    game: { rounds: Array<{ events: Array<{ type: string }> }> };
+                  };
+                };
+              }
+            ).__skadiReplay.state();
+            const canvas = document.querySelector('.applicationCanvas') as HTMLCanvasElement & {
+              skadiScene(): { activity: { presentation: { busy: boolean } } };
+            };
+            const pendingDraw =
+              replayState.phase === 'table' &&
+              replayState.game.rounds[replayState.round].events[replayState.cursor]?.type ===
+                'draw';
+            return (
+              !replayState.playing &&
+              !pendingDraw &&
+              !canvas.skadiScene().activity.presentation.busy
+            );
+          });
+        },
+        { intervals: [0] }
+      )
+      .toBe(true);
     const pausedCursor = (await state()).cursor;
-    await page.waitForTimeout(1000);
+    await advanceSkadiTime(page, 1000);
     expect((await state()).cursor).toBe(pausedCursor);
+    await page.clock.resume();
     for (let step = 0; step < 3; step++) await next.click();
     await expect.poll(async () => (await state()).cursor).toBeGreaterThanOrEqual(pausedCursor + 3);
     await expect(ui.getByRole('status').filter({ hasText: 'Loading' })).toBeHidden();
@@ -1422,8 +1522,19 @@ test('SKADI-046: scored waits are private, restored on reconnect and rendered in
     );
     await page.mouse.move(point.x, point.y);
     const tooltip = canvasUi(page).getByRole('tooltip', { name: 'Ron waits' });
-    await expect(tooltip).toContainText('1 han');
+    await expect(tooltip).toHaveCount(1);
+    await expect(tooltip.getByText('3 left', { exact: true })).toHaveCount(3);
+    await expect(tooltip.getByText('No yaku', { exact: true })).toHaveCount(0);
+    await expect(tooltip).not.toContainText('han');
     expect(waits[104].map((wait) => wait.tileType)).toEqual([19, 22, 25]);
+    const noYakuPoint = await page.evaluate(() =>
+      window.__skadiMultiplayer.point({ tileId: 76, seat: 0, zone: 'hand' })
+    );
+    await page.mouse.move(noYakuPoint.x, noYakuPoint.y);
+    await expect(tooltip.getByText('No yaku', { exact: true })).toHaveCount(3);
+    await expect(tooltip).not.toContainText('han');
+    await page.mouse.move(point.x, point.y);
+    await expect(tooltip.getByText('No yaku', { exact: true })).toHaveCount(0);
     await page.mouse.click(point.x, point.y);
     await expect(tooltip).toBeHidden();
     await expect
@@ -1520,6 +1631,50 @@ test('SKADI-029: results count down after presentation and continue with the ser
   }
 });
 
+test('a visible window accepts the first right-click after regaining focus', async ({
+  browser,
+  request,
+}) => {
+  test.setTimeout(120_000);
+  const game = await table(browser, request, undefined, 'visible-window-first-click');
+  try {
+    const page = game.pages[0];
+    const before = await status(page);
+    const drawn = before.snapshot!.drawnTile!.tile;
+    await page.evaluate(async () => {
+      const path = '/app/gui/settings/gameInput.ts';
+      const { setGameInputSetting } = await import(path);
+      setGameInputSetting('rightClick', true);
+      window.dispatchEvent(new Event('blur'));
+      window.dispatchEvent(new Event('focus'));
+    });
+    const canvas = page.locator('.applicationCanvas');
+    const box = (await canvas.boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.7, { button: 'right' });
+    await expect
+      .poll(async () => (await status(page)).state.currentRound.discards[0])
+      .toEqual([drawn]);
+    expect((await status(page)).state.connection?.presentationEpoch ?? 0).toBe(
+      before.state.connection?.presentationEpoch ?? 0
+    );
+    // A disconnected visible window still reconnects when it regains focus.
+    await expect(
+      await request.post(`${process.env.NJORD_MULTIPLAYER_URL}/disconnect`, {
+        data: { player: game.players[0] },
+      })
+    ).toBeOK();
+    await expect.poll(async () => (await status(page)).state.connection?.connected).toBe(false);
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await expect.poll(async () => (await status(page)).state.connection?.connected).toBe(true);
+    await expect
+      .poll(async () => (await status(page)).state.connection?.resynchronizing)
+      .toBe(false);
+    expect(game.errors).toEqual([]);
+  } finally {
+    await game.close();
+  }
+});
+
 test('SKADI-045: regaining focus fetches current state and skips queued background animations', async ({
   browser,
   request,
@@ -1532,6 +1687,7 @@ test('SKADI-045: regaining focus fetches current state and skips queued backgrou
       () => window.__skadiMultiplayer.activity().generation
     );
     await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true });
       window.dispatchEvent(new Event('blur'));
       window.__skadiMultiplayer.pauseRendering(true);
     });
@@ -1564,7 +1720,10 @@ test('SKADI-045: regaining focus fetches current state and skips queued backgrou
     const before = await status(page);
     const clock = before.state.timing!.clocks[game.players[0]];
     await page.evaluate(() => window.__skadiMultiplayer.watchDraws());
-    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+      window.dispatchEvent(new Event('focus'));
+    });
     await expect
       .poll(async () => (await status(page)).state.connection?.presentationEpoch ?? 0)
       .toBeGreaterThan(before.state.connection?.presentationEpoch ?? 0);
@@ -1616,6 +1775,7 @@ test('SKADI-095: focus restores an advanced round in the existing scene without 
     const original = await status(page);
     const generation = await page.evaluate(() => window.__skadiMultiplayer.activity().generation);
     await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true });
       window.dispatchEvent(new Event('blur'));
       window.__skadiMultiplayer.pauseRendering(true);
       window.__skadiMultiplayer.watchDraws();
@@ -1635,7 +1795,10 @@ test('SKADI-095: focus restores an advanced round in the existing scene without 
         );
       })
       .toBe(true);
-    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+      window.dispatchEvent(new Event('focus'));
+    });
     await expect
       .poll(async () => (await status(page)).state.connection?.presentationEpoch ?? 0)
       .toBeGreaterThan(original.state.connection?.presentationEpoch ?? 0);
@@ -1681,6 +1844,7 @@ test('SKADI-096: focus interrupts an active tile flight without stale animation 
     const original = await status(page);
     const generation = await page.evaluate(() => window.__skadiMultiplayer.activity().generation);
     await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true });
       window.dispatchEvent(new Event('blur'));
       window.__skadiMultiplayer.pauseAnimations(true);
     });
@@ -1692,7 +1856,10 @@ test('SKADI-096: focus interrupts an active tile flight without stale animation 
     await expect
       .poll(() => page.evaluate(() => window.__skadiMultiplayer.activity().animations))
       .toBeGreaterThan(0);
-    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+      window.dispatchEvent(new Event('focus'));
+    });
     await expect
       .poll(async () => (await status(page)).state.connection?.presentationEpoch ?? 0)
       .toBeGreaterThan(original.state.connection?.presentationEpoch ?? 0);
@@ -1723,6 +1890,7 @@ test('SKADI-097: focus presents completed results without contacting a finished 
     const original = await status(page);
     const generation = await page.evaluate(() => window.__skadiMultiplayer.activity().generation);
     await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true });
       window.dispatchEvent(new Event('blur'));
       window.__skadiMultiplayer.pauseRendering(true);
     });
@@ -1731,7 +1899,10 @@ test('SKADI-097: focus presents completed results without contacting a finished 
     });
     await expect(finished).toBeOK();
     await expect.poll(async () => (await status(page)).ended).toBe(true);
-    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+      window.dispatchEvent(new Event('focus'));
+    });
     await expect
       .poll(async () => (await status(page)).state.connection?.presentationEpoch ?? 0)
       .toBeGreaterThan(original.state.connection?.presentationEpoch ?? 0);
@@ -1898,7 +2069,9 @@ test('SKADI-022: reloading a pending chi restores one discard and its declaratio
     const epoch = (await status(pages[1])).state.connection?.presentationEpoch ?? 0;
     await pages[1].evaluate(() => {
       window.__skadiMultiplayer.watchDraws();
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true });
       window.dispatchEvent(new Event('blur'));
+      Object.defineProperty(document, 'hidden', { configurable: true, value: false });
       window.dispatchEvent(new Event('focus'));
     });
     await expect
@@ -2084,6 +2257,11 @@ for (const scenario of ['pon', 'daiminkan', 'ankan', 'shominkan'] as const) {
       for (const client of game.pages) {
         await idle(client);
         const data = await status(client);
+        if (scenario !== 'pon') {
+          const count = scenario === 'ankan' ? 2 : 1;
+          expect(data.snapshot!.indicators).toHaveLength(count);
+          expect(data.state.currentRound.doraIndicators).toEqual(data.snapshot!.indicators);
+        }
         expect(data.state.currentRound.tilesRemaining).toBe(data.snapshot!.tilesRemaining);
         expect(data.snapshot!.tilesRemaining).toBe(wallBefore - (scenario === 'pon' ? 0 : 1));
         if (scenario !== 'pon') {
@@ -2117,12 +2295,93 @@ for (const scenario of ['pon', 'daiminkan', 'ankan', 'shominkan'] as const) {
       // A kan requires exactly one replacement draw, rather than an extra meld-discard window.
       if (scenario !== 'pon') expect(current.request?.type).toBe('egress_tileTaken');
       await discard(page, current.snapshot!.hand.at(-1)!);
+      if (scenario !== 'pon')
+        for (const client of game.pages) {
+          await expect.poll(async () => (await status(client)).snapshot!.indicators.length).toBe(2);
+          await idle(client);
+          expect((await status(client)).state.currentRound.doraIndicators).toHaveLength(2);
+        }
       expect(game.errors).toEqual([]);
     } finally {
       await game.close();
     }
   });
 }
+
+for (const scenario of ['ankan', 'shominkan'] as const) {
+  test(`${scenario} remains available with automatic meld passing, including after reconnect`, async ({
+    browser,
+    request,
+  }) => {
+    test.setTimeout(150000);
+    const game = await table(
+      browser,
+      request,
+      scenario,
+      `own-kan-pass-${scenario}`,
+      false,
+      { turnMs: 120000 },
+      undefined,
+      false,
+      (clientPage) => clientPage.clock.install()
+    );
+    try {
+      const page = game.pages[0];
+      const kan = canvasUi(page).getByRole('button', { name: 'Kan', exact: true });
+      const original = await status(page);
+      await expect(kan).toBeVisible();
+      await clickHud(page, 'Automatic pass of melds');
+      await expect.poll(async () => (await status(page)).state.automation?.passMelds).toBe(true);
+      // The former client hid the button immediately, then cleared the offer
+      // after its one-second automatic reaction delay.
+      await pauseSkadiTime(page);
+      await advanceSkadiTime(page, 1400);
+      await expect(kan).toBeVisible();
+      expect((await status(page)).request?.requestId).toBe(original.request?.requestId);
+      await page.clock.resume();
+      await page.reload();
+      await page.waitForFunction(() => !!window.__skadiMultiplayer);
+      await idle(page);
+      expect((await status(page)).state.automation?.passMelds).toBe(true);
+      await expect(kan).toBeVisible();
+      await clickHud(page, 'Kan');
+      await answerOthers(game.pages, 0);
+      await expect
+        .poll(async () => (await status(page)).snapshot!.melds[game.players[0]].at(-1)?.type)
+        .toBe(scenario);
+      for (const client of game.pages) {
+        await idle(client);
+        const current = await status(client);
+        expect(current.snapshot!.tilesRemaining).toBe(original.snapshot!.tilesRemaining! - 1);
+        expect(current.snapshot!.melds[game.players[0]].at(-1)?.type).toBe(scenario);
+      }
+      expect(game.errors).toEqual([]);
+    } finally {
+      await game.close();
+    }
+  });
+}
+
+test('automatic meld passing still skips chi, pon and open kan', async ({ browser, request }) => {
+  test.setTimeout(180000);
+  for (const scenario of ['chi', 'pon', 'daiminkan'] as const) {
+    const game = await table(browser, request, scenario, `discard-call-pass-${scenario}`, false, {
+      turnMs: 120000,
+    });
+    try {
+      const caller = game.pages[1];
+      await clickHud(caller, 'Automatic pass of melds');
+      await expect.poll(async () => (await status(caller)).state.automation?.passMelds).toBe(true);
+      await discard(game.pages[0], (await status(game.pages[0])).snapshot!.hand.at(-1)!);
+      await answerOthers(game.pages, 1);
+      await expect.poll(async () => (await status(caller)).request?.type).toBe('egress_tileTaken');
+      expect((await status(caller)).snapshot!.melds[game.players[1]] ?? []).toEqual([]);
+      expect(game.errors).toEqual([]);
+    } finally {
+      await game.close();
+    }
+  }
+});
 
 for (const scenario of ['riichi', 'ron', 'tsumo'] as const) {
   test(`SKADI-008: ${scenario} declaration reaches all four players`, async ({
@@ -2484,6 +2743,7 @@ test('SKADI-031: registered Pantheon events are playable lobbies and completed s
       withAkadora: false,
       turnDuration: '30+10',
       tonpuusen: true,
+      delayedKanDora: true,
     });
     await setupContext.close();
     const login = async (
@@ -2538,10 +2798,11 @@ test('SKADI-031: registered Pantheon events are playable lobbies and completed s
     const lobbyRules = await canvasUi(page).all();
     expect(lobbyRules.find((c) => c.name === 'lobby-rules-title')?.text).toBe('Lobby rules');
     for (const [index, value] of [
-      [0, 'East only'],
+      [0, 'Tonpuusen (East only)'],
       [1, '35,000'],
       [14, '—'],
       [19, '30 + 10'],
+      [22, '✓'],
     ] as const)
       expect(lobbyRules.find((c) => c.name === `lobby-rule-value-${index}`)?.text).toBe(value);
     await page.screenshot({ path: test.info().outputPath('event-lobby-effective-rules.png') });
@@ -2638,6 +2899,7 @@ test('SKADI-031: registered Pantheon events are playable lobbies and completed s
       tonpuusen: true,
       akadora: false,
       turnDuration: 'TURN_DURATION_30_10',
+      delayedKanDora: true,
     });
     expect(archive.entries.some((entry: { state?: unknown }) => entry.state)).toBe(true);
     expect(

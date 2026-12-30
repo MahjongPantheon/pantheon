@@ -27,6 +27,7 @@ export interface GamingPlacement {
   score: number;
   finishedAt: string;
   friendly?: boolean | null | undefined;
+  practice?: boolean | null | undefined;
 }
 
 export interface GamingAchievement {
@@ -37,6 +38,10 @@ export interface GamingAchievement {
   target: number;
   unlockedAt?: string | null | undefined;
   claimedAt?: string | null | undefined;
+  /**
+   * Stable progression family, independent of translated titles.
+   */
+  family?: string | null | undefined;
 }
 
 export interface ClaimGamingAchievementPayload {
@@ -843,6 +848,22 @@ export async function RecordFriendlySession(
 ): Promise<protoFrey.RecordOnlineSessionResponse> {
   const response = await PBrequest(
     "/common.Mimir/RecordFriendlySession",
+    protoFrey.RecordOnlineSessionPayload.encode(recordOnlineSessionPayload),
+    config,
+  );
+  return protoFrey.RecordOnlineSessionResponse.decode(response);
+}
+
+/**
+ * Older providers must fail closed instead of settling
+ * practice as a ranked game.
+ */
+export async function RecordPracticeSession(
+  recordOnlineSessionPayload: protoFrey.RecordOnlineSessionPayload,
+  config?: ClientConfiguration,
+): Promise<protoFrey.RecordOnlineSessionResponse> {
+  const response = await PBrequest(
+    "/common.Mimir/RecordPracticeSession",
     protoFrey.RecordOnlineSessionPayload.encode(recordOnlineSessionPayload),
     config,
   );
@@ -1945,6 +1966,22 @@ export async function RecordFriendlySessionJSON(
   return protoFrey.RecordOnlineSessionResponseJSON.decode(response);
 }
 
+/**
+ * Older providers must fail closed instead of settling
+ * practice as a ranked game.
+ */
+export async function RecordPracticeSessionJSON(
+  recordOnlineSessionPayload: protoFrey.RecordOnlineSessionPayload,
+  config?: ClientConfiguration,
+): Promise<protoFrey.RecordOnlineSessionResponse> {
+  const response = await JSONrequest(
+    "/common.Mimir/RecordPracticeSession",
+    protoFrey.RecordOnlineSessionPayloadJSON.encode(recordOnlineSessionPayload),
+    config,
+  );
+  return protoFrey.RecordOnlineSessionResponseJSON.decode(response);
+}
+
 export async function GetPantheonEventConfigJSON(
   pantheonEventConfigPayload: PantheonEventConfigPayload,
   config?: ClientConfiguration,
@@ -2958,6 +2995,16 @@ export interface Mimir<Context = unknown> {
   ) =>
     | Promise<protoFrey.RecordOnlineSessionResponse>
     | protoFrey.RecordOnlineSessionResponse;
+  /**
+   * Older providers must fail closed instead of settling
+   * practice as a ranked game.
+   */
+  RecordPracticeSession: (
+    recordOnlineSessionPayload: protoFrey.RecordOnlineSessionPayload,
+    context: Context,
+  ) =>
+    | Promise<protoFrey.RecordOnlineSessionResponse>
+    | protoFrey.RecordOnlineSessionResponse;
   GetPantheonEventConfig: (
     pantheonEventConfigPayload: PantheonEventConfigPayload,
     context: Context,
@@ -3502,6 +3549,18 @@ export function createMimir<Context>(service: Mimir<Context>) {
       RecordFriendlySession: {
         name: "RecordFriendlySession",
         handler: service.RecordFriendlySession,
+        input: {
+          protobuf: protoFrey.RecordOnlineSessionPayload,
+          json: protoFrey.RecordOnlineSessionPayloadJSON,
+        },
+        output: {
+          protobuf: protoFrey.RecordOnlineSessionResponse,
+          json: protoFrey.RecordOnlineSessionResponseJSON,
+        },
+      },
+      RecordPracticeSession: {
+        name: "RecordPracticeSession",
+        handler: service.RecordPracticeSession,
         input: {
           protobuf: protoFrey.RecordOnlineSessionPayload,
           json: protoFrey.RecordOnlineSessionPayloadJSON,
@@ -4448,6 +4507,7 @@ export const GamingPlacement = {
       score: 0,
       finishedAt: "",
       friendly: undefined,
+      practice: undefined,
       ...msg,
     };
   },
@@ -4476,6 +4536,9 @@ export const GamingPlacement = {
     }
     if (msg.friendly != undefined) {
       writer.writeBool(6, msg.friendly);
+    }
+    if (msg.practice != undefined) {
+      writer.writeBool(7, msg.practice);
     }
     return writer;
   },
@@ -4512,6 +4575,10 @@ export const GamingPlacement = {
         }
         case 6: {
           msg.friendly = reader.readBool();
+          break;
+        }
+        case 7: {
+          msg.practice = reader.readBool();
           break;
         }
         default: {
@@ -4557,6 +4624,7 @@ export const GamingAchievement = {
       target: 0,
       unlockedAt: undefined,
       claimedAt: undefined,
+      family: undefined,
       ...msg,
     };
   },
@@ -4588,6 +4656,9 @@ export const GamingAchievement = {
     }
     if (msg.claimedAt != undefined) {
       writer.writeString(7, msg.claimedAt);
+    }
+    if (msg.family != undefined) {
+      writer.writeString(8, msg.family);
     }
     return writer;
   },
@@ -4628,6 +4699,10 @@ export const GamingAchievement = {
         }
         case 7: {
           msg.claimedAt = reader.readString();
+          break;
+        }
+        case 8: {
+          msg.family = reader.readString();
           break;
         }
         default: {
@@ -13517,6 +13592,7 @@ export const GamingPlacementJSON = {
       score: 0,
       finishedAt: "",
       friendly: undefined,
+      practice: undefined,
       ...msg,
     };
   },
@@ -13545,6 +13621,9 @@ export const GamingPlacementJSON = {
     }
     if (msg.friendly != undefined) {
       json["friendly"] = msg.friendly;
+    }
+    if (msg.practice != undefined) {
+      json["practice"] = msg.practice;
     }
     return json;
   },
@@ -13576,6 +13655,10 @@ export const GamingPlacementJSON = {
     const _friendly_ = json["friendly"];
     if (_friendly_) {
       msg.friendly = _friendly_;
+    }
+    const _practice_ = json["practice"];
+    if (_practice_) {
+      msg.practice = _practice_;
     }
     return msg;
   },
@@ -13611,6 +13694,7 @@ export const GamingAchievementJSON = {
       target: 0,
       unlockedAt: undefined,
       claimedAt: undefined,
+      family: undefined,
       ...msg,
     };
   },
@@ -13642,6 +13726,9 @@ export const GamingAchievementJSON = {
     }
     if (msg.claimedAt != undefined) {
       json["claimedAt"] = msg.claimedAt;
+    }
+    if (msg.family != undefined) {
+      json["family"] = msg.family;
     }
     return json;
   },
@@ -13680,6 +13767,10 @@ export const GamingAchievementJSON = {
     const _claimedAt_ = json["claimedAt"] ?? json["claimed_at"];
     if (_claimedAt_) {
       msg.claimedAt = _claimedAt_;
+    }
+    const _family_ = json["family"];
+    if (_family_) {
+      msg.family = _family_;
     }
     return msg;
   },

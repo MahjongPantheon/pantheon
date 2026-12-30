@@ -332,58 +332,73 @@ test('PWA-003: Zen installation and offline reload fetch no loading backgrounds 
   }
 });
 
-test('PWA-005: a first direct game load retains its prepared models, sound and tile layout offline', async ({
-  page,
-  context,
-}) => {
-  test.setTimeout(90_000);
-  test.skip(!process.env.SKADI_PWA_URL, 'Run with Skadi/tests/pwa.sh against a production preview');
-  const proxy = await pwaProxy();
-  await page.setViewportSize({ width: 960, height: 576 });
-  const board = () =>
-    page.locator('canvas.applicationCanvas').evaluate((canvas) => {
-      const native = canvas as HTMLCanvasElement & {
-        skadiScene(): { tiles: { id: number; side: number; zone: string; matrix: number[] }[] };
-      };
-      return native.skadiScene().tiles.map(({ id, side, zone, matrix }) => ({
-        id,
-        side,
-        zone,
-        matrix,
-      }));
-    });
-  const artwork = () => page.screenshot({ clip: { x: 158, y: 480, width: 675, height: 80 } });
-  const ready = () =>
-    expect(canvasUi(page).getByRole('button', { name: 'Settings', exact: true })).toBeVisible({
-      timeout: 20_000,
-    });
-  try {
-    await page.goto(proxy.origin + '/?preview=initial-deal');
-    await ready();
-    await page.evaluate(controlled);
-    await page.waitForLoadState('networkidle');
-    const audio = await page.evaluate(() =>
-      performance
-        .getEntriesByType('resource')
-        .map((entry) => entry.name)
-        .filter((url) => new URL(url).pathname.endsWith('.mp3'))
+for (const style of ['original', 'aligned']) {
+  test(`PWA-005: a first direct game load retains ${style}${style === 'original' ? ' annotated' : ''} artwork and its prepared models, sound and tile layout offline`, async ({
+    page,
+    context,
+  }) => {
+    test.setTimeout(90_000);
+    test.skip(
+      !process.env.SKADI_PWA_URL,
+      'Run with Skadi/tests/pwa.sh against a production preview'
     );
-    expect(audio.length).toBeGreaterThan(10);
-    await expect
-      .poll(async () =>
-        (await page.evaluate(cachedResources)).filter((url) => url.endsWith('.glb'))
-      )
-      .toHaveLength(4);
-    await expect.poll(() => page.evaluate(cachedResources)).toEqual(expect.arrayContaining(audio));
-    const before = await board();
-    const beforeArtwork = await artwork();
-    await context.setOffline(true);
-    expect((await page.reload())?.fromServiceWorker()).toBe(true);
-    await ready();
-    expect(await board()).toEqual(before);
-    expect((await artwork()).equals(beforeArtwork)).toBe(true);
-  } finally {
-    await context.setOffline(false);
-    await proxy.close();
-  }
-});
+    const proxy = await pwaProxy();
+    await page.addInitScript((value) => {
+      localStorage.setItem('skadi.tileArtwork', value);
+      localStorage.setItem('skadi.tileLabels', String(value === 'original'));
+    }, style);
+    await page.setViewportSize({ width: 960, height: 576 });
+    const board = () =>
+      page.locator('canvas.applicationCanvas').evaluate((canvas) => {
+        const native = canvas as HTMLCanvasElement & {
+          skadiScene(): { tiles: { id: number; side: number; zone: string; matrix: number[] }[] };
+        };
+        return native.skadiScene().tiles.map(({ id, side, zone, matrix }) => ({
+          id,
+          side,
+          zone,
+          matrix,
+        }));
+      });
+    const artwork = () => page.screenshot({ clip: { x: 158, y: 480, width: 675, height: 80 } });
+    const ready = () =>
+      expect(canvasUi(page).getByRole('button', { name: 'Settings', exact: true })).toBeVisible({
+        timeout: 20_000,
+      });
+    try {
+      await page.goto(proxy.origin + '/?preview=initial-deal');
+      await ready();
+      await page.evaluate(controlled);
+      await page.waitForLoadState('networkidle');
+      const audio = await page.evaluate(() =>
+        performance
+          .getEntriesByType('resource')
+          .map((entry) => entry.name)
+          .filter((url) => new URL(url).pathname.endsWith('.mp3'))
+      );
+      expect(audio.length).toBeGreaterThan(10);
+      await expect
+        .poll(async () =>
+          (await page.evaluate(cachedResources)).filter((url) => url.endsWith('.glb'))
+        )
+        .toHaveLength(4);
+      await expect
+        .poll(() => page.evaluate(cachedResources))
+        .toEqual(expect.arrayContaining(audio));
+      const atlasPath = new RegExp(`/assets/tile-values-${style}-`);
+      await expect
+        .poll(async () => (await page.evaluate(cachedResources)).some((url) => atlasPath.test(url)))
+        .toBe(true);
+      const before = await board();
+      const beforeArtwork = await artwork();
+      await context.setOffline(true);
+      expect((await page.reload())?.fromServiceWorker()).toBe(true);
+      await ready();
+      expect(await board()).toEqual(before);
+      expect((await artwork()).equals(beforeArtwork)).toBe(true);
+    } finally {
+      await context.setOffline(false);
+      await proxy.close();
+    }
+  });
+}

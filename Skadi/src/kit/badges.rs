@@ -40,28 +40,6 @@ impl Ui {
       ui.named_image(source, icon_name, [x + 18., y + 18., 36., 36.]);
       ui.left(value, [x + 72., y, w - 96., h], 30., GOLD);
       ui.tag(&format!("{name}-label"));
-      if command.is_some() {
-        let circle = ui.measure_rect([x + w - 24., y + h - 24., 24., 24.]);
-        let cx = circle[0] + circle[2] / 2.;
-        let cy = circle[1] + circle[3] / 2.;
-        ui.c.save();
-        ui.c.set_fill_style_str(GOLD);
-        ui.c.begin_path();
-        let _ = ui
-          .c
-          .arc(cx, cy, circle[2] / 2. - 1., 0., std::f64::consts::TAU);
-        ui.c.fill();
-        ui.c.set_stroke_style_str(PANEL);
-        ui.c.set_line_width(2.);
-        ui.c.begin_path();
-        ui.c.move_to(cx - 5., cy);
-        ui.c.line_to(cx + 5., cy);
-        ui.c.move_to(cx, cy - 5.);
-        ui.c.line_to(cx, cy + 5.);
-        ui.c.stroke();
-        ui.c.restore();
-        ui.region(&format!("{name}-plus"), "", "img", circle);
-      }
     };
     if let Some(command) = command {
       self.btn_content(command, "", [x, y, w, h], false, content);

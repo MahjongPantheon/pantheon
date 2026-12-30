@@ -23,7 +23,15 @@ import { BotMatch } from './BotMatch';
 import type { LiveMatchOptions } from '../worker/LiveMatch/LiveMatch';
 import { startingSeats } from '../util/startingSeats';
 
+import {
+  gameLaunchLease,
+  gameLaunchSeconds,
+  playerGame,
+  releasePlayerGame,
+} from '../util/liveGames';
+
 export type BotMatchInfo = {
+  ownerToken?: string;
   human: number;
   lobbyId: number;
   players: number[];
@@ -41,16 +49,20 @@ export async function createBotMatch(
   options: BotMatchOptions = {}
 ) {
   const gameId = v4();
+  await playerGame(client, human);
   if (await client.get(friendlyPlayer(human), null))
     throw new Error('Player is in a friendly room');
   if (
     !(await client.compareAndSet([
       { key: playerInGame(human), before: null, after: gameId },
+      { key: gameLaunchLease(gameId), before: null, after: gameId, ttl: gameLaunchSeconds },
       { key: friendlyPlayer(human), before: null, after: null },
     ]))
   ) {
     const existingId = await client.get<string>(playerInGame(human));
-    const existing = await client.get<BotMatchInfo>(aiGameInfo(existingId));
+    const existing = await client.get<BotMatchInfo | null>(aiGameInfo(existingId), null);
+    if (!existing && (await client.get(gameLaunchLease(existingId), null))) return;
+    if (!existing) throw new Error('Finish the current session first');
     if (existing.human !== human) throw new Error('Finish the current session first');
     if (options.challenge && existing.characterChallenge?.id !== options.challenge.id)
       throw new Error('Finish the current session first');
@@ -68,6 +80,7 @@ export async function createBotMatch(
   try {
     const characterChallenge = await options.challenge?.claim(gameId);
     const info: BotMatchInfo = {
+      ownerToken: v4(),
       human,
       lobbyId,
       players: startingSeats([human, -1, -2, -3]),
@@ -86,8 +99,9 @@ export async function createBotMatch(
     });
   } catch (error) {
     if (match) await match.close();
-    else if ((await client.get(playerInGame(human), '')) === gameId)
-      await client.remove(playerInGame(human));
+    else await releasePlayerGame(client, human, gameId);
     throw error;
+  } finally {
+    await client.compareAndSet([{ key: gameLaunchLease(gameId), before: gameId, after: null }]);
   }
 }

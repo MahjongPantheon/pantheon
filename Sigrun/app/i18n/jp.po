@@ -1525,7 +1525,7 @@ msgstr "三槓子"
 
 #: app/helpers/yaku.ts:133:34
 msgid "Sanshoku"
-msgstr "三色同顺"
+msgstr "三色同順"
 
 #: app/helpers/yaku.ts:137:34
 msgid "Sanshoku doukou"
@@ -2068,3 +2068,15 @@ msgstr "役満！"
 
 #~ msgid "Uma bonus type"
 #~ msgstr "ウマの種類"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx
+msgid "Delayed kan-dora reveal"
+msgstr "槓ドラの後めくり"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately."
+msgstr "大明槓・加槓の槓ドラは、打牌時または次の嶺上牌を引く直前にめくります。暗槓は即めくりです。"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the next discard or kan declaration. Closed kans reveal immediately."
+msgstr "大明槓・加槓の槓ドラは、次の打牌または槓宣言と同時にめくります。暗槓は即めくりです。"

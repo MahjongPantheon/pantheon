@@ -195,7 +195,7 @@ export interface RecordOnlineSessionPayload {
   matchId: string;
   lobbyId: number;
   /**
-   * Initial seat order breaks ties. Four seats; explicit AI practice and event games are excluded.
+   * Initial seat order breaks ties. Four seats; event games are excluded.
    */
   players: OnlineSessionPlayer[];
   /**
@@ -206,6 +206,11 @@ export interface RecordOnlineSessionPayload {
    * Friendly matches are recorded in history without rating, statistics or wallet rewards.
    */
   friendly?: boolean | null | undefined;
+  /**
+   * Completed AI practice is history-only, without ratings,
+   * statistics or rewards.
+   */
+  practice?: boolean | null | undefined;
 }
 
 export interface GamingAccountsClaimPayload {
@@ -5691,6 +5696,7 @@ export const RecordOnlineSessionPayload = {
       players: [],
       game: undefined,
       friendly: undefined,
+      practice: undefined,
       ...msg,
     };
   },
@@ -5720,6 +5726,9 @@ export const RecordOnlineSessionPayload = {
     }
     if (msg.friendly != undefined) {
       writer.writeBool(5, msg.friendly);
+    }
+    if (msg.practice != undefined) {
+      writer.writeBool(6, msg.practice);
     }
     return writer;
   },
@@ -5754,6 +5763,10 @@ export const RecordOnlineSessionPayload = {
         }
         case 5: {
           msg.friendly = reader.readBool();
+          break;
+        }
+        case 6: {
+          msg.practice = reader.readBool();
           break;
         }
         default: {
@@ -13644,6 +13657,7 @@ export const RecordOnlineSessionPayloadJSON = {
       players: [],
       game: undefined,
       friendly: undefined,
+      practice: undefined,
       ...msg,
     };
   },
@@ -13669,6 +13683,9 @@ export const RecordOnlineSessionPayloadJSON = {
     }
     if (msg.friendly != undefined) {
       json["friendly"] = msg.friendly;
+    }
+    if (msg.practice != undefined) {
+      json["practice"] = msg.practice;
     }
     return json;
   },
@@ -13703,6 +13720,10 @@ export const RecordOnlineSessionPayloadJSON = {
     const _friendly_ = json["friendly"];
     if (_friendly_) {
       msg.friendly = _friendly_;
+    }
+    const _practice_ = json["practice"];
+    if (_practice_) {
+      msg.practice = _practice_;
     }
     return msg;
   },

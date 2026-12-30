@@ -8,7 +8,7 @@ including reusable bot-player identities and the Ready barrier.
 ## Preconditions
 
 Development containers and migrated Frey/Mimir databases. Run
-`./run e2e dev online-tournament.spec.ts --workers=1 --retries=0`.
+`./run e2e dev online-tournament.spec.ts --project=chromium-isolated --no-deps --workers=1 --retries=0`.
 
 ## Steps and expected results
 

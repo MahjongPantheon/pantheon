@@ -17,10 +17,12 @@
 
 // Expand only compression. Node transforms, mesh parts and authored materials
 // are retained and interpreted by Rust. No meshoptimizer code ships to browsers.
+import { rustDimensions } from './tile-model.mjs';
 import { MeshoptDecoder } from '../node_modules/meshoptimizer/meshopt_decoder.mjs';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 await MeshoptDecoder.ready;
+await writeFile(resolve(process.argv[2], 'tile_dimensions.rs'), rustDimensions());
 const root = new URL('../assets/models/', import.meta.url);
 for (const name of (await readdir(root)).filter((file) => file.endsWith('.glb'))) {
   const input = await readFile(new URL(name, root));

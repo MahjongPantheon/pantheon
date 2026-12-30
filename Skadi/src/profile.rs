@@ -36,6 +36,30 @@ pub(crate) fn is_tab(command: &str) -> bool {
   TABS.iter().any(|tab| tab.0 == command)
 }
 
+/// Retain earned rewards and reveal only the next unfinished target per family.
+fn visible_achievements(p: &V) -> Vec<&V> {
+  let items = p["achievements"].list();
+  let mut next = std::collections::HashMap::<&str, i32>::new();
+  for item in items {
+    let family = item["family"].s();
+    if !family.is_empty() && item["unlockedAt"].s().is_empty() {
+      next
+        .entry(family)
+        .and_modify(|target| *target = (*target).min(item["target"].n()))
+        .or_insert(item["target"].n());
+    }
+  }
+  items
+    .iter()
+    .filter(|item| {
+      let family = item["family"].s();
+      family.is_empty()
+        || !item["unlockedAt"].s().is_empty()
+        || next.get(family) == Some(&item["target"].n())
+    })
+    .collect()
+}
+
 impl Ui {
   fn profile_text(&mut self, name: &str, text: &str, r: Rect, size: f64, color: &str) {
     self.left(text, r, size, color);
@@ -101,11 +125,12 @@ impl Ui {
       let height = if history {
         (s["profileHistory"].list().len().clamp(1, 20) * HISTORY_ROW_HEIGHT + 16) as f64
       } else if achievements {
+        let visible = visible_achievements(p);
         let mut y = 0.;
         for category in ["Yakuman", "Matches", "Results"] {
-          let rows = p["achievements"]
-            .list()
+          let rows = visible
             .iter()
+            .copied()
             .filter(|a| {
               a["category"] == category
                 && (category != "Yakuman" || !a["unlockedAt"].s().is_empty())
@@ -183,7 +208,9 @@ impl Ui {
       self.region(&name, game["date"].s(), "row", [left, top, w, 144.]);
       self.groups.push(name);
       self.left(
-        &if game["friendly"].yes() {
+        &if game["practice"].yes() {
+          format!("{} · {}", game["date"].s(), self.tr("AI practice"))
+        } else if game["friendly"].yes() {
           format!("{} · {}", game["date"].s(), self.tr("Friendly match"))
         } else {
           game["date"].s().into()
@@ -309,7 +336,7 @@ impl Ui {
     let placements: Vec<_> = p["placements"]
       .list()
       .iter()
-      .filter(|game| !game["friendly"].yes())
+      .filter(|game| !game["friendly"].yes() && !game["practice"].yes())
       .collect();
     if placements.is_empty() {
       self.profile_text(
@@ -534,7 +561,7 @@ impl Ui {
       let left = x + i as f64 * w / 4.;
       self.profile_text(
         &format!("ranking-{i}"),
-        &format!("{} {}: {:.1}%", self.tr("Place"), i + 1, fraction * 100.),
+        &format!("# {}: {:.1}%", i + 1, fraction * 100.),
         [left, y + 1034., w / 4. - 12., 32.],
         22.,
         TEXT,
@@ -555,6 +582,7 @@ impl Ui {
   }
 
   fn profile_achievements(&mut self, p: &V, x: f64, y: f64, w: f64, s: &V) {
+    let visible = visible_achievements(p);
     let mut top = y;
     for (category, title) in [
       ("Yakuman", "Achieved yakumans"),
@@ -569,9 +597,9 @@ impl Ui {
         GOLD,
       );
       top += 48.;
-      let rows: Vec<_> = p["achievements"]
-        .list()
+      let rows: Vec<_> = visible
         .iter()
+        .copied()
         .filter(|a| {
           a["category"] == category && (category != "Yakuman" || !a["unlockedAt"].s().is_empty())
         })
@@ -680,5 +708,50 @@ impl Ui {
       }
       top += rows.len().div_ceil(2) as f64 * 110. + 20.;
     }
+  }
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+  use serde_json::json;
+  #[test]
+  fn tiers_keep_all_earned_rewards_and_the_next_unfinished_target_per_family() {
+    let p = json!({"achievements":[
+      {"id":"next","family":"played","target":100},
+      {"id":"first","family":"played","target":1,"unlockedAt":"done","claimedAt":"claimed"},
+      {"id":"unclaimed","family":"played","target":10,"unlockedAt":"done"},
+      {"id":"future","family":"played","target":1000},
+      {"id":"win-first","family":"won","target":1},
+      {"id":"win-future","family":"won","target":10},
+      {"id":"legacy-1","target":1}, {"id":"legacy-1000","target":1000}
+    ]});
+    assert_eq!(
+      visible_achievements(&p)
+        .iter()
+        .map(|a| a["id"].s())
+        .collect::<Vec<_>>(),
+      vec![
+        "next",
+        "first",
+        "unclaimed",
+        "win-first",
+        "legacy-1",
+        "legacy-1000"
+      ]
+    );
+  }
+  #[test]
+  fn completion_not_claiming_reveals_the_next_tier() {
+    let mut p = json!({"achievements":[
+      {"id":"one","family":"played","target":1,"unlockedAt":"done"},
+      {"id":"ten","family":"played","target":10},
+      {"id":"hundred","family":"played","target":100}
+    ]});
+    assert_eq!(visible_achievements(&p).len(), 2);
+    p["achievements"][0]["claimedAt"] = "claimed".into();
+    assert_eq!(visible_achievements(&p).len(), 2);
+    p["achievements"][1]["unlockedAt"] = "done".into();
+    assert_eq!(visible_achievements(&p).len(), 3);
   }
 }

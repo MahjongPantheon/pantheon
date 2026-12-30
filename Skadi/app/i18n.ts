@@ -133,6 +133,39 @@ export const i18n = new I18nService(storage);
 
 /** Native labels must use the same plural-aware catalogue lookup as DOM views. */
 export function nativeText(text: string, args: string[] = []) {
+  if (text === 'Help popups') return i18n._t('Help popups');
+  if (text === 'Numbers and letters') return i18n._t('Numbers and letters');
+  if (text === 'Full dora highlight') return i18n._t('Full dora highlight');
+  if (text === 'AI practice') return i18n._t('AI practice');
+  if (text === 'Log out') return i18n._t('Log out');
+  if (text === 'Mail') return i18n._t('Mail');
+  if (text === 'Server notifications and messages')
+    return i18n._t('Server notifications and messages');
+  if (text === 'Server announcements, maintenance notices and rewards.')
+    return i18n._t('Server announcements, maintenance notices and rewards.');
+  if (text === 'Refill 1,000 coins') return i18n._t('Refill 1,000 coins');
+  if (text === 'Place: %1') return i18n._t('Place: %1', [args[0]]);
+  if (text === 'Highlight waits') return i18n._t('Highlight waits');
+  if (text === 'Highlight tsumogiri') return i18n._t('Highlight tsumogiri');
+  if (text === 'Point change: %1') return i18n._t('Point change: %1', [args[0]]);
+  if (text === 'Loser: %1') return i18n._t('Loser: %1', [args[0]]);
+  if (text === 'Tenpai: %1') return i18n._t('Tenpai: %1', [args[0]]);
+  if (text === 'No tenpai players') return i18n._t('No tenpai players');
+  if (text === 'Previous action by viewed player')
+    return i18n._t('Previous action by viewed player');
+  if (text === 'Next action by viewed player') return i18n._t('Next action by viewed player');
+  if (text === 'Keep automatic winning between rounds')
+    return i18n._t('Keep automatic winning between rounds');
+  if (text === 'Tile model') return i18n._t('Tile model');
+  if (text === 'Rounded') return i18n._t('Rounded');
+  if (text === 'Sharp') return i18n._t('Sharp');
+  if (text === 'Sloppy discard') return i18n._t('Sloppy discard');
+  if (text === 'On') return i18n._t('On');
+  if (text === 'Off') return i18n._t('Off');
+  if (text === 'Tile preview') return i18n._t('Tile preview');
+  if (text === 'Tile artwork') return i18n._t('Tile artwork');
+  if (text === 'Original') return i18n._t('Original');
+  if (text === 'Photo layout') return i18n._t('Photo layout');
   if (text === 'Add bot') return i18n._t('Add bot');
   if (text === 'Remove bot') return i18n._t('Remove bot');
   if (text === 'Friendly match') return i18n._t('Friendly match');
@@ -141,8 +174,12 @@ export function nativeText(text: string, args: string[] = []) {
   if (text === 'Copy join link') return i18n._t('Copy join link');
   if (text === 'Waiting for player') return i18n._t('Waiting for player');
   if (text === 'Starting match…') return i18n._t('Starting match…');
-  if (text === 'Share the join link. The game starts when all four players are ready.')
-    return i18n._t('Share the join link. The game starts when all four players are ready.');
+  if (text === 'Waiting for players… (%1/%2 ready)')
+    return i18n._t('Waiting for players… (%1/%2 ready)', args);
+  if (text === 'Waiting for next round…') return i18n._t('Waiting for next round…');
+  if (text === 'Start match') return i18n._t('Start match');
+  if (text === 'When everyone is ready, the room owner can start the match.')
+    return i18n._t('When everyone is ready, the room owner can start the match.');
   if (text === '%1 left') return i18n._nt(['%1 left', '%1 left'], Number(args[0]), args);
   if (
     text ===

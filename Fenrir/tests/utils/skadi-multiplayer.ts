@@ -32,6 +32,7 @@ type Tile = {
 };
 type Status = {
   state: {
+    automation?: MatchAutomation;
     isAiMatch?: boolean;
     currentBotPlayers?: number[];
     playersDataCache: Record<
@@ -54,6 +55,7 @@ type Status = {
       canDiscard?: boolean;
       isFuriten?: boolean;
       hand: number[];
+      doraIndicators: number[];
       melds: Meld[][];
       discards: number[][];
       actions: { canDoChi?: number[][]; canDoPon?: number[][] };
@@ -137,7 +139,8 @@ export async function table(
   fastPlayback = false,
   timing?: { turnMs?: number; reserveMs?: number; roundResultsMs?: number },
   spectatorDelay?: number,
-  hasTouch = false
+  hasTouch = false,
+  beforeNavigation?: (page: Page) => Promise<void>
 ) {
   const server = process.env.NJORD_MULTIPLAYER_URL!;
   const lobby = Math.floor(Math.random() * 1_000_000) + 1_000_000;
@@ -151,6 +154,7 @@ export async function table(
     )
   );
   const pages = await Promise.all(contexts.map((context) => context.newPage()));
+  if (beforeNavigation) await Promise.all(pages.map(beforeNavigation));
   const errors: string[] = [];
   for (const page of pages) page.on('pageerror', (error) => errors.push(error.message));
   const players = pages.map((_, index) => lobby * 4 + index);

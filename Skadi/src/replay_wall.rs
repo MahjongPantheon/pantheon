@@ -267,28 +267,14 @@ impl Wall {
 impl Ui {
   fn result_face(&mut self, id: i32, rect: [f64; 4]) {
     let [x, y, w, h] = self.measure_rect(rect);
-    let width = w.min(h * 2. / 3.);
-    let height = width * 1.5;
-    if self.v.red && matches!(id, 19 | 55 | 91) {
-      if let Some(face) = self.a.red_face(id) {
-        let _ = self.c.draw_image_with_html_canvas_element_and_dw_and_dh(
-          face,
-          x + (w - width) / 2.,
-          y + (h - height) / 2.,
-          width,
-          height,
-        );
-      }
-    } else if let Some(face) = self.a.image(&crate::model::face(id / 4)) {
-      let _ = self.c.draw_image_with_html_image_element_and_dw_and_dh(
-        face,
-        x + (w - width) / 2.,
-        y + (h - height) / 2.,
-        width,
-        height,
-      );
-    }
+    self.a.draw_value(
+      &self.c,
+      id,
+      self.v.red,
+      crate::tile::fit(id / 4, [x, y, w, h]),
+    );
   }
+
   pub fn replay_wall(&mut self, s: &V) {
     let mut wall = std::mem::take(&mut self.replay_wall);
     wall.draw(self, s);
@@ -342,6 +328,7 @@ impl Ui {
   fn fit_viewport(&mut self, s: &V, draw: fn(&mut Ui, &V)) {
     let [left, top, zoom] = viewport(s);
     let hit = self.hits.len();
+    let hints = self.hints.len();
     let areas = self.scroll_areas.len();
     let records = self.controls.borrow().len();
     let snow_start = self.snow_surfaces.borrow().len();
@@ -370,6 +357,10 @@ impl Ui {
       if let Some((_, bar)) = self.scrollbars.get_mut(&item.name) {
         bar.track = transform(bar.track);
       }
+    }
+    for item in self.hints.iter_mut().skip(hints) {
+      item.rect = transform(item.rect);
+      item.clip = item.clip.map(transform);
     }
     for (rect, _, scale) in self.scroll_areas.iter_mut().skip(areas) {
       *rect = transform(*rect);

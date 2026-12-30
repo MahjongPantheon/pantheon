@@ -1,0 +1,62 @@
+{
+  "original": {
+    "sourceSha256": "44ef64c6c99e319bc4c896d568cbe8114b09f0dd366e199efad844fb29fd42dd",
+    "avifSha256": "c66cdd0d673a52ed56290b87139f8f30e083887d6edd304eef382a1603cd12f3",
+    "encoderArgs": [
+      "-j",
+      "2",
+      "-d",
+      "10",
+      "-y",
+      "422",
+      "--min",
+      "24",
+      "--max",
+      "24",
+      "--minalpha",
+      "24",
+      "--maxalpha",
+      "24"
+    ]
+  },
+  "aligned": {
+    "sourceSha256": "d0c1acd47833abcb1e48c5f467ccf2f8e67c2d56602f85af554134ae43df73e4",
+    "avifSha256": "c41f5dd9f68ea252f1c13b70e46e1eb64e2faee495cf8c2573e275a63cf024d3",
+    "encoderArgs": [
+      "-j",
+      "2",
+      "-d",
+      "10",
+      "-y",
+      "422",
+      "--min",
+      "24",
+      "--max",
+      "24",
+      "--minalpha",
+      "24",
+      "--maxalpha",
+      "24"
+    ]
+  },
+  "warlock": {
+    "sourceSha256": "b192718d9fc878c15487fc3351b4c90b6cca2e6aa1f6f7eda6f4023c5a5d4d28",
+    "avifSha256": "f5fac36d68861713a9f4068e507cbf47716236b77b735464f4bb1df697d27167",
+    "encoderArgs": [
+      "-j",
+      "2",
+      "-d",
+      "10",
+      "-y",
+      "422",
+      "--min",
+      "24",
+      "--max",
+      "24",
+      "--minalpha",
+      "24",
+      "--maxalpha",
+      "24"
+    ]
+  }
+}

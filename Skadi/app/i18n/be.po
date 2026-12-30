@@ -458,7 +458,10 @@ msgstr "Згарнуць кіраванне праглядам"
 
 #: app/i18n/achievements.ts:14:25
 msgid "Collect %1 dora"
-msgstr "Сабраць %1 дора"
+msgid_plural "Collect %1 dora"
+msgstr[0] "Сабраць %1 дору"
+msgstr[1] "Сабраць %1 доры"
+msgstr[2] "Сабраць %1 дор"
 
 #: src/menu.rs
 msgid "Common lobby"
@@ -2486,7 +2489,10 @@ msgstr[2] "Выйграць %1 раздач на месцы %2"
 
 #: app/i18n/achievements.ts:16:57
 msgid "Win with %1 dora"
-msgstr "Выйграць з %1 дора"
+msgid_plural "Win with %1 dora"
+msgstr[0] "Выйграць з %1 дорай"
+msgstr[1] "Выйграць з %1 дорамі"
+msgstr[2] "Выйграць з %1 дорамі"
 
 #: app/gui/settings/backgroundCatalog.ts:127:14
 msgid "Wind on the orchard bank"
@@ -3751,3 +3757,154 @@ msgstr "Дадаць бота"
 
 msgid "Remove bot"
 msgstr "Выдаліць бота"
+
+#: app/i18n.ts
+msgid "Tile artwork"
+msgstr "Малюнкі на тайлах"
+
+#: app/i18n.ts
+msgid "Original"
+msgstr "Арыгінал"
+
+#: app/i18n.ts
+msgid "Photo layout"
+msgstr "Паводле фота"
+
+#: app/i18n.ts:136
+msgid "Tile model"
+msgstr "Мадэль тайла"
+
+#: app/i18n.ts:137
+msgid "Rounded"
+msgstr "Закругленая"
+
+#: app/i18n.ts:138
+msgid "Sharp"
+msgstr "Вуглаватая"
+
+#: app/i18n.ts:139
+msgid "Sloppy discard"
+msgstr "Нядбайны скід"
+
+#: app/i18n.ts:140
+msgid "On"
+msgstr "Укл."
+
+#: app/i18n.ts:141
+msgid "Off"
+msgstr "Выкл."
+
+#: app/i18n.ts:142
+msgid "Tile preview"
+msgstr "Перадпрагляд тайла"
+
+#: app/i18n.ts
+msgid "Start match"
+msgstr "Пачаць гульню"
+
+#: app/i18n.ts
+msgid "When everyone is ready, the room owner can start the match."
+msgstr "Калі ўсе будуць гатовыя, уладальнік пакоя зможа пачаць гульню."
+
+#: app/i18n.ts
+msgid "Waiting for players… (%1/%2 ready)"
+msgstr "Чаканне гульцоў… (гатовыя %1/%2)"
+
+#: app/i18n.ts
+msgid "Waiting for next round…"
+msgstr "Чаканне наступнай раздачы…"
+
+#: app/i18n/lobbyRules.ts
+msgid "Delayed kan-dora reveal"
+msgstr "Адкладзенае адкрыццё кандоры"
+
+#: app/i18n.ts
+msgid "Keep automatic winning between rounds"
+msgstr "Захоўваць аўтавыйгрыш паміж раздачамі"
+
+#: app/i18n.ts
+msgid "Previous action by viewed player"
+msgstr "Папярэдняе дзеянне выбранага гульца"
+
+#: app/i18n.ts
+msgid "Next action by viewed player"
+msgstr "Наступнае дзеянне выбранага гульца"
+
+#: app/i18n.ts
+msgid "Point change: %1"
+msgstr "Змена ачкоў: %1"
+
+#: app/i18n.ts
+msgid "Loser: %1"
+msgstr "Той, хто прайграў: %1"
+
+#: app/i18n.ts
+msgid "Tenpai: %1"
+msgstr "Тэмпай: %1"
+
+#: app/i18n.ts
+msgid "No tenpai players"
+msgstr "Ніхто не ў тэмпаі"
+
+#: app/i18n.ts
+msgid "Highlight waits"
+msgstr "Падсвятляць чаканні"
+
+#: app/i18n.ts
+msgid "Highlight tsumogiri"
+msgstr "Падсвятляць цумогіры"
+
+#: app/i18n.ts
+msgid "Mail"
+msgstr "Пошта"
+
+#: app/i18n.ts
+msgid "Server announcements, maintenance notices and rewards."
+msgstr "Аб’явы сервера, паведамленні пра тэхнічныя працы і ўзнагароды."
+
+#: app/i18n.ts
+msgid "Log out"
+msgstr "Выйсці з акаўнта"
+
+#: app/i18n.ts
+msgid "Numbers and letters"
+msgstr "Лічбы і літары"
+
+#: app/i18n.ts
+msgid "Full dora highlight"
+msgstr "Падсвятляць дору цалкам"
+
+#: app/i18n.ts
+msgid "AI practice"
+msgstr "Гульня з ШІ"
+
+#: app/i18n.ts
+msgid "Hanchan (East–South)"
+msgstr "Ханчан (Усход–Поўдзень)"
+
+#: app/i18n.ts
+msgid "Tonpuusen (East only)"
+msgstr "Тонпусен (толькі Усход)"
+
+#: app/i18n.ts
+msgid "If nobody has %1 points when the scheduled winds end, play continues for at most one extra wind (%2). In that wind, reaching the target ends the game after the hand. Dealer repeats can extend the final round."
+msgstr "Калі да канца запланаваных кругоў ніхто не набраў %1 ачкоў, гульня працягваецца яшчэ не больш за адзін круг (%2). У ім дасягненне мэты завяршае гульню пасля раздачы. Паўторы дылера могуць падоўжыць апошні раўнд."
+
+#: app/i18n.ts
+msgid "No extra wind is played. Dealer repeats can extend the final round."
+msgstr "Дадатковага круга няма. Паўторы дылера могуць падоўжыць апошні раўнд."
+
+#: app/i18n.ts
+msgid "Help popups"
+msgstr "Падказкі"
+
+#: app/i18n.ts
+msgid "Server notifications and messages"
+msgstr "Апавяшчэнні і паведамленні сервера"
+
+#: app/i18n/achievements.ts:31
+msgid "Win %1 game at %2 seat"
+msgid_plural "Win %1 games at %2 seat"
+msgstr[0] "Выйграць %1 гульню на месцы «%2»"
+msgstr[1] "Выйграць %1 гульні на месцы «%2»"
+msgstr[2] "Выйграць %1 гульняў на месцы «%2»"

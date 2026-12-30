@@ -159,11 +159,26 @@ export class MenuModel {
       payload: { roomId: room.id, ready: !own.ready },
     });
   }
+  startFriendly() {
+    const state = this.store.redux.getState(),
+      room = state.friendlyRoom;
+    if (
+      !room ||
+      room.ownerId !== this.credentials.getPersonId() ||
+      room.status !== 'waiting' ||
+      state.friendlyPending ||
+      !state.connection?.connected ||
+      !room.players.every((player) => player?.ready)
+    )
+      return;
+    this.store.dispatch({ type: 'EGRESS_FRIENDLY_START', payload: { roomId: room.id } });
+  }
   setFriendlyBot(slot: number, bot: boolean) {
     const state = this.store.redux.getState(),
       room = state.friendlyRoom;
     if (
       !room ||
+      room.ownerId !== this.credentials.getPersonId() ||
       room.status !== 'waiting' ||
       state.friendlyPending ||
       !state.connection?.connected ||
@@ -795,7 +810,7 @@ export class MenuModel {
     socket.connect();
     this.changed();
   }
-  private stopWatch() {
+  stopWatch() {
     clearInterval(this.watchTimer);
     this.watchSocket?.disconnect();
     this.watchSocket = undefined;
@@ -901,7 +916,12 @@ export class MenuModel {
         this.matchmakingExitApproved = false;
       }
       this.wasWaiting = !!state.isWaitingForMatch;
-      if (this.screen === 'friendly' && state.currentMatchId) this.friendlyGame = true;
+      if (
+        state.currentMatchId &&
+        (this.screen === 'friendly' ||
+          (this.screen === 'characters' && this.returnScreen === 'friendly'))
+      )
+        this.friendlyGame = true;
       if (this.friendlyGame && !state.currentMatchId) {
         this.friendlyGame = false;
         this.screen = 'home';
@@ -935,7 +955,7 @@ export class MenuModel {
 
   async start() {
     const guest = readGuestSession();
-    if (guest && (!this.credentials.getPersonId() || this.guest)) {
+    if (guest && guest.autoLogin !== false && (!this.credentials.getPersonId() || this.guest)) {
       this.credentials.setPersonId(guest.personId);
       this.credentials.setAuthToken(guest.authToken);
     }
@@ -1026,6 +1046,26 @@ export class MenuModel {
     this.screen = screen;
     this.error = '';
     this.changed();
+  }
+
+  get canLogout() {
+    return (
+      this.authenticated &&
+      !this.disposed &&
+      !this.pending &&
+      !this.authenticating &&
+      !this.issuedPhrase &&
+      !this.embeddedLoginLocked &&
+      !this.store.redux.getState().currentMatchId
+    );
+  }
+
+  logout(exit: () => void) {
+    if (!this.canLogout || this.requestMatchmakingExit(() => this.logout(exit))) return;
+    if (this.store.redux.getState().friendlyRoom)
+      this.store.dispatch({ type: 'EGRESS_FRIENDLY_LEAVE' });
+    this.openLogin();
+    exit();
   }
 
   async register() {
@@ -1435,12 +1475,19 @@ export class MenuModel {
     return !zenMode() || !['shop', 'characters', 'SILVER', 'GOLD', 'draw-result'].includes(screen);
   }
 
-  open(screen: MenuScreen) {
+  open(screen: MenuScreen, shopKind?: ShopTab) {
     if (this.screen === 'welcome' || screen === 'welcome' || this.pending || !this.canOpen(screen))
       return;
     if (screen === 'events' && !this.hasEventLobbies) return;
     if (this.guest && !['home', 'lobby', 'watch'].includes(screen)) return;
     if (!this.canRestoreNavigation({ ...this.navigation, screen })) return;
+    if (screen === 'shop' && shopKind !== undefined) {
+      this.shopKind = shopKind;
+      if (this.screen === 'shop') {
+        this.changed();
+        return;
+      }
+    }
     if (screen !== 'watch') this.stopWatch();
     if (screen !== 'profile') this.historyRequest?.controller.abort();
     if (screen === 'profile' && this.screen !== 'profile') {
@@ -1505,9 +1552,16 @@ export class MenuModel {
         : 'home',
     };
     if (this.guest && !['home', 'lobby', 'watch', 'friendly'].includes(navigation.screen)) return;
-    if (this.screen === 'friendly' && navigation.screen !== 'friendly')
+    const keepsFriendly =
+      navigation.screen === 'friendly' ||
+      (navigation.screen === 'characters' && navigation.returnScreen === 'friendly');
+    if (this.store.redux.getState().friendlyRoom && !keepsFriendly)
       this.store.dispatch({ type: 'EGRESS_FRIENDLY_LEAVE' });
-    if (navigation.screen === 'friendly' && this.screen !== 'friendly') {
+    if (
+      navigation.screen === 'friendly' &&
+      this.screen !== 'friendly' &&
+      !this.store.redux.getState().friendlyRoom
+    ) {
       this.openFriendly(this.friendlyTarget);
       return;
     }
@@ -1857,6 +1911,12 @@ export class MenuModel {
     }
   }
 
+  private refreshFriendlyProfile() {
+    const room = this.store.redux.getState().friendlyRoom;
+    if (room?.status === 'waiting')
+      this.store.dispatch({ type: 'EGRESS_FRIENDLY_ROOM', payload: { roomId: room.id } });
+  }
+
   async select(characterId: string) {
     if (
       zenMode() ||
@@ -1874,6 +1934,7 @@ export class MenuModel {
       const result = await this.api.selectOnlineCharacter(characterId);
       ++this.collectionRevision;
       this.collection = result;
+      this.refreshFriendlyProfile();
     } catch {
       this.error = () => i18n._t('Unable to select this teammate. Please try again.');
     } finally {
@@ -1914,6 +1975,7 @@ export class MenuModel {
           );
       ++this.collectionRevision;
       this.collection = result;
+      this.refreshFriendlyProfile();
     } catch {
       this.error = () => i18n._t('Unable to update this outfit. Please try again.');
     } finally {

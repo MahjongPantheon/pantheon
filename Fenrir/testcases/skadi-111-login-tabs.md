@@ -1,6 +1,6 @@
 # SKADI-111: Isolated native authentication tabs
 
-Run `./run task Fenrir run skadi-login-tabs.spec.ts --project=chromium --workers=1 --retries=0`.
+Run `./run task Fenrir run skadi-login-tabs.spec.ts --no-deps --workers=1 --retries=0`.
 
 - At 1280px and 960px landscape widths and 2x density, Forseti's native active tab
   joins its content. Inactive tabs are darker and 3 CSS pixels shorter.

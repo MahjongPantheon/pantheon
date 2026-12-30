@@ -6231,6 +6231,7 @@ export const RulesetConfig = {
       turnDuration: TurnDuration._fromInt(0),
       disableDoraHighlights: void 0,
       disableWaitPopups: void 0,
+      delayedKanDora: void 0,
       ...msg
     };
   },
@@ -6384,6 +6385,9 @@ export const RulesetConfig = {
     }
     if (msg.disableWaitPopups != void 0) {
       writer.writeBool(50, msg.disableWaitPopups);
+    }
+    if (msg.delayedKanDora != void 0) {
+      writer.writeBool(52, msg.delayedKanDora);
     }
     return writer;
   },
@@ -6600,6 +6604,10 @@ export const RulesetConfig = {
         }
         case 50: {
           msg.disableWaitPopups = reader.readBool();
+          break;
+        }
+        case 52: {
+          msg.delayedKanDora = reader.readBool();
           break;
         }
         default: {
@@ -12489,6 +12497,7 @@ export const RulesetConfigJSON = {
       turnDuration: TurnDuration._fromInt(0),
       disableDoraHighlights: void 0,
       disableWaitPopups: void 0,
+      delayedKanDora: void 0,
       ...msg
     };
   },
@@ -12649,6 +12658,9 @@ export const RulesetConfigJSON = {
     }
     if (msg.disableWaitPopups != void 0) {
       json["disableWaitPopups"] = msg.disableWaitPopups;
+    }
+    if (msg.delayedKanDora != void 0) {
+      json["delayedKanDora"] = msg.delayedKanDora;
     }
     return json;
   },
@@ -12855,6 +12867,10 @@ export const RulesetConfigJSON = {
     const _disableWaitPopups_ = json["disableWaitPopups"] ?? json["disable_wait_popups"];
     if (_disableWaitPopups_) {
       msg.disableWaitPopups = _disableWaitPopups_;
+    }
+    const _delayedKanDora_ = json["delayedKanDora"] ?? json["delayed_kan_dora"];
+    if (_delayedKanDora_) {
+      msg.delayedKanDora = _delayedKanDora_;
     }
     return msg;
   }

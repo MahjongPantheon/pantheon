@@ -47,4 +47,4 @@ done
 [[ -n $ready ]] || { cat "$fixture_log"; echo 'Njord fixture did not become ready.' >&2; exit 1; }
 read -r _ fixture_url fixture_pid <<< "$ready"
 echo "Real Redis fixture ready; log: $fixture_log"
-./run exec Fenrir env SKADI_URL=http://skadi.pantheon.local NJORD_MULTIPLAYER_URL="$fixture_url" bash tasks.sh run skadi-multiplayer.spec.ts --project=chromium --workers=1 --retries=0 "$@"
+./run exec Fenrir env SKADI_URL=http://skadi.pantheon.local NJORD_MULTIPLAYER_URL="$fixture_url" bash tasks.sh run skadi-multiplayer.spec.ts --project=chromium-isolated --no-deps --workers=1 --retries=0 "$@"

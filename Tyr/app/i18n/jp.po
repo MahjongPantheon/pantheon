@@ -481,7 +481,7 @@ msgstr "三槓子"
 
 #: app/helpers/yaku.ts:215:34 app/helpers/yaku.ts:216:39
 msgid "Sanshoku"
-msgstr "三色同顺"
+msgstr "三色同順"
 
 #: app/helpers/yaku.ts:221:34 app/helpers/yaku.ts:222:39
 msgid "Sanshoku doukou"

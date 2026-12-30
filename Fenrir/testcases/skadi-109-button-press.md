@@ -8,7 +8,7 @@ Its hit target stays fixed too. Moving outside or removing keyboard focus cancel
 the press and restores the normal surface and shadow. Capture both visual states.
 
 ```sh
-./run task Fenrir run skadi-button-press.spec.ts --project=chromium --workers=1 --retries=0
+./run task Fenrir run skadi-button-press.spec.ts --no-deps --workers=1 --retries=0
 ```
 
 The test uses screenshots and real input without replacing drawing or event handlers.

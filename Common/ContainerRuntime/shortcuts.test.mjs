@@ -686,7 +686,7 @@ test('failed development creation, launch or preparation never announces readine
   }
 });
 
-test('Skadi E2E starts only its inspection server against an existing source stack', () => {
+test('Skadi E2E starts inspection and tournament notifications against an existing source stack', () => {
   const result = run(['e2e', 'skadi']);
   assert.equal(result.status, 0, result.stderr);
   const start = result.commands.find(({ args }) => args.includes('up'));
@@ -696,14 +696,17 @@ test('Skadi E2E starts only its inspection server against an existing source sta
   assert.ok(start.args.includes('--force-recreate'));
   assert.deepEqual(
     start.args.filter((arg) => arg.endsWith('.pantheon.internal')),
-    ['skadi.pantheon.internal']
+    ['mimir.pantheon.internal', 'skadi.pantheon.internal']
   );
   assert.ok(!has(result.commands, 'tasks.sh build'));
+  assert.ok(has(result.commands, 'ps --all -q mimir.pantheon.internal'));
   assert.ok(has(result.commands, 'ps --all -q skadi.pantheon.internal'));
   assert.ok(
     result.commands
       .filter(({ args }) => args.includes('ps') && args.includes('--all'))
-      .every(({ args }) => args.at(-1) === 'skadi.pantheon.internal')
+      .every(({ args }) =>
+        ['mimir.pantheon.internal', 'skadi.pantheon.internal'].includes(args.at(-1))
+      )
   );
   for (const options of [
     { actualMode: 'image' },

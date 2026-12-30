@@ -19,6 +19,7 @@ import { test } from './utils/addon-test';
 import { type Page } from '@playwright/test';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { clickInterface, interfaceControls, interfaceScreen } from './utils/skadi-interface';
+import { pauseSkadiTime } from './utils/skadi-clock';
 
 type HeaderSample = {
   time: number;
@@ -49,14 +50,16 @@ test('ticket and crystal controls show complete counts in bottom-right badges', 
   for (const width of [1280, 640]) {
     await page.setViewportSize({ width, height: width === 1280 ? 800 : 420 });
     for (const amount of [0, 12, 123456]) {
-      await page.evaluate(async (value) => {
-        const path = '/app/testing/sceneInspection.ts';
-        const scene = (await import(path)).currentScene();
-        const state = scene.state();
+      await page.locator('.applicationCanvas').evaluate((element, value) => {
+        const canvas = element as HTMLCanvasElement & {
+          skadiState(): { account: { silverTickets: number; goldTickets: number }; gems: number };
+          skadiApply(state: object): void;
+        };
+        const state = canvas.skadiState();
         state.account.silverTickets = value;
         state.account.goldTickets = value;
         state.gems = value;
-        scene.client.update(JSON.stringify(state), performance.now());
+        canvas.skadiApply(state);
       }, amount);
       const value = new Intl.NumberFormat('en').format(amount);
       await expect
@@ -99,8 +102,10 @@ test('ticket and crystal controls show complete counts in bottom-right badges', 
 test('menu headers fade out, move shared controls, then fade in new controls in sequence', async ({
   page,
 }, info) => {
+  await page.clock.install();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await home(page);
+  await pauseSkadiTime(page);
   const initial = await interfaceControls(page);
   expect(initial.find((control) => control.name === 'player-nickname')!.bounds.x).toBe(18);
   await page.evaluate(() => {
@@ -136,6 +141,20 @@ test('menu headers fade out, move shared controls, then fade in new controls in 
     requestAnimationFrame(capture);
   });
   await clickInterface(page, 'player-nickname');
+  await expect
+    .poll(
+      async () => {
+        await page.clock.runFor(16);
+        return page.evaluate(
+          () =>
+            (window as unknown as { __menuHeaderTrace: Recording }).__menuHeaderTrace.samples
+              .length > 0
+        );
+      },
+      { intervals: [0] }
+    )
+    .toBe(true);
+  await page.clock.runFor(450);
   await expect
     .poll(() =>
       page.evaluate(
@@ -179,9 +198,7 @@ test('menu headers fade out, move shared controls, then fade in new controls in 
   await page.screenshot({ path: info.outputPath('profile-header.png') });
 });
 
-test('shop and character buttons keep their visibility rules at the bottom right', async ({
-  page,
-}, info) => {
+test('only the character button remains in the bottom-right corner', async ({ page }, info) => {
   test.setTimeout(90_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const [screen, visible] of [
@@ -200,7 +217,8 @@ test('shop and character buttons keep their visibility rules at the bottom right
     );
     await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
     const ui = canvasUi(page);
-    for (const title of ['Shop', 'My team']) {
+    await expect(ui.getByRole('button', { name: 'Shop', exact: true })).toHaveCount(0);
+    for (const title of ['My team']) {
       const button = ui.getByRole('button', { name: title, exact: true });
       if (visible) await expect(button).toBeVisible();
       else await expect(button).toBeHidden();
@@ -211,17 +229,14 @@ test('shop and character buttons keep their visibility rules at the bottom right
       await page.evaluate(() => window.__skadiUi.frame());
       const canvas = (await page.locator('.applicationCanvas').boundingBox())!;
       const scale = canvas.width / 1280;
-      const shop = await ui.getByRole('button', { name: 'Shop', exact: true }).boundingBox();
       const characters = await ui
         .getByRole('button', { name: 'My team', exact: true })
         .boundingBox();
-      for (const bounds of [shop, characters]) {
+      for (const bounds of [characters]) {
         expect(bounds.width).toBeCloseTo(72 * scale, 0);
         expect(bounds.height).toBeCloseTo(72 * scale, 0);
         expect(canvas.y + canvas.height - bounds.y - bounds.height).toBeCloseTo(18 * scale, 0);
       }
-      expect(characters.y).toBe(shop.y);
-      expect(characters.x - shop.x - shop.width).toBeCloseTo(8 * scale, 0);
       expect(canvas.x + canvas.width - characters.x - characters.width).toBeCloseTo(18 * scale, 0);
       if (screen === 'home')
         await page.screenshot({ path: info.outputPath(`bottom-corner-actions-${width}.png`) });
@@ -252,9 +267,8 @@ test('hidden header buttons leave no gaps and reduced motion applies the final l
   expect(
     packed.filter(
       (control) =>
-        ['coin-count', 'ticket-SILVER', 'ticket-GOLD', 'shop-open', 'characters-open'].includes(
-          control.name
-        ) && control.visible
+        ['coin-count', 'ticket-SILVER', 'ticket-GOLD', 'characters-open'].includes(control.name) &&
+        control.visible
     )
   ).toEqual([]);
   expect(await page.evaluate(() => window.__skadiUi.state().headerPhase)).toBe('idle');
@@ -270,12 +284,12 @@ async function checkBalanceTransition(page: Page, screen: 'shop' | 'messages') {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await home(page);
   const homeControls = await interfaceControls(page);
-  expect(homeControls.find((control) => control.name === screen + '-open-icon')?.visible).toBe(
-    true
-  );
+  const entry = screen === 'shop' ? 'gem-count' : 'messages-open';
+  const icon = screen === 'shop' ? 'gem-icon' : 'messages-open-icon';
+  expect(homeControls.find((control) => control.name === icon)?.visible).toBe(true);
   await page.screenshot({
     path: test.info().outputPath(screen + '-button.png'),
-    clip: homeControls.find((control) => control.name === screen + '-open')!.bounds,
+    clip: homeControls.find((control) => control.name === entry)!.bounds,
   });
   const before = (await interfaceControls(page)).find((control) => control.name === 'coin-count')!
     .bounds.x;
@@ -301,7 +315,7 @@ async function checkBalanceTransition(page: Page, screen: 'shop' | 'messages') {
     };
     requestAnimationFrame(capture);
   });
-  await clickInterface(page, screen + '-open');
+  await clickInterface(page, entry);
   await interfaceScreen(page, screen);
   await expect
     .poll(() =>

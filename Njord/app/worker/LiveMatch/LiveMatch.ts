@@ -15,6 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
+import { releaseGame, releaseGamePlayers } from '../../util/liveGames';
 import { eventAssistance } from '../../../../Common/gameAssistance';
 import {
   canSendSticker,
@@ -28,11 +29,9 @@ import { IRedisClient } from '../../util/RedisClient';
 import {
   LiveMatchCommand,
   LiveMatchUpdate,
-  liveGameInfo,
   liveGameIngress,
   liveGameEgress,
   gameData,
-  playerInGame,
 } from '../../util/redisSchema';
 import { makeNewState, serializeState, type CurrentState } from '../CurrentState';
 import { GameStateManager } from '../GameManager/GameStateManager';
@@ -124,6 +123,10 @@ export class LiveMatch {
   private readonly readyPlayers = new Set<number>();
   private ended = false;
   private finished = false;
+  private closing = false;
+  private cleanupDone = false;
+  private endPublished = false;
+  private finalizing?: Promise<void>;
   private firstHandFinished = false;
   private pausedAt?: number;
   private challengeHeartbeat?: ReturnType<typeof setInterval>;
@@ -190,6 +193,18 @@ export class LiveMatch {
       this.onReplayCompleted = options.onReplayCompleted;
     }
     this.onCompleted = info.lobbyId > 0 ? options.onCompleted : undefined;
+    const practice =
+      info.human !== undefined &&
+      info.human > 0 &&
+      !info.friendly &&
+      info.players.filter((id) => id > 0).length === 1 &&
+      info.players.includes(info.human) &&
+      info.players.filter(isPracticeBotId).length === 3 &&
+      this.bots.length === 3 &&
+      new Set(this.bots.map((bot) => bot.playerId)).size === 3 &&
+      this.bots.every(
+        (bot) => isPracticeBotId(bot.playerId) && info.players.includes(bot.playerId)
+      );
     this.onRankedCompleted =
       info.lobbyId === 0 &&
       info.players.length === 4 &&
@@ -197,20 +212,21 @@ export class LiveMatch {
         (id) =>
           id > 0 ||
           isGuestId(id) ||
-          (info.friendly === true && isPracticeBotId(id)) ||
+          ((info.friendly === true || practice) && isPracticeBotId(id)) ||
           (isPoolBotId(id) && info.poolBots?.some((bot) => bot.id === id))
       ) &&
       info.players.some((id) => id > 0) &&
       (!this.bots.length ||
-        (info.friendly === true &&
+        ((info.friendly === true || practice) &&
           this.bots.every(
-            (bot) => isPracticeBotId(bot.playerId) && info.botPlayers?.includes(bot.playerId)
+            (bot) =>
+              isPracticeBotId(bot.playerId) && (practice || info.botPlayers?.includes(bot.playerId))
           )) ||
         (info.poolBots?.length === this.bots.length &&
           this.bots.every((bot) =>
             info.poolBots?.some((profile) => profile.id === bot.playerId)
           ))) &&
-      !info.human &&
+      (!info.human || practice) &&
       !info.characterChallenge
         ? options.onRankedCompleted
         : undefined;
@@ -356,7 +372,13 @@ export class LiveMatch {
         ? Math.min(command.receivedAt!, Date.now())
         : Date.now();
     const next = this.serial.then(async () => {
-      if (this.ended || this.challengeSubmission || !this.humans.includes(command.player)) return;
+      if (
+        this.ended ||
+        this.closing ||
+        this.challengeSubmission ||
+        !this.humans.includes(command.player)
+      )
+        return;
       if (command.type === 'leaveChallenge') {
         if (this.info.characterChallenge && [...this.connections.values()].includes(command.player))
           await this.close();
@@ -754,11 +776,12 @@ export class LiveMatch {
         await this.archiveCompleted();
       if (batch.some(({ action }) => action.type === 'egress_handReady')) {
         for (const player of this.humans) {
+          const previous = this.matchAutomation(player);
           const automation = {
             sortHand: true,
-            win: false,
+            win: previous.win,
             passMelds: false,
-            drawDiscard: this.matchAutomation(player).drawDiscard,
+            drawDiscard: previous.drawDiscard,
           };
           this.automation.set(player, automation);
           await this.publish({ type: 'automation', player, automation });
@@ -1237,6 +1260,7 @@ export class LiveMatch {
     try {
       this.rankedPayload ??= {
         ...(this.info.friendly ? { friendly: true } : {}),
+        ...(this.info.human !== undefined ? { practice: true } : {}),
         matchId: this.gameId,
         lobbyId: this.info.lobbyId,
         game: JSON.stringify(
@@ -1261,7 +1285,35 @@ export class LiveMatch {
   }
 
   async close() {
-    if (this.ended) return;
+    if (this.ended) return this.finishClose();
+    this.closing = true;
+    this.cancelLeaveTimer();
+    clearInterval(this.challengeHeartbeat);
+    clearTimeout(this.decisionTimer);
+    for (const timer of this.botTimers.values()) clearTimeout(timer);
+    this.botTimers.clear();
+    // Once closing starts, an ended/forfeited table must not block a new game
+    // while durable rewards, rankings or replay delivery finish in the background.
+    try {
+      if (!(await releaseGamePlayers(this.client, this.gameId, this.info))) {
+        // A retried tournament may have relaunched the same ID with a new owner.
+        // Dispose this old owner without canceling its successor's feed or data.
+        this.ended = true;
+        this.cleanupDone = true;
+        this.endPublished = true;
+        for (const timer of this.disconnectedTimers.values()) clearTimeout(timer);
+        this.disconnectedTimers.clear();
+        this.bots.forEach((bot) => bot.disconnect());
+        this.pending.clear();
+        this.outbox.length = 0;
+        this.botStickerOutbox.length = 0;
+        await this.finishClose();
+        return;
+      }
+    } catch (error) {
+      this.retryClose(error);
+      return;
+    }
     clearInterval(this.challengeHeartbeat);
     if (this.info.characterChallenge && !this.challengeResult) {
       const challenge = this.info.characterChallenge;
@@ -1333,33 +1385,56 @@ export class LiveMatch {
     this.pending.clear();
     this.outbox.length = 0;
     this.botStickerOutbox.length = 0;
-    await this.stop?.();
-    await this.publish({
-      type: 'ended',
-      ...(this.finished || this.challengeResult
-        ? {
-            result: {
-              players: this.engine.state.players,
-              scores: this.engine.state.scores,
-              ...(this.challengeResult ? { characterChallenge: this.challengeResult } : {}),
-              ...(this.finished && this.onReplayCompleted
-                ? { replayLink: replayLink(this.gameId) }
-                : {}),
-              ...(this.ratingChanges ? { ratingChanges: this.ratingChanges } : {}),
-            },
-          }
-        : {}),
-    });
-    for (const player of this.humans) {
-      if ((await this.client.get<string>(playerInGame(player), '')) === this.gameId) {
-        await this.client.remove(playerInGame(player));
+    await this.finishClose();
+  }
+
+  private finishClose(): Promise<void> {
+    this.finalizing ??= (async () => {
+      try {
+        if (!this.cleanupDone) {
+          const owned = await releaseGame(this.client, this.gameId, this.info);
+          if (!owned) this.endPublished = true;
+          this.cleanupDone = true;
+        }
+        await this.stop?.();
+        this.stop = undefined;
+        if (!this.endPublished) {
+          await this.publish({
+            type: 'ended',
+            ...(this.finished || this.challengeResult
+              ? {
+                  result: {
+                    players: this.engine.state.players,
+                    scores: this.engine.state.scores,
+                    ...(this.challengeResult ? { characterChallenge: this.challengeResult } : {}),
+                    ...(this.finished && this.onReplayCompleted
+                      ? { replayLink: replayLink(this.gameId) }
+                      : {}),
+                    ...(this.ratingChanges ? { ratingChanges: this.ratingChanges } : {}),
+                  },
+                }
+              : {}),
+          });
+          this.endPublished = true;
+        }
+        clearTimeout(this.rankingRetry);
+      } catch (error) {
+        this.retryClose(error);
       }
-    }
-    await this.client.remove(liveGameInfo(this.gameId));
-    for (const bot of this.info.poolBots ?? [])
-      if ((await this.client.get(poolBotLease(bot.id), '')) === this.gameId)
-        await this.client.remove(poolBotLease(bot.id));
-    await this.client.remove(gameData(this.gameId));
+    })().finally(() => {
+      this.finalizing = undefined;
+    });
+    return this.finalizing;
+  }
+
+  private retryClose(error: unknown) {
+    console.error('Live match cleanup will be retried', this.gameId, error);
+    clearTimeout(this.rankingRetry);
+    this.rankingRetry = setTimeout(() => {
+      const next = this.serial.then(() => this.close());
+      this.serial = next.catch(console.error);
+    }, 5000);
+    this.rankingRetry.unref?.();
   }
 
   private async touchChallenge() {

@@ -182,36 +182,59 @@ export function gamingAchievements(counters: GamingCounters) {
     category: string;
     progress: number;
     target: number;
+    family: string;
   }> = [];
-  const add = (id: string, title: string, category: string, progress: number, target: number) =>
-    items.push({ id, title, category, progress, target });
+  const add = (
+    id: string,
+    title: string,
+    category: string,
+    progress: number,
+    target: number,
+    family = id
+  ) => items.push({ id, title, category, progress, target, family });
   for (const target of [1, 10, 100, 1000]) {
-    add(`played-${target}`, `Play ${target} matches`, 'Matches', counters.matches, target);
-    add(`won-${target}`, `Win ${target} matches`, 'Matches', counters.places[0], target);
+    add(
+      `played-${target}`,
+      `Play ${target} matches`,
+      'Matches',
+      counters.matches,
+      target,
+      'played'
+    );
+    add(`won-${target}`, `Win ${target} matches`, 'Matches', counters.places[0], target, 'won');
     ['East', 'South', 'West', 'North'].forEach((wind, index) =>
       add(
         `wind-${index}-${target}`,
         `Win ${target} hands as ${wind}`,
         'Matches',
         counters.winds[index],
-        target
+        target,
+        `wind-${index}`
       )
     );
   }
   for (const target of [10, 100, 1000]) {
-    add(`dora-${target}`, `Collect ${target} dora`, 'Results', counters.dora, target);
+    add(`dora-${target}`, `Collect ${target} dora`, 'Results', counters.dora, target, 'dora');
     [50000, 75000, 90000].forEach((score, index) =>
       add(
         `score-${score}-${target}`,
         `Finish above ${score.toLocaleString('en-US')} points ${target} times`,
         'Results',
         counters.highScores[index],
-        target
+        target,
+        `score-${score}`
       )
     );
   }
   for (const target of [3, 5, 7, 9, 11, 13])
-    add(`hand-dora-${target}`, `Win with ${target} dora`, 'Results', counters.maxDora, target);
+    add(
+      `hand-dora-${target}`,
+      `Win with ${target} dora`,
+      'Results',
+      counters.maxDora,
+      target,
+      'hand-dora'
+    );
   const yakumans = [
     'Kokushi musou (13-sided)',
     'Kokushi musou',

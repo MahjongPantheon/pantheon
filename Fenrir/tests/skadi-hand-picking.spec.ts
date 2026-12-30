@@ -17,6 +17,7 @@
 
 import { test } from './utils/addon-test';
 import { expect } from '@playwright/test';
+import { skadiSceneInspectionModule } from './utils/skadi-hud';
 
 test.use({ hasTouch: true });
 
@@ -163,13 +164,15 @@ for (const input of ['mouse', 'touch']) {
   });
 }
 
-test('replay hand picking follows the cropped physical table', async ({ page }) => {
+test('the cropped replay hand stays visible without tile hover or discard targets', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 960, height: 720 });
   await page.goto(new URL('/__scene-tests__', process.env.SKADI_URL).href);
   await page.waitForFunction(() => (window as any).__skadiSceneTest);
   await page.evaluate(() => (window as any).__skadiSceneTest.whenIdle());
-  await page.evaluate(async () => {
-    const path = '/app/testing/sceneInspection.ts';
+  const inspection = await skadiSceneInspectionModule(page);
+  await page.evaluate(async (path) => {
     const { currentScene } = await import(path);
     const scene = currentScene();
     const state = scene.state();
@@ -185,25 +188,37 @@ test('replay hand picking follows the cropped physical table', async ({ page }) 
     await new Promise<void>((resolve) => {
       requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
     });
-  });
-  const pairs = await page.evaluate(async () => {
-    const path = '/app/testing/sceneInspection.ts';
+  }, inspection);
+  const pairs = await page.evaluate(async (path) => {
     const { currentScene } = await import(path);
     const scene = currentScene();
     const hits = JSON.parse(scene.client.inspect());
     return JSON.parse(scene.client.scene_inspect())
       .tiles.filter((tile: any) => tile.side === 0 && tile.zone === 'hand')
       .map((tile: any) => ({
+        id: tile.tileId,
         tile: tile.bounds,
         hit: hits.find((hit: any) => hit.name === 'tile:' + tile.tileId)?.rect,
       }));
-  });
+  }, inspection);
   expect(pairs).toHaveLength(14);
   for (const pair of pairs) {
-    expect(pair.hit).toBeDefined();
-    for (let axis = 0; axis < 4; axis++)
-      expect(Math.abs(pair.tile[axis] - pair.hit[axis])).toBeLessThan(2);
+    expect(pair.tile.every(Number.isFinite)).toBe(true);
+    expect(pair.hit).toBeUndefined();
   }
+  const point = await page.evaluate(
+    (tileId) => (window as any).__skadiSceneTest.pointForTile({ tileId, seat: 0, zone: 'hand' }),
+    pairs[6].id
+  );
+  await page.mouse.move(point.x, point.y);
+  await page.mouse.click(point.x, point.y);
+  await page.evaluate(() => (window as any).__skadiSceneTest.whenIdle());
+  const after = await page.evaluate(() => (window as any).__skadiSceneTest.inspect());
+  const hand = after.tiles.filter((tile: any) => tile.seat === 0 && tile.zone === 'hand');
+  expect(hand).toHaveLength(14);
+  expect(hand.every((tile: any) => tile.visible)).toBe(true);
+  expect(hand.every((tile: any) => tile.hoverOffset === 0)).toBe(true);
+  expect(after.actions).toEqual([]);
 });
 
 test('another player declaration cannot cancel a hand reorder or replay its old order', async ({

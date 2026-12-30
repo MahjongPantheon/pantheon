@@ -40,7 +40,7 @@ async function fixture({ players = [1, -1, -2, -3], challenge = true } = {}) {
       awardedGems: !payload.forfeited && payload.playerScore > payload.targetScore ? 0 : 5,
     })
   );
-  const ranked = vi.fn();
+  const ranked = vi.fn().mockResolvedValue([]);
   const archive = vi.fn();
   const match = new LiveMatch(
     redis,
@@ -106,7 +106,7 @@ it('settles the actual target score without ranking, saving or linking a replay'
 });
 
 it('still archives ordinary practice and returns its replay link', async () => {
-  const { match, settle, archive, updates, react } = await fixture({ challenge: false });
+  const { match, settle, ranked, archive, updates, react } = await fixture({ challenge: false });
   const next = match.engine.nextRound.bind(match.engine);
   match.engine.nextRound = () => next(makeScenario('tsumo', match.engine.state));
   await match.receive({ type: 'ready', player: 1, connectionId: 'tab' });
@@ -116,6 +116,7 @@ it('still archives ordinary practice and returns its replay link', async () => {
   await vi.advanceTimersByTimeAsync(2000); // Allow all three bots to confirm the result.
   expect(settle).not.toHaveBeenCalled();
   expect(archive).toHaveBeenCalledOnce();
+  expect(ranked).toHaveBeenCalledWith(expect.objectContaining({ practice: true }));
   expect(updates.at(-1)).toMatchObject({
     type: 'ended',
     result: { replayLink: expect.stringContaining(match.gameId) },

@@ -34,10 +34,13 @@ export class WebSocketApi {
     if (this.requestedFriendly === 'create') this.socket?.emit('createFriendlyRoom');
     else this.socket?.emit('joinFriendlyRoom', { roomId: this.requestedFriendly });
   };
-  friendlyRoom(roomId?: string) {
-    this.requestedFriendly = roomId ?? 'create';
+  private retryFriendly() {
     clearInterval(this.friendlyTimer);
     this.friendlyTimer = setInterval(this.sendFriendly, 5000);
+  }
+  friendlyRoom(roomId?: string) {
+    this.requestedFriendly = roomId ?? 'create';
+    this.retryFriendly();
     this.sendFriendly();
   }
   leaveFriendlyRoom(roomId?: string) {
@@ -47,6 +50,9 @@ export class WebSocketApi {
   }
   setFriendlyReady(roomId: string, ready: boolean) {
     if (this._authenticated) this.socket?.emit('setFriendlyReady', { roomId, ready });
+  }
+  startFriendlyRoom(roomId: string) {
+    if (this._authenticated) this.socket?.emit('startFriendlyRoom', { roomId });
   }
   setFriendlyBot(data: ClientSideClientToServerPayloads['setFriendlyBot']) {
     if (this._authenticated) this.socket?.emit('setFriendlyBot', data);
@@ -156,6 +162,7 @@ export class WebSocketApi {
       )
         return;
       this.requestedFriendly = data.id;
+      clearInterval(this.friendlyTimer);
       this._listeners.friendlyRoom.forEach((cb) => cb(data));
     },
     friendlyRoomLeft: () => {
@@ -166,7 +173,7 @@ export class WebSocketApi {
       if (data.reason !== 'unavailable') {
         this.requestedFriendly = undefined;
         clearInterval(this.friendlyTimer);
-      }
+      } else if (this.requestedFriendly) this.retryFriendly();
       this._listeners.friendlyRoomFailed.forEach((cb) => cb(data));
     },
     latencyProbe: (data) => this._listeners.latencyProbe.forEach((cb) => cb(data)),
@@ -249,12 +256,13 @@ export class WebSocketApi {
       this.matchId = data.matchId;
       this._aiMatch = data.withAi === true;
       this._listeners.matchReady.forEach((cb) => cb(data));
+      const { drawDiscard } = initialAutomation();
       if (this.recovering)
         this.socket?.emit('syncGame', {
           syncId: this.recoveryRequest!,
-          drawDiscard: initialAutomation().drawDiscard,
+          drawDiscard,
         });
-      else this.socket?.emit('gameReady', { drawDiscard: initialAutomation().drawDiscard });
+      else this.socket?.emit('gameReady', { drawDiscard });
     },
     matchmakingFailed: (data) => this._listeners.matchmakingFailed.forEach((cb) => cb(data)),
     matchmakingCancelled: (data) => this._listeners.matchmakingCancelled.forEach((cb) => cb(data)),
@@ -308,10 +316,12 @@ export class WebSocketApi {
   };
 
   private readonly onInactive = () => {
-    this.inactive = true;
+    // A visible window keeps receiving and presenting live decisions. Refocusing
+    // it must not disable the very click that brought the player back.
+    if (document.hidden) this.inactive = true;
   };
   private readonly onFocus = () => {
-    if (!this.inactive || document.hidden) return;
+    if (document.hidden || (!this.inactive && (!this.matchId || this._authenticated))) return;
     this.inactive = false;
     this.recoverGame();
   };

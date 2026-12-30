@@ -3049,6 +3049,17 @@ msgstr ""
 msgid "Prizes are sent when the tournament is finished. They can be claimed once and disappear seven days after claiming."
 msgstr ""
 
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "Delayed kan-dora reveal"
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately."
+msgstr ""
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the next discard or kan declaration. Closed kans reveal immediately."
+
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:119:22
 msgid "Allow late registration"
 msgstr ""

@@ -12,5 +12,5 @@ must stay behind the scores, with a translucent backing for readability.
 The confirmation countdown belongs in the bottom-left, followed by a middot and the
 winning-hand number, clear of the Continue button.
 
-Run `./run task Fenrir run skadi-portrait-framing.spec.ts --project=chromium --workers=1 --retries=0`.
+Run `./run task Fenrir run skadi-portrait-framing.spec.ts --no-deps --workers=1 --retries=0`.
 The test saves lobby and results screenshots for visual review.

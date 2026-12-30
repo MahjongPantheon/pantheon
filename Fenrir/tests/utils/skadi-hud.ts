@@ -52,6 +52,14 @@ export async function skadiSceneModules(page: Page) {
   return { resources, queue };
 }
 
+/** Resolve the inspector attached by the running page, including its Vite timestamp. */
+export async function skadiSceneInspectionModule(page: Page) {
+  const source = await (await page.request.get(new URL('/web/main.ts', page.url()).href)).text();
+  const path = source.match(/import\(["']([^"']*\/testing\/sceneInspection\.ts[^"']*)["']\)/)?.[1];
+  if (!path) throw new Error('Skadi development scene inspection module is unavailable');
+  return path;
+}
+
 /** Read the rendered GUI geometry; activation still uses a real browser pointer. */
 export async function hudControls(page: Page): Promise<HudControl[]> {
   return page.evaluate(

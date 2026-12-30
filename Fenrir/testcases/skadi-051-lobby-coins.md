@@ -1,6 +1,6 @@
 # SKADI-051: Common-lobby coins and account
 
-Run `./run task Fenrir run skadi-coins.spec.ts --project=chromium --workers=1 --retries=0`.
+Run `./run task Fenrir run skadi-coins.spec.ts --no-deps --workers=1 --retries=0`.
 
 The authenticated home menu starts with 3,000 persistent coins, Novice rank and
 zero rating points. Its coin artwork loads, and reloading preserves the account.

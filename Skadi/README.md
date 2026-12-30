@@ -37,21 +37,109 @@ Go back shows its five-crystal reward reveal. Both reward screens
 return to the main screen with the player’s currently selected teammate on the right.
 
 Friendly matches are available from the main page and common lobby. Share the
-room's join link to fill its four portrait columns. Each player toggles their
-Ready flag with the bottom-right button; the game starts with shuffled winds
-when all four are ready. Room portraits use the main page's face scale and crop
+room's join link with the top-right link icon to fill its four portrait columns.
+Successful copying shows a checkmark for five seconds; copying again restarts
+that window. Both icon states retain translated accessible names and help hints.
+Each player toggles their
+Ready flag with the bottom-right button. Once all four are ready, the room owner
+uses Start match to begin with shuffled winds. Room portraits use the main page's face scale and crop
 to the bright card borders, including their cut corners. Frosted café backgrounds
 sit behind the portraits. Each player's name, rank stars and RP count overlap the
 portrait at the bottom, with a green ready checkmark above the right edge. Zen keeps the
 room controls and player information without loading portraits.
-Empty seats offer Add bot. Eidolon bots are ready immediately and can be removed
-until the game starts. Their player blocks show a robot icon and omit RP.
+Empty seats offer Add bot to the owner. Eidolon bots are ready immediately and
+the owner can remove them until the game starts. Ownership passes to a remaining
+human if the owner leaves. Their player blocks show a robot icon and omit RP.
 Friendly matches use common-lobby rules and cost nothing to enter. Their results
 and replays appear in history with a Friendly match label, without RP, coins,
 ranked statistics or achievement rewards. Guests can join with the link.
+The My team button opens character selection without leaving the room. Returning
+with Back or browser history keeps the seat and ready flag; a new character or
+outfit is shared with the other players. A session starting takes priority over
+the selector. The button follows the existing guest and Zen restrictions.
+Failed joins show the reason without empty seats or room controls. Full rooms
+and temporary failures offer Retry; unavailable links and conflicting membership
+offer Back. Pending joins show Loading. Starting rooms retain player information
+and hide join links, character selection, Ready and composition controls.
 The `/screen-preview?screen=friendly` gallery shows the four-column layout.
 `bash Skadi/tests/friendly-matches.sh` checks the real room flow in an isolated
 Redis namespace; its fast engine fixture also verifies history and reward isolation.
+
+The [turbo timer evaluation](../docs/technical/little-sparrow-turbo-timing.md)
+describes a proposed opt-in 0+5 event preset, current deadline behavior and the
+validation needed before a pilot. The common lobby keeps its 20+5 default.
+
+## Physical tiles
+
+Tiles use 26 × 19 × 15 mm proportions. **Rounded** restores the original authored
+shell, fitted to these shared bounds; **Sharp** keeps the newer model with its
+1.25 mm edge bevel. Both share all hand, river, meld, contact and picking dimensions.
+The specification in `assets/models/tile-dimensions.json` also generates the Rust
+dimensions used by hands, rivers, riichi tiles, melds, opening hinges, picking,
+contact shadows and sorting clearance. Meld rows reserve room for the remaining
+revealed hand, including the pair beside four open kans. After changing it, regenerate the source
+asset with `node web/tile-model.mjs`, then run the normal Wasm build. Unit tests
+reject an asset that no longer matches the specification.
+
+The tile mesh is shared by all instances and retains separate ivory, back and
+ink batches. Face artwork preserves the original 200 × 300 source canvas for
+every value, fitted without stretching. The same fitting is used by waits,
+dora and result tiles.
+
+**Settings → Tile artwork** offers **Warl0ckNet S** (the original default),
+**Warl0ckNet** (the edited WarL0ckNet atlas) and **FluffyStuff** (the edited
+FluffyStuff atlas). Existing saved artwork choices retain their stable IDs.
+**Tile model** offers **Rounded** (the original shell, restored as the default)
+and **Sharp**. **Sloppy discard** defaults to **On**; Off packs straight discards
+edge to edge, preserving sideways riichi tiles.
+On uses the original visible rotation range of up to about three degrees.
+River tiles pack by their tilted footprints, retaining only a narrow seam.
+The prepared preview on the right shows a single 1-sou tile using the selected
+mesh, artwork and discard tilt. It reuses the table shader and is regenerated
+only when its selected options change.
+The selection is saved on this browser and applies to play, spectating, replays,
+waits, dora, result hands and replay walls, including Zen mode. Switching keeps
+using the prepared artwork until the selected atlas finishes loading.
+
+Discard wait popups show tile faces and remaining-copy counts. Only waits with no
+yaku carry a warning; numeric han, yakuman and riichi labels are omitted. Selecting
+riichi removes the missing-yaku warning without changing the underlying damaten
+analysis.
+
+Each style uses one 1856 × 1660 AVIF atlas with 34 padded cells. All three use
+the character/background baseline: 10-bit YUV 4:2:2, quantizer 24 for color and
+alpha. The original atlas retains the original artwork layout. FluffyStuff is
+exported from the hand-edited [FluffyStuff vector atlas](artwork/tile-values-fluffystuff.svg), with its
+guides and preview background hidden. Export a temporary PNG after saving SVG
+edits with `./run exec Skadi node web/aligned-tiles.mjs --write`, then compress it with
+`node Skadi/web/compress-tile-atlas.mjs aligned Skadi/test-results/tile-values-aligned.png`.
+WarL0ckNet uses the edited [WarL0ckNet vector atlas](artwork/tile-values-warlock.svg);
+export its temporary PNG with
+`./run exec Skadi node web/export-vector-tiles.mjs test-results/tile-values-warlock.png artwork/tile-values-warlock.svg`,
+then run `node Skadi/web/compress-tile-atlas.mjs warlock Skadi/test-results/tile-values-warlock.png`.
+Compression runs on the authoring host with libavif's `avifenc` installed.
+The exporters never rewrite the SVGs. Red-five tinting preserves white details in both 3D and canvas
+tiles. Source frame hashes and atlas geometry live in `artwork/tile-atlas.json`.
+`artwork/tile-encodings.json` records source/export fingerprints and encoder settings.
+Asset attribution is recorded in `public/ASSETS-LICENSE.txt`.
+
+Open the authoring previews [Original](artwork/tile-values-original.guides.svg) or
+[Photo layout](artwork/tile-values-aligned.guides.svg) to see the atlas boundaries.
+Blue borders mark the 200 × 300 artwork cells; dashed gray borders include their
+16 px padding. Labels identify each tile kind, including the blank Haku cell.
+The SVGs have separate background, linked artwork and guides layers for editors.
+They reference the game AVIFs, so exported edits appear on reopening the preview.
+These previews live outside `assets` and are excluded from the game build;
+the runtime AVIFs contain no guides. Regenerate the previews after changing atlas
+geometry with `./run exec Skadi node web/tile-atlas-guides.mjs --write`.
+
+For editing individual tile elements, use the self-contained
+[FluffyStuff vector atlas](artwork/tile-values-fluffystuff.svg). Its 34 named tile
+groups contain editable paths and shapes, with independent copies of repeated
+elements and separate guide/background layers. See the [editing and export guide](artwork/README.md)
+for source attribution and transparent PNG export without guides.
+An alternate [WarL0ckNet vector atlas](artwork/tile-values-warlock.svg) provides
+the same editable layers and cell geometry using that project's glyph artwork.
 
 ## Development
 
@@ -86,15 +174,29 @@ The development watcher builds Wasm at startup, then serves Vite on container
 port 4014 through Nginx and the normal port 80 reverse proxy. After changing Rust,
 run `./run task Skadi wasm`; Vite reloads the generated package. TypeScript/assets
 use Vite's normal watcher. Source/image production modes use `Skadi-dist`.
+Switching between visible windows retains the current decision and accepts the
+first returning click. Returning from a hidden tab or a disconnected socket
+still resynchronizes with the server and blocks input until recovery completes.
 The production prebuild keeps originals and creates gzip sidecars at level 9 for
 JavaScript, CSS, WOFF2, GLB, Wasm and SVG files. Nginx serves these files directly
 when the client accepts gzip, including the service worker, and varies responses
 by `Accept-Encoding`.
 The client mounts the replay directory read-only.
+Visible games, replays and broadcasts request a screen wake lock so mobile screens
+stay on during play. Leaving the table releases it; returning to a visible tab
+requests a new lock. Availability follows the browser's
+[Screen Wake Lock API](https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API),
+including secure-context and power-saving restrictions. Unsupported or denied
+locks do not interrupt the game.
 Replay JSON is resolved from `<first-two-UUID-characters>/<uuid>.json`; Nginx
 keeps `/replays/<uuid>.json` URLs and supports flat files during migration.
 The unit task checks both development/static Nginx routing with real HTTP requests.
-Each profile history entry has separate replay and Tenhou6 JSON buttons. The
+Each profile history entry has separate replay and Tenhou6 JSON buttons. Replays
+open in the current tab, retaining the native client, canvas and audio context.
+Exit and browser Back return to the previous menu; Forward reopens the replay.
+Leaving a loading replay aborts its fetch, and an own live match takes priority
+over replay loading or playback. Failed downloads can be retried in place.
+Direct replay links remain shareable and work without signing in. The
 JSON button opens Njord's standard-format export in a new tab; Skadi playback
 continues to use the complete replay with its Pantheon extension.
 The replay screen also exports the complete loaded game as standard Tenhou6 JSON
@@ -124,6 +226,11 @@ to the same lobby without re-entering it or cancelling the queue. Leaving that
 lobby asks for confirmation, including through browser history. A match
 starting takes priority over every menu and dismisses any leave confirmation.
 
+Watching a game from the ongoing-games list keeps the existing native client and
+audio context, so background music continues without another activation click.
+The watch URL remains shareable; Back and the table exit return to the list,
+and Forward reconnects to the broadcast without reloading the document.
+
 Live player stickers bypass the physical table presentation queue and retain
 their latest IDs through queued snapshots, so table animations never delay
 reactions or replay expired ones. Reconnects still suppress old reactions.
@@ -141,8 +248,74 @@ its cached snapshot, and reduced-motion final standings paint once on arrival.
 `skadi-redraw.spec.ts` compares partial updates with full-paint framebuffer pixels
 and hit targets at the same timestamp, alongside upload/cache regressions.
 
-Before each final scheduled hand, the table shows untranslated オーラス for one
-second, including 200 ms fades at either end. Its prepared GPU artwork uses
+Automatic pass of melds skips optional chi, pon and open-kan calls on another
+player's discard. Closed and added kan remain available on the player's own
+turn, with their normal action cue, choice picker and reconnect behavior.
+Ron, tsumo, riichi and abortive-draw offers remain manual unless their separate
+automatic-play option applies.
+Automatic winning retains its current choice between rounds for the current
+session, including reconnects and multiple tabs. Every new session starts with
+winning off. This behavior is automatic and has no separate Settings option or
+browser-wide preference. Sorting and meld passing still reset at each deal;
+automatic draw and discard retains its existing behavior.
+
+Icon controls show their translated names after hovering for 600 ms. On touch
+screens, hold an icon for the same time to read its hint without activating it;
+the hint remains briefly after release. Short taps keep their usual action.
+This also explains the collapsed automation buttons and disabled replay controls.
+Hints stay inside the fitted viewport. Their cached foreground layer is drawn
+above seasonal effects and click ripples and provides no snow or petal collision
+surfaces. Only a changed label, placement or display density uploads its short
+texture band; seasonal playback reuses it. **Settings → Help popups** enables or
+disables hover and touch-hold hints, defaults to On and persists on this browser.
+Popup text is centered. Appearance and disappearance use 100 ms GPU opacity fades;
+reduced motion applies the final visibility immediately.
+
+Replay transport has previous/next round, previous/next viewed-player action,
+previous/next turn and play/pause controls. They share one half-height strip with
+separators; icon sizes, order and full-height touch/click targets are retained.
+The transparent margins still activate their buttons, while separators do not
+advance the table underneath. Player-action jumps include discards,
+chi, pon, every kan type and wins, crossing round boundaries when needed. Shift
+with Left/Right selects those actions; Page Up/Down selects rounds. Left/Right
+still steps turns and Space toggles playback. The wheel steps turns and pauses
+playback; repeated events in one wheel burst are bounded. The round list and
+settings keep their normal scrolling, and the wheel over the wall scrolls it.
+Replay hands register no tile hover or selection targets. Moving over them does
+not lift tiles, highlight matching tiles or play selection sounds. Live play,
+spectator tile interactions and replay display preferences keep their behavior.
+Click a player's portrait or nameplate to select that perspective directly in
+replays and spectating. The current player has a gold frame and selected button
+state. The eye badge remains alongside other players' names; selecting the
+current perspective leaves playback position and timing untouched. Zen keeps
+large nameplate targets without loading portraits.
+Played rounds highlights the signed-in participant and shows their point change
+for each round, including riichi contributions. That participant remains tracked
+when the perspective changes. For external replays or other players' sessions,
+the header names the viewed player whose changes are shown. Draw rows identify
+tenpai players; Ron rows label the loser. Missing settlement data shows a dash.
+The replay drawer groups hand visibility, wall visibility, wait highlights and
+tsumogiri highlights. Both highlight options start enabled and remain selected
+while seeking or changing perspective. Wait highlights appear with all hands
+shown and stay unavailable when event rules prohibit wait assistance. Turning
+off tsumogiri shading keeps the recorded discard data and playback position.
+Winner scoring panels fit short yaku lists, center the hand and scoring breakdown,
+and retain the two-column layout for dense lists. Payment cards show current
+placements from final settlement scores, breaking ties by initial seat order.
+Each card has a large placement badge at the bottom-right. The ranks come from
+final settlement scores and stay hidden during the score-transfer animation.
+The score and its change below share a fixed right edge throughout the animation. After score
+redistribution finishes, placements reveal from #1 to #4 with a 100 ms fade each
+and a 500 ms pause between fades. One cached four-label atlas supplies the GPU
+reveals; reduced motion and confirmed results show the complete standings immediately.
+Coin counters open Magic tools in the shop; wishing-crystal counters open its
+first tab, Riichi sticks, including at a zero balance. There is no separate Shop button.
+The shop offers a separate free 1,000-coin refill action at zero coins. Its daily
+eligibility, cooldown notice and retry behavior remain server-authoritative.
+
+Before the final scheduled hand and every extension hand, the table shows untranslated
+オーラス for one second, including 200 ms fades at either end. In a hanchan this
+includes South 4 and West 1–4, including dealer repeats. Its prepared GPU artwork uses
 outlined Source Han Sans JP Bold glyphs (SIL OFL, `assets/table-font/OFL.txt`),
 matching the draw announcement. Njord supplies the zero-based `lastRound` in
 snapshots; reconnects and repeated snapshots never replay the announcement.
@@ -154,10 +327,35 @@ popup for purchases, gifts, refills or challenges.
 
 Settings uses the shared dimmed overlay with a centered panel and its close button
 at the top right of the screen. Options are grouped into Sounds & music,
-Skip & tsumogiri, Language and Other. Language flags are half size; Zen and the
+Skip & tsumogiri, Language and Other on the left, with tile appearance and its
+prepared preview on the right. Language flags are half size; Zen and the
 available seasonal effect appear under Other. That section is omitted during games.
 Watching and replay Settings omit Skip & tsumogiri. The panel starts with its
-first option group and shrinks to fit the visible sections.
+first option group and keeps the appearance preview visible in every mode.
+Gold-filled toggles with a thicker border are enabled; purple toggles are off.
+Menu and AI-game settings share this convention and the same saved preferences.
+**Numbers and letters** optionally annotates all tile styles with 1–9, E/S/W/N
+for winds and Wh/G/R for dragons. It starts off and persists locally. The
+shared atlas overlays larger, white-outlined labels on unchanged artwork once per style/option,
+including red fives; table tiles, miniatures and the mesh preview use that atlas.
+Red fives carry a red dot with a pale outline in every artwork style, with or
+without labels. The dot sits left of the characters/circles or above the bamboo.
+Other dora tiles have no corner marks or full-face gold tint.
+Events without red dora render those physical tiles as ordinary unmarked fives.
+The dora shimmer crosses the full face over one second, once every three seconds.
+Its shared native phase drives the shader and inspection without repainting the HUD.
+Dimmed tiles use lighter shading. All tile highlight colors and dimming also
+apply to the value artwork and optional number/letter annotations.
+Lobby rule summaries name Hanchan (East–South) or Tonpuusen (East only) and explain
+the effective extra-wind setting, target points, one-extra-wind limit and dealer
+repeats. The explanation follows Njord's end conditions and changes with event rules.
+Zen mode follows the saved music toggle and volume. Its music controls stay
+available; muted or zero-volume Zen startup skips music downloads until enabled.
+Lobby, game and riichi music retain their usual presentation and visibility rules.
+Own decisions tick once per second at five through one seconds remaining,
+including reserve time. The existing short click follows the Effects toggle and
+volume. Hidden/disconnected samples and long presentation gaps do not replay
+missed ticks; results, broadcasts and replays stay silent.
 
 On phones and tablets, tap a hand tile to select and lift it, then tap the same
 physical tile again to discard it. Tapping another tile moves the selection.
@@ -203,7 +401,7 @@ guests cannot use the editor. The screen preview never reads or edits a real acc
 
 Event lobby administrators can open an alphabetical online-player roster with
 Mute/Unmute controls. Its scrollbar and content dragging are independent of chat.
-Opening it hides the portrait and Shop/My team corner buttons; closing it restores
+Opening it hides the portrait and My team corner button; closing it restores
 their normal behavior. Muted players keep a disabled chat input, and Njord rejects
 their messages in that lobby, including after reconnects.
 
@@ -280,7 +478,7 @@ uploads and native decoding still cost time; a rewrite alone proves no FPS gain.
 Run the original browser assertions against the Rust development service:
 
 ```sh
-./run task Fenrir run skadi --project=chromium --workers=1 --retries=0
+./run task Fenrir run skadi --no-deps --workers=1 --retries=0
 bash Skadi/tests/multiplayer.sh
 bash Skadi/tests/character-challenges.sh
 bash Skadi/tests/messages.sh
@@ -337,6 +535,23 @@ selections and already-owned purchases are also repeatable. Authentication error
 invalid requests and cancellation finish immediately. Login/account creation and
 coin refills are not automatically repeated.
 
+Mail uses envelope icons for its menu button and empty pane. Its header shows
+“Server notifications and messages” at the right, vertically centered with the
+title, including before selecting a letter.
+Settings offers **Log out** outside active games. Leaving a matchmaking queue
+uses the existing leave confirmation. Signing out clears Pantheon credentials
+and returns to login with a fresh client. Saved guest identities remain available
+through **Play anonymously**, with automatic guest sign-in suspended after logout.
 Tournament prize messages have no expiry before claiming. The claim response
 starts their seven-day deadline. Skadi immediately reschedules its inbox timer
 from that response, including when a message's deadline changes after opening.
+
+The sticker picker shows complete current sets in an adaptive grid of up to five
+columns and five rows, using the existing 96-pixel cells. Larger future catalogues
+keep bounded scrolling. The drawer remains above the hand; its animation damage
+region includes the expanded panel and tab and stays below one third of the canvas.
+
+Achievement families retain every unlocked tier, including unclaimed rewards,
+and show only the next unfinished target. The server supplies stable family IDs;
+older profile responses without them keep all tiers visible. Reward claiming
+does not advance or hide a tier.

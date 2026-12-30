@@ -3457,6 +3457,18 @@ msgid ""
 "and disappear seven days after claiming."
 msgstr "Призы отправляются после завершения турнира. Их можно получить только один раз. Сообщения с призами удаляются через семь дней после получения призов."
 
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "Delayed kan-dora reveal"
+msgstr "Отложенное открытие кандоры"
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately."
+msgstr "При открытом и добавленном кане кандора открывается при сбросе или перед следующим добором из мёртвой стены. При закрытом кане — сразу."
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the next discard or kan declaration. Closed kans reveal immediately."
+msgstr "При открытом и добавленном кане кандора открывается одновременно со следующим сбросом или объявлением кана. При закрытом кане — сразу."
+
 #: app/pages/OwnedEventsEdit/OnlineSettings.tsx:119:22
 msgid "Allow late registration"
 msgstr "Разрешить позднюю регистрацию"

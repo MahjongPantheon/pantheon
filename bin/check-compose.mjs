@@ -107,7 +107,9 @@ for (const mode of ['dev', 'source', 'image']) {
       assert.equal(mount?.type, 'bind');
       assert.equal(mount?.read_only, true);
     }
-    const output = benchmark.volumes.find((volume) => volume.target === '/var/www/html/Njord/benchmark.local');
+    const output = benchmark.volumes.find(
+      (volume) => volume.target === '/var/www/html/Njord/benchmark.local'
+    );
     assert.equal(output?.type, 'bind');
     assert.equal(output?.read_only ?? false, false);
     if (mode !== 'dev') assertRestartPolicies(data, `${mode}-${arch}`);
@@ -156,7 +158,9 @@ for (const mode of ['dev', 'source', 'image']) {
     assert.equal(replayMounts[2]?.read_only, true);
     assert.equal(data.services['skadi-rust.pantheon.internal'], undefined);
     if (mode !== 'image')
-      assert.ok(data.services['skadi.pantheon.internal'].build.dockerfile.endsWith('Skadi/Dockerfile'));
+      assert.ok(
+        data.services['skadi.pantheon.internal'].build.dockerfile.endsWith('Skadi/Dockerfile')
+      );
     for (const name of [
       'datavolume02',
       'backupvolume01',
@@ -203,6 +207,22 @@ for (const arch of ['amd64', 'arm64']) {
   assertRegistryPackages(data, `e2e-skadi-${arch}`);
   assertRestartPolicies(data, `e2e-skadi-${arch}`);
   assertLogRotation(data, `e2e-skadi-${arch}`);
+  assert.equal(
+    data.services['mimir.pantheon.internal'].environment.VITE_ENABLE_PANTHEON_ADDON,
+    'true'
+  );
+  assert.equal(
+    load(`source-${arch}`).services['mimir.pantheon.internal'].environment
+      .VITE_ENABLE_PANTHEON_ADDON,
+    'false'
+  );
+  for (const frontend of ['tyr', 'forseti', 'sigrun', 'bragi', 'skadi']) {
+    assert.equal(
+      data.services[`${frontend}.pantheon.internal`].environment.VITE_ENABLE_PANTHEON_ADDON,
+      'false',
+      `E2E: ${frontend} must retain public rollout coverage`
+    );
+  }
   for (const name of applications) {
     const service = data.services[`${name}.pantheon.internal`];
     const development = name === 'skadi';
@@ -210,7 +230,10 @@ for (const arch of ['amd64', 'arm64']) {
     assert.equal(service.environment.PANTHEON_MODE, development ? 'development' : 'production');
     assert.equal(service.environment.PANTHEON_PRODUCTION_WORKERS, development ? 'false' : 'true');
     assert.equal(service.environment.PANTHEON_DEV_WATCH, development ? 'true' : 'false');
-    assert.deepEqual(service.ports, load(`source-${arch}`).services[`${name}.pantheon.internal`].ports);
+    assert.deepEqual(
+      service.ports,
+      load(`source-${arch}`).services[`${name}.pantheon.internal`].ports
+    );
   }
 }
 assert.equal(

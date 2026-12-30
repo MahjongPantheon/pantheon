@@ -76,6 +76,7 @@ type ClientSideClientToServerPayloads = {
   joinFriendlyRoom: { roomId: string };
   leaveFriendlyRoom: { roomId: string };
   setFriendlyReady: { roomId: string; ready: boolean };
+  startFriendlyRoom: { roomId: string };
   setFriendlyBot: import('./friendlyMatch').FriendlyBotChange;
   setAutomation: { key: keyof MatchAutomation; enabled: boolean };
   sendSticker: { stickerId: string };
@@ -306,6 +307,7 @@ type ServerSideClientToServerListeners = {
   joinFriendlyRoom: (data: ClientSideClientToServerPayloads['joinFriendlyRoom']) => void;
   leaveFriendlyRoom: (data: ClientSideClientToServerPayloads['leaveFriendlyRoom']) => void;
   setFriendlyReady: (data: ClientSideClientToServerPayloads['setFriendlyReady']) => void;
+  startFriendlyRoom: (data: ClientSideClientToServerPayloads['startFriendlyRoom']) => void;
   setFriendlyBot: (data: ClientSideClientToServerPayloads['setFriendlyBot']) => void;
   sendSticker: (data: ClientSideClientToServerPayloads['sendSticker']) => void;
   updateCosmetics: (data: ClientSideClientToServerPayloads['updateCosmetics']) => void;

@@ -14,7 +14,7 @@ The retired renderer is available in Git history at `2d4cf926`.
 | Turn indicator      | A strip in the table plane, a 200 ms fade between turns and the original pulse period.                                                                                                                                                                                                                         |
 | Lighting            | The original fixed spotlight and camera-bound fill, including the cone, angular exponent, linear range attenuation, illustrated lavender/warm response and grazing bevel edge. Body, face decals and the unlit center face keep their distinct material responses. Normals account for nonuniform model scale. |
 | Shadows             | The original prepared 64 px Gaussian tile mask and 128 px octagonal center mask, colors, heights and center offset. One cached tile batch uses world-aligned bounds with the original padding and felt clipping. Flying tiles lose their contact until landing.                                                |
-| Tiles               | The authored tile mesh, perspective transforms, per-tile back crops, red faces, matching, locks, replay danger tint and timed dora sheen.                                                                                                                                                                      |
+| Tiles               | The physical 26 × 19 × 15 mm rounded tile mesh, perspective transforms, per-tile back crops, red faces, matching, locks, replay danger tint and timed dora sheen.                                                                                                                                              |
 | Dealing             | Groups of four around the table, followed by the final tiles and local sorting. The pieces fade and move in 3D.                                                                                                                                                                                                |
 | Draws               | 140 ms movement and fade, with a 400 ms pause after the preceding discard lands.                                                                                                                                                                                                                               |
 | Discards            | 450 ms cubic interpolation from the actual concealed or camera-bound hand pose. Position, quaternion rotation and scale travel together, with an arc above the surface.                                                                                                                                        |
@@ -39,7 +39,7 @@ including Kyushukyuhai. Both use outlined glyphs with the original violet palett
 
 - `./run test Skadi` checks camera inversion, mesh dimensions, tile layout,
   procedural geometry, and the [captured effect poses and shadow masks](tests/fixtures/README.md).
-- `./run task Fenrir run skadi-scene.spec.ts skadi-meld-layout.spec.ts --project=chromium --workers=1 --retries=0`
+- `./run task Fenrir run skadi-scene.spec.ts skadi-meld-layout.spec.ts --no-deps --workers=1 --retries=0`
   exercises real 3D presentation and picking, screenshots, and all five meld types
   from every supplier direction and all four viewpoints.
 - `./run task Skadi parity` compares the Rust projection with every Common replay
@@ -59,8 +59,8 @@ of image content, dimensions and directions differs by at most one 8-bit unit.
 
 Physical tiles retain their own back crops through draw/discard transitions.
 Raised face planes, separate body/back/face batches, backface culling, anisotropic
-filtering and Number-to-Float32 matrix order preserve the reference geometry and
-sampling. Opening the winning hand retains the original pivot hierarchy.
+filtering and shared physical dimensions keep geometry, placement and sampling consistent.
+Opening the winning hand pivots around its bottom edge, maintaining table contact.
 
 Player groups cache their native-density pixels, including overflowing nameplates,
 rank badges, stickers and shadows. Cut-in scale/opacity changes move GPU quads;
@@ -91,7 +91,7 @@ client; no comparison service is required. Application bundles reject Babylon pa
 Run the complete Skadi selection against the canonical development client:
 
 ```sh
-./run task Fenrir run skadi --project=chromium --workers=1 --retries=0
+./run task Fenrir run skadi --no-deps --workers=1 --retries=0
 ```
 
 The follow-up restores the native menus, profile, lobby/chat, replay wall, result
@@ -106,6 +106,31 @@ rows. Those captures contained the older separate automatic-play buttons; the
 current reference has a joined panel. The opened-hand capture also predates the
 current win effect. Original test assertions and archived application files remain
 unchanged.
+
+The physical tile refinement intentionally replaces the historical tile proportions
+and face sampling. Current scene PNGs record 26 × 19 × 15 mm tiles, 1.25 mm
+rounding and uniformly fitted artwork. Geometry checks cover table contact,
+three-row river clearance and the remaining pair beside four open kans from every
+supplier direction and player seat.
+
+Tile values share one padded atlas. The default Warl0ckNet S style preserves the
+source image pixels and full canvases; FluffyStuff is rendered from the edited
+FluffyStuff vector atlas with its guide and background layers excluded. Warl0ckNet
+is a third choice rendered from its separately edited vector atlas. Settings
+persist the selection across play, spectating, replay and Zen mode. Switching
+retains the prepared atlas until the replacement is ready. Canvas tiles and the
+instanced 3D face shader use the same cell geometry. Red fives occupy three unused
+cells in the prepared atlas, shared by both painters. Tinting happens before GPU
+mipmapping so white details remain visible on small tiles. Texture size and tile
+draw counts stay unchanged.
+
+Tile models share the current physical bounds. Rounded restores the authored
+shell from before the physical-tile refinement, scaling positions and inverse
+normals into those bounds; Sharp retains the newer generated shell. Their flat
+face extents also drive the shader, canvas miniatures and prepared Settings preview.
+Sloppy discard defaults to On; Off removes only river jitter, preserving riichi
+orientation, melds and every tile center. All three appearance preferences persist
+in play, spectating, replay and Zen mode.
 
 Gameplay closes the sticker picker after sending. The development sticker gallery
 explicitly reopens the same real picker so repeated demonstrations remain possible.
@@ -163,11 +188,11 @@ board offline even when those requests preceded service-worker control. The new
 PWA regression retains every tile transform and the exact hand artwork across
 reload; the original shell caching, immutable media and Zen cases still pass.
 
-Physical melds use the archived SimpleSet/Ankan/Daiminkan center offsets, seams,
-widths and stable tile rotations. Added kan retains its claimed tile's offset
-before stacking. `skadi-meld-layout.spec.ts` compares all five types, every
-supplier direction and four viewpoints against captured matrices. It runs with
-the normal Fenrir suite and requires only the canonical Rust client.
+Physical melds use the shared tile length, width, thickness and seams. Added kan
+retains its claimed tile's column and sits directly above it in the table plane.
+`skadi-meld-layout.spec.ts` checks all five types, every supplier direction,
+physical spacing and table contact at four viewpoints. It runs with the normal
+Fenrir suite and requires only the canonical Rust client.
 
 Follow-up interaction fixes keep action controls and their audible cue behind the
 physical presentation barrier. An action arriving before its numbered clock is

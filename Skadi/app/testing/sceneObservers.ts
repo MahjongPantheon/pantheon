@@ -202,6 +202,7 @@ export function sceneObservers() {
     },
     async resultTileColors() {
       const client = currentScene()!.client;
+      const sourceImage = client.result_face_image(0) as HTMLImageElement;
       return controls()
         .filter(
           (c) => /^round-(hand-|meld-|winning-tile)/.test(c.name) && c.metadata?.tileId != null
@@ -211,17 +212,32 @@ export function sceneObservers() {
             | HTMLCanvasElement
             | HTMLImageElement;
           const canvas = document.createElement('canvas');
-          canvas.width = image instanceof HTMLImageElement ? image.naturalWidth : image.width;
-          canvas.height = image instanceof HTMLImageElement ? image.naturalHeight : image.height;
+          const [sx, sy, sw, sh] = client.result_face_rect(c.metadata.tileId, true).map(Number);
+          const [ox, oy] = client.result_face_rect(c.metadata.tileId, false).map(Number);
+          canvas.width = sw;
+          canvas.height = sh;
           const context = canvas.getContext('2d')!;
-          context.drawImage(image, 0, 0);
+          context.drawImage(image, sx, sy, sw, sh, 0, 0, sw, sh);
           const data = context.getImageData(0, 0, canvas.width, canvas.height).data;
+          context.clearRect(0, 0, sw, sh);
+          context.drawImage(sourceImage, ox, oy, sw, sh, 0, 0, sw, sh);
+          const source = context.getImageData(0, 0, sw, sh).data;
           let ink = 0,
             red = 0,
-            tint = 0;
+            tint = 0,
+            sourceWhite = 0,
+            white = 0;
           for (let i = 0; i < data.length; i += 4) {
-            if (data[i + 3] < 200) continue;
+            if (source[i + 3] < 200) continue;
+            const brightness = Math.min(source[i], source[i + 1], source[i + 2]);
+            if (brightness >= 243) {
+              sourceWhite++;
+              if (data[i + 3] >= 200 && Math.min(data[i], data[i + 1], data[i + 2]) >= 254) white++;
+            }
+            // White paint and its antialiased boundary are not red pigment.
+            if (brightness > 178) continue;
             ink++;
+            if (data[i + 3] < 200) continue;
             if (data[i] > data[i + 1] * 2 && data[i] > data[i + 2] * 2) red++;
             if (
               Math.abs(data[i] - 168) <= 1 &&
@@ -236,6 +252,8 @@ export function sceneObservers() {
             red: red / Math.max(1, ink),
             tint: tint / Math.max(1, ink),
             ink,
+            sourceWhite,
+            white,
           };
         });
     },

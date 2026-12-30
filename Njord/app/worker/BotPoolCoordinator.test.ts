@@ -24,8 +24,11 @@ import {
   playerInGame,
   playerInLobby,
   lobbyEventsEgress,
+  liveGameInfo,
   type LobbyEventsEgressType,
 } from '../util/redisSchema';
+
+import { gameLaunchLease } from '../util/liveGames';
 
 const config = () =>
   parseBotPool({
@@ -48,7 +51,14 @@ async function setup() {
   const redis = new RedisClientMock();
   const start = vi
     .fn<(id: string, players: number[], bots: PoolBot[]) => Promise<void>>()
-    .mockResolvedValue(undefined);
+    .mockImplementation(async (id, players, bots) => {
+      await redis.set(liveGameInfo(id), {
+        lobbyId: 0,
+        players,
+        botPlayers: bots.map((bot) => bot.id),
+        poolBots: bots,
+      });
+    });
   const pool = new BotPoolCoordinator(redis, config(), start, () => 0);
   const enqueue = async (id: number) => {
     await redis.hSet(playerInLobby(), String(id), 0);
@@ -85,6 +95,17 @@ it.each([1, 2, 3])(
     expect(await redis.get(matchmakingLock(0))).toBe(0);
   }
 );
+
+it('clears obsolete player indices when exclusively leasing pool profiles again', async () => {
+  const { redis, pool, enqueue, start } = await setup();
+  for (const bot of config().bots) await redis.set(playerInGame(bot.id), 'old-completed-game');
+  await enqueue(1);
+  vi.setSystemTime(30000);
+  await pool.tick();
+  expect(start).toHaveBeenCalledOnce();
+  for (const bot of start.mock.calls[0][2])
+    expect(await redis.get(playerInGame(bot.id), null)).toBeNull();
+});
 
 it('gives a fourth real player priority even after the timer expires', async () => {
   const { start, pool, enqueue } = await setup();
@@ -168,3 +189,18 @@ it('releases the queue lock before startup and rolls back failed startup reserva
   expect(failed).toEqual([1]);
   await pool.tick();
 });
+
+it.each(['ongoing', 'starting', 'orphan'])(
+  'recovers only orphaned profile leases, preserving %s sessions',
+  async (state) => {
+    const { redis, pool, enqueue, start } = await setup();
+    for (const bot of config().bots) await redis.set(poolBotLease(bot.id), 'previous');
+    if (state === 'ongoing')
+      await redis.set(liveGameInfo('previous'), { players: [7, 8, 9, 10], lobbyId: 0 });
+    if (state === 'starting') await redis.set(gameLaunchLease('previous'), 'launch');
+    await enqueue(1);
+    vi.setSystemTime(30000);
+    await pool.tick();
+    expect(start).toHaveBeenCalledTimes(state === 'orphan' ? 1 : 0);
+  }
+);

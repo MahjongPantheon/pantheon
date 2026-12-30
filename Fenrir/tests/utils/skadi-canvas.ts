@@ -20,6 +20,7 @@ import { expect as playwrightExpect, type Page, type Locator } from '@playwright
 type Control = {
   id: string;
   ancestors: string[];
+  groups?: string[];
   name: string;
   role: string;
   label: string;

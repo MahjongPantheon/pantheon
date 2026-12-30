@@ -146,11 +146,12 @@ test('SKADI-065: shell, selector and gameplay load only their required resources
     timeout: 30000,
   });
   await expect(page.locator('.gameTable canvas')).toBeVisible();
-  for (const model of ['center', 'tableBorder', 'tile', 'riichiStick'])
+  for (const model of ['center', 'tableBorder', 'tile-rounded', 'riichiStick'])
     expect(
       downloads.some((url) => url.endsWith('/' + model + '.glb')),
       model
     ).toBe(true);
+  expect(downloads.some((url) => url.endsWith('/tile.glb'))).toBe(false);
   expect(downloads.filter((url) => /\/surface\/.*\.avif$/.test(url))).toEqual([
     '/assets/surface/1.avif',
   ]);
@@ -206,7 +207,7 @@ test('SKADI-065: interface navigation stays interactive while page artwork loads
       await route.continue();
     }
   );
-  await page.route('**/assets/MAN_5.avif', async (route) => {
+  await page.route('**/assets/tiles/tile-values-original.avif', async (route) => {
     ++faceRequests;
     await artworkHeld;
     await route.continue();
@@ -218,7 +219,7 @@ test('SKADI-065: interface navigation stays interactive while page artwork loads
     ).toEqual([]);
   };
   try {
-    await clickInterface(page, 'shop-open');
+    await clickInterface(page, 'gem-count');
     await interfaceScreen(page, 'shop');
     await expect.poll(() => stickRequests).toBeGreaterThan(0);
     await expectNoLoadingScreen();
@@ -244,12 +245,15 @@ test('SKADI-065: interface navigation stays interactive while page artwork loads
   await expectNoLoadingScreen();
 });
 
-test('SKADI-065: Zen gameplay requests no backgrounds, character artwork, custom sticks or music', async ({
+test('SKADI-065: Zen gameplay with muted music skips optional art and music downloads', async ({
   page,
   request,
 }) => {
   test.setTimeout(90000);
-  await page.addInitScript(() => localStorage.setItem('skadi.zenMode', 'true'));
+  await page.addInitScript(() => {
+    localStorage.setItem('skadi.zenMode', 'true');
+    localStorage.setItem('skadi.audio', JSON.stringify({ music: false }));
+  });
   const downloads: string[] = [];
   page.on('request', (entry) => {
     if (['image', 'fetch'].includes(entry.resourceType()))

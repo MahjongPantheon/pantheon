@@ -81,15 +81,11 @@ pub fn turn_mask() -> Vec<u8> {
 pub fn rect(matrix: Mat4) -> Option<[f32; 4]> {
   let mut min = [f32::INFINITY; 2];
   let mut max = [f32::NEG_INFINITY; 2];
-  for x in [-2.4, 2.4] {
-    for y in [-1.2, 1.2] {
-      for z in [-1.8, 1.8] {
-        let p = transform(matrix, [x, y, z]);
-        for (i, axis) in [0, 2].into_iter().enumerate() {
-          min[i] = min[i].min(p[axis]);
-          max[i] = max[i].max(p[axis]);
-        }
-      }
+  for [x, y, z] in crate::tile::corners() {
+    let p = transform(matrix, [x, y, z]);
+    for (i, axis) in [0, 2].into_iter().enumerate() {
+      min[i] = min[i].min(p[axis]);
+      max[i] = max[i].max(p[axis]);
     }
   }
   let r = [
@@ -225,7 +221,7 @@ mod tests {
   fn contacts_clip_to_felt_and_stay_cached_during_playback() {
     assert_eq!(
       rect(translation([37., 1.2, 0.])),
-      Some([32.8, 37.5, -3.6, 3.6])
+      Some([37. - crate::tile::HALF_LENGTH - 1.8, 37.5, -3.6, 3.6])
     );
     assert_eq!(rect(translation([45., 1.2, 0.])), None);
     let mut scene = Scene::default();

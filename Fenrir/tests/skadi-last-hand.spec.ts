@@ -17,28 +17,37 @@
 
 import { test } from './utils/addon-test';
 import { expect } from '@playwright/test';
+import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
 
-for (const lastRound of [3, 7]) {
-  test(`オーラス precedes the deal in final scheduled hand ${lastRound}`, async ({ page }) => {
+for (const [lastRound, round, label] of [
+  [3, 3, 'East 4'],
+  [3, 4, 'South 1 extension'],
+  [7, 7, 'South 4'],
+  [7, 8, 'West 1'],
+  [7, 9, 'West 2'],
+  [7, 10, 'West 3'],
+  [7, 11, 'West 4'],
+] as const) {
+  test(`オーラス precedes the deal in ${label} and its dealer repeat`, async ({ page }) => {
+    await page.clock.install();
     await page.goto(new URL('/__scene-tests__', process.env.SKADI_URL).href);
     await page.waitForFunction(() => (window as any).__skadiSceneTest);
     await page.evaluate(() => (window as any).__skadiSceneTest.whenIdle());
-    await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
-    await page.evaluate(async (last) => {
-      const path = '/app/testing/sceneInspection.ts';
-      const { currentScene } = await import(path);
-      const scene = currentScene();
-      const state = scene.state();
-      state.currentRound.lastRound = last;
-      state.currentRound.tableState.currentRound = last;
-      state.currentRound.tableState.honbaCount = 0;
-      state.currentRound.discards = [[], [], [], []];
-      state.currentRound.melds = [[], [], [], []];
-      state.currentGame.greeting = null;
-      state.currentGame.roundConfirmationScreen = null;
-      scene.client.update(JSON.stringify(state), performance.now());
-    }, lastRound);
+    await pauseSkadiTime(page);
+    await page.locator('.applicationCanvas').evaluate(
+      (canvas: any, { last, current }) => {
+        const state = canvas.skadiState();
+        state.currentRound.lastRound = last;
+        state.currentRound.tableState.currentRound = current;
+        state.currentRound.tableState.honbaCount = 0;
+        state.currentRound.discards = [[], [], [], []];
+        state.currentRound.melds = [[], [], [], []];
+        state.currentGame.greeting = null;
+        state.currentGame.roundConfirmationScreen = null;
+        canvas.skadiApply(state);
+      },
+      { last: lastRound, current: round }
+    );
     const announcement = () =>
       page
         .locator('.applicationCanvas')
@@ -46,37 +55,47 @@ for (const lastRound of [3, 7]) {
           canvas.skadiControls().find((c: any) => c.name === 'hud-last-hand-announcement')
         );
     const hand = () =>
-      page.evaluate(async () => {
-        const path = '/app/testing/sceneInspection.ts';
-        const { currentScene } = await import(path);
-        return JSON.parse(currentScene().client.scene_inspect())
+      page.locator('.applicationCanvas').evaluate((canvas: any) =>
+        canvas
+          .skadiScene()
           .tiles.filter((tile: any) => tile.zone === 'hand')
-          .map((tile: any) => tile.matrix);
-      });
-    await page.clock.runFor(96);
+          .map((tile: any) => tile.matrix)
+      );
+    await advanceSkadiTime(page, 96);
     expect((await announcement()).label).toBe('オーラス');
     expect((await announcement()).alpha).toBeGreaterThan(0.3);
     expect((await announcement()).alpha).toBeLessThan(0.7);
     const beforeDeal = await hand();
     expect(beforeDeal.length).toBeGreaterThan(0);
-    await page.clock.runFor(608);
+    await advanceSkadiTime(page, 608);
     expect((await announcement()).alpha).toBe(1);
     expect(await hand()).toEqual(beforeDeal);
     await page.screenshot({ path: test.info().outputPath('last-hand.png') });
-    await page.clock.runFor(192);
+    await advanceSkadiTime(page, 192);
     expect((await announcement()).alpha).toBeGreaterThan(0.3);
     expect((await announcement()).alpha).toBeLessThan(0.7);
-    await page.clock.runFor(160);
+    await advanceSkadiTime(page, 160);
     expect(await announcement()).toBeUndefined();
     expect(await hand()).not.toEqual(beforeDeal);
-    await page.clock.runFor(2400);
-    await page.evaluate(async () => {
-      const path = '/app/testing/sceneInspection.ts';
-      const { currentScene } = await import(path);
-      const scene = currentScene();
-      scene.client.update(JSON.stringify(scene.state()), performance.now());
+    await advanceSkadiTime(page, 2400);
+    await expect
+      .poll(() =>
+        page
+          .locator('.applicationCanvas')
+          .evaluate((canvas: any) => canvas.skadiScene().activity.presentation.busy)
+      )
+      .toBe(false);
+    await page.locator('.applicationCanvas').evaluate((canvas: any) => {
+      canvas.skadiApply(canvas.skadiState());
     });
-    await page.clock.runFor(96);
+    await advanceSkadiTime(page, 96);
     expect(await announcement()).toBeUndefined();
+    await page.locator('.applicationCanvas').evaluate((canvas: any) => {
+      const state = canvas.skadiState();
+      state.currentRound.tableState.honbaCount++;
+      canvas.skadiApply(state);
+    });
+    await advanceSkadiTime(page, 96);
+    expect((await announcement()).label).toBe('オーラス');
   });
 }

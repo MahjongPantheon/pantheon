@@ -55,20 +55,6 @@ pub fn rank(value: &str) -> (usize, &'static str) {
   }
 }
 
-pub fn face(i: i32) -> String {
-  match i {
-    0..=26 => format!(
-      "{}_{}.avif",
-      ["MAN", "PIN", "SOU"][i as usize / 9],
-      i % 9 + 1
-    ),
-    27..=33 => format!(
-      "{}.avif",
-      ["TON", "NAN", "SHA", "PEI", "HAKU", "HATSU", "CHUN"][i as usize - 27]
-    ),
-    _ => String::new(),
-  }
-}
 pub fn dora(id: i32, r: &V) -> bool {
   (r["redDora"] != false && matches!(id, 19 | 55 | 91))
     || r["doraIndicators"].list().iter().any(|v| {
@@ -216,6 +202,11 @@ pub fn offers(r: &V) -> Vec<(&'static str, V)> {
   }
   out
 }
+/// Automatic meld passing applies to optional calls on another player's discard.
+/// Closed and added kans remain decisions made on the player's own turn.
+pub fn passable_meld(kind: &str) -> bool {
+  matches!(kind, "chi" | "pon" | "daiminkan")
+}
 pub fn automatic(state: &V) -> Option<String> {
   let r = &state["currentRound"];
   let opt = &state["automation"];
@@ -253,13 +244,11 @@ pub fn automatic(state: &V) -> Option<String> {
   if opt["drawDiscard"].yes() && !choices.is_empty() && !r["canDiscard"].yes() {
     return Some("pass".into());
   }
-  if opt["passMelds"].yes() && choices.iter().any(|(_, m)| !m.is_null()) {
-    if r["canDiscard"].yes() {
-      return Some("decline".into());
-    }
-    if !a["canDoRon"].yes() {
-      return Some("pass".into());
-    }
+  if opt["passMelds"].yes()
+    && choices.iter().any(|(kind, _)| passable_meld(kind))
+    && !a["canDoRon"].yes()
+  {
+    return Some("pass".into());
   }
   None
 }
@@ -421,6 +410,66 @@ mod tests {
     assert_eq!(choices[1].1["takenFrom"], -2);
   }
   #[test]
+  fn kan_choices_keep_all_physical_tiles_and_the_original_pon_supplier() {
+    let r = json!({"playerIndex":1,"lastDiscard":120,"lastDiscardFrom":101,
+      "hand":[0,1,2,3,16,17,18,19,123],
+      "melds":[[],[{"type":"pon","tileIds":[108,109,110],"takenId":109,"takenFrom":104}],[],[]],
+      "actions":{"canDoAnkan":[[0,1,2,3],[16,17,18,19]],"canDoShominkan":[[[108,109,110],111]]}});
+    let choices = offers(&r);
+    assert_eq!(
+      choices,
+      vec![
+        ("ankan", json!({"type":"ankan","tileIds":[0,1,2,3]})),
+        ("ankan", json!({"type":"ankan","tileIds":[16,17,18,19]})),
+        (
+          "shominkan",
+          json!({"type":"shominkan","tileIds":[108,109,110,111],"takenId":109,"takenFrom":104,"upgradeTileId":111})
+        ),
+      ]
+    );
+  }
+  #[test]
+  fn automatic_meld_passing_keeps_own_kans_including_after_riichi() {
+    let mut s = json!({"playerId":101,"automation":{"passMelds":true},
+      "currentRound":{"canDiscard":true,"playerIndex":0,"riichi":[false],
+      "tableState":{"players":[101],"currentTurn":0},"hand":[0,1,2,3],
+      "drawnTile":{"player":101,"tile":3},"actions":{"canDoAnkan":[[0,1,2,3]]}}});
+    assert_eq!(automatic(&s), None);
+    s["currentRound"]["riichi"][0] = true.into();
+    assert_eq!(automatic(&s), None);
+    s["currentRound"]["riichi"][0] = false.into();
+    s["currentRound"]["melds"] =
+      json!([[{"type":"pon","tileIds":[0,1,2],"takenId":1,"takenFrom":102}]]);
+    s["currentRound"]["actions"] = json!({"canDoShominkan":[[[0,1,2],3]]});
+    assert_eq!(automatic(&s), None);
+    assert!(!passable_meld("ankan"));
+    assert!(!passable_meld("shominkan"));
+  }
+  #[test]
+  fn automatic_meld_passing_only_passes_calls_from_another_players_discard() {
+    for action in [
+      json!({"canDoChi":[[0,4]]}),
+      json!({"canDoPon":[[0,1]]}),
+      json!({"canDoDaiminkan":true}),
+    ] {
+      let mut s = json!({"automation":{"passMelds":true},"currentRound":{
+        "hand":[0,1,2],"lastDiscard":3,"lastDiscardFrom":102,"actions":action}});
+      assert_eq!(automatic(&s).as_deref(), Some("pass"));
+      s["currentRound"]["actions"]["canDoRon"] = true.into();
+      assert_eq!(automatic(&s), None);
+    }
+    for action in [
+      json!({"canDoRiichi":{"0":[4]}}),
+      json!({"canDoTsumo":true}),
+      json!({"canDoRon":true}),
+      json!({"canDoAbort":true}),
+    ] {
+      let s = json!({"automation":{"passMelds":true},"currentRound":{"canDiscard":true,"actions":action}});
+      assert_eq!(automatic(&s), None);
+      assert_eq!(offers(&s["currentRound"]).len(), 1);
+    }
+  }
+  #[test]
   fn submitted_decisions_never_redisplay_a_stale_clock() {
     let mut s = json!({"currentMatchId":"m","ownClock":true,"clock":{"kind":"decision","requestId":1,"turnMs":9000},"currentRound":{"canDiscard":true}});
     let mut clock = Clock::default();
@@ -453,9 +502,20 @@ mod tests {
 
 #[test]
 fn atlas_covers_all_tile_types() {
-  let names: std::collections::HashSet<_> = (0..34).map(face).collect();
-  assert_eq!(names.len(), 34);
-  assert!(names.contains("CHUN.avif"));
+  let frames: std::collections::HashSet<_> = (0..34)
+    .map(|kind| {
+      let [x, y, w, h] = crate::tile::frame(kind);
+      assert!(
+        x >= 16.
+          && y >= 16.
+          && x + w < crate::tile::ATLAS_WIDTH as f64
+          && y + h < crate::tile::ATLAS_HEIGHT as f64
+      );
+      (x as u32, y as u32)
+    })
+    .collect();
+  assert_eq!(frames.len(), 34);
+  assert_eq!(crate::tile::frame(33), [248., 1344., 200., 300.]);
 }
 
 /// Authored physical meld coordinates in Tile.W/Tile.H world units.
@@ -487,36 +547,32 @@ pub fn meld_layout(r: &V, seat: usize, m: &V) -> (Vec<MeldTile>, f32) {
   } else if m["takenId"].is_number() {
     ids.push(m["takenId"].n());
   }
-  let w = 3.6;
-  let h = 4.8;
   let from = r["tableState"]["players"]
     .list()
     .iter()
     .position(|v| *v == m["takenFrom"])
     .unwrap_or((seat + 1) % 4);
   let supplier = (from + 4 - seat) % 4;
-  let kan = m["type"] == "daiminkan";
-  // Match SimpleSet/Ankan/Daiminkan's tile-center offsets, including their
-  // 0.03 seams. Preserve the owned tile order; only the claimed tile moves.
-  let positions = if concealed {
-    vec![0., w + 0.03, 2. * w + 0.03, 3. * w + 0.03]
-  } else if kan {
-    match supplier {
-      3 => vec![h + 0.03, w + h + 0.03, 2. * w + h + 0.03, (h - w) / 2.],
-      2 => vec![0., 2. * w + h + 0.03, h + w + 0.03, (h + w) / 2. + 0.03],
-      _ => vec![0., w + 0.03, 2. * w + 0.03, 2. * w + (h + w) / 2. + 0.03],
-    }
-  } else {
-    match supplier {
-      3 => vec![h + 0.03, w + h + 0.03, (h - w) / 2. + 0.03],
-      2 => vec![0.03, h + w + 0.03, (h + w) / 2. + 0.03],
-      _ => vec![0.03, w + 0.03, 2. * w + (h - w) / 2. + 0.03],
-    }
-  };
+  if !concealed && ids.len() > 1 {
+    let called = ids.pop().unwrap();
+    let index = match supplier {
+      3 => 0,
+      2 => 1,
+      _ => ids.len(),
+    };
+    ids.insert(index.min(ids.len()), called);
+  }
   let mut items = Vec::with_capacity(4);
+  let mut cursor = 0.;
   for (i, id) in ids.into_iter().enumerate() {
     let turned = !concealed && m["takenId"] == id;
-    let x = positions.get(i).copied().unwrap_or(0.);
+    let span = if turned {
+      crate::tile::LENGTH
+    } else {
+      crate::tile::WIDTH
+    };
+    let x = cursor + span / 2.;
+    cursor += span + crate::tile::GAP;
     items.push(MeldTile {
       id,
       x,
@@ -536,16 +592,9 @@ pub fn meld_layout(r: &V, seat: usize, m: &V) -> (Vec<MeldTile>, f32) {
       });
     }
   }
-  items.sort_by(|a, b| a.x.total_cmp(&b.x));
-  (
-    items,
-    if concealed {
-      4. * w
-    } else {
-      h + if kan { 3. * w } else { 2. * w }
-    },
-  )
+  (items, (cursor - crate::tile::GAP).max(0.))
 }
+
 #[test]
 fn called_tiles_show_the_supplier_and_red_five() {
   let r = json!({"tableState":{"players":[101,-1,-2,-3]}});

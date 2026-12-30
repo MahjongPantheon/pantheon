@@ -18,7 +18,7 @@
 pub use crate::kit::theme::*;
 use crate::{
   assets::{surface, Assets},
-  model::{face, Data},
+  model::Data,
 };
 use js_sys::Function;
 use serde::Serialize;
@@ -27,7 +27,7 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use wasm_bindgen::JsValue;
 use web_sys::CanvasRenderingContext2d as C;
-#[derive(Serialize, Clone)]
+#[derive(Serialize, Clone, PartialEq)]
 pub struct Hit {
   pub name: String,
   pub label: String,
@@ -50,6 +50,7 @@ impl Hit {
 }
 #[derive(Default)]
 pub struct View {
+  pub hint: crate::kit::tooltip::Hint,
   pub welcome: crate::welcome::Reveal,
   pub header: crate::header::Header,
   pub busy_action: String,
@@ -122,6 +123,9 @@ pub struct View {
 pub struct Ui {
   pub c: C,
   pub hits: Vec<Hit>,
+  pub hints: Vec<Hit>,
+  pub(crate) popup: Option<crate::kit::tooltip::Popup>,
+  pub(crate) placements: Vec<crate::placement_art::Badge>,
   pub scrollbars: HashMap<String, (crate::kit::scroll::Target, crate::kit::scroll::Scrollbar)>,
   pub scroll_areas: Vec<(Rect, crate::kit::scroll::Target, f64)>,
   pub available: Vec<V>,
@@ -150,6 +154,9 @@ impl Ui {
     Self {
       c: surface(1280, 768),
       hits: vec![],
+      hints: vec![],
+      popup: None,
+      placements: Vec::new(),
       scrollbars: HashMap::new(),
       scroll_areas: vec![],
       available: vec![],
@@ -170,6 +177,7 @@ impl Ui {
       replay_wall: Default::default(),
       a: Assets::new(data),
       v: View {
+        hint: crate::kit::tooltip::Hint::load(),
         hover: -1,
         avatar_motion: [[1.; 2]; 4],
         sticker_avatar_motion: [[1.; 2]; 4],
@@ -186,6 +194,8 @@ impl Ui {
     let _ = self.c.scale(w as f64 / 1280., w as f64 / 1280.);
   }
   pub fn clear(&mut self) {
+    self.popup = None;
+    self.placements.clear();
     self.v.busy_action.clear();
     self.content_ready = true;
     self.player_art.visible = false;
@@ -223,6 +233,7 @@ impl Ui {
   pub fn clear_input(&mut self) {
     self.snow_surfaces.borrow_mut().clear();
     self.hits.clear();
+    self.hints.clear();
     self.scrollbars.clear();
     self.scroll_areas.clear();
   }
@@ -281,6 +292,11 @@ impl Ui {
         player: None,
       });
     }
+  }
+  /// Register an input target whose visible surface is painted separately.
+  pub(crate) fn button_target(&mut self, id: &str, label: &str, rect: Rect) {
+    self.record_control(id, "button", label, rect, true);
+    self.hit(id, label, rect);
   }
   pub(crate) fn control(&self, name: &str, role: &str, label: &str, rect: Rect, enabled: bool) {
     // Collect real button geometry in production too, independently of optional
@@ -414,42 +430,33 @@ impl Ui {
   pub fn mini(&mut self, id: i32, x: f64, y: f64, w: f64) {
     self.mini_colored(id, x, y, w, None);
   }
-  pub fn mini_colored(&mut self, id: i32, x: f64, y: f64, w: f64, background: Option<&str>) {
-    let [x, y, w, h] = self.measure_rect([x, y, w, w * 71. / 50.]);
+  pub fn mini_colored(&mut self, id: i32, x: f64, y: f64, w: f64, highlight: Option<&str>) {
+    let [x, y, w, h] = self.measure_rect([x, y, w, w * crate::tile::ASPECT]);
     self.c.save();
     self.c.begin_path();
-    let _ = self.c.round_rect_with_f64(x, y, w, h, 4.);
+    let _ = self.c.round_rect_with_f64(
+      x,
+      y,
+      w,
+      h,
+      w * (crate::tile::model_radius(&self.a.tile_model) / crate::tile::WIDTH) as f64,
+    );
     self
       .c
-      .set_fill_style_str(background.unwrap_or(if id < 0 { "#c39559" } else { "#eee9e0" }));
+      .set_fill_style_str(if id < 0 { "#c39559" } else { "#eee9e0" });
     self.c.fill();
     self.c.clip();
     if id >= 0 {
-      let ix = x + self.unit(2.);
-      let iy = y + self.unit(2.);
-      let iw = self.unit(w - 4.);
-      let ih = self.unit(h - 4.);
-      let width = iw.min(ih * 2. / 3.);
-      let height = width * 1.5;
-      if self.v.red && matches!(id, 19 | 55 | 91) {
-        if let Some(face) = self.a.red_face(id) {
-          let _ = self.c.draw_image_with_html_canvas_element_and_dw_and_dh(
-            face,
-            ix + (iw - width) / 2.,
-            iy + (ih - height) / 2.,
-            width,
-            height,
-          );
-        }
-      } else if let Some(image) = self.a.image(&face(id / 4)) {
-        let _ = self.c.draw_image_with_html_image_element_and_dw_and_dh(
-          image,
-          ix + (iw - width) / 2.,
-          iy + (ih - height) / 2.,
-          width,
-          height,
-        );
-      }
+      let target = crate::tile::fit(
+        id / 4,
+        crate::tile::model_face_rect(&self.a.tile_model, [x, y, w, h]),
+      );
+      self.a.draw_value(&self.c, id, self.v.red, target);
+    }
+    if let Some(tint) = highlight {
+      self.c.set_fill_style_str(tint);
+      self.c.set_global_alpha(self.c.global_alpha() * 0.45);
+      self.c.fill_rect(x, y, w, h);
     }
     self.c.restore();
   }
@@ -476,7 +483,7 @@ impl Ui {
       [left, y, available_width, height],
     );
     self.groups.push("language".into());
-    let width = (available_width - 7. * 16.) / 8. * scale;
+    let width = (104. * scale).min((available_width - 7. * 16.) / 8.);
     let height = (width * 9. / 16.0_f64).round();
     for (i, (id, name)) in [
       ("en", "English"),
@@ -551,11 +558,17 @@ impl Ui {
     let allow_zen = s["currentMatchId"].is_null();
     let allow_controls = s["replay"].is_null() && !s["watching"].yes();
     let controls_height = if allow_controls { 112. } else { 0. };
-    let height = if allow_zen { 496. } else { 392. } + controls_height;
+    let left_height: f64 = if allow_zen { 472. } else { 360. } + controls_height;
+    let right_height = if s["logoutAvailable"].yes() {
+      648.
+    } else {
+      584.
+    };
+    let height = left_height.max(right_height) + 32.;
     let top = (768. - height) / 2.;
-    let panel = [140., top, 1000., height];
-    let left = 172.;
-    let width = 936.;
+    let panel = [60., top, 1100., height];
+    let left = 92.;
+    let width = 648.;
     self.region(
       "game-settings-screen",
       "Game settings",
@@ -565,7 +578,14 @@ impl Ui {
     self.groups.push("game-settings-screen".into());
     self.panel(panel, PANEL, LINE);
     self.region("game-settings-panel", "", "presentation", panel);
-    self.icon("close", "Close settings", "close.svg", 1190., 14., 72.);
+    self.icon(
+      "close",
+      "Close settings",
+      "close.svg",
+      1190.,
+      top - 10.,
+      72.,
+    );
     self.tag("game-settings-close-icon");
     self.tag_button("game-settings-close");
     self.settings_section(
@@ -583,17 +603,12 @@ impl Ui {
     {
       let y = top + 64. + i as f64 * 56.;
       let level = prefs[format!("{key}Volume")].as_f64().unwrap_or(1.);
-      let available = i != 0 || !s["zen"].yes();
-      let enabled = prefs[*key].yes() && available;
+      let enabled = prefs[*key].yes();
       let title = self.format(
         if enabled { "%1: on" } else { "%1: off" },
         &[&self.tr(label)],
       );
       self.c.save();
-      if !available {
-        self.c.set_global_alpha(0.45);
-      }
-      self.input_blocked = !available;
       self.btn(
         &format!("sound:{key}:0"),
         &title,
@@ -656,27 +671,132 @@ impl Ui {
     );
     self.language_choices(s, [left, top + 288. + controls_height, width, 72.], 0.5);
     self.groups.pop();
+    let right = 772.;
+    let right_width = 356.;
+    self.settings_section(
+      "settings-tile-artwork",
+      "Tile artwork",
+      [right, top + 24., right_width, 176.],
+    );
+    for (index, (id, label)) in [
+      ("original", "Warl0ckNet S"),
+      ("warlock", "Warl0ckNet"),
+      ("aligned", "FluffyStuff"),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+      let label = self.tr(label);
+      let rect = [right, top + 64. + index as f64 * 48., 212., 40.];
+      self.radio_option(
+        &format!("tileArtwork:{id}"),
+        &label,
+        rect,
+        crate::tile::artwork(s) == id,
+        true,
+        |ui, _| ui.text(&label, rect, 22., TEXT),
+      );
+    }
+    let preview_height = 128. / crate::tile_preview::ASPECT_RATIO as f64;
+    let preview_rect = [
+      right + 228.,
+      top + 64. + (136. - preview_height) / 2.,
+      128.,
+      preview_height,
+    ];
+    self.region("tile-settings-preview", "Tile preview", "img", preview_rect);
+    if let Some(control) = self.controls.borrow_mut().last_mut() {
+      control["metadata"] = serde_json::json!({"key":self.a.tile_preview_key,"tileId":72,"tileCount":1,"renderer":"table"});
+    }
+    if let Some(preview) = &self.a.tile_preview {
+      let _ = self.c.draw_image_with_html_canvas_element_and_dw_and_dh(
+        preview,
+        preview_rect[0],
+        preview_rect[1],
+        preview_rect[2],
+        preview_rect[3],
+      );
+    }
+    self.groups.pop();
+    self.settings_section(
+      "settings-tile-model",
+      "Tile model",
+      [right, top + 224., right_width, 88.],
+    );
+    for (index, (id, label)) in [("rounded", "Rounded"), ("sharp", "Sharp")]
+      .into_iter()
+      .enumerate()
+    {
+      let label = self.tr(label);
+      let rect = [right + index as f64 * 186., top + 264., 170., 48.];
+      self.radio_option(
+        &format!("tileModel:{id}"),
+        &label,
+        rect,
+        crate::tile::model(s) == id,
+        true,
+        |ui, _| ui.text(&label, rect, 22., TEXT),
+      );
+    }
+    self.groups.pop();
+    self.settings_section(
+      "settings-sloppy-discard",
+      "Sloppy discard",
+      [right, top + 336., right_width, 88.],
+    );
+    for (index, (id, label, enabled)) in [("on", "On", true), ("off", "Off", false)]
+      .into_iter()
+      .enumerate()
+    {
+      let label = self.tr(label);
+      let rect = [right + index as f64 * 186., top + 376., 170., 48.];
+      self.radio_option(
+        &format!("sloppyDiscard:{id}"),
+        &label,
+        rect,
+        crate::tile::sloppy(s) == enabled,
+        true,
+        |ui, _| ui.text(&label, rect, 22., TEXT),
+      );
+    }
+    self.groups.pop();
     if allow_zen {
       self.settings_section(
         "settings-other",
         "Other",
-        [left, top + 376. + controls_height, width, 88.],
+        [left, top + 384. + controls_height, width, 88.],
       );
       self.btn(
         "zen",
         &self.tr("Zen mode"),
-        [left, top + 416. + controls_height, 320., 48.],
+        [left, top + 424. + controls_height, 240., 48.],
         s["zen"].yes(),
       );
       if let Some(option) = seasonal.into_iter().find(|option| option.available) {
         self.checkbox_button(
           option.kind.command(),
           &self.tr(option.kind.label()),
-          [left + 476., top + 416. + controls_height, width - 476., 48.],
+          [left + 264., top + 424. + controls_height, width - 264., 48.],
           option.enabled,
         );
       }
       self.groups.pop();
+    }
+    self.checkbox_button(
+      "tileLabels",
+      &self.tr("Numbers and letters"),
+      [right, top + 472., right_width, 48.],
+      s["tileLabels"].yes(),
+    );
+    self.checkbox_button(
+      "helpPopups",
+      &self.tr("Help popups"),
+      [right, top + 536., right_width, 48.],
+      self.v.hint.enabled(),
+    );
+    if s["logoutAvailable"].yes() {
+      self.button("logout", "Log out", [right, top + 600., right_width, 48.]);
+      self.tag_button("account-logout");
     }
     self.groups.pop();
     if self.v.confirm_zen {

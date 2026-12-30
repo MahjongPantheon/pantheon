@@ -160,7 +160,7 @@ export class GamingModel extends Model {
     );
     const ranked = await this.repo.em.find(
       GamingSessionPlayerEntity,
-      { playerId: id, friendly: false },
+      { playerId: id, friendly: false, practice: false },
       { orderBy: { finishedAt: 'DESC', matchId: 'DESC' }, limit: 100 }
     );
     const wins = ranked.flatMap((row) => row.wins);
@@ -172,7 +172,7 @@ export class GamingModel extends Model {
         .slice(0, 50)
         .map((row, index) => ({ row, number: player.counters.matches - index })),
       ...recent
-        .filter((row) => row.friendly)
+        .filter((row) => row.friendly || row.practice)
         .slice(0, 50)
         .map((row) => ({ row, number: 0 })),
     ].sort(
@@ -192,6 +192,7 @@ export class GamingModel extends Model {
         score: row.score,
         finishedAt: row.finishedAt.toISOString(),
         ...(row.friendly ? { friendly: true } : {}),
+        ...(row.practice ? { practice: true } : {}),
       })),
       bestHand: best ? JSON.stringify(best) : undefined,
       riichiWins: wins.filter((win) => win.style === 'riichi').length,
@@ -215,6 +216,14 @@ export class GamingModel extends Model {
     if (!this.repo.meta.isInternalQuery)
       throw new TwirpError({ code: 'permission_denied', msg: 'Internal query required' });
     const { players, matchId, lobbyId } = payload;
+    const unranked = payload.friendly === true || payload.practice === true;
+    if (
+      payload.practice &&
+      (payload.friendly ||
+        players.filter((player) => player.personId > 0).length !== 1 ||
+        players.filter((player) => isPracticeBotId(player.personId)).length !== 3)
+    )
+      invalid('Practice requires one registered player and three local Eidolon bots');
     if (
       lobbyId !== 0 ||
       !/^[a-zA-Z0-9_-]{1,128}$/.test(matchId) ||
@@ -228,14 +237,14 @@ export class GamingModel extends Model {
             ? !validPoolBot(player)
             : player.personId <= 0 &&
               !isGuestId(player.personId) &&
-              !(payload.friendly && isPracticeBotId(player.personId))) ||
+              !(unranked && isPracticeBotId(player.personId))) ||
           !Number.isSafeInteger(player.startingScore) ||
           player.startingScore <= 0 ||
           !Number.isSafeInteger(player.finalScore)
       )
     )
       invalid('Provide a completed common-lobby session with four valid participants');
-    if (payload.friendly) return this.recordFriendly(payload);
+    if (unranked) return this.recordUnranked(payload);
     const legacyFingerprint = onlineSessionFingerprint(payload);
     const fingerprint = createHash('sha256')
       .update(legacyFingerprint + (payload.game ?? ''))
@@ -396,9 +405,9 @@ export class GamingModel extends Model {
     };
   }
 
-  private async recordFriendly(payload: RecordOnlineSessionPayload) {
+  private async recordUnranked(payload: RecordOnlineSessionPayload) {
     if (payload.players.some((player) => player.bot))
-      invalid('Friendly matches use local Eidolon bots');
+      invalid('Unranked matches use local Eidolon bots');
     let game: ReplayGame;
     try {
       game = JSON.parse(payload.game ?? '') as ReplayGame;
@@ -421,7 +430,11 @@ export class GamingModel extends Model {
     )
       invalid('Completed game facts do not match the result');
     const fingerprint = createHash('sha256')
-      .update('friendly:' + onlineSessionFingerprint(payload) + payload.game)
+      .update(
+        (payload.practice ? 'practice:' : 'friendly:') +
+          onlineSessionFingerprint(payload) +
+          payload.game
+      )
       .digest('hex');
     await this.ensurePlayers(
       payload.players.filter((player) => player.personId > 0).map((player) => player.personId)
@@ -460,7 +473,8 @@ export class GamingModel extends Model {
             score: player.finalScore,
             finishedAt: session.finishedAt,
             wins: [],
-            friendly: true,
+            friendly: !!payload.friendly,
+            practice: !!payload.practice,
           });
           this.repo.em.persist(history);
         }
