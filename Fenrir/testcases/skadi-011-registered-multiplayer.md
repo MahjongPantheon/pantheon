@@ -6,7 +6,7 @@ Verify normal Skadi login, event lobby selection, matchmaking and the rendered s
 
 ## Scope and preconditions
 
-Development stack with migrated Mimir and the account fixture setup. Run `./run task Fenrir run skadi-live-multiplayer.spec.ts --project=chromium --workers=1 --retries=0`.
+Development stack with migrated Mimir and the account fixture setup. Run `./run task Fenrir run skadi-live-multiplayer.spec.ts --project=chromium-isolated --no-deps --workers=1 --retries=0`.
 
 ## Test data
 

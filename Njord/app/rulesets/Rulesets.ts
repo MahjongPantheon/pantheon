@@ -73,6 +73,7 @@ export const rulesets: Map<string, Ruleset> = new Map([
     'Tenhou',
     {
       title: 'Tenhou',
+      delayedKanDora: true,
       uma: [15000, 5000, -5000, -15000],
       equalizeUma: false,
       oka: 20000,
@@ -98,6 +99,7 @@ export const rulesets: Map<string, Ruleset> = new Map([
     'Tenhou Tonpuusen',
     {
       title: 'Tenhou Tonpuusen',
+      delayedKanDora: true,
       uma: [15000, 5000, -5000, -15000],
       equalizeUma: false,
       oka: 20000,

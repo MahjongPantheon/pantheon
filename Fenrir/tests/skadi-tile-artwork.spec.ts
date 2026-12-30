@@ -17,6 +17,7 @@
 
 import { test } from './utils/addon-test';
 import { expect } from '@playwright/test';
+import { pauseSkadiTime } from './utils/skadi-clock';
 
 type NativeCanvas = HTMLCanvasElement & {
   skadiScene(): any;
@@ -214,12 +215,14 @@ for (const [style, label] of [
 
 for (const style of ['aligned', 'warlock']) {
   test(`${style} keeps red fives tinted in result hands and concealed kans`, async ({ page }) => {
+    // Artwork preparation needs the full frame traversal on software-rendered CI.
+    test.setTimeout(90_000);
+    await page.clock.install();
     await page.addInitScript((value) => localStorage.setItem('skadi.tileArtwork', value), style);
     await page.goto(new URL('/__scene-tests__', process.env.SKADI_URL).href);
     await page.waitForFunction(() => !!(window as any).__skadiSceneTest);
     await page.evaluate(() => (window as any).__skadiSceneTest.whenIdle());
-    await page.clock.install();
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await pauseSkadiTime(page);
     await page.evaluate(() => {
       (window as any).__skadiSceneTest.previewRoundResult(
         'ron',

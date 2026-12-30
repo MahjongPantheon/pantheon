@@ -451,7 +451,8 @@ msgstr "관전 조작 접기"
 
 #: app/i18n/achievements.ts:14:25
 msgid "Collect %1 dora"
-msgstr "도라 %1개 모으기"
+msgid_plural "Collect %1 dora"
+msgstr[0] "도라 %1개 모으기"
 
 #: src/menu.rs
 msgid "Common lobby"
@@ -2462,7 +2463,8 @@ msgstr[0] "자풍 %2에서 %1회 화료하기"
 
 #: app/i18n/achievements.ts:16:57
 msgid "Win with %1 dora"
-msgstr "도라 %1개로 화료하기"
+msgid_plural "Win with %1 dora"
+msgstr[0] "도라 %1개로 화료하기"
 
 #: app/gui/settings/backgroundCatalog.ts:127:14
 msgid "Wind on the orchard bank"
@@ -3743,3 +3745,112 @@ msgstr "끄기"
 #: app/i18n.ts:142
 msgid "Tile preview"
 msgstr "패 미리보기"
+
+#: app/i18n.ts
+msgid "Start match"
+msgstr "대국 시작"
+
+#: app/i18n.ts
+msgid "When everyone is ready, the room owner can start the match."
+msgstr "모두 준비되면 방장이 대국을 시작할 수 있습니다."
+
+#: app/i18n.ts
+msgid "Waiting for players… (%1/%2 ready)"
+msgstr "플레이어 대기 중… (%1/%2 준비 완료)"
+
+#: app/i18n.ts
+msgid "Waiting for next round…"
+msgstr "다음 국을 기다리는 중…"
+
+#: app/i18n/lobbyRules.ts
+msgid "Delayed kan-dora reveal"
+msgstr "깡도라 지연 공개"
+
+#: app/i18n.ts
+msgid "Keep automatic winning between rounds"
+msgstr "국 사이 자동 화료 유지"
+
+#: app/i18n.ts
+msgid "Previous action by viewed player"
+msgstr "현재 관전 중인 플레이어의 이전 행동"
+
+#: app/i18n.ts
+msgid "Next action by viewed player"
+msgstr "현재 관전 중인 플레이어의 다음 행동"
+
+#: app/i18n.ts
+msgid "Point change: %1"
+msgstr "점수 변화: %1"
+
+#: app/i18n.ts
+msgid "Loser: %1"
+msgstr "패자: %1"
+
+#: app/i18n.ts
+msgid "Tenpai: %1"
+msgstr "텐파이: %1"
+
+#: app/i18n.ts
+msgid "No tenpai players"
+msgstr "텐파이 플레이어 없음"
+
+#: app/i18n.ts
+msgid "Highlight waits"
+msgstr "대기패 강조"
+
+#: app/i18n.ts
+msgid "Highlight tsumogiri"
+msgstr "쯔모기리 강조"
+
+#: app/i18n.ts
+msgid "Mail"
+msgstr "우편"
+
+#: app/i18n.ts
+msgid "Server announcements, maintenance notices and rewards."
+msgstr "서버 공지, 점검 안내 및 보상입니다."
+
+#: app/i18n.ts
+msgid "Log out"
+msgstr "로그아웃"
+
+#: app/i18n.ts
+msgid "Numbers and letters"
+msgstr "숫자와 문자"
+
+#: app/i18n.ts
+msgid "Full dora highlight"
+msgstr "도라 전체 강조"
+
+#: app/i18n.ts
+msgid "AI practice"
+msgstr "AI 연습"
+
+#: app/i18n.ts
+msgid "Hanchan (East–South)"
+msgstr "한찬 (동·남)"
+
+#: app/i18n.ts
+msgid "Tonpuusen (East only)"
+msgstr "동풍전 (동장만)"
+
+#: app/i18n.ts
+msgid "If nobody has %1 points when the scheduled winds end, play continues for at most one extra wind (%2). In that wind, reaching the target ends the game after the hand. Dealer repeats can extend the final round."
+msgstr "예정된 장이 끝날 때 아무도 %1점에 도달하지 못하면 최대 한 장(%2)을 추가로 진행합니다. 추가 장에서는 목표 점수에 도달한 국이 끝나면 대국이 종료됩니다. 연장으로 마지막 국이 반복될 수 있습니다."
+
+#: app/i18n.ts
+msgid "No extra wind is played. Dealer repeats can extend the final round."
+msgstr "추가 장은 진행하지 않습니다. 연장으로 마지막 국이 반복될 수 있습니다."
+
+#: app/i18n.ts
+msgid "Help popups"
+msgstr "도움말 팝업"
+
+#: app/i18n.ts
+msgid "Server notifications and messages"
+msgstr "서버 알림 및 메시지"
+
+#: app/i18n/achievements.ts:31
+msgid "Win %1 game at %2 seat"
+msgid_plural "Win %1 games at %2 seat"
+msgstr[0] "%2 좌석에서 %1게임 승리하기"

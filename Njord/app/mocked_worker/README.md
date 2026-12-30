@@ -52,5 +52,7 @@ the independent basic policy, turn ordering, stale commands, a complete seeded s
 and decision deadlines across reconnects. See the service README for timing defaults
 and recorded review questions.
 Fenrir's `skadi-ai.spec.ts` covers real login, matchmaking, bot turns, rendering,
-and reload recovery through the running services. SKADI-061 checks abandonment
-cleanup and a fresh match after the real absence deadline expires.
+and reload recovery through the running services. `BotMatch.test.ts` checks the
+absence deadline at 29,999 and 30,000 milliseconds with fake time, reservation
+cleanup and creation of a fresh match for the same player. This keeps the exact
+server deadline out of the browser suite's real-time waits.

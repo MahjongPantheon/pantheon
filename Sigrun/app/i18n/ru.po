@@ -2159,3 +2159,15 @@ msgstr "якуман!"
 
 #~ msgid "Uma bonus type"
 #~ msgstr "Тип рангового бонуса ума"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx
+msgid "Delayed kan-dora reveal"
+msgstr "Отложенное открытие кандоры"
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately."
+msgstr "При открытом и добавленном кане кандора открывается при сбросе или перед следующим добором из мёртвой стены. При закрытом кане — сразу."
+
+#: app/pages/EventRulesOverview/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the next discard or kan declaration. Closed kans reveal immediately."
+msgstr "При открытом и добавленном кане кандора открывается одновременно со следующим сбросом или объявлением кана. При закрытом кане — сразу."

@@ -22,7 +22,7 @@ use crate::ui::Rect;
 pub fn regions(stickers: bool, sidebar: bool, header: bool) -> Vec<Rect> {
   let mut rects = Vec::new();
   if stickers {
-    rects.push([912., 224., 368., 320.]);
+    rects.push(crate::sticker_picker::DAMAGE);
   }
   if sidebar {
     rects.push([0., 320., 400., 288.]);

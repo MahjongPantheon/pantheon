@@ -15,19 +15,47 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { randomUUID } from 'node:crypto';
-import { mkdir } from 'node:fs/promises';
-
 import { test } from '@playwright/test';
 
 export const withScreenshotsOnTestFail = () => {
   test.afterEach(async ({ page }, testInfo) => {
     if (testInfo.status !== testInfo.expectedStatus) {
-      await mkdir(`playwright-report/screenshots`, { recursive: true });
-      const filename = `screenshot-${testInfo.title}-${randomUUID()}.png`;
-      const screenshotPath = `playwright-report/screenshots/${filename}`;
+      const screenshotPath = testInfo.outputPath('failure.png');
       await page.screenshot({ path: screenshotPath, fullPage: true });
-      await testInfo.attach(filename, { path: screenshotPath });
+      await testInfo.attach('Failure screenshot', {
+        path: screenshotPath,
+        contentType: 'image/png',
+      });
+      try {
+        const canvas = page.locator('.applicationCanvas').first();
+        if (await canvas.count()) {
+          const native = await canvas.evaluate((element) => {
+            const inspect = (
+              element as HTMLCanvasElement & {
+                skadiControls?: () => Array<Record<string, unknown>>;
+              }
+            ).skadiControls;
+            if (!inspect) return undefined;
+            return {
+              state: window.__skadiUi?.state(),
+              controls: inspect().map(({ name, role, visible, enabled, bounds }) => ({
+                name,
+                role,
+                visible,
+                enabled,
+                bounds,
+              })),
+            };
+          });
+          if (native)
+            await testInfo.attach('Native interface state', {
+              body: JSON.stringify(native),
+              contentType: 'application/json',
+            });
+        }
+      } catch {
+        // A failed navigation may have removed the development canvas.
+      }
     }
   });
 };

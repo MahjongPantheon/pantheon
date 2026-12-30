@@ -412,6 +412,10 @@ async function mount() {
       skadiControls: () => canvasControls(client, canvas),
       skadiStatus: () => JSON.parse(client.status()),
       skadiScene: () => JSON.parse(client.scene_inspect()),
+      skadiTileFace: (id: number) => ({
+        image: client.result_face_image(id),
+        rect: Array.from(client.result_face_rect(id, true)),
+      }),
       skadiState: () => JSON.parse(client.scene_state()),
       skadiApply: (state: object) => client.update(JSON.stringify(state), performance.now()),
     });

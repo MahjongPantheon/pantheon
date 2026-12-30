@@ -92,3 +92,16 @@ it('separates natural and counted yakuman and compares hands without dealer or h
   expect(ratingBounds('ROOKIE')).toEqual({ min: 0, max: 450 });
   expect(ratingBounds('GRANDMASTER').max).toBeUndefined();
 });
+
+it('provides stable independent families for progressive achievement targets', () => {
+  const items = gamingAchievements(emptyGamingCounters());
+  const family = (name: string) => items.filter((item) => item.family === name);
+  expect(family('played').map((item) => item.target)).toEqual([1, 10, 100, 1000]);
+  expect(family('won').map((item) => item.target)).toEqual([1, 10, 100, 1000]);
+  for (let wind = 0; wind < 4; wind++) expect(family('wind-' + wind)).toHaveLength(4);
+  for (const score of [50000, 75000, 90000])
+    expect(family('score-' + score).map((item) => item.target)).toEqual([10, 100, 1000]);
+  expect(family('dora').map((item) => item.target)).toEqual([10, 100, 1000]);
+  expect(family('hand-dora').map((item) => item.target)).toEqual([3, 5, 7, 9, 11, 13]);
+  expect(items.every((item) => item.family.length > 0)).toBe(true);
+});

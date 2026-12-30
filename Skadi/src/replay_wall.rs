@@ -328,6 +328,7 @@ impl Ui {
   fn fit_viewport(&mut self, s: &V, draw: fn(&mut Ui, &V)) {
     let [left, top, zoom] = viewport(s);
     let hit = self.hits.len();
+    let hints = self.hints.len();
     let areas = self.scroll_areas.len();
     let records = self.controls.borrow().len();
     let snow_start = self.snow_surfaces.borrow().len();
@@ -356,6 +357,10 @@ impl Ui {
       if let Some((_, bar)) = self.scrollbars.get_mut(&item.name) {
         bar.track = transform(bar.track);
       }
+    }
+    for item in self.hints.iter_mut().skip(hints) {
+      item.rect = transform(item.rect);
+      item.clip = item.clip.map(transform);
     }
     for (rect, _, scale) in self.scroll_areas.iter_mut().skip(areas) {
       *rect = transform(*rect);

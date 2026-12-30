@@ -17,6 +17,7 @@
 
 import { test } from './utils/addon-test';
 import { canvasUi, expect } from './utils/skadi-canvas';
+import { pauseSkadiTime } from './utils/skadi-clock';
 
 for (const completed of [20, 70, 90]) {
   test(`SKADI-103: background eligibility is decided after one second at ${completed}%`, async ({
@@ -28,11 +29,12 @@ for (const completed of [20, 70, 90]) {
       new URL('/app/testing/clickRippleInspection.ts', process.env.SKADI_URL).href
     );
     const engineModule = (await inspection.text()).match(/from ["']([^"']+)["']/)![1];
+    const bridge = await request.get(new URL('/web/bridge.ts', process.env.SKADI_URL).href);
+    const shopModule = (await bridge.text()).match(
+      /from ["']([^"']*\/gui\/settings\/shopSelection\.ts[^"']*)["']/
+    )![1];
     await page.addInitScript(() =>
-      localStorage.setItem(
-        'skadi.shopSelection',
-        JSON.stringify({ personId: 1, ids: ['background:above-the-cloudline'] })
-      )
+      localStorage.setItem('skadi.shopSelection', JSON.stringify({ personId: 1, ids: [] }))
     );
     const downloads: string[] = [];
     page.on('request', (entry) => {
@@ -49,17 +51,23 @@ for (const completed of [20, 70, 90]) {
         process.env.SKADI_URL
       ).href
     );
-    await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
-    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true', {
+      timeout: 30_000,
+    });
+    await pauseSkadiTime(page);
     await page.evaluate(
-      async ({ path, value }) => {
+      async ({ path, shop, value }) => {
         const { EngineStore } = await import(path);
         const loading = EngineStore.LastCreatedEngine.loadingScreen;
         loading.hideLoadingUI();
+        // Slow startup may legitimately show art; select this uncached image only
+        // for the controlled load, while keeping all request observations intact.
+        const { applyShopSelection } = await import(shop);
+        applyShopSelection(['background:above-the-cloudline'], 1);
         loading.setProgress({ completed: value, total: 100 });
         loading.displayLoadingUI();
       },
-      { path: engineModule, value: completed }
+      { path: engineModule, shop: shopModule, value: completed }
     );
     const backgroundVisible = async () =>
       (await canvasUi(page).all()).some(
@@ -113,11 +121,12 @@ test('SKADI-103: a load hidden before one second never requests background artwo
     new URL('/app/testing/clickRippleInspection.ts', process.env.SKADI_URL).href
   );
   const engineModule = (await inspection.text()).match(/from ["']([^"']+)["']/)![1];
+  const bridge = await request.get(new URL('/web/bridge.ts', process.env.SKADI_URL).href);
+  const shopModule = (await bridge.text()).match(
+    /from ["']([^"']*\/gui\/settings\/shopSelection\.ts[^"']*)["']/
+  )![1];
   await page.addInitScript(() =>
-    localStorage.setItem(
-      'skadi.shopSelection',
-      JSON.stringify({ personId: 1, ids: ['background:above-the-cloudline'] })
-    )
+    localStorage.setItem('skadi.shopSelection', JSON.stringify({ personId: 1, ids: [] }))
   );
   const downloads: string[] = [];
   page.on('request', (entry) => {
@@ -131,15 +140,22 @@ test('SKADI-103: a load hidden before one second never requests background artwo
       process.env.SKADI_URL
     ).href
   );
-  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
-  await page.clock.pauseAt(new Date(Date.now() + 1000));
-  await page.evaluate(async (path) => {
-    const { EngineStore } = await import(path);
-    const loading = EngineStore.LastCreatedEngine.loadingScreen;
-    loading.hideLoadingUI();
-    loading.setProgress({ completed: 20, total: 100 });
-    loading.displayLoadingUI();
-  }, engineModule);
+  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true', {
+    timeout: 30_000,
+  });
+  await pauseSkadiTime(page);
+  await page.evaluate(
+    async ({ path, shop }) => {
+      const { EngineStore } = await import(path);
+      const loading = EngineStore.LastCreatedEngine.loadingScreen;
+      loading.hideLoadingUI();
+      const { applyShopSelection } = await import(shop);
+      applyShopSelection(['background:above-the-cloudline'], 1);
+      loading.setProgress({ completed: 20, total: 100 });
+      loading.displayLoadingUI();
+    },
+    { path: engineModule, shop: shopModule }
+  );
   await page.clock.runFor(600);
   await page.evaluate(async (path) => {
     const { EngineStore } = await import(path);

@@ -60,7 +60,7 @@ jobs:
       - name: Check compiled Skadi startup
         id: skadi_production
         run: |
-          bin/pantheon exec Fenrir env SKADI_EXPECT_MODE=production bash tasks.sh run skadi-startup.spec.ts --project=chromium --workers=1 --retries=0
+          bin/pantheon exec Fenrir env SKADI_EXPECT_MODE=production bash tasks.sh run skadi-startup.spec.ts --no-deps --workers=1 --retries=0
         env:
           ENV_FILENAME: .env.e2e
 
@@ -68,7 +68,7 @@ jobs:
         id: skadi_setup
         run: |
           bin/pantheon e2e skadi
-          bin/pantheon exec Fenrir env SKADI_EXPECT_MODE=development bash tasks.sh run skadi-startup.spec.ts --project=chromium --workers=1 --retries=0
+          bin/pantheon exec Fenrir env SKADI_EXPECT_MODE=development bash tasks.sh run skadi-startup.spec.ts --no-deps --workers=1 --retries=0
         env:
           ENV_FILENAME: .env.e2e
 
@@ -97,7 +97,9 @@ jobs:
         run: bash .github/scripts/report-e2e.sh
         env:
           CHECK_RESULT: ${{ job.status }}
-          SETUP_RESULT: ${{ steps.setup.outcome == 'success' && steps.skadi_production.outcome == 'success' && steps.skadi_setup.outcome == 'success' && 'success' || 'failure' }}
+          SETUP_RESULT: ${{ steps.setup.outcome }}
+          PRODUCTION_STARTUP_RESULT: ${{ steps.skadi_production.outcome }}
+          DEVELOPMENT_STARTUP_RESULT: ${{ steps.skadi_setup.outcome }}
           CODE_CHECK_RESULT: ${{ steps.code_checks.outcome }}
           E2E_RESULT: ${{ steps.tests.outcome }}
 

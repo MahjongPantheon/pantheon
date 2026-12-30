@@ -69,12 +69,14 @@ export class ReplayRecorder {
           seat: seat(action.player),
           tile: action.tile,
           riichi: action.riichi,
+          indicators: [...indicators],
         });
       else if (action.type === 'meldDeclared')
         round.events.push({
           type: 'meld',
           seat: seat(action.player),
           meld: structuredClone(action.meld),
+          indicators: [...indicators],
         });
       else if (action.type === 'ronDeclared')
         round.events.push({

@@ -18,6 +18,7 @@
 import { fileURLToPath } from 'node:url';
 import { skadiModels } from './web/model-assets.mjs';
 import { skadiRasterAssets } from './web/raster-assets.mjs';
+import { developmentHeartbeat } from './web/development-heartbeat.mjs';
 import { VitePWA } from 'vite-plugin-pwa';
 import { runtimeEnvironment } from '../Common/ContainerRuntime/vite-runtime-env.mjs';
 
@@ -43,6 +44,7 @@ export default {
   build: { assetsInlineLimit: 0 },
   plugins: [
     runtimeEnvironment(),
+    developmentHeartbeat(),
     skadiModels(),
     skadiRasterAssets(),
     {

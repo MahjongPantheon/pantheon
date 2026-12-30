@@ -586,7 +586,8 @@ export class GameWorker implements IGameWorker {
           300,
           lobbyId !== 0 && this.events?.spectatorDelay
             ? () => this.events!.spectatorDelay!(lobbyId, players)
-            : undefined
+            : undefined,
+          info.friendly === true
         )
       );
     }
@@ -764,6 +765,7 @@ export class GameWorker implements IGameWorker {
         : {}),
       loadStickerProfiles: this.spectatorProfiles,
       onReplayCompleted: this.replays ? (game) => this.replays!.enqueue(game) : undefined,
+      onRankedCompleted: this.ratings ? (data) => this.ratings!.record(data) : undefined,
     });
   }
 

@@ -31,6 +31,19 @@ use web_sys::{
   CanvasRenderingContext2d as C, HtmlCanvasElement, WebGl2RenderingContext as Gl, WebGlBuffer,
   WebGlTexture, WebGlVertexArrayObject,
 };
+
+const DORA_CYCLE_MS: f64 = 3000.;
+const DORA_SWEEP_MS: f64 = 1000.;
+
+/// A slower complete sweep followed by rest, shared by drawing and inspection.
+fn dora_phase(elapsed: f64) -> f32 {
+  let phase = elapsed.max(0.) % DORA_CYCLE_MS;
+  if phase < DORA_SWEEP_MS {
+    (phase / DORA_SWEEP_MS) as f32
+  } else {
+    -1.
+  }
+}
 /// Every input that can change the displayed console, including a score-only
 /// update with no physical tile movement and terminal/recovery snapshots.
 fn center_inputs(s: &V) -> [&V; 11] {
@@ -47,6 +60,19 @@ fn center_inputs(s: &V) -> [&V; 11] {
     &s["currentGame"]["sessionResult"],
     &s["differences"],
   ]
+}
+fn declared_sticks(s: &V) -> [bool; 4] {
+  let accepted = &s["currentGame"]["roundConfirmationScreen"]["status"]["riichi"];
+  std::array::from_fn(|seat| {
+    if accepted.is_array() {
+      accepted
+        .list()
+        .iter()
+        .any(|id| *id == s["currentRound"]["tableState"]["players"][seat])
+    } else {
+      s["currentRound"]["riichi"][seat].yes()
+    }
+  })
 }
 struct Mesh {
   vao: WebGlVertexArrayObject,
@@ -327,7 +353,7 @@ impl World {
           })))
   }
   pub fn draw_tile_preview(&self, g: &Gl, a: &mut Assets, s: &V, back: &WebGlTexture) {
-    if a.atlas_key != a.value_style {
+    if a.atlas_key != a.value_key {
       if let Some(image) = a.prepared_values() {
         Self::canvas(g, &self.atlas, image);
         g.generate_mipmap(Gl::TEXTURE_2D);
@@ -336,7 +362,7 @@ impl World {
           Gl::TEXTURE_MIN_FILTER,
           Gl::LINEAR_MIPMAP_LINEAR as i32,
         );
-        a.atlas_key.clone_from(&a.value_style);
+        a.atlas_key.clone_from(&a.value_key);
       }
     }
     let mut instance =
@@ -562,7 +588,7 @@ impl World {
     drag: Option<(i32, f32, f32)>,
     revealing: bool,
   ) {
-    if a.atlas_key != a.value_style {
+    if a.atlas_key != a.value_key {
       if let Some(image) = a.prepared_values() {
         Self::canvas(g, &self.atlas, image);
         g.generate_mipmap(Gl::TEXTURE_2D);
@@ -574,7 +600,7 @@ impl World {
         for axis in [Gl::TEXTURE_WRAP_S, Gl::TEXTURE_WRAP_T] {
           g.tex_parameteri(Gl::TEXTURE_2D, axis, Gl::CLAMP_TO_EDGE as i32);
         }
-        a.atlas_key.clone_from(&a.value_style);
+        a.atlas_key.clone_from(&a.value_key);
       }
     }
     if self.back_key != s["back"].s() {
@@ -615,15 +641,12 @@ impl World {
       let same_match = previous["currentMatchId"] == state["currentMatchId"];
       let restore =
         previous.is_null() || !same_match || previous["replayEpoch"] != state["replay"]["epoch"];
+      // Round results cancel a declaration whose discard was won by Ron. Keep
+      // accepted sticks on the frozen table, but discard stale live flags.
+      if !terminal || restore || result["status"]["riichi"].is_array() {
+        self.placed_sticks = declared_sticks(state);
+      }
       if !terminal || restore {
-        self.placed_sticks = std::array::from_fn(|seat| {
-          state["currentRound"]["riichi"][seat].yes()
-            || (terminal
-              && result["status"]["riichi"]
-                .list()
-                .iter()
-                .any(|id| *id == t["players"][seat]))
-        });
         let new_round = restore
           || previous["currentRound"]["tableState"]["players"] != t["players"]
           || previous["currentRound"]["tableState"]["currentRound"] != t["currentRound"]
@@ -933,10 +956,10 @@ impl World {
       self.shimmer_started = Some(now);
     }
     g.uniform1f(
-      self.tiles.location(g, "time").as_ref(),
+      self.tiles.location(g, "doraPhase").as_ref(),
       self
         .shimmer_started
-        .map_or(400., |start| ((now - start).max(0.) % 3000.) as f32),
+        .map_or(-1., |start| dora_phase(now - start)),
     );
     // Submit all bodies before all backs, preserving the reference's shared
     // part batches where adjacent bevels meet at equal depth.
@@ -1049,7 +1072,7 @@ impl World {
       let flying=self.scene.tracks.iter().any(|t|t.piece.key==p.key&&t.duration>1.&&matches!(t.movement,crate::scene::Move::Discard)&&now>=t.at&&now<t.at+t.duration);
       serde_json::json!({
         "id":p.id,"tileId":p.id,"key":p.key,"side":p.side,"seat":(model::local(&state["currentRound"])+p.side)%4,"zone":zone,"matrix":p.matrix,"alpha":p.alpha,"bounds":bounds(p.matrix),"flying":flying,
-        "visible":p.alpha>0.,"shadow":shadow,"dora":p.flags&4!=0,"shimmer":if p.flags&4!=0 {serde_json::json!({"count":1,"active":self.shimmer_started.is_some_and(|start|(now-start).max(0.)%3000.<400.),"pickable":false})}else{V::Null},
+        "visible":p.alpha>0.,"shadow":shadow,"dora":p.flags&4!=0,"shimmer":if p.flags&4!=0 {serde_json::json!({"count":1,"active":self.shimmer_started.is_some_and(|start|dora_phase(now-start)>=0.),"pickable":false})}else{V::Null},
         "locked":p.flags&16!=0,"matched":p.flags&2!=0,"dangerous":p.flags&8!=0,"tsumogiri":p.flags&32!=0,"offered":p.flags&128!=0,
         "hoverOffset":hover_offset,"position":[snap(relative[12]),snap(relative[13]),snap(relative[14])],"renderPosition":[root.matrix[12],root.matrix[13],root.matrix[14]],"worldMatrix":canonical,"worldPosition":[canonical[12],canonical[13],canonical[14]],"rotation":rotation,
         "materials":[if p.flags&32!=0 {"tile_tsumogiri"}else{"tile"},format!("tile_back_{}",state["back"].s()),format!("tile_value_{}",p.id/4)],
@@ -1640,6 +1663,32 @@ fn effect_width(matrix: Mat4) -> f64 {
 #[cfg(test)]
 mod console_tests {
   use super::*;
+  #[test]
+  fn dora_sweeps_for_one_second_then_rests_until_the_next_cycle() {
+    assert_eq!(dora_phase(-10.), 0.);
+    assert_eq!(dora_phase(0.), 0.);
+    assert_eq!(dora_phase(500.), 0.5);
+    assert!(dora_phase(999.) > 0.99);
+    assert_eq!(dora_phase(1000.), -1.);
+    assert_eq!(dora_phase(2999.), -1.);
+    assert_eq!(dora_phase(3000.), 0.);
+    assert_eq!(dora_phase(6500.), 0.5);
+  }
+  #[test]
+  fn terminal_sticks_follow_accepted_declarations_instead_of_stale_live_flags() {
+    let mut state = serde_json::json!({"currentRound": {
+      "tableState":{"players":[101,-1,-2,-3]},"riichi":[true,true,false,false]
+    }});
+    assert_eq!(declared_sticks(&state), [true, true, false, false]);
+    state["currentGame"] = serde_json::json!({"roundConfirmationScreen":{
+      "status":{"type":"ron","riichi":[101]}
+    }});
+    assert_eq!(declared_sticks(&state), [true, false, false, false]);
+    state["currentRound"]["riichi"] = serde_json::json!([false, false, false, false]);
+    assert_eq!(declared_sticks(&state), [true, false, false, false]);
+    state["currentGame"]["roundConfirmationScreen"]["status"]["riichi"] = serde_json::json!([]);
+    assert_eq!(declared_sticks(&state), [false; 4]);
+  }
   #[test]
   fn console_inputs_ignore_clock_ticks_but_include_nonphysical_updates() {
     let state = serde_json::json!({"currentMatchId":"one", "currentRound": {

@@ -36,6 +36,39 @@ dotenv.config({ path: '.env.e2e.local' });
  */
 // require('dotenv').config();
 
+// Parallelize independent DOM/API journeys only. Keep an explicit allowlist:
+// all Skadi canvas suites and mixed journeys (including nicknames) stay in the
+// one-worker phase. Even menu startup contends for the CI software GPU and Vite
+// preparation; a small warm-menu benchmark did not capture that contention.
+const parallelSpecs = [
+  '**/abortive-draw-settings.spec.ts',
+  '**/addon-rollout.spec.ts',
+  '**/avatars.spec.ts',
+  '**/chombo.spec.ts',
+  '**/correct-seating.spec.ts',
+  '**/event-copy.spec.ts',
+  '**/event-validation.spec.ts',
+  '**/events.spec.ts',
+  '**/forseti-layout.spec.ts',
+  '**/local-session.spec.ts',
+  '**/open.spec.ts',
+  '**/recovery.spec.ts',
+  '**/referee-notes.spec.ts',
+  '**/register.spec.ts',
+  '**/registration-mappings.spec.ts',
+  '**/sanma.spec.ts',
+  '**/skadi-socket.spec.ts', // Protocol decoding only; no canvas or Wasm startup.
+  '**/sigrun-pwa.spec.ts',
+  '**/sigrun-ui.spec.ts',
+  '**/tobi-settings.spec.ts',
+  '**/tournament.spec.ts',
+  '**/tyr-layout.spec.ts',
+  '**/yaku-settings.spec.ts',
+];
+
+// Scheduling does not change the browser or its existing screenshot baselines.
+const chromiumSnapshots = '{testDir}/{testFilePath}-snapshots/{arg}-chromium-{platform}{ext}';
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -47,10 +80,10 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   /* A failed attempt must keep CI red even if a retry passes. */
   failOnFlakyTests: !!process.env.CI,
-  /* Retry on CI only */
-  retries: process.env.CI ? 2 : 0,
-  /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
+  /* One diagnostic retry records a trace; flaky tests still fail the run. */
+  retries: process.env.CI ? 1 : 0,
+  /* Isolated browser contexts and uniquely named accounts/events share four workers. */
+  workers: 4,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     ['list'],
@@ -77,6 +110,18 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
+      testMatch: parallelSpecs,
+      snapshotPathTemplate: chromiumSnapshots,
+      // A teardown project also runs after failures; dependencies would skip it.
+      teardown: 'chromium-isolated',
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'chromium-isolated',
+      testIgnore: parallelSpecs,
+      snapshotPathTemplate: chromiumSnapshots,
+      fullyParallel: false,
+      workers: 1,
       use: { ...devices['Desktop Chrome'] },
     },
 

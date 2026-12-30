@@ -42,6 +42,7 @@ impl Ui {
         [x + 21., y + 21., 30., 30.],
       );
     });
+    self.hint(&item.command, &self.tr(data["label"].s()), [x, y, w, h]);
     if data["unread"].n() > 0 {
       self.notification_badge(
         "messages-unread-count",
@@ -147,7 +148,7 @@ impl Ui {
         72.,
         false,
         true,
-        json!({"kind":"icon","source":"messages.svg","label":"Messages","unread":s["unread"]}),
+        json!({"kind":"icon","source":"mail.svg","label":"Mail","unread":s["unread"]}),
       );
     }
     if !guest && !zen && (main || balances) {
@@ -167,18 +168,30 @@ impl Ui {
           json!({"kind":"inventory","value":account[key],"source":source,"label":if kind == "GOLD" {"Gold tickets: %1"} else {"Silver tickets: %1"},"icon":format!("ticket-icon-{kind}")}),
         );
       }
-      let refill = account["coins"] == 0;
       item(
         "coin-count",
-        if refill { "refill" } else { "" },
+        "open:shop:coins",
         false,
         4.,
         "account",
         220.,
         false,
-        !refill || !s["pending"].yes(),
+        !s["pending"].yes(),
         json!({"kind":"counter","value":account["coins"],"source":"coin.svg","label":"Coins: %1","icon":"coin-icon"}),
       );
+      if screen == "shop" && account["coins"] == 0 {
+        item(
+          "refill-coins",
+          "refill",
+          false,
+          3.5,
+          "account",
+          220.,
+          false,
+          !s["pending"].yes(),
+          json!({"kind":"button","label":"Refill 1,000 coins"}),
+        );
+      }
       if main && !s["onlinePlayersOpen"].yes() {
         item(
           "characters-open",
@@ -191,29 +204,18 @@ impl Ui {
           s["collectionReady"].yes(),
           json!({"kind":"icon","source":"characters.svg","label":"My team"}),
         );
-        item(
-          "shop-open",
-          "open:shop",
-          false,
-          1.5,
-          "corner",
-          72.,
-          false,
-          true,
-          json!({"kind":"icon","source":"shop.svg","label":"Shop"}),
-        );
       }
     }
     if !guest && !zen && (main || balances || screen == "characters") {
       item(
         "gem-count",
-        "",
+        "open:shop:gems",
         false,
         2.5,
         "account",
         72.,
         false,
-        true,
+        !s["pending"].yes(),
         json!({"kind":"inventory","value":s["gems"],"source":"gem.svg","label":"Wishing crystals: %1","icon":"gem-icon"}),
       );
     }
@@ -316,6 +318,10 @@ impl Ui {
           self.groups.pop();
         }
         "icon" => self.menu_action(&item, rect),
+        "button" => {
+          self.button(&item.command, data["label"].s(), rect);
+          self.tag_button(&item.id);
+        }
         "inventory" => {
           let count = self.tr(&format!("score:{}", data["value"].n()));
           let label = self.format(data["label"].s(), &[&count]);
@@ -341,20 +347,28 @@ impl Ui {
           } else {
             self.btn_content(&item.command, "", rect, false, contents);
           }
+          let hint = if item.command.starts_with("open:shop") {
+            format!("{label} · {}", self.tr("Shop"))
+          } else {
+            label
+          };
+          self.hint(&item.command, &hint, rect);
         }
         "counter" => {
           let value = self.tr(&format!("score:{}", data["value"].n()));
-          let mut label = self.format(data["label"].s(), &[&value]);
+          let label = self.format(data["label"].s(), &[&value]);
           let command = (!item.command.is_empty()).then_some(item.command.as_str());
-          if command.is_some() {
-            label = format!("{label} · {}", self.tr("Refill 1,000 coins"));
-          }
           self.counter_badge(
             &item.id,
             command,
             &value,
             &label,
             (data["source"].s(), data["icon"].s()),
+            rect,
+          );
+          self.hint(
+            &item.command,
+            &format!("{label} · {}", self.tr("Shop")),
             rect,
           );
         }
@@ -461,7 +475,7 @@ impl Ui {
         self.label("Ongoing games", [30., 116., 690., 56.], 32., GOLD);
         self.tag("watch-list-title");
         let games = s["games"].list();
-        self.v.limit = games.len().saturating_mul(112).saturating_sub(560);
+        self.v.limit = games.len().saturating_mul(136).saturating_sub(560);
         self.v.scroll = self.v.scroll.min(self.v.limit);
         if games.is_empty() {
           self.label("No ongoing games", [36., 350., 680., 56.], 26., SUB);
@@ -473,32 +487,45 @@ impl Ui {
         self.c.rect(list[0], list[1], list[2], list[3]);
         self.c.clip();
         self.clip = Some(list);
-        for (i, g) in games.iter().enumerate().skip(self.v.scroll / 112).take(6) {
-          let y = 176. + i as f64 * 112. - self.v.scroll as f64;
+        for (i, g) in games.iter().enumerate().skip(self.v.scroll / 136).take(6) {
+          let y = 176. + i as f64 * 136. - self.v.scroll as f64;
           let title = g["players"]
             .list()
             .iter()
             .map(|p| p["name"].s())
             .collect::<Vec<_>>()
             .join(" · ");
-          self.text(&title, [32., y, 680., 40.], 20., TEXT);
+          self.text(&title, [32., y, 680., 32.], 20., TEXT);
           self.tag(&format!("watch-players-{}", g["matchId"].s()));
+          let mut details = vec![];
+          if g["friendly"].yes() {
+            details.push(self.tr("Friendly match"));
+          }
+          if let Some(round) = g["round"].as_u64().filter(|n| *n < 16) {
+            let wind = self.tr(["East", "South", "West", "North"][round as usize / 4]);
+            let honba = self.format("%1 honba", &[&g["honba"].n().max(0).to_string()]);
+            details.push(format!("{wind} {} · {honba}", round % 4 + 1));
+          }
+          if !details.is_empty() {
+            self.left(&details.join(" · "), [32., y + 32., 680., 28.], 20., SUB);
+            self.tag(&format!("watch-round-{}", g["matchId"].s()));
+          }
           self.button(
             &format!("spectate:{}", g["matchId"].s()),
             "Watch",
-            [32., y + 42., 221., 48.],
+            [32., y + 64., 221., 48.],
           );
           self.tag_button(&format!("watch-{}", g["matchId"].s()));
           self.button(
             &format!("copy:/watch/{}?lobby={}", g["matchId"].s(), s["lobby"]),
             "Copy link",
-            [261., y + 42., 221., 48.],
+            [261., y + 64., 221., 48.],
           );
           self.tag_button(&format!("watch-copy-{}", g["matchId"].s()));
           self.button(
             &format!("link:/watch/{}?lobby={}", g["matchId"].s(), s["lobby"]),
             "Open in new tab",
-            [490., y + 42., 221., 48.],
+            [490., y + 64., 221., 48.],
           );
           self.tag_button(&format!("watch-open-{}", g["matchId"].s()));
         }
@@ -526,9 +553,7 @@ impl Ui {
       .items(self.v.now)
       .into_iter()
       .filter(|(item, _)| {
-        item.group == "corner"
-          && !(s["onlinePlayersOpen"].yes()
-            && matches!(item.id.as_str(), "shop-open" | "characters-open"))
+        item.group == "corner" && !(s["onlinePlayersOpen"].yes() && item.id == "characters-open")
       })
     {
       self.c.save();

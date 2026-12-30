@@ -1,6 +1,6 @@
 # SKADI-080: automatic declaration effects
 
-Run `./run task Fenrir run skadi-customization.spec.ts skadi-zen.spec.ts --project=chromium --workers=1 --retries=0`
+Run `./run task Fenrir run skadi-customization.spec.ts skadi-zen.spec.ts --no-deps --workers=1 --retries=0`
 with the development Skadi and Fenrir containers available.
 
 Settings → Customization must still offer tile backs and riichi sticks. Select

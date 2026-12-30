@@ -271,6 +271,30 @@ it('discards the rightmost sorted concealed tile after an accepted pon times out
   expect(match.engine.state.roundState.discards[2]).toEqual([rightmost]);
 });
 
+it.each([false, true])(
+  'retains the current winning choice %s across a real round boundary',
+  async (win) => {
+    await start('tsumo');
+    for (const [key, enabled] of [
+      ['win', win],
+      ['sortHand', false],
+      ['passMelds', true],
+      ['drawDiscard', true],
+    ] as const)
+      await match.receive({ type: 'automation', player: 1, key, enabled });
+    await react(1, { type: 'declareTsumo', player: 1 });
+    for (const player of [1, 2, 3, 4]) await react(player, { type: 'confirm', player });
+    expect(snapshots.get(1)!.roundResult).toBeUndefined();
+    expect(snapshots.get(1)!.automation).toEqual({
+      sortHand: true,
+      passMelds: false,
+      drawDiscard: true,
+      win,
+    });
+    expect(snapshots.get(2)!.automation).toMatchObject({ win: false });
+  }
+);
+
 it('waits for confirmations, then auto-continues at the full results-sequence watchdog and refills reserves', async () => {
   await start('tsumo');
   await vi.advanceTimersByTimeAsync(7000);

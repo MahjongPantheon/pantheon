@@ -123,6 +123,7 @@ export function basicReducer(state: IClientState, action: AppActionTypes): IClie
           action.payload.roomId === state.friendlyRoom?.id ? state.friendlyRoom : undefined,
       };
     case 'EGRESS_FRIENDLY_READY':
+    case 'EGRESS_FRIENDLY_START':
     case 'EGRESS_FRIENDLY_BOT':
       return { ...state, friendlyPending: true, friendlyFailure: undefined };
     case 'INGRESS_FRIENDLY_ROOM':
@@ -544,7 +545,7 @@ export function basicReducer(state: IClientState, action: AppActionTypes): IClie
         automation:
           state.currentMatchId === action.payload.matchId
             ? state.automation
-            : nextRoundAutomation(state.automation),
+            : nextRoundAutomation(state.automation, true),
         isAiMatch: action.payload.withAi === true,
         canCancelMatch: false,
         isWaitingForMatch: false,

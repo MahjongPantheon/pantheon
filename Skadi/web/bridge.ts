@@ -40,6 +40,8 @@ import {
   setTileModel,
   sloppyDiscard,
   setSloppyDiscard,
+  tileLabels,
+  setTileLabels,
   onTileAppearance,
 } from '../app/gui/settings/tileAppearance';
 import { selectedBackgrounds, onShopSelection } from '../app/gui/settings/shopSelection';
@@ -52,6 +54,7 @@ import { isMobileDevice } from '../app/platform';
 import { i18n, isLanguage } from '../app/i18n';
 import { watchReplayAvailability } from '../app/replay/availability';
 import { copyText } from '../app/gui/helpers/clipboard';
+import { ScreenAwake } from '../app/gui/helpers/screenAwake';
 import {
   applicationInstallation,
   installApplication,
@@ -67,6 +70,8 @@ import { env } from '../app/env';
 import { replay, watch } from './routes';
 import { replayIdPattern, type ReplayGame } from '../../Common/replay/model';
 import { encodeTenhou6, tenhou6Only } from '../../Common/replay/encode';
+import { spectatorMatchPattern } from '../../Common/spectator';
+import { readGuestSession, saveGuestSession } from '../app/backend/util/guest';
 
 const inputSettings = () => ({
   ...gameInputSettings(),
@@ -134,16 +139,19 @@ function menuData(m: MenuModel, pendingAction: string) {
   const matchmaking = matchmakingLabels();
   return {
     screen: m.screen,
+    automation: s.automation,
     friendlyRoom:
       m.screen === 'friendly' && s.friendlyRoom
         ? {
             id: s.friendlyRoom.id,
+            ownerId: s.friendlyRoom.ownerId,
             status: s.friendlyRoom.status,
             players: s.friendlyRoom.players,
             matchId: s.friendlyRoom.matchId,
           }
         : undefined,
     friendlyPending: s.friendlyPending,
+    friendlyFailure: s.friendlyFailure,
     friendlyConnected: s.connection?.connected,
     friendlyError: m.friendlyError,
     friendlyLinkCopied: m.friendlyLinkCopied,
@@ -246,6 +254,7 @@ function menuData(m: MenuModel, pendingAction: string) {
           }
         : undefined,
     profileLoading: m.profileLoading,
+    profileTab: m.profileTab,
     profileHistory:
       m.screen === 'profile' ? m.profileHistory.filter((game) => !game.unavailable) : undefined,
     gems: c?.gems,
@@ -279,6 +288,7 @@ function menuData(m: MenuModel, pendingAction: string) {
 
 export class Bridge {
   prepared = true;
+  private readonly screenAwake = new ScreenAwake();
   inspectMenu() {
     const m = this.menu;
     return {
@@ -296,11 +306,21 @@ export class Bridge {
   get nativeModalOpen() {
     return this.nickname?.visible === true;
   }
-  private history?: BrowserHistory<MenuModel['navigation'] & { modal: string }>;
+  private history?: BrowserHistory<
+    MenuModel['navigation'] & {
+      modal: string;
+      watch?: { matchId: string; lobby: number };
+      replay?: string;
+    }
+  >;
+  private watchRoute?: { matchId: string; lobby: number };
+  private replayRoute?: string;
+  private replayRequest?: AbortController;
   private readonly feedback: Record<string, unknown> = {};
   private sessionLink = '';
   private stopReplayCheck?: () => void;
   private resetCopy?: ReturnType<typeof setTimeout>;
+  private resetFriendlyCopy?: ReturnType<typeof setTimeout>;
   private showFeedback(value: Record<string, unknown>) {
     if (this.disposed) return;
     Object.assign(this.feedback, value);
@@ -311,7 +331,7 @@ export class Bridge {
     this.nativeNavigation = navigation;
   }
   syncNavigation() {
-    this.history?.sync();
+    if (!this.disposed) this.history?.sync();
   }
   private spectator?: Exclude<ReturnType<typeof watch>, void>;
   private playback = false;
@@ -326,6 +346,10 @@ export class Bridge {
   private queued = false;
   private disposed = false;
   private obscured = false;
+  private get ownLiveMatch() {
+    const state = this.menu?.store.redux.getState();
+    return !!state?.currentMatchId && !state.currentGame.sessionResult;
+  }
   private preferenceKey = '';
   private readonly preferenceSubscriptions: (() => void)[];
   constructor(private readonly deliver: (state: string) => void) {
@@ -343,12 +367,17 @@ export class Bridge {
 
   private readonly schedule = () => {
     if (this.disposed) return;
+    if ((this.watchRoute || this.replayRoute) && this.ownLiveMatch) {
+      this.stopViewing();
+      this.history?.sync();
+    }
     if (this.playback) {
       const preferences = JSON.stringify({
         surface: tableSurface(),
         tileArtwork: tileArtwork(),
         tileModel: tileModel(),
         sloppyDiscard: sloppyDiscard(),
+        tileLabels: tileLabels(),
         back: cosmetics().tileBack,
         backgrounds: selectedBackgrounds(),
         input: inputSettings(),
@@ -378,6 +407,7 @@ export class Bridge {
     if (this.disposed || this.playback) return;
     const m = this.menu;
     const state = m?.store.redux.getState();
+    this.screenAwake.setActive(!!state?.currentMatchId || this.feedback.watchWaiting === true);
     if (import.meta.env.MODE === 'development' && location.pathname === '/__scene-tests__') {
       const practice = document.getElementById('scene-practice');
       if (practice) {
@@ -411,12 +441,14 @@ export class Bridge {
       input: inputSettings(),
       audioEnabled: location.pathname !== '/__scene-tests__' || params.has('audio'),
       settingsAvailable: location.pathname !== '/__scene-tests__' || params.has('audio'),
+      logoutAvailable: !preview && !!m?.canLogout,
       language: i18n.language,
       installation: applicationInstallation(),
       surface: tableSurface(),
       tileArtwork: tileArtwork(),
       tileModel: tileModel(),
       sloppyDiscard: sloppyDiscard(),
+      tileLabels: tileLabels(),
       back: cosmetics().tileBack,
       backgrounds: selectedBackgrounds(),
       externalLoading: this.loadingReplay,
@@ -428,7 +460,7 @@ export class Bridge {
       watching: location.pathname.startsWith('/watch/') || this.previewWatching,
       ...(state?.currentMatchId
         ? tableData(state)
-        : m
+        : m && !this.watchRoute && !this.replayRoute
           ? menuData(m, this.menuAction)
           : { screen: 'status' }),
     });
@@ -440,6 +472,7 @@ export class Bridge {
   private readonly show = (packet?: object, status = '', waiting = false) => {
     this.feedback.watchWaiting = waiting;
     if (this.disposed) return;
+    this.screenAwake.setActive(!!packet || waiting);
     this.playback = !!packet;
     this.lastPacket = '';
     this.status = status;
@@ -453,6 +486,7 @@ export class Bridge {
           tileArtwork: tileArtwork(),
           tileModel: tileModel(),
           sloppyDiscard: sloppyDiscard(),
+          tileLabels: tileLabels(),
           back: cosmetics().tileBack,
           loadingStatus: /^\/replay(\/|$)/.test(location.pathname)
             ? i18n._t('Loading replay…')
@@ -462,6 +496,67 @@ export class Bridge {
       );
     else this.schedule();
   };
+  private stopViewing() {
+    this.stop();
+    this.replayRequest?.abort();
+    this.replayRequest = undefined;
+    this.replayRoute = undefined;
+    this.replayExport = undefined;
+    this.loadingReplay = false;
+    this.stop = () => {};
+    this.spectator = undefined;
+    this.watchRoute = undefined;
+    this.playback = false;
+    this.feedback.watchWaiting = false;
+    this.status = '';
+    this.lastPacket = '';
+  }
+  private startWatching(route: { matchId: string; lobby: number }) {
+    if (!spectatorMatchPattern.test(route.matchId)) return;
+    this.stopViewing();
+    this.menu?.stopWatch();
+    this.watchRoute = route;
+    this.show(undefined, i18n._t('Connecting to broadcast…'), true);
+    const spectator = watch(this.show, {
+      ...route,
+      exit: () => this.history?.back(),
+    });
+    if (spectator) {
+      this.spectator = spectator;
+      this.stop = spectator.stop;
+    }
+  }
+  private async startReplay(route: string) {
+    this.stopViewing();
+    this.menu?.stopWatch();
+    this.replayRoute = route;
+    const request = new AbortController();
+    this.replayRequest = request;
+    this.loadingReplay = true;
+    this.show(undefined, i18n._t('Loading replay…'));
+    try {
+      const packet = await replay(new URL(route, location.origin), request.signal);
+      await document.fonts.load('55px "Alice Regular"');
+      if (
+        this.disposed ||
+        this.replayRequest !== request ||
+        request.signal.aborted ||
+        this.ownLiveMatch
+      )
+        return;
+      this.loadingReplay = false;
+      this.replayExport = packet.playback;
+      this.show({ ...packet, canExportReplay: true });
+    } catch (error) {
+      if (this.disposed || this.replayRequest !== request || request.signal.aborted) return;
+      console.error(error);
+      this.loadingReplay = false;
+      this.show(
+        undefined,
+        i18n._t('Unable to load replay. Check the URL and cross-origin access.')
+      );
+    }
+  }
   async start() {
     try {
       if (
@@ -484,13 +579,7 @@ export class Bridge {
         return;
       }
       if (/^\/replay(\/|$)/.test(location.pathname)) {
-        this.loadingReplay = true;
-        this.show(undefined, i18n._t('Loading replay…'));
-        const packet = await replay();
-        this.replayExport = packet.playback;
-        await document.fonts.load('55px "Alice Regular"');
-        this.loadingReplay = false;
-        this.show({ ...packet, canExportReplay: true });
+        await this.startReplay(location.pathname + location.search + location.hash);
         return;
       }
       if (preview) {
@@ -561,8 +650,14 @@ export class Bridge {
         const m = new MenuModel(store, api, storage);
         this.menu = m;
         this.login = new LoginFrame(m);
+        const menuUrl = location.pathname + location.search + location.hash;
         this.history = new BrowserHistory({
-          read: () => ({ ...m.navigation, modal: this.nativeNavigation?.read() ?? '' }),
+          read: () => ({
+            ...m.navigation,
+            modal: this.nativeNavigation?.read() ?? '',
+            watch: this.watchRoute,
+            replay: this.replayRoute,
+          }),
           key: (n) =>
             JSON.stringify([
               n.screen === 'login'
@@ -572,14 +667,26 @@ export class Bridge {
                   : n.screen,
               n.lobby,
               n.modal,
+              n.watch?.matchId,
+              n.replay,
             ]),
+          url: (n) =>
+            n.replay ??
+            (n.watch ? '/watch/' + n.watch.matchId + '?lobby=' + n.watch.lobby : menuUrl),
           apply: (n) => {
             m.restoreNavigation(n);
             this.nativeNavigation?.apply(n.modal);
+            if (n.watch) this.startWatching(n.watch);
+            else if (n.replay) {
+              if (n.replay !== this.replayRoute) void this.startReplay(n.replay);
+            } else {
+              this.stopViewing();
+              this.schedule();
+            }
           },
           canApply: (n) => m.canRestoreNavigation(n),
           locked: () =>
-            !!store.redux.getState().currentMatchId ||
+            this.ownLiveMatch ||
             m.pending ||
             !!m.issuedPhrase ||
             m.embeddedLoginLocked ||
@@ -587,7 +694,7 @@ export class Bridge {
             m.screen === 'welcome' ||
             this.nativeModalOpen ||
             !!m.drawResult?.challenge,
-          guard: () => !!store.redux.getState().currentMatchId,
+          guard: () => this.ownLiveMatch,
         });
         m.navigateBack = (destination) => {
           destination ??=
@@ -675,6 +782,10 @@ export class Bridge {
       setSloppyDiscard(arg === 'on');
       return;
     }
+    if (cmd === 'tileLabels') {
+      setTileLabels(!tileLabels());
+      return;
+    }
     if (cmd === 'input' && (arg === 'rightClick' || arg === 'doubleClick')) {
       setGameInputSetting(arg, !gameInputSettings()[arg]);
       this.refresh();
@@ -708,11 +819,13 @@ export class Bridge {
         return;
       }
       if (this.spectator) this.spectator.exit();
+      else if (this.replayRoute && this.history?.back()) return;
       else location.assign('/');
       return;
     }
     if (cmd === 'retryLoad') {
-      location.reload();
+      if (this.replayRoute) void this.startReplay(this.replayRoute);
+      else location.reload();
       return;
     }
     if (cmd === 'exportReplay') {
@@ -762,6 +875,12 @@ export class Bridge {
         );
         clearTimeout(this.resetCopy);
         this.resetCopy = setTimeout(() => this.showFeedback({ [field]: '' }), 1800);
+      } else if (url.origin === location.origin && /^\/replay(\/|$)/.test(url.pathname)) {
+        if (m && this.history) {
+          if (this.ownLiveMatch || m.pending) return;
+          void this.startReplay(url.pathname + url.search + url.hash);
+          this.history.sync();
+        } else location.assign(url.href);
       } else window.open(url.href, '_blank', 'noopener');
       return;
     }
@@ -771,6 +890,16 @@ export class Bridge {
     const dispatch = (type: string, payload?: unknown) =>
       m.store.dispatch({ type, payload } as AppActionTypes);
     switch (cmd) {
+      case 'logout':
+        m.logout(() => {
+          const guest = readGuestSession();
+          if (guest) saveGuestSession({ ...guest, autoLogin: false });
+          storage.deleteAuthToken().deletePersonId().deleteEventId();
+          api.setCredentials(0, '');
+          this.dispose();
+          location.replace('/');
+        });
+        break;
       case 'welcome-next':
         void m.advanceWelcome(Number(arg));
         break;
@@ -779,9 +908,19 @@ export class Bridge {
       case 'game-history':
         m.selectProfileTab(cmd);
         break;
-      case 'open':
-        m.open(arg as MenuScreen);
+      case 'open': {
+        const screen = args[0] as MenuScreen;
+        const shopKind =
+          screen === 'shop'
+            ? args[1] === 'coins'
+              ? 'magicTools'
+              : args[1] === 'gems'
+                ? 'riichiStick'
+                : undefined
+            : undefined;
+        m.open(screen, shopKind);
         break;
+      }
       case 'account-retry':
         void m.refreshAccount();
         break;
@@ -833,24 +972,50 @@ export class Bridge {
       case 'friendly-ready':
         m.readyFriendly();
         break;
+      case 'friendly-start':
+        m.startFriendly();
+        break;
       case 'friendly-add-bot':
         m.setFriendlyBot(id, true);
         break;
       case 'friendly-remove-bot':
         m.setFriendlyBot(id, false);
         break;
-      case 'friendly-link':
-        if (m.friendlyLink)
-          void copyText(m.friendlyLink)
+      case 'friendly-link': {
+        const link = m.friendlyLink;
+        if (link)
+          void copyText(link)
             .then(() => {
+              if (
+                this.disposed ||
+                this.menu !== m ||
+                m.screen !== 'friendly' ||
+                m.friendlyLink !== link
+              )
+                return;
+              clearTimeout(this.resetFriendlyCopy);
               m.friendlyLinkCopied = true;
               m.changed();
+              this.resetFriendlyCopy = setTimeout(() => {
+                this.resetFriendlyCopy = undefined;
+                if (this.disposed || this.menu !== m || m.friendlyLink !== link) return;
+                m.friendlyLinkCopied = false;
+                m.changed();
+              }, 5000);
             })
             .catch(() => {
+              if (
+                this.disposed ||
+                this.menu !== m ||
+                m.screen !== 'friendly' ||
+                m.friendlyLink !== link
+              )
+                return;
               m.error = () => i18n._t('Unable to copy the join link.');
               m.changed();
             });
         break;
+      }
       case 'join':
         m.matchmaking();
         break;
@@ -877,7 +1042,8 @@ export class Bridge {
           );
           break;
         }
-        location.assign('/watch/' + arg + '?lobby=' + m.currentLobby);
+        this.startWatching({ matchId: arg, lobby: m.currentLobby });
+        this.history?.sync();
         break;
       case 'draft':
         m.drafts.set(Number(args[0]), args.slice(1).join(':'));
@@ -1005,12 +1171,15 @@ export class Bridge {
   }
   dispose() {
     this.disposed = true;
+    this.screenAwake.dispose();
     this.stop();
+    this.replayRequest?.abort();
     this.unsubscribe();
     for (const unsubscribe of this.preferenceSubscriptions) unsubscribe();
     this.history?.dispose();
     this.stopReplayCheck?.();
     clearTimeout(this.resetCopy);
+    clearTimeout(this.resetFriendlyCopy);
 
     this.login?.dispose();
     this.nickname?.dispose();

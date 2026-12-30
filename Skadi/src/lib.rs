@@ -20,6 +20,7 @@ mod assets;
 mod audio;
 mod backs;
 mod bloom;
+mod countdown_cue;
 mod crossfade;
 mod cut_in_blur;
 mod damage;
@@ -41,6 +42,7 @@ mod menu_art;
 mod mesh;
 mod model;
 mod payments;
+mod placement_art;
 mod player_art;
 mod portrait;
 mod preparation;
@@ -58,6 +60,7 @@ mod shop_preview;
 mod snow;
 mod snow_render;
 mod sticker_art;
+mod sticker_picker;
 mod table;
 mod tile;
 mod tile_preview;
@@ -112,6 +115,7 @@ pub struct Client {
   loading_progress: Option<f64>,
   clock: model::Clock,
   action_cue: action_cue::ActionCue,
+  countdown_cue: countdown_cue::CountdownCue,
   reconnect: reconnect::Indicator,
   commands: Vec<String>,
   down: Option<(f64, f64)>,
@@ -119,6 +123,7 @@ pub struct Client {
   scroll_grab: Option<f64>,
   content_drag: Option<kit::scroll::Drag>,
   auto: Option<(String, f64)>,
+  replay_wheel: Option<(bool, f64)>,
   sent: bool,
   deadline: f64,
   motion: Option<Motion>,
@@ -201,6 +206,7 @@ impl Client {
       loading_progress: None,
       clock: model::Clock::default(),
       action_cue: Default::default(),
+      countdown_cue: Default::default(),
       reconnect: Default::default(),
       commands: vec![],
       down: None,
@@ -208,6 +214,7 @@ impl Client {
       scroll_grab: None,
       content_drag: None,
       auto: None,
+      replay_wheel: None,
       sent: false,
       deadline: 0.,
       motion: None,
@@ -286,6 +293,7 @@ impl Client {
     self.sakura_settings.invalidate();
     self.audio.visibility(hidden);
     if hidden {
+      self.ui.v.hint.suspend();
       self.reset_animation();
     }
     self.audio.tick(&self.state, self.now);
@@ -452,6 +460,20 @@ impl Client {
       || s["replay"]["epoch"] != old["replay"]["epoch"]
       || s["connection"]["presentationEpoch"] != old["connection"]["presentationEpoch"]
       || blocked(&s);
+    if s["replay"].is_object() && !s["replay"]["watching"].yes() {
+      self.ui.v.hover = -1;
+      self.hand_selection.clear();
+      self.drag = None;
+      for focus in [&mut self.ui.v.focus, &mut self.ui.v.keyboard_focus] {
+        if focus.starts_with("tile:") {
+          focus.clear();
+        }
+      }
+      if self.ui.v.pressed.starts_with("tile:") {
+        self.ui.v.pressed.clear();
+        self.down = None;
+      }
+    }
     let mobile_tile_pressed = old["mobile"].yes() && self.ui.v.pressed.starts_with("tile:");
     if (self.hand_selection.tile.is_some() || mobile_tile_pressed)
       && (restore
@@ -480,9 +502,16 @@ impl Client {
     }
     if navigation {
       self.renderer.shop_preview.clear(&mut self.ui.a);
+      if old["screen"] == "profile" {
+        self.ui.v.profile_scroll[profile::tab_index(&self.ui.v.selected)] = self.ui.v.scroll;
+      }
       self.ui.v.scroll = 0;
       self.ui.v.page = 0;
       self.ui.v.selected.clear();
+      if s["screen"] == "profile" {
+        self.ui.v.selected = s["profileTab"].s().into();
+        self.ui.v.scroll = self.ui.v.profile_scroll[profile::tab_index(&self.ui.v.selected)];
+      }
       self.ui.v.preview.clear();
       self.ui.v.editing = false;
       self.ui.v.text = s["draft"].s().to_string();
@@ -938,6 +967,8 @@ impl Client {
   pub fn scene_inspect(&self) -> String {
     let mut scene = self.renderer.world.inspect(self.now, self.ui.v.hover);
     scene["generation"] = self.renderer_generation.into();
+    scene["helpPopups"] = self.renderer.help_state();
+    scene["helpPopups"]["enabled"] = self.ui.v.hint.enabled().into();
     let [left, top, zoom] = replay_wall::viewport(&self.state);
     scene["panels"] = serde_json::json!(self.ui.panel_draws.borrow().clone());
     scene["seasonalParticles"] = self.snow.inspect();
@@ -977,6 +1008,8 @@ impl Client {
       .any(|c| c["name"] == "hud-connection")
       .into();
     scene["tileArtwork"] = self.ui.a.value_style.clone().into();
+    scene["tileLabels"] = self.ui.a.tile_labels.into();
+    scene["tileAtlasKey"] = self.ui.a.value_key.clone().into();
     scene["tileModel"] = self.renderer.world.tile_style.clone().into();
     scene["sloppyDiscard"] = crate::tile::sloppy(&self.state).into();
     scene["tileAtlas"] = self
@@ -989,6 +1022,7 @@ impl Client {
     scene["announcements"] = self.renderer.announcements(&self.cuts, self.now);
     scene["declarationTitles"] = self.renderer.title_draws();
     scene["paintCounts"] = self.renderer.paint_counts();
+    scene["roundResultsElapsedMs"] = self.ui.v.results.page_elapsed(self.now).into();
     scene["playerArtworkVersions"] = serde_json::json!(self
       .ui
       .player_art
@@ -1175,6 +1209,7 @@ impl Client {
     self.dirty = true;
   }
   pub fn frame(&mut self, time: f64, now: f64) -> String {
+    let mut drew_frame = false;
     self.now = time;
     self.dirty |= self.snow_settings.refresh(now);
     self.dirty |= self.sakura_settings.refresh(now);
@@ -1199,6 +1234,7 @@ impl Client {
       && !self.reduced
       && (time / 50.).floor() != (self.ui.v.now / 50.).floor();
     self.ui.v.now = time;
+    self.dirty |= self.ui.v.hint.tick(time);
     if let Some(fit) = self.ui.v.portrait_fit {
       if self.ui.v.modal == "portrait" {
         let (zoom, pan, finished) = fit.sample(time, self.reduced);
@@ -1359,6 +1395,7 @@ impl Client {
       }
       if self.dirty || self.loading_art == Some(true) {
         self.renderer.start();
+        drew_frame = true;
         if self.loading_art == Some(true) {
           self
             .renderer
@@ -1505,7 +1542,8 @@ impl Client {
         || had_ripples
         || (snow_enabled && !self.audio.hidden)
         || self.probe_frames
-        || self.renderer.interface.active(time);
+        || self.renderer.interface.active(time)
+        || self.renderer.help_active(time, self.reduced);
       self.menu_animating = menu_animation;
       self.renderer.overlay_alpha = if !table
         && !self.portrait
@@ -1518,6 +1556,7 @@ impl Client {
       };
       if self.dirty || animate {
         self.renderer.start();
+        drew_frame = true;
         if !table && !self.portrait {
           self.renderer.menu_art(time);
         }
@@ -1593,6 +1632,11 @@ impl Client {
             .overlay(None, String::new(), time, self.reduced);
         }
         if table && !self.portrait {
+          self.renderer.placements(
+            &mut self.ui,
+            time,
+            !self.state["replay"]["roundsOpen"].yes(),
+          );
           self.renderer.stickers(sticker_quads);
           self.sync_hand_hits();
           self.renderer.greeting_art(
@@ -1618,6 +1662,14 @@ impl Client {
     }
     if !self.reduced {
       self.renderer.ripples(&self.ripples, time);
+    }
+    if drew_frame {
+      self.renderer.help(
+        &mut self.ui,
+        !self.preparing && !self.manual_loading && !self.portrait,
+        time,
+        self.reduced,
+      );
     }
     self.take_commands()
   }
@@ -1658,6 +1710,27 @@ impl Client {
         self.commands.push("exit".into());
       }
       return;
+    }
+    let hint = self.ui.hints.iter().rev().find(|hint| hint.contains(x, y));
+    match kind {
+      "down" if touch && button == 0 => {
+        self.dirty |= self.ui.v.hint.begin(hint, [x, y], _time);
+      }
+      "down" | "cancel" => self.dirty |= self.ui.v.hint.cancel(),
+      "move" if touch => self.dirty |= self.ui.v.hint.travel([x, y]),
+      "move" if self.down.is_none() => self.dirty |= self.ui.v.hint.hover(hint, _time),
+      "up" if touch => {
+        if self.ui.v.hint.release(_time) {
+          self.down = None;
+          self.ui.v.pressed.clear();
+          self.content_drag = None;
+          self.scroll_grab = None;
+          self.dirty = true;
+          return;
+        }
+      }
+      "up" => self.dirty |= self.ui.v.hint.cancel(),
+      _ => {}
     }
     if self.ui.v.modal.is_empty()
       && self.state["replay"]["wallOpen"].yes()
@@ -1751,7 +1824,12 @@ impl Client {
         && matches!(kind, "down" | "move" | "up")
       {
         if let Some(h) = self.ui.hits.iter().find(|h| h.name == slider) {
+          let prepare_music =
+            key == "music" && self.audio.prefs["musicVolume"].as_f64() == Some(0.);
           self.audio.set_volume(key, (x - h.rect[0]) / h.rect[2]);
+          if prepare_music {
+            self.audio.prepare(&self.state, &self.ui.a.data["urls"]);
+          }
           self.dirty = true;
           if kind == "up" {
             self.down = None;
@@ -1952,11 +2030,15 @@ impl Client {
           let diff = (((x - 632.) / 258. - old) * 10.).round() as i32;
           if diff != 0 {
             self.audio.adjust(key, diff);
+            if key == "music" {
+              self.audio.prepare(&self.state, &self.ui.a.data["urls"]);
+            }
           }
           String::new()
         } else if self.ui.v.modal.is_empty()
           && !self.state["replay"].is_null()
           && (hit.is_empty() || hit.starts_with("tile:"))
+          && !replay::over_transport(self.state["replay"]["phase"].s(), x, y)
         {
           "advance".into()
         } else {
@@ -2022,6 +2104,7 @@ impl Client {
       return false;
     }
     self.dirty = true;
+    self.ui.v.hint.cancel();
     if !self.portrait
       && self.state["screen"] == "welcome"
       && matches!(key, "Enter" | " " | "Escape")
@@ -2287,10 +2370,17 @@ impl Client {
       }
       return true;
     }
-    if self.ui.v.modal.is_empty() && !self.state["replay"].is_null() {
+    if self.ui.v.modal.is_empty()
+      && !self.state["replay"].is_null()
+      && !self.state["replay"]["roundsOpen"].yes()
+    {
       let action = match key {
+        "ArrowLeft" if shift => "prevOwn",
+        "ArrowRight" if shift => "nextOwn",
         "ArrowLeft" => "prev",
         "ArrowRight" => "next",
+        "PageUp" => "prevRound",
+        "PageDown" => "nextRound",
         " " => "play",
         _ => "",
       };
@@ -2447,6 +2537,26 @@ impl Client {
       self.dirty = true;
       return;
     }
+    if self.ui.v.modal.is_empty()
+      && self.state["replay"].is_object()
+      && !self.preparing
+      && !self.manual_loading
+      && !self.state["replay"]["watching"].yes()
+      && !self.state["replay"]["roundsOpen"].yes()
+      && delta.is_finite()
+      && delta != 0.
+    {
+      let forward = delta > 0.;
+      if self
+        .replay_wheel
+        .is_some_and(|(direction, at)| direction == forward && self.ui.v.now - at < 120.)
+      {
+        return;
+      }
+      self.replay_wheel = Some((forward, self.ui.v.now));
+      self.activate(if forward { "wheelNext" } else { "wheelPrev" });
+      return;
+    }
     if self.state["screen"] == "characters"
       && self.ui.v.modal.is_empty()
       && self
@@ -2569,6 +2679,10 @@ impl Client {
     self.renderer.world.scene.place_hand(&displayed, now);
   }
   fn sync_hand_hits(&mut self) {
+    if self.state["replay"].is_object() && !self.state["replay"]["watching"].yes() {
+      self.hand_hit_poses.clear();
+      return;
+    }
     if !self.dirty
       && self.hand_hit_poses.iter().copied().eq(
         self
@@ -2817,6 +2931,12 @@ impl Client {
     } else if settled {
       let (left, command) = self.clock.tick(s, now);
       seconds = left;
+      if self
+        .countdown_cue
+        .present(s, left, now, ready && active(s) && !self.audio.hidden)
+      {
+        self.audio.cue("click");
+      }
       if let Some(cmd) = command {
         self.commands.push(cmd);
       }
@@ -2949,6 +3069,11 @@ impl Client {
         v.modal.clear();
         v.focus.clear();
       }
+      "logout" => {
+        v.modal.clear();
+        v.focus.clear();
+        self.commands.push(action.into());
+      }
       "language-menu" => {
         v.modal = "language".into();
         v.keyboard_focus = format!("language:{}", self.state["language"].s());
@@ -2987,11 +3112,15 @@ impl Client {
       "zen" => v.confirm_zen = true,
       "snow" => self.snow_settings.toggle(),
       "sakura" => self.sakura_settings.toggle(),
+      "helpPopups" => v.hint.toggle(),
       "zen-cancel" => v.confirm_zen = false,
       "zen-reload" => self.commands.push("zen".into()),
       "sound" => {
         if let Some((key, inc)) = arg.split_once(':') {
           self.audio.adjust(key, inc.parse().unwrap_or(0));
+          if key == "music" {
+            self.audio.prepare(&self.state, &self.ui.a.data["urls"]);
+          }
         }
       }
       "send" => {
@@ -3256,6 +3385,7 @@ impl Client {
       self.renderer.prepare_greeting_ui(&u.c.canvas().unwrap());
       u.c = backdrop;
     }
+    u.paint_hint();
   }
 }
 

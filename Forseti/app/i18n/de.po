@@ -3411,3 +3411,15 @@ msgid ""
 "Prizes are sent when the tournament is finished. They can be claimed once "
 "and disappear seven days after claiming."
 msgstr "Die Preise werden nach Turnierende verschickt und können nur einmal abgeholt werden. Die zugehörigen Nachrichten werden sieben Tage nach dem Abholen gelöscht."
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "Delayed kan-dora reveal"
+msgstr "Verzögerte Kan-Dora-Aufdeckung"
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately."
+msgstr "Bei offenen und hinzugefügten Kans wird Kan-Dora beim Abwurf oder vor der nächsten Ersatz-Ziehung aufgedeckt. Bei verdeckten Kans sofort."
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the next discard or kan declaration. Closed kans reveal immediately."
+msgstr "Bei offenen und hinzugefügten Kans wird Kan-Dora gleichzeitig mit dem nächsten Abwurf oder der nächsten Kan-Ansage aufgedeckt. Bei verdeckten Kans sofort."

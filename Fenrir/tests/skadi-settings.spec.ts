@@ -18,15 +18,107 @@
 import { test } from './utils/addon-test';
 import { canvasUi, expect } from './utils/skadi-canvas';
 
+test('menu and AI-game toggles consistently use gold for on and purple for off', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.clock.setFixedTime(new Date('2026-07-01T12:00:00Z'));
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'skadi.audio',
+      JSON.stringify({ music: false, effects: true, voices: true })
+    );
+    localStorage.setItem('skadi.input.rightClick', 'true');
+    localStorage.setItem('skadi.input.doubleClick', 'false');
+  });
+  const palettes: number[][][] = [];
+  for (const screen of ['home', 'game-actions']) {
+    await page.goto(
+      new URL(`/screen-preview?embedded=1&screen=${screen}`, process.env.SKADI_URL).href
+    );
+    await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
+    const ui = canvasUi(page);
+    await ui.getByRole('button', { name: 'Settings', exact: true }).click();
+    const right = ui.getByRole('checkbox', { name: 'Right-click', exact: true });
+    const double = ui.getByRole('checkbox', { name: 'Double-click', exact: true });
+    for (const changed of [false, true]) {
+      if (changed) {
+        await ui.getByRole('button', { name: 'Music: off', exact: true }).click();
+        await ui.getByRole('button', { name: 'Effects: on', exact: true }).click();
+        await right.click();
+        await double.click();
+      }
+      const music = ui.getByRole('button', {
+        name: changed ? 'Music: on' : 'Music: off',
+        exact: true,
+      });
+      const effects = ui.getByRole('button', {
+        name: changed ? 'Effects: off' : 'Effects: on',
+        exact: true,
+      });
+      await expect(music).toHaveAttribute('aria-pressed', String(changed));
+      await expect(effects).toHaveAttribute('aria-pressed', String(!changed));
+      await expect(right).toHaveAttribute('aria-checked', String(!changed));
+      await expect(double).toHaveAttribute('aria-checked', String(changed));
+      await page.mouse.move(640, 770);
+      const bounds = await Promise.all(
+        [music, effects, right, double].map((control) => control.boundingBox())
+      );
+      const screenshot = await page.screenshot({ scale: 'css' });
+      const colors = await page.evaluate(
+        async ({ source, boxes }) => {
+          const image = new Image();
+          image.src = 'data:image/png;base64,' + source;
+          await image.decode();
+          const canvas = document.createElement('canvas');
+          canvas.width = image.width;
+          canvas.height = image.height;
+          const context = canvas.getContext('2d')!;
+          context.drawImage(image, 0, 0);
+          return boxes.map((box) =>
+            Array.from(
+              context.getImageData(
+                Math.round(box.x + 16),
+                Math.round(box.y + box.height * 0.78),
+                1,
+                1
+              ).data
+            ).slice(0, 3)
+          );
+        },
+        { source: screenshot.toString('base64'), boxes: bounds }
+      );
+      const gold = [81, 65, 47];
+      const purple = [60, 41, 74];
+      expect(colors).toEqual(changed ? [gold, purple, purple, gold] : [purple, gold, gold, purple]);
+      palettes.push(colors);
+    }
+  }
+  expect(palettes.slice(0, 2)).toEqual(palettes.slice(2));
+});
+
 async function expectCompactPanel(ui: ReturnType<typeof canvasUi>) {
   const controls = await ui.all();
   const panel = controls.find((control) => control.name === 'game-settings-panel')!.bounds;
   const sections = controls.filter(
     (control) => control.role === 'group' && control.name.startsWith('settings-')
   );
-  const contentBottom = Math.max(...sections.map(({ bounds }) => bounds.y + bounds.height));
+  const contents = controls.filter(
+    ({ visible, role, bounds, groups }) =>
+      // The replay strip can still be visible underneath the modal.
+      groups?.includes('game-settings-screen') &&
+      visible &&
+      ['group', 'button', 'checkbox', 'radio', 'slider'].includes(role) &&
+      bounds.x >= panel.x &&
+      bounds.x + bounds.width <= panel.x + panel.width &&
+      bounds.y > panel.y &&
+      bounds.y + bounds.height <= panel.y + panel.height
+  );
+  const contentBottom = Math.max(...contents.map(({ bounds }) => bounds.y + bounds.height));
   const scale = panel.width / 1100;
-  expect(panel.y + panel.height - contentBottom).toBeCloseTo(32 * scale, 0);
+  // Panel and final control round their edges independently at fitted densities.
+  expect(Math.abs(panel.y + panel.height - contentBottom - 32 * scale)).toBeLessThanOrEqual(1);
   for (const section of sections) {
     expect(section.inViewport).toBe(true);
     expect(section.bounds.y).toBeGreaterThan(panel.y);

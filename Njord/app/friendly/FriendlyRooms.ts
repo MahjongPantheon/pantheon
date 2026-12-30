@@ -82,15 +82,30 @@ export class FriendlyRooms {
     id: string,
     personId: number,
     connectionId: string,
-    profile: () => Promise<SpectatorPlayer>
+    profile: () => Promise<SpectatorPlayer>,
+    refreshProfile = false
   ) {
     if (!friendlyRoomPattern.test(id)) throw new FriendlyRoomError('missing');
     const room = await this.get(id);
     const known = room?.players.find((player) => player?.id === personId);
-    return this.change(id, personId, connectionId, 'join', undefined, known ?? (await profile()));
+    const player =
+      refreshProfile && room?.status === 'waiting' ? await profile() : (known ?? (await profile()));
+    return this.change(
+      id,
+      personId,
+      connectionId,
+      'join',
+      undefined,
+      player,
+      undefined,
+      refreshProfile
+    );
   }
   ready(id: string, personId: number, connectionId: string, ready: boolean) {
     return this.change(id, personId, connectionId, 'ready', ready);
+  }
+  start(id: string, personId: number, connectionId: string) {
+    return this.change(id, personId, connectionId, 'start');
   }
   async bot(personId: number, connectionId: string, change: FriendlyBotChange) {
     if (
@@ -109,10 +124,11 @@ export class FriendlyRooms {
     id: string,
     personId: number,
     connectionId: string,
-    action: 'create' | 'join' | 'ready' | 'leave' | 'disconnect' | 'bot',
+    action: 'create' | 'join' | 'ready' | 'leave' | 'disconnect' | 'bot' | 'start',
     ready?: boolean,
     profile?: SpectatorPlayer,
-    botChange?: FriendlyBotChange
+    botChange?: FriendlyBotChange,
+    refreshProfile = false
   ) {
     if (!friendlyRoomPattern.test(id)) throw new FriendlyRoomError('missing');
     for (let attempt = 0; attempt < 20; attempt++) {
@@ -120,7 +136,13 @@ export class FriendlyRooms {
       if (!before && action !== 'create') throw new FriendlyRoomError('missing');
       const room: StoredFriendlyRoom = before
         ? structuredClone(before)
-        : { id, revision: 0, status: 'waiting', players: [null, null, null, null] };
+        : {
+            id,
+            ownerId: personId,
+            revision: 0,
+            status: 'waiting',
+            players: [null, null, null, null],
+          };
       const changes: RedisChange[] = [];
       const indexes = new Map<number, string | null>();
       for (const member of room.players)
@@ -138,6 +160,12 @@ export class FriendlyRooms {
           return Object.keys(member.connections).length ? member : null;
         });
       }
+      const retainOwner = () => {
+        if (!room.players.some((player) => player?.id === room.ownerId && !player.bot))
+          room.ownerId = room.players.find((player) => player && !player.bot)?.id ?? personId;
+      };
+      // Also supplies ownership for waiting rooms created before this field existed.
+      retainOwner();
       let member = room.players.find((player) => player?.id === personId);
       if (action === 'join' || action === 'create') {
         if (room.status !== 'waiting') {
@@ -162,11 +190,21 @@ export class FriendlyRooms {
             if (slot < 0) throw new FriendlyRoomError('full');
             member = { ...profile!, id: personId, ready: false, connections: {} };
             room.players[slot] = member;
+          } else if (profile && refreshProfile) {
+            member.name = profile.name;
+            member.characterId = profile.characterId;
+            member.bondUnlocked = profile.bondUnlocked;
+            member.onlineRating = profile.onlineRating;
           }
           member.connections[connectionId] = this.now();
         }
       } else if (action === 'bot') {
-        if (!member || member.bot || !member.connections[connectionId])
+        if (
+          !member ||
+          member.bot ||
+          member.id !== room.ownerId ||
+          !member.connections[connectionId]
+        )
           throw new FriendlyRoomError('missing');
         if (room.status !== 'waiting') return room;
         const { slot, bot, botKey } = botChange!;
@@ -198,6 +236,15 @@ export class FriendlyRooms {
           member.ready = ready === true;
           member.connections[connectionId] = this.now();
         }
+      } else if (action === 'start') {
+        if (
+          !member ||
+          member.bot ||
+          member.id !== room.ownerId ||
+          !member.connections[connectionId]
+        )
+          throw new FriendlyRoomError('missing');
+        member.connections[connectionId] = this.now();
       } else if (member && room.status === 'waiting') {
         if (action === 'disconnect') delete member.connections[connectionId];
         if (action === 'leave' || !Object.keys(member.connections).length)
@@ -205,9 +252,10 @@ export class FriendlyRooms {
       }
       if (!room.players.some((player) => player && !player.bot))
         room.players = [null, null, null, null];
+      retainOwner();
       if (
         room.status === 'waiting' &&
-        (action === 'ready' || action === 'bot') &&
+        action === 'start' &&
         room.players.every((player) => player?.ready)
       ) {
         room.matchId = randomUUID();

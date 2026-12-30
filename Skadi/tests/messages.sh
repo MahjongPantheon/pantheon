@@ -38,4 +38,4 @@ payload = next(line[len(marker):] for line in lines if line.startswith(marker))
 pathlib.Path(sys.argv[2]).write_text(json.dumps(json.loads(payload)))
 PY
 ./run copy Fenrir "$fixture_json" ":$container_file"
-./run exec Fenrir env SKADI_URL=http://skadi.pantheon.local FREY_URL=http://frey.pantheon.local FORSETI_URL=http://forseti.pantheon.local MESSAGES_FIXTURE="$container_file" bash tasks.sh run skadi-messages.spec.ts --project=chromium --workers=1 --retries=0 "$@"
+./run exec Fenrir env SKADI_URL=http://skadi.pantheon.local FREY_URL=http://frey.pantheon.local FORSETI_URL=http://forseti.pantheon.local MESSAGES_FIXTURE="$container_file" bash tasks.sh run skadi-messages.spec.ts --project=chromium-isolated --no-deps --workers=1 --retries=0 "$@"

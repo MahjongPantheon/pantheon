@@ -23,9 +23,20 @@ impl Ui {
   pub(crate) fn inbox(&mut self, s: &V) {
     self.panel([16., 104., 1248., 646.], PANEL, LINE);
     self.fill([17., 105., 1246., 48.], INSET);
-    self.label("Messages", [33., 105., 1214., 48.], 24., TEXT);
+    self.left(&self.tr("Mail"), [33., 105., 168., 48.], 24., TEXT);
+    self.tag("messages-title");
+    if let Some(record) = self.controls.borrow_mut().last_mut() {
+      record["role"] = "heading".into();
+    }
+    self.right(
+      &self.tr("Server notifications and messages"),
+      [220., 105., 1014., 48.],
+      16.,
+      SUB,
+    );
+    self.tag("messages-purpose");
     let list = [33., 169., 388., 564.];
-    self.region("messages-list", "Messages", "region", list);
+    self.region("messages-list", "Mail", "region", list);
     self.v.limit = (s["inbox"].list().len() * 80).saturating_sub(564);
     self.v.scroll = self.v.scroll.min(self.v.limit);
     self.c.save();
@@ -67,7 +78,7 @@ impl Ui {
     self.c.restore();
     self.vertical_scrollbar(
       "messages-scrollbar",
-      &self.tr("Messages"),
+      &self.tr("Mail"),
       [list[0] + list[2] - 16., list[1], 16., list[3]],
       list,
       crate::kit::scroll::Target::Page,
@@ -76,11 +87,7 @@ impl Ui {
     if !message.is_object() {
       self.c.save();
       self.c.set_global_alpha(0.14);
-      self.uniform_image(
-        "messages.svg",
-        "message-placeholder",
-        [718., 323., 256., 256.],
-      );
+      self.uniform_image("mail.svg", "message-placeholder", [718., 323., 256., 256.]);
       self.c.restore();
       return;
     }
@@ -198,7 +205,7 @@ impl Ui {
     self.c.restore();
     self.vertical_scrollbar(
       "message-detail-scrollbar",
-      &self.tr("Messages"),
+      &self.tr("Mail"),
       [detail[0] + detail[2] - 16., detail[1], 16., detail[3]],
       detail,
       crate::kit::scroll::Target::Message,

@@ -41,6 +41,15 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
   const context = await canvas.evaluateHandle(
     (element: HTMLCanvasElement) => element.getContext('webgl2') ?? element.getContext('webgl')
   );
+  const settledPortrait = () =>
+    expect
+      .poll(async () => {
+        const portrait = (await interfaceControls(page)).find(
+          (control) => control.name === 'menu-portrait'
+        );
+        return !!portrait?.visible && portrait.alpha === 1;
+      })
+      .toBe(true);
   const sameCanvas = async () => {
     await expect(page.locator('canvas')).toHaveCount(1);
     const box = (await canvas.boundingBox())!;
@@ -68,7 +77,7 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
   await clickInterface(page, 'login-submit');
   await interfaceScreen(page, 'home');
   await expect(canvasUi(page).getByRole('button', { name: 'My team', exact: true })).toBeEnabled();
-  await page.waitForTimeout(500);
+  await settledPortrait();
   await page.screenshot({ path: info.outputPath('home-desktop.png') });
   const homeControls = await canvasUi(page).all();
   const iconScale = (await canvas.boundingBox())!.width / 1280;
@@ -92,17 +101,13 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
     );
   }
   const named = (name: string) => homeControls.find((control) => control.name === name)!;
-  for (const name of ['shop-open', 'characters-open', 'game-settings']) {
+  for (const name of ['characters-open', 'game-settings']) {
     expect(named(name).bounds.width).toBeCloseTo(72 * iconScale, 0);
     expect(named(name).bounds.height).toBeCloseTo(72 * iconScale, 0);
   }
-  expect(
-    named('characters-open').bounds.x -
-      named('shop-open').bounds.x -
-      named('shop-open').bounds.width
-  ).toBeCloseTo(8 * iconScale, 0);
+  expect(homeControls.some((control) => control.name === 'shop-open')).toBe(false);
   const homeCanvas = (await canvas.boundingBox())!;
-  for (const name of ['shop-open', 'characters-open']) {
+  for (const name of ['characters-open']) {
     const bounds = named(name).bounds;
     expect(homeCanvas.y + homeCanvas.height - bounds.y - bounds.height).toBeCloseTo(
       18 * iconScale,
@@ -206,7 +211,7 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
           control.bounds.y -
             actions[index - 1].bounds.y -
             actions[index - 1].bounds.height -
-            48 * iconScale
+            32 * iconScale
         )
       ).toBeLessThanOrEqual(1);
   }
@@ -253,13 +258,17 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
       badge.bounds.x + badge.bounds.width / 2,
       badge.bounds.y + badge.bounds.height / 2
     );
-    await expect
-      .poll(
-        async () =>
-          (await interfaceControls(page)).find((control) => control.name === 'portrait-viewer')!
-            .visible
+    await interfaceScreen(page, 'shop');
+    await expect(
+      canvasUi(page).getByRole('tab', { name: 'Riichi sticks', exact: true })
+    ).toHaveAttribute('aria-selected', 'true');
+    expect(
+      (await interfaceControls(page)).some(
+        (control) => control.name === 'portrait-viewer' && control.visible
       )
-      .toBe(false);
+    ).toBe(false);
+    await clickInterface(page, 'menu-back');
+    await interfaceScreen(page, 'characters');
   }
   expect(await back.boundingBox()).toEqual(backPosition);
   await expect(canvasUi(page).getByRole('dialog', { name: 'Your team' })).toBeVisible();
@@ -313,7 +322,17 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
   await page.keyboard.press('Escape');
   await interfaceScreen(page, 'home');
   await page.setViewportSize({ width: 390, height: 640 });
-  await page.waitForTimeout(200);
+  await expect
+    .poll(() =>
+      canvas.evaluate((element: HTMLCanvasElement) => {
+        const bounds = element.getBoundingClientRect();
+        return (
+          element.width === Math.round(bounds.width * devicePixelRatio) &&
+          element.height === Math.round(bounds.height * devicePixelRatio)
+        );
+      })
+    )
+    .toBe(true);
   await interfaceScreen(page, 'home');
   await expect(
     canvasUi(page).getByRole('dialog', { name: 'Landscape orientation required' })
@@ -325,7 +344,7 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
   await page.screenshot({ path: info.outputPath('home-small-landscape.png') });
   await clickInterface(page, 'characters-open');
   await interfaceScreen(page, 'characters');
-  await page.waitForTimeout(500);
+  await settledPortrait();
   await page.screenshot({ path: info.outputPath('characters-small-landscape.png') });
   await clickInterface(page, 'menu-back');
   await clickInterface(page, 'common-lobby');
@@ -376,11 +395,15 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
   page.on('request', (query) => {
     if (/\/common\.(Frey|Mimir)\//.test(query.url())) refreshQueries.push(query.url());
   });
-  await page.evaluate(() => {
+  // Changing focus while the page stays visible preserves the current presentation.
+  await page.evaluate(async () => {
     window.dispatchEvent(new Event('blur'));
     window.dispatchEvent(new Event('focus'));
+    await new Promise<void>((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+    });
   });
-  await expect.poll(presentationEpoch).toBeGreaterThan(previousEpoch);
+  expect(await presentationEpoch()).toBe(previousEpoch);
   await expect(canvasUi(page).getByRole('status', { name: 'Loading…', exact: true })).toBeHidden({
     timeout: 20000,
   });

@@ -20,6 +20,33 @@
 use crate::model::Data;
 use serde_json::{json, Value as V};
 
+pub fn transport_rect(phase: &str, index: usize) -> [f64; 4] {
+  let y = match phase {
+    "table" => 598.,
+    "roundResults" => 680.,
+    "sessionResults" => 704.,
+    _ => 650.,
+  };
+  let size = if phase == "sessionResults" { 60. } else { 72. };
+  [
+    772. - (7. * size + 48.) / 2. + index as f64 * (size + 8.),
+    y,
+    size,
+    size,
+  ]
+}
+pub fn transport_strip_rect(phase: &str) -> [f64; 4] {
+  let [x, y, _, height] = transport_rect(phase, 0);
+  let [last, _, width, _] = transport_rect(phase, 6);
+  [x, y + height / 4., last + width - x, height / 2.]
+}
+pub fn over_transport(phase: &str, x: f64, y: f64) -> bool {
+  let [left, top, _, height] = transport_rect(phase, 0);
+  let [last, _, width, _] = transport_rect(phase, 6);
+  // The joined strip's separators must not advance the replay underneath it.
+  x >= left && x <= last + width && y >= top && y <= top + height
+}
+
 fn remove(list: &mut V, tile: &V) {
   if let Some(items) = list.as_array_mut() {
     if let Some(i) = items.iter().position(|v| v == tile) {
@@ -134,14 +161,24 @@ pub struct Replay {
   wall: bool,
   rounds: bool,
   all: bool,
+  hide_waits: bool,
+  hide_tsumogiri: bool,
   phase: Phase,
   epoch: u32,
   due: Option<f64>,
   stickers: V,
 }
 impl Replay {
+  fn show_waits(&self) -> bool {
+    let rules = if self.watch.is_object() {
+      &self.watch
+    } else {
+      &self.game
+    };
+    !self.hide_waits && rules["waitPopups"] != false
+  }
   pub fn inspect(&self) -> V {
-    json!({"game":self.game,"frame":self.frame,"round":self.round,"cursor":self.cursor,"playing":self.playing,"roundsOpen":self.rounds,"phase":match self.phase {Phase::Table=>"table",Phase::Results=>"roundResults",Phase::Final=>"sessionResults"},"seat":self.seat,"showAll":self.all,"wallOpen":self.wall,"page":self.page})
+    json!({"game":self.game,"frame":self.frame,"round":self.round,"cursor":self.cursor,"playing":self.playing,"roundsOpen":self.rounds,"phase":match self.phase {Phase::Table=>"table",Phase::Results=>"roundResults",Phase::Final=>"sessionResults"},"seat":self.seat,"showAll":self.all,"wallOpen":self.wall,"page":self.page,"showWaits":self.show_waits(),"showTsumogiri":!self.hide_tsumogiri})
   }
   pub fn seek_to(&mut self, round: usize, cursor: usize) {
     self.seek(round.min(self.game["rounds"].list().len().saturating_sub(1)));
@@ -266,6 +303,69 @@ impl Replay {
       self.seek(self.round + 1);
     }
   }
+  fn previous_round_end(&mut self) -> bool {
+    if self.round == 0 {
+      return false;
+    }
+    self.seek(self.round - 1);
+    self.rebuild(self.events().len());
+    true
+  }
+  fn player_action(&self, forward: bool) -> Option<(usize, usize)> {
+    if self.watch.is_object() {
+      return None;
+    }
+    let rounds = self.game["rounds"].list();
+    let count = if forward {
+      rounds.len() - self.round
+    } else {
+      self.round + 1
+    };
+    for offset in 0..count {
+      let round = if forward {
+        self.round + offset
+      } else {
+        self.round - offset
+      };
+      let events = rounds[round]["events"].list();
+      for step in 0..events.len() {
+        let index = if forward {
+          step
+        } else {
+          events.len() - 1 - step
+        };
+        let event = &events[index];
+        let own = match event["type"].s() {
+          "discard" | "meld" => event["seat"] == self.seat,
+          "end" if matches!(event["declaration"].s(), "ron" | "tsumo") => {
+            event["seats"].list().iter().any(|seat| *seat == self.seat)
+          }
+          _ => false,
+        };
+        if !own {
+          continue;
+        }
+        let mut cursor = index + 1;
+        // Draws are presented automatically after a decision. Include them so
+        // Previous does not repeatedly return to the same decision's draw.
+        while cursor < events.len() && events[cursor]["type"] == "draw" {
+          cursor += 1;
+        }
+        if round == self.round {
+          if forward && (self.phase != Phase::Table || cursor <= self.cursor) {
+            continue;
+          }
+          if !forward
+            && (cursor > self.cursor || (cursor == self.cursor && self.phase == Phase::Table))
+          {
+            continue;
+          }
+        }
+        return Some((round, cursor));
+      }
+    }
+    None
+  }
   pub fn tick(&mut self, now: f64) -> bool {
     if self.watch.is_object() || self.rounds || (!self.playing && !self.drawing()) {
       return false;
@@ -283,12 +383,32 @@ impl Replay {
     self.command("advance", "")
   }
   pub fn command(&mut self, cmd: &str, arg: &str) -> bool {
+    if matches!(cmd, "wheelPrev" | "wheelNext") {
+      if self.watch.is_object() || self.rounds {
+        return false;
+      }
+      let was_playing = std::mem::take(&mut self.playing);
+      return self.command(if cmd == "wheelNext" { "next" } else { "prev" }, "") || was_playing;
+    }
     let n = arg.parse().unwrap_or(usize::MAX);
     let mut seek = true;
     match cmd {
-      "seat" if n < 4 => self.seat = n,
+      "seat" if n < 4 => {
+        if self.seat == n {
+          return true;
+        }
+        self.seat = n;
+      }
       "hands" => self.all = !self.all,
       _ if self.watch.is_object() => return false,
+      "waitHighlights" => {
+        self.hide_waits = !self.hide_waits;
+        seek = false;
+      }
+      "tsumogiriHighlights" => {
+        self.hide_tsumogiri = !self.hide_tsumogiri;
+        seek = false;
+      }
       "wall" => {
         self.wall = !self.wall;
         seek = false;
@@ -301,6 +421,14 @@ impl Replay {
       "play" if self.phase != Phase::Final && !self.rounds => {
         self.playing = !self.playing;
         seek = false;
+      }
+      "prevOwn" | "nextOwn" if !self.rounds => {
+        let Some((round, cursor)) = self.player_action(cmd == "nextOwn") else {
+          return false;
+        };
+        self.seek(round);
+        self.rebuild(cursor);
+        self.playing = false;
       }
       "seek" if n < self.game["rounds"].list().len() => {
         self.playing = false;
@@ -322,9 +450,15 @@ impl Replay {
             at -= 1;
           }
           if at == 0 && self.cursor == 1 && self.events()[0]["type"] == "draw" {
-            return false;
+            if !self.previous_round_end() {
+              return false;
+            }
+          } else {
+            self.rebuild(at);
           }
-          self.rebuild(at);
+        }
+        Phase::Table if self.round > 0 => {
+          self.previous_round_end();
         }
         _ => return false,
       },
@@ -364,6 +498,17 @@ impl Replay {
     let r = self.round();
     let f = &self.frame;
     let watch = self.watch.is_object();
+    let viewer = game["viewer"].clone();
+    let viewer = if game["pantheonPlayers"].yes() && self.ids.contains(&viewer) {
+      viewer
+    } else {
+      V::Null
+    };
+    let tracked = if viewer.is_null() {
+      self.ids[self.seat].clone()
+    } else {
+      viewer.clone()
+    };
     let rules = if watch { &self.watch } else { game };
     let seat = self.seat;
     let scores = |values: &V| -> V {
@@ -425,8 +570,15 @@ impl Replay {
     }
     s["replay"] = json!({"watching":watch,"round":self.round,"cursor":self.cursor,"seat":seat,"showAll":self.all,
       "playing":self.playing,"wallOpen":self.wall,"roundsOpen":self.rounds,"page":self.page,"epoch":self.epoch,"frame":f,
-      "rounds":game["rounds"].list().iter().map(|round|json!({"index":round["index"],"honba":round["honba"],"result":{"status":round["result"]["status"]}})).collect::<Vec<_>>(),"firstDraw":self.events().first().is_some_and(|e|e["type"]=="draw"),"phase":match self.phase {Phase::Table=>"table",Phase::Results=>"roundResults",Phase::Final=>"sessionResults"}});
-    if rules["waitPopups"] != false {
+      "viewerId":viewer,"trackedPlayer":tracked,
+      "rounds":game["rounds"].list().iter().map(|round|json!({"index":round["index"],"honba":round["honba"],"change":round["result"]["settlement"]["scores"][tracked.to_string()]["change"],"result":{"status":round["result"]["status"]}})).collect::<Vec<_>>(),"firstDraw":self.events().first().is_some_and(|e|e["type"]=="draw"),"phase":match self.phase {Phase::Table=>"table",Phase::Results=>"roundResults",Phase::Final=>"sessionResults"}});
+    s["replay"]["waitingForNextRound"] = (watch && self.watch["waitingForNextRound"].yes()).into();
+    s["replay"]["canPrevOwn"] = self.player_action(false).is_some().into();
+    s["replay"]["canNextOwn"] = self.player_action(true).is_some().into();
+    s["replay"]["showWaits"] = self.show_waits().into();
+    s["replay"]["waitHighlightsAllowed"] = (rules["waitPopups"] != false).into();
+    s["replay"]["showTsumogiri"] = (!self.hide_tsumogiri).into();
+    if self.show_waits() && self.all {
       s["replay"]["waits"] = json!(crate::waits::frame(f));
     }
     if self.wall {
@@ -554,6 +706,186 @@ mod tests {
     assert_eq!(r.page, 1);
     r.command("advance", "");
     assert!(r.snapshot()["currentGame"]["sessionResult"].is_object());
+  }
+  #[test]
+  fn previous_turn_crosses_a_round_boundary_without_advancing_the_first_round() {
+    let mut p = packet();
+    let first = p["playback"]["rounds"][0].clone();
+    p["playback"]["rounds"].as_array_mut().unwrap().push(first);
+    let mut r = Replay::new(p);
+    assert!(r.tick(0.));
+    assert!(!r.command("prev", ""));
+    assert_eq!((r.round, r.cursor), (0, 1));
+    r.command("seek", "1");
+    assert!(r.tick(0.));
+    assert!(r.command("prev", ""));
+    assert_eq!(r.round, 0);
+    assert_eq!(r.cursor, r.events().len());
+    assert!(r.phase == Phase::Table);
+    assert!(!r.playing);
+  }
+  #[test]
+  fn player_steps_cross_rounds_and_replacement_draws_without_repeating_the_same_action() {
+    let mut p = packet();
+    let round = p["playback"]["rounds"][0].clone();
+    p["playback"]["rounds"].as_array_mut().unwrap().push(round);
+    let mut r = Replay::new(p);
+    r.tick(0.);
+    assert!(!r.snapshot()["replay"]["canPrevOwn"].yes());
+    assert!(r.command("nextOwn", ""));
+    assert_eq!((r.round, r.cursor), (0, 2));
+    assert!(r.command("nextOwn", ""));
+    assert_eq!((r.round, r.cursor), (1, 2));
+    assert!(r.command("prevOwn", ""));
+    assert_eq!((r.round, r.cursor), (0, 2));
+    assert!(!r.command("prevOwn", ""));
+    r.command("seat", "1");
+    for cursor in [3, 5, 6] {
+      assert!(r.command("nextOwn", ""));
+      assert_eq!((r.round, r.cursor), (0, cursor));
+    }
+    assert!(r.command("prevOwn", ""));
+    assert_eq!(r.cursor, 5);
+    assert!(r.command("prevOwn", ""));
+    assert_eq!(r.cursor, 3);
+    assert!(!r.playing);
+    r.command("rounds", "");
+    assert!(!r.command("nextOwn", ""));
+    r.watch(json!({"frame":r.frame,"round":0}));
+    assert!(!r.command("prevOwn", ""));
+    assert!(r.player_action(true).is_none());
+  }
+  #[test]
+  fn player_steps_find_every_ron_winner_and_reopen_the_last_action_from_results() {
+    let mut p = packet();
+    p["playback"]["rounds"][0]["events"][5] =
+      json!({"type":"end","seats":[0,2],"declaration":"ron"});
+    let mut r = Replay::new(p);
+    r.command("seat", "2");
+    assert!(r.command("nextOwn", ""));
+    assert_eq!(r.cursor, 6);
+    assert_eq!(r.frame["acting"]["action"], "ron");
+    assert!(!r.command("nextOwn", ""));
+    assert!(!r.command("prevOwn", ""));
+    r.command("next", "");
+    assert!(r.phase == Phase::Results);
+    assert!(r.command("prevOwn", ""));
+    assert!(r.phase == Phase::Table);
+    assert_eq!(r.cursor, 6);
+  }
+  #[test]
+  fn transport_targets_fit_and_do_not_overlap_at_any_phase() {
+    for phase in ["table", "roundResults", "sessionResults"] {
+      let mut right = 0.;
+      for index in 0..7 {
+        let [x, y, w, h] = transport_rect(phase, index);
+        assert!(x > right && x + w <= 1280. && y + h <= 768.);
+        assert!(over_transport(phase, x + w / 2., y + h / 2.));
+        assert!(w >= 60. && h >= 60.);
+        right = x + w;
+      }
+    }
+  }
+  #[test]
+  fn joined_transport_keeps_large_targets_and_blocks_separator_clicks() {
+    for phase in ["table", "roundResults", "sessionResults", "greeting"] {
+      let [x, y, w, h] = transport_rect(phase, 0);
+      assert_eq!(h, if phase == "sessionResults" { 60. } else { 72. });
+      let [left, top, width, height] = transport_strip_rect(phase);
+      assert_eq!(left, x);
+      assert_eq!(height, h / 2.);
+      assert_eq!(top + height / 2., y + h / 2.);
+      let last = transport_rect(phase, 6);
+      assert_eq!(left + width, last[0] + last[2]);
+      assert!(over_transport(phase, x + w + 4., y + 1.));
+      assert!(over_transport(phase, x + w + 4., y + h - 1.));
+      assert!(!over_transport(phase, x - 1., y + h / 2.));
+      assert!(!over_transport(phase, x + w / 2., y - 1.));
+    }
+  }
+  #[test]
+  fn wheel_steps_pause_even_when_the_first_turn_cannot_move_backward() {
+    let mut r = Replay::new(packet());
+    r.tick(0.);
+    r.command("play", "");
+    assert!(r.playing);
+    assert!(r.command("wheelPrev", ""));
+    assert!(!r.playing);
+    assert_eq!(r.cursor, 1);
+    assert!(r.command("wheelNext", ""));
+    assert_eq!(r.cursor, 2);
+    r.command("rounds", "");
+    assert!(!r.command("wheelNext", ""));
+    assert_eq!(r.cursor, 2);
+  }
+  #[test]
+  fn direct_perspectives_keep_position_and_selecting_the_current_seat_keeps_playback_timing() {
+    let mut r = Replay::new(packet());
+    r.tick(0.);
+    r.command("play", "");
+    r.tick(50.);
+    let due = r.due;
+    let epoch = r.epoch;
+    assert!(r.command("seat", "0"));
+    assert_eq!(r.due, due);
+    assert_eq!(r.epoch, epoch);
+    for seat in [3, 1, 2, 0] {
+      assert!(r.command("seat", &seat.to_string()));
+      assert_eq!(r.seat, seat);
+      assert_eq!((r.round, r.cursor), (0, 1));
+      assert!(r.playing);
+    }
+  }
+  #[test]
+  fn round_changes_track_the_registered_viewer_across_perspectives_but_not_external_seat_ids() {
+    let mut p = packet();
+    p["playback"]["pantheonPlayers"] = true.into();
+    p["playback"]["viewer"] = 11.into();
+    p["playback"]["rounds"][0]["result"]["settlement"] =
+      json!({"scores":{"11":{"before":25000,"change":-1000,"after":24000},"33":{"change":2000}}});
+    let mut r = Replay::new(p);
+    r.command("seat", "2");
+    let state = r.snapshot();
+    assert_eq!(state["replay"]["viewerId"], 11);
+    assert_eq!(state["replay"]["trackedPlayer"], 11);
+    assert_eq!(state["replay"]["rounds"][0]["change"], -1000);
+    r.game["pantheonPlayers"] = false.into();
+    let state = r.snapshot();
+    assert!(state["replay"]["viewerId"].is_null());
+    assert_eq!(state["replay"]["trackedPlayer"], 33);
+    assert_eq!(state["replay"]["rounds"][0]["change"], 2000);
+    r.command("seat", "3");
+    assert!(r.snapshot()["replay"]["rounds"][0]["change"].is_null());
+  }
+  #[test]
+  fn analysis_options_preserve_position_and_cannot_override_event_or_watch_rules() {
+    let mut r = Replay::new(packet());
+    r.tick(0.);
+    r.command("hands", "");
+    assert!(r.snapshot()["replay"]["waits"].is_array());
+    let epoch = r.epoch;
+    let frame = r.frame.clone();
+    for command in ["waitHighlights", "tsumogiriHighlights"] {
+      assert!(r.command(command, ""));
+      assert_eq!(r.cursor, 1);
+      assert_eq!(r.epoch, epoch);
+      assert_eq!(r.frame, frame);
+    }
+    assert!(r.snapshot()["replay"]["waits"].is_null());
+    r.command("next", "");
+    r.command("seat", "1");
+    assert!(!r.inspect()["showWaits"].yes());
+    assert!(!r.inspect()["showTsumogiri"].yes());
+    assert_eq!(r.frame["tsumogiri"], json!([4]));
+    r.command("waitHighlights", "");
+    assert!(r.inspect()["showWaits"].yes());
+    r.game["waitPopups"] = false.into();
+    assert!(!r.inspect()["showWaits"].yes());
+    assert!(!r.snapshot()["replay"]["waitHighlightsAllowed"].yes());
+    assert!(r.snapshot()["replay"]["waits"].is_null());
+    r.watch(json!({"frame":r.frame,"round":0}));
+    assert!(!r.command("waitHighlights", ""));
+    assert!(!r.command("tsumogiriHighlights", ""));
   }
   #[test]
   fn replacement_draws_leave_gaps() {

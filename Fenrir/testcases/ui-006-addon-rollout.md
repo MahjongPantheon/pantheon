@@ -8,4 +8,4 @@ enables the additional game/tournament choices and their rules controls without
 reloading the page. A subsequent false configuration restores the legacy choices.
 The flow uses no game server, game client or private game helpers.
 
-Run `./run task Fenrir run addon-rollout.spec.ts --project=chromium --workers=1 --retries=0`.
+Run `./run task Fenrir run addon-rollout.spec.ts --no-deps --workers=1 --retries=0`.

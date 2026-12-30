@@ -44,6 +44,14 @@ pub fn river_footprint(sideways: bool, angle: f32) -> [f32; 2] {
 
 pub const ATLAS_WIDTH: u32 = 1856;
 pub const ATLAS_HEIGHT: u32 = 1660;
+pub fn label(kind: i32) -> &'static str {
+  match kind {
+    0..=26 => ["1", "2", "3", "4", "5", "6", "7", "8", "9"][kind as usize % 9],
+    27..=33 => ["E", "S", "W", "N", "Wh", "G", "R"][(kind - 27) as usize],
+    34..=36 => "5",
+    _ => "",
+  }
+}
 // Recolor pigment once for both canvas tiles and the shared GPU atlas.
 pub fn red_ink([r, g, b, a]: [u8; 4]) -> [u8; 4] {
   let white = ((r.min(g).min(b) as f32 / 255. - 0.7) / 0.25).clamp(0., 1.);
@@ -153,6 +161,21 @@ pub fn corners() -> impl Iterator<Item = [f32; 3]> {
 #[cfg(test)]
 mod tests {
   use super::*;
+  #[test]
+  fn labels_cover_all_suits_honors_and_red_five_cells() {
+    for kind in 0..27 {
+      assert_eq!(label(kind), (kind % 9 + 1).to_string());
+    }
+    assert_eq!(
+      (27..34).map(label).collect::<Vec<_>>(),
+      ["E", "S", "W", "N", "Wh", "G", "R"]
+    );
+    for kind in 34..37 {
+      assert_eq!(label(kind), "5");
+    }
+    assert_eq!(label(-1), "");
+    assert_eq!(label(37), "");
+  }
   #[test]
   fn sloppy_river_tiles_fit_the_existing_cells_through_the_full_original_angle_range() {
     let c = MAX_DISCARD_ANGLE.cos();

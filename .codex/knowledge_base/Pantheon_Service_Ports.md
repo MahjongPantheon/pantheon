@@ -137,8 +137,11 @@ Skadi selects its Nginx configuration in `entrypoint.sh`: an enabled development
 watcher uses the Vite proxy; otherwise the canonical local/internal hostnames serve the static
 bundle. This also keeps local/source production mode on static output.
 
-After the production startup check, CI runs `./run e2e skadi` to enable only
-Skadi's development watcher through `compose.e2e.yaml`. Both Skadi hostnames then
-proxy to the existing Vite port 4014, including source modules and inspection
-fixtures. Other services retain source-production workers. The overlay adds no
-listeners or port publications and ordinary source mode continues serving static Skadi.
+After the production startup check, CI runs `./run e2e skadi` to recreate
+Skadi with its development watcher and compiled Mimir with tournament-change
+notifications enabled through `compose.e2e.yaml`. The backend override is
+service-specific; frontend rollout flags remain off. Both Skadi hostnames proxy
+to the existing Vite port 4014, including source modules and inspection fixtures.
+Mimir retains source-production workers on its existing ports, as do the other
+services. The overlay adds no listeners or port publications and ordinary source
+mode continues serving static Skadi.

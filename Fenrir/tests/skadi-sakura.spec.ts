@@ -203,13 +203,15 @@ test('sakura uses pink GPU petals with the shared piling, click and release phys
   expect(steady.paints).toBe(before.paints);
   const canvas = (await page.locator('.applicationCanvas').boundingBox())!;
   const shop = await canvasUi(page)
-    .getByRole('button', { name: 'Shop', exact: true })
+    .getByRole('button', { name: /^Wishing crystals:/ })
     .boundingBox();
   const click = [
     ((shop.x + shop.width / 2 - canvas.x) * 1280) / canvas.width,
     ((shop.y + shop.height / 2 - canvas.y) * 768) / canvas.height,
   ];
-  await canvasUi(page).getByRole('button', { name: 'Shop', exact: true }).click();
+  await canvasUi(page)
+    .getByRole('button', { name: /^Wishing crystals:/ })
+    .click();
   await page.clock.runFor(500);
   const after = await state(page);
   expect(after.effect.blown).toBeGreaterThan(steady.effect.blown);
@@ -313,7 +315,9 @@ test('sakura and its checkbox stay disabled during gameplay without changing the
 });
 
 test('the sakura label follows the selected language', async ({ page, context }) => {
-  await context.addCookies([{ name: 'lng', value: 'ru', domain: '.pantheon.local', path: '/' }]);
+  await context.addCookies([
+    { name: 'lng', value: 'ru', domain: process.env.COOKIE_DOMAIN!, path: '/' },
+  ]);
   await page.clock.setFixedTime(new Date('2027-03-25T12:00:00Z'));
   await page.goto(new URL('/screen-preview?embedded=1&screen=home', process.env.SKADI_URL).href);
   await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');

@@ -27,7 +27,7 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use wasm_bindgen::JsValue;
 use web_sys::CanvasRenderingContext2d as C;
-#[derive(Serialize, Clone)]
+#[derive(Serialize, Clone, PartialEq)]
 pub struct Hit {
   pub name: String,
   pub label: String,
@@ -50,6 +50,7 @@ impl Hit {
 }
 #[derive(Default)]
 pub struct View {
+  pub hint: crate::kit::tooltip::Hint,
   pub welcome: crate::welcome::Reveal,
   pub header: crate::header::Header,
   pub busy_action: String,
@@ -122,6 +123,9 @@ pub struct View {
 pub struct Ui {
   pub c: C,
   pub hits: Vec<Hit>,
+  pub hints: Vec<Hit>,
+  pub(crate) popup: Option<crate::kit::tooltip::Popup>,
+  pub(crate) placements: Vec<crate::placement_art::Badge>,
   pub scrollbars: HashMap<String, (crate::kit::scroll::Target, crate::kit::scroll::Scrollbar)>,
   pub scroll_areas: Vec<(Rect, crate::kit::scroll::Target, f64)>,
   pub available: Vec<V>,
@@ -150,6 +154,9 @@ impl Ui {
     Self {
       c: surface(1280, 768),
       hits: vec![],
+      hints: vec![],
+      popup: None,
+      placements: Vec::new(),
       scrollbars: HashMap::new(),
       scroll_areas: vec![],
       available: vec![],
@@ -170,6 +177,7 @@ impl Ui {
       replay_wall: Default::default(),
       a: Assets::new(data),
       v: View {
+        hint: crate::kit::tooltip::Hint::load(),
         hover: -1,
         avatar_motion: [[1.; 2]; 4],
         sticker_avatar_motion: [[1.; 2]; 4],
@@ -186,6 +194,8 @@ impl Ui {
     let _ = self.c.scale(w as f64 / 1280., w as f64 / 1280.);
   }
   pub fn clear(&mut self) {
+    self.popup = None;
+    self.placements.clear();
     self.v.busy_action.clear();
     self.content_ready = true;
     self.player_art.visible = false;
@@ -223,6 +233,7 @@ impl Ui {
   pub fn clear_input(&mut self) {
     self.snow_surfaces.borrow_mut().clear();
     self.hits.clear();
+    self.hints.clear();
     self.scrollbars.clear();
     self.scroll_areas.clear();
   }
@@ -281,6 +292,11 @@ impl Ui {
         player: None,
       });
     }
+  }
+  /// Register an input target whose visible surface is painted separately.
+  pub(crate) fn button_target(&mut self, id: &str, label: &str, rect: Rect) {
+    self.record_control(id, "button", label, rect, true);
+    self.hit(id, label, rect);
   }
   pub(crate) fn control(&self, name: &str, role: &str, label: &str, rect: Rect, enabled: bool) {
     // Collect real button geometry in production too, independently of optional
@@ -414,7 +430,7 @@ impl Ui {
   pub fn mini(&mut self, id: i32, x: f64, y: f64, w: f64) {
     self.mini_colored(id, x, y, w, None);
   }
-  pub fn mini_colored(&mut self, id: i32, x: f64, y: f64, w: f64, background: Option<&str>) {
+  pub fn mini_colored(&mut self, id: i32, x: f64, y: f64, w: f64, highlight: Option<&str>) {
     let [x, y, w, h] = self.measure_rect([x, y, w, w * crate::tile::ASPECT]);
     self.c.save();
     self.c.begin_path();
@@ -427,7 +443,7 @@ impl Ui {
     );
     self
       .c
-      .set_fill_style_str(background.unwrap_or(if id < 0 { "#c39559" } else { "#eee9e0" }));
+      .set_fill_style_str(if id < 0 { "#c39559" } else { "#eee9e0" });
     self.c.fill();
     self.c.clip();
     if id >= 0 {
@@ -436,6 +452,11 @@ impl Ui {
         crate::tile::model_face_rect(&self.a.tile_model, [x, y, w, h]),
       );
       self.a.draw_value(&self.c, id, self.v.red, target);
+    }
+    if let Some(tint) = highlight {
+      self.c.set_fill_style_str(tint);
+      self.c.set_global_alpha(self.c.global_alpha() * 0.45);
+      self.c.fill_rect(x, y, w, h);
     }
     self.c.restore();
   }
@@ -538,7 +559,12 @@ impl Ui {
     let allow_controls = s["replay"].is_null() && !s["watching"].yes();
     let controls_height = if allow_controls { 112. } else { 0. };
     let left_height: f64 = if allow_zen { 472. } else { 360. } + controls_height;
-    let height = left_height.max(424.) + 32.;
+    let right_height = if s["logoutAvailable"].yes() {
+      648.
+    } else {
+      584.
+    };
+    let height = left_height.max(right_height) + 32.;
     let top = (768. - height) / 2.;
     let panel = [60., top, 1100., height];
     let left = 92.;
@@ -577,17 +603,12 @@ impl Ui {
     {
       let y = top + 64. + i as f64 * 56.;
       let level = prefs[format!("{key}Volume")].as_f64().unwrap_or(1.);
-      let available = i != 0 || !s["zen"].yes();
-      let enabled = prefs[*key].yes() && available;
+      let enabled = prefs[*key].yes();
       let title = self.format(
         if enabled { "%1: on" } else { "%1: off" },
         &[&self.tr(label)],
       );
       self.c.save();
-      if !available {
-        self.c.set_global_alpha(0.45);
-      }
-      self.input_blocked = !available;
       self.btn(
         &format!("sound:{key}:0"),
         &title,
@@ -760,6 +781,22 @@ impl Ui {
         );
       }
       self.groups.pop();
+    }
+    self.checkbox_button(
+      "tileLabels",
+      &self.tr("Numbers and letters"),
+      [right, top + 472., right_width, 48.],
+      s["tileLabels"].yes(),
+    );
+    self.checkbox_button(
+      "helpPopups",
+      &self.tr("Help popups"),
+      [right, top + 536., right_width, 48.],
+      self.v.hint.enabled(),
+    );
+    if s["logoutAvailable"].yes() {
+      self.button("logout", "Log out", [right, top + 600., right_width, 48.]);
+      self.tag_button("account-logout");
     }
     self.groups.pop();
     if self.v.confirm_zen {

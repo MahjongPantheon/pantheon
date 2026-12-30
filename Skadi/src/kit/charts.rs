@@ -126,6 +126,18 @@ impl Ui {
       }
     }
     self.c.stroke();
+    if samples.len() == 1 {
+      self.c.begin_path();
+      let _ = self.c.arc(
+        r[0] + r[2] / 2.,
+        r[1] + (samples[0] - 1).clamp(0, 3) as f64 * r[3] / 3.,
+        5.,
+        0.,
+        std::f64::consts::TAU,
+      );
+      self.c.set_fill_style_str(GOLD);
+      self.c.fill();
+    }
     self.c.restore();
   }
 }

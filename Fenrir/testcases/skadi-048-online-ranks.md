@@ -1,7 +1,7 @@
 # SKADI-048: Persistent online ratings and rank badges
 
 Run the rank badge case with
-`./run task Fenrir run skadi-scene.spec.ts --grep SKADI-048 --project=chromium --workers=1 --retries=0`.
+`./run task Fenrir run skadi-scene.spec.ts --grep SKADI-048 --no-deps --workers=1 --retries=0`.
 Verify each rank's one-to-six stars, text fitting in the enlarged badge, accessible
 rank names and the captured Grandmaster image.
 

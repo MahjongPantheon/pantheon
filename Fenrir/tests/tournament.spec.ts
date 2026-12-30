@@ -155,7 +155,7 @@ test('SMOKE-006: Administrator and players can complete a two-table tournament w
       await expect(admin.getByTestId(/^forseti-owned-event-row-\d+$/)).toHaveCount(0);
       await admin.getByTestId('forseti-menu-sidebar-create-event').click();
       await admin.getByTestId('forseti-event-settings-basic-settings-event-title').fill(title);
-      await admin.getByTestId('forseti-event-settings-event-type-EVENT_TYPE_TOURNAMENT').check();
+      await admin.getByRole('radio', { name: 'Tournament (in person)', exact: true }).check();
       await admin.getByTestId('forseti-event-settings-basic-settings-event-ruleset').click();
       await admin
         .getByRole('option', { name: 'European Mahjong Association rules', exact: true })
@@ -204,7 +204,7 @@ test('SMOKE-006: Administrator and players can complete a two-table tournament w
         admin.getByTestId('forseti-event-settings-basic-settings-event-title')
       ).toHaveValue(title);
       eventId = new URL(admin.url()).pathname.match(/\/edit\/(\d+)/)![1];
-      await expect(admin.getByText('Type: Tournament', { exact: true })).toBeVisible();
+      await expect(admin.getByText('Type: Tournament (in person)', { exact: true })).toBeVisible();
       await expect(
         admin.getByTestId('forseti-event-settings-basic-settings-event-timezone')
       ).toHaveValue('Europe/Moscow');

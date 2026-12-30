@@ -21,6 +21,7 @@ import { withScreenshotsOnTestFail } from './utils/screenshots';
 import { authUi } from './utils/skadi-auth';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { interfaceControls, interfaceScreen } from './utils/skadi-interface';
+import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
 
 withScreenshotsOnTestFail();
 test.use({ actionTimeout: 15000 });
@@ -42,6 +43,7 @@ test('Skadi shop: buy, equip, preview, persist and rotate purchased backgrounds'
   };
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  await page.clock.install();
   await page.setViewportSize({ width: 1280, height: 768 });
   await page.goto(process.env.SKADI_URL!);
   await interfaceScreen(page, 'login');
@@ -51,7 +53,7 @@ test('Skadi shop: buy, equip, preview, persist and rotate purchased backgrounds'
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
   await interfaceScreen(page, 'home');
   const homeBadges = await interfaceControls(page);
-  await ui.getByRole('button', { name: 'Shop', exact: true }).click();
+  await ui.getByRole('button', { name: /^Wishing crystals:/ }).click();
   await interfaceScreen(page, 'shop');
   const shopBadges = await interfaceControls(page);
   for (const [main, shop] of [
@@ -141,7 +143,7 @@ test('Skadi shop: buy, equip, preview, persist and rotate purchased backgrounds'
   await tool('Buy gold ticket · 18,000 coins').click();
   await expect(ui.getByRole('button', { name: 'Gold tickets: 1', exact: true })).toBeVisible();
   await tool('Buy a wishing crystal · 3,000 coins').click();
-  await expect(ui.getByRole('text', { name: 'Wishing crystals: 1', exact: true })).toBeVisible();
+  await expect(ui.getByRole('button', { name: 'Wishing crystals: 1', exact: true })).toBeVisible();
   // Lose the next successful response, then recover the same purchase after reload at zero coins.
   await page.route('**/common.Frey/BuyOnlineMagicTool', async (route) => {
     await route.fetch();
@@ -152,15 +154,14 @@ test('Skadi shop: buy, equip, preview, persist and rotate purchased backgrounds'
   await page.unroute('**/common.Frey/BuyOnlineMagicTool');
   await page.reload();
   await interfaceScreen(page, 'home');
-  await ui.getByRole('button', { name: 'Shop', exact: true }).click();
+  await ui.getByRole('button', { name: /^Wishing crystals:/ }).click();
   await interfaceScreen(page, 'shop');
   await ui.getByRole('tab', { name: 'Magic tools', exact: true }).click();
-  await expect(
-    ui.getByRole('button', { name: 'Coins: 0 · Refill 1,000 coins', exact: true })
-  ).toBeVisible();
+  await expect(ui.getByRole('button', { name: 'Coins: 0', exact: true })).toBeVisible();
+  await expect(ui.getByRole('button', { name: 'Refill 1,000 coins', exact: true })).toBeVisible();
   await tool('Retry purchase').click();
   await expect(tool('Retry purchase')).toBeHidden();
-  await expect(ui.getByRole('text', { name: 'Wishing crystals: 2', exact: true })).toBeVisible();
+  await expect(ui.getByRole('button', { name: 'Wishing crystals: 2', exact: true })).toBeVisible();
   await expect(tool('Buy a wishing crystal · 3,000 coins')).toBeDisabled();
   await page.screenshot({ path: test.info().outputPath('shop-magic-tools.png') });
   await expect
@@ -219,15 +220,18 @@ test('Skadi shop: buy, equip, preview, persist and rotate purchased backgrounds'
         )
       )
       .toBe(2);
-    await page.waitForTimeout(1000);
+    await pauseSkadiTime(page);
+    await advanceSkadiTime(page, 1000);
     expect(await loadingSource()).toBe(first);
-    await expect.poll(loadingSource, { timeout: 13000 }).not.toBe(first);
+    await advanceSkadiTime(page, 10_000);
+    await expect.poll(loadingSource).not.toBe(first);
   } finally {
+    await page.clock.resume();
     release();
   }
   await page.unrouteAll({ behavior: 'wait' });
   await interfaceScreen(page, 'home');
-  await ui.getByRole('button', { name: 'Shop', exact: true }).click();
+  await ui.getByRole('button', { name: /^Wishing crystals:/ }).click();
   await interfaceScreen(page, 'shop');
   await expect(chosen('Jade fish')).toHaveAttribute('aria-pressed', 'true');
   await ui.getByRole('tab', { name: 'Backgrounds', exact: true }).click();

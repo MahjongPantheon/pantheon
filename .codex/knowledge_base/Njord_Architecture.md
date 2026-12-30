@@ -1,5 +1,11 @@
 # Njord architecture and implementation status
 
+## Automatic winning within a session
+
+The live match owner retains each player's winning toggle across deals and
+reconnects. New sessions initialize it off. There is no separate retention
+preference in browser storage, readiness payloads, or automation patches.
+
 ## Event recording and final results (22 November 2026)
 
 Pantheon is now an online platform in the shared contracts. `PantheonClient` calls

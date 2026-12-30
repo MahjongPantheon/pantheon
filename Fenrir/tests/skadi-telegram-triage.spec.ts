@@ -53,7 +53,7 @@ test('SK-06: call prompts highlight the offered physical discard and clear on pa
   await expect.poll(offered).toEqual([]);
 });
 
-test('SK-09: selecting riichi explains a no-yaku wait without changing damaten legality', async ({
+test('SK-09: selecting riichi clears a no-yaku warning without changing damaten legality', async ({
   page,
 }) => {
   await page.goto(
@@ -80,7 +80,7 @@ test('SK-09: selecting riichi explains a no-yaku wait without changing damaten l
   await expect.poll(value).toBe('No yaku');
   await clickHud(page, 'Riichi');
   await hover();
-  await expect.poll(value).toBe('Riichi');
+  await expect.poll(value).toBeUndefined();
   await clickHud(page, 'Riichi');
   await hover();
   await expect.poll(value).toBe('No yaku');
@@ -440,10 +440,14 @@ for (const [language, width, dealerRule] of [
     const labels = await page.evaluate(async () => {
       const i18nPath = '/app/i18n.ts';
       const { i18n } = await import(i18nPath);
-      const path = '/app/testing/sceneInspection.ts';
       const rulesPath = '/app/i18n/lobbyRules.ts';
       const { lobbyRuleRows } = await import(rulesPath);
-      const scene = (await import(path)).currentScene();
+      type RulesCanvas = HTMLCanvasElement & {
+        skadiState(): { lobbyRules: object };
+        skadiApply(state: object): void;
+      };
+      const canvas = document.querySelector<RulesCanvas>('.applicationCanvas');
+      if (!canvas) throw new Error('The game canvas is not available');
       const rules = {
         title: 'Server fixture',
         startPoints: 32000,
@@ -460,6 +464,7 @@ for (const [language, width, dealerRule] of [
         kiriageMangan: false,
         kuitan: true,
         akadora: false,
+        delayedKanDora: true,
         agariyame: true,
         stackingYakumans: true,
         nagashiMangan: false,
@@ -477,14 +482,14 @@ for (const [language, width, dealerRule] of [
       );
       if (reduced.lobby.rules.startPoints !== rules.startPoints)
         throw new Error('Stats discarded lobby rules');
-      const state = scene.state();
+      const state = canvas.skadiState();
       state.lobbyRules = lobbyRuleRows(reduced.lobby.rules);
-      scene.client.update(JSON.stringify(state), performance.now());
+      canvas.skadiApply(state);
       return {
         title: i18n._t('Common lobby rules'),
         back: i18n._t('Go back'),
         join: i18n._t('Join match'),
-        east: i18n._t('East only'),
+        east: i18n._t('Tonpuusen (East only)'),
         equalUma: i18n._t('Equal uma on ties'),
       };
     });
@@ -526,17 +531,18 @@ for (const [language, width, dealerRule] of [
     );
     expect(
       controls.filter((c) => c.name.startsWith('lobby-rule-value-') && c.visible)
-    ).toHaveLength(22);
+    ).toHaveLength(23);
     expect(controls.find((c) => c.name === 'lobby-rule-label-5')?.text).toBe(labels.equalUma);
     expect(controls.find((c) => c.name === 'lobby-rule-label-15')?.text).toBe(dealerRule);
     expect(controls.find((c) => c.name === 'lobby-rule-value-5')?.text).toBe('—');
     expect(controls.find((c) => c.name === 'lobby-rule-value-6')?.text).toBe('✓');
+    expect(controls.find((c) => c.name === 'lobby-rule-value-22')?.text).toBe('✓');
     const dialog = controls.find((c) => c.name === 'lobby-rules-dialog')!.bounds;
     const box = (await page.locator('.applicationCanvas').boundingBox())!;
     const scale = box.width / 1280;
-    expect(dialog.height).toBeLessThan(600 * scale);
+    expect(dialog.height).toBeLessThan(720 * scale);
     expect(Math.abs(dialog.y + dialog.height / 2 - box.y - box.height / 2)).toBeLessThan(2);
-    for (let i = 0; i < 22; i++) {
+    for (let i = 0; i < 23; i++) {
       const label = controls.find((c) => c.name === `lobby-rule-label-${i}`)!;
       const value = controls.find((c) => c.name === `lobby-rule-value-${i}`)!;
       expect(Math.abs(label.bounds.y - value.bounds.y)).toBeLessThan(2);
@@ -544,7 +550,7 @@ for (const [language, width, dealerRule] of [
       expect(value.bounds.x + value.bounds.width).toBeLessThan(dialog.x + dialog.width);
       expect(value.bounds.y + value.bounds.height).toBeLessThan(dialog.y + dialog.height);
     }
-    const last = controls.find((c) => c.name === 'lobby-rule-value-21')!.bounds;
+    const last = controls.find((c) => c.name === 'lobby-rules-length-description')!.bounds;
     expect(Math.abs(dialog.y + dialog.height - last.y - last.height - 24 * scale)).toBeLessThan(2);
     const colors = await page.locator('.applicationCanvas').evaluate((canvas: any) =>
       canvas
@@ -552,7 +558,7 @@ for (const [language, width, dealerRule] of [
         .filter((c: any) => c.name.startsWith('lobby-rule-value-'))
         .map((c: any) => c.color)
     );
-    expect(colors).toEqual(Array(22).fill('#F1D39B'));
+    expect(colors).toEqual(Array(23).fill('#F1D39B'));
     await page.screenshot({ path: test.info().outputPath(`lobby-rules-${language}-${width}.png`) });
     await canvasUi(page).getByRole('button', { name: labels.back, exact: true }).click();
     await expect(

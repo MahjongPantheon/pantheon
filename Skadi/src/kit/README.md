@@ -76,7 +76,7 @@ Run checks through the root development-container runner:
 ```sh
 ./run test Skadi
 ./run lint Skadi
-./run task Fenrir run skadi-button-press.spec.ts skadi-characters.spec.ts skadi-gaming-profile.spec.ts skadi-interface.spec.ts skadi-portrait-viewer.spec.ts --project=chromium --workers=1 --retries=0
+./run task Fenrir run skadi-button-press.spec.ts skadi-characters.spec.ts skadi-gaming-profile.spec.ts skadi-interface.spec.ts skadi-portrait-viewer.spec.ts --no-deps --workers=1 --retries=0
 ```
 
 The focused native tests cover layout overflow/resize, tab wrapping and disabled

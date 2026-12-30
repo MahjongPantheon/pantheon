@@ -3806,6 +3806,7 @@ export const RecordOnlineSessionPayload = {
       players: [],
       game: void 0,
       friendly: void 0,
+      practice: void 0,
       ...msg
     };
   },
@@ -3831,6 +3832,9 @@ export const RecordOnlineSessionPayload = {
     }
     if (msg.friendly != void 0) {
       writer.writeBool(5, msg.friendly);
+    }
+    if (msg.practice != void 0) {
+      writer.writeBool(6, msg.practice);
     }
     return writer;
   },
@@ -3861,6 +3865,10 @@ export const RecordOnlineSessionPayload = {
         }
         case 5: {
           msg.friendly = reader.readBool();
+          break;
+        }
+        case 6: {
+          msg.practice = reader.readBool();
           break;
         }
         default: {
@@ -10479,6 +10487,7 @@ export const RecordOnlineSessionPayloadJSON = {
       players: [],
       game: void 0,
       friendly: void 0,
+      practice: void 0,
       ...msg
     };
   },
@@ -10501,6 +10510,9 @@ export const RecordOnlineSessionPayloadJSON = {
     }
     if (msg.friendly != void 0) {
       json["friendly"] = msg.friendly;
+    }
+    if (msg.practice != void 0) {
+      json["practice"] = msg.practice;
     }
     return json;
   },
@@ -10531,6 +10543,10 @@ export const RecordOnlineSessionPayloadJSON = {
     const _friendly_ = json["friendly"];
     if (_friendly_) {
       msg.friendly = _friendly_;
+    }
+    const _practice_ = json["practice"];
+    if (_practice_) {
+      msg.practice = _practice_;
     }
     return msg;
   }

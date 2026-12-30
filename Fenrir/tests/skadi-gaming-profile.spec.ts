@@ -19,6 +19,7 @@ import { authUi, createReturningSkadiAccounts as createTestAccounts } from './ut
 import { test } from './utils/addon-test';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { clickInterface, interfaceControls, interfaceScreen } from './utils/skadi-interface';
+import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
 import { withScreenshotsOnTestFail } from './utils/screenshots';
 import { GamingProfile } from '../../Common/tsclients/proto/mimir.pb';
 
@@ -38,13 +39,15 @@ for (const language of ['en', 'ru']) {
       for (const width of [1280, 640]) {
         await page.setViewportSize({ width, height: width === 1280 ? 800 : 420 });
         for (const amount of [0, 1, 12, 100]) {
-          await page.evaluate(async (value) => {
-            const path = '/app/testing/sceneInspection.ts';
-            const scene = (await import(path)).currentScene();
-            const state = scene.state();
+          await page.locator('.applicationCanvas').evaluate((element, value) => {
+            const native = element as HTMLCanvasElement & {
+              skadiState(): { achievementRewards: number; unread: number };
+              skadiApply(state: object): void;
+            };
+            const state = native.skadiState();
             state.achievementRewards = value;
             state.unread = value;
-            scene.client.update(JSON.stringify(state), performance.now());
+            native.skadiApply(state);
           }, amount);
           const names = [
             'achievements-ready',
@@ -116,6 +119,7 @@ for (const language of ['en', 'ru']) {
 test('completed achievements offer one 2,000-coin reward and keep the claimed state across tabs', async ({
   page,
 }) => {
+  await page.clock.install();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(new URL('/screen-preview?embedded=1&screen=profile', process.env.SKADI_URL).href);
   await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
@@ -131,8 +135,11 @@ test('completed achievements offer one 2,000-coin reward and keep the claimed st
   ).toBe(true);
   const balance = () =>
     page.evaluate(async () => {
-      const path = '/app/testing/sceneInspection.ts';
-      return (await import(path)).currentScene().state().account.coins;
+      return (
+        document.querySelector('.applicationCanvas') as HTMLCanvasElement & {
+          skadiState(): { account: { coins: number } };
+        }
+      ).skadiState().account.coins;
     });
   expect(await balance()).toBe(12345);
   let claim = (await interfaceControls(page)).find(
@@ -158,7 +165,10 @@ test('completed achievements offer one 2,000-coin reward and keep the claimed st
   const textLayout = async () =>
     (await action.getByRole('text').all()).map(({ text, bounds }) => ({ text, bounds }));
   const originalLayout = await textLayout();
+  // Hold the preview's 300 ms response while inspecting its pending controls.
+  await pauseSkadiTime(page);
   await clickInterface(page, claim.name);
+  await advanceSkadiTime(page, 16);
   await expect(
     canvasUi(page).getByRole('progressbar', { name: 'Loading…', exact: true })
   ).toBeVisible();
@@ -183,6 +193,8 @@ test('completed achievements offer one 2,000-coin reward and keep the claimed st
         item.bounds.width > claim.bounds.width
     )
   ).toBe(false);
+  await advanceSkadiTime(page, 300);
+  await page.clock.resume();
   await expect.poll(balance).toBe(14345);
   await expect.poll(rewards).toBe(beforeRewards - 1);
   await expect
@@ -222,13 +234,11 @@ test('menu header and gaming profile show the same stars for every rank', async 
     ['MASTER', 'Master', 5],
     ['GRANDMASTER', 'Grandmaster', 6],
   ] as const) {
-    await page.evaluate(async (value) => {
-      const path = '/app/testing/sceneInspection.ts';
-      const scene = (await import(path)).currentScene();
-      const state = scene.state();
+    await page.locator('.applicationCanvas').evaluate((canvas: any, value) => {
+      const state = canvas.skadiState();
       state.account.rating.rank = value;
       state.profile.rating.rank = value;
-      scene.client.update(JSON.stringify(state), performance.now());
+      canvas.skadiApply(state);
     }, rank);
     const badges = async () =>
       (await interfaceControls(page)).filter((control) =>
@@ -279,17 +289,15 @@ test('tab headers have square bottom-left corners in active and inactive states'
       await tab.click();
       await expect(tab).toHaveAttribute('aria-selected', 'true');
       await page.evaluate(() => window.__skadiUi.frame());
-      const shapes = await page.evaluate(async () => {
-        const path = '/app/testing/sceneInspection.ts';
-        const scene = (await import(path)).currentScene();
-        const controls = JSON.parse(scene.client.controls());
-        const panels = JSON.parse(scene.client.scene_inspect()).panels;
+      const shapes = await page.locator('.applicationCanvas').evaluate((canvas: any) => {
+        const controls = canvas.skadiControls();
+        const panels = canvas.skadiScene().panels;
         const find = (rect: number[]) =>
           panels.find((panel: any) =>
             panel.rect.every((value: number, index: number) => Math.abs(value - rect[index]) < 0.01)
           );
         const tabs = controls.filter((item: any) => item.role === 'tab');
-        const [x, y, w, h] = controls.find((item: any) => item.name === 'profile').rect;
+        const [x, y, w, h] = controls.find((item: any) => item.command === 'profile').rect;
         return {
           tabs: tabs.map((item: any) => find(item.rect)?.outline),
           body: find([x, y + 48, w, h - 48])?.outline,
@@ -468,7 +476,7 @@ test('gaming profile opens from the player name on home and lobby screens, with 
     pageBounds.y,
     0
   );
-  await expect(canvasUi(page).getByText('Advanced · 600 RP', { exact: true })).toBeVisible();
+  await expect(canvasUi(page).getByText('Rank: Advanced · 600 RP', { exact: true })).toBeVisible();
   await expect(canvasUi(page).getByRole('img', { name: 'Advanced', exact: true })).toBeVisible();
   const rankStars = profileControls.find((control) => control.name === 'profile-rank-stars')!;
   const rankText = profileControls.find((control) => control.name === 'profile-rank')!;
@@ -541,4 +549,69 @@ test('gaming profile opens from the player name on home and lobby screens, with 
   await page.screenshot({ path: info.outputPath('gaming-profile-achievements.png') });
   await clickInterface(page, 'menu-back');
   await interfaceScreen(page, 'lobby');
+});
+
+test('a single placement is visible as a point in the gaming profile graph', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(new URL('/screen-preview?embedded=1&screen=profile', process.env.SKADI_URL).href);
+  await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
+  await page.evaluate(() => {
+    const canvas = document.querySelector<
+      HTMLCanvasElement & {
+        skadiState(): { profile: { placements: object[]; matches: number } };
+        skadiApply(state: object): void;
+      }
+    >('.applicationCanvas');
+    if (!canvas) throw new Error('The game canvas is unavailable');
+    const state = canvas.skadiState();
+    state.profile.placements = [
+      { ...state.profile.placements[0], number: 1, place: 2, friendly: false },
+    ];
+    state.profile.matches = 1;
+    canvas.skadiApply(state);
+  });
+  const graph = canvasUi(page).getByRole('img', {
+    name: 'Placements, oldest to newest: 2',
+    exact: true,
+  });
+  await expect(graph).toBeVisible();
+  const bounds = await graph.boundingBox();
+  const screenshot = await page.screenshot({
+    path: test.info().outputPath('single-placement.png'),
+    scale: 'css',
+  });
+  const gold = await page.evaluate(
+    async ({ source, center }) => {
+      const image = new Image();
+      image.src = 'data:image/png;base64,' + source;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const context = canvas.getContext('2d')!;
+      context.drawImage(image, 0, 0);
+      const { data } = context.getImageData(
+        Math.floor(center.x - 8),
+        Math.floor(center.y - 8),
+        17,
+        17
+      );
+      let count = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (
+          Math.abs(data[i] - 241) < 3 &&
+          Math.abs(data[i + 1] - 211) < 3 &&
+          Math.abs(data[i + 2] - 155) < 3
+        )
+          count++;
+      }
+      return count;
+    },
+    {
+      source: screenshot.toString('base64'),
+      center: { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 3 },
+    }
+  );
+  expect(gold).toBeGreaterThan(30);
 });

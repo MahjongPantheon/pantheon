@@ -11,7 +11,7 @@ Buttons are centered in the left half and measure 400 × 72 logical pixels, with
 squares; their bottom borders remain visible while pressed at both scales.
 
 ```sh
-./run task Fenrir run skadi-button-press.spec.ts --project=chromium --workers=1 --retries=0 --grep SKADI-110
+./run task Fenrir run skadi-button-press.spec.ts --no-deps --workers=1 --retries=0 --grep SKADI-110
 ```
 
 This uses normal sign-in, pointer input, real GUI bounds and screenshot pixels.

@@ -16,7 +16,7 @@
  */
 
 import { vi } from 'vitest';
-import { SpectatorFeed, SpectatorReader } from './SpectatorFeed';
+import { SpectatorFeed, SpectatorReader, spectatorGames } from './SpectatorFeed';
 import { RedisClientMock } from '../../util/RedisClient';
 import { applySpectatorEntry, type SpectatorTable } from '../../../../Common/spectator';
 
@@ -64,7 +64,15 @@ it('returns only a countdown before release, then a snapshot at the delayed posi
   const waiting = await reader.join(id);
   expect(waiting).toEqual({
     status: 'waiting',
-    game: { matchId: id, lobbyId: 42, players, delaySeconds: 5, readyAt: 105_000 },
+    game: {
+      matchId: id,
+      lobbyId: 42,
+      players,
+      delaySeconds: 5,
+      readyAt: 105_000,
+      round: 0,
+      honba: 0,
+    },
     serverNow: 100_000,
   });
   expect(JSON.stringify(waiting)).not.toContain('hands');
@@ -77,6 +85,58 @@ it('returns only a countdown before release, then a snapshot at the delayed posi
   expect(joined.status).toBe('watching');
   if (joined.status !== 'watching') throw new Error('Expected released snapshot');
   expect(joined.entry.state).toEqual(table());
+});
+
+it('lists current progress without reading concealed snapshots and writes it only when progress changes', async () => {
+  const redis = new RedisClientMock(),
+    feed = new SpectatorFeed(redis, id, 0, players, 5),
+    reader = new SpectatorReader(redis);
+  const read = vi.spyOn(redis, 'timelineRead'),
+    write = vi.spyOn(redis, 'hSet');
+  await feed.open();
+  expect((await reader.list(0))[0]).not.toHaveProperty('round');
+  await feed.append(table());
+  expect((await reader.list(0))[0]).toMatchObject({ round: 0, honba: 0 });
+  write.mockClear();
+  vi.setSystemTime(101_000);
+  const state = table();
+  state.frame.hands[0].push(2);
+  await feed.append(state);
+  expect(write).not.toHaveBeenCalled();
+  state.round = 4;
+  state.honba = 2;
+  await feed.append(state);
+  expect(write).toHaveBeenCalledTimes(1);
+  expect((await reader.list(0))[0]).toMatchObject({ round: 4, honba: 2 });
+  const result: SpectatorTable = {
+    ...state,
+    round: 5,
+    honba: 0,
+    roundResult: {
+      type: 'egress_endOfRoundConfirmation',
+      status: { type: 'abortiveDraw', roundIndex: 4, honbaCount: 2, riichi: [] },
+      indicators: [16],
+      settlement: { scores: {}, riichiPool: { before: 0, after: 0 } },
+    },
+  };
+  await feed.append(result);
+  expect(write).toHaveBeenCalledTimes(1);
+  await feed.append({ ...state, round: 8, honba: 0, ended: true });
+  const games = await reader.list(0);
+  expect(games[0]).toMatchObject({ round: 4, honba: 2 });
+  expect(JSON.stringify(games)).not.toContain('hands');
+  expect(read).not.toHaveBeenCalled();
+});
+it('keeps progress absent for metadata from older owners', async () => {
+  const redis = new RedisClientMock();
+  await redis.hSet(spectatorGames, id, {
+    matchId: id,
+    lobbyId: 0,
+    players,
+    delaySeconds: 5,
+    updatedAt: Date.now(),
+  });
+  expect((await new SpectatorReader(redis).list(0))[0]).not.toHaveProperty('round');
 });
 
 it('orders equal-timestamp updates and reconnects without exposing newer state', async () => {
@@ -206,4 +266,26 @@ it('captures event settings at the first deal and keeps them for every subsequen
   expect(joined.entry.state?.round).toBe(0);
   vi.setSystemTime(108_000);
   expect(await reader.entries(id, joined.entry.at, joined.entry.sequence, 7)).toHaveLength(1);
+});
+
+it('keeps friendly and regular games visible together with an explicit public friendly marker', async () => {
+  const redis = new RedisClientMock();
+  const friendlyId = '00000000-0000-4000-8000-000000000002';
+  const feeds = [
+    new SpectatorFeed(redis, id, 0, players, 5),
+    new SpectatorFeed(redis, friendlyId, 0, players, 5, undefined, true),
+  ];
+  for (const feed of feeds) {
+    await feed.open();
+    await feed.append(table());
+  }
+  const lobby = await new SpectatorReader(redis).lobby(0);
+  expect(lobby.playingTables).toBe(2);
+  expect(lobby.games).toHaveLength(2);
+  expect(lobby.games.find((game) => game.matchId === friendlyId)).toMatchObject({
+    friendly: true,
+    round: 0,
+    honba: 0,
+  });
+  expect(lobby.games.find((game) => game.matchId === id)).not.toHaveProperty('friendly');
 });

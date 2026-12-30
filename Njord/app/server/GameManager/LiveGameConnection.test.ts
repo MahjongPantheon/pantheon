@@ -50,6 +50,49 @@ async function savedMatch() {
   return { redis, socket, connection, ended, ready };
 }
 
+it('forwards draw-and-discard initialization and current-game winning changes', async () => {
+  const { redis, socket, connection } = await savedMatch();
+  const commands = vi.fn();
+  const stop = await redis.subscribe(liveGameIngress('saved-match'), commands);
+  try {
+    await socket.triggerClientEvent('gameReady', [{ drawDiscard: true }]);
+    await vi.waitFor(() =>
+      expect(commands).toHaveBeenCalledWith(
+        expect.objectContaining({
+          type: 'connected',
+          player: 1,
+          initialDrawDiscard: true,
+        })
+      )
+    );
+    await socket.triggerClientEvent('syncGame', [
+      { syncId: 'preference-recovery', drawDiscard: false },
+    ]);
+    await vi.waitFor(() =>
+      expect(commands).toHaveBeenCalledWith(
+        expect.objectContaining({
+          type: 'connected',
+          player: 1,
+          initialDrawDiscard: false,
+          syncId: 'preference-recovery',
+        })
+      )
+    );
+    await socket.triggerClientEvent('setAutomation', [{ key: 'win', enabled: true }]);
+    await vi.waitFor(() =>
+      expect(commands).toHaveBeenCalledWith({
+        type: 'automation',
+        player: 1,
+        key: 'win',
+        enabled: true,
+      })
+    );
+  } finally {
+    await connection.disconnect();
+    await stop();
+  }
+});
+
 it('accepts minimal request references, binds the actor and rejects malformed request IDs', async () => {
   const { redis, socket, connection } = await savedMatch();
   const commands = vi.fn();

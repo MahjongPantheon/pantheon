@@ -315,7 +315,12 @@ export function menuPreview(screen: PreviewScreen, portrait: string) {
   if (screen === 'event-lobby' || screen.startsWith('tournament-')) model.currentLobby = 22;
   model.playingTables = 123;
   model.viewed = collection.selectedCharacterId;
-  model.open = (next: MenuScreen) => {
+  const open = model.open.bind(model);
+  model.open = (next: MenuScreen, shopKind) => {
+    if (next === 'shop') {
+      open(next, shopKind);
+      return;
+    }
     if (next === 'events' && !model.hasEventLobbies) return;
     model.screen = next;
     model.changed();
@@ -327,6 +332,7 @@ export function menuPreview(screen: PreviewScreen, portrait: string) {
   model.openWatch = () => model.open('watch');
   const friendly = (): FriendlyRoom => ({
     id: '00000000-0000-4000-8000-000000000001',
+    ownerId: personId,
     revision: 1,
     status: 'waiting' as const,
     players: ['female1', 'female2', 'male1', 'female5_bond'].map((characterId, slot) => ({
@@ -644,6 +650,9 @@ export function menuPreview(screen: PreviewScreen, portrait: string) {
       matchId: `00000000-0000-4000-8000-${String(index).padStart(12, '0')}`,
       lobbyId: 0,
       delaySeconds: 300,
+      round: index,
+      honba: index % 3,
+      ...(index === 2 ? { friendly: true } : {}),
       players: [101, 102, 103, 104].map((id, seat) => ({
         id,
         name: characterName(collection.characters[seat].id),

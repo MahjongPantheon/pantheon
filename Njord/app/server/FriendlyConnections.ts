@@ -66,7 +66,13 @@ export class FriendlyConnections {
     socket.on('joinFriendlyRoom', (data) =>
       this.run(async () => {
         if (!friendlyRoomPattern.test(data?.roomId ?? '')) throw new FriendlyRoomError('missing');
-        const room = await this.rooms.join(data.roomId, this.personId!, connectionId, profile);
+        const room = await this.rooms.join(
+          data.roomId,
+          this.personId!,
+          connectionId,
+          profile,
+          true
+        );
         this.roomId = room.id;
         this.watchRoom();
         await this.deliver(room);
@@ -85,6 +91,12 @@ export class FriendlyConnections {
       this.run(async () => {
         if (data?.roomId !== this.roomId) throw new FriendlyRoomError('missing');
         await this.deliver(await this.rooms.bot(this.personId!, connectionId, data));
+      })
+    );
+    socket.on('startFriendlyRoom', (data) =>
+      this.run(async () => {
+        if (data?.roomId !== this.roomId) throw new FriendlyRoomError('missing');
+        await this.deliver(await this.rooms.start(data.roomId, this.personId!, connectionId));
       })
     );
     socket.on('leaveFriendlyRoom', (data) =>

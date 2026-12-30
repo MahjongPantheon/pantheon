@@ -35,6 +35,30 @@ is 8.33 ms, at 60 Hz 16.67 ms; a task below the 50 ms long-task threshold can st
 
 ## Resource and rasterization rules
 
+- Red-five dots and their pale outlines prepare once in the shared atlas, in
+  suit-specific empty space. Use the same pixels for table tiles and miniatures;
+  ordinary dora have no corner mark or optional full-face gold tint.
+  Tile numbers/letters overlay the original, unscaled artwork in larger dark
+  type with a white outline; changing labels must never move the main glyph.
+  Selection/wait/meld tints and dimming use the same color transform for the
+  plastic front, main artwork and annotations; never recolor or upload the atlas
+  in response to a highlight. Locked and tsumogiri faces keep a lighter dim.
+
+- Round payment placements use a cached four-label atlas keyed by display density.
+  After score redistribution, reveal ranks #1 through #4 with 100 ms GPU opacity
+  fades and 500 ms pauses. Playback must not repaint the interface or upload the
+  labels again; reduced motion and confirmed results show all ranks immediately.
+
+- Control help uses a separate foreground texture above seasonal particles and
+  click ripples. Cache one full-width, 48-logical-pixel-high band by label,
+  placement and density; do not upload it during unchanged playback. Popups must
+  never add snow/petal collision surfaces. The Help popups preference defaults to
+  enabled and controls both hover and touch-hold explanations.
+  Center caption text and animate appearance/disappearance with 100 ms GPU opacity
+  fades, retaining the outgoing texture until the final clear frame. Reduced
+  motion applies the final visibility immediately; fade playback must not repaint
+  the popup or the interface.
+
 - Screen and modal overlay crossfades blend cached interface textures on the GPU
   for 200 ms.
   Button states, tabs and item selection never start a crossfade; interaction
@@ -107,12 +131,19 @@ is 8.33 ms, at 60 Hz 16.67 ms; a task below the 50 ms long-task threshold can st
   bottom/right inset across density and resize. Replay download/table preparation share
   one loading presentation and progress identity.
 
+- Optional tile numbers/letters compose into the native shared face atlas once per
+  artwork/labels key, after red-five preparation. Preserve transparent padding and
+  use the same prepared cells for GPU tiles, Canvas miniatures and the mesh preview.
+  Toggling or switching styles invalidates this key; playback reuses it without
+  repainting labels or uploading an unchanged atlas.
+
 ## Zen and PWA invariants
 
 Read the persisted Zen flag in the HTML head before requesting optional resources. Switching
 requires confirmation and a page reload and is unavailable during games. Zen skips avatars,
-portraits, café/loading backgrounds, image pan/crossfade, music, custom stick models and
-character declaration effects. It retains the required logo/font, table resources and shared
+portraits, café/loading backgrounds, image pan/crossfade, custom stick models and
+character declaration effects. Music follows the saved toggle and volume in every mode;
+Zen defers music downloads while muted or at zero volume and prepares them when enabled. It retains the required logo/font, table resources and shared
 Male1 voice. Economy/collection UI and requests, coin refills, purchases and draws stay disabled.
 Saved table surfaces and tile backs still apply. The service worker must also skip optional
 artwork installation in Zen.
@@ -221,8 +252,10 @@ before/after hardware FPS benchmark.
   per-action `hud-action-*` GUI controls no longer exist. Pause offscreen player
   fixture canvases while a spectator warms its cache, keeping the real server
   delay and all waiting/countdown assertions intact.
-- Keep GPU/browser validation sequential and separate from CPU-heavy builds/unit
-  runs. HMR source edits during a browser run can invalidate captured module URLs.
+- Keep table rendering, particle simulations and frame-performance captures at
+  one worker and separate from CPU-heavy builds/unit runs. Lightweight menu and
+  DOM/API cases on Fenrir's explicit parallel allowlist may use four workers.
+  HMR source edits during any browser run can invalidate captured module URLs.
 
 ## Validation and profiling workflow
 
@@ -231,8 +264,8 @@ Use development containers through the root runner, and inspect `tmp/<service>_*
 ```sh
 ./run test Skadi
 ./run lint Skadi Fenrir
-./run task Fenrir run skadi-bootstrap-loading.spec.ts skadi-loading-background-gate.spec.ts skadi-character-performance.spec.ts --project=chromium --workers=1 --retries=0
-./run task Fenrir run skadi-assets.spec.ts skadi-zen.spec.ts skadi-cached-artwork.spec.ts skadi-artwork-preparation.spec.ts skadi-portrait-loading.spec.ts --project=chromium --workers=1 --retries=0
+./run task Fenrir run skadi-bootstrap-loading.spec.ts skadi-loading-background-gate.spec.ts skadi-character-performance.spec.ts --no-deps --workers=1 --retries=0
+./run task Fenrir run skadi-assets.spec.ts skadi-zen.spec.ts skadi-cached-artwork.spec.ts skadi-artwork-preparation.spec.ts skadi-portrait-loading.spec.ts --no-deps --workers=1 --retries=0
 bash Skadi/tests/pwa.sh
 ./run task Fenrir profile-skadi review-menu menu
 ./run task Fenrir profile-skadi review-opening initial-deal
@@ -252,8 +285,35 @@ Browser-test details learned during this work:
 - Do not edit app source while a suite runs: Vite HMR can reload the page or create duplicate
   optimized-module identities. Resolve the real EngineStore import from the served inspection
   module before navigation instead of guessing its optimized URL.
-- Run Playwright commands sequentially; they share/wipe `test-results`. Do not run CPU-heavy
-  unit/lint workloads alongside GPU/frame measurements. Keep workers at one for these cases.
+- Run separate Playwright commands sequentially; they share/wipe `test-results`.
+  The default Fenrir run schedules its DOM/API allowlist with four workers,
+  then runs all other specs in the one-worker `chromium-isolated` phase. New
+  specs start isolated. Do not run CPU-heavy unit/lint workloads alongside
+  GPU/frame measurements. Focused runs need `--no-deps`; otherwise Playwright
+  includes the entire isolated teardown phase even with file or grep filters.
+- The 29 December local comparison passed nine menu/label cases in 16.2 seconds
+  with one worker and 11.1 seconds with four. A 17-case tile/particle batch passed
+  completely with one worker in 2.2 minutes. Four workers took 1.7 minutes but
+  two snow checks timed out with execution-context destruction during cleanup;
+  individual rendering cases were three to four times slower. Do not treat that
+  failed run as a speedup or raise rendering timeouts to accommodate contention.
+- CI run 52621976481 on 29 December also failed during concurrent menu startup:
+  multiple five-second preview-readiness checks timed out and artwork/interaction
+  cases exceeded their budgets before the isolated phase began. The earlier
+  nine-case warm-menu result did not generalize to CI. Keep all Skadi canvas
+  menus and mixed-service canvas journeys isolated; the four-worker phase is
+  limited to DOM/API tests and socket decoding without rendering.
+- Install `page.clock` before navigation. Rust/Wasm receives JavaScript
+  `performance.now()` and `Date.now()` values, so browser fake time controls its
+  animation and deadline clocks without a separate Wasm clock API. For deadline
+  endpoints, `Fenrir/tests/utils/skadi-clock.ts` fast-forwards and renders one
+  real frame rather than replaying thousands of frames. Keep `runFor` for
+  intermediate animation and particle-physics evolution, real time for frame
+  performance, and server-side fake clocks for service-owned deadlines.
+- Bound functional animation settling by the virtual time advanced, while keeping
+  the outer test timeout. A real-time polling limit around mocked frames can fail
+  on a slower software GPU even when the animation meets its virtual deadline.
+  Preserve every frame when checking flight textures or trajectories.
 - Pause the fake clock only after startup/decode is ready, using a comfortably future deadline
   (for example one second). Image decoding may need frames. Restart the loader after pausing
   for deterministic gate boundaries. Trigger product actions through actual pointer input.

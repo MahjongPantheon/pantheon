@@ -132,6 +132,47 @@ const matchingEffects = (page: Page, clip: Pick<AudioEvent, 'duration' | 'rms'>)
     clip
   );
 
+for (const enabled of [true, false]) {
+  test(`own decision ticks in its final five seconds including reserve with Effects ${enabled ? 'on' : 'off'}`, async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await probeAudio(page);
+    await page.addInitScript(
+      (effectsEnabled) =>
+        localStorage.setItem(
+          'skadi.audio',
+          JSON.stringify({ music: false, effects: effectsEnabled, voices: false })
+        ),
+      enabled
+    );
+    await page.clock.install();
+    await page.goto(new URL('/__scene-tests__?audio', process.env.SKADI_URL).href);
+    await expect.poll(() => page.evaluate(() => !!window.__skadiSceneTest)).toBe(true);
+    await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+    const click = await decodedClip(page, 'click.mp3');
+    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    const count = async () => (await matchingEffects(page, click)).length;
+    const before = await count();
+    await page.evaluate(() =>
+      window.__skadiSceneTest.previewTiming('decision', { reserveMs: 2000 })
+    );
+    await page.clock.runFor(100);
+    expect((await page.evaluate(() => window.__skadiSceneTest.gameStatus())).timer).toBe('2+5');
+    await page.clock.fastForward(1000);
+    expect(await count()).toBe(before);
+    for (let second = 0; second < 5; second++) {
+      await page.clock.fastForward(1000);
+      expect(await count()).toBe(before + (enabled ? second + 1 : 0));
+      await page.clock.runFor(32);
+      expect(await count()).toBe(before + (enabled ? second + 1 : 0));
+    }
+    await page.clock.fastForward(1000);
+    expect(await count()).toBe(before + (enabled ? 5 : 0));
+    await page.clock.resume();
+  });
+}
+
 async function decodedClip(page: Page, file: string, directory = 'audio') {
   return page.evaluate(
     async ({ asset, folder }) => {
@@ -268,65 +309,143 @@ test('tile selection plays the prepared clip once per highlight and stays silent
   await expect.poll(async () => (await matchingEffects(page, clip)).length).toBe(muted + 1);
 });
 
-test('SKADI-068: first Riichi switches music after the voice, later declarations preserve it and a new round restores game music', async ({
-  page,
-}) => {
-  test.setTimeout(90_000);
-  await probeAudio(page);
-  await page.setViewportSize({ width: 1100, height: 800 });
-  await page.goto(new URL('/__scene-tests__?audio', process.env.SKADI_URL).href);
-  await expect.poll(() => page.evaluate(() => !!window.__skadiSceneTest)).toBe(true);
-  await page.evaluate(() => window.__skadiSceneTest.whenIdle());
-  const riichi = await decodedClip(page, 'riichi.mp3');
-  const game = await decodedClip(page, 'game.mp3');
-  const voice = await decodedClip(page, 'female5/riichi.mp3', 'characters');
-  await expect.poll(() => music(page)).toEqual([expect.objectContaining(game)]);
-  await page.evaluate(() => window.__skadiSceneTest.declareRiichi(0));
-  await expect.poll(() => music(page)).toEqual([expect.objectContaining(riichi)]);
-  await page.evaluate(() => window.__skadiSceneTest.whenIdle());
-  const declaration = (await matchingEffects(page, voice))[0];
-  const track = (await music(page))[0];
-  expect(declaration.endedAt).toBeDefined();
-  expect(Math.abs(track.at - declaration.endedAt!)).toBeLessThan(100);
-  expect(track.initialGain).toBeCloseTo(0.32, 4);
-  const previous = await page.evaluate(() => window.__audioEvents.find((event) => event.loop)!);
-  expect(previous.stopDelay).toBeCloseTo(0.5, 2);
-  const loops = await page.evaluate(
-    () => window.__audioEvents.filter((event) => event.loop).length
-  );
-  await page.evaluate(() => window.__skadiSceneTest.declareRiichi(1));
-  await page.evaluate(() => window.__skadiSceneTest.whenIdle());
-  expect(await music(page)).toEqual([track]);
-  expect(await page.evaluate(() => window.__audioEvents.filter((event) => event.loop).length)).toBe(
-    loops
-  );
-  await page.evaluate(() => window.__skadiSceneTest.declareWin('ron', 1));
-  await expect.poll(() => music(page)).toEqual([]);
-  await page.evaluate(() => window.__skadiSceneTest.previewRoundResult('ron', false, true));
-  await page.evaluate(() => window.__skadiSceneTest.whenIdle());
-  await page.evaluate(() => window.__skadiSceneTest.advanceRoundMetadata());
-  await page.evaluate(() => window.__skadiSceneTest.load('round-reset'));
-  await expect.poll(() => music(page)).toEqual([expect.objectContaining(game)]);
-  await page.evaluate(() => window.__skadiSceneTest.declareRiichi(0));
-  await expect.poll(() => music(page)).toEqual([expect.objectContaining(riichi)]);
-  const next = (await music(page))[0];
-  expect(next.at).toBeGreaterThan(track.at);
-  expect(next.initialGain).toBeCloseTo(0.32, 4);
-  await page.evaluate(() => window.__skadiSceneTest.whenIdle());
-  await page.evaluate(() => window.__skadiSceneTest.previewRoundResult('draw', false, true));
-  await expect
-    .poll(async () =>
-      (await page.evaluate(() => window.__skadiSceneTest.inspect())).tiles.some(
-        (tile) => tile.visible && tile.zone === 'reveal'
+for (const zen of [false, true]) {
+  test(`SKADI-068: first Riichi switches music after the voice, later declarations preserve it and a new round restores game music${zen ? ' in Zen' : ''}`, async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    await probeAudio(page);
+    if (zen) await page.addInitScript(() => localStorage.setItem('skadi.zenMode', 'true'));
+    await page.setViewportSize({ width: 1100, height: 800 });
+    await page.goto(new URL('/__scene-tests__?audio', process.env.SKADI_URL).href);
+    await expect.poll(() => page.evaluate(() => !!window.__skadiSceneTest)).toBe(true);
+    await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+    const riichi = await decodedClip(page, 'riichi.mp3');
+    const game = await decodedClip(page, 'game.mp3');
+    const voice = await decodedClip(page, `${zen ? 'male1' : 'female5'}/riichi.mp3`, 'characters');
+    await expect.poll(() => music(page)).toEqual([expect.objectContaining(game)]);
+    await page.evaluate(() => window.__skadiSceneTest.declareRiichi(0));
+    await expect.poll(() => music(page)).toEqual([expect.objectContaining(riichi)]);
+    await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+    const declaration = (await matchingEffects(page, voice))[0];
+    const track = (await music(page))[0];
+    expect(declaration.endedAt).toBeDefined();
+    expect(Math.abs(track.at - declaration.endedAt!)).toBeLessThan(100);
+    expect(track.initialGain).toBeCloseTo(0.32, 4);
+    const previous = await page.evaluate(() => window.__audioEvents.find((event) => event.loop)!);
+    expect(previous.stopDelay).toBeCloseTo(0.5, 2);
+    const loops = await page.evaluate(
+      () => window.__audioEvents.filter((event) => event.loop).length
+    );
+    await page.evaluate(() => window.__skadiSceneTest.declareRiichi(1));
+    await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+    expect(await music(page)).toEqual([track]);
+    expect(
+      await page.evaluate(() => window.__audioEvents.filter((event) => event.loop).length)
+    ).toBe(loops);
+    await page.evaluate(() => window.__skadiSceneTest.declareWin('ron', 1));
+    await expect.poll(() => music(page)).toEqual([]);
+    await page.evaluate(() => window.__skadiSceneTest.previewRoundResult('ron', false, true));
+    await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+    await page.evaluate(() => window.__skadiSceneTest.advanceRoundMetadata());
+    await page.evaluate(() => window.__skadiSceneTest.load('round-reset'));
+    await expect.poll(() => music(page)).toEqual([expect.objectContaining(game)]);
+    await page.evaluate(() => window.__skadiSceneTest.declareRiichi(0));
+    await expect.poll(() => music(page)).toEqual([expect.objectContaining(riichi)]);
+    const next = (await music(page))[0];
+    expect(next.at).toBeGreaterThan(track.at);
+    expect(next.initialGain).toBeCloseTo(0.32, 4);
+    await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+    await page.evaluate(() => window.__skadiSceneTest.previewRoundResult('draw', false, true));
+    await expect
+      .poll(async () =>
+        (await page.evaluate(() => window.__skadiSceneTest.inspect())).tiles.some(
+          (tile) => tile.visible && tile.zone === 'reveal'
+        )
       )
-    )
-    .toBe(true);
-  expect(await music(page)).toEqual([expect.objectContaining(riichi)]);
-  await page.evaluate(() => window.__skadiSceneTest.whenIdle());
-  await expect.poll(() => music(page)).toEqual([]);
-  await page.evaluate(() => window.__skadiSceneTest.load('initial-deal'));
-  await expect.poll(() => music(page)).toEqual([expect.objectContaining(game)]);
-});
+      .toBe(true);
+    expect(await music(page)).toEqual([expect.objectContaining(riichi)]);
+    await page.evaluate(() => window.__skadiSceneTest.whenIdle());
+    await expect.poll(() => music(page)).toEqual([]);
+    await page.evaluate(() => window.__skadiSceneTest.load('initial-deal'));
+    await expect.poll(() => music(page)).toEqual([expect.objectContaining(game)]);
+  });
+}
+
+for (const initial of [
+  { music: true, volume: 0.6 },
+  { music: false, volume: 0.6 },
+  { music: true, volume: 0 },
+]) {
+  test(`Zen respects saved music ${initial.music ? 'on' : 'off'} at volume ${initial.volume} and prepares enabled music in place`, async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await probeAudio(page);
+    await page.addInitScript((settings) => {
+      localStorage.setItem('skadi.zenMode', 'true');
+      if (!localStorage.getItem('skadi.audio'))
+        localStorage.setItem(
+          'skadi.audio',
+          JSON.stringify({
+            music: settings.music,
+            musicVolume: settings.volume,
+            effects: true,
+            voices: true,
+          })
+        );
+    }, initial);
+    const downloads: string[] = [];
+    page.on('request', (request) => {
+      if (
+        request.resourceType() === 'fetch' &&
+        /^\/assets\/(?:audio\/)?(?:lobby|game|riichi)(?:-[^/]+)?\.mp3$/.test(
+          new URL(request.url()).pathname
+        )
+      )
+        downloads.push(request.url());
+    });
+    await page.goto(new URL('/screen-preview?embedded=1&screen=home', process.env.SKADI_URL).href);
+    await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true', {
+      timeout: 30_000,
+    });
+    const ui = canvasUi(page);
+    await ui.getByRole('button', { name: 'Settings', exact: true }).click();
+    const slider = ui.getByRole('slider', { name: 'Music volume', exact: true });
+    const audible = initial.music && initial.volume > 0;
+    if (audible) await expect.poll(async () => (await music(page)).length).toBe(1);
+    else {
+      expect(await music(page)).toEqual([]);
+      expect(downloads).toEqual([]);
+    }
+    if (!initial.music) {
+      await expect(slider).toBeDisabled();
+      await ui.getByRole('button', { name: 'Music: off', exact: true }).click();
+    }
+    await expect(slider).toBeEnabled();
+    const bounds = await slider.boundingBox();
+    await page.mouse.click(bounds.x + bounds.width * 0.25, bounds.y + bounds.height / 2);
+    await expect.poll(async () => (await music(page)).length).toBe(1);
+    expect((await music(page))[0].state).toBe('running');
+    await ui.getByRole('button', { name: 'Music: on', exact: true }).click();
+    await expect.poll(() => music(page)).toEqual([]);
+    const count = downloads.length;
+    await page.reload();
+    await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true', {
+      timeout: 30_000,
+    });
+    await ui.getByRole('button', { name: 'Settings', exact: true }).click();
+    await expect(ui.getByRole('button', { name: 'Music: off', exact: true })).toBeEnabled();
+    await expect(slider).toBeDisabled();
+    expect(await music(page)).toEqual([]);
+    expect(downloads).toHaveLength(count);
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('skadi.audio')!));
+    expect(saved.music).toBe(false);
+    expect(saved.musicVolume).toBeCloseTo(0.25, 1);
+    await ui.getByRole('button', { name: 'Music: off', exact: true }).click();
+    await expect.poll(async () => (await music(page)).length).toBe(1);
+  });
+}
 
 test.describe('Permitted music autoplay', () => {
   test('SKADI-068: saved-login main screen starts lobby music after reload without new input', async ({
@@ -372,6 +491,7 @@ test('SKADI-068: lobby and practice music fade between screens and saved canvas 
   await page.goto(process.env.SKADI_URL!);
   const lobbyDuration = Math.round((await decodedClip(page, 'lobby.mp3')).duration);
   const gameDuration = Math.round((await decodedClip(page, 'game.mp3')).duration);
+  const riichiDuration = Math.round((await decodedClip(page, 'riichi.mp3')).duration);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await expect
     .poll(async () => (await music(page)).map((event) => Math.round(event.duration)))
@@ -419,11 +539,15 @@ test('SKADI-068: lobby and practice music fade between screens and saved canvas 
     canvasUi(page).getByRole('slider', { name: 'Character voices volume', exact: true })
   ).toBeEnabled();
   await canvasUi(page).getByRole('button', { name: 'Music: off', exact: true }).click();
-  await expect
-    .poll(async () => (await music(page)).map((event) => Math.round(event.duration)), {
-      timeout: 20_000,
-    })
-    .toEqual([gameDuration]);
+  await expect(async () => {
+    // A bot can declare Riichi while the saved mute preference is being checked.
+    const hasRiichi = await page
+      .locator('.applicationCanvas')
+      .evaluate((canvas: any) => canvas.skadiState().currentRound.riichi.some(Boolean));
+    expect((await music(page)).map((event) => Math.round(event.duration))).toEqual([
+      hasRiichi ? riichiDuration : gameDuration,
+    ]);
+  }).toPass({ timeout: 20_000 });
   await page.screenshot({ path: 'test-results/skadi-audio-controls.png' });
 });
 

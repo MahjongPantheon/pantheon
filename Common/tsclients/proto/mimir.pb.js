@@ -109,6 +109,14 @@ export async function RecordFriendlySession(recordOnlineSessionPayload, config) 
   );
   return protoFrey.RecordOnlineSessionResponse.decode(response);
 }
+export async function RecordPracticeSession(recordOnlineSessionPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/RecordPracticeSession",
+    protoFrey.RecordOnlineSessionPayload.encode(recordOnlineSessionPayload),
+    config
+  );
+  return protoFrey.RecordOnlineSessionResponse.decode(response);
+}
 export async function GetPantheonEventConfig(pantheonEventConfigPayload, config) {
   const response = await PBrequest(
     "/common.Mimir/GetPantheonEventConfig",
@@ -834,6 +842,14 @@ export async function RecordGamingSessionJSON(recordOnlineSessionPayload, config
 export async function RecordFriendlySessionJSON(recordOnlineSessionPayload, config) {
   const response = await JSONrequest(
     "/common.Mimir/RecordFriendlySession",
+    protoFrey.RecordOnlineSessionPayloadJSON.encode(recordOnlineSessionPayload),
+    config
+  );
+  return protoFrey.RecordOnlineSessionResponseJSON.decode(response);
+}
+export async function RecordPracticeSessionJSON(recordOnlineSessionPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/RecordPracticeSession",
     protoFrey.RecordOnlineSessionPayloadJSON.encode(recordOnlineSessionPayload),
     config
   );
@@ -1621,6 +1637,18 @@ export function createMimir(service) {
       RecordFriendlySession: {
         name: "RecordFriendlySession",
         handler: service.RecordFriendlySession,
+        input: {
+          protobuf: protoFrey.RecordOnlineSessionPayload,
+          json: protoFrey.RecordOnlineSessionPayloadJSON
+        },
+        output: {
+          protobuf: protoFrey.RecordOnlineSessionResponse,
+          json: protoFrey.RecordOnlineSessionResponseJSON
+        }
+      },
+      RecordPracticeSession: {
+        name: "RecordPracticeSession",
+        handler: service.RecordPracticeSession,
         input: {
           protobuf: protoFrey.RecordOnlineSessionPayload,
           json: protoFrey.RecordOnlineSessionPayloadJSON
@@ -2560,6 +2588,7 @@ export const GamingPlacement = {
       score: 0,
       finishedAt: "",
       friendly: void 0,
+      practice: void 0,
       ...msg
     };
   },
@@ -2584,6 +2613,9 @@ export const GamingPlacement = {
     }
     if (msg.friendly != void 0) {
       writer.writeBool(6, msg.friendly);
+    }
+    if (msg.practice != void 0) {
+      writer.writeBool(7, msg.practice);
     }
     return writer;
   },
@@ -2616,6 +2648,10 @@ export const GamingPlacement = {
         }
         case 6: {
           msg.friendly = reader.readBool();
+          break;
+        }
+        case 7: {
+          msg.practice = reader.readBool();
           break;
         }
         default: {
@@ -2658,6 +2694,7 @@ export const GamingAchievement = {
       target: 0,
       unlockedAt: void 0,
       claimedAt: void 0,
+      family: void 0,
       ...msg
     };
   },
@@ -2685,6 +2722,9 @@ export const GamingAchievement = {
     }
     if (msg.claimedAt != void 0) {
       writer.writeString(7, msg.claimedAt);
+    }
+    if (msg.family != void 0) {
+      writer.writeString(8, msg.family);
     }
     return writer;
   },
@@ -2721,6 +2761,10 @@ export const GamingAchievement = {
         }
         case 7: {
           msg.claimedAt = reader.readString();
+          break;
+        }
+        case 8: {
+          msg.family = reader.readString();
           break;
         }
         default: {
@@ -10239,6 +10283,7 @@ export const GamingPlacementJSON = {
       score: 0,
       finishedAt: "",
       friendly: void 0,
+      practice: void 0,
       ...msg
     };
   },
@@ -10264,6 +10309,9 @@ export const GamingPlacementJSON = {
     }
     if (msg.friendly != void 0) {
       json["friendly"] = msg.friendly;
+    }
+    if (msg.practice != void 0) {
+      json["practice"] = msg.practice;
     }
     return json;
   },
@@ -10294,6 +10342,10 @@ export const GamingPlacementJSON = {
     const _friendly_ = json["friendly"];
     if (_friendly_) {
       msg.friendly = _friendly_;
+    }
+    const _practice_ = json["practice"];
+    if (_practice_) {
+      msg.practice = _practice_;
     }
     return msg;
   }
@@ -10326,6 +10378,7 @@ export const GamingAchievementJSON = {
       target: 0,
       unlockedAt: void 0,
       claimedAt: void 0,
+      family: void 0,
       ...msg
     };
   },
@@ -10354,6 +10407,9 @@ export const GamingAchievementJSON = {
     }
     if (msg.claimedAt != void 0) {
       json["claimedAt"] = msg.claimedAt;
+    }
+    if (msg.family != void 0) {
+      json["family"] = msg.family;
     }
     return json;
   },
@@ -10388,6 +10444,10 @@ export const GamingAchievementJSON = {
     const _claimedAt_ = json["claimedAt"] ?? json["claimed_at"];
     if (_claimedAt_) {
       msg.claimedAt = _claimedAt_;
+    }
+    const _family_ = json["family"];
+    if (_family_) {
+      msg.family = _family_;
     }
     return msg;
   }

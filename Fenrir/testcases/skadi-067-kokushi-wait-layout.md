@@ -7,5 +7,5 @@ their yakuman labels and copy counts; draw panels show only tile faces. All four
 draw panels fit inside the canvas without overlapping each other or covering
 the top and bottom revealed hands.
 
-Run `./run task Fenrir run skadi-scene.spec.ts --grep SKADI-067 --project=chromium --workers=1 --retries=0`.
+Run `./run task Fenrir run skadi-scene.spec.ts --grep SKADI-067 --no-deps --workers=1 --retries=0`.
 The test saves `kokushi-hover-waits.png` and `kokushi-draw-waits.png`.

@@ -21,7 +21,7 @@ and discards appears below it. The fixture exposes one 2 sou and a 5 sou Pon who
 claimed tile is also in a river: the 9 sou discard shows counts 3, 1 and 4 for
 2/5/8 sou. Count the claimed physical tile once and combine red and ordinary fives.
 
-Run `./run task Fenrir run skadi-scene.spec.ts --grep SKADI-046 --project=chromium --workers=1 --retries=0`.
+Run `./run task Fenrir run skadi-scene.spec.ts --grep SKADI-046 --no-deps --workers=1 --retries=0`.
 The test hovers all fourteen physical tiles and attaches a rendered popup image.
 
 Run `./Skadi/tests/multiplayer.sh --grep SKADI-046` for the same hand through the

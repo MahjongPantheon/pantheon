@@ -21,6 +21,7 @@ import { test } from './utils/addon-test';
 import { randomUUID } from 'node:crypto';
 import { withScreenshotsOnTestFail } from './utils/screenshots';
 import { clickInterface, interfaceControls, interfaceScreen } from './utils/skadi-interface';
+import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
 import {
   OnlineAccount,
   OnlineCharacterCollection,
@@ -435,6 +436,7 @@ test('SKADI-059: ticket success, failure and a lost response recover without a s
       body: Buffer.from(OnlineTicketResult.encode(result)),
     });
   });
+  await page.clock.install();
   await page.goto(process.env.SKADI_URL!);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
@@ -444,8 +446,20 @@ test('SKADI-059: ticket success, failure and a lost response recover without a s
     name: 'Silver lucky ticket',
     exact: true,
   });
+  await pauseSkadiTime(page);
   await dialog.getByRole('button', { name: 'Fold ticket', exact: true }).click();
-  await expect(dialog.getByRole('alert')).toContainText('Retry to recover', { timeout: 20_000 });
+  await expect
+    .poll(
+      async () => {
+        // Exercise all eight backoff deadlines without spending 12.75 real seconds.
+        await advanceSkadiTime(page, 6400);
+        return dialog.getByRole('alert').textContent();
+      },
+      { timeout: 20_000 }
+    )
+    .toContain('Retry to recover');
+  expect(requests).toBe(9);
+  await page.clock.resume();
   await page.reload();
   await canvasUi(page).getByRole('button', { name: 'Recover ticket result', exact: true }).click();
   const reward = canvasUi(page).getByRole('dialog', {

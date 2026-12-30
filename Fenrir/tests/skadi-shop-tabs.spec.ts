@@ -32,7 +32,9 @@ for (const width of [1280, 640]) {
     page,
     context,
   }, info) => {
-    await context.addCookies([{ name: 'lng', value: 'en', domain: '.pantheon.local', path: '/' }]);
+    await context.addCookies([
+      { name: 'lng', value: 'en', domain: process.env.COOKIE_DOMAIN!, path: '/' },
+    ]);
     await page.setViewportSize({ width, height: width === 1280 ? 800 : 420 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(

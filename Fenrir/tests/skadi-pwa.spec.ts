@@ -333,7 +333,7 @@ test('PWA-003: Zen installation and offline reload fetch no loading backgrounds 
 });
 
 for (const style of ['original', 'aligned']) {
-  test(`PWA-005: a first direct game load retains ${style} artwork and its prepared models, sound and tile layout offline`, async ({
+  test(`PWA-005: a first direct game load retains ${style}${style === 'original' ? ' annotated' : ''} artwork and its prepared models, sound and tile layout offline`, async ({
     page,
     context,
   }) => {
@@ -343,7 +343,10 @@ for (const style of ['original', 'aligned']) {
       'Run with Skadi/tests/pwa.sh against a production preview'
     );
     const proxy = await pwaProxy();
-    await page.addInitScript((value) => localStorage.setItem('skadi.tileArtwork', value), style);
+    await page.addInitScript((value) => {
+      localStorage.setItem('skadi.tileArtwork', value);
+      localStorage.setItem('skadi.tileLabels', String(value === 'original'));
+    }, style);
     await page.setViewportSize({ width: 960, height: 576 });
     const board = () =>
       page.locator('canvas.applicationCanvas').evaluate((canvas) => {

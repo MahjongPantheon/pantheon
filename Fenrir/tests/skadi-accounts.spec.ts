@@ -21,12 +21,13 @@ import {
   createReturningSkadiAccounts as createTestAccounts,
 } from './utils/skadi-auth';
 import { test, addonContext } from './utils/addon-test';
-import { type Page } from '@playwright/test';
+import { type Dialog, type Page } from '@playwright/test';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { interfaceScreen } from './utils/skadi-interface';
 import { skadiStoreModule } from './utils/skadi-hud';
 import { withScreenshotsOnTestFail } from './utils/screenshots';
+import { getLastMail } from './utils/mail';
 
 withScreenshotsOnTestFail();
 test.use({ addonEnabled: false, viewport: { width: 1280, height: 768 }, actionTimeout: 15_000 });
@@ -250,15 +251,24 @@ test('code accounts register once, log in on another device and upgrade in place
     await expect(
       upgrade.getByText('This email is already registered. Use another email.', { exact: true })
     ).toBeVisible();
-    const newEmail = randomUUID() + '@test.com';
+    const newEmail = randomUUID() + '@test.invalid';
     await email.fill(newEmail);
-    const link = upgrade.waitForEvent('dialog').then(async (dialog) => {
-      const url = dialog.message().replace('Confirmation link: ', '');
+    let confirmationPath: string | undefined;
+    const captureConfirmation = async (dialog: Dialog) => {
+      confirmationPath = dialog
+        .message()
+        .match(/\/profile\/complete\/confirm\/[a-f0-9]{64}\b/)?.[0];
       await dialog.accept();
-      return url;
-    });
+    };
+    upgrade.on('dialog', captureConfirmation);
     await upgrade.getByTestId('forseti-signup-submit').click();
-    const confirmation = await link;
+    await expect(upgrade.getByTestId('forseti-signup-success')).toBeVisible();
+    upgrade.off('dialog', captureConfirmation);
+    confirmationPath ??= (await getLastMail()).match(
+      /\/profile\/complete\/confirm\/[a-f0-9]{64}\b/
+    )?.[0];
+    expect(confirmationPath).toBeTruthy();
+    const confirmation = new URL(confirmationPath!, process.env.FORSETI_URL).href;
     expect(new URL(confirmation).pathname).toMatch(/^\/profile\/complete\/confirm\//);
     expect(
       (

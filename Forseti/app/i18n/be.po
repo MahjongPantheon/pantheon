@@ -3347,3 +3347,15 @@ msgid ""
 "Prizes are sent when the tournament is finished. They can be claimed once "
 "and disappear seven days after claiming."
 msgstr "Прызы адпраўляюцца пасля завяршэння турніру. Іх можна атрымаць толькі адзін раз. Паведамленні з прызамі выдаляюцца праз сем дзён пасля атрымання прызоў."
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "Delayed kan-dora reveal"
+msgstr "Адкладзенае адкрыццё кандоры"
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the discard or before the next replacement draw. Closed kans reveal immediately."
+msgstr "Пры адкрытым і дададзеным кане кандора адкрываецца пры скідзе або перад наступным даборам з мёртвай сцяны. Пры закрытым кане — адразу."
+
+#: app/pages/OwnedEventsEdit/PantheonSettings.tsx
+msgid "For open and added kans, reveal kan-dora on the next discard or kan declaration. Closed kans reveal immediately."
+msgstr "Пры адкрытым і дададзеным кане кандора адкрываецца адначасова з наступным скідам або абвяшчэннем кана. Пры закрытым кане — адразу."

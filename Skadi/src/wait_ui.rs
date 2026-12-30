@@ -120,21 +120,14 @@ impl Ui {
       );
       self.groups.push(group);
       if !faces_only {
-        let value = if wait["yakuman"].n() > 1 {
-          self.format("%1× Yakuman", &[&wait["yakuman"].to_string()])
-        } else if wait["yakuman"].n() == 1 {
-          self.tr("Yakuman")
-        } else if wait["han"].n() > 0 {
-          self.format("%1 han", &[&wait["han"].to_string()])
-        } else if name == "hud-wait-preview" && r["riichiDeclaration"].yes() {
-          // The selected declaration supplies a yaku once its discard commits.
-          // Do not guess its full hand value from a damaten no-yaku result.
-          self.tr("Riichi")
-        } else {
-          self.tr("No yaku")
-        };
-        self.text(&value, [cx, cy, cell, 14.], 14., "#fff");
-        self.tag(&format!("{name}-value-{index}"));
+        // A selected riichi supplies its own yaku once the discard commits.
+        if wait["han"].n() == 0
+          && wait["yakuman"].n() == 0
+          && !(name == "hud-wait-preview" && r["riichiDeclaration"].yes())
+        {
+          self.label("No yaku", [cx, cy, cell, 14.], 14., "#fff");
+          self.tag(&format!("{name}-value-{index}"));
+        }
         let remaining = 4
           - visible
             .iter()

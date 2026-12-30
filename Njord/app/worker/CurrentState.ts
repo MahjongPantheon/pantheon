@@ -37,6 +37,8 @@ export type CurrentState = {
     melds: Record<number, Meld[]>;
     hands: Record<number, number[]>;
     kanCount: number;
+    pendingKanDora?: number;
+    pendingKanDraw?: 'immediate' | 'delayed';
     tileToRob?: number;
     rinshan?: boolean;
     currentMoveIdx: number;

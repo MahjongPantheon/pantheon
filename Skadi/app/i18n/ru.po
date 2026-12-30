@@ -459,7 +459,10 @@ msgstr "Свернуть управление просмотром"
 
 #: app/i18n/achievements.ts:14:25
 msgid "Collect %1 dora"
-msgstr "Собрать %1 дора"
+msgid_plural "Collect %1 dora"
+msgstr[0] "Собрать %1 дору"
+msgstr[1] "Собрать %1 доры"
+msgstr[2] "Собрать %1 дор"
 
 #: src/menu.rs
 msgid "Common lobby"
@@ -526,7 +529,7 @@ msgstr "Скопировать ссылку на просмотр"
 #: app/gui/application/GamingProfileView.ts:355:41
 #: app/i18n/achievements.ts:17:48
 msgid "Counted yakuman"
-msgstr "Кадзоэ якуман"
+msgstr "Казое якуман"
 
 #: app/gui/overlay/components/roundYaku.ts:31:12
 msgid "Daisangen"
@@ -2498,7 +2501,10 @@ msgstr[2] "Выиграть %1 раздач на месте %2"
 
 #: app/i18n/achievements.ts:16:57
 msgid "Win with %1 dora"
-msgstr "Выиграть с %1 дора"
+msgid_plural "Win with %1 dora"
+msgstr[0] "Выиграть с %1 дорой"
+msgstr[1] "Выиграть с %1 дорами"
+msgstr[2] "Выиграть с %1 дорами"
 
 #: app/gui/settings/backgroundCatalog.ts:127:14
 msgid "Wind on the orchard bank"
@@ -3805,3 +3811,114 @@ msgstr "Выкл."
 #: app/i18n.ts:142
 msgid "Tile preview"
 msgstr "Предпросмотр тайла"
+
+#: app/i18n.ts
+msgid "Start match"
+msgstr "Начать игру"
+
+#: app/i18n.ts
+msgid "When everyone is ready, the room owner can start the match."
+msgstr "Когда все будут готовы, создатель комнаты сможет начать игру."
+
+#: app/i18n.ts
+msgid "Waiting for players… (%1/%2 ready)"
+msgstr "Ожидание игроков… (готовы %1/%2)"
+
+#: app/i18n.ts
+msgid "Waiting for next round…"
+msgstr "Ожидание следующей раздачи…"
+
+#: app/i18n/lobbyRules.ts
+msgid "Delayed kan-dora reveal"
+msgstr "Отложенное открытие кандоры"
+
+#: app/i18n.ts
+msgid "Keep automatic winning between rounds"
+msgstr "Сохранять автовыигрыш между раздачами"
+
+#: app/i18n.ts
+msgid "Previous action by viewed player"
+msgstr "Предыдущее действие выбранного игрока"
+
+#: app/i18n.ts
+msgid "Next action by viewed player"
+msgstr "Следующее действие выбранного игрока"
+
+#: app/i18n.ts
+msgid "Point change: %1"
+msgstr "Изменение очков: %1"
+
+#: app/i18n.ts
+msgid "Loser: %1"
+msgstr "Проигравший: %1"
+
+#: app/i18n.ts
+msgid "Tenpai: %1"
+msgstr "Темпай: %1"
+
+#: app/i18n.ts
+msgid "No tenpai players"
+msgstr "Никто не в темпае"
+
+#: app/i18n.ts
+msgid "Highlight waits"
+msgstr "Подсвечивать ожидания"
+
+#: app/i18n.ts
+msgid "Highlight tsumogiri"
+msgstr "Подсвечивать цумогири"
+
+#: app/i18n.ts
+msgid "Mail"
+msgstr "Почта"
+
+#: app/i18n.ts
+msgid "Server announcements, maintenance notices and rewards."
+msgstr "Объявления сервера, уведомления о технических работах и награды."
+
+#: app/i18n.ts
+msgid "Log out"
+msgstr "Выйти из аккаунта"
+
+#: app/i18n.ts
+msgid "Numbers and letters"
+msgstr "Цифры и буквы"
+
+#: app/i18n.ts
+msgid "Full dora highlight"
+msgstr "Подсвечивать дору целиком"
+
+#: app/i18n.ts
+msgid "AI practice"
+msgstr "Игра с ИИ"
+
+#: app/i18n.ts
+msgid "Hanchan (East–South)"
+msgstr "Ханчан (Восток–Юг)"
+
+#: app/i18n.ts
+msgid "Tonpuusen (East only)"
+msgstr "Тонпусен (только Восток)"
+
+#: app/i18n.ts
+msgid "If nobody has %1 points when the scheduled winds end, play continues for at most one extra wind (%2). In that wind, reaching the target ends the game after the hand. Dealer repeats can extend the final round."
+msgstr "Если к концу запланированных кругов никто не набрал %1 очков, игра продолжается ещё не более одного круга (%2). В нём достижение цели завершает игру после раздачи. Повторы дилера могут продлить последний раунд."
+
+#: app/i18n.ts
+msgid "No extra wind is played. Dealer repeats can extend the final round."
+msgstr "Дополнительного круга нет. Повторы дилера могут продлить последний раунд."
+
+#: app/i18n.ts
+msgid "Help popups"
+msgstr "Подсказки"
+
+#: app/i18n.ts
+msgid "Server notifications and messages"
+msgstr "Уведомления и сообщения сервера"
+
+#: app/i18n/achievements.ts:31
+msgid "Win %1 game at %2 seat"
+msgid_plural "Win %1 games at %2 seat"
+msgstr[0] "Выиграть %1 игру на месте «%2»"
+msgstr[1] "Выиграть %1 игры на месте «%2»"
+msgstr[2] "Выиграть %1 игр на месте «%2»"

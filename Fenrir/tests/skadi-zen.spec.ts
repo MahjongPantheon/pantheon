@@ -29,14 +29,7 @@ const preferences = {
   tileBack: 'ember',
   riichiStick: 'wand',
 };
-const economyControls = [
-  'shop-open',
-  'ticket-SILVER',
-  'ticket-GOLD',
-  'coin-count',
-  'coin-count-plus',
-  'gem-count',
-];
+const economyControls = ['ticket-SILVER', 'ticket-GOLD', 'coin-count', 'gem-count'];
 
 async function seed(page: Page, zenEnabled: boolean) {
   await page.addInitScript(
@@ -161,8 +154,11 @@ test('ZEN-001: settings preserve saved artwork, cosmetics and audio while zen hi
   const ui = canvasUi(page);
   await expect(ui.getByRole('button', { name: 'My team', exact: true })).toBeVisible();
   expect(
-    (await ui.all()).filter((control) => economyControls.includes(control.name) && control.visible)
-  ).toHaveLength(4);
+    (await ui.all())
+      .filter((control) => economyControls.includes(control.name) && control.visible)
+      .map((control) => control.name)
+      .sort()
+  ).toEqual([...economyControls].sort());
   await ui.getByRole('button', { name: 'Settings', exact: true }).click();
   await ui.getByRole('button', { name: 'Zen mode', exact: true }).click();
   await expect(
@@ -180,8 +176,8 @@ test('ZEN-001: settings preserve saved artwork, cosmetics and audio while zen hi
   ]);
   await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
   await ui.getByRole('button', { name: 'Settings', exact: true }).click();
-  await expect(ui.getByRole('button', { name: 'Music: off', exact: true })).toBeDisabled();
-  await expect(ui.getByRole('slider', { name: 'Music volume', exact: true })).toBeDisabled();
+  await expect(ui.getByRole('button', { name: 'Music: on', exact: true })).toBeEnabled();
+  await expect(ui.getByRole('slider', { name: 'Music volume', exact: true })).toBeEnabled();
   const voices = ui.getByRole('button', { name: 'Character voices: on', exact: true });
   const volume = ui.getByRole('slider', { name: 'Character voices volume', exact: true });
   await expect(voices).toBeEnabled();
@@ -217,8 +213,11 @@ test('ZEN-001: settings preserve saved artwork, cosmetics and audio while zen hi
   await ui.getByRole('button', { name: 'Close settings', exact: true }).click();
   await expect(ui.getByRole('button', { name: 'My team', exact: true })).toBeVisible();
   expect(
-    (await ui.all()).filter((control) => economyControls.includes(control.name) && control.visible)
-  ).toHaveLength(4);
+    (await ui.all())
+      .filter((control) => economyControls.includes(control.name) && control.visible)
+      .map((control) => control.name)
+      .sort()
+  ).toEqual([...economyControls].sort());
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('skadi.cosmetics')!))).toEqual(
     preferences
   );

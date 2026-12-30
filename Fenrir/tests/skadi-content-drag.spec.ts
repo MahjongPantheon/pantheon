@@ -17,6 +17,7 @@
 
 import { test } from './utils/addon-test';
 import { canvasUi, expect } from './utils/skadi-canvas';
+import { stickerOverflow } from './utils/skadi-sticker-overflow';
 
 test.use({ viewport: { width: 1280, height: 800 }, hasTouch: true });
 for (const screen of ['characters', 'game-stickers']) {
@@ -26,6 +27,7 @@ for (const screen of ['characters', 'game-stickers']) {
       context,
     }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
+      if (screen === 'game-stickers') await stickerOverflow(page);
       await page.goto(
         new URL(`/screen-preview?embedded=1&screen=${screen}`, process.env.SKADI_URL).href
       );
@@ -45,8 +47,11 @@ for (const screen of ['characters', 'game-stickers']) {
       )!;
       const state = () =>
         page.evaluate(async () => {
-          const path = '/app/testing/sceneInspection.ts';
-          const current = (await import(path)).currentScene().state();
+          const current = (
+            document.querySelector('.applicationCanvas') as HTMLCanvasElement & {
+              skadiState(): any;
+            }
+          ).skadiState();
           return JSON.stringify({
             viewed: current.viewed,
             selected: current.collection?.selectedCharacterId,

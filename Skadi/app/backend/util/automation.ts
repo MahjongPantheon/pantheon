@@ -30,7 +30,10 @@ export const defaultAutomation: AutomationOptions = {
 const storageKey = 'skadi.automaticDrawDiscard';
 export function initialAutomation(): AutomationOptions {
   try {
-    return { ...defaultAutomation, drawDiscard: localStorage.getItem(storageKey) === 'true' };
+    return {
+      ...defaultAutomation,
+      drawDiscard: localStorage.getItem(storageKey) === 'true',
+    };
   } catch {
     return { ...defaultAutomation };
   }
@@ -42,6 +45,13 @@ export function saveDrawDiscard(enabled: boolean) {
     /* Storage may be disabled. */
   }
 }
-export function nextRoundAutomation(options = defaultAutomation): AutomationOptions {
-  return { ...defaultAutomation, drawDiscard: options.drawDiscard };
+export function nextRoundAutomation(
+  options = defaultAutomation,
+  newMatch = false
+): AutomationOptions {
+  return {
+    ...defaultAutomation,
+    drawDiscard: options.drawDiscard,
+    win: !newMatch && options.win,
+  };
 }

@@ -20,6 +20,7 @@ import { authUi, createReturningSkadiAccounts as createTestAccounts } from './ut
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { interfaceScreen } from './utils/skadi-interface';
 import { skadiStoreModule } from './utils/skadi-hud';
+import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
 
 test.use({ reducedMotion: 'reduce', viewport: { width: 1280, height: 800 } });
 
@@ -27,6 +28,7 @@ test('all lobby error popups expire after five seconds and identical failures re
   page,
   request,
 }) => {
+  await page.clock.install();
   const [person] = await createTestAccounts(request, 1);
   await page.goto(process.env.SKADI_URL!);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
@@ -44,8 +46,7 @@ test('all lobby error popups expire after five seconds and identical failures re
     );
     await page.evaluate(() => window.__skadiUi.frame());
   };
-  await page.clock.install();
-  await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 1000));
+  await pauseSkadiTime(page);
   for (const [type, message] of [
     ['INGRESS_MATCHMAKING_FAILED', 'Failed to request matchmaking'],
     ['INGRESS_CHAT_LOBBY_FAILED', 'Failed to send chat message to lobby'],
@@ -55,10 +56,9 @@ test('all lobby error popups expire after five seconds and identical failures re
     const notice = canvasUi(page).getByRole('alert', { name: message, exact: true });
     await fail(type);
     await expect(notice).toBeVisible();
-    await page.clock.runFor(4999);
+    await advanceSkadiTime(page, 4999);
     await expect(notice).toBeVisible();
-    await page.clock.runFor(1);
-    await page.evaluate(() => window.__skadiUi.frame());
+    await advanceSkadiTime(page, 1);
     await expect(notice).toBeHidden();
   }
   const notice = canvasUi(page).getByRole('alert', {
@@ -66,14 +66,13 @@ test('all lobby error popups expire after five seconds and identical failures re
     exact: true,
   });
   await fail('INGRESS_MATCHMAKING_FAILED');
-  await page.clock.runFor(3000);
+  await advanceSkadiTime(page, 3000);
   await fail('INGRESS_MATCHMAKING_FAILED');
-  await page.clock.runFor(2000);
+  await advanceSkadiTime(page, 2000);
   await expect(notice).toBeVisible();
-  await page.clock.runFor(2999);
+  await advanceSkadiTime(page, 2999);
   await expect(notice).toBeVisible();
-  await page.clock.runFor(1);
-  await page.evaluate(() => window.__skadiUi.frame());
+  await advanceSkadiTime(page, 1);
   await expect(notice).toBeHidden();
   expect(
     await page.evaluate(async (path) => {
@@ -84,6 +83,7 @@ test('all lobby error popups expire after five seconds and identical failures re
 });
 
 test('profile request errors share the popup timeout', async ({ page, request }) => {
+  await page.clock.install();
   const [person] = await createTestAccounts(request, 1);
   await page.route('**/common.Mimir/GetGamingProfile', (route) =>
     route.fulfill({
@@ -97,8 +97,7 @@ test('profile request errors share the popup timeout', async ({ page, request })
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
   await interfaceScreen(page, 'home');
-  await page.clock.install();
-  await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 1000));
+  await pauseSkadiTime(page);
   await canvasUi(page).getByRole('button', { name: 'NoName', exact: true }).click();
   const notice = canvasUi(page).getByRole('alert', {
     name: 'Unable to load gaming profile. Please try again.',
@@ -117,10 +116,9 @@ test('profile request errors share the popup timeout', async ({ page, request })
   const retry = canvasUi(page).getByRole('button', { name: 'Retry', exact: true });
   await expect(retry).toBeVisible();
   await expect(canvasUi(page).getByText('Loading gaming profile…', { exact: true })).toBeHidden();
-  await page.clock.runFor(4900);
+  await advanceSkadiTime(page, 4900);
   await expect(notice).toBeVisible();
-  await page.clock.runFor(200);
-  await page.evaluate(() => window.__skadiUi.frame());
+  await advanceSkadiTime(page, 200);
   await expect(notice).toBeHidden();
   await expect(retry).toBeVisible();
   await page.clock.resume();
