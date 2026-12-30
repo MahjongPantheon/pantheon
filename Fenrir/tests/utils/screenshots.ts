@@ -26,6 +26,36 @@ export const withScreenshotsOnTestFail = () => {
         path: screenshotPath,
         contentType: 'image/png',
       });
+      try {
+        const canvas = page.locator('.applicationCanvas').first();
+        if (await canvas.count()) {
+          const native = await canvas.evaluate((element) => {
+            const inspect = (
+              element as HTMLCanvasElement & {
+                skadiControls?: () => Array<Record<string, unknown>>;
+              }
+            ).skadiControls;
+            if (!inspect) return undefined;
+            return {
+              state: window.__skadiUi?.state(),
+              controls: inspect().map(({ name, role, visible, enabled, bounds }) => ({
+                name,
+                role,
+                visible,
+                enabled,
+                bounds,
+              })),
+            };
+          });
+          if (native)
+            await testInfo.attach('Native interface state', {
+              body: JSON.stringify(native),
+              contentType: 'application/json',
+            });
+        }
+      } catch {
+        // A failed navigation may have removed the development canvas.
+      }
     }
   });
 };
