@@ -22,6 +22,7 @@ import { type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { skadiStoreModule } from './utils/skadi-hud';
+import { interfaceScreen } from './utils/skadi-interface';
 import { withScreenshotsOnTestFail } from './utils/screenshots';
 
 withScreenshotsOnTestFail();
@@ -288,7 +289,9 @@ test('a completed win shows the new teammate’s speech and unlocks selection', 
     .toBe(account.characterId);
   expect(await page.evaluate(() => window.__skadiUi.state().viewed)).toBe(account.characterId);
   await ui.getByRole('button', { name: 'Back', exact: true }).click();
+  await interfaceScreen(page, 'home');
   await ui.getByRole('button', { name: /^Wishing crystals:/ }).click();
+  await interfaceScreen(page, 'shop');
   await ui.getByRole('tab', { name: 'Backgrounds', exact: true }).click();
   await expect(
     ui.getByRole('button', { name: 'View Before the lilies close', exact: true })
