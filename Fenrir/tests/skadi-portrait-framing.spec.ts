@@ -22,6 +22,7 @@ import { OnlineCharacterCollection } from '../../Common/tsclients/proto/frey.pb'
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { clickInterface, interfaceControls, interfaceScreen } from './utils/skadi-interface';
 import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
+import { finishWinnerAnimations } from './utils/skadi-results';
 
 type Bounds = { x: number; y: number; width: number; height: number };
 
@@ -159,7 +160,7 @@ for (const character of ['female1', 'female2_bond', 'male2']) {
     await page.evaluate((id) => window.__skadiSceneTest.previewCharacter(id), character);
     await pauseSkadiTime(page);
     await page.evaluate(() => window.__skadiSceneTest.previewRoundResult('ron', false, true));
-    await advanceSkadiTime(page, 5000);
+    await finishWinnerAnimations(page);
     await expect
       .poll(
         async () => {
