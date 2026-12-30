@@ -16,6 +16,7 @@
  */
 
 import { getOnlineShop, buyOnlineShopItem, selectOnlineShopItems } from './models/onlineShop';
+import { getAccountStatistics } from './models/accountStatistics';
 import {
   getOnlineMessages,
   deliverTournamentPrize,
@@ -140,6 +141,7 @@ import {
 } from './models/onlineChallenges';
 
 export const freyClient: Frey<Context> = {
+  GetAccountStatistics: (_payload, context) => wrapError(getAccountStatistics(context)),
   UpdateOnlineNickname: (payload, context) =>
     wrapError(updateOnlineNickname(context.db, context.redisClient, payload, context)),
   CreditGamingAchievement: (payload, context) =>

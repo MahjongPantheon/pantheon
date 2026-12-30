@@ -48,6 +48,16 @@ or runtime reflection tooling. Deploy `server.js`, `cron.js`, `worker.js` and `m
 the latter contains the ORM metadata generated from the source entities during the build.
 Register new entities in `src/orm.config.ts` so they are included in the bundle and its metadata.
 
+### Annual reports
+
+`GetAnnualGameReport` is restricted to authenticated superadmins. It aggregates
+one to ten UTC years in a single PostgreSQL snapshot, using completed event
+sessions for game and round totals. Events use their saved start or first started
+session, with a separate count of undated events. Common-lobby, friendly and
+practice session counts are separate because their complete round facts are not
+retained in these tables. Forseti's `/annual-report` page combines this response
+with Frey's current account statistics. No schema migration is required.
+
 ### Friendly match history
 
 Apply `Migration20261226000000` before enabling friendly matches. The internal

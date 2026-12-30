@@ -34,6 +34,7 @@ import { EventPrescript } from './pages/EventPrescript';
 import { ProfileImpersonate } from './pages/ProfileImpersonate';
 import { ProfileManageAdmin } from './pages/ProfileManageAdmin';
 import { SystemStats } from './pages/SystemStats';
+import { AnnualReport } from './pages/AnnualReport';
 import { Messages } from './pages/Messages';
 import './App.css';
 import { ProfileNotifications } from './pages/ProfileNotifications';
@@ -44,6 +45,7 @@ export const App = () => {
     <Switch>
       <Route path='/' component={OwnedEvents} />
       <Route path='/stats' component={SystemStats} />
+      <Route path='/annual-report' component={AnnualReport} />
       <Route path='/messages' component={Messages} />
       <Route path='/stats/:period' component={SystemStats} />
 

@@ -19,6 +19,8 @@ package common;
 import "proto/atoms.proto";
 
 service Frey {
+  // Authenticated superadmins only; current figures, not historical snapshots.
+  rpc GetAccountStatistics(AccountStatisticsPayload) returns (AccountStatisticsResponse);
   // Skadi system notifications. Every operation requires player credentials;
   // sending and sent history additionally require a superadmin.
   rpc GetOnlineMessages(OnlineMessagesPayload) returns (OnlineMessagesResponse);
@@ -105,6 +107,15 @@ service Frey {
       returns (GenericSuccessResponse);
   rpc E2eUnregisterPlayers(E2eEventPlayersPayload)
       returns (GenericSuccessResponse);
+}
+
+message AccountStatisticsPayload {}
+
+message AccountStatisticsResponse {
+  uint32 total_accounts = 1; // Excludes tournament bot identities.
+  uint32 active_accounts = 2; // Enabled accounts with a login in [active_since, generated_at).
+  string active_since = 3;
+  string generated_at = 4;
 }
 
 enum OnlineRank {

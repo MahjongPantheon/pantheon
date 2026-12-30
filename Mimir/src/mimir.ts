@@ -104,6 +104,7 @@ import { RulesetEntity } from './entities/Ruleset.entity.js';
 import { Context } from './context.js';
 import { EventModel } from './models/EventModel.js';
 import { Model } from './models/Model.js';
+import { AnnualReportModel } from './models/AnnualReportModel.js';
 import { GamingModel } from './models/GamingModel.js';
 import { IdempotencyModel } from './models/IdempotencyModel.js';
 import { SessionModel } from './models/SessionModel.js';
@@ -122,6 +123,8 @@ import { AchievementsModel } from './models/AchievementsModel.js';
 import { SeatingModel } from './models/SeatingModel.js';
 
 export const mimirServer: Mimir<Context> = {
+  GetAnnualGameReport: (data, context) =>
+    Model.getModel(context.repository, AnnualReportModel).report(data),
   RegisterPantheonLobbyPlayers: (data, context) =>
     Model.getModel(context.repository, PantheonTournamentModel).registerLobbyPlayers(data.eventId),
   AddPantheonTournamentBots: (data, context) =>

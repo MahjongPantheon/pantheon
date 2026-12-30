@@ -3478,3 +3478,139 @@ msgid ""
 "If checked, event administrators will be able to register new players after "
 "the first game has been added."
 msgstr "Если включено, администраторы события смогут регистрировать новых игроков после добавления первой игры."
+
+#: app/pages/AnnualReport.tsx:182:16
+msgid ""
+"Account figures are current, not historical year-end snapshots. Totals "
+"exclude tournament bots; activity counts enabled accounts that logged in "
+"within the last 30 days."
+msgstr "Данные об аккаунтах отражают текущее состояние, а не срез на конец выбранного года. Турнирные боты исключены; активными считаются незаблокированные аккаунты со входом за последние 30 дней."
+
+#: app/helpers/annualReport.ts:74:5 app/pages/AnnualReport.tsx:179:16
+msgid "Account figures as of %1 (UTC)"
+msgstr "Данные об аккаунтах на %1 (UTC)"
+
+#: app/helpers/annualReport.ts:72:8 app/pages/AnnualReport.tsx:175:16
+msgid "Accounts in system"
+msgstr "Аккаунтов в системе"
+
+#: app/helpers/annualReport.ts:73:8 app/pages/AnnualReport.tsx:176:16
+msgid "Active accounts (last 30 days)"
+msgstr "Активных аккаунтов за последние 30 дней"
+
+#: app/components/MainMenu.tsx:329:19 app/pages/AnnualReport.tsx:56:16
+#: app/pages/AnnualReport.tsx:94:27
+msgid "Annual report"
+msgstr "Годовой отчёт"
+
+#: app/pages/AnnualReport.tsx:151:32
+msgid "Change"
+msgstr "Изменение"
+
+#: app/helpers/annualReport.ts:36:29
+msgid "Chombo"
+msgstr "Чомбо"
+
+#: app/pages/AnnualReport.tsx:194:29
+msgid "Copied"
+msgstr "Скопировано"
+
+#: app/pages/AnnualReport.tsx:194:49
+msgid "Copy report"
+msgstr "Скопировать отчёт"
+
+#: app/helpers/annualReport.ts:39:31
+msgid "Double/triple ron"
+msgstr "Дабл/триплроны"
+
+#: app/helpers/annualReport.ts:37:28
+msgid "Draws"
+msgstr "Ничьих"
+
+#: app/helpers/annualReport.ts:33:28
+msgid "Event games played"
+msgstr "Сыграно игр в событиях"
+
+#: app/helpers/annualReport.ts:30:29
+msgid "Events started"
+msgstr "Начато событий"
+
+#: app/helpers/annualReport.ts:77:5
+msgid ""
+"Events use their saved start date or their first started game. Undated "
+"events are excluded."
+msgstr "События учитываются по сохранённой дате начала или первой начатой игре. События без даты не учитываются."
+
+#: app/pages/AnnualReport.tsx:97:20
+msgid "First year"
+msgstr "Первый год"
+
+#: app/helpers/annualReport.ts:76:5
+msgid ""
+"Games and their rounds are counted by the year the event game finished, in "
+"UTC."
+msgstr "Игры событий и их раздачи учитываются по году завершения игры в UTC."
+
+#: app/pages/AnnualReport.tsx:120:14
+msgid "Generate report"
+msgstr "Сформировать отчёт"
+
+#: app/pages/AnnualReport.tsx:106:20
+msgid "Last year"
+msgstr "Последний год"
+
+#: app/helpers/annualReport.ts:34:38
+msgid "Little Sparrow games outside events"
+msgstr "Игры в «Воробушке» вне событий"
+
+#: app/helpers/annualReport.ts:80:5
+msgid ""
+"Little Sparrow games outside events are counted separately; their round "
+"outcomes are unavailable here."
+msgstr "Игры в «Воробушке» вне событий считаются отдельно; результаты их раздач здесь недоступны."
+
+#: app/pages/AnnualReport.tsx:81:53 app/pages/AnnualReport.tsx:128:41
+msgid "Loading..."
+msgstr "Загрузка..."
+
+#: app/pages/AnnualReport.tsx:147:32
+msgid "Metric"
+msgstr "Показатель"
+
+#: app/helpers/annualReport.ts:32:35
+msgid "Of which online events"
+msgstr "Из них онлайн"
+
+#: app/helpers/annualReport.ts:31:34
+msgid "Of which tournaments"
+msgstr "Из них турниров"
+
+#: app/pages/AnnualReport.tsx:199:22
+msgid "Report text"
+msgstr "Текст отчёта"
+
+#: app/helpers/annualReport.ts:41:26
+msgid "Ron"
+msgstr "Ронов"
+
+#: app/helpers/annualReport.ts:35:29
+msgid "Rounds in event games"
+msgstr "Раздач в играх событий"
+
+#: app/pages/AnnualReport.tsx:124:12
+msgid ""
+"Select up to 10 calendar years. Changes compare the last two selected years; "
+"a dash means there is no nonzero baseline."
+msgstr "Выберите до 10 календарных лет. Изменения сравнивают два последних выбранных года; прочерк означает отсутствие ненулевой базы для сравнения."
+
+#: app/helpers/annualReport.ts:88:7 app/pages/AnnualReport.tsx:138:18
+msgid "The current year is incomplete. Figures generated at %1 (UTC)."
+msgstr "Текущий год ещё не завершён. Данные сформированы на %1 (UTC)."
+
+#: app/helpers/annualReport.ts:42:28
+msgid "Tsumo"
+msgstr "Цумо"
+
+#: app/helpers/annualReport.ts:85:16 app/pages/AnnualReport.tsx:188:18
+msgid "Undated events excluded: %1"
+msgstr "Исключено событий без даты: %1"

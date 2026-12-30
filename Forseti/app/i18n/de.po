@@ -3433,3 +3433,139 @@ msgid ""
 "If checked, event administrators will be able to register new players after "
 "the first game has been added."
 msgstr "Wenn aktiviert, können Event-Administratoren auch nach dem Hinzufügen des ersten Spiels noch neue Spieler anmelden."
+
+#: app/pages/AnnualReport.tsx:182:16
+msgid ""
+"Account figures are current, not historical year-end snapshots. Totals "
+"exclude tournament bots; activity counts enabled accounts that logged in "
+"within the last 30 days."
+msgstr ""
+
+#: app/helpers/annualReport.ts:74:5 app/pages/AnnualReport.tsx:179:16
+msgid "Account figures as of %1 (UTC)"
+msgstr ""
+
+#: app/helpers/annualReport.ts:72:8 app/pages/AnnualReport.tsx:175:16
+msgid "Accounts in system"
+msgstr ""
+
+#: app/helpers/annualReport.ts:73:8 app/pages/AnnualReport.tsx:176:16
+msgid "Active accounts (last 30 days)"
+msgstr ""
+
+#: app/components/MainMenu.tsx:329:19 app/pages/AnnualReport.tsx:56:16
+#: app/pages/AnnualReport.tsx:94:27
+msgid "Annual report"
+msgstr ""
+
+#: app/pages/AnnualReport.tsx:151:32
+msgid "Change"
+msgstr ""
+
+#: app/helpers/annualReport.ts:36:29
+msgid "Chombo"
+msgstr ""
+
+#: app/pages/AnnualReport.tsx:194:29
+msgid "Copied"
+msgstr ""
+
+#: app/pages/AnnualReport.tsx:194:49
+msgid "Copy report"
+msgstr ""
+
+#: app/helpers/annualReport.ts:39:31
+msgid "Double/triple ron"
+msgstr ""
+
+#: app/helpers/annualReport.ts:37:28
+msgid "Draws"
+msgstr ""
+
+#: app/helpers/annualReport.ts:33:28
+msgid "Event games played"
+msgstr ""
+
+#: app/helpers/annualReport.ts:30:29
+msgid "Events started"
+msgstr ""
+
+#: app/helpers/annualReport.ts:77:5
+msgid ""
+"Events use their saved start date or their first started game. Undated "
+"events are excluded."
+msgstr ""
+
+#: app/pages/AnnualReport.tsx:97:20
+msgid "First year"
+msgstr ""
+
+#: app/helpers/annualReport.ts:76:5
+msgid ""
+"Games and their rounds are counted by the year the event game finished, in "
+"UTC."
+msgstr ""
+
+#: app/pages/AnnualReport.tsx:120:14
+msgid "Generate report"
+msgstr ""
+
+#: app/pages/AnnualReport.tsx:106:20
+msgid "Last year"
+msgstr ""
+
+#: app/helpers/annualReport.ts:34:38
+msgid "Little Sparrow games outside events"
+msgstr ""
+
+#: app/helpers/annualReport.ts:80:5
+msgid ""
+"Little Sparrow games outside events are counted separately; their round "
+"outcomes are unavailable here."
+msgstr ""
+
+#: app/pages/AnnualReport.tsx:81:53 app/pages/AnnualReport.tsx:128:41
+msgid "Loading..."
+msgstr ""
+
+#: app/pages/AnnualReport.tsx:147:32
+msgid "Metric"
+msgstr ""
+
+#: app/helpers/annualReport.ts:32:35
+msgid "Of which online events"
+msgstr ""
+
+#: app/helpers/annualReport.ts:31:34
+msgid "Of which tournaments"
+msgstr ""
+
+#: app/pages/AnnualReport.tsx:199:22
+msgid "Report text"
+msgstr ""
+
+#: app/helpers/annualReport.ts:41:26
+msgid "Ron"
+msgstr ""
+
+#: app/helpers/annualReport.ts:35:29
+msgid "Rounds in event games"
+msgstr ""
+
+#: app/pages/AnnualReport.tsx:124:12
+msgid ""
+"Select up to 10 calendar years. Changes compare the last two selected years; "
+"a dash means there is no nonzero baseline."
+msgstr ""
+
+#: app/helpers/annualReport.ts:88:7 app/pages/AnnualReport.tsx:138:18
+msgid "The current year is incomplete. Figures generated at %1 (UTC)."
+msgstr ""
+
+#: app/helpers/annualReport.ts:42:28
+msgid "Tsumo"
+msgstr ""
+
+#: app/helpers/annualReport.ts:85:16 app/pages/AnnualReport.tsx:188:18
+msgid "Undated events excluded: %1"
+msgstr ""

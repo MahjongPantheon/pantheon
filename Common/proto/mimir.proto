@@ -20,6 +20,8 @@ import "proto/atoms.proto";
 import "proto/frey.proto";
 
 service Mimir {
+  // Authenticated superadmins only. Calendar-year event statistics, in UTC.
+  rpc GetAnnualGameReport(AnnualGameReportPayload) returns (AnnualGameReportResponse);
   rpc RegisterPantheonLobbyPlayers(GenericEventPayload) returns (GenericSuccessResponse);
   rpc AddPantheonTournamentBots(GenericEventPayload)
       returns (GenericSuccessResponse);
@@ -127,6 +129,36 @@ service Mimir {
   rpc ListRefereeNotes(GenericEventPayload) returns (RefereeNotesResponse);
   rpc AddRefereeNote(AddRefereeNotePayload) returns (GenericSuccessResponse);
   rpc GetCurrentStateForPlayer(GetCurrentStatePayload) returns (GetCurrentStateResponse);
+}
+
+message AnnualGameReportPayload {
+  uint32 start_year = 1;
+  uint32 end_year = 2;
+}
+
+message AnnualGameStatistics {
+  uint32 year = 1;
+  uint32 events = 2;
+  uint32 tournaments = 3;
+  uint32 online_events = 4;
+  uint32 games = 5;
+  uint32 rounds = 6;
+  uint32 chombo = 7;
+  uint32 draws = 8;
+  uint32 abortive = 9;
+  uint32 multiron = 10;
+  uint32 nagashi = 11;
+  uint32 ron = 12;
+  uint32 tsumo = 13;
+  // Common-lobby, friendly and recorded practice games, outside event records.
+  uint32 standalone_games = 14;
+}
+
+message AnnualGameReportResponse {
+  repeated AnnualGameStatistics years = 1;
+  // System-wide events with neither a saved start nor a started game.
+  uint32 undated_events = 2;
+  string generated_at = 3;
 }
 
 // Common-lobby snapshots, independent of event sessions and event achievements.

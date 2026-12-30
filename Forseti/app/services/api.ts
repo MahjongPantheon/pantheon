@@ -18,6 +18,7 @@
 import { pendingRpc } from '../../../Common/pendingRpc';
 import { v4 } from 'uuid';
 import {
+  GetAnnualGameReport,
   AddExtraTime,
   AddPantheonTournamentBots,
   RegisterPantheonLobbyPlayers,
@@ -69,6 +70,7 @@ import {
   UpdatePrescriptedEventConfig,
 } from 'tsclients/proto/mimir.pb';
 import {
+  GetAccountStatistics,
   GetSentOnlineMessages,
   SendOnlineMessage,
   type SendOnlineMessagePayload,
@@ -113,6 +115,14 @@ import { GetLastDay, GetLastMonth, GetLastYear } from 'tsclients/proto/hugin.pb'
 import { env } from '../env';
 
 export class ApiService {
+  getAnnualGameReport(startYear: number, endYear: number) {
+    return GetAnnualGameReport({ startYear, endYear }, this._clientConfMimir);
+  }
+
+  getAccountStatistics() {
+    return GetAccountStatistics({}, this._clientConfFrey);
+  }
+
   getLoginIdentity() {
     return Me({}, this._clientConfFrey);
   }

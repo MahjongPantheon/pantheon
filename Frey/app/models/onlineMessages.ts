@@ -27,7 +27,7 @@ import type {
 import { messageExpirationDays, messagePreview } from '../../../Common/messageContent';
 import type { Context } from '../context';
 import type { Database } from '../database/schema';
-import { verifyHash } from '../helpers/auth';
+import { requireSuperadmin } from '../helpers/superadmin';
 import { ActionNotAllowedError, DataMalformedError, NotFoundError } from '../helpers/errors';
 import { me } from './auth';
 
@@ -55,20 +55,6 @@ function message(
   };
 }
 
-async function superadmin(context: Context) {
-  if (!context.personId || !context.authToken)
-    throw new ActionNotAllowedError('Superadmin credentials required');
-  const person = await context.db
-    .selectFrom('person')
-    .select(['auth_hash', 'is_superadmin', 'disabled'])
-    .where('id', '=', context.personId)
-    .executeTakeFirst();
-  if (!person || person.is_superadmin !== 1 || person.disabled)
-    throw new ActionNotAllowedError('Superadmin credentials required');
-  await verifyHash(context.authToken, person.auth_hash);
-  return context.personId;
-}
-
 function cursor(payload: OnlineMessagesPayload) {
   if (!Number.isInteger(payload.beforeId) || payload.beforeId < 0)
     throw new DataMalformedError('Invalid message cursor');
@@ -84,7 +70,7 @@ export async function sendOnlineMessage(
   context: Context,
   payload: SendOnlineMessagePayload
 ): Promise<OnlineMessage> {
-  const senderId = await superadmin(context);
+  const senderId = await requireSuperadmin(context);
   const subject = payload.subject.trim();
   const body = payload.body.trim();
   const resources = payload.resources;
@@ -175,7 +161,7 @@ export async function getSentOnlineMessages(
   context: Context,
   payload: OnlineMessagesPayload
 ): Promise<OnlineMessagesResponse> {
-  await superadmin(context);
+  await requireSuperadmin(context);
   const rows = await context.db
     .selectFrom('online_message')
     .selectAll()

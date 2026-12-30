@@ -321,6 +321,15 @@ export const MainMenu = ({
             onClick={closeMenu}
           />
         )}
+        {privilegesLevel === PrivilegesLevel.SUPERADMIN && (
+          <MainMenuLink
+            testId={`forseti-menu-${testIdScope}-annual-report`}
+            href='/annual-report'
+            icon={<IconChartArea size={18} />}
+            text={i18n._t('Annual report')}
+            onClick={closeMenu}
+          />
+        )}
         {addonEnabled && privilegesLevel === PrivilegesLevel.SUPERADMIN && (
           <MainMenuLink
             testId={`forseti-menu-${testIdScope}-messages`}

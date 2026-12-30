@@ -3,6 +3,14 @@ import { JSONrequest, PBrequest } from "twirpscript";
 export { MIN_SUPPORTED_VERSION_0_0_56 } from "twirpscript";
 import * as protoFrey from "./frey.pb";
 import * as protoAtoms from "./atoms.pb";
+export async function GetAnnualGameReport(annualGameReportPayload, config) {
+  const response = await PBrequest(
+    "/common.Mimir/GetAnnualGameReport",
+    AnnualGameReportPayload.encode(annualGameReportPayload),
+    config
+  );
+  return AnnualGameReportResponse.decode(response);
+}
 export async function RegisterPantheonLobbyPlayers(genericEventPayload, config) {
   const response = await PBrequest(
     "/common.Mimir/RegisterPantheonLobbyPlayers",
@@ -738,6 +746,14 @@ export async function GetCurrentStateForPlayer(getCurrentStatePayload, config) {
     config
   );
   return GetCurrentStateResponse.decode(response);
+}
+export async function GetAnnualGameReportJSON(annualGameReportPayload, config) {
+  const response = await JSONrequest(
+    "/common.Mimir/GetAnnualGameReport",
+    AnnualGameReportPayloadJSON.encode(annualGameReportPayload),
+    config
+  );
+  return AnnualGameReportResponseJSON.decode(response);
 }
 export async function RegisterPantheonLobbyPlayersJSON(genericEventPayload, config) {
   const response = await JSONrequest(
@@ -1493,6 +1509,18 @@ export function createMimir(service) {
   return {
     name: "common.Mimir",
     methods: {
+      GetAnnualGameReport: {
+        name: "GetAnnualGameReport",
+        handler: service.GetAnnualGameReport,
+        input: {
+          protobuf: AnnualGameReportPayload,
+          json: AnnualGameReportPayloadJSON
+        },
+        output: {
+          protobuf: AnnualGameReportResponse,
+          json: AnnualGameReportResponseJSON
+        }
+      },
       RegisterPantheonLobbyPlayers: {
         name: "RegisterPantheonLobbyPlayers",
         handler: service.RegisterPantheonLobbyPlayers,
@@ -2558,6 +2586,311 @@ export function createMimir(service) {
     }
   };
 }
+export const AnnualGameReportPayload = {
+  /**
+   * Serializes AnnualGameReportPayload to protobuf.
+   */
+  encode: function(msg) {
+    return AnnualGameReportPayload._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes AnnualGameReportPayload from protobuf.
+   */
+  decode: function(bytes) {
+    return AnnualGameReportPayload._readMessage(
+      AnnualGameReportPayload.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes AnnualGameReportPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      startYear: 0,
+      endYear: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.startYear) {
+      writer.writeUint32(1, msg.startYear);
+    }
+    if (msg.endYear) {
+      writer.writeUint32(2, msg.endYear);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.startYear = reader.readUint32();
+          break;
+        }
+        case 2: {
+          msg.endYear = reader.readUint32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const AnnualGameStatistics = {
+  /**
+   * Serializes AnnualGameStatistics to protobuf.
+   */
+  encode: function(msg) {
+    return AnnualGameStatistics._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes AnnualGameStatistics from protobuf.
+   */
+  decode: function(bytes) {
+    return AnnualGameStatistics._readMessage(
+      AnnualGameStatistics.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes AnnualGameStatistics with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      year: 0,
+      events: 0,
+      tournaments: 0,
+      onlineEvents: 0,
+      games: 0,
+      rounds: 0,
+      chombo: 0,
+      draws: 0,
+      abortive: 0,
+      multiron: 0,
+      nagashi: 0,
+      ron: 0,
+      tsumo: 0,
+      standaloneGames: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.year) {
+      writer.writeUint32(1, msg.year);
+    }
+    if (msg.events) {
+      writer.writeUint32(2, msg.events);
+    }
+    if (msg.tournaments) {
+      writer.writeUint32(3, msg.tournaments);
+    }
+    if (msg.onlineEvents) {
+      writer.writeUint32(4, msg.onlineEvents);
+    }
+    if (msg.games) {
+      writer.writeUint32(5, msg.games);
+    }
+    if (msg.rounds) {
+      writer.writeUint32(6, msg.rounds);
+    }
+    if (msg.chombo) {
+      writer.writeUint32(7, msg.chombo);
+    }
+    if (msg.draws) {
+      writer.writeUint32(8, msg.draws);
+    }
+    if (msg.abortive) {
+      writer.writeUint32(9, msg.abortive);
+    }
+    if (msg.multiron) {
+      writer.writeUint32(10, msg.multiron);
+    }
+    if (msg.nagashi) {
+      writer.writeUint32(11, msg.nagashi);
+    }
+    if (msg.ron) {
+      writer.writeUint32(12, msg.ron);
+    }
+    if (msg.tsumo) {
+      writer.writeUint32(13, msg.tsumo);
+    }
+    if (msg.standaloneGames) {
+      writer.writeUint32(14, msg.standaloneGames);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.year = reader.readUint32();
+          break;
+        }
+        case 2: {
+          msg.events = reader.readUint32();
+          break;
+        }
+        case 3: {
+          msg.tournaments = reader.readUint32();
+          break;
+        }
+        case 4: {
+          msg.onlineEvents = reader.readUint32();
+          break;
+        }
+        case 5: {
+          msg.games = reader.readUint32();
+          break;
+        }
+        case 6: {
+          msg.rounds = reader.readUint32();
+          break;
+        }
+        case 7: {
+          msg.chombo = reader.readUint32();
+          break;
+        }
+        case 8: {
+          msg.draws = reader.readUint32();
+          break;
+        }
+        case 9: {
+          msg.abortive = reader.readUint32();
+          break;
+        }
+        case 10: {
+          msg.multiron = reader.readUint32();
+          break;
+        }
+        case 11: {
+          msg.nagashi = reader.readUint32();
+          break;
+        }
+        case 12: {
+          msg.ron = reader.readUint32();
+          break;
+        }
+        case 13: {
+          msg.tsumo = reader.readUint32();
+          break;
+        }
+        case 14: {
+          msg.standaloneGames = reader.readUint32();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
+export const AnnualGameReportResponse = {
+  /**
+   * Serializes AnnualGameReportResponse to protobuf.
+   */
+  encode: function(msg) {
+    return AnnualGameReportResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes AnnualGameReportResponse from protobuf.
+   */
+  decode: function(bytes) {
+    return AnnualGameReportResponse._readMessage(
+      AnnualGameReportResponse.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes AnnualGameReportResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      years: [],
+      undatedEvents: 0,
+      generatedAt: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.years?.length) {
+      writer.writeRepeatedMessage(
+        1,
+        msg.years,
+        AnnualGameStatistics._writeMessage
+      );
+    }
+    if (msg.undatedEvents) {
+      writer.writeUint32(2, msg.undatedEvents);
+    }
+    if (msg.generatedAt) {
+      writer.writeString(3, msg.generatedAt);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          const m = AnnualGameStatistics.initialize();
+          reader.readMessage(m, AnnualGameStatistics._readMessage);
+          msg.years.push(m);
+          break;
+        }
+        case 2: {
+          msg.undatedEvents = reader.readUint32();
+          break;
+        }
+        case 3: {
+          msg.generatedAt = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  }
+};
 export const GamingPlacement = {
   /**
    * Serializes GamingPlacement to protobuf.
@@ -10252,6 +10585,276 @@ export const PantheonTournamentDisconnectPayload = {
           break;
         }
       }
+    }
+    return msg;
+  }
+};
+export const AnnualGameReportPayloadJSON = {
+  /**
+   * Serializes AnnualGameReportPayload to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(AnnualGameReportPayloadJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes AnnualGameReportPayload from JSON.
+   */
+  decode: function(json) {
+    return AnnualGameReportPayloadJSON._readMessage(
+      AnnualGameReportPayloadJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes AnnualGameReportPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      startYear: 0,
+      endYear: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.startYear) {
+      json["startYear"] = msg.startYear;
+    }
+    if (msg.endYear) {
+      json["endYear"] = msg.endYear;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _startYear_ = json["startYear"] ?? json["start_year"];
+    if (_startYear_) {
+      msg.startYear = protoscript.parseNumber(_startYear_);
+    }
+    const _endYear_ = json["endYear"] ?? json["end_year"];
+    if (_endYear_) {
+      msg.endYear = protoscript.parseNumber(_endYear_);
+    }
+    return msg;
+  }
+};
+export const AnnualGameStatisticsJSON = {
+  /**
+   * Serializes AnnualGameStatistics to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(AnnualGameStatisticsJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes AnnualGameStatistics from JSON.
+   */
+  decode: function(json) {
+    return AnnualGameStatisticsJSON._readMessage(
+      AnnualGameStatisticsJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes AnnualGameStatistics with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      year: 0,
+      events: 0,
+      tournaments: 0,
+      onlineEvents: 0,
+      games: 0,
+      rounds: 0,
+      chombo: 0,
+      draws: 0,
+      abortive: 0,
+      multiron: 0,
+      nagashi: 0,
+      ron: 0,
+      tsumo: 0,
+      standaloneGames: 0,
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.year) {
+      json["year"] = msg.year;
+    }
+    if (msg.events) {
+      json["events"] = msg.events;
+    }
+    if (msg.tournaments) {
+      json["tournaments"] = msg.tournaments;
+    }
+    if (msg.onlineEvents) {
+      json["onlineEvents"] = msg.onlineEvents;
+    }
+    if (msg.games) {
+      json["games"] = msg.games;
+    }
+    if (msg.rounds) {
+      json["rounds"] = msg.rounds;
+    }
+    if (msg.chombo) {
+      json["chombo"] = msg.chombo;
+    }
+    if (msg.draws) {
+      json["draws"] = msg.draws;
+    }
+    if (msg.abortive) {
+      json["abortive"] = msg.abortive;
+    }
+    if (msg.multiron) {
+      json["multiron"] = msg.multiron;
+    }
+    if (msg.nagashi) {
+      json["nagashi"] = msg.nagashi;
+    }
+    if (msg.ron) {
+      json["ron"] = msg.ron;
+    }
+    if (msg.tsumo) {
+      json["tsumo"] = msg.tsumo;
+    }
+    if (msg.standaloneGames) {
+      json["standaloneGames"] = msg.standaloneGames;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _year_ = json["year"];
+    if (_year_) {
+      msg.year = protoscript.parseNumber(_year_);
+    }
+    const _events_ = json["events"];
+    if (_events_) {
+      msg.events = protoscript.parseNumber(_events_);
+    }
+    const _tournaments_ = json["tournaments"];
+    if (_tournaments_) {
+      msg.tournaments = protoscript.parseNumber(_tournaments_);
+    }
+    const _onlineEvents_ = json["onlineEvents"] ?? json["online_events"];
+    if (_onlineEvents_) {
+      msg.onlineEvents = protoscript.parseNumber(_onlineEvents_);
+    }
+    const _games_ = json["games"];
+    if (_games_) {
+      msg.games = protoscript.parseNumber(_games_);
+    }
+    const _rounds_ = json["rounds"];
+    if (_rounds_) {
+      msg.rounds = protoscript.parseNumber(_rounds_);
+    }
+    const _chombo_ = json["chombo"];
+    if (_chombo_) {
+      msg.chombo = protoscript.parseNumber(_chombo_);
+    }
+    const _draws_ = json["draws"];
+    if (_draws_) {
+      msg.draws = protoscript.parseNumber(_draws_);
+    }
+    const _abortive_ = json["abortive"];
+    if (_abortive_) {
+      msg.abortive = protoscript.parseNumber(_abortive_);
+    }
+    const _multiron_ = json["multiron"];
+    if (_multiron_) {
+      msg.multiron = protoscript.parseNumber(_multiron_);
+    }
+    const _nagashi_ = json["nagashi"];
+    if (_nagashi_) {
+      msg.nagashi = protoscript.parseNumber(_nagashi_);
+    }
+    const _ron_ = json["ron"];
+    if (_ron_) {
+      msg.ron = protoscript.parseNumber(_ron_);
+    }
+    const _tsumo_ = json["tsumo"];
+    if (_tsumo_) {
+      msg.tsumo = protoscript.parseNumber(_tsumo_);
+    }
+    const _standaloneGames_ = json["standaloneGames"] ?? json["standalone_games"];
+    if (_standaloneGames_) {
+      msg.standaloneGames = protoscript.parseNumber(_standaloneGames_);
+    }
+    return msg;
+  }
+};
+export const AnnualGameReportResponseJSON = {
+  /**
+   * Serializes AnnualGameReportResponse to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(AnnualGameReportResponseJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes AnnualGameReportResponse from JSON.
+   */
+  decode: function(json) {
+    return AnnualGameReportResponseJSON._readMessage(
+      AnnualGameReportResponseJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes AnnualGameReportResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      years: [],
+      undatedEvents: 0,
+      generatedAt: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.years?.length) {
+      json["years"] = msg.years.map(AnnualGameStatisticsJSON._writeMessage);
+    }
+    if (msg.undatedEvents) {
+      json["undatedEvents"] = msg.undatedEvents;
+    }
+    if (msg.generatedAt) {
+      json["generatedAt"] = msg.generatedAt;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _years_ = json["years"];
+    if (_years_) {
+      for (const item of _years_) {
+        const m = AnnualGameStatisticsJSON.initialize();
+        AnnualGameStatisticsJSON._readMessage(m, item);
+        msg.years.push(m);
+      }
+    }
+    const _undatedEvents_ = json["undatedEvents"] ?? json["undated_events"];
+    if (_undatedEvents_) {
+      msg.undatedEvents = protoscript.parseNumber(_undatedEvents_);
+    }
+    const _generatedAt_ = json["generatedAt"] ?? json["generated_at"];
+    if (_generatedAt_) {
+      msg.generatedAt = _generatedAt_;
     }
     return msg;
   }

@@ -25,6 +25,7 @@ import { EventData, WindShuffleMode } from 'tsclients/proto/atoms.pb';
 import type { ClientConfiguration } from 'twirpscript';
 
 vi.mock('tsclients/proto/mimir.pb', () => ({
+  GetAnnualGameReport: vi.fn(),
   AddExtraTime: vi.fn(),
   AddPenalty: vi.fn(),
   AddRefereeNote: vi.fn(),
@@ -74,6 +75,7 @@ vi.mock('tsclients/proto/mimir.pb', () => ({
   UpdatePrescriptedEventConfig: vi.fn(),
 }));
 vi.mock('tsclients/proto/frey.pb', () => ({
+  GetAccountStatistics: vi.fn(),
   AddRuleForPerson: vi.fn(),
   ApproveRegistration: vi.fn(),
   ApproveResetPassword: vi.fn(),
@@ -122,6 +124,22 @@ afterEach(() => {
 
 type Case = [keyof ApiService, unknown[], string, unknown, unknown, unknown];
 const cases: Case[] = [
+  [
+    'getAnnualGameReport',
+    [2023, 2025],
+    'GetAnnualGameReport',
+    { startYear: 2023, endYear: 2025 },
+    { years: [] },
+    { years: [] },
+  ],
+  [
+    'getAccountStatistics',
+    [],
+    'GetAccountStatistics',
+    {},
+    { totalAccounts: 2883 },
+    { totalAccounts: 2883 },
+  ],
   [
     'getSessionOverview',
     ['hash'],

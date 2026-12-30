@@ -113,6 +113,15 @@ replaced by newer requests. Email claims are checked again at confirmation and
 serialized with normal registration and administrative email changes. Existing
 emails are rejected; this flow never links or merges accounts.
 
+#### Account statistics
+
+`GetAccountStatistics` requires enabled, authenticated superadmin credentials.
+It returns current human account totals (including disabled accounts, excluding
+tournament bots) and enabled accounts whose latest login lies in the preceding
+30-day UTC window. The response includes both window timestamps. It exposes no
+per-person data and does not imply historical year-end snapshots. Forseti uses
+it on the annual-report page. No migration is required.
+
 #### Test coverage
 
 `./run test Frey` runs Vitest and the external test server with V8 coverage enabled.

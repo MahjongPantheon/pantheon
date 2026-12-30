@@ -41,6 +41,29 @@ access independently of the page and menu guards.
 - Settings tabs use `keepMountedMode="display-none"` so validation can find and focus invalid fields across tabs.
 - Theme preferences retain the shared `day`/`night` cookies and separate dimmed palette.
 
+### Annual reports
+
+Superadmins have an **Annual report** page at `/annual-report`, independent of
+the optional online add-on. Select one to ten calendar years to compare event,
+tournament, online-event, completed-game and round-outcome totals. The page shows
+the percentage change between the last two years and provides copyable text in
+the current interface language, including Russian.
+
+Years use UTC. Events use their saved start date, falling back to their first
+started game; undated events are counted separately and excluded. Finished event
+games and all their rounds belong to the game's completion year. Multiple ron
+counts as one round. Unfinished and cancelled games are excluded. Recorded Little
+Sparrow common-lobby, friendly and practice games appear in a separate line;
+their round outcomes are unavailable in this database. The current year stops at
+the report's generation time and is marked incomplete.
+
+Account totals and last-30-day activity come from Frey and show their current
+timestamp, independently of the selected years. Totals include disabled human
+accounts and exclude tournament bot identities. Activity includes only enabled
+accounts with a latest login in the displayed 30-day window. Historical account
+snapshots cannot be reconstructed from the latest-login field. Both APIs enforce
+authenticated superadmin access independently of the page and menu guards.
+
 ### Unit tests
 
 Unit test coverage (`./run test forseti` from the repository root) must reach

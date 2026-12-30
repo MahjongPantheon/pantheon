@@ -2,6 +2,14 @@ import * as protoscript from "protoscript";
 import { JSONrequest, PBrequest } from "twirpscript";
 export { MIN_SUPPORTED_VERSION_0_0_56 } from "twirpscript";
 import * as protoAtoms from "./atoms.pb";
+export async function GetAccountStatistics(accountStatisticsPayload, config) {
+  const response = await PBrequest(
+    "/common.Frey/GetAccountStatistics",
+    AccountStatisticsPayload.encode(accountStatisticsPayload),
+    config
+  );
+  return AccountStatisticsResponse.decode(response);
+}
 export async function GetOnlineMessages(onlineMessagesPayload, config) {
   const response = await PBrequest(
     "/common.Frey/GetOnlineMessages",
@@ -529,6 +537,14 @@ export async function E2eUnregisterPlayers(e2eEventPlayersPayload, config) {
     config
   );
   return protoAtoms.GenericSuccessResponse.decode(response);
+}
+export async function GetAccountStatisticsJSON(accountStatisticsPayload, config) {
+  const response = await JSONrequest(
+    "/common.Frey/GetAccountStatistics",
+    AccountStatisticsPayloadJSON.encode(accountStatisticsPayload),
+    config
+  );
+  return AccountStatisticsResponseJSON.decode(response);
 }
 export async function GetOnlineMessagesJSON(onlineMessagesPayload, config) {
   const response = await JSONrequest(
@@ -1068,6 +1084,18 @@ export function createFrey(service) {
   return {
     name: "common.Frey",
     methods: {
+      GetAccountStatistics: {
+        name: "GetAccountStatistics",
+        handler: service.GetAccountStatistics,
+        input: {
+          protobuf: AccountStatisticsPayload,
+          json: AccountStatisticsPayloadJSON
+        },
+        output: {
+          protobuf: AccountStatisticsResponse,
+          json: AccountStatisticsResponseJSON
+        }
+      },
       GetOnlineMessages: {
         name: "GetOnlineMessages",
         handler: service.GetOnlineMessages,
@@ -1976,6 +2004,121 @@ export const OnlineChallengeStatus = {
         return i;
       }
     }
+  }
+};
+export const AccountStatisticsPayload = {
+  /**
+   * Serializes AccountStatisticsPayload to protobuf.
+   */
+  encode: function(_msg) {
+    return new Uint8Array();
+  },
+  /**
+   * Deserializes AccountStatisticsPayload from protobuf.
+   */
+  decode: function(_bytes) {
+    return {};
+  },
+  /**
+   * Initializes AccountStatisticsPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(_msg, writer) {
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(_msg, _reader) {
+    return _msg;
+  }
+};
+export const AccountStatisticsResponse = {
+  /**
+   * Serializes AccountStatisticsResponse to protobuf.
+   */
+  encode: function(msg) {
+    return AccountStatisticsResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter()
+    ).getResultBuffer();
+  },
+  /**
+   * Deserializes AccountStatisticsResponse from protobuf.
+   */
+  decode: function(bytes) {
+    return AccountStatisticsResponse._readMessage(
+      AccountStatisticsResponse.initialize(),
+      new protoscript.BinaryReader(bytes)
+    );
+  },
+  /**
+   * Initializes AccountStatisticsResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      totalAccounts: 0,
+      activeAccounts: 0,
+      activeSince: "",
+      generatedAt: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg, writer) {
+    if (msg.totalAccounts) {
+      writer.writeUint32(1, msg.totalAccounts);
+    }
+    if (msg.activeAccounts) {
+      writer.writeUint32(2, msg.activeAccounts);
+    }
+    if (msg.activeSince) {
+      writer.writeString(3, msg.activeSince);
+    }
+    if (msg.generatedAt) {
+      writer.writeString(4, msg.generatedAt);
+    }
+    return writer;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, reader) {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.totalAccounts = reader.readUint32();
+          break;
+        }
+        case 2: {
+          msg.activeAccounts = reader.readUint32();
+          break;
+        }
+        case 3: {
+          msg.activeSince = reader.readString();
+          break;
+        }
+        case 4: {
+          msg.generatedAt = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
   }
 };
 export const OnlineRating = {
@@ -8914,6 +9057,110 @@ export const OnlineChallengeStatusJSON = {
         return i;
       }
     }
+  }
+};
+export const AccountStatisticsPayloadJSON = {
+  /**
+   * Serializes AccountStatisticsPayload to JSON.
+   */
+  encode: function(_msg) {
+    return "{}";
+  },
+  /**
+   * Deserializes AccountStatisticsPayload from JSON.
+   */
+  decode: function(_json) {
+    return {};
+  },
+  /**
+   * Initializes AccountStatisticsPayload with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(_msg) {
+    return {};
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, _json) {
+    return msg;
+  }
+};
+export const AccountStatisticsResponseJSON = {
+  /**
+   * Serializes AccountStatisticsResponse to JSON.
+   */
+  encode: function(msg) {
+    return JSON.stringify(AccountStatisticsResponseJSON._writeMessage(msg));
+  },
+  /**
+   * Deserializes AccountStatisticsResponse from JSON.
+   */
+  decode: function(json) {
+    return AccountStatisticsResponseJSON._readMessage(
+      AccountStatisticsResponseJSON.initialize(),
+      JSON.parse(json)
+    );
+  },
+  /**
+   * Initializes AccountStatisticsResponse with all fields set to their default value.
+   */
+  initialize: function(msg) {
+    return {
+      totalAccounts: 0,
+      activeAccounts: 0,
+      activeSince: "",
+      generatedAt: "",
+      ...msg
+    };
+  },
+  /**
+   * @private
+   */
+  _writeMessage: function(msg) {
+    const json = {};
+    if (msg.totalAccounts) {
+      json["totalAccounts"] = msg.totalAccounts;
+    }
+    if (msg.activeAccounts) {
+      json["activeAccounts"] = msg.activeAccounts;
+    }
+    if (msg.activeSince) {
+      json["activeSince"] = msg.activeSince;
+    }
+    if (msg.generatedAt) {
+      json["generatedAt"] = msg.generatedAt;
+    }
+    return json;
+  },
+  /**
+   * @private
+   */
+  _readMessage: function(msg, json) {
+    const _totalAccounts_ = json["totalAccounts"] ?? json["total_accounts"];
+    if (_totalAccounts_) {
+      msg.totalAccounts = protoscript.parseNumber(_totalAccounts_);
+    }
+    const _activeAccounts_ = json["activeAccounts"] ?? json["active_accounts"];
+    if (_activeAccounts_) {
+      msg.activeAccounts = protoscript.parseNumber(_activeAccounts_);
+    }
+    const _activeSince_ = json["activeSince"] ?? json["active_since"];
+    if (_activeSince_) {
+      msg.activeSince = _activeSince_;
+    }
+    const _generatedAt_ = json["generatedAt"] ?? json["generated_at"];
+    if (_generatedAt_) {
+      msg.generatedAt = _generatedAt_;
+    }
+    return msg;
   }
 };
 export const OnlineRatingJSON = {

@@ -33,6 +33,15 @@ export type OnlineChallengeStatus =
   | "LOST"
   | "DECLINED";
 
+export interface AccountStatisticsPayload {}
+
+export interface AccountStatisticsResponse {
+  totalAccounts: number;
+  activeAccounts: number;
+  activeSince: string;
+  generatedAt: string;
+}
+
 export interface OnlineRating {
   personId: number;
   rating: number;
@@ -622,6 +631,21 @@ export interface SendOnlineMessagePayload {
 //========================================//
 //          Frey Protobuf Client          //
 //========================================//
+
+/**
+ * Authenticated superadmins only; current figures, not historical snapshots.
+ */
+export async function GetAccountStatistics(
+  accountStatisticsPayload: AccountStatisticsPayload,
+  config?: ClientConfiguration,
+): Promise<AccountStatisticsResponse> {
+  const response = await PBrequest(
+    "/common.Frey/GetAccountStatistics",
+    AccountStatisticsPayload.encode(accountStatisticsPayload),
+    config,
+  );
+  return AccountStatisticsResponse.decode(response);
+}
 
 /**
  * Skadi system notifications. Every operation requires player credentials;
@@ -1452,6 +1476,21 @@ export async function E2eUnregisterPlayers(
 //========================================//
 //            Frey JSON Client            //
 //========================================//
+
+/**
+ * Authenticated superadmins only; current figures, not historical snapshots.
+ */
+export async function GetAccountStatisticsJSON(
+  accountStatisticsPayload: AccountStatisticsPayload,
+  config?: ClientConfiguration,
+): Promise<AccountStatisticsResponse> {
+  const response = await JSONrequest(
+    "/common.Frey/GetAccountStatistics",
+    AccountStatisticsPayloadJSON.encode(accountStatisticsPayload),
+    config,
+  );
+  return AccountStatisticsResponseJSON.decode(response);
+}
 
 /**
  * Skadi system notifications. Every operation requires player credentials;
@@ -2291,6 +2330,13 @@ export async function E2eUnregisterPlayersJSON(
 
 export interface Frey<Context = unknown> {
   /**
+   * Authenticated superadmins only; current figures, not historical snapshots.
+   */
+  GetAccountStatistics: (
+    accountStatisticsPayload: AccountStatisticsPayload,
+    context: Context,
+  ) => Promise<AccountStatisticsResponse> | AccountStatisticsResponse;
+  /**
    * Skadi system notifications. Every operation requires player credentials;
    * sending and sent history additionally require a superadmin.
    */
@@ -2634,6 +2680,18 @@ export function createFrey<Context>(service: Frey<Context>) {
   return {
     name: "common.Frey",
     methods: {
+      GetAccountStatistics: {
+        name: "GetAccountStatistics",
+        handler: service.GetAccountStatistics,
+        input: {
+          protobuf: AccountStatisticsPayload,
+          json: AccountStatisticsPayloadJSON,
+        },
+        output: {
+          protobuf: AccountStatisticsResponse,
+          json: AccountStatisticsResponseJSON,
+        },
+      },
       GetOnlineMessages: {
         name: "GetOnlineMessages",
         handler: service.GetOnlineMessages,
@@ -3551,6 +3609,147 @@ export const OnlineChallengeStatus = {
     }
   },
 } as const;
+
+export const AccountStatisticsPayload = {
+  /**
+   * Serializes AccountStatisticsPayload to protobuf.
+   */
+  encode: function (_msg?: PartialDeep<AccountStatisticsPayload>): Uint8Array {
+    return new Uint8Array();
+  },
+
+  /**
+   * Deserializes AccountStatisticsPayload from protobuf.
+   */
+  decode: function (_bytes?: ByteSource): AccountStatisticsPayload {
+    return {};
+  },
+
+  /**
+   * Initializes AccountStatisticsPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<AccountStatisticsPayload>,
+  ): AccountStatisticsPayload {
+    return {
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    _msg: PartialDeep<AccountStatisticsPayload>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    _msg: AccountStatisticsPayload,
+    _reader: protoscript.BinaryReader,
+  ): AccountStatisticsPayload {
+    return _msg;
+  },
+};
+
+export const AccountStatisticsResponse = {
+  /**
+   * Serializes AccountStatisticsResponse to protobuf.
+   */
+  encode: function (msg: PartialDeep<AccountStatisticsResponse>): Uint8Array {
+    return AccountStatisticsResponse._writeMessage(
+      msg,
+      new protoscript.BinaryWriter(),
+    ).getResultBuffer();
+  },
+
+  /**
+   * Deserializes AccountStatisticsResponse from protobuf.
+   */
+  decode: function (bytes: ByteSource): AccountStatisticsResponse {
+    return AccountStatisticsResponse._readMessage(
+      AccountStatisticsResponse.initialize(),
+      new protoscript.BinaryReader(bytes),
+    );
+  },
+
+  /**
+   * Initializes AccountStatisticsResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<AccountStatisticsResponse>,
+  ): AccountStatisticsResponse {
+    return {
+      totalAccounts: 0,
+      activeAccounts: 0,
+      activeSince: "",
+      generatedAt: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<AccountStatisticsResponse>,
+    writer: protoscript.BinaryWriter,
+  ): protoscript.BinaryWriter {
+    if (msg.totalAccounts) {
+      writer.writeUint32(1, msg.totalAccounts);
+    }
+    if (msg.activeAccounts) {
+      writer.writeUint32(2, msg.activeAccounts);
+    }
+    if (msg.activeSince) {
+      writer.writeString(3, msg.activeSince);
+    }
+    if (msg.generatedAt) {
+      writer.writeString(4, msg.generatedAt);
+    }
+    return writer;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: AccountStatisticsResponse,
+    reader: protoscript.BinaryReader,
+  ): AccountStatisticsResponse {
+    while (reader.nextField()) {
+      const field = reader.getFieldNumber();
+      switch (field) {
+        case 1: {
+          msg.totalAccounts = reader.readUint32();
+          break;
+        }
+        case 2: {
+          msg.activeAccounts = reader.readUint32();
+          break;
+        }
+        case 3: {
+          msg.activeSince = reader.readString();
+          break;
+        }
+        case 4: {
+          msg.generatedAt = reader.readString();
+          break;
+        }
+        default: {
+          reader.skipField();
+          break;
+        }
+      }
+    }
+    return msg;
+  },
+};
 
 export const OnlineRating = {
   /**
@@ -11804,6 +12003,134 @@ export const OnlineChallengeStatusJSON = {
     }
   },
 } as const;
+
+export const AccountStatisticsPayloadJSON = {
+  /**
+   * Serializes AccountStatisticsPayload to JSON.
+   */
+  encode: function (_msg?: PartialDeep<AccountStatisticsPayload>): string {
+    return "{}";
+  },
+
+  /**
+   * Deserializes AccountStatisticsPayload from JSON.
+   */
+  decode: function (_json?: string): AccountStatisticsPayload {
+    return {};
+  },
+
+  /**
+   * Initializes AccountStatisticsPayload with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<AccountStatisticsPayload>,
+  ): AccountStatisticsPayload {
+    return {
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    _msg: PartialDeep<AccountStatisticsPayload>,
+  ): Record<string, unknown> {
+    return {};
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: AccountStatisticsPayload,
+    _json: any,
+  ): AccountStatisticsPayload {
+    return msg;
+  },
+};
+
+export const AccountStatisticsResponseJSON = {
+  /**
+   * Serializes AccountStatisticsResponse to JSON.
+   */
+  encode: function (msg: PartialDeep<AccountStatisticsResponse>): string {
+    return JSON.stringify(AccountStatisticsResponseJSON._writeMessage(msg));
+  },
+
+  /**
+   * Deserializes AccountStatisticsResponse from JSON.
+   */
+  decode: function (json: string): AccountStatisticsResponse {
+    return AccountStatisticsResponseJSON._readMessage(
+      AccountStatisticsResponseJSON.initialize(),
+      JSON.parse(json),
+    );
+  },
+
+  /**
+   * Initializes AccountStatisticsResponse with all fields set to their default value.
+   */
+  initialize: function (
+    msg?: Partial<AccountStatisticsResponse>,
+  ): AccountStatisticsResponse {
+    return {
+      totalAccounts: 0,
+      activeAccounts: 0,
+      activeSince: "",
+      generatedAt: "",
+      ...msg,
+    };
+  },
+
+  /**
+   * @private
+   */
+  _writeMessage: function (
+    msg: PartialDeep<AccountStatisticsResponse>,
+  ): Record<string, unknown> {
+    const json: Record<string, unknown> = {};
+    if (msg.totalAccounts) {
+      json["totalAccounts"] = msg.totalAccounts;
+    }
+    if (msg.activeAccounts) {
+      json["activeAccounts"] = msg.activeAccounts;
+    }
+    if (msg.activeSince) {
+      json["activeSince"] = msg.activeSince;
+    }
+    if (msg.generatedAt) {
+      json["generatedAt"] = msg.generatedAt;
+    }
+    return json;
+  },
+
+  /**
+   * @private
+   */
+  _readMessage: function (
+    msg: AccountStatisticsResponse,
+    json: any,
+  ): AccountStatisticsResponse {
+    const _totalAccounts_ = json["totalAccounts"] ?? json["total_accounts"];
+    if (_totalAccounts_) {
+      msg.totalAccounts = protoscript.parseNumber(_totalAccounts_);
+    }
+    const _activeAccounts_ = json["activeAccounts"] ?? json["active_accounts"];
+    if (_activeAccounts_) {
+      msg.activeAccounts = protoscript.parseNumber(_activeAccounts_);
+    }
+    const _activeSince_ = json["activeSince"] ?? json["active_since"];
+    if (_activeSince_) {
+      msg.activeSince = _activeSince_;
+    }
+    const _generatedAt_ = json["generatedAt"] ?? json["generated_at"];
+    if (_generatedAt_) {
+      msg.generatedAt = _generatedAt_;
+    }
+    return msg;
+  },
+};
 
 export const OnlineRatingJSON = {
   /**
