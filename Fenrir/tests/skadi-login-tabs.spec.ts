@@ -84,10 +84,6 @@ test.describe('native login tabs', () => {
     ).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(emailTab).toBeFocused();
-    const active = (await emailTab.boundingBox())!;
-    const inactive = (await codeTab.boundingBox())!;
-    expect(active.height - inactive.height).toBe(3);
-    expect(active.y + active.height).toBe(inactive.y + inactive.height);
     await expect(form.locator('header, nav, footer, h1, h2')).toHaveCount(0);
     const email = form.getByLabel('Email', { exact: true });
     const password = form.getByLabel('Password', { exact: true });
@@ -106,7 +102,18 @@ test.describe('native login tabs', () => {
           const fields = root.querySelector('.embeddedAuth-fields')!;
           const rows = [...fields.children].map((element) => element.getBoundingClientRect());
           const panel = root.querySelector('.embeddedAuth-panel')!;
+          const bounds = (element: Element) => {
+            const { x, y, width, height } = element.getBoundingClientRect();
+            return { x, y, width, height };
+          };
           return {
+            bounds: bounds(root),
+            selected: bounds(root.querySelector('[role="tab"][aria-selected="true"]')!),
+            unselected: bounds(root.querySelector('[role="tab"][aria-selected="false"]')!),
+            panel: bounds(panel),
+            action: bounds(panel.querySelector('button[type="submit"]')!),
+            field: bounds(panel.querySelector('input')!),
+            guest: bounds(root.querySelector('.embeddedAuth-guest')!),
             gaps: rows.slice(1).map((row, index) => row.top - rows[index].bottom),
             bottom: panel.getBoundingClientRect().bottom - rows.at(-1)!.bottom,
             cuts: [panel, ...root.querySelectorAll('button')].map(
@@ -127,49 +134,26 @@ test.describe('native login tabs', () => {
           'rgba(0, 0, 0, 0)',
           'rgba(0, 0, 0, 0)',
         ]);
-        const bounds = await form.locator('.embeddedAuth').boundingBox();
         await expect
           .poll(async () =>
             Math.abs(
-              (await page.locator('.skadiLoginPanel').boundingBox())!.height - bounds!.height
+              (await page.locator('.skadiLoginPanel').boundingBox())!.height -
+                geometry.bounds.height
             )
           )
           .toBeLessThanOrEqual(1);
-        const selected = (await form.getByRole('tab', { selected: true }).boundingBox())!;
-        const unselected = (await form
-          .getByRole('tab', { selected: false })
-          .first()
-          .boundingBox())!;
+        const { selected, unselected, action, field, guest, panel } = geometry;
         expect(selected.height - unselected.height).toBe(3);
         expect(selected.y + selected.height).toBe(unselected.y + unselected.height);
-        const panel = form.getByRole('tabpanel');
-        const panelBounds = (await panel.boundingBox())!;
-        const action = (await panel.getByRole('button').last().boundingBox())!;
-        const field = (await panel.locator('input').first().boundingBox())!;
         expect(action.width).toBeLessThan(field.width);
         expect(action.x + action.width).toBe(field.x + field.width);
-        const guest = (await form
-          .getByRole('button', { name: 'Play anonymously', exact: true })
-          .boundingBox())!;
-        expect(guest.width).toBeLessThan(panelBounds.width);
-        expect(guest.y - panelBounds.y - panelBounds.height).toBe(44);
-        expect(guest.x + guest.width).toBe(panelBounds.x + panelBounds.width);
+        expect(guest.width).toBeLessThan(panel.width);
+        expect(guest.y - panel.y - panel.height).toBe(44);
+        expect(guest.x + guest.width).toBe(panel.x + panel.width);
       }
       await page.setViewportSize(viewport);
     };
     await checkGeometry();
-    const submit = form.getByRole('button', { name: 'Log in', exact: true });
-    const submitBounds = (await submit.boundingBox())!;
-    const fieldBounds = (await email.boundingBox())!;
-    expect(submitBounds.width).toBeLessThan(fieldBounds.width);
-    expect(submitBounds.x + submitBounds.width).toBe(fieldBounds.x + fieldBounds.width);
-    const guestBounds = (await form
-      .getByRole('button', { name: 'Play anonymously', exact: true })
-      .boundingBox())!;
-    const panelBounds = (await form.getByRole('tabpanel').boundingBox())!;
-    expect(guestBounds.width).toBeLessThan(panelBounds.width);
-    expect(guestBounds.y - panelBounds.y - panelBounds.height).toBe(44);
-    expect(guestBounds.x + guestBounds.width).toBe(panelBounds.x + panelBounds.width);
     await page.screenshot({ path: test.info().outputPath('email-tabs.png') });
     await codeTab.click();
     const phrase = form.getByLabel('Code phrase', { exact: true });
@@ -213,15 +197,23 @@ test.describe('native login tabs', () => {
     await form.getByLabel('Username', { exact: true }).fill('');
     await form.getByRole('button', { name: 'Confirm', exact: true }).click();
     const error = form.getByRole('alert');
-    const action = form.getByRole('button', { name: 'Confirm', exact: true });
     await expect(error).toBeVisible();
     for (const size of [viewport, { width: 960, height: 640 }]) {
       await page.setViewportSize(size);
-      const errorBounds = (await error.boundingBox())!;
-      const actionBounds = (await action.boundingBox())!;
-      expect(errorBounds.x).toBe(
-        (await form.getByLabel('Username', { exact: true }).boundingBox())!.x
-      );
+      const { errorBounds, actionBounds, fieldBounds } = await form
+        .locator('.embeddedAuth')
+        .evaluate((root) => {
+          const bounds = (element: Element) => {
+            const { x, y, width, height } = element.getBoundingClientRect();
+            return { x, y, width, height };
+          };
+          return {
+            errorBounds: bounds(root.querySelector('[role="alert"]')!),
+            actionBounds: bounds(root.querySelector('button[type="submit"]')!),
+            fieldBounds: bounds(root.querySelector('input')!),
+          };
+        });
+      expect(errorBounds.x).toBe(fieldBounds.x);
       expect(errorBounds.x + errorBounds.width).toBeLessThan(actionBounds.x);
       expect(errorBounds.y + errorBounds.height / 2).toBeCloseTo(
         actionBounds.y + actionBounds.height / 2,
