@@ -130,7 +130,7 @@ pub fn prepare(g: &Gl, world: &World, a: &mut Assets, state: &V) -> Result<(), J
   g.depth_mask(true);
   g.clear_color(0., 0., 0., 0.);
   g.clear(Gl::COLOR_BUFFER_BIT | Gl::DEPTH_BUFFER_BIT);
-  world.draw_tile_preview(g, a, state, target.back.as_ref().unwrap());
+  world.draw_tile_preview(g, a, state, target.back.as_ref().unwrap())?;
   let mut pixels = vec![0; (WIDTH * HEIGHT * 4) as usize];
   g.read_pixels_with_opt_u8_array(
     0,

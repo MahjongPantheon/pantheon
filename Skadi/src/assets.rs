@@ -38,6 +38,32 @@ extern "C" {
 pub fn surface(w: u32, h: u32) -> C {
   preparation_surface(w, h).unchecked_into()
 }
+fn image_ready(image: &Image) -> bool {
+  image.get_attribute("data-skadi-pending").is_none()
+    && image.get_attribute("data-skadi-failed").is_none()
+    && image.complete()
+    && image.natural_width() > 0
+}
+async fn browser_task() {
+  let task = js_sys::Promise::new(&mut |resolve, _| {
+    let callback = Closure::once_into_js(move || {
+      let _ = resolve.call0(&JsValue::NULL);
+    });
+    let _ = web_sys::window()
+      .unwrap()
+      .set_timeout_with_callback_and_timeout_and_arguments_0(callback.unchecked_ref(), 0);
+  });
+  let _ = JsFuture::from(task).await;
+}
+async fn decode_image(image: &Image) -> Result<(), JsValue> {
+  if JsFuture::from(image.decode()).await.is_err() {
+    // Retry a transient decoder failure once, after the browser can progress.
+    // Keep the resource pending throughout; never cache undecoded pixels.
+    browser_task().await;
+    JsFuture::from(image.decode()).await?;
+  }
+  Ok(())
+}
 pub struct Assets {
   pub data: V,
   pub preparer: Option<js_sys::Function>,
@@ -182,7 +208,7 @@ impl Assets {
     self
       .images
       .values()
-      .filter(|img| img.complete() && img.natural_width() > 0)
+      .filter(|img| image_ready(img))
       .map(Image::src)
       .collect()
   }
@@ -202,8 +228,8 @@ impl Assets {
   pub fn image_failed(&self, name: &str) -> bool {
     self.images.get(name).is_some_and(|image| {
       image.get_attribute("data-skadi-pending").is_none()
-        && image.complete()
-        && image.natural_width() == 0
+        && (image.get_attribute("data-skadi-failed").is_some()
+          || image.complete() && image.natural_width() == 0)
     })
   }
   pub fn image_info(&self, name: &str) -> Option<(String, u32, u32)> {
@@ -226,6 +252,7 @@ impl Assets {
     if !self.images.contains_key(name) {
       let url = self.data["urls"][name].as_str()?;
       let img = Image::new().ok()?;
+      let _ = img.set_attribute("data-skadi-pending", "true");
       img.set_src(url);
       let changed = self.changed.clone();
       let pending = self.pending.clone();
@@ -234,7 +261,6 @@ impl Assets {
       if critical {
         pending.set(pending.get() + 1);
       }
-      let decoded = img.decode();
       let avatar = name.ends_with("Avatar.avif")
         || name == "action_draw.svg"
         || name == "draw_announcement.svg"
@@ -246,19 +272,20 @@ impl Assets {
       let source = img.clone();
       let key = name.to_string();
       let rasters = self.avatars.clone();
+      let errors = self.errors.clone();
       spawn_local(async move {
-        if JsFuture::from(decoded).await.is_ok() && avatar {
+        let decoded = decode_image(&source).await;
+        if let Err(error) = decoded {
+          let _ = source.set_attribute("data-skadi-failed", "true");
+          errors.borrow_mut().push(source.src());
+          web_sys::console::warn_2(
+            &format!("Unable to decode Skadi resource: {}", source.src()).into(),
+            &error,
+          );
+        } else if avatar {
           // Pin decoded pixels during startup, after yielding to the browser.
           // Playback and selector paints share the same small raster.
-          let yield_task = js_sys::Promise::new(&mut |resolve, _| {
-            let callback = Closure::once_into_js(move || {
-              let _ = resolve.call0(&JsValue::NULL);
-            });
-            let _ = web_sys::window()
-              .unwrap()
-              .set_timeout_with_callback_and_timeout_and_arguments_0(callback.unchecked_ref(), 0);
-          });
-          let _ = JsFuture::from(yield_task).await;
+          browser_task().await;
           let c = surface(source.natural_width(), source.natural_height());
           let _ = c.draw_image_with_html_image_element(&source, 0., 0.);
           if let Ok(promise) = web_sys::window()
@@ -276,6 +303,7 @@ impl Assets {
             }
           }
         }
+        let _ = source.remove_attribute("data-skadi-pending");
         if critical {
           pending.set(pending.get() - 1);
         }
@@ -285,9 +313,7 @@ impl Assets {
       });
       self.images.insert(name.into(), img);
     }
-    self.images.get(name).filter(|i| {
-      i.get_attribute("data-skadi-pending").is_none() && i.complete() && i.natural_width() > 0
-    })
+    self.images.get(name).filter(|image| image_ready(image))
   }
   fn worker_image(&mut self, name: &str) {
     let Some(url) = self.data["urls"][name].as_str().map(str::to_string) else {
@@ -298,7 +324,6 @@ impl Assets {
     };
     let _ = image.set_attribute("data-skadi-pending", "true");
     image.set_src(&url);
-    let decoded = image.decode();
     let key = name.to_string();
     let generations = self.generations.clone();
     let generation = *generations.borrow_mut().entry(key.clone()).or_default();
@@ -314,7 +339,7 @@ impl Assets {
     self.images.insert(key.clone(), image.clone());
     spawn_local(async move {
       let result: Result<ImageBitmap, JsValue> = async {
-        JsFuture::from(decoded).await?;
+        decode_image(&image).await?;
         if generations.borrow().get(&key).copied() != Some(generation) {
           return Err("Artwork preparation canceled".into());
         }
@@ -612,7 +637,7 @@ impl Assets {
     self
       .images
       .get(crate::tile::atlas_name(&self.value_style))
-      .filter(|image| image.complete() && image.natural_width() > 0)
+      .filter(|image| image_ready(image))
   }
   pub fn prepared_values(&self) -> Option<&HtmlCanvasElement> {
     self.red_atlas.as_ref()
@@ -629,7 +654,7 @@ impl Assets {
     let Some(image) = self
       .images
       .get(crate::tile::atlas_name(&self.value_requested))
-      .filter(|image| image.complete() && image.natural_width() > 0)
+      .filter(|image| image_ready(image))
       .cloned()
     else {
       return;

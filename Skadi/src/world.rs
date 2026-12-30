@@ -352,19 +352,32 @@ impl World {
             matches!(id, "" | "classic") || self.installed.contains(&format!("cosmetic-{id}"))
           })))
   }
-  pub fn draw_tile_preview(&self, g: &Gl, a: &mut Assets, s: &V, back: &WebGlTexture) {
+  fn prepare_atlas(&self, g: &Gl, a: &mut Assets) -> Result<(), JsValue> {
     if a.atlas_key != a.value_key {
       if let Some(image) = a.prepared_values() {
-        Self::canvas(g, &self.atlas, image);
+        Self::canvas(g, &self.atlas, image)?;
         g.generate_mipmap(Gl::TEXTURE_2D);
         g.tex_parameteri(
           Gl::TEXTURE_2D,
           Gl::TEXTURE_MIN_FILTER,
           Gl::LINEAR_MIPMAP_LINEAR as i32,
         );
+        for axis in [Gl::TEXTURE_WRAP_S, Gl::TEXTURE_WRAP_T] {
+          g.tex_parameteri(Gl::TEXTURE_2D, axis, Gl::CLAMP_TO_EDGE as i32);
+        }
         a.atlas_key.clone_from(&a.value_key);
       }
     }
+    Ok(())
+  }
+  pub fn draw_tile_preview(
+    &self,
+    g: &Gl,
+    a: &mut Assets,
+    s: &V,
+    back: &WebGlTexture,
+  ) -> Result<(), JsValue> {
+    self.prepare_atlas(g, a)?;
     let mut instance =
       rotation([0., -0.18 + crate::scene::discard_angle(s, 0.) as f32, 0.]).to_vec();
     instance.extend([18., 0., 1., 0., 0., 0., 1., 1.]);
@@ -433,6 +446,7 @@ impl World {
     g.enable(Gl::BLEND);
     g.depth_mask(false);
     g.draw_arrays_instanced(Gl::TRIANGLES, self.tile_count - 6, 6, 1);
+    Ok(())
   }
   fn mask(g: &Gl, size: i32, pixels: &[u8]) -> Result<WebGlTexture, JsValue> {
     let tex = texture(g)?;
@@ -471,28 +485,29 @@ impl World {
     Self::anisotropy(g);
     Ok(tex)
   }
-  fn canvas(g: &Gl, tex: &WebGlTexture, c: &HtmlCanvasElement) {
+  fn canvas(g: &Gl, tex: &WebGlTexture, c: &HtmlCanvasElement) -> Result<(), JsValue> {
     g.bind_texture(Gl::TEXTURE_2D, Some(tex));
-    let _ = g.tex_image_2d_with_u32_and_u32_and_html_canvas_element(
+    g.tex_image_2d_with_u32_and_u32_and_html_canvas_element(
       Gl::TEXTURE_2D,
       0,
       Gl::RGBA as i32,
       Gl::RGBA,
       Gl::UNSIGNED_BYTE,
       c,
-    );
+    )?;
     Self::anisotropy(g);
+    Ok(())
   }
-  fn image(g: &Gl, tex: &WebGlTexture, img: &web_sys::HtmlImageElement) {
+  fn image(g: &Gl, tex: &WebGlTexture, img: &web_sys::HtmlImageElement) -> Result<(), JsValue> {
     g.bind_texture(Gl::TEXTURE_2D, Some(tex));
-    let _ = g.tex_image_2d_with_u32_and_u32_and_html_image_element(
+    g.tex_image_2d_with_u32_and_u32_and_html_image_element(
       Gl::TEXTURE_2D,
       0,
       Gl::RGBA as i32,
       Gl::RGBA,
       Gl::UNSIGNED_BYTE,
       img,
-    );
+    )?;
     g.generate_mipmap(Gl::TEXTURE_2D);
     g.tex_parameteri(
       Gl::TEXTURE_2D,
@@ -503,6 +518,7 @@ impl World {
       g.tex_parameteri(Gl::TEXTURE_2D, axis, Gl::REPEAT as i32);
     }
     Self::anisotropy(g);
+    Ok(())
   }
   fn anisotropy(g: &Gl) {
     if g
@@ -588,38 +604,26 @@ impl World {
     drag: Option<(i32, f32, f32)>,
     revealing: bool,
   ) {
-    if a.atlas_key != a.value_key {
-      if let Some(image) = a.prepared_values() {
-        Self::canvas(g, &self.atlas, image);
-        g.generate_mipmap(Gl::TEXTURE_2D);
-        g.tex_parameteri(
-          Gl::TEXTURE_2D,
-          Gl::TEXTURE_MIN_FILTER,
-          Gl::LINEAR_MIPMAP_LINEAR as i32,
-        );
-        for axis in [Gl::TEXTURE_WRAP_S, Gl::TEXTURE_WRAP_T] {
-          g.tex_parameteri(Gl::TEXTURE_2D, axis, Gl::CLAMP_TO_EDGE as i32);
-        }
-        a.atlas_key.clone_from(&a.value_key);
-      }
-    }
+    // Keep an interrupted upload's key pending so a later frame retries it.
+    let _ = self.prepare_atlas(g, a);
     if self.back_key != s["back"].s() {
       if let Some(image) = a.image(&format!("cosmetics/back-{}.avif", s["back"].s())) {
-        Self::image(g, &self.back, image);
-        self.back_key = s["back"].s().into();
+        if Self::image(g, &self.back, image).is_ok() {
+          self.back_key = s["back"].s().into();
+        }
       }
     }
     if self.style != s["surface"].s() {
       if let Some(img) = a.image(&format!("surface/{}.avif", s["surface"].s())) {
-        Self::image(g, &self.fabric, img);
-        self.style = s["surface"].s().into();
-        self.fabric_source = img.src();
+        if Self::image(g, &self.fabric, img).is_ok() {
+          self.style = s["surface"].s().into();
+          self.fabric_source = img.src();
+        }
       }
     }
     if !self.floor_ready {
       if let Some(img) = a.image("floor.avif") {
-        Self::image(g, &self.floor, img);
-        self.floor_ready = true;
+        self.floor_ready = Self::image(g, &self.floor, img).is_ok();
       }
     }
     let state = &self.scene.state;
@@ -689,14 +693,15 @@ impl World {
       });
       self.score_colors =
         std::array::from_fn(|i| score_color(self.score_values[i], state["differences"].yes()).0);
-      Self::canvas(g, &self.console, &console(a, state));
-      g.tex_parameteri(
-        Gl::TEXTURE_2D,
-        Gl::TEXTURE_MIN_FILTER,
-        Gl::LINEAR_MIPMAP_LINEAR as i32,
-      );
-      g.generate_mipmap(Gl::TEXTURE_2D);
-      self.console_key.clone_from(&self.next_console_key);
+      if Self::canvas(g, &self.console, &console(a, state)).is_ok() {
+        g.tex_parameteri(
+          Gl::TEXTURE_2D,
+          Gl::TEXTURE_MIN_FILTER,
+          Gl::LINEAR_MIPMAP_LINEAR as i32,
+        );
+        g.generate_mipmap(Gl::TEXTURE_2D);
+        self.console_key.clone_from(&self.next_console_key);
+      }
     }
     self.scene.settle(now);
     let pieces_visible = revealing || !s["currentGame"]["roundConfirmationScreen"].is_object();

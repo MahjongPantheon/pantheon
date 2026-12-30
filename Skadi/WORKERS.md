@@ -20,6 +20,11 @@ flowchart LR
 | Bounded source caches and canceled-result cleanup           | Input, focus, clipboard, history, storage, authentication, service adapters and Web Audio |
 
 HTML image loading keeps the browser's image lifecycle and existing cache behavior.
+Images stay unavailable to painters until decoding and any pixel pinning finish;
+`complete` and natural dimensions alone do not release an image or its tile atlas.
+A failed decode retries once after a browser-task yield, then records the failed
+resource URL. Texture upload keys advance only after a successful upload, so an
+interrupted table upload can retry on the next frame.
 Menu, title and large loading jobs decode the encoded response inside the
 worker with `force-cache`:
 Chromium's HTML-image-to-bitmap conversion shifted their opaque AVIF colors by
