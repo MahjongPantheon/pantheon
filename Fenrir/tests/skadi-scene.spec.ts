@@ -4291,6 +4291,21 @@ test.describe('Skadi deterministic scene', () => {
   test('SKADI-056: kit panels use shared plum fills and physical 45-degree cuts', async ({
     page,
   }) => {
+    const pauseForScreenshot = async () => {
+      const pauseAnimation = (paused: boolean) =>
+        page.locator('.applicationCanvas').evaluate((canvas, value) => {
+          (
+            canvas as HTMLCanvasElement & {
+              skadiPlayback: { pauseAnimations(paused: boolean): void };
+            }
+          ).skadiPlayback.pauseAnimations(value);
+        }, paused);
+      // Preserve the pictured animation phase while allowing a full second for
+      // the clock command to reach a busy renderer instead of racing 100 ms.
+      await pauseAnimation(true);
+      await pauseSkadiTime(page);
+      await pauseAnimation(false);
+    };
     const checkPanels = async (expected: string) => {
       await page.evaluate(() => window.__skadiSceneTest.whenIdle());
       const panels = await page.evaluate(() => window.__skadiSceneTest.interfaceBlocks());
@@ -4311,7 +4326,7 @@ test.describe('Skadi deterministic scene', () => {
     await page.evaluate(() => window.__skadiSceneTest.previewGreeting());
     // Greeting portraits use full-screen diagonal masks rather than kit card outlines.
     await checkPanels('hud-dora');
-    await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 100)));
+    await pauseForScreenshot();
     await page.clock.runFor(200);
     await expect(page.getByTestId('game-table')).toHaveScreenshot('interface-welcome.png');
     await page.setViewportSize({ width: 640, height: 480 });
@@ -4324,7 +4339,7 @@ test.describe('Skadi deterministic scene', () => {
     await checkPanels('round-results-summary');
     await page.evaluate(() => window.__skadiSceneTest.finishSession());
     await checkPanels('session-results-panel');
-    await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 100)));
+    await pauseForScreenshot();
     await page.clock.runFor(2200);
     await expect(page.getByTestId('game-table')).toHaveScreenshot('interface-session-results.png');
     await page.clock.resume();
