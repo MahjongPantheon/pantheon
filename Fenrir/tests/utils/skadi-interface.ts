@@ -103,10 +103,14 @@ export async function clickInterface(page: Page, name: string) {
   await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
 }
 
-export async function interfaceScreen(page: Page, name: string) {
+export async function interfaceScreen(
+  page: Page,
+  name: string,
+  timeout = name === 'login' ? 30_000 : 5000
+) {
   await expect
     .poll(() => page.evaluate(() => window.__skadiUi?.state().screen), {
-      timeout: name === 'login' ? 30000 : 5000,
+      timeout,
     })
     .toBe(name);
   await page.evaluate(() => window.__skadiUi.frame());
