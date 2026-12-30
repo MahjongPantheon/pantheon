@@ -472,7 +472,8 @@ test('friendly join links enforce four seats, share ready flags, reconnect and s
     await expect
       .poll(async () => (await roomState(guest)).room?.players.filter(Boolean).length)
       .toBe(2);
-    expect((await roomState(guest)).playerId).toBeLessThan(-1_000_000);
+    const guestId = (await roomState(guest)).playerId!;
+    expect(guestId).toBeLessThan(-1_000_000);
     const guestBotButtons = canvasUi(guest).getByRole('button', { name: 'Add bot', exact: true });
     await expect(guestBotButtons).toHaveCount(2);
     for (const index of [0, 1]) await expect(guestBotButtons.nth(index)).toBeDisabled();
@@ -530,7 +531,17 @@ test('friendly join links enforce four seats, share ready flags, reconnect and s
     await canvasUi(first).getByRole('button', { name: 'Ready', exact: true }).click();
     await expect.poll(async () => (await roomState(first)).room?.players[0]?.ready).toBe(false);
 
+    await guest.bringToFront();
     await guest.goto(link);
+    await expect
+      .poll(
+        async () => {
+          const state = await roomState(guest);
+          return { playerId: state.playerId, connected: state.connected };
+        },
+        { timeout: 30_000 }
+      )
+      .toEqual({ playerId: guestId, connected: true });
     await expect.poll(async () => (await roomState(guest)).failure).toBe('full');
     await expect(canvasUi(guest).getByText('Room is full', { exact: true })).toBeVisible();
     expect((await roomState(guest)).room).toBeUndefined();
