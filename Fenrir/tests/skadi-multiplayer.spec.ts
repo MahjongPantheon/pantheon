@@ -2069,7 +2069,9 @@ test('SKADI-022: reloading a pending chi restores one discard and its declaratio
     const epoch = (await status(pages[1])).state.connection?.presentationEpoch ?? 0;
     await pages[1].evaluate(() => {
       window.__skadiMultiplayer.watchDraws();
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true });
       window.dispatchEvent(new Event('blur'));
+      Object.defineProperty(document, 'hidden', { configurable: true, value: false });
       window.dispatchEvent(new Event('focus'));
     });
     await expect
