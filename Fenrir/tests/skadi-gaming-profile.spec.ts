@@ -19,6 +19,7 @@ import { authUi, createReturningSkadiAccounts as createTestAccounts } from './ut
 import { test } from './utils/addon-test';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { clickInterface, interfaceControls, interfaceScreen } from './utils/skadi-interface';
+import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
 import { withScreenshotsOnTestFail } from './utils/screenshots';
 import { GamingProfile } from '../../Common/tsclients/proto/mimir.pb';
 
@@ -118,6 +119,7 @@ for (const language of ['en', 'ru']) {
 test('completed achievements offer one 2,000-coin reward and keep the claimed state across tabs', async ({
   page,
 }) => {
+  await page.clock.install();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(new URL('/screen-preview?embedded=1&screen=profile', process.env.SKADI_URL).href);
   await expect(page.locator('#skadi-root')).toHaveAttribute('data-preview-ready', 'true');
@@ -163,7 +165,10 @@ test('completed achievements offer one 2,000-coin reward and keep the claimed st
   const textLayout = async () =>
     (await action.getByRole('text').all()).map(({ text, bounds }) => ({ text, bounds }));
   const originalLayout = await textLayout();
+  // Hold the preview's 300 ms response while inspecting its pending controls.
+  await pauseSkadiTime(page);
   await clickInterface(page, claim.name);
+  await advanceSkadiTime(page, 16);
   await expect(
     canvasUi(page).getByRole('progressbar', { name: 'Loading…', exact: true })
   ).toBeVisible();
@@ -188,6 +193,8 @@ test('completed achievements offer one 2,000-coin reward and keep the claimed st
         item.bounds.width > claim.bounds.width
     )
   ).toBe(false);
+  await advanceSkadiTime(page, 300);
+  await page.clock.resume();
   await expect.poll(balance).toBe(14345);
   await expect.poll(rewards).toBe(beforeRewards - 1);
   await expect
