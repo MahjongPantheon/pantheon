@@ -22,6 +22,7 @@ import { aiGameInfo, lobbyEventsEgress, playerInGame } from '../util/redisSchema
 import { BotMatch } from './BotMatch';
 import type { LiveMatchOptions } from '../worker/LiveMatch/LiveMatch';
 import { startingSeats } from '../util/startingSeats';
+import type { PolicySettings } from 'rs-mahjong-bot-node';
 
 import {
   gameLaunchLease,
@@ -38,6 +39,7 @@ export type BotMatchInfo = {
   characterChallenge?: CharacterChallengeMatch;
 };
 export type BotMatchOptions = Omit<LiveMatchOptions, 'bots'> & {
+  loadBotPolicy?: () => Promise<PolicySettings>;
   challenge?: { id: string; claim(gameId: string): Promise<CharacterChallengeMatch> };
 };
 
@@ -78,6 +80,8 @@ export async function createBotMatch(
   }
   let match: BotMatch | undefined;
   try {
+    const { loadBotPolicy, ...matchOptions } = options;
+    const botPolicy = await loadBotPolicy?.();
     const characterChallenge = await options.challenge?.claim(gameId);
     const info: BotMatchInfo = {
       ownerToken: v4(),
@@ -86,7 +90,7 @@ export async function createBotMatch(
       players: startingSeats([human, -1, -2, -3]),
       ...(characterChallenge ? { characterChallenge } : {}),
     };
-    match = new BotMatch(client, gameId, info, options);
+    match = new BotMatch(client, gameId, info, { ...matchOptions, botPolicy });
     await client.set(aiGameInfo(gameId), info);
     await match.connect();
     await client.publish(lobbyEventsEgress(), {

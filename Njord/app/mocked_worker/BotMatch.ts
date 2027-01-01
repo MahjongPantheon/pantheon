@@ -19,17 +19,19 @@ import { LiveMatch, type LiveMatchOptions } from '../worker/LiveMatch/LiveMatch'
 import { RustBotWorker } from '../players/RustBotWorker';
 import { IRedisClient } from '../util/RedisClient';
 import type { BotMatchInfo } from './basic_bot';
+import type { PolicySettings } from 'rs-mahjong-bot-node';
 
 export class BotMatch extends LiveMatch {
   constructor(
     client: IRedisClient,
     gameId: string,
     info: BotMatchInfo,
-    options: Omit<LiveMatchOptions, 'bots'> = {}
+    options: Omit<LiveMatchOptions, 'bots'> & { botPolicy?: PolicySettings } = {}
   ) {
+    const { botPolicy, ...matchOptions } = options;
     super(client, gameId, info, {
-      ...options,
-      bots: [-1, -2, -3].map((id) => new RustBotWorker(id)),
+      ...matchOptions,
+      bots: [-1, -2, -3].map((id) => new RustBotWorker(id, botPolicy)),
     });
   }
 }

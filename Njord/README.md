@@ -483,6 +483,13 @@ for the authenticated human and creates three match-local `RustBotWorker` instan
 transports the human's projection through per-match Redis channels. These participants run
 inside the owning consumer, without extra OS processes or Frey accounts.
 
+At creation, ordinary AI practice uses the same rank boundary as the common-lobby
+bot pools: Novice, Rookie and guest players face one-draw lookahead; Advanced and
+higher ranks face two-draw lookahead. Njord reads the human's authoritative gaming
+rank through Mimir after reserving the new session. All three Eidolons keep that
+lookahead throughout the session, including reconnects. Other policy settings use
+the Rust AI defaults. Character-unlock challenges retain their default AI policy.
+
 These opponents use `rs-mahjong-bot-node` for discards, riichi, calls, kans and wins.
 Njord owns the format converters and interfaces in `app/players/rustBotAdapter.ts`;
 the library exposes only common mahjong requests and decisions.

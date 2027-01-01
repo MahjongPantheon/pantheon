@@ -16,6 +16,11 @@ or separate processes; each receives its own engine projection.
   discards, riichi, chi/pon/kans and wins. The owner supplies only that player's
   hand and public information, including physical dora indicators and rule settings.
 - Each participant retains its own explicit policy context; a new hand resets it.
+- Ordinary practice chooses one-draw lookahead for Novice, Rookie and guest humans,
+  or two-draw lookahead for Advanced and higher ranks, using the same rank boundary
+  as the common-lobby pools. The winning reservation loads the gaming rank from
+  Mimir once before constructing the bots; rejoining an existing session reuses
+  its policy. Other settings and character-challenge policies keep the AI defaults.
 - `BasicBotWorker` remains the simple drawn-tile-discard/pass implementation for
   replacement participants. Explicit AI matchmaking selects the Rust implementation.
 - At round end they confirm. Other notifications never trigger a turn.

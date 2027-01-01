@@ -73,7 +73,7 @@ import { RustBotWorker } from '../players/RustBotWorker';
 import { startingSeats } from '../util/startingSeats';
 import type { CharacterChallenges } from '../services/frey/CharacterChallenges';
 import { BotPoolCoordinator } from './BotPoolCoordinator';
-import type { BotPoolConfig, PoolBot } from '../players/botPool';
+import { botPoolForRank, type BotPoolConfig, type PoolBot } from '../players/botPool';
 import { publicPoolBot, isPracticeBotId, practiceBotName } from '../../../Common/botPool';
 import { isLobbyChatMuted } from '../util/lobbyChat';
 import {
@@ -757,6 +757,13 @@ export class GameWorker implements IGameWorker {
     if (challengeId && (!this.challenges || lobbyId !== 0 || playerId <= 0))
       throw new Error('Character challenges are unavailable');
     await createBotMatch(this._redisClient, playerId, lobbyId, {
+      loadBotPolicy: challengeId
+        ? undefined
+        : async () => {
+            const rank =
+              playerId > 0 ? (await this.ratings?.getRatings([playerId]))?.[0]?.rank : undefined;
+            return { lookahead: botPoolForRank(rank) === 'beginner' ? 1 : 2 };
+          },
       ...(challengeId
         ? {
             challenge: {
