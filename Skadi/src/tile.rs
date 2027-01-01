@@ -52,12 +52,15 @@ pub fn label(kind: i32) -> &'static str {
     _ => "",
   }
 }
+pub const RED_INK: [u8; 3] = [168, 50, 50];
+
 // Recolor pigment once for both canvas tiles and the shared GPU atlas.
 pub fn red_ink([r, g, b, a]: [u8; 4]) -> [u8; 4] {
   let white = ((r.min(g).min(b) as f32 / 255. - 0.7) / 0.25).clamp(0., 1.);
   let white = white * white * (3. - 2. * white);
   let channel = |ink: f32| (ink + (255. - ink) * white).round() as u8;
-  [channel(168.), channel(50.), channel(50.), a]
+  let color = RED_INK.map(|ink| channel(ink as f32));
+  [color[0], color[1], color[2], a]
 }
 pub fn artwork(state: &serde_json::Value) -> &'static str {
   match state["tileArtwork"].as_str() {

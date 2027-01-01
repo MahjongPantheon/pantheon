@@ -708,7 +708,8 @@ impl Assets {
     }
     // Keep a red dot in the open space between the five's glyphs. A pale
     // outline separates it from every artwork style, with or without labels.
-    c.set_fill_style_str("#dc2626");
+    let [r, g, b] = crate::tile::RED_INK;
+    c.set_fill_style_str(&format!("rgb({r},{g},{b})"));
     c.set_stroke_style_str("#fff8ec");
     c.set_line_width(4.);
     for id in [19, 55, 91] {

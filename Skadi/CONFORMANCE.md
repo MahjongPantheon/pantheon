@@ -123,6 +123,8 @@ instanced 3D face shader use the same cell geometry. Red fives occupy three unus
 cells in the prepared atlas, shared by both painters. Tinting happens before GPU
 mipmapping so white details remain visible on small tiles. Texture size and tile
 draw counts stay unchanged.
+The red-five dot and glyph share the same pigment across all three artwork styles;
+the dot retains its pale outline with or without numbers and letters.
 
 Tile models share the current physical bounds. Rounded restores the authored
 shell from before the physical-tile refinement, scaling positions and inverse
