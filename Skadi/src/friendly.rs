@@ -230,7 +230,7 @@ impl Ui {
     if waiting {
       self.btn(
         if enabled { "friendly-ready" } else { "" },
-        "Ready",
+        &self.tr("Ready"),
         [1032., 680., 232., 72.],
         own.is_some_and(|player| player["ready"].yes()),
       );
