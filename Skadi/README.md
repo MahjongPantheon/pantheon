@@ -199,6 +199,10 @@ over replay loading or playback. Failed downloads can be retried in place.
 Direct replay links remain shareable and work without signing in. The
 JSON button opens Njord's standard-format export in a new tab; Skadi playback
 continues to use the complete replay with its Pantheon extension.
+Replay ranks use recorded player snapshots or the recorded pre-session settlement
+ranks. Older Pantheon recordings without ranks fall back to Mimir's public current
+ranks; an unavailable lookup does not block playback. External Tenhou seat IDs
+never request Pantheon player profiles.
 The replay screen also exports the complete loaded game as standard Tenhou6 JSON
 in a new tab. This works offline and for external replay URLs; exported JSON
 contains no Pantheon extension or player-profile metadata.

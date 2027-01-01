@@ -26,6 +26,7 @@ import type { IRedisClient } from '../../util/RedisClient';
 import { encodeTenhou6 } from '../../../../Common/replay/encode';
 import { replayIdPattern, type ReplayGame } from '../../../../Common/replay/model';
 import { MatchOutbox } from '../MatchOutbox';
+import { GamingSessions } from '../mimir/GamingSessions';
 import { migrateReplays, replayDirectory, replayPath } from './ReplayStorage';
 
 export const pendingReplays = 'njord:completed_replays';
@@ -71,9 +72,12 @@ export class ReplayFiles {
       const people = await this.profiles(
         game.players.filter((player) => player.id > 0).map((player) => player.id)
       );
-      game.players = game.players.map(
-        (player) => people.find((person) => person.id === player.id) ?? player
-      );
+      game.players = game.players.map((player) => {
+        const profile = people.find((person) => person.id === player.id);
+        return profile
+          ? { ...player, ...profile, onlineRating: player.onlineRating ?? profile.onlineRating }
+          : player;
+      });
       const target = replayPath(id, this.directory);
       await mkdir(dirname(target), { recursive: true });
       temporary = join(dirname(target), `.${id}.${randomUUID()}.tmp`);
@@ -109,6 +113,7 @@ export class ReplayFiles {
 }
 
 export function replayProfiles(env: Record<string, string | undefined>) {
+  const gaming = new GamingSessions(env);
   const configuration: ClientConfiguration = {
     prefix: '/v2',
     baseURL: env.FREY_URL_INTERNAL ?? 'http://frey.pantheon.internal',
@@ -133,9 +138,10 @@ export function replayProfiles(env: Record<string, string | undefined>) {
     );
     ids = ids.filter((id) => id > 0);
     if (!ids.length) return guestProfiles;
-    const [people, characters] = await Promise.all([
+    const [people, characters, ratings] = await Promise.all([
       GetPersonalInfo({ ids }, configuration),
       GetPlayerCharacters({ personIds: ids }, configuration),
+      gaming.getRatings(ids),
     ]);
     return [
       ...guestProfiles,
@@ -145,6 +151,7 @@ export function replayProfiles(env: Record<string, string | undefined>) {
           id: person.id,
           name: person.nickname?.length ? person.nickname : 'NoName',
           bondUnlocked: character?.bondUnlocked ?? false,
+          onlineRating: ratings.find((rating) => rating.personId === person.id),
           characterId: character
             ? character.characterId + (character.bondOutfit ? '_bond' : '')
             : undefined,

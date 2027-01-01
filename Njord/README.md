@@ -417,6 +417,8 @@ Completion queues a single tenhou6 JSON file at the final round settlement,
 before players dismiss the results. Canceled/unfinished sessions are excluded.
 Files contain a standard tenhou6 core and a versioned `pantheon` extension with
 exact tile identities, full original walls and settlements.
+Published player profiles include their online ranks from Mimir. An existing rank
+snapshot in a queued recording takes precedence over a later profile lookup.
 
 Set `SKADI_URL` to Skadi's public origin and `REPLAY_STORAGE_DIR` to a persistent
 host folder (default `./data/replays`). Shared Compose mounts that folder at

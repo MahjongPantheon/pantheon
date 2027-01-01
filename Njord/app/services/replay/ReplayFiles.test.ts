@@ -29,9 +29,10 @@ import { PersonEx } from 'tsclients/proto/atoms.pb';
 import {
   PersonsGetPersonalInfoResponse,
   GetPlayerCharactersResponse,
+  GetOnlineRatingsResponse,
 } from 'tsclients/proto/frey.pb';
 
-it('records nicknames and NoName in replays instead of full profile names', async () => {
+it('records online ranks with nicknames and NoName instead of full profile names', async () => {
   const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(
     async (url) =>
       new Response(
@@ -47,21 +48,42 @@ it('records nicknames and NoName in replays instead of full profile names', asyn
                 })
               )
             )
-          : new Uint8Array(
-              GetPlayerCharactersResponse.encode({
-                players: [
-                  { personId: 1, characterId: 'female2', bondOutfit: true, bondUnlocked: true },
-                ],
-              })
-            ),
+          : String(url).endsWith('/GetGamingRatings')
+            ? new Uint8Array(
+                GetOnlineRatingsResponse.encode({
+                  ratings: [
+                    { personId: 3, rank: 'NOVICE', rating: 0 },
+                    { personId: 1, rank: 'ROOKIE', rating: 123.5 },
+                  ],
+                })
+              )
+            : new Uint8Array(
+                GetPlayerCharactersResponse.encode({
+                  players: [
+                    { personId: 1, characterId: 'female2', bondOutfit: true, bondUnlocked: true },
+                  ],
+                })
+              ),
         { headers: { 'Content-Type': 'application/protobuf' } }
       )
   );
   try {
     expect(await replayProfiles({})([1, 2, 3])).toEqual([
-      { id: 1, name: '雀士', characterId: 'female2_bond', bondUnlocked: true },
+      {
+        id: 1,
+        name: '雀士',
+        characterId: 'female2_bond',
+        bondUnlocked: true,
+        onlineRating: { personId: 1, rank: 'ROOKIE', rating: 123.5 },
+      },
       { id: 2, name: 'NoName', characterId: undefined, bondUnlocked: false },
-      { id: 3, name: 'NoName', characterId: undefined, bondUnlocked: false },
+      {
+        id: 3,
+        name: 'NoName',
+        characterId: undefined,
+        bondUnlocked: false,
+        onlineRating: { personId: 3, rank: 'NOVICE', rating: 0 },
+      },
     ]);
   } finally {
     fetchMock.mockRestore();
@@ -108,6 +130,7 @@ it('publishes one complete JSON and retries failed jobs after consumer replaceme
     )
   );
   game.id = '00000000-0000-4000-8000-000000000001';
+  game.players[0].onlineRating = { personId: 1, rank: 'ROOKIE', rating: 123.5 };
   const sticker = {
     id: 'archived-sticker',
     player: game.players[0].id,
@@ -117,7 +140,13 @@ it('publishes one complete JSON and retries failed jobs after consumer replaceme
   const profiles = vi
     .fn()
     .mockRejectedValueOnce(new Error('Frey offline'))
-    .mockResolvedValue([{ id: 1, name: 'Recorded player' }]);
+    .mockResolvedValue([
+      {
+        id: 1,
+        name: 'Recorded player',
+        onlineRating: { personId: 1, rank: 'MASTER', rating: 1500 },
+      },
+    ]);
   const log = vi.spyOn(console, 'error').mockImplementation(() => {});
   try {
     await redis.hSet(pendingReplays, game.id, game);
@@ -132,6 +161,7 @@ it('publishes one complete JSON and retries failed jobs after consumer replaceme
     expect(saved.name[0]).toBe('Recorded player');
     expect(saved.log).toHaveLength(game.rounds.length);
     expect(saved.pantheon.id).toBe(game.id);
+    expect(saved.pantheon.players[0].onlineRating).toEqual(game.players[0].onlineRating);
     expect(parseTenhou6(saved).rounds[0].stickers).toEqual([{ cursor: 1, sticker }]);
     saved.pantheon.rounds[0].stickers[0].cursor = -1;
     expect(() => parseTenhou6(saved)).toThrow('Invalid replay stickers');

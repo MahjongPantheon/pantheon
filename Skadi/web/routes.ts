@@ -21,11 +21,13 @@ import { spectatorMatchPattern, type SpectatorGame } from '../../Common/spectato
 import { playerCharacter } from '../app/gui/overlay/characters/playerCharacter';
 import { isGuestId } from '../../Common/guests';
 import { findSticker } from '../../Common/stickers';
+import { GetGamingRatings } from 'tsclients/proto/mimir.pb';
 
 import { WatchQueue } from '../app/watch/WatchQueue';
 import { spectatorSocket } from '../app/watch/api';
 import { storage } from '../app/storage';
 import { i18n } from '../app/i18n';
+import { env } from '../app/env';
 
 function players(data: ReplayGame['players'], bots: number[] = []) {
   return data.map((p) => ({
@@ -47,6 +49,52 @@ export async function replay(route = new URL(location.href), signal?: AbortSigna
   const response = await fetch(url, { credentials: 'omit', signal });
   if (!response.ok) throw Error(i18n._t('Unable to load replay (HTTP %1).', [response.status]));
   const game = parseTenhou6(await response.json());
+  for (const player of game.players) {
+    const change = game.ratingChanges?.find((entry) => entry.personId === player.id);
+    if (!player.onlineRating && change)
+      player.onlineRating = {
+        personId: player.id,
+        rank: change.rankBefore,
+        rating: change.before,
+      };
+  }
+  const missing = game.pantheonPlayers
+    ? game.players.filter((player) => player.id > 0 && !player.onlineRating)
+    : [];
+  if (missing.length) {
+    // Historical snapshots win. Old Pantheon files can use public current ranks;
+    // synthetic seat IDs in external Tenhou files must never query real accounts.
+    const controller = new AbortController();
+    const abort = () => controller.abort();
+    if (signal?.aborted) abort();
+    else signal?.addEventListener('abort', abort, { once: true });
+    const timeout = setTimeout(abort, 5000);
+    try {
+      const { ratings } = await GetGamingRatings(
+        { personIds: missing.map((player) => player.id) },
+        {
+          baseURL: env.urls.mimir,
+          prefix: '/v2',
+          rpcTransport: (rpcUrl, options) =>
+            fetch(rpcUrl, {
+              ...options,
+              body:
+                options.body instanceof Uint8Array ? new Uint8Array(options.body) : options.body,
+              credentials: 'omit',
+              signal: controller.signal,
+            }),
+        }
+      );
+      for (const player of missing)
+        player.onlineRating = ratings.find((rating) => rating.personId === player.id);
+    } catch (error) {
+      if (signal?.aborted) throw error;
+      // Optional profile availability must not prevent replay playback.
+    } finally {
+      clearTimeout(timeout);
+      signal?.removeEventListener('abort', abort);
+    }
+  }
   return {
     playback: {
       ...game,
