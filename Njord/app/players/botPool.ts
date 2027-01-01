@@ -17,18 +17,27 @@
 
 import { readFileSync } from 'node:fs';
 import type { PolicySettings } from 'rs-mahjong-bot-node';
+import type { OnlineRank } from 'tsclients/proto/frey.pb';
 import { isPoolBotId, type PoolBotProfile } from '../../../Common/botPool';
 import { guestCharacter, guestName } from '../../../Common/guests';
 import { onlineRanks, rankEntryRating } from '../../../Common/gaming/rating';
 import defaults from '../../config/bot-pool.json';
 
 export type BotDelay = { min: number; max: number };
-export type PoolBot = PoolBotProfile & { policy: PolicySettings; responseDelayMs: BotDelay };
+export type BotPoolTier = 'beginner' | 'regular';
+export type PoolBot = PoolBotProfile & {
+  pool: BotPoolTier;
+  policy: PolicySettings;
+  responseDelayMs: BotDelay;
+};
 export type BotPoolConfig = { enabled: boolean; bots: PoolBot[] };
 export const poolBotLease = (id: number) => `njord:pool_bot:${id}`;
 export const poolWaitDeadlines = 'njord:pool_wait_deadlines';
+export const poolWaitTiers = 'njord:pool_wait_tiers';
 export const poolLeaseSeconds = 6 * 3600;
 export const poolWaitMs = (random = Math.random) => 30000 + Math.floor(random() * 31) * 1000;
+export const botPoolForRank = (rank: OnlineRank = 'NOVICE'): BotPoolTier =>
+  rank === 'NOVICE' || rank === 'ROOKIE' ? 'beginner' : 'regular';
 
 const otherCharacters = [
   ...Array.from({ length: 12 }, (_, i) => `female${i + 3}`),
@@ -59,7 +68,7 @@ export function parseBotPool(value: unknown): BotPoolConfig {
     return fail('enabled and bots are required');
   if (data.bots.length > 512) return fail('at most 512 profiles');
   const ids = new Set<number>();
-  const bots = data.bots.map((item: unknown) => {
+  const bots = data.bots.map((item: unknown): PoolBot => {
     if (!item || typeof item !== 'object') return fail('profile must be an object');
     const bot = item as Partial<PoolBot>;
     if (!isPoolBotId(bot.id ?? 0) || ids.has(bot.id!))
@@ -84,6 +93,8 @@ export function parseBotPool(value: unknown): BotPoolConfig {
     const coins = bot.coins ?? 1000;
     if (!Number.isSafeInteger(coins) || coins < 0 || coins > 1_000_000)
       return fail('coins must be 0..1000000');
+    const pool = bot.pool ?? 'beginner';
+    if (pool !== 'beginner' && pool !== 'regular') return fail('unknown pool');
     const policy = bot.policy ?? {};
     const allowed = [
       'defenceEnabled',
@@ -124,7 +135,8 @@ export function parseBotPool(value: unknown): BotPoolConfig {
       rank: bot.rank!,
       rating,
       coins,
-      policy: { ...policy },
+      pool,
+      policy: { lookahead: pool === 'beginner' ? 1 : 2, ...policy },
       responseDelayMs: { ...delay },
     };
   });

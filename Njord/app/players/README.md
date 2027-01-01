@@ -40,6 +40,12 @@ dependency and container setup.
 Rust worker passes its own settings to the stateless package and retains a separate
 context. The common-lobby coordinator leases configured identities without creating
 Frey accounts. See `../../config/bot-pool.json` and the service README.
+Profiles select the `beginner` or `regular` pool. Their default lookahead is one
+or two draws respectively; the bundled roster has thirty beginner and fifteen regular profiles
+with varied defence, danger thresholds and response delays. The coordinator uses
+the queued humans' authoritative gaming ranks, with beginner bots for mixed tables
+that include Novice, Rookie or guest players. A busy pool never borrows profiles
+from the other tier.
 
 ## Rust policy adapter
 

@@ -19,6 +19,7 @@ import {
   RecordGamingSession,
   RecordFriendlySession,
   RecordPracticeSession,
+  GetGamingRatings,
 } from 'tsclients/proto/mimir.pb';
 import type { RecordOnlineSessionPayload } from 'tsclients/proto/frey.pb';
 import type { ClientConfiguration } from 'twirpscript';
@@ -49,6 +50,12 @@ export class GamingSessions {
           signal: AbortSignal.timeout(10000),
         }),
     };
+  }
+  async getRatings(personIds: number[]) {
+    const registered = personIds.filter((id) => id > 0);
+    return registered.length
+      ? (await GetGamingRatings({ personIds: registered }, this.configuration)).ratings
+      : [];
   }
   async record(payload: RecordOnlineSessionPayload) {
     const pending = payload.practice

@@ -149,9 +149,13 @@ the common lobby retains its separate rules button.
 `config/bot-pool.json` configures automatic queue filling. Workers load it on startup;
 `NJORD_BOT_POOL_FILE` can select an external JSON file instead of the bundled defaults.
 Restart the workers after changing configuration. `enabled: false` disables filling.
-The default roster contains 30 profiles with Latin, Japanese, Chinese and Korean
-handles. These names are used literally, without translation. Each session chooses
-NoName with Haruka in 70% of bot seats. The other 30% retain their pool handle and
+The default roster contains 45 profiles with Latin, Japanese, Chinese and Korean
+handles, split into 30 beginner and 15 regular bots. Each profile selects its
+`pool` (`beginner` or `regular`); omitted pool fields default to `beginner` for
+existing external configurations. Beginner policies default to one-draw lookahead,
+regular policies to two-draw lookahead. Both rosters vary defence, danger tolerance
+and response timing. These names are used literally, without translation. Each
+session chooses NoName with Haruka in 70% of bot seats. The other 30% retain their pool handle and
 choose Haruka (40%), Midori (50%), or uniformly one of the other sixteen teammates
 (10%). These choices use the main outfits and remain fixed in that session's
 profiles, snapshots, spectator feed and replay. Configured character IDs remain
@@ -172,10 +176,15 @@ Positive danger adjustments are more aggressive; negative adjustments fold earli
 `responseDelayMs: { min, max }` controls reaction timing within 0..5,000 ms.
 These options use the policy API in the published `rs-mahjong-bot-node` 0.1.0 package.
 
-Each human request receives one random 30–60 second deadline, retained across worker
-changes. Expiry fills only vacant seats; waiting humans and pending human requests
+Each human request receives one random 30–60 second deadline and a pool tier based
+on the authoritative Mimir gaming rank, retained across worker changes. Novice,
+Rookie and guest players use beginner bots; Advanced, Expert, Master and Grandmaster
+players use regular bots. Humans keep the shared common-lobby queue. A mixed-rank
+table uses beginner bots if any seated human belongs to the beginner tier.
+Ranks are loaded before acquiring the matchmaking lock.
+Expiry fills only vacant seats; waiting humans and pending human requests
 take priority. Bots never enter the human queue. A profile is leased to one session
-at a time; when the available pool cannot fill a table, people continue waiting for
+at a time; when the selected pool cannot fill a table, people continue waiting for
 humans or a free profile. Event lobbies, tournaments, explicit AI practice, and
 character challenges keep their existing behavior. Normal common-lobby rules apply.
 

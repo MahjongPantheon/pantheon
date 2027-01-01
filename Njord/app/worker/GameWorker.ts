@@ -102,11 +102,17 @@ export class GameWorker implements IGameWorker {
     poolConfig?: BotPoolConfig
   ) {
     if (poolConfig?.enabled)
-      this.botPool = new BotPoolCoordinator(_redisClient, poolConfig, async (id, players, bots) => {
-        const seats = this._assignStartingSeats(players);
-        await this._startNewGame(0, seats, undefined, { id, bots });
-        this._onNewGameStarted?.(id);
-      });
+      this.botPool = new BotPoolCoordinator(
+        _redisClient,
+        poolConfig,
+        async (id, players, bots) => {
+          const seats = this._assignStartingSeats(players);
+          await this._startNewGame(0, seats, undefined, { id, bots });
+          this._onNewGameStarted?.(id);
+        },
+        Math.random,
+        async (id) => (await ratings?.getRatings([id]))?.[0]?.rank ?? 'NOVICE'
+      );
   }
 
   protected _onActionCompleted?: () => void;
@@ -667,12 +673,10 @@ export class GameWorker implements IGameWorker {
         ?.isTournament
     )
       throw new Error('Online tournaments use seated Ready confirmations');
-    if (lobbyId === 0) {
-      if (action === 'add') await this.botPool?.queued(playerId);
-    }
     let acquired = false;
     let ready: LobbyEventEgressMatchReady | undefined;
     try {
+      if (lobbyId === 0 && action === 'add') await this.botPool?.queued(playerId);
       // Contention is not a failed request: retain it while the current seat claim finishes.
       for (let attempt = 0; attempt < 1200; attempt++) {
         if ((await this._redisClient.incr(matchmakingLock(lobbyId))) === 1) {

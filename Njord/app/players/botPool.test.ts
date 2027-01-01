@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { loadBotPool, parseBotPool, poolWaitMs, poolBotForMatch } from './botPool';
+import { loadBotPool, parseBotPool, poolWaitMs, poolBotForMatch, botPoolForRank } from './botPool';
 
 const profile = { id: -1001, name: 'Sample', characterId: 'female7', rank: 'ADVANCED' };
 
@@ -75,12 +75,52 @@ it('loads the configured roster and derives starting RP without creating account
   expect(parseBotPool({ enabled: false, bots: [] })).toEqual({ enabled: false, bots: [] });
 });
 
+it('provides thirty beginner and fifteen regular bots with tier-specific lookahead and varied policies', () => {
+  const { bots } = loadBotPool({});
+  for (const tier of ['beginner', 'regular'] as const) {
+    const profiles = bots.filter((bot) => bot.pool === tier);
+    expect(profiles).toHaveLength(tier === 'beginner' ? 30 : 15);
+    expect(profiles.every((bot) => bot.policy.lookahead === (tier === 'beginner' ? 1 : 2))).toBe(
+      true
+    );
+    expect(new Set(profiles.map((bot) => JSON.stringify(bot.policy))).size).toBeGreaterThan(3);
+    expect(profiles.some((bot) => bot.policy.defenceEnabled === false)).toBe(true);
+    expect(profiles.some((bot) => bot.policy.tenpaiDangerAdjustment === 1)).toBe(true);
+    expect(profiles.some((bot) => bot.policy.twoShantenDangerAdjustment === -1)).toBe(true);
+  }
+});
+
+it('defaults lookahead from the selected pool and keeps legacy profiles in the beginner pool', () => {
+  const legacy = parseBotPool({ enabled: true, bots: [profile] }).bots[0];
+  expect(legacy).toMatchObject({ pool: 'beginner', policy: { lookahead: 1 } });
+  const regular = parseBotPool({
+    enabled: true,
+    bots: [{ ...profile, pool: 'regular', policy: { tenpaiDangerAdjustment: 1 } }],
+  }).bots[0];
+  expect(regular).toMatchObject({
+    pool: 'regular',
+    policy: { lookahead: 2, tenpaiDangerAdjustment: 1 },
+  });
+});
+
+it.each([
+  ['NOVICE', 'beginner'],
+  ['ROOKIE', 'beginner'],
+  ['ADVANCED', 'regular'],
+  ['EXPERT', 'regular'],
+  ['MASTER', 'regular'],
+  ['GRANDMASTER', 'regular'],
+] as const)('uses the %s rank to select the %s pool', (rank, pool) => {
+  expect(botPoolForRank(rank)).toBe(pool);
+});
+
 it.each([
   { id: 1 },
   { id: -1 },
   { id: -1000001 },
   { name: '' },
   { rank: 'ADMIN' },
+  { pool: 'unknown' },
   { characterId: '../../x' },
   { rating: 1.2345 },
   { coins: -1 },

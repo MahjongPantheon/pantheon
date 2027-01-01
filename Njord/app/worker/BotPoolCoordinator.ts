@@ -16,6 +16,7 @@
  */
 
 import { v4 } from 'uuid';
+import type { OnlineRank } from 'tsclients/proto/frey.pb';
 import type { IRedisClient } from '../util/RedisClient';
 import { friendlyPlayer } from '../friendly/FriendlyRooms';
 import {
@@ -30,8 +31,11 @@ import {
   poolBotLease,
   poolLeaseSeconds,
   poolWaitDeadlines,
+  poolWaitTiers,
   poolWaitMs,
   poolBotForMatch,
+  botPoolForRank,
+  type BotPoolTier,
   type BotPoolConfig,
   type PoolBot,
 } from '../players/botPool';
@@ -49,18 +53,30 @@ export class BotPoolCoordinator {
     private readonly redis: IRedisClient,
     private readonly config: BotPoolConfig,
     private readonly startMatch: (id: string, players: number[], bots: PoolBot[]) => Promise<void>,
-    private readonly random = Math.random
+    private readonly random = Math.random,
+    private readonly loadRank: (id: number) => Promise<OnlineRank> = async () => 'NOVICE'
   ) {}
 
-  queued(id: number) {
-    return this.redis.hSetNX(poolWaitDeadlines, String(id), Date.now() + poolWaitMs(this.random));
+  async queued(id: number) {
+    await this.redis.hSetNX(poolWaitDeadlines, String(id), Date.now() + poolWaitMs(this.random));
+    await this.loadTier(id);
   }
-  removed(id: number) {
-    return this.redis.hDel(poolWaitDeadlines, String(id));
+  private async loadTier(id: number) {
+    if (await this.redis.hExists(poolWaitTiers, String(id))) return;
+    const rank = id > 0 ? await this.loadRank(id) : 'NOVICE';
+    await this.redis.hSetNX(poolWaitTiers, String(id), botPoolForRank(rank));
+  }
+  async removed(id: number) {
+    await this.redis.hDel(poolWaitDeadlines, String(id));
+    await this.redis.hDel(poolWaitTiers, String(id));
   }
 
   async tick() {
     if (!this.config.enabled || !this.config.bots.length) return;
+    // Load missing ranks before acquiring the queue lock, including pre-upgrade requests.
+    const waiting = await this.redis.get<number[]>(matchmakingData(0), []);
+    if (waiting.length >= 4) return;
+    for (const id of waiting) await this.loadTier(id);
     const lock = matchmakingLock(0);
     const count = await this.redis.incr(lock);
     if (count !== 1) {
@@ -86,7 +102,15 @@ export class BotPoolCoordinator {
       if (humans.length !== queue.length) await this.redis.set(matchmakingData(0), humans);
       if (!humans.length) return;
       const deadlines = await this.redis.hGetAll<number>(poolWaitDeadlines);
-      for (const id of humans) if (deadlines[id] === undefined) await this.queued(id);
+      for (const id of humans)
+        if (deadlines[id] === undefined)
+          await this.redis.hSetNX(
+            poolWaitDeadlines,
+            String(id),
+            Date.now() + poolWaitMs(this.random)
+          );
+      const tiers = await this.redis.hGetAll<BotPoolTier>(poolWaitTiers);
+      if (humans.some((id) => !tiers[id])) return;
       if (!humans.some((id) => deadlines[id] !== undefined && deadlines[id] <= Date.now())) return;
       // Requests record intent before taking the queue lock. Let those humans finish
       // joining rather than claim their seats while they are waiting for this lock.
@@ -99,8 +123,10 @@ export class BotPoolCoordinator {
         )
           return;
       }
+      const tier = humans.some((id) => tiers[id] === 'beginner') ? 'beginner' : 'regular';
       const available: PoolBot[] = [];
       for (const bot of this.config.bots) {
+        if (bot.pool !== tier) continue;
         const key = poolBotLease(bot.id);
         const lease = await this.redis.get<string | null>(key, null);
         if (!lease) {

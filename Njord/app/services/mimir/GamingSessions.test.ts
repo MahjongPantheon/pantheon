@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { RecordOnlineSessionResponse } from 'tsclients/proto/frey.pb';
+import { RecordOnlineSessionResponse, GetOnlineRatingsResponse } from 'tsclients/proto/frey.pb';
 import {
   GamingSessions,
   pendingGamingSessions,
@@ -25,6 +25,24 @@ import {
 import { RedisClientMock } from '../../util/RedisClient';
 
 afterEach(() => vi.restoreAllMocks());
+
+it('loads authoritative ranks from Mimir and excludes guest identities', async () => {
+  const ratings = [{ personId: 7, rank: 'EXPERT' as const, rating: 1000 }];
+  const fetcher = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+    new Response(new Uint8Array(GetOnlineRatingsResponse.encode({ ratings })), {
+      headers: { 'Content-Type': 'application/protobuf' },
+    })
+  );
+  const sessions = new GamingSessions({ MIMIR_URL_INTERNAL: 'http://mimir.test' });
+  expect(await sessions.getRatings([-1000001])).toEqual([]);
+  expect(fetcher).not.toHaveBeenCalled();
+  expect(await sessions.getRatings([7, -1000001])).toEqual(ratings);
+  expect(fetcher).toHaveBeenCalledOnce();
+  expect(String(fetcher.mock.calls[0][0])).toBe(
+    'http://mimir.test/v2/common.Mimir/GetGamingRatings'
+  );
+});
+
 it.each(['friendly', 'practice'] as const)(
   'retries %s history only through its dedicated RPC and never falls back to ranked settlement',
   async (mode) => {
