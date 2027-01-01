@@ -339,13 +339,19 @@ async function checkBalanceTransition(page: Page, screen: 'shop' | 'messages') {
   expect(trace.done).toBe(true);
   const after = (await interfaceControls(page)).find((control) => control.name === 'coin-count')!
     .bounds.x;
-  expect(after).not.toBe(before);
   expect(trace.samples.every((sample) => sample.alpha === 1)).toBe(true);
-  expect(
-    trace.samples.some(
-      (sample) => sample.phase === 'moving' && sample.x !== before && sample.x !== after
-    )
-  ).toBe(true);
+  if (screen === 'shop') {
+    // Both destinations retain Settings and Mail, so shared balances stay put.
+    expect(after).toBe(before);
+    expect(trace.samples.every((sample) => sample.x === before)).toBe(true);
+  } else {
+    expect(after).not.toBe(before);
+    expect(
+      trace.samples.some(
+        (sample) => sample.phase === 'moving' && sample.x !== before && sample.x !== after
+      )
+    ).toBe(true);
+  }
   const controls = await canvasUi(page).all();
   const header = controls.find((control) => control.name === 'menu-header')!;
   for (const name of ['ticket-SILVER', 'ticket-GOLD', 'coin-count', 'gem-count']) {

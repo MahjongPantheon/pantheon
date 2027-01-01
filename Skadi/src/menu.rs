@@ -58,10 +58,7 @@ impl Ui {
     let guest = s["guest"].yes();
     let zen = s["zen"].yes();
     let account = &s["account"];
-    let settings = !matches!(
-      screen,
-      "SILVER" | "GOLD" | "characters" | "draw-result" | "shop"
-    );
+    let settings = !matches!(screen, "SILVER" | "GOLD" | "characters" | "draw-result");
     let mut items = vec![];
     let mut item = |id: &str,
                     command: &str,
