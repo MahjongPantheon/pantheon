@@ -15,7 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { authUi, createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
+import {
+  authUi,
+  chooseLogin,
+  createReturningSkadiAccounts as createTestAccounts,
+} from './utils/skadi-auth';
 import { interfaceControls, interfaceScreen } from './utils/skadi-interface';
 import {
   OnlineShopCollection,
@@ -684,6 +688,7 @@ test.describe('Skadi deterministic scene', () => {
     });
     const ui = canvasUi(page);
     await page.goto(process.env.SKADI_URL!);
+    await chooseLogin(page);
     await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
     await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
     await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();

@@ -15,7 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { authUi, createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
+import {
+  authUi,
+  chooseLogin,
+  createReturningSkadiAccounts as createTestAccounts,
+} from './utils/skadi-auth';
 import { test } from './utils/addon-test';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { clickInterface, interfaceControls, interfaceScreen } from './utils/skadi-interface';
@@ -332,6 +336,7 @@ test('gaming profile opens from the player name on home and lobby screens, with 
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(process.env.SKADI_URL!);
   await interfaceScreen(page, 'login');
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await clickInterface(page, 'login-submit');

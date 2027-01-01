@@ -17,7 +17,7 @@
 
 import { test } from './utils/addon-test';
 import { expect } from '@playwright/test';
-import { authUi } from './utils/skadi-auth';
+import { authUi, chooseLogin } from './utils/skadi-auth';
 import { canvasUi, expect as canvasExpect } from './utils/skadi-canvas';
 
 test('the native login panel fades out for 200 ms and releases its input immediately', async ({
@@ -37,9 +37,7 @@ test('the native login panel fades out for 200 ms and releases its input immedia
     };
   });
   await page.goto(process.env.SKADI_URL!);
-  const form = authUi(page);
-  await expect(form.getByLabel('Email', { exact: true })).toBeVisible();
-  await form.getByRole('button', { name: 'Play anonymously', exact: true }).click();
+  await chooseLogin(page, 'guest');
   const overlay = page.locator('.skadiLoginOverlay');
   await expect(overlay).toHaveAttribute('inert', '');
   expect(
@@ -52,176 +50,163 @@ test('the native login panel fades out for 200 ms and releases its input immedia
   ).toBeVisible();
 });
 
-test.describe('native login tabs', () => {
-  const viewport = { width: 1280, height: 768 };
-  test.use({ viewport, deviceScaleFactor: 2 });
-  test('SKADI-111: joined tabs preserve credentials and fit both native form sizes', async ({
-    page,
-  }) => {
-    test.setTimeout(120000);
-    await page.goto(process.env.SKADI_URL!);
-    const form = authUi(page);
-    const emailTab = form.getByRole('tab', { name: 'Log in with email', exact: true });
-    const codeTab = form.getByRole('tab', { name: 'Log in with code phrase', exact: true });
-    const registerTab = form.getByRole('tab', { name: 'Register', exact: true });
-    await expect(emailTab).toBeVisible({ timeout: 30000 });
+test('SKADI-111: login choices, Back and Continue preserve drafts and fit desktop and mobile', async ({
+  page,
+}) => {
+  await page.goto(process.env.SKADI_URL!);
+  const form = authUi(page);
+  await expect(form.getByRole('radio')).toHaveCount(5);
+  await expect(form.getByLabel('Email', { exact: true })).toHaveCount(0);
+  await expect(form.getByRole('button', { name: 'Play anonymously', exact: true })).toHaveCount(0);
+  await expect(form.getByRole('tab')).toHaveCount(0);
+  await expect(form.getByRole('radio').nth(0)).toBeChecked();
+  await form.getByRole('radio').nth(0).focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(form.getByRole('radio').nth(1)).toBeChecked();
+  await page.keyboard.press('ArrowDown');
+  await expect(form.getByRole('radio').nth(2)).toBeChecked();
+  await page.keyboard.press('Enter');
+  const phrase = form.getByLabel('Code phrase', { exact: true });
+  await expect(phrase).toBeFocused();
+  await phrase.fill('visible pasted phrase');
+  await expect(phrase).toHaveAttribute('type', 'text');
+  await expect(phrase).toHaveAttribute('autocapitalize', 'none');
+  await form.getByRole('button', { name: 'Back', exact: true }).click();
+  await expect(form.getByRole('radio').nth(2)).toBeChecked();
+  await chooseLogin(page);
+  const email = form.getByLabel('Email', { exact: true });
+  const password = form.getByLabel('Password', { exact: true });
+  await email.fill('draft@example.test');
+  await password.fill('retained password');
+  await chooseLogin(page, 'register');
+  const username = form.getByLabel('Username', { exact: true });
+  await username.fill('DraftPlayer');
+  await chooseLogin(page, 'code');
+  await expect(phrase).toHaveValue('visible pasted phrase');
+  await chooseLogin(page);
+  await expect(email).toHaveValue('draft@example.test');
+  await expect(password).toHaveValue('retained password');
+  for (const viewport of [
+    { width: 1280, height: 768 },
+    { width: 960, height: 640 },
+    { width: 640, height: 360 },
+  ]) {
+    await page.setViewportSize(viewport);
+    const geometry = await form.locator('.embeddedAuth').evaluate((root) => ({
+      width: root.clientWidth,
+      scrollWidth: root.scrollWidth,
+      controls: [...root.querySelectorAll('input, button')].map((element) => {
+        const { x, right, width } = element.getBoundingClientRect();
+        return { x, right, width };
+      }),
+    }));
+    expect(geometry.scrollWidth).toBe(geometry.width);
+    expect(
+      geometry.controls.every((control) => control.x >= 0 && control.right <= geometry.width)
+    ).toBe(true);
+    await expect(form.getByRole('button', { name: 'Back', exact: true })).toBeVisible();
+  }
+  await chooseLogin(page, 'register');
+  await expect(username).toHaveValue('DraftPlayer');
+  await username.fill('');
+  await form.getByRole('button', { name: 'Confirm', exact: true }).click();
+  await expect(form.getByRole('alert')).toBeVisible();
+  await form.getByRole('button', { name: 'Back', exact: true }).click();
+  await expect(form.getByRole('alert')).toHaveCount(0);
+  await expect(form.getByTestId('forseti-login-continue')).toBeVisible();
+  for (const viewport of [
+    { width: 640, height: 360 },
+    { width: 568, height: 320 },
+    { width: 1024, height: 300 },
+  ]) {
+    await page.setViewportSize(viewport);
     await expect
       .poll(() =>
-        page.evaluate(async () => {
-          const path = '/app/testing/sceneInspection.ts';
-          const { currentScene } = await import(path);
-          return currentScene()?.status().loading;
+        form.locator('.embeddedAuth').evaluate((root) => {
+          const controls = [...root.querySelectorAll('input, button')];
+          return (
+            root.scrollWidth <= window.innerWidth &&
+            document.documentElement.scrollHeight <= window.innerHeight &&
+            controls.every((control) => {
+              const bounds = control.getBoundingClientRect();
+              return bounds.top >= 0 && bounds.bottom <= window.innerHeight;
+            })
+          );
         })
       )
-      .toBe(false);
-    await canvasExpect(
-      canvasUi(page).getByRole('button', { name: 'Settings', exact: true })
-    ).toBeHidden();
-    await page.locator('.applicationCanvas').focus();
-    await page.keyboard.press('Tab');
-    await canvasExpect(
-      canvasUi(page).getByRole('button', { name: 'Language', exact: true })
-    ).toBeFocused();
-    await page.keyboard.press('Tab');
-    await expect(emailTab).toBeFocused();
-    await expect(form.locator('header, nav, footer, h1, h2')).toHaveCount(0);
-    const email = form.getByLabel('Email', { exact: true });
-    const password = form.getByLabel('Password', { exact: true });
-    await expect(email).toHaveAttribute('placeholder', 'Email');
-    await expect(password).toHaveAttribute('placeholder', 'Password');
-    await expect(form.locator('label')).toHaveCount(0);
-    await email.fill('draft@example.test');
-    await password.fill('retained password');
-    const emailHeight = (await page.locator('.skadiLoginPanel').boundingBox())!.height;
-    const checkGeometry = async () => {
-      // Reuse the same form for layout coverage; keyboard and draft behavior
-      // does not change with viewport size and only needs one complete journey.
-      for (const size of [viewport, { width: 960, height: 640 }]) {
-        await page.setViewportSize(size);
-        const geometry = await form.locator('.embeddedAuth').evaluate((root) => {
-          const fields = root.querySelector('.embeddedAuth-fields')!;
-          const rows = [...fields.children].map((element) => element.getBoundingClientRect());
-          const panel = root.querySelector('.embeddedAuth-panel')!;
-          const bounds = (element: Element) => {
-            const { x, y, width, height } = element.getBoundingClientRect();
-            return { x, y, width, height };
-          };
-          return {
-            bounds: bounds(root),
-            selected: bounds(root.querySelector('[role="tab"][aria-selected="true"]')!),
-            unselected: bounds(root.querySelector('[role="tab"][aria-selected="false"]')!),
-            panel: bounds(panel),
-            action: bounds(panel.querySelector('button[type="submit"]')!),
-            field: bounds(panel.querySelector('input')!),
-            guest: bounds(root.querySelector('.embeddedAuth-guest')!),
-            gaps: rows.slice(1).map((row, index) => row.top - rows[index].bottom),
-            bottom: panel.getBoundingClientRect().bottom - rows.at(-1)!.bottom,
-            cuts: [panel, ...root.querySelectorAll('button')].map(
-              (element) => getComputedStyle(element).clipPath
-            ),
-            backgrounds: [
-              document.documentElement,
-              document.body,
-              document.querySelector('#forseti-root')!,
-            ].map((element) => getComputedStyle(element).backgroundColor),
-          };
-        });
-        expect(geometry.gaps.every((gap) => gap === 16)).toBe(true);
-        expect(geometry.bottom).toBe(17);
-        expect(geometry.cuts.every((cut) => cut === 'none')).toBe(true);
-        expect(geometry.backgrounds).toEqual([
-          'rgba(0, 0, 0, 0)',
-          'rgba(0, 0, 0, 0)',
-          'rgba(0, 0, 0, 0)',
-        ]);
-        await expect
-          .poll(async () =>
-            Math.abs(
-              (await page.locator('.skadiLoginPanel').boundingBox())!.height -
-                geometry.bounds.height
-            )
-          )
-          .toBeLessThanOrEqual(1);
-        const { selected, unselected, action, field, guest, panel } = geometry;
-        expect(selected.height - unselected.height).toBe(3);
-        expect(selected.y + selected.height).toBe(unselected.y + unselected.height);
-        expect(action.width).toBeLessThan(field.width);
-        expect(action.x + action.width).toBe(field.x + field.width);
-        expect(guest.width).toBeLessThan(panel.width);
-        expect(guest.y - panel.y - panel.height).toBe(44);
-        expect(guest.x + guest.width).toBe(panel.x + panel.width);
-      }
-      await page.setViewportSize(viewport);
-    };
-    await checkGeometry();
-    await page.screenshot({ path: test.info().outputPath('email-tabs.png') });
-    await codeTab.click();
-    const phrase = form.getByLabel('Code phrase', { exact: true });
-    await phrase.fill('retained phrase');
-    await expect(form.getByText('Code phrase', { exact: true })).toHaveCount(0);
-    await checkGeometry();
-    expect((await page.locator('.skadiLoginPanel').boundingBox())!.height).toBeLessThan(
-      emailHeight
+      .toBe(true);
+  }
+  await page.screenshot({ path: test.info().outputPath('login-choices-mobile.png') });
+});
+
+for (const [language, back, next] of [
+  ['ru', 'Назад', 'Продолжить'],
+  ['be', 'Назад', 'Працягнуць'],
+  ['de', 'Zurück', 'Weiter'],
+  ['ko', '뒤로', '계속'],
+  ['jp', '戻る', '続ける'],
+  ['cn', '返回', '继续'],
+]) {
+  test(`landscape login choices fit without scrolling in ${language}`, async ({
+    page,
+    context,
+  }) => {
+    await context.addCookies([
+      { name: 'lng', value: language, domain: process.env.COOKIE_DOMAIN!, path: '/' },
+    ]);
+    await page.goto(process.env.SKADI_URL!);
+    const form = authUi(page);
+    await expect(form.getByTestId('forseti-login-continue')).toBeVisible();
+    await expect(form.getByTestId('forseti-login-continue')).toHaveText(next);
+    await expect(form.getByRole('radio').first()).not.toHaveAccessibleName(
+      'I have a Pantheon account (email/password)'
     );
-    await codeTab.focus();
-    await page.keyboard.press('ArrowLeft');
-    await expect(emailTab).toBeFocused();
-    await expect(email).toHaveValue('draft@example.test');
-    await expect(password).toHaveValue('retained password');
-    await page.keyboard.press('Tab');
-    await expect(email).toBeFocused();
-    await codeTab.click();
-    await expect(phrase).toHaveValue('retained phrase');
-    await page.keyboard.press('End');
-    await expect(registerTab).toBeFocused();
-    await form.getByLabel('Username', { exact: true }).fill('TabPlayer');
-    await checkGeometry();
-    const guest = form.getByRole('button', { name: 'Play anonymously', exact: true });
-    expect(await guest.evaluate((element) => !!element.closest('[role="tabpanel"]'))).toBe(false);
-    await expect(form.getByRole('button', { name: 'Back to login', exact: true })).toHaveCount(0);
-    await page.screenshot({ path: test.info().outputPath('register-tab.png') });
-    await canvasExpect(
-      canvasUi(page).getByRole('button', { name: 'Settings', exact: true })
-    ).toBeHidden();
-    await registerTab.focus();
-    await page.keyboard.press('Home');
-    await expect(emailTab).toBeFocused();
-    await expect(email).toHaveValue('draft@example.test');
-    await page.setViewportSize({ width: 640, height: 960 });
-    await expect(page.locator('.skadiLoginOverlay')).toBeVisible();
-    await expect(email).toHaveValue('draft@example.test');
-    await page.setViewportSize(viewport);
-    await expect(email).toHaveValue('draft@example.test');
-    await registerTab.click();
-    await expect(form.getByLabel('Username', { exact: true })).toHaveValue('TabPlayer');
-    await form.getByLabel('Username', { exact: true }).fill('');
-    await form.getByRole('button', { name: 'Confirm', exact: true }).click();
-    const error = form.getByRole('alert');
-    await expect(error).toBeVisible();
-    for (const size of [viewport, { width: 960, height: 640 }]) {
-      await page.setViewportSize(size);
-      const { errorBounds, actionBounds, fieldBounds } = await form
-        .locator('.embeddedAuth')
-        .evaluate((root) => {
-          const bounds = (element: Element) => {
-            const { x, y, width, height } = element.getBoundingClientRect();
-            return { x, y, width, height };
-          };
-          return {
-            errorBounds: bounds(root.querySelector('[role="alert"]')!),
-            actionBounds: bounds(root.querySelector('button[type="submit"]')!),
-            fieldBounds: bounds(root.querySelector('input')!),
-          };
-        });
-      expect(errorBounds.x).toBe(fieldBounds.x);
-      expect(errorBounds.x + errorBounds.width).toBeLessThan(actionBounds.x);
-      expect(errorBounds.y + errorBounds.height / 2).toBeCloseTo(
-        actionBounds.y + actionBounds.height / 2,
-        0
-      );
-      await page.screenshot({ path: test.info().outputPath(`inline-error-${size.width}.png`) });
+    for (const viewport of [
+      { width: 640, height: 360 },
+      { width: 568, height: 320 },
+      { width: 1024, height: 300 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await expect
+        .poll(() =>
+          form.locator('.embeddedAuth').evaluate((root) => {
+            const controls = [...root.querySelectorAll('input, button')];
+            return (
+              root.scrollWidth <= window.innerWidth &&
+              document.documentElement.scrollHeight <= window.innerHeight &&
+              controls.every((control) => {
+                const bounds = control.getBoundingClientRect();
+                return bounds.top >= 0 && bounds.bottom <= window.innerHeight;
+              })
+            );
+          })
+        )
+        .toBe(true);
     }
+    await chooseLogin(page);
+    await expect(form.getByTestId('forseti-login-back')).toHaveText(back);
+    await form.getByTestId('forseti-login-back').click();
+    await expect(form.getByTestId('forseti-login-continue')).toHaveText(next);
   });
+}
+
+test('Pantheon registration opens the ordinary Forseti sign-up page from Continue', async ({
+  page,
+  context,
+}) => {
+  await page.goto(process.env.SKADI_URL!);
+  const opened = context.waitForEvent('page');
+  await chooseLogin(page, 'signup');
+  const signup = await opened;
+  try {
+    await signup.waitForURL(new URL('/profile/signup', process.env.FORSETI_URL).href);
+    await expect(signup.getByTestId('forseti-signup-email')).toBeVisible();
+    await expect(signup.getByTestId('forseti-signup-password')).toBeVisible();
+    await expect(authUi(page).getByTestId('forseti-login-continue')).toBeVisible();
+    expect(await signup.evaluate(() => window.opener)).toBeNull();
+  } finally {
+    await signup.close();
+  }
 });
 
 test('iframe loading indicator waits for the isolated form and rejects forged readiness', async ({
@@ -253,7 +238,7 @@ test('iframe loading indicator waits for the isolated form and rejects forged re
     });
     await expect(loading).toBeVisible();
     release();
-    await expect(authUi(page).getByLabel('Email', { exact: true })).toBeVisible();
+    await expect(authUi(page).getByTestId('forseti-login-continue')).toBeVisible();
     await expect(loading).toBeHidden();
   } finally {
     release();

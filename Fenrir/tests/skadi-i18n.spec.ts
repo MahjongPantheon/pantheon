@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { authUi } from './utils/skadi-auth';
+import { authUi, chooseLogin } from './utils/skadi-auth';
 import { test } from './utils/addon-test';
 import { readFileSync } from 'node:fs';
 import { canvasUi, expect } from './utils/skadi-canvas';
@@ -33,6 +33,7 @@ test('the login language popup updates Forseti, blocks the form and keeps the se
   ]);
   await page.goto(process.env.SKADI_URL!);
   const ui = canvasUi(page);
+  await chooseLogin(page);
   const email = authUi(page).getByLabel('Email', { exact: true });
   await expect(email).toBeVisible({ timeout: 30_000 });
   await email.fill('visitor@example.com');
@@ -56,6 +57,7 @@ test('the login language popup updates Forseti, blocks the form and keeps the se
     (await context.cookies(process.env.SKADI_URL)).find((cookie) => cookie.name === 'lng')?.value
   ).toBe('ru');
   await page.reload();
+  await chooseLogin(page);
   await expect(authUi(page).getByLabel('Пароль', { exact: true })).toBeVisible({ timeout: 30_000 });
   await ui.getByRole('button', { name: 'Язык', exact: true }).click();
   await expect(ui.getByRole('radio', { name: 'Русский', exact: true })).toHaveAttribute(
@@ -90,10 +92,13 @@ test('Skadi lobby language cards update the canvas and share preferences with Si
   ]);
   await page.goto(process.env.SKADI_URL!);
   const ui = canvasUi(page);
-  const guest = authUi(page).getByRole('button', { name: 'Play anonymously', exact: true });
+  const guest = authUi(page).getByRole('radio', {
+    name: "I'd like to play anonymously",
+    exact: true,
+  });
   await expect(guest).toBeVisible();
   await expect(ui.getByRole('button', { name: 'Settings', exact: true })).toBeHidden();
-  await guest.click();
+  await chooseLogin(page, 'guest');
   const message = ui.getByLabel('Message', { exact: true });
   await expect(message).toHaveCount(0);
   const canvas = await page.locator('.applicationCanvas').elementHandle();
@@ -401,6 +406,7 @@ test('changing language during a practice game retains the authenticated match',
   });
   await page.goto(process.env.SKADI_URL!);
   const ui = canvasUi(page);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();

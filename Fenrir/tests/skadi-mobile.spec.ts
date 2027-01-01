@@ -15,7 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { authUi, createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
+import {
+  authUi,
+  chooseLogin,
+  createReturningSkadiAccounts as createTestAccounts,
+} from './utils/skadi-auth';
 import { test, addonContext } from './utils/addon-test';
 import { expect, type BrowserContext } from '@playwright/test';
 import { canvasUi, expect as canvasExpect } from './utils/skadi-canvas';
@@ -173,9 +177,9 @@ for (const [name, userAgent, platform, mobile] of deviceProfiles)
       await page.goto(process.env.SKADI_URL!);
       const ui = canvasUi(page);
       await canvasExpect(
-        authUi(page).getByRole('button', { name: 'Play anonymously', exact: true })
+        authUi(page).getByRole('radio', { name: "I'd like to play anonymously", exact: true })
       ).toBeVisible({ timeout: 30000 });
-      await authUi(page).getByRole('button', { name: 'Play anonymously', exact: true }).click();
+      await chooseLogin(page, 'guest');
       await interfaceScreen(page, 'lobby');
       await canvasExpect(ui.getByRole('log', { name: 'Lobby chat', exact: true })).toHaveCount(0);
       await canvasExpect(ui.getByLabel('Message', { exact: true })).toHaveCount(0);
@@ -356,7 +360,7 @@ test('mobile mouse input selects tiles without invoking the desktop double-click
   }
 });
 
-test('SKADI-064: mobile passphrases use a native password input without a custom keyboard', async ({
+test('SKADI-064: mobile passphrases use a visible native text input without a custom keyboard', async ({
   browser,
 }) => {
   const context = await addonContext(browser, options);
@@ -364,11 +368,11 @@ test('SKADI-064: mobile passphrases use a native password input without a custom
     const page = await context.newPage();
     await page.goto(process.env.SKADI_URL!);
     const form = authUi(page);
-    await form.getByRole('tab', { name: 'Log in with code phrase', exact: true }).click();
+    await chooseLogin(page, 'code');
     const phrase = form.getByLabel('Code phrase', { exact: true });
     await phrase.fill('CID1234567-8af84-837589d9e90f7');
     await expect(phrase).toHaveValue('CID1234567-8af84-837589d9e90f7');
-    await expect(phrase).toHaveAttribute('type', 'password');
+    await expect(phrase).toHaveAttribute('type', 'text');
     expect((await canvasUi(page).all()).some((control) => control.name === 'canvas-keyboard')).toBe(
       false
     );
@@ -391,6 +395,7 @@ test('mobile email login uses an isolated Forseti iframe and returns to Skadi wi
     const dialog = page.getByRole('region', { name: 'Log in', exact: true });
     await expect(dialog).toBeVisible({ timeout: 30000 });
     const form = page.frameLocator('.skadiLoginPanel iframe');
+    await chooseLogin(page);
     await expect(form.getByTestId('forseti-login-email')).toBeVisible({ timeout: 30000 });
     await expect(form.locator('header, footer, nav, a')).toHaveCount(0);
     await page.evaluate(() => {

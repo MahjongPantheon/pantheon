@@ -16,7 +16,7 @@
  */
 
 import { OnlineAccount } from '../../Common/tsclients/proto/frey.pb';
-import { authUi } from './utils/skadi-auth';
+import { authUi, chooseLogin } from './utils/skadi-auth';
 import { test } from './utils/addon-test';
 import { type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
@@ -76,7 +76,8 @@ test.afterEach(async ({ page }) => {
 async function login(page: Page, scenario: string) {
   const account = fixtures.find((item) => item.scenario === scenario)!;
   await page.goto(process.env.SKADI_URL!);
-  await expect(authUi(page).getByLabel('Email', { exact: true })).toBeVisible({ timeout: 30000 });
+  await expect(authUi(page).getByTestId('forseti-login-continue')).toBeVisible({ timeout: 30000 });
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(account.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(account.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();

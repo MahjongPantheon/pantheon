@@ -22,6 +22,27 @@ import { canvasUi, expect } from './skadi-canvas';
 /** Authentication uses the real native controls hosted by Forseti. */
 export const authUi = (page: Page) => page.frameLocator('.skadiLoginPanel iframe');
 
+/** Choose an entry path using the same native controls as a player. */
+export async function chooseLogin(
+  page: Page,
+  choice: 'email' | 'code' | 'register' | 'signup' | 'guest' = 'email'
+) {
+  const form = authUi(page);
+  const field =
+    choice === 'email'
+      ? 'forseti-login-email'
+      : choice === 'code'
+        ? 'forseti-login-code'
+        : choice === 'register'
+          ? 'forseti-register-username'
+          : undefined;
+  if (field && (await form.getByTestId(field).isVisible())) return;
+  const back = form.getByTestId('forseti-login-back');
+  if (await back.isVisible()) await back.click();
+  await form.locator(`input[name="login-choice"][value="${choice}"]`).check();
+  await form.getByTestId('forseti-login-continue').click();
+}
+
 /** Ordinary game suites start with returning players; onboarding has its own fresh-account suite. */
 export async function createReturningSkadiAccounts(request: APIRequestContext, count: number) {
   const people = await createTestAccounts(request, count);

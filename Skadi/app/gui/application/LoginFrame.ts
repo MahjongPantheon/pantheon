@@ -152,15 +152,21 @@ export class LoginFrame {
     url.searchParams.set('nonce', this.nonce);
     if (import.meta.env.DEV && location.pathname === '/screen-preview')
       url.searchParams.set('preview', '1');
-    url.searchParams.set(
-      'tab',
-      this.model.screen === 'register' ? 'register' : this.model.loginMode
-    );
+    if (this.model.screen === 'register') url.searchParams.set('tab', 'register');
+    else if (
+      import.meta.env.DEV &&
+      location.pathname === '/screen-preview' &&
+      this.model.loginMode === 'code'
+    )
+      url.searchParams.set('tab', 'code');
     this.iframe = document.createElement('iframe');
     this.iframe.title = i18n._t('Log in');
     this.iframe.referrerPolicy = 'origin';
     this.iframe.allow = 'clipboard-write';
-    this.iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms');
+    this.iframe.setAttribute(
+      'sandbox',
+      'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox'
+    );
     this.iframe.style.visibility = 'hidden';
     this.iframe.src = url.href;
     this.panel.append(this.iframe);

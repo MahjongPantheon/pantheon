@@ -30,7 +30,7 @@ test('Skadi boots its expected build and exposes the native login form', async (
   if (process.env.SKADI_EXPECT_MODE)
     expect(development).toBe(process.env.SKADI_EXPECT_MODE === 'development');
   await page.goto(process.env.SKADI_URL!);
-  await expect(authUi(page).getByRole('button', { name: 'Log in', exact: true })).toBeVisible({
+  await expect(authUi(page).getByTestId('forseti-login-continue')).toBeVisible({
     timeout: 45_000,
   });
   await expect

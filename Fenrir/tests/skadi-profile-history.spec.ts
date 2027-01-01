@@ -17,7 +17,11 @@
 
 import { readFileSync } from 'node:fs';
 import { test } from './utils/addon-test';
-import { authUi, createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
+import {
+  authUi,
+  chooseLogin,
+  createReturningSkadiAccounts as createTestAccounts,
+} from './utils/skadi-auth';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { clickInterface, interfaceScreen } from './utils/skadi-interface';
 import { GamingProfile } from '../../Common/tsclients/proto/mimir.pb';
@@ -75,6 +79,7 @@ test('profile history shows only the latest twenty games, preserves tab scroll a
     });
   });
   await page.goto(process.env.SKADI_URL!);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
@@ -285,6 +290,7 @@ test('same-tab replay loading handles failure, cancelled preparation and own-gam
       : route.fulfill({ contentType: 'application/json', body: game })
   );
   await page.goto(process.env.SKADI_URL!);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();

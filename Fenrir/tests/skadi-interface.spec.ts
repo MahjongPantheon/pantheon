@@ -15,7 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { authUi, createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
+import {
+  authUi,
+  chooseLogin,
+  createReturningSkadiAccounts as createTestAccounts,
+} from './utils/skadi-auth';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { test } from './utils/addon-test';
 import { clickInterface, interfaceControls, interfaceScreen } from './utils/skadi-interface';
@@ -71,6 +75,7 @@ test('SKADI-062: menu, lobby, persistent account row and character selection', a
     ).toBe(true);
   };
   await sameCanvas();
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await expect(page.locator('button, input, textarea, select, [contenteditable]')).toHaveCount(0);

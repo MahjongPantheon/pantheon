@@ -1,22 +1,22 @@
-# SKADI-111: Isolated native authentication tabs
+# SKADI-111: native login choices and forms
 
-Run `./run task Fenrir run skadi-login-tabs.spec.ts --no-deps --workers=1 --retries=0`.
+Open Skadi without an authenticated or automatically resumed guest identity.
 
-- At 1280px and 960px landscape widths and 2x density, Forseti's native active tab
-  joins its content. Inactive tabs are darker and 3 CSS pixels shorter.
-- Email/password, code phrase and username tabs retain their values when switching
-  with the pointer or Left/Right/Home/End. Tab enters the selected form.
-- The document background is transparent, and tabs, content and buttons have square
-  corners. No page headings or visible Code phrase caption appear.
-- The iframe fits each form with 16px gaps. Action buttons fit their text and align
-  right. Errors share the action row on the left. Anonymous play sits outside the
-  panel with a 44px top margin.
-- Opening settings or rotating the device hides the iframe without discarding it.
-  Returning restores the existing input values.
-- A delayed iframe response leaves an indeterminate loading indicator visible;
-  forged readiness messages cannot remove it. Only the nonce-bound, expected
-  iframe reports its rendered height and readiness.
+- The first screen has five native radio choices and a Continue button.
+- Continue opens email/password login, visible passphrase login, or username
+  registration for the corresponding choice. Back returns to the choices.
+- Email, password, passphrase and username drafts survive Back/Continue.
+- Native radio keyboard navigation and Enter work without canvas text controls.
+- Pantheon account registration opens the ordinary Forseti sign-up page in a new
+  tab without an opener or leaving the chooser.
+- Anonymous play uses its radio choice and Continue, with no separate button.
+- Passphrases remain readable as pasted text on desktop and mobile.
+- The chooser shows all five choices and Continue without scrolling at landscape
+  sizes 640×360, 568×320 and 1024×300.
+- Issued phrases remain protected from navigation until the user saves them.
+- Iframe startup stays behind its loading indicator; forged readiness messages
+  do not reveal the form.
 
-Unit tests cover auth validation, registration credentials, ready/lock messages,
-origin and nonce validation. Account and mobile browser journeys cover real Frey
-email/code authentication, registration, anonymous play and native mobile input.
+Automated coverage: skadi-login-tabs.spec.ts, skadi-mobile.spec.ts and
+skadi-accounts.spec.ts. The unit suite in Forseti covers validation, pending
+states, authentication, and nonce/origin checks.

@@ -16,7 +16,11 @@
  */
 
 import { test } from './utils/addon-test';
-import { authUi, createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
+import {
+  authUi,
+  chooseLogin,
+  createReturningSkadiAccounts as createTestAccounts,
+} from './utils/skadi-auth';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { interfaceScreen } from './utils/skadi-interface';
 import { OnlineShopCollection } from '../../Common/tsclients/proto/frey.pb';
@@ -54,6 +58,7 @@ test('item update errors hide after five seconds and repeated failures restart t
     await route.fulfill({ status: 503, json: { code: 'unavailable', msg: 'Try again' } });
   });
   await page.goto(process.env.SKADI_URL!);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();

@@ -3201,3 +3201,31 @@ msgstr ""
 #: app/pages/AnnualReport.tsx:199:22
 msgid "Report text"
 msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:194:15
+msgid "I have a Pantheon account (email/password)"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:195:16
+msgid "I don't have a Pantheon account but would like to register one"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:196:14
+msgid "I have a passphrase"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:197:18
+msgid "I don't have a passphrase but would like to register"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:198:15
+msgid "I'd like to play anonymously"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:221:8
+msgid "Back"
+msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:269:20
+msgid "Continue"
+msgstr ""

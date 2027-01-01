@@ -15,7 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { authUi, createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
+import {
+  authUi,
+  chooseLogin,
+  createReturningSkadiAccounts as createTestAccounts,
+} from './utils/skadi-auth';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { test } from './utils/addon-test';
 import { writeFile } from 'node:fs/promises';
@@ -36,6 +40,7 @@ test('AI exit stops greeting and queued presentation immediately and releases th
   await page.setViewportSize({ width: 960, height: 720 });
   const [person] = await createTestAccounts(request, 1);
   await page.goto(process.env.SKADI_URL!);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
@@ -211,6 +216,7 @@ test('SKADI-001: Player starts a practice game with three policy bots', async ({
 
   await test.step('Log in and join the common lobby', async () => {
     await page.goto(process.env.SKADI_URL!);
+    await chooseLogin(page);
     await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
     await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
     await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();

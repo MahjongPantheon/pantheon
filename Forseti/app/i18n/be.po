@@ -3505,3 +3505,31 @@ msgstr ""
 #: app/helpers/annualReport.ts:85:16 app/pages/AnnualReport.tsx:188:18
 msgid "Undated events excluded: %1"
 msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:194:15
+msgid "I have a Pantheon account (email/password)"
+msgstr "У мяне ёсць акаўнт Pantheon (пошта/пароль)"
+
+#: app/pages/EmbeddedLogin.tsx:195:16
+msgid "I don't have a Pantheon account but would like to register one"
+msgstr "У мяне няма акаўнта Pantheon, і я хачу зарэгістравацца"
+
+#: app/pages/EmbeddedLogin.tsx:196:14
+msgid "I have a passphrase"
+msgstr "У мяне ёсць кодавая фраза"
+
+#: app/pages/EmbeddedLogin.tsx:197:18
+msgid "I don't have a passphrase but would like to register"
+msgstr "У мяне няма кодавай фразы, і я хачу зарэгістравацца"
+
+#: app/pages/EmbeddedLogin.tsx:198:15
+msgid "I'd like to play anonymously"
+msgstr "Я хачу гуляць ананімна"
+
+#: app/pages/EmbeddedLogin.tsx:221:8
+msgid "Back"
+msgstr "Назад"
+
+#: app/pages/EmbeddedLogin.tsx:269:20
+msgid "Continue"
+msgstr "Працягнуць"

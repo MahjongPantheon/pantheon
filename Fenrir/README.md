@@ -38,8 +38,9 @@ groups must not create another set of baselines.
 Related assertions share one rendered fixture when their setup is identical:
 watch-list progress and friendly-game labels run together for each language and
 viewport; achievement number/case and English seat wording share their page.
-The login journey checks each form at two widths while exercising its keyboard,
-draft and validation behavior once.
+The login journey checks the five entry choices, Continue, Back, retained drafts,
+visible passphrases, and the separate Forseti registration page. It covers desktop
+and mobile form widths as well as native keyboard selection.
 Distinct live, replay, mobile, reduced-motion and failure-path journeys remain
 separate even when they exercise the same control.
 

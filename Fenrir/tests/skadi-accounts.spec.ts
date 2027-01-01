@@ -17,6 +17,7 @@
 
 import {
   authUi,
+  chooseLogin,
   finishWelcome,
   createReturningSkadiAccounts as createTestAccounts,
 } from './utils/skadi-auth';
@@ -68,9 +69,9 @@ test('guests enter the common lobby as NoName, keep settings and resume the same
   });
   await page.goto(process.env.SKADI_URL!);
   await expect(
-    authUi(page).getByRole('button', { name: 'Play anonymously', exact: true })
+    authUi(page).getByRole('radio', { name: "I'd like to play anonymously", exact: true })
   ).toBeVisible({ timeout: 30_000 });
-  await authUi(page).getByRole('button', { name: 'Play anonymously', exact: true }).click();
+  await chooseLogin(page, 'guest');
   await interfaceScreen(page, 'lobby');
   await expect(
     canvasUi(page).getByRole('button', { name: 'Play with AI', exact: true })
@@ -135,10 +136,10 @@ test('code accounts register once, log in on another device and upgrade in place
     await request.post(frey() + 'RegisterCodeAccount', { data: { username: taken } })
   ).toBeOK();
   await page.goto(process.env.SKADI_URL!);
-  await expect(authUi(page).getByRole('tab', { name: 'Register', exact: true })).toBeVisible({
+  await expect(authUi(page).getByTestId('forseti-login-continue')).toBeVisible({
     timeout: 30_000,
   });
-  await authUi(page).getByRole('tab', { name: 'Register', exact: true }).click();
+  await chooseLogin(page, 'register');
   await authUi(page).getByLabel('Username', { exact: true }).fill(taken.toLowerCase());
   await authUi(page).getByRole('button', { name: 'Confirm', exact: true }).click();
   await expect(
@@ -148,18 +149,9 @@ test('code accounts register once, log in on another device and upgrade in place
   await authUi(page).getByLabel('Username', { exact: true }).fill(name);
   await authUi(page).getByRole('button', { name: 'Confirm', exact: true }).click();
   await expect(authUi(page).getByLabel('Your code phrase', { exact: true })).toBeVisible();
-  await expect(authUi(page).getByRole('tab', { name: 'Register', exact: true })).toHaveAttribute(
-    'aria-selected',
-    'true'
-  );
+  await expect(authUi(page).getByTestId('forseti-login-back')).toBeDisabled();
   await expect(
-    authUi(page).getByRole('tab', { name: 'Log in with email', exact: true })
-  ).toBeDisabled();
-  await expect(
-    authUi(page).getByRole('tab', { name: 'Log in with code phrase', exact: true })
-  ).toBeDisabled();
-  await expect(
-    authUi(page).getByRole('button', { name: 'Play anonymously', exact: true })
+    authUi(page).getByRole('radio', { name: "I'd like to play anonymously", exact: true })
   ).toBeHidden();
   const phrase = await authUi(page).getByLabel('Your code phrase', { exact: true }).inputValue();
   expect(phrase).toMatch(/^CID\d+-[a-f0-9]{5}-[a-f0-9]{13}$/);
@@ -207,10 +199,10 @@ test('code accounts register once, log in on another device and upgrade in place
   try {
     const other = await otherDevice.newPage();
     await other.goto(process.env.SKADI_URL!);
-    await expect(
-      authUi(other).getByRole('tab', { name: 'Log in with code phrase', exact: true })
-    ).toBeVisible({ timeout: 30_000 });
-    await authUi(other).getByRole('tab', { name: 'Log in with code phrase', exact: true }).click();
+    await expect(authUi(other).getByTestId('forseti-login-continue')).toBeVisible({
+      timeout: 30_000,
+    });
+    await chooseLogin(other, 'code');
     await expect(authUi(other).getByLabel('Email', { exact: true })).toBeHidden();
     await expect(authUi(other).getByLabel('Password', { exact: true })).toBeHidden();
     await authUi(other).getByLabel('Code phrase', { exact: true }).fill(phrase);
@@ -306,6 +298,7 @@ test('code accounts register once, log in on another device and upgrade in place
     ).toEqual(characters);
     await page.context().clearCookies();
     await page.goto(process.env.SKADI_URL!);
+    await chooseLogin(page);
     await authUi(page).getByLabel('Email', { exact: true }).fill(newEmail);
     await authUi(page).getByLabel('Password', { exact: true }).fill('Full-account-password-123!');
     await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
@@ -324,9 +317,12 @@ test('guest registration occupies the Characters slot and opens the full Forseti
 }) => {
   test.setTimeout(60000);
   await page.goto(process.env.SKADI_URL!);
-  const anonymous = authUi(page).getByRole('button', { name: 'Play anonymously', exact: true });
+  const anonymous = authUi(page).getByRole('radio', {
+    name: "I'd like to play anonymously",
+    exact: true,
+  });
   await expect(anonymous).toBeVisible({ timeout: 30000 });
-  await anonymous.click();
+  await chooseLogin(page, 'guest');
   await interfaceScreen(page, 'lobby');
   const guest = await page.evaluate(() => localStorage.getItem('skadi.guest'));
   const registration = canvasUi(page).getByRole('button', { name: 'Register', exact: true });

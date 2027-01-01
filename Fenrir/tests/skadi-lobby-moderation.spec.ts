@@ -20,7 +20,11 @@ import type { Page } from '@playwright/test';
 import { test, addonContext } from './utils/addon-test';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { createPantheonEvent } from './utils/pantheon-event';
-import { authUi, createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
+import {
+  authUi,
+  chooseLogin,
+  createReturningSkadiAccounts as createTestAccounts,
+} from './utils/skadi-auth';
 import { clickInterface, interfaceControls, interfaceScreen } from './utils/skadi-interface';
 import { skadiStoreModule } from './utils/skadi-hud';
 import { withScreenshotsOnTestFail } from './utils/screenshots';
@@ -209,6 +213,7 @@ test('event administrators enforce reversible server-side chat mutes across reco
         })
         .toMatch(/^(login|home)$/);
       if ((await page.evaluate(() => window.__skadiUi.state().screen)) === 'login') {
+        await chooseLogin(page);
         await authUi(page).getByLabel('Email', { exact: true }).fill(people[index].email);
         await authUi(page).getByLabel('Password', { exact: true }).fill(people[index].password);
         await clickInterface(page, 'login-submit');

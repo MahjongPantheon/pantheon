@@ -15,7 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { authUi, createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
+import {
+  authUi,
+  chooseLogin,
+  createReturningSkadiAccounts as createTestAccounts,
+} from './utils/skadi-auth';
 import { test } from './utils/addon-test';
 import { type Page } from '@playwright/test';
 import { canvasUi, expect } from './utils/skadi-canvas';
@@ -90,6 +94,7 @@ test('SKADI-109: buttons and contents move together while their shadows fade', a
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const [person] = await createTestAccounts(request, 1);
   await page.goto(process.env.SKADI_URL!);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
@@ -167,6 +172,7 @@ test('SKADI-110: home button borders stay visible while pressed inside the padde
   await page.goto(process.env.SKADI_URL!);
   await interfaceScreen(page, 'login');
   const ui = canvasUi(page);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();

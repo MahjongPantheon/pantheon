@@ -39,11 +39,6 @@ body.embedded-login #forseti-root {
   box-sizing: border-box;
   font: inherit;
 }
-.embeddedAuth-tabs {
-  display: flex;
-  align-items: flex-end;
-  height: 48px;
-}
 .embeddedAuth button {
   position: relative;
   min-width: 0;
@@ -54,26 +49,8 @@ body.embedded-login #forseti-root {
   color: #f2edf7;
   cursor: pointer;
 }
-.embeddedAuth-tabs button {
-  flex: 1;
-  height: 45px;
-  min-height: 45px;
-  padding: 4px 12px;
-  font-size: 16px;
-  border-color: #65546f;
-  background: #1c1724;
-}
-.embeddedAuth-tabs button[aria-selected='true'] {
-  z-index: 1;
-  height: 48px;
-  border-color: #89729f;
-  border-bottom-color: #241d2e;
-  background: #241d2e;
-  color: #f1d39b;
-}
 .embeddedAuth-panel {
   position: relative;
-  margin-top: -1px;
   padding: 16px;
   background: #241d2e;
   border: 1px solid #89729f;
@@ -102,7 +79,7 @@ body.embedded-login #forseti-root {
   background: #1c1724;
   color: #f2edf7;
 }
-.embeddedAuth button:not([role='tab']) {
+.embeddedAuth button {
   justify-self: end;
   width: fit-content;
   max-width: 100%;
@@ -111,7 +88,7 @@ body.embedded-login #forseti-root {
   color: #b2a5c1;
   opacity: 1;
 }
-.embeddedAuth button:hover:not(:disabled):not([role='tab']) {
+.embeddedAuth button:hover:not(:disabled) {
   background: #50375f;
 }
 .embeddedAuth input:focus-visible,
@@ -123,10 +100,41 @@ body.embedded-login #forseti-root {
   cursor: default;
   opacity: 0.6;
 }
-.embeddedAuth-guest {
-  display: block;
-  margin-top: 44px;
-  margin-left: auto;
+.embeddedAuth-choices {
+  display: grid;
+  gap: 4px;
+}
+.embeddedAuth-selection {
+  padding: 10px;
+}
+.embeddedAuth-selection .embeddedAuth-fields {
+  gap: 12px;
+}
+.embeddedAuth-selection button {
+  min-height: 44px;
+  font-size: 18px;
+}
+.embeddedAuth-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+  padding: 2px 8px;
+  font-size: 18px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.embeddedAuth-choice:has(:checked) {
+  background: #3c294a;
+  color: #f1d39b;
+}
+.embeddedAuth-choice input {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  accent-color: #f1d39b;
 }
 .embeddedAuth-actions {
   display: flex;
@@ -137,6 +145,12 @@ body.embedded-login #forseti-root {
 .embeddedAuth-actions > button {
   flex-shrink: 0;
   margin-left: auto;
+}
+.embeddedAuth-actions > [data-testid='forseti-login-back'] {
+  margin-left: 0;
+}
+.embeddedAuth-actions > button:last-child {
+  flex-shrink: 1;
 }
 .embeddedAuth-actions:has(.embeddedAuth-error) > button {
   max-width: 60%;

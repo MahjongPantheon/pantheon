@@ -2,7 +2,7 @@
 
 import { test } from './utils/addon-test';
 import { canvasUi, expect } from './utils/skadi-canvas';
-import { authUi, createReturningSkadiAccounts } from './utils/skadi-auth';
+import { authUi, chooseLogin, createReturningSkadiAccounts } from './utils/skadi-auth';
 import { clickInterface } from './utils/skadi-interface';
 import { skadiStoreModule } from './utils/skadi-hud';
 
@@ -14,6 +14,7 @@ test('automatic winning belongs to the live game, survives reconnect, and starts
   await page.addInitScript(() => localStorage.setItem('skadi.keepAutomaticWin', 'true'));
   const [person] = await createReturningSkadiAccounts(request, 1);
   await page.goto(process.env.SKADI_URL!);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();

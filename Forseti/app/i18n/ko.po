@@ -3499,3 +3499,31 @@ msgstr ""
 #: app/helpers/annualReport.ts:85:16 app/pages/AnnualReport.tsx:188:18
 msgid "Undated events excluded: %1"
 msgstr ""
+
+#: app/pages/EmbeddedLogin.tsx:194:15
+msgid "I have a Pantheon account (email/password)"
+msgstr "Pantheon 계정이 있습니다 (이메일/비밀번호)"
+
+#: app/pages/EmbeddedLogin.tsx:195:16
+msgid "I don't have a Pantheon account but would like to register one"
+msgstr "Pantheon 계정이 없어서 새로 가입하고 싶습니다"
+
+#: app/pages/EmbeddedLogin.tsx:196:14
+msgid "I have a passphrase"
+msgstr "암호 문구가 있습니다"
+
+#: app/pages/EmbeddedLogin.tsx:197:18
+msgid "I don't have a passphrase but would like to register"
+msgstr "암호 문구가 없어서 가입하고 싶습니다"
+
+#: app/pages/EmbeddedLogin.tsx:198:15
+msgid "I'd like to play anonymously"
+msgstr "익명으로 플레이하고 싶습니다"
+
+#: app/pages/EmbeddedLogin.tsx:221:8
+msgid "Back"
+msgstr "뒤로"
+
+#: app/pages/EmbeddedLogin.tsx:269:20
+msgid "Continue"
+msgstr "계속"

@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { authUi } from './utils/skadi-auth';
+import { authUi, chooseLogin } from './utils/skadi-auth';
 import { test } from './utils/addon-test';
 import { type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
@@ -168,6 +168,7 @@ for (const deviceScaleFactor of [1, 2]) {
           (window as unknown as { __ripplePixels: { stop(): void } }).__ripplePixels.stop()
         );
         if (mode === 'menu') {
+          await chooseLogin(page);
           await authUi(page).getByLabel('Email', { exact: true }).fill('ripple@example.test');
           await expect(authUi(page).getByLabel('Email', { exact: true })).toHaveValue(
             'ripple@example.test'

@@ -20,6 +20,7 @@ import { test } from './utils/addon-test';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import {
   authUi,
+  chooseLogin,
   finishWelcome,
   createReturningSkadiAccounts as createTestAccounts,
 } from './utils/skadi-auth';
@@ -54,6 +55,7 @@ test('confirmed accounts edit only their online nickname in an isolated Forseti 
     })
   ).toBeOK();
   await page.goto(process.env.SKADI_URL!);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
@@ -156,7 +158,7 @@ test('code-phrase accounts cannot open the nickname editor before email confirma
   await expect(response).toBeOK();
   const account = await response.json();
   await page.goto(process.env.SKADI_URL!);
-  await authUi(page).getByRole('tab', { name: 'Log in with code phrase', exact: true }).click();
+  await chooseLogin(page, 'code');
   await authUi(page).getByLabel('Code phrase', { exact: true }).fill(account.passphrase);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
   await finishWelcome(page);

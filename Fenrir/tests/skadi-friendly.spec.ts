@@ -18,7 +18,7 @@
 import type { Page, APIRequestContext } from '@playwright/test';
 import { test, addonContext } from './utils/addon-test';
 import { canvasUi, expect } from './utils/skadi-canvas';
-import { authUi, createReturningSkadiAccounts } from './utils/skadi-auth';
+import { authUi, chooseLogin, createReturningSkadiAccounts } from './utils/skadi-auth';
 import { interfaceControls, clickInterface } from './utils/skadi-interface';
 import { skadiStoreModule } from './utils/skadi-hud';
 import type { FriendlyRoom } from '../../Common/friendlyMatch';
@@ -273,6 +273,7 @@ test('a friendly room starts with three ready Eidolons, drops after a minute wit
     });
     const page = await context.newPage();
     await page.goto(process.env.SKADI_URL!);
+    await chooseLogin(page);
     await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
     await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
     await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
@@ -430,6 +431,7 @@ test('friendly join links enforce four seats, share ready flags, reconnect and s
           })
         );
       await page.goto(process.env.SKADI_URL!);
+      await chooseLogin(page);
       await authUi(page).getByLabel('Email', { exact: true }).fill(people[index].email);
       await authUi(page).getByLabel('Password', { exact: true }).fill(people[index].password);
       await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
@@ -468,7 +470,7 @@ test('friendly join links enforce four seats, share ready flags, reconnect and s
     expect(new URL(link).searchParams.get('friendly')).toMatch(/^[a-f0-9-]{36}$/);
     const guest = await contexts[4].newPage();
     await guest.goto(link);
-    await authUi(guest).getByRole('button', { name: 'Play anonymously', exact: true }).click();
+    await chooseLogin(guest, 'guest');
     await expect
       .poll(async () => (await roomState(guest)).room?.players.filter(Boolean).length)
       .toBe(2);
@@ -632,6 +634,7 @@ test('completed AI practice appears in history and opens its replay without chan
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(process.env.SKADI_URL!);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();

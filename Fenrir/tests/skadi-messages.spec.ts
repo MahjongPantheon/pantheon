@@ -24,7 +24,7 @@ import {
   interfaceScreen,
   type ApplicationControl,
 } from './utils/skadi-interface';
-import { authUi } from './utils/skadi-auth';
+import { authUi, chooseLogin } from './utils/skadi-auth';
 import { withScreenshotsOnTestFail } from './utils/screenshots';
 
 withScreenshotsOnTestFail();
@@ -118,6 +118,7 @@ test('SKADI-110: Skadi player reads a system message and claims its complete gif
   expect((await rpc(offline, 'GetOnlineUnreadCount')).count ?? 0).toBe(0);
   expect((await rpc(other, 'GetOnlineUnreadCount')).count).toBe(1);
   await page.goto(process.env.SKADI_URL!);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(player.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(player.password);
   await clickInterface(page, 'login-submit');

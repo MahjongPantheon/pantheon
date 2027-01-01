@@ -16,7 +16,7 @@
  */
 
 import { test } from './utils/addon-test';
-import { authUi, createReturningSkadiAccounts } from './utils/skadi-auth';
+import { authUi, chooseLogin, createReturningSkadiAccounts } from './utils/skadi-auth';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { clickInterface, interfaceControls, interfaceScreen } from './utils/skadi-interface';
 import { OnlineMessage, OnlineMessagesResponse } from '../../Common/tsclients/proto/frey.pb';
@@ -65,6 +65,7 @@ test('a claimed tournament prize starts its seven-day inbox deadline immediately
   });
   await page.goto(process.env.SKADI_URL!);
   await interfaceScreen(page, 'login');
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await clickInterface(page, 'login-submit');

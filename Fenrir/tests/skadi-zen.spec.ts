@@ -19,7 +19,11 @@ import { test } from './utils/addon-test';
 import { type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { canvasUi, expect } from './utils/skadi-canvas';
-import { authUi, createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
+import {
+  authUi,
+  chooseLogin,
+  createReturningSkadiAccounts as createTestAccounts,
+} from './utils/skadi-auth';
 import { clickInterface, interfaceScreen } from './utils/skadi-interface';
 
 test.use({ viewport: { width: 1280, height: 816 } });
@@ -236,6 +240,7 @@ test('ZEN-003: signed-in Zen menus hide currencies, tickets and shop while navig
   page.on('request', (entry) => requests.push(entry.url()));
   await page.goto(process.env.SKADI_URL!);
   await interfaceScreen(page, 'login');
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();

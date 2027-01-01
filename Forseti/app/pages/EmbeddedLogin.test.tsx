@@ -54,6 +54,7 @@ beforeEach(async () => {
   document.body.append(container);
   root = createRoot(container);
   await act(async () => root.render(<EmbeddedLogin />));
+  await tab('email');
 });
 afterEach(() => {
   act(() => root.unmount());
@@ -78,6 +79,32 @@ test('renders only the normal credential form, without navigation or other accou
   expect(container.querySelector('#auth-password')!.getAttribute('placeholder')).toBe('Password');
   expect(container.querySelector('nav, header, footer, a')).toBeNull();
   expect(container.querySelector('[data-testid="forseti-login-submit"]')).not.toBeNull();
+});
+test('starts with five entry choices and opens a form only after Continue', async () => {
+  await act(async () =>
+    container.querySelector<HTMLButtonElement>('[data-testid="forseti-login-back"]')!.click()
+  );
+  const choices = container.querySelectorAll<HTMLInputElement>('input[type="radio"]');
+  expect([...choices].map((choice) => choice.value)).toEqual([
+    'email',
+    'signup',
+    'code',
+    'register',
+    'guest',
+  ]);
+  expect(choices[0].checked).toBe(true);
+  expect(container.querySelector('#auth-email')).toBeNull();
+  expect(container.querySelector('[role="tablist"], .embeddedAuth-guest')).toBeNull();
+  await submit();
+  expect(container.querySelector('#auth-email')).not.toBeNull();
+});
+test('opens ordinary Pantheon registration without signing in or leaving the chooser', async () => {
+  const open = vi.spyOn(window, 'open').mockReturnValue(null);
+  await tab('signup');
+  expect(open).toHaveBeenCalledWith('/profile/signup', '_blank', 'noopener,noreferrer');
+  expect(api.registerCodeAccount).not.toHaveBeenCalled();
+  expect(storage.setAuthToken).not.toHaveBeenCalled();
+  expect(container.querySelector('[data-testid="forseti-login-continue"]')).not.toBeNull();
 });
 test('uses the existing authentication API and cookie storage without navigating into Forseti', async () => {
   await fill('email', 'player@example.org');
@@ -184,9 +211,14 @@ async function submit() {
   );
 }
 async function tab(id: string) {
+  const back = container.querySelector<HTMLButtonElement>('[data-testid="forseti-login-back"]');
+  if (back) await act(async () => back.click());
   await act(async () =>
-    container.querySelector<HTMLButtonElement>('[data-tab="' + id + '"]')!.click()
+    container
+      .querySelector<HTMLInputElement>('input[name="login-choice"][value="' + id + '"]')!
+      .click()
   );
+  await submit();
 }
 async function username(value: string) {
   const input = container.querySelector<HTMLInputElement>('#auth-username')!;
@@ -195,7 +227,7 @@ async function username(value: string) {
     input.dispatchEvent(new Event('input', { bubbles: true }));
   });
 }
-test('native tabs preserve values and support roving keyboard focus', async () => {
+test('Back returns to the choices and preserves drafts in each form', async () => {
   await fill('email', 'draft@example.org');
   await fill('password', 'secret');
   await tab('code');
@@ -203,36 +235,17 @@ test('native tabs preserve values and support roving keyboard focus', async () =
   await tab('email');
   expect(container.querySelector<HTMLInputElement>('#auth-email')!.value).toBe('draft@example.org');
   expect(container.querySelector<HTMLInputElement>('#auth-password')!.value).toBe('secret');
-  const selected = container.querySelector<HTMLButtonElement>('[aria-selected="true"]')!;
-  await act(async () =>
-    selected.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }))
-  );
-  expect(document.activeElement).toBe(container.querySelector('[data-tab="register"]'));
-  expect(container.querySelector('[role="tabpanel"]')!.getAttribute('aria-labelledby')).toBe(
-    'tab-register'
-  );
-  await act(async () =>
-    document.activeElement!.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })
-    )
-  );
-  expect(document.activeElement).toBe(container.querySelector('[data-tab="email"]'));
-  await act(async () =>
-    document.activeElement!.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true })
-    )
-  );
-  expect(document.activeElement).toBe(container.querySelector('[data-tab="register"]'));
-  await act(async () =>
-    document.activeElement!.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'Home', bubbles: true })
-    )
-  );
-  expect(document.activeElement).toBe(container.querySelector('[data-tab="email"]'));
+  await tab('register');
+  await username('DraftPlayer');
   await tab('code');
   expect(
     container.querySelector<HTMLInputElement>('[data-testid="forseti-login-code"]')!.value
   ).toBe('my phrase');
+  expect(container.querySelector('[data-testid="forseti-login-code"]')!.getAttribute('type')).toBe(
+    'text'
+  );
+  await tab('register');
+  expect(container.querySelector<HTMLInputElement>('#auth-username')!.value).toBe('DraftPlayer');
 });
 test('validates and authorizes code phrases through Frey', async () => {
   await tab('code');
@@ -275,7 +288,9 @@ test('holds newly issued credentials in memory until the phrase has been saved',
     passphrase
   );
   expect(storage.setAuthToken).not.toHaveBeenCalled();
-  expect(container.querySelector<HTMLButtonElement>('[data-tab="email"]')!.disabled).toBe(true);
+  expect(
+    container.querySelector<HTMLButtonElement>('[data-testid="forseti-login-back"]')!.disabled
+  ).toBe(true);
   const copy = [...container.querySelectorAll('button')].find(
     (button) => button.textContent === 'Copy code phrase'
   )!;
@@ -308,9 +323,10 @@ test('guest notifications and parent errors are bound to the embedding origin an
   vi.spyOn(document, 'referrer', 'get').mockReturnValue('https://play.example.org/');
   window.history.replaceState(null, '', '?parentOrigin=https://play.example.org&nonce=' + nonce);
   await act(async () => root.render(<EmbeddedLogin />));
-  const guest = container.querySelector<HTMLButtonElement>('.embeddedAuth-guest')!;
-  expect(guest.closest('[role="tabpanel"]')).toBeNull();
-  await act(async () => guest.click());
+  await tab('guest');
+  const guest = container.querySelector<HTMLButtonElement>(
+    '[data-testid="forseti-login-continue"]'
+  )!;
   expect(postMessage).toHaveBeenCalledWith(
     { type: 'pantheon.login.guest', nonce },
     'https://play.example.org'
@@ -327,8 +343,8 @@ test('guest notifications and parent errors are bound to the embedding origin an
     error('https://wrong.example.org', nonce);
     error('https://play.example.org', 'wrong');
   });
-  expect(guest.disabled).toBe(true);
+  expect(guest.matches(':disabled')).toBe(true);
   await act(async () => error('https://play.example.org', nonce));
-  expect(guest.disabled).toBe(false);
+  expect(guest.matches(':disabled')).toBe(false);
   expect(container.querySelector('[role="alert"]')!.textContent).toBe('Retry login');
 });

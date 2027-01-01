@@ -1096,7 +1096,7 @@ test('every menu, authentication, reward and status preview renders without back
           .toBeGreaterThan(0);
       if (['login', 'login-code', 'login-error', 'register'].includes(id))
         await expect(
-          frame.frameLocator('.skadiLoginPanel iframe').getByRole('tabpanel')
+          frame.frameLocator('.skadiLoginPanel iframe').locator('.embeddedAuth-panel')
         ).toBeVisible();
       const required: Record<string, string> = {
         'canvas-loading': 'loading-progress',

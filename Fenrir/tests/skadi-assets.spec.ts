@@ -15,7 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { authUi, createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
+import {
+  authUi,
+  chooseLogin,
+  createReturningSkadiAccounts as createTestAccounts,
+} from './utils/skadi-auth';
 import { test } from './utils/addon-test';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { clickInterface, interfaceScreen, interfaceControls } from './utils/skadi-interface';
@@ -75,6 +79,7 @@ test('SKADI-065: shell, selector and gameplay load only their required resources
       .sort((a, b) => a.localeCompare(b))
   ).toEqual([...characterAvatars].sort((a, b) => a.localeCompare(b)));
   expect(shell.some((entry) => /\/surface\/|\/cosmetics\//.test(entry.source))).toBe(false);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await clickInterface(page, 'login-submit');
@@ -170,7 +175,7 @@ test('SKADI-065: optional shell artwork failures do not trap login', async ({ pa
   await page.route('**/assets/characters/female14_bondAvatar.avif', (route) => route.abort());
   await page.goto(process.env.SKADI_URL!);
   await interfaceScreen(page, 'login');
-  await expect(authUi(page).getByLabel('Email', { exact: true })).toBeVisible();
+  await expect(authUi(page).getByTestId('forseti-login-continue')).toBeVisible();
 });
 
 test('SKADI-065: interface navigation stays interactive while page artwork loads', async ({
@@ -181,6 +186,7 @@ test('SKADI-065: interface navigation stays interactive while page artwork loads
   await page.setViewportSize({ width: 1280, height: 768 });
   await page.goto(process.env.SKADI_URL!);
   await interfaceScreen(page, 'login');
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await clickInterface(page, 'login-submit');
@@ -263,6 +269,7 @@ test('SKADI-065: Zen gameplay with muted music skips optional art and music down
   await page.goto(process.env.SKADI_URL!);
   await interfaceScreen(page, 'login');
   expect(downloads.filter((url) => /\/characters\/.*Avatar\.avif$/.test(url))).toEqual([]);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await clickInterface(page, 'login-submit');

@@ -15,7 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { authUi, createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
+import {
+  authUi,
+  chooseLogin,
+  createReturningSkadiAccounts as createTestAccounts,
+} from './utils/skadi-auth';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { test } from './utils/addon-test';
 import { randomUUID } from 'node:crypto';
@@ -65,6 +69,7 @@ test('SKADI-094: character cards stay painted during selection and hover changes
   });
   await page.goto(process.env.SKADI_URL!);
   const ui = canvasUi(page);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
@@ -222,6 +227,7 @@ test('SKADI-058: buys and spends real tickets, persists selection and restores c
     await expect(settled).toBeOK();
   }
   await page.goto(process.env.SKADI_URL!);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
@@ -438,6 +444,7 @@ test('SKADI-059: ticket success, failure and a lost response recover without a s
   });
   await page.clock.install();
   await page.goto(process.env.SKADI_URL!);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
@@ -536,6 +543,7 @@ test('SKADI-060: character portraits retain framing, animation and local biograp
     })
   );
   await page.goto(process.env.SKADI_URL!);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();

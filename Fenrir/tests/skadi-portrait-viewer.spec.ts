@@ -15,7 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { authUi, createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
+import {
+  authUi,
+  chooseLogin,
+  createReturningSkadiAccounts as createTestAccounts,
+} from './utils/skadi-auth';
 import { test } from './utils/addon-test';
 import {
   OnlineCharacterCollection,
@@ -164,6 +168,7 @@ for (const bond of [false, true]) {
       .poll(() => page.evaluate(() => window.__skadiUi?.state().screen), { timeout: 30_000 })
       .toBe('login');
     await interfaceScreen(page, 'login');
+    await chooseLogin(page);
     await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
     await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
     await clickInterface(page, 'login-submit');

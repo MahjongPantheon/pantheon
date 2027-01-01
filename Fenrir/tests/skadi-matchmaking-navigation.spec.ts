@@ -16,7 +16,7 @@
  */
 
 import type { APIRequestContext, Page } from '@playwright/test';
-import { authUi, createReturningSkadiAccounts } from './utils/skadi-auth';
+import { authUi, chooseLogin, createReturningSkadiAccounts } from './utils/skadi-auth';
 import { test } from './utils/addon-test';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { clickInterface, interfaceScreen } from './utils/skadi-interface';
@@ -50,6 +50,7 @@ async function setup(page: Page, request: APIRequestContext) {
   await page.setViewportSize({ width: 1280, height: 768 });
   await page.goto(process.env.SKADI_URL!);
   await interfaceScreen(page, 'login');
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await clickInterface(page, 'login-submit');

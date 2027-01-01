@@ -147,11 +147,9 @@ for (const deviceScaleFactor of [1, 2]) {
         }
         await page.screenshot({ path: test.info().outputPath('canvas-loading.png') });
         releaseImages();
-        await expect(authUi(page).getByRole('button', { name: 'Log in', exact: true })).toBeVisible(
-          {
-            timeout: 30_000,
-          }
-        );
+        await expect(authUi(page).getByTestId('forseti-login-continue')).toBeVisible({
+          timeout: 30_000,
+        });
         await expect
           .poll(async () =>
             (await canvasUi(page).all()).some(
@@ -201,7 +199,7 @@ test('completes the handoff when optional loading artwork fails', async ({ page 
     route.request().resourceType() === 'image' ? route.abort() : route.continue()
   );
   await page.goto(process.env.SKADI_URL!, { waitUntil: 'domcontentloaded' });
-  await expect(authUi(page).getByRole('button', { name: 'Log in', exact: true })).toBeVisible({
+  await expect(authUi(page).getByTestId('forseti-login-continue')).toBeVisible({
     timeout: 30_000,
   });
   await expect(page.locator('#skadi-bootstrap')).toHaveCount(0);

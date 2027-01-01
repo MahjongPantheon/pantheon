@@ -16,7 +16,7 @@
  */
 
 import { test } from './utils/addon-test';
-import { authUi, createReturningSkadiAccounts } from './utils/skadi-auth';
+import { authUi, chooseLogin, createReturningSkadiAccounts } from './utils/skadi-auth';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import {
   OnlineAccount,
@@ -87,6 +87,7 @@ for (const operation of ['buy', 'spend'] as const) {
     );
     try {
       await page.goto(process.env.SKADI_URL!);
+      await chooseLogin(page);
       await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
       await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
       await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();

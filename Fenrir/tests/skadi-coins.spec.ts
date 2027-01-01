@@ -15,7 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { authUi, createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
+import {
+  authUi,
+  chooseLogin,
+  createReturningSkadiAccounts as createTestAccounts,
+} from './utils/skadi-auth';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { test } from './utils/addon-test';
 import { withScreenshotsOnTestFail } from './utils/screenshots';
@@ -33,7 +37,7 @@ test('SKADI-051: common-lobby account, coin artwork and refill states', async ({
   const [person] = await createTestAccounts(request, 1);
   await page.goto(process.env.SKADI_URL!);
   const development = (await page.locator('script[src*="/@vite/client"]').count()) > 0;
-  await expect(authUi(page).getByLabel('Email', { exact: true })).toBeVisible({ timeout: 30000 });
+  await expect(authUi(page).getByTestId('forseti-login-continue')).toBeVisible({ timeout: 30000 });
   if (development) {
     await interfaceScreen(page, 'login');
     await expect
@@ -45,6 +49,7 @@ test('SKADI-051: common-lobby account, coin artwork and refill states', async ({
       .toBeGreaterThan(0);
   }
   await page.screenshot({ path: test.info().outputPath('skadi-login.png') });
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();

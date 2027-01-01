@@ -15,7 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { authUi, createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
+import {
+  authUi,
+  chooseLogin,
+  createReturningSkadiAccounts as createTestAccounts,
+} from './utils/skadi-auth';
 import { test } from './utils/addon-test';
 import { type Page } from '@playwright/test';
 import { canvasUi, expect } from './utils/skadi-canvas';
@@ -457,6 +461,7 @@ test.describe('Permitted music autoplay', () => {
     await page.setViewportSize({ width: 1100, height: 800 });
     const [person] = await createTestAccounts(request, 1);
     await page.goto(process.env.SKADI_URL!);
+    await chooseLogin(page);
     await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
     await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
     await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
@@ -492,6 +497,7 @@ test('SKADI-068: lobby and practice music fade between screens and saved canvas 
   const lobbyDuration = Math.round((await decodedClip(page, 'lobby.mp3')).duration);
   const gameDuration = Math.round((await decodedClip(page, 'game.mp3')).duration);
   const riichiDuration = Math.round((await decodedClip(page, 'riichi.mp3')).duration);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await expect
     .poll(async () => (await music(page)).map((event) => Math.round(event.duration)))
@@ -878,7 +884,7 @@ test('SKADI-068: consistent settings gear saves volume levels across menus, game
     expect(controls.some((control) => control.name === 'game-settings-label')).toBe(false);
   };
   await page.goto(process.env.SKADI_URL!);
-  await expect(authUi(page).getByLabel('Email', { exact: true })).toBeVisible();
+  await expect(authUi(page).getByTestId('forseti-login-continue')).toBeVisible();
   await expect(settings).toBeHidden();
   await page.goto(new URL('/screen-preview?embedded=1&screen=home', process.env.SKADI_URL).href);
   await checkGear();

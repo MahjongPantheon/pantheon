@@ -16,7 +16,7 @@
  */
 
 import { test } from './utils/addon-test';
-import { authUi, createReturningSkadiAccounts } from './utils/skadi-auth';
+import { authUi, chooseLogin, createReturningSkadiAccounts } from './utils/skadi-auth';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { interfaceScreen } from './utils/skadi-interface';
 import { skadiStoreModule } from './utils/skadi-hud';
@@ -31,6 +31,7 @@ test('settings logout clears authentication, preserves preferences and stays log
   test.setTimeout(90_000);
   const [person] = await createReturningSkadiAccounts(request, 1);
   await page.goto(process.env.SKADI_URL!);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();
@@ -45,7 +46,7 @@ test('settings logout clears authentication, preserves preferences and stays log
     ui.getByRole('button', { name: 'Log out', exact: true }).click(),
   ]);
   await interfaceScreen(page, 'login');
-  await expect(authUi(page).getByLabel('Email', { exact: true })).toBeVisible();
+  await expect(authUi(page).getByTestId('forseti-login-continue')).toBeVisible();
   expect(await page.evaluate(() => performance.timeOrigin)).not.toBe(origin);
   expect(
     (await context.cookies()).filter((cookie) => ['pid', 'auth', 'eid'].includes(cookie.name))
@@ -56,12 +57,12 @@ test('settings logout clears authentication, preserves preferences and stays log
     const before = await marker();
     await page.evaluate(() => history.back());
     await expect.poll(marker).not.toBe(before);
-    await expect(authUi(page).getByLabel('Email', { exact: true })).toBeVisible();
+    await expect(authUi(page).getByTestId('forseti-login-continue')).toBeVisible();
     await expect(ui.getByRole('button', { name: person.title, exact: true })).toHaveCount(0);
   }
   await page.reload();
   await interfaceScreen(page, 'login');
-  await expect(authUi(page).getByLabel('Email', { exact: true })).toBeVisible();
+  await expect(authUi(page).getByTestId('forseti-login-continue')).toBeVisible();
 });
 
 test('guest logout respects queue cancellation and active games, then resumes only on explicit anonymous play', async ({
@@ -70,8 +71,11 @@ test('guest logout respects queue cancellation and active games, then resumes on
 }) => {
   test.setTimeout(120_000);
   await page.goto(process.env.SKADI_URL!);
-  const anonymous = authUi(page).getByRole('button', { name: 'Play anonymously', exact: true });
-  await anonymous.click();
+  const anonymous = authUi(page).getByRole('radio', {
+    name: "I'd like to play anonymously",
+    exact: true,
+  });
+  await chooseLogin(page, 'guest');
   await interfaceScreen(page, 'lobby');
   const guestId = await page.evaluate(
     () => JSON.parse(localStorage.getItem('skadi.guest')!).personId
@@ -138,7 +142,7 @@ test('guest logout respects queue cancellation and active games, then resumes on
   ).toEqual({ personId: guestId, autoLogin: false });
   await page.reload();
   await interfaceScreen(page, 'login');
-  await anonymous.click();
+  await chooseLogin(page, 'guest');
   await interfaceScreen(page, 'lobby');
   expect((await context.cookies()).find((cookie) => cookie.name === 'pid')?.value).toBe(
     String(guestId)

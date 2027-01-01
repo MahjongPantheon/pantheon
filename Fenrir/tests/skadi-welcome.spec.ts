@@ -19,7 +19,7 @@ import { type APIRequestContext, type Page } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
 import { test, addonContext } from './utils/addon-test';
 import { createTestAccounts } from './utils/accounts';
-import { authUi, dismissWelcomeNickname } from './utils/skadi-auth';
+import { chooseLogin, dismissWelcomeNickname } from './utils/skadi-auth';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { interfaceControls, interfaceScreen } from './utils/skadi-interface';
 import { withScreenshotsOnTestFail } from './utils/screenshots';
@@ -375,7 +375,7 @@ test('anonymous players skip the welcome and never create wallet requests or loc
     if (outgoing.url().includes('/common.Frey/')) freyRequests.push(outgoing.url());
   });
   await page.goto(process.env.SKADI_URL!);
-  await authUi(page).getByRole('button', { name: 'Play anonymously', exact: true }).click();
+  await chooseLogin(page, 'guest');
   await interfaceScreen(page, 'lobby');
   await expect(
     canvasUi(page).getByRole('dialog', { name: 'Welcome to Little Sparrow', exact: true })
@@ -386,7 +386,7 @@ test('anonymous players skip the welcome and never create wallet requests or loc
   await context.clearCookies();
   await page.evaluate(() => localStorage.removeItem('skadi.guest'));
   await page.reload();
-  await authUi(page).getByRole('button', { name: 'Play anonymously', exact: true }).click();
+  await chooseLogin(page, 'guest');
   await interfaceScreen(page, 'lobby');
   expect(freyRequests).toEqual([]);
 });

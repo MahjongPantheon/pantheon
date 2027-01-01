@@ -73,11 +73,16 @@ to `Forseti/coverage/`.
 ### Embedded login
 
 Skadi embeds `/profile/login/embedded` on desktop and mobile. This isolated page
-contains native email/password, code-phrase and registration tabs, with a transparent
-page background, square corners and content-sized, right-aligned action buttons. Errors sit at the left of the same action row.
-The active tab joins its panel; inactive tabs are darker and 3 CSS pixels shorter.
-Email and password use field placeholders. The form fits its contents with 16px gaps. Anonymous play sits outside the panel.
-There is no application shell, navigation, recovery link or privileges query.
+starts with five choices: an existing Pantheon account, ordinary Pantheon
+registration, an existing passphrase, new passphrase registration, or anonymous
+play. Continue opens the selected form, opens ordinary registration in a separate
+Forseti tab, or enters the game anonymously. Each form has Back and retains drafts
+when returning to the choices. Newly issued phrases keep Back locked until saved.
+The passphrase login field uses visible plain text, with capitalization and spell
+checking disabled. Email and password retain their existing field types.
+The page has a transparent background, square corners, 16px form gaps and
+content-sized action buttons. There is no separate anonymous-play button.
+There is no application shell, recovery link or privileges query.
 
 Frey owns authentication and username registration through the existing Twirp RPCs.
 New code phrases stay in memory until the user confirms saving them; only then are

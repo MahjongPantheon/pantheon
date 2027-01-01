@@ -15,7 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { authUi, createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
+import {
+  authUi,
+  chooseLogin,
+  createReturningSkadiAccounts as createTestAccounts,
+} from './utils/skadi-auth';
 import { test, addonContext } from './utils/addon-test';
 import { createPantheonEvent } from './utils/pantheon-event';
 import { canvasUi, expect } from './utils/skadi-canvas';
@@ -46,6 +50,7 @@ test('SKADI-104: online tournament uses seated readiness and non-login bot playe
     game.on('pageerror', (error) => errors.push(error.message));
     await game.goto(process.env.SKADI_URL!);
     await interfaceScreen(game, 'login');
+    await chooseLogin(game);
     await authUi(game).getByLabel('Email', { exact: true }).fill(people[0].email);
     await authUi(game).getByLabel('Password', { exact: true }).fill(people[0].password);
     await clickInterface(game, 'login-submit');
@@ -122,6 +127,7 @@ test('SKADI-104: online tournament uses seated readiness and non-login bot playe
     secondGame.on('pageerror', (error) => errors.push(error.message));
     await secondGame.goto(process.env.SKADI_URL!);
     await interfaceScreen(secondGame, 'login');
+    await chooseLogin(secondGame);
     await authUi(secondGame).getByLabel('Email', { exact: true }).fill(people[1].email);
     await authUi(secondGame).getByLabel('Password', { exact: true }).fill(people[1].password);
     await clickInterface(secondGame, 'login-submit');
@@ -189,6 +195,7 @@ test('free tournament invitations admit signed-in players and register the live 
     const game = await first.newPage();
     await game.goto(`${process.env.SKADI_URL}/?lobby=${event.id}`);
     await interfaceScreen(game, 'login');
+    await chooseLogin(game);
     await authUi(game).getByLabel('Email', { exact: true }).fill(people[0].email);
     await authUi(game).getByLabel('Password', { exact: true }).fill(people[0].password);
     await clickInterface(game, 'login-submit');
@@ -213,6 +220,7 @@ test('free tournament invitations admit signed-in players and register the live 
     const other = await second.newPage();
     await other.goto(process.env.SKADI_URL!);
     await interfaceScreen(other, 'login');
+    await chooseLogin(other);
     await authUi(other).getByLabel('Email', { exact: true }).fill(people[1].email);
     await authUi(other).getByLabel('Password', { exact: true }).fill(people[1].password);
     await clickInterface(other, 'login-submit');
@@ -229,7 +237,7 @@ test('free tournament invitations admit signed-in players and register the live 
     const guest = await anonymous.newPage();
     await guest.goto(`${process.env.SKADI_URL}/?lobby=${event.id}`);
     await interfaceScreen(guest, 'login');
-    await authUi(guest).getByRole('button', { name: 'Play anonymously', exact: true }).click();
+    await chooseLogin(guest, 'guest');
     await expect(authUi(guest).getByRole('alert')).toContainText(
       'Sign in to enter tournament lobbies.'
     );

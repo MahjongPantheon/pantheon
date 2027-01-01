@@ -132,7 +132,7 @@ test('PWA-002: Skadi is installable, caches its graphics and opens offline', asy
     const [person] = await createTestAccounts(request, 1);
     await page.setViewportSize({ width: 1100, height: 800 });
     await page.goto(origin);
-    await expect(authUi(page).getByLabel('Email', { exact: true })).toBeVisible({
+    await expect(authUi(page).getByTestId('forseti-login-continue')).toBeVisible({
       timeout: 20_000,
     });
     const manifest = await page.evaluate(async () => {
@@ -314,7 +314,9 @@ test('PWA-003: Zen installation and offline reload fetch no loading backgrounds 
   await page.addInitScript(() => localStorage.setItem('skadi.zenMode', 'true'));
   try {
     await page.goto(proxy.origin);
-    await expect(authUi(page).getByLabel('Email', { exact: true })).toBeVisible({ timeout: 20000 });
+    await expect(authUi(page).getByTestId('forseti-login-continue')).toBeVisible({
+      timeout: 20000,
+    });
     await expect(page.locator('html')).toHaveAttribute('data-zen-mode', 'true');
     await page.evaluate(controlled);
     expect(proxy.requests.filter((url) => url.endsWith('.avif'))).toEqual([]);

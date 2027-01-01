@@ -15,7 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { authUi, createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
+import {
+  authUi,
+  chooseLogin,
+  createReturningSkadiAccounts as createTestAccounts,
+} from './utils/skadi-auth';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { test, addonContext } from './utils/addon-test';
 import { createPantheonEvent } from './utils/pantheon-event';
@@ -50,6 +54,7 @@ test('SKADI-011: normal multiplayer page renders the local hand and starting sco
     const pages = await Promise.all(contexts.map((context) => context.newPage()));
     for (const [index, page] of pages.entries()) {
       await page.goto(process.env.SKADI_URL!);
+      await chooseLogin(page);
       await authUi(page).getByLabel('Email', { exact: true }).fill(people[index].email);
       await authUi(page).getByLabel('Password', { exact: true }).fill(people[index].password);
       await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();

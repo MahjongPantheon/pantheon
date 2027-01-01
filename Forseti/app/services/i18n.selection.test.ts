@@ -16,9 +16,22 @@
  */
 
 import { afterEach, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { Storage } from '../../../Common/storage';
 import { StorageStrategyServer } from '../../../Common/storageStrategyServer';
 import { I18nService, supportedLanguages } from './i18n';
+import ru from '../i18n/ru.json';
+import be from '../i18n/be.json';
+import de from '../i18n/de.json';
+import ko from '../i18n/ko.json';
+import jp from '../i18n/jp.json';
+import cn from '../i18n/cn.json';
+
+const loginSource = readFileSync('app/pages/EmbeddedLogin.tsx', 'utf8');
+const loginMessages = Array.from(
+  loginSource.matchAll(/i18n\._t\(\s*('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")/g),
+  (match) => match[1].slice(1, -1).replace(/\\(['"\\])/g, '$1')
+);
 
 function fixture(lang?: string) {
   const storage = new Storage();
@@ -39,6 +52,31 @@ it.each(supportedLanguages)('restores supported language %s', async (lang) => {
   expect(storage.getLang()).toBe(lang);
   expect(i18n._t('Language').length).toBeGreaterThan(0);
 });
+
+it.each(Object.entries({ ru, be, de, ko, jp, cn }))(
+  'translates every embedded login message in %s without falling back for navigation',
+  async (language, catalog) => {
+    expect(loginMessages.length).toBeGreaterThan(0);
+    // A new call with a different syntax must not silently escape the audit.
+    expect(loginMessages).toHaveLength(loginSource.match(/i18n\._t\(/g)?.length ?? 0);
+    const translated = new Set(
+      catalog.items
+        .filter(
+          (entry) =>
+            typeof entry.entry === 'string' &&
+            'translation' in entry &&
+            typeof entry.translation === 'string' &&
+            entry.translation.trim()
+        )
+        .map((entry) => entry.entry)
+    );
+    expect([...loginMessages].filter((message) => !translated.has(message))).toEqual([]);
+    const { i18n } = fixture(language);
+    await initialize(i18n);
+    expect(i18n._t('Back')).not.toBe('Back');
+    expect(i18n._t('Continue')).not.toBe('Continue');
+  }
+);
 
 it('clears an obsolete saved language and uses the first supported browser language', async () => {
   vi.spyOn(window.navigator, 'languages', 'get').mockReturnValue(['xx', 'de', 'ru']);

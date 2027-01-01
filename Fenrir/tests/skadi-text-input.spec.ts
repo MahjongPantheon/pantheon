@@ -15,7 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { authUi, createReturningSkadiAccounts as createTestAccounts } from './utils/skadi-auth';
+import {
+  authUi,
+  chooseLogin,
+  createReturningSkadiAccounts as createTestAccounts,
+} from './utils/skadi-auth';
 import { canvasUi, expect, type CanvasLocator } from './utils/skadi-canvas';
 import { test, addonContext } from './utils/addon-test';
 import { createPantheonEvent } from './utils/pantheon-event';
@@ -118,16 +122,16 @@ test('SKADI-063: Text fields support visible selection and keep chat focus durin
   await setup.close();
   await page.setViewportSize({ width: 1100, height: 800 });
   await page.goto(process.env.SKADI_URL!);
+  await chooseLogin(page);
   await expect(authUi(page).getByLabel('Email', { exact: true })).toBeVisible({
     timeout: 30_000,
   });
   await interfaceScreen(page, 'login');
   await expect(page.locator('button, input, textarea, select, [contenteditable]')).toHaveCount(0);
   const form = authUi(page);
-  await form.getByRole('tab', { name: 'Log in with email', exact: true }).focus();
-  await page.keyboard.press('Tab');
   const email = form.getByLabel('Email', { exact: true });
   const password = form.getByLabel('Password', { exact: true });
+  await email.focus();
   await expect(email).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(password).toBeFocused();

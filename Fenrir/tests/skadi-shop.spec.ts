@@ -18,7 +18,7 @@
 import { readFileSync } from 'node:fs';
 import { test } from './utils/addon-test';
 import { withScreenshotsOnTestFail } from './utils/screenshots';
-import { authUi } from './utils/skadi-auth';
+import { authUi, chooseLogin } from './utils/skadi-auth';
 import { canvasUi, expect } from './utils/skadi-canvas';
 import { interfaceControls, interfaceScreen } from './utils/skadi-interface';
 import { advanceSkadiTime, pauseSkadiTime } from './utils/skadi-clock';
@@ -48,6 +48,7 @@ test('Skadi shop: buy, equip, preview, persist and rotate purchased backgrounds'
   await page.goto(process.env.SKADI_URL!);
   await interfaceScreen(page, 'login');
   const ui = canvasUi(page);
+  await chooseLogin(page);
   await authUi(page).getByLabel('Email', { exact: true }).fill(person.email);
   await authUi(page).getByLabel('Password', { exact: true }).fill(person.password);
   await authUi(page).getByRole('button', { name: 'Log in', exact: true }).click();

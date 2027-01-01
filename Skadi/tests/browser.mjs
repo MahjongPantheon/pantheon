@@ -270,10 +270,12 @@ try {
     }
     if (['guest', 'live', 'round', 'match'].includes(name)) {
       await page.goto(origin);
-      const guest = page.frameLocator('iframe').getByRole('button', { name: 'Play anonymously' });
+      const form = page.frameLocator('iframe');
+      const guest = form.getByRole('radio', { name: "I'd like to play anonymously" });
       await guest.waitFor({ timeout: 60000 });
       await shot('login');
       await guest.click();
+      await form.getByTestId('forseti-login-continue').click();
       await wait('ai');
       await shot('guest');
       if (name === 'guest') {
