@@ -44,6 +44,7 @@ export type Scenario =
   | 'ron-kan'
   | 'tsumo'
   | 'abortive-draw'
+  | 'four-winds'
   | 'draw';
 
 /** Valid physical walls/hands with arranged deals and draws; rules and reactions stay real. */
@@ -104,6 +105,7 @@ export function makeScenario(name: Scenario, game: CurrentState) {
   if (name === 'waits') first = '234567p23456789s';
   if (name === 'tsumo') first = '123456m123p123s11z';
   if (name === 'abortive-draw') first = '19m19p19s1234567z1m';
+  if (name === 'four-winds') first = '147m147p147s1235z4z';
   if (name === 'ron' || name === 'ron-cheap' || name === 'ron-big') {
     first = '147m147p147s1234z1m';
     second =
@@ -136,6 +138,10 @@ export function makeScenario(name: Scenario, game: CurrentState) {
   }
   state.roundState.hands[game.players[0]] = allocate(first);
   state.roundState.hands[game.players[1]] = allocate(second);
+  if (name === 'four-winds') {
+    state.roundState.hands[game.players[2]] = allocate('369m369p369s1234z');
+    state.roundState.hands[game.players[3]] = allocate('258m147p369s1234z');
+  }
   const draws: number[] = [];
   if (name === 'furiten-no-yaku') {
     // West cannot Ron East's 1m. South then discards 4m, the Tanyao side of the wait.

@@ -294,7 +294,8 @@ describe('Game state manager', () => {
       4: notationToId('789s11345p45m111z'), // tenpai
     };
     rsmanager.state.roundState.currentMovePlayerIndex = 0;
-    actionManager.mock.expectPlayersReactionTileDiscarded = Array(5)
+    // Include the fourth discard's pass, without replaying a stale pass after settlement.
+    actionManager.mock.expectPlayersReactionTileDiscarded = Array(4)
       .fill(0)
       .map((_) => ({
         type: 'pass',

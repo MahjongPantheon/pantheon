@@ -197,8 +197,13 @@ Fenrir suite and requires only the canonical Rust client.
 Follow-up interaction fixes keep action controls and their audible cue behind the
 physical presentation barrier. An action arriving before its numbered clock is
 still one request; submitting it retires its clock so delayed turn/clock packets
-cannot redisplay the timer. Focus recovery blocks play immediately while delaying
-its visible reconnect overlay for one uninterrupted second. Volume sliders accept
+cannot redisplay the timer. Refocusing a visible window instantly applies the
+latest queued table state and cancels stale motion, declarations and sound cues.
+It preserves the connected decision and requires no server round trip. Hidden-tab
+recovery still fetches authoritative state and blocks play while delaying its
+visible reconnect overlay for one uninterrupted second. A discard awaiting its
+first rendered frame remains a presentation barrier even after its nominal flight
+duration; static restoration poses introduce no animation delay. Volume sliders accept
 held mouse/touch pointer moves before release.
 
 Manual hand arrangement commits the physical scene on every reorder, including

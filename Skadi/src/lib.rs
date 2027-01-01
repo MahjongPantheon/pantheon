@@ -299,6 +299,12 @@ impl Client {
     self.audio.tick(&self.state, self.now);
     self.dirty = true;
   }
+  pub fn resume_presentation(&mut self, now: f64) {
+    if self.state["currentMatchId"].is_string() && !self.pinned_declarations {
+      self.now = now;
+      self.reset_animation();
+    }
+  }
   pub fn update(&mut self, raw: &str, now: f64) -> Result<(), JsValue> {
     let s: V = serde_json::from_str(raw).map_err(|e| JsValue::from_str(&e.to_string()))?;
     if let Some(preferences) = s["preferences"].as_object() {
@@ -415,7 +421,7 @@ impl Client {
       // The accepted local discard supersedes intermediate decision packets.
       // Its flight can overlap the unchanged meld placement tracks.
       self.pending.clear();
-      self.apply_state(s, now);
+      self.apply_state(s, now, restoring);
     } else if self.last_hand.is_some()
       || self.renderer.world.scene.busy(now)
       || self.paused
@@ -428,10 +434,10 @@ impl Client {
         self.pending.push_back(s);
       }
     } else {
-      self.apply_state(s, now);
+      self.apply_state(s, now, false);
     }
   }
-  fn apply_state(&mut self, mut s: V, now: f64) {
+  fn apply_state(&mut self, mut s: V, now: f64, restoring: bool) {
     if s["screen"] == "welcome" && !s["welcome"]["checking"].yes() {
       self
         .ui
@@ -455,7 +461,9 @@ impl Client {
       || s["screen"] != old["screen"]
       || s["shopKind"] != old["shopKind"]
       || s["lobby"] != old["lobby"];
-    let restore = self.preparing
+    let restore = restoring
+      || self.preparing
+      || self.audio.hidden
       || new_match
       || s["replay"]["epoch"] != old["replay"]["epoch"]
       || s["connection"]["presentationEpoch"] != old["connection"]["presentationEpoch"]
@@ -961,7 +969,7 @@ impl Client {
       replay.seek_to(round, cursor);
       let next = replay.snapshot();
       self.pending.clear();
-      self.apply_state(next, self.now);
+      self.apply_state(next, self.now, false);
     }
   }
   pub fn scene_inspect(&self) -> String {
@@ -2643,13 +2651,14 @@ impl Client {
     self.draw_sound = None;
     self.meld_sound = false;
     self.win_sound = None;
+    self.renderer.world.clear_win_effects();
     self.audio.stop_effects();
     self.ui.v.stickers.clear();
     self.ui.v.sticker_epoch += 1;
     let latest = self.pending.pop_back();
     self.pending.clear();
     if let Some(next) = latest {
-      self.apply_state(next, self.now);
+      self.apply_state(next, self.now, true);
     }
     self
       .renderer
@@ -2858,7 +2867,7 @@ impl Client {
         .is_none_or(|next| !self.waiting_for_draw(next, time))
     {
       if let Some(next) = self.pending.pop_front() {
-        self.apply_state(next, time);
+        self.apply_state(next, time, false);
       }
     }
     if !self.state["currentMatchId"].is_string() {
@@ -2925,7 +2934,7 @@ impl Client {
       if let Some(replay) = self.replay.as_mut() {
         if !self.audio.hidden && self.ui.v.modal.is_empty() && replay.tick(time) {
           let next = replay.snapshot();
-          self.apply_state(next, time);
+          self.apply_state(next, time, false);
         }
       }
     } else if settled {
@@ -2997,7 +3006,7 @@ impl Client {
         if matches!(cmd, "seek" | "rounds") {
           self.ui.v.scroll = 0;
         }
-        self.apply_state(next, self.now);
+        self.apply_state(next, self.now, false);
         self.paint(true);
         return;
       }

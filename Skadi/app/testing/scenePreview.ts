@@ -541,7 +541,7 @@ export function scenePreview() {
         payload: { ...sceneFixture('initial-deal'), isFuriten },
       });
     },
-    offerMelds(canRon = false) {
+    offerMelds(canRon = false, discardedTile = 32) {
       // Keep the synthetic setup pass out of the automation observations.
       const responsesBeforeSetup = automaticResponses.length;
       store.dispatch({ type: 'EGRESS_PASS' });
@@ -553,7 +553,7 @@ export function scenePreview() {
             type: 'egress_tileDiscarded',
             player: -1,
             status: {
-              discardedTile: 32,
+              discardedTile,
               isRiichi: false,
               isFuriten: false,
               canRon,

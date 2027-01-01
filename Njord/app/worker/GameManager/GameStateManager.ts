@@ -205,11 +205,7 @@ export class GameStateManager implements IGameStateManager {
       }
 
       case 'tileDiscarded': {
-        if (this.roundState?.checkCanDeclareAbortiveDraw()) {
-          this.roundState?.declareAbortiveDraw();
-          break;
-        }
-
+        const abortiveDraw = !!this.roundState?.checkCanDeclareAbortiveDraw();
         const isTsumogiri =
           this.drawnTile?.player === action.player && this.drawnTile.tile === action.tile;
         this.drawnTile = undefined;
@@ -222,9 +218,15 @@ export class GameStateManager implements IGameStateManager {
           isRiichi: !!action.riichi,
           isFuriten: this.players.map((id) => !!this.roundState?.checkFuriten(id)),
           canRon,
-          canKan: this.players.map((id) => !!this.roundState?.checkCanDeclareDaiminkan(id)),
-          canPon: this.players.map((id) => this.roundState?.checkCanDeclarePon(id)!),
-          canChi: this.players.map((id) => this.roundState?.checkCanDeclareChi(id)!),
+          canKan: this.players.map(
+            (id) => !abortiveDraw && !!this.roundState?.checkCanDeclareDaiminkan(id)
+          ),
+          canPon: this.players.map((id) =>
+            abortiveDraw ? false : this.roundState?.checkCanDeclarePon(id)!
+          ),
+          canChi: this.players.map((id) =>
+            abortiveDraw ? false : this.roundState?.checkCanDeclareChi(id)!
+          ),
         };
 
         this.requestPlayersReactionTileDiscarded(action.player, status);
@@ -696,7 +698,13 @@ export class GameStateManager implements IGameStateManager {
     switch (reaction.type) {
       case 'pass':
         this._log.add('Players pass');
-        this.roundState?.takeNextTile();
+        // The final discard must reach every client, and Ron takes precedence
+        // over an automatic abortive draw (for example, four riichi).
+        if (this.roundState?.checkCanDeclareAbortiveDraw()) {
+          this.roundState.declareAbortiveDraw();
+        } else {
+          this.roundState?.takeNextTile();
+        }
         break;
       case 'declareRon':
         this.roundState?.declareRon(reaction.players, false);

@@ -371,15 +371,28 @@ async function mount() {
       !bridge.nativeModalOpen &&
       client.paste(event.clipboardData?.getData('text/plain') ?? '')
   );
+  let inactive = false;
+  const resume = () => {
+    if (stopped) return;
+    renderPaused = false;
+    if (inactive && !document.hidden) {
+      // Reconcile locally before another frame or the click that focused us.
+      // A visible, connected window does not need a server recovery round trip.
+      client.resume_presentation(animationNow());
+      inactive = false;
+    }
+    bridge.refresh();
+  };
+  window.addEventListener('blur', () => {
+    inactive = true;
+  });
   document.addEventListener('visibilitychange', () => {
     if (stopped) return;
     client.visibility(document.hidden);
-    if (!document.hidden) bridge.refresh();
+    if (document.hidden) inactive = true;
+    else resume();
   });
-  window.addEventListener('focus', () => {
-    renderPaused = false;
-    bridge.refresh();
-  });
+  window.addEventListener('focus', resume);
   window.addEventListener('pageshow', bridge.refresh);
   matchMedia('(pointer: coarse)').addEventListener('change', bridge.refresh);
   canvas.addEventListener('webglcontextlost', (event) => {

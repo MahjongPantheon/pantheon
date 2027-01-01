@@ -394,6 +394,45 @@ test('sticker picker sends to all players and shows a timed reaction beside the 
   }
 });
 
+test('four winds broadcasts the final discard before the abortive draw', async ({
+  browser,
+  request,
+}) => {
+  test.setTimeout(120_000);
+  const game = await table(browser, request, 'four-winds', 'final-wind-discard');
+  try {
+    let lastWind = -1;
+    for (const [seat, page] of game.pages.entries()) {
+      await expect.poll(async () => (await status(page)).request?.type).toBe('egress_tileTaken');
+      const wind = (await status(page)).snapshot!.hand.find((tile) => Math.floor(tile / 4) === 30)!;
+      expect(wind).toBeDefined();
+      await discard(page, wind);
+      lastWind = wind;
+      await answerOthers(game.pages, seat);
+    }
+    for (const page of game.pages) {
+      await expect
+        .poll(async () => (await status(page)).snapshot?.roundResult?.action.status.type)
+        .toBe('abortiveDraw');
+      const events = (await status(page)).events;
+      const discardIndex = events.findIndex(
+        (event) =>
+          event.name === 'tileDiscarded' &&
+          (event.data as ActionEgressTileDiscarded).status.discardedTile === lastWind
+      );
+      const resultIndex = events.findIndex((event) => event.name === 'endOfRoundConfirmation');
+      expect(discardIndex).toBeGreaterThanOrEqual(0);
+      expect(resultIndex).toBeGreaterThan(discardIndex);
+      expect(
+        (await status(page)).state.currentRound.discards.every((river) => river.length === 1)
+      ).toBe(true);
+    }
+    expect(game.errors).toEqual([]);
+  } finally {
+    await game.close();
+  }
+});
+
 test('abortive draw button ends the round for all four players', async ({ browser, request }) => {
   test.setTimeout(90_000);
   const game = await table(browser, request, 'abortive-draw', 'abortive-draw-button', false, {

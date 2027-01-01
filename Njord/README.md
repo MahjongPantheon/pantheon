@@ -39,6 +39,9 @@ Run `./run lint Njord`, `./run test Njord` and `./run task Njord build`.
 HTTP API contracts come from `Common/tsclients`; regenerate them with `./run proto-gen`.
 Live game snapshots include `lastRound` (3 for East-only, 7 for East-South), so
 Skadi can announce the final scheduled hand before dealing without guessing rules.
+Automatic abortive draws broadcast the triggering discard before settling the
+round. The discard retains its Ron response window; after passes, the owner
+settles the abortive draw without taking another tile or offering a meld.
 The Socket.IO contract is maintained in `Common/njord.d.ts`.
 Images and source production builds use `Njord/tasks.sh` through the root runner.
 

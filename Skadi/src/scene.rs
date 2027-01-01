@@ -1057,7 +1057,12 @@ impl Scene {
         }
       }
     }
-    self.end = self.tracks.iter().map(Track::end).fold(now, f64::max);
+    self.end = self
+      .tracks
+      .iter()
+      .filter(|track| track.active(now))
+      .map(Track::end)
+      .fold(now, f64::max);
     let seat = model::local(r);
     for side in 0..4 {
       let j = (seat + side) % 4;
@@ -1206,7 +1211,7 @@ impl Scene {
       .fold(0., f64::max);
   }
   pub fn busy(&self, now: f64) -> bool {
-    now < self.end
+    self.first_frame.is_some() || now < self.end
   }
   pub fn placing_local_meld(&self, now: f64) -> bool {
     self
@@ -1757,10 +1762,14 @@ mod tests {
       "tableState":{"players":[101,-1,-2,-3]},"discards":[[],[],[],[]]}});
     let mut scene = Scene::default();
     scene.update(&state, 0., true, false);
+    assert!(!scene.busy(0.));
     state["currentRound"]["hand"] = json!([4]);
     state["currentRound"]["handsLengths"][0] = 1.into();
     state["currentRound"]["discards"][0] = json!([0]);
     scene.update(&state, 100., false, false);
+    // Ingress may continue while frames are suspended. A later packet must
+    // still wait for this discard's first submitted frame, even after 450 ms.
+    assert!(scene.busy(1000.));
     assert_eq!(scene.begin_frame(140.), 40.);
     let track = scene
       .tracks
