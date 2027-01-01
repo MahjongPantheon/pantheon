@@ -43,6 +43,9 @@ visible passphrases, and the separate Forseti registration page. It covers deskt
 and mobile form widths as well as native keyboard selection.
 Distinct live, replay, mobile, reduced-motion and failure-path journeys remain
 separate even when they exercise the same control.
+Chrome mobile Mail checks cover fullscreen landscape selection before and after
+login, message loading and reopening, and rotation while reading. They use actual
+touch input and CDP device rotation; see [SKADI-113](testcases/skadi-113-mobile-mail.md).
 
 Timer-driven browser checks install `page.clock` before navigation. Wasm receives
 `performance.now()` and `Date.now()` from JavaScript, so its deadlines and frames
