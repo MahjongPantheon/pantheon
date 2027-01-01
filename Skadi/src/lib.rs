@@ -2254,19 +2254,8 @@ impl Client {
       };
       self.ui.v.focus = names[next].clone();
       self.ui.v.keyboard_focus = self.ui.v.focus.clone();
+      self.ui.reveal_keyboard_focus();
       self.ui.v.focus_reveal = true;
-      if let Some(h) = self.ui.hits.iter().find(|h| h.name == self.ui.v.focus) {
-        if let Some([_, top, _, height]) = h.clip {
-          let delta = if h.rect[1] < top {
-            h.rect[1] - top
-          } else {
-            (h.rect[1] + h.rect[3] - top - height).max(0.)
-          };
-          self.ui.v.scroll = (self.ui.v.scroll as f64 + delta)
-            .clamp(0., self.ui.v.limit as f64)
-            .round() as usize;
-        }
-      }
       if self.ui.v.focus == "history" {
         self.activate("history");
         return true;

@@ -396,7 +396,7 @@ impl Ui {
     let Some(hit) = self.hits.iter().find(|h| h.name == self.v.keyboard_focus) else {
       return false;
     };
-    let Some([_, top, _, height]) = hit.clip else {
+    let Some(clip @ [_, top, _, height]) = hit.clip else {
       return false;
     };
     let pixel = 1280. / self.c.canvas().unwrap().width() as f64;
@@ -407,14 +407,22 @@ impl Ui {
     } else {
       return false;
     };
+    let (target, scale) = self
+      .scroll_areas
+      .iter()
+      .rev()
+      .find(|(area, _, _)| *area == clip)
+      .map(|(_, target, scale)| (*target, *scale))
+      .unwrap_or((crate::kit::scroll::Target::Page, 1.));
+    let offset = self.scroll_offset(target);
     let next = if delta > 0. {
-      (self.v.scroll as f64 + delta).ceil()
+      (offset + delta / scale).ceil()
     } else {
-      (self.v.scroll as f64 + delta).floor()
+      (offset + delta / scale).floor()
     }
-    .clamp(0., self.v.limit as f64) as usize;
-    let changed = next != self.v.scroll;
-    self.v.scroll = next;
+    .clamp(0., self.scroll_maximum(target));
+    let changed = next != offset;
+    self.set_scroll_offset(target, next);
     changed
   }
   pub fn pick(&self, x: f64, y: f64) -> String {

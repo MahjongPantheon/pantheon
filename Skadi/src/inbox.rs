@@ -106,7 +106,7 @@ impl Ui {
     .into_iter()
     .filter(|(_, _, _, field)| !s["zen"].yes() && gifts[*field].n() > 0)
     .collect();
-    let detail = [445., 169., 802., if items.is_empty() { 564. } else { 344. }];
+    let detail = [445., 169., 802., 564.];
     self.region("message-detail", "", "region", detail);
     self.c.save();
     self.c.begin_path();
@@ -131,7 +131,7 @@ impl Ui {
       if block["kind"] == "image" {
         if !s["zen"].yes() {
           let name = format!("message-image-{number}");
-          let height = (detail[3] / 2.).floor().min(220.);
+          let height = if items.is_empty() { 220. } else { 172. };
           self.a.data["urls"][&name] = block["source"].clone();
           self.uniform_image(&name, &name, [x, y, width, height]);
           if let Some(record) = self.controls.borrow_mut().last_mut() {
@@ -197,6 +197,36 @@ impl Ui {
         y += height + 4.;
       }
     }
+    if !items.is_empty() {
+      // Short letters keep their gifts at the foot of the pane. Longer letters
+      // scroll as one document, including the gifts and their claim control.
+      y = (y + 16.).max(detail[1] + detail[3] - 212. - self.v.message_scroll as f64);
+      let row = items.len() as f64 * 144. + items.len().saturating_sub(1) as f64 * 16.;
+      let left = detail[0] + (detail[2] - row) / 2.;
+      for (index, (id, source, title, field)) in items.iter().enumerate() {
+        self.item_preview(
+          &format!("message-gift-{id}"),
+          source,
+          &self.tr(title),
+          gifts[*field].n(),
+          [left + index as f64 * 160., y, 144., 144.],
+          !message["claimed"].yes(),
+        );
+      }
+      self.btn(
+        &self.action("claim", !message["claimed"].yes() && !s["pending"].yes()),
+        &self.tr(if message["claimed"].yes() {
+          "Gifts claimed"
+        } else {
+          "Claim all gifts"
+        }),
+        [detail[0], y + 156., detail[2] - 24., 48.],
+        false,
+      );
+      self.tag_button("message-claim");
+      // Leave space for pixel rounding of the button's position and height.
+      y += 212.;
+    }
     self.v.message_limit = (y + self.v.message_scroll as f64 - detail[1] - detail[3])
       .max(0.)
       .ceil() as usize;
@@ -210,31 +240,6 @@ impl Ui {
       detail,
       crate::kit::scroll::Target::Message,
     );
-    if !items.is_empty() {
-      let row = items.len() as f64 * 144. + items.len().saturating_sub(1) as f64 * 16.;
-      let left = detail[0] + (detail[2] - row) / 2.;
-      for (index, (id, source, title, field)) in items.iter().enumerate() {
-        self.item_preview(
-          &format!("message-gift-{id}"),
-          source,
-          &self.tr(title),
-          gifts[*field].n(),
-          [left + index as f64 * 160., 529., 144., 144.],
-          !message["claimed"].yes(),
-        );
-      }
-      self.btn(
-        &self.action("claim", !message["claimed"].yes() && !s["pending"].yes()),
-        &self.tr(if message["claimed"].yes() {
-          "Gifts claimed"
-        } else {
-          "Claim all gifts"
-        }),
-        [445., 685., 802., 48.],
-        false,
-      );
-      self.tag_button("message-claim");
-    }
   }
 }
 #[derive(Default, Clone, Debug)]

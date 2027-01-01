@@ -538,6 +538,9 @@ coin refills are not automatically repeated.
 Mail uses envelope icons for its menu button and empty pane. Its header shows
 “Server notifications and messages” at the right, vertically centered with the
 title, including before selecting a letter.
+The selected letter, its gifts and the claim button share one scrollable pane.
+Wheel, touch dragging and keyboard focus keep the complete letter reachable in
+short landscape windows without moving the message list.
 Settings offers **Log out** outside active games. Leaving a matchmaking queue
 uses the existing leave confirmation. Signing out clears Pantheon credentials
 and returns to login with a fresh client. Saved guest identities remain available

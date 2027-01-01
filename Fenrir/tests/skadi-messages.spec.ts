@@ -71,8 +71,10 @@ function expectGiftRow(controls: ApplicationControl[], claimed: boolean) {
   });
   const first = boxes[0];
   const last = boxes[boxes.length - 1];
-  expect(first.y).toBeGreaterThanOrEqual(detail.y + detail.height);
+  expect(first.y).toBeGreaterThanOrEqual(detail.y);
   expect(first.y + first.height).toBeLessThanOrEqual(get('message-claim').bounds.y);
+  const claim = get('message-claim').bounds;
+  expect(claim.y + claim.height).toBeLessThanOrEqual(detail.y + detail.height + 1);
   for (let i = 1; i < boxes.length; i++) {
     expect(boxes[i].y).toBe(first.y);
     expect(boxes[i].x).toBeGreaterThan(boxes[i - 1].x + boxes[i - 1].width);
@@ -88,10 +90,16 @@ test('SKADI-110: Skadi player reads a system message and claims its complete gif
   browser,
 }, info) => {
   test.setTimeout(120000);
-  const checkGifts = (claimed: boolean) =>
-    expect(async () => expectGiftRow(await interfaceControls(page), claimed)).toPass({
+  const checkGifts = async (claimed: boolean) => {
+    const detail = (await interfaceControls(page)).find(
+      (control) => control.name === 'message-detail'
+    )!.bounds;
+    await page.mouse.move(detail.x + detail.width / 2, detail.y + detail.height / 2);
+    await page.mouse.wheel(0, 10000);
+    await expect(async () => expectGiftRow(await interfaceControls(page), claimed)).toPass({
       timeout: 5000,
     });
+  };
   const player = fixture.accounts.find((account) => account.role === 'player')!;
   const admin = fixture.accounts.find((account) => account.role === 'admin')!;
   const errors: string[] = [];
