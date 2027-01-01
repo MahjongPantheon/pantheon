@@ -50,6 +50,7 @@ mod profile;
 mod reconnect;
 mod render;
 mod replay;
+mod replay_rounds;
 mod replay_wall;
 mod results;
 mod reward_art;

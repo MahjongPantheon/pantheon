@@ -31,7 +31,7 @@ const replay = JSON.parse(
   readFileSync(new URL('../../Common/replay/testdata/usual.json', import.meta.url), 'utf8')
 );
 
-async function openReplay(page: Page) {
+async function openReplay(page: Page, language: 'en' | 'ru' = 'en') {
   const url = new URL('/replay?url=/__replay-rounds__.json', process.env.SKADI_URL);
   await page.route(new URL('/__replay-rounds__.json', url).href, async (route) => {
     const fixture = await page.evaluate(
@@ -60,6 +60,7 @@ async function openReplay(page: Page) {
           ...win,
           type: 'tsumo',
           winnerId: david,
+          han: 1,
           yaku: { '35': 1 },
         };
         game.rounds[2].result.status = { ...base, type: 'draw', tenpaiIds: [], points: [] };
@@ -72,7 +73,10 @@ async function openReplay(page: Page) {
   });
   await page.goto(url.href);
   await expect(
-    canvasUi(page).getByRole('button', { name: 'Played rounds', exact: true })
+    canvasUi(page).getByRole('button', {
+      name: language === 'ru' ? 'Сыгранные раздачи' : 'Played rounds',
+      exact: true,
+    })
   ).toBeEnabled({ timeout: 30_000 });
 }
 
@@ -305,15 +309,19 @@ test('SKADI-079: round list shows results, pauses playback and seeks to opening 
     wallOpen: true,
   });
   await expect(ui.getByRole('button', { name: 'Next turn', exact: true })).toBeDisabled();
-  const ron = dialog.getByRole('button', { name: 'East 1 · 0 honba · Ron', exact: true });
-  await expect(ron).toContainText('Winner: Alice');
-  await expect(ron).toContainText('Winner: Carol');
-  await expect(ron).toContainText('Loser: Bob');
-  await expect(ron).toContainText('Alice: Riichi (1 han), Dora (2 han)');
-  await expect(ron).toContainText('Carol: Daisangen (2 × yakuman)');
-  const tsumo = dialog.getByRole('button', { name: 'East 1 · 1 honba · Tsumo', exact: true });
-  await expect(tsumo).toContainText('Winner: David');
-  await expect(tsumo).toContainText('Menzentsumo (1 han)');
+  const ron = dialog.getByRole('button', { name: '東1 · 0 honba · Ron', exact: true });
+  await expect(ron.getByRole('group', { name: 'Alice (Bob) · 3 han', exact: true })).toBeVisible();
+  await expect(
+    ron.getByRole('group', { name: 'Carol (Bob) · 2 × yakuman', exact: true })
+  ).toBeVisible();
+  const tsumo = dialog.getByRole('button', { name: '東1 · 1 honba · Tsumo', exact: true });
+  await expect(tsumo.getByRole('group', { name: 'David · 1 han', exact: true })).toBeVisible();
+  await expect(
+    ron.getByRole('group', { name: 'Riichi (1 han), Dora (2 han)', exact: true })
+  ).toBeVisible();
+  await expect(
+    tsumo.getByRole('group', { name: 'Menzentsumo (1 han)', exact: true })
+  ).toBeVisible();
   const rows = dialog.getByRole('button').filter({ hasText: /honba/ });
   expect(await rows.all()).toHaveLength(8);
   await pauseSkadiTime(page);
@@ -356,91 +364,209 @@ test('SKADI-079: round list shows results, pauses playback and seeks to opening 
   expect(errors).toEqual([]);
 });
 
-test('round list tracks the current user, point changes and draw tenpai independently of perspective', async ({
+test('round list highlights only involved current-user nicknames independently of perspective', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openReplay(page);
   await page.locator('.applicationCanvas').evaluate((element) => {
-    const bridge = (window as unknown as { __skadiReplay: { state(): { game: ReplayGame } } })
-      .__skadiReplay;
-    const game = bridge.state().game;
+    const game = (window as any).__skadiReplay.state().game as ReplayGame;
     game.rounds = game.rounds.slice(0, 4);
     const ids = game.players.map((player) => player.id);
-    const changes = [
-      [2000, -4000, 2000, 0],
-      [-3000, -3000, -6000, 12000],
-      [1500, 1500, -1500, -1500],
-      [0, 0, 0, 0],
-    ];
-    game.rounds.forEach((round, index) => {
-      round.result.settlement.scores = Object.fromEntries(
-        ids.map((id, seat) => [
-          id,
-          {
-            before: round.scores[seat],
-            change: changes[index][seat],
-            after: round.scores[seat] + changes[index][seat],
-          },
-        ])
-      );
+    for (const [index, tenpaiIds] of [
+      [2, [ids[0], ids[1]]],
+      [3, []],
+    ] as const) {
+      game.rounds[index].result.status = {
+        type: 'draw',
+        roundIndex: 0,
+        honbaCount: 0,
+        riichi: [],
+        tenpaiIds: [...tenpaiIds],
+        points: [],
+      };
+    }
+    (element as HTMLCanvasElement & { skadiApply(state: unknown): void }).skadiApply({
+      playback: { ...game, viewer: ids[0], pantheonPlayers: true },
     });
-    game.rounds[2].result.status = {
-      type: 'draw',
-      roundIndex: 0,
-      honbaCount: 0,
-      riichi: [],
-      tenpaiIds: [ids[0], ids[1]],
-      points: [],
-    };
-    game.rounds[3].result.status = {
-      type: 'draw',
-      roundIndex: 0,
-      honbaCount: 0,
-      riichi: [],
-      tenpaiIds: [],
-      points: [],
-    };
-    const canvas = element as HTMLCanvasElement & { skadiApply(state: unknown): void };
-    canvas.skadiApply({ playback: { ...game, viewer: ids[0], pantheonPlayers: true } });
   });
   const ui = canvasUi(page);
   await ui.getByRole('button', { name: 'View as Bob', exact: true }).click();
   await ui.getByRole('button', { name: 'Played rounds', exact: true }).click();
-  await expect(ui.getByText('Point change: Alice', { exact: true })).toBeVisible();
-  const details = () =>
-    page.locator('.applicationCanvas').evaluate((element) => {
-      const canvas = element as HTMLCanvasElement & {
-        skadiControls(): Array<{
-          name: string;
-          text?: string;
-          metadata?: { currentUser?: boolean };
-        }>;
-      };
-      const controls = canvas.skadiControls();
-      return {
-        changes: [0, 1, 2, 3].map(
-          (index) =>
-            controls.find((control) => control.name === `replay-round-${index}-change`)?.text
-        ),
-        own: controls
-          .filter((control) => control.metadata?.currentUser)
-          .map((control) => control.text),
-        names: controls
-          .filter((control) => /replay-round-\d+-player-/.test(control.name))
-          .map((control) => control.text),
-      };
-    });
-  await expect
-    .poll(async () => (await details()).changes)
-    .toEqual(['+2,000', '-3,000', '+1,500', '0']);
-  const shown = await details();
-  expect(shown.own).toEqual(['Winner: Alice', 'Alice', 'Tenpai: Alice', 'Alice']);
-  expect(shown.names).toContain('Loser: Bob');
-  expect(shown.names).toContain('Tenpai: Bob');
-  expect(shown.names).toContain('No tenpai players');
-  await page.screenshot({ path: test.info().outputPath('round-list-player-changes.png') });
+  const controls = await ui.all();
+  expect(
+    controls
+      .filter((control) => (control as any).metadata?.currentUser)
+      .map((control) => control.text)
+  ).toEqual(['Alice', 'Alice']);
+  expect(
+    controls.some(
+      (control) =>
+        control.name === 'replay-rounds-tracked-player' ||
+        /replay-round-\d+-change/.test(control.name)
+    )
+  ).toBe(false);
+  const entries = controls
+    .filter((control) => /^replay-round-\d+-entry-\d+$/.test(control.name))
+    .map((control) => control.label);
+  expect(entries).toEqual([
+    'Alice (Bob) · 3 han',
+    'Carol (Bob) · 2 × yakuman',
+    'David · 1 han',
+    'Tempai: Alice, Bob',
+    'All noten',
+  ]);
+  await page.screenshot({ path: test.info().outputPath('round-list-current-user.png') });
 });
+
+for (const language of ['en', 'ru'] as const) {
+  test(`compact replay selector lays out wins and draw summaries in ${language}`, async ({
+    page,
+    context,
+  }, info) => {
+    await context.addCookies([{ name: 'lng', value: language, url: process.env.SKADI_URL! }]);
+    await page.setViewportSize(
+      language === 'en' ? { width: 1280, height: 768 } : { width: 568, height: 320 }
+    );
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openReplay(page, language);
+    const names = [
+      '碧海白雲東南西北碧海白雲'.repeat(2),
+      'Bob',
+      'Carol',
+      '東西南北春夏秋冬東西南北',
+    ];
+    await page.locator('.applicationCanvas').evaluate((element, nicknames) => {
+      const game = (window as any).__skadiReplay.state().game as ReplayGame;
+      game.players.forEach((player, index) =>
+        Object.assign(player, { name: nicknames[index], title: nicknames[index] })
+      );
+      const ids = game.players.map((player) => player.id);
+      game.rounds[0].index = 0;
+      game.rounds[1].index = 4;
+      game.rounds[1].honba = 12;
+      game.rounds[2].index = 8;
+      for (const [index, tenpaiIds] of [
+        [2, [ids[0], ids[1]]],
+        [6, ids],
+      ] as const) {
+        game.rounds[index].result.status = {
+          type: 'draw',
+          roundIndex: index,
+          honbaCount: 0,
+          riichi: [],
+          tenpaiIds: [...tenpaiIds],
+          points: [],
+        };
+      }
+      for (const [index, han] of [
+        [4, 4],
+        [5, 5],
+      ] as const) {
+        game.rounds[index].result.status = {
+          type: 'tsumo',
+          roundIndex: index,
+          honbaCount: 0,
+          riichi: [],
+          winnerId: ids[1],
+          han,
+          fu: 40,
+          yaku: { '36': 1, '53': han - 1 },
+          points: [],
+        };
+      }
+      game.rounds[7].index = 9;
+      game.rounds[7].result.status = {
+        type: 'ron',
+        roundIndex: 7,
+        honbaCount: 0,
+        riichi: [],
+        loserId: ids[3],
+        wins: ids.slice(0, 3).map((winnerId, index) => ({
+          winnerId,
+          han: index + 4,
+          fu: 30 + index * 10,
+          yaku: { '36': 1, '53': index + 3 },
+          points: [],
+        })),
+      };
+      (element as HTMLCanvasElement & { skadiApply(state: unknown): void }).skadiApply({
+        playback: { ...game, viewer: ids[0], pantheonPlayers: true },
+      });
+    }, names);
+    const ui = canvasUi(page);
+    await ui
+      .getByRole('button', {
+        name: language === 'ru' ? 'Сыгранные раздачи' : 'Played rounds',
+        exact: true,
+      })
+      .click();
+    const controls = await ui.all();
+    const get = (name: string) => controls.find((control) => control.name === name)!;
+    for (const [index, title] of [
+      [0, '東1'],
+      [1, '南1'],
+      [2, '西1'],
+    ] as const) {
+      const round = get(`replay-round-${index}-title`);
+      const honba = get(`replay-round-${index}-honba`);
+      const icon = get(`replay-round-${index}-honba-icon`);
+      const outcome = get(`replay-round-${index}-outcome`);
+      expect(round.text).toBe(title);
+      expect(honba.bounds.y).toBe(round.bounds.y);
+      expect(icon.bounds.x).toBeGreaterThan(round.bounds.x + round.bounds.width);
+      expect(honba.bounds.x).toBeGreaterThan(icon.bounds.x + icon.bounds.width);
+      expect(outcome.bounds.y).toBeGreaterThanOrEqual(round.bounds.y + round.bounds.height);
+    }
+    expect(get('replay-round-1-honba').text).toBe('12');
+    const han = language === 'ru' ? 'хан' : 'han';
+    const fu = language === 'ru' ? 'фу' : 'fu';
+    expect(get('replay-round-4-entry-0').label).toBe(`Bob · 4 ${han}`);
+    expect(get('replay-round-5-entry-0').label).toBe(`Bob · 5 ${han} · 40 ${fu}`);
+    const triple = [0, 1, 2].map((index) => get(`replay-round-7-entry-${index}`));
+    expect(triple.map((line) => line.label)).toEqual([
+      `${names[0]} (${names[3]}) · 4 ${han}`,
+      `Bob (${names[3]}) · 5 ${han} · 40 ${fu}`,
+      `Carol (${names[3]}) · 6 ${han} · 50 ${fu}`,
+    ]);
+    for (let index = 1; index < triple.length; index++)
+      expect(triple[index].bounds.y).toBeGreaterThanOrEqual(
+        triple[index - 1].bounds.y + triple[index - 1].bounds.height
+      );
+    expect(triple[0].bounds.height).toBeGreaterThan(triple[1].bounds.height);
+    expect(get('replay-round-2-entry-0').label).toBe(
+      `${language === 'ru' ? 'Темпай' : 'Tempai'}: ${names[0]}, Bob`
+    );
+    expect(get('replay-round-3-entry-0').label).toBe(
+      language === 'ru' ? 'Абортивная ничья' : 'Abortive draw'
+    );
+    expect(get('replay-round-6-entry-0').label).toBe(
+      language === 'ru' ? 'Все в темпае' : 'All tempai'
+    );
+    expect(get('replay-round-2-entry-0').bounds.x).toBe(triple[0].bounds.x);
+    const yaku = get('replay-round-7-entry-0-yaku');
+    expect(yaku.bounds.x).toBe(triple[0].bounds.x);
+    expect(
+      Math.abs(yaku.bounds.y - triple[0].bounds.y - triple[0].bounds.height)
+    ).toBeLessThanOrEqual(2);
+    expect(yaku.label).toContain(language === 'ru' ? 'Риичи' : 'Riichi');
+    expect(
+      controls.some(
+        (control) =>
+          /replay-round-\d+-(change|yaku)$/.test(control.name) ||
+          control.name === 'replay-rounds-tracked-player'
+      )
+    ).toBe(false);
+    expect(
+      controls.filter((control) => ['Round', 'Outcome / players', 'Yaku'].includes(control.text))
+    ).toEqual([]);
+    await page.screenshot({ path: info.outputPath(`round-list-${language}-top.png`) });
+    const last = ui.getByRole('button', { name: get('replay-round-7').label, exact: true });
+    await last.focus();
+    await expect(last).toBeInViewport();
+    await page.screenshot({ path: info.outputPath(`round-list-${language}-triple-ron.png`) });
+  });
+}
 
 test('SKADI-079: round list remains available over round and session results', async ({ page }) => {
   test.setTimeout(120_000);
@@ -459,10 +585,10 @@ test('SKADI-079: round list remains available over round and session results', a
   await expect.poll(() => position(page)).toMatchObject({ phase: 'roundResults' });
   await ui.getByRole('button', { name: 'Played rounds', exact: true }).click();
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole('button', { name: /Exhaustive draw/ })).toContainText('No winner');
+  await expect(dialog.getByRole('button', { name: /Exhaustive draw/ })).toContainText('All noten');
   const abort = dialog.getByRole('button', { name: /Abortive draw/ });
   await abort.focus();
-  await expect(abort).toContainText('No winner');
+  await expect(abort).toContainText('Abortive draw');
   await ui.getByRole('button', { name: 'Close round list', exact: true }).click();
   await expect
     .poll(() => position(page))
@@ -493,7 +619,7 @@ test('SKADI-079: round list remains available over round and session results', a
   }
   await ui.getByRole('button', { name: 'Played rounds', exact: true }).click();
   await expect(dialog).toBeVisible();
-  await dialog.getByRole('button', { name: 'East 1 · 0 honba · Ron', exact: true }).click();
+  await dialog.getByRole('button', { name: '東1 · 0 honba · Ron', exact: true }).click();
   await expect
     .poll(() => position(page))
     .toMatchObject({ round: 0, cursor: 1, phase: 'table', roundsOpen: false });
@@ -830,7 +956,7 @@ for (const deviceScaleFactor of [1, 2]) {
       await touch.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
       expect(await position(page)).toEqual(paused);
       const row = await dialog
-        .getByRole('button', { name: 'East 1 · 1 honba · Tsumo', exact: true })
+        .getByRole('button', { name: '東1 · 1 honba · Tsumo', exact: true })
         .boundingBox();
       await page.touchscreen.tap(row.x + row.width / 2, row.y + row.height / 2);
       await expect

@@ -293,11 +293,14 @@ replays and spectating. The current player has a gold frame and selected button
 state. The eye badge remains alongside other players' names; selecting the
 current perspective leaves playback position and timing untouched. Zen keeps
 large nameplate targets without loading portraits.
-Played rounds highlights the signed-in participant and shows their point change
-for each round, including riichi contributions. That participant remains tracked
-when the perspective changes. For external replays or other players' sessions,
-the header names the viewed player whose changes are shown. Draw rows identify
-tenpai players; Ron rows label the loser. Missing settlement data shows a dash.
+Played rounds uses Japanese wind kanji and round numbers beside the honba icon and
+count. Outcomes sit below them; winning entries show the nickname, the discarder
+in parentheses for Ron, and han. Fu appears from five han upward. Multiple Ron
+winners have separate sub-rows, each with its yaku list on the next line. The same
+second column shows exhaustive-draw names after a Tempai label, or the all-tenpai,
+all-noten or abortive-draw summary. The signed-in participant is highlighted only
+in relevant nickname text, independently of the viewed seat. The selector has no
+column headings, tracked-player caption or point-change display.
 The replay drawer groups hand visibility, wall visibility, wait highlights and
 tsumogiri highlights. Both highlight options start enabled and remain selected
 while seeking or changing perspective. Wait highlights appear with all hands

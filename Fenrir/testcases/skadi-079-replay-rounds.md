@@ -5,10 +5,15 @@ and repeated round number with a different honba count.
 
 1. Enable all hands and the wall, change the viewed player, start playback, then
    open Played rounds. Playback pauses and underlying navigation is disabled.
-2. Check that each entry shows its round, honba count and outcome. Ron shows every
-   winner with their own yaku and the discarder. Tsumo shows the winner and yaku.
-   Yaku follow the results screen's order, with dora bonuses last. Both types of
-   draw show no winner.
+2. Check that each entry shows Japanese wind kanji and a number beside the honba
+   icon and count. The outcome sits below these in the first column. Winners and
+   han/fu occupy the second column, with each Ron winner on a separate sub-row
+   and the discarder in parentheses. Each winner's yaku list occupies the next
+   line. Fu appears only from five han onward. The same second column lists
+   exhaustive-draw names after Tempai:, All tempai, All noten or Abortive draw.
+   The header contains no tracked nickname or point-change caption, and the table
+   has no column-title row or point-change fields. Check long names and translated
+   labels on a narrow landscape screen.
 3. Clicking outside the dialog leaves the replay position unchanged. Escape and
    Close return to the same position, with playback paused.
 4. Select the repeated round with one honba. The dialog closes and the replay

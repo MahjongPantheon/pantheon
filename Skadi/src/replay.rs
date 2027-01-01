@@ -20,6 +20,21 @@
 use crate::model::Data;
 use serde_json::{json, Value as V};
 
+fn round_summary(round: &V) -> V {
+  let status = &round["result"]["status"];
+  let win = |value: &V| json!({"winnerId":value["winnerId"],"han":value["han"],"fu":value["fu"],"yaku":value["yaku"]});
+  let mut summary = match status["type"].s() {
+    "tsumo" => win(status),
+    "ron" => {
+      json!({"loserId":status["loserId"],"wins":status["wins"].list().iter().map(win).collect::<Vec<_>>()})
+    }
+    "draw" => json!({"tenpaiIds":status["tenpaiIds"]}),
+    _ => json!({}),
+  };
+  summary["type"] = status["type"].clone();
+  json!({"index":round["index"],"honba":round["honba"],"result":{"status":summary}})
+}
+
 pub fn transport_rect(phase: &str, index: usize) -> [f64; 4] {
   let y = match phase {
     "table" => 598.,
@@ -504,11 +519,6 @@ impl Replay {
     } else {
       V::Null
     };
-    let tracked = if viewer.is_null() {
-      self.ids[self.seat].clone()
-    } else {
-      viewer.clone()
-    };
     let rules = if watch { &self.watch } else { game };
     let seat = self.seat;
     let scores = |values: &V| -> V {
@@ -570,8 +580,8 @@ impl Replay {
     }
     s["replay"] = json!({"watching":watch,"round":self.round,"cursor":self.cursor,"seat":seat,"showAll":self.all,
       "playing":self.playing,"wallOpen":self.wall,"roundsOpen":self.rounds,"page":self.page,"epoch":self.epoch,"frame":f,
-      "viewerId":viewer,"trackedPlayer":tracked,
-      "rounds":game["rounds"].list().iter().map(|round|json!({"index":round["index"],"honba":round["honba"],"change":round["result"]["settlement"]["scores"][tracked.to_string()]["change"],"result":{"status":round["result"]["status"]}})).collect::<Vec<_>>(),"firstDraw":self.events().first().is_some_and(|e|e["type"]=="draw"),"phase":match self.phase {Phase::Table=>"table",Phase::Results=>"roundResults",Phase::Final=>"sessionResults"}});
+      "viewerId":viewer,
+      "rounds":game["rounds"].list().iter().map(round_summary).collect::<Vec<_>>(),"firstDraw":self.events().first().is_some_and(|e|e["type"]=="draw"),"phase":match self.phase {Phase::Table=>"table",Phase::Results=>"roundResults",Phase::Final=>"sessionResults"}});
     s["replay"]["waitingForNextRound"] = (watch && self.watch["waitingForNextRound"].yes()).into();
     s["replay"]["canPrevOwn"] = self.player_action(false).is_some().into();
     s["replay"]["canNextOwn"] = self.player_action(true).is_some().into();
@@ -837,25 +847,39 @@ mod tests {
     }
   }
   #[test]
-  fn round_changes_track_the_registered_viewer_across_perspectives_but_not_external_seat_ids() {
+  fn round_list_tracks_only_registered_viewer_identity_across_perspectives() {
     let mut p = packet();
     p["playback"]["pantheonPlayers"] = true.into();
     p["playback"]["viewer"] = 11.into();
-    p["playback"]["rounds"][0]["result"]["settlement"] =
-      json!({"scores":{"11":{"before":25000,"change":-1000,"after":24000},"33":{"change":2000}}});
     let mut r = Replay::new(p);
     r.command("seat", "2");
     let state = r.snapshot();
     assert_eq!(state["replay"]["viewerId"], 11);
-    assert_eq!(state["replay"]["trackedPlayer"], 11);
-    assert_eq!(state["replay"]["rounds"][0]["change"], -1000);
+    assert!(state["replay"].get("trackedPlayer").is_none());
+    assert!(state["replay"]["rounds"][0].get("change").is_none());
     r.game["pantheonPlayers"] = false.into();
     let state = r.snapshot();
     assert!(state["replay"]["viewerId"].is_null());
-    assert_eq!(state["replay"]["trackedPlayer"], 33);
-    assert_eq!(state["replay"]["rounds"][0]["change"], 2000);
     r.command("seat", "3");
-    assert!(r.snapshot()["replay"]["rounds"][0]["change"].is_null());
+    assert!(r.snapshot()["replay"]["viewerId"].is_null());
+  }
+  #[test]
+  fn selector_projection_keeps_scoring_details_without_payment_or_settlement_data() {
+    let summary = round_summary(&json!({"index":8,"honba":2,"result":{
+      "status":{"type":"ron","loserId":44,"points":[1],"wins":[
+        {"winnerId":11,"han":5,"fu":40,"yaku":{"1":5},"points":[2]},
+        {"winnerId":22,"han":0,"fu":0,"yaku":{"8":26},"points":[3]}
+      ]},"settlement":{"scores":{"11":{"change":1000}}}
+    }}));
+    assert_eq!(
+      summary,
+      json!({"index":8,"honba":2,"result":{"status":{
+        "type":"ron","loserId":44,"wins":[
+        {"winnerId":11,"han":5,"fu":40,"yaku":{"1":5}},
+          {"winnerId":22,"han":0,"fu":0,"yaku":{"8":26}}
+        ]
+      }}})
+    );
   }
   #[test]
   fn analysis_options_preserve_position_and_cannot_override_event_or_watch_rules() {

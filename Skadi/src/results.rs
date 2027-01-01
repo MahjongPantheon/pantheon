@@ -24,6 +24,24 @@ const PAYMENTS_MS: f64 = 1300.;
 const PLACE_FADE_MS: f64 = 100.;
 const PLACE_PAUSE_MS: f64 = 500.;
 
+pub fn yaku_order(value: &str) -> (usize, usize) {
+  let id = value.parse::<usize>().unwrap_or(99);
+  (
+    match id {
+      29 | 36 => 0,
+      37 => 1,
+      35 => 2,
+      32 => 3,
+      33 => 4,
+      34 => 5,
+      42..=52 => 6,
+      53..=55 => 8,
+      _ => 7,
+    },
+    id,
+  )
+}
+
 #[derive(Default)]
 pub struct Results {
   pub page: usize,
